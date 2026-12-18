@@ -1,0 +1,112 @@
+using System;
+using System.Collections.Generic;
+
+namespace VLKT.Core;
+
+/// <summary>Một lần gồng đang diễn ra: nhân vật đứng yên; chiêu có cổng chỉ bùng phát khi gồng đủ thời gian.</summary>
+public sealed class ActiveChannel
+{
+    public CombatEntity Caster = null!;
+    public SkillDefinition Skill = null!;
+    public SkillCastResult Result = null!;
+    public CombatEntity? Target;
+    public int Level;
+    public double Elapsed;
+    public bool Released;
+    /// <summary>Hệ số thời gian gồng: 1 / (1 + tốc độ xuất chiêu) khi chiêu chịu ảnh hưởng tốc độ xuất chiêu.</summary>
+    public double TimeScale = 1.0;
+    public double Gate => Skill.Cast!.EffectiveGate * TimeScale;
+    public double Hold => Skill.Cast!.HoldSeconds * TimeScale;
+}
+
+/// <summary>Sự kiện gồng gửi cho client: "start" | "release" (bùng phát) | "end" (gồng xong) | "interrupt" (bị huỷ).</summary>
+public sealed record ChannelRecord(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null);
+
+public sealed partial class CombatWorld
+{
+    private readonly List<ActiveChannel> _channels = new();
+
+    public event Action<ChannelRecord>? OnChannel;
+
+    /// <summary>Kênh gồng hiện tại của thực thể, null nếu không gồng.</summary>
+    public ActiveChannel? ChannelOf(CombatEntity e) => _channels.Find(c => c.Caster == e);
+
+    public bool IsChanneling(CombatEntity e) => ChannelOf(e) != null;
+
+    /// <summary>Huỷ gồng (người chơi ra lệnh khác, bị khống chế, tử vong). Chiêu có cổng chưa bùng phát thì mất hiệu ứng.</summary>
+    public bool InterruptChannel(CombatEntity e)
+    {
+        var ch = ChannelOf(e);
+        if (ch == null) return false;
+        _channels.Remove(ch);
+        e.IsChanneling = false;
+        e.ActionLockTimer = 0;
+        e.AnimState = "Stand";
+        e.ActionSeq++;
+        RaiseChannel(ch, "interrupt");
+        return true;
+    }
+
+    private void StartChannel(CombatEntity caster, SkillDefinition skill, SkillCastResult res, CombatEntity? target, int lv)
+    {
+        var spec = skill.Cast!;
+        var ch = new ActiveChannel { Caster = caster, Skill = skill, Result = res, Target = target, Level = lv, Released = !spec.Gated };
+        if (spec.HasteScaled)
+        {
+            double fastSec = caster.Buffs.ActiveBuffs.Where(b => b.Def.FastChannelSeconds > 0).Select(b => b.Def.FastChannelSeconds).DefaultIfEmpty(0).Min();
+            if (fastSec > 0 && spec.HoldSeconds > 0) ch.TimeScale = fastSec / spec.HoldSeconds;
+            else ch.TimeScale = 1.0 / (1.0 + Math.Max(0.0, caster.GetEffectiveStats().TocDoXuatChieuPct));
+        }
+        _channels.Add(ch);
+        caster.IsChanneling = true;
+        RaiseChannel(ch, "start");
+    }
+
+    private void TickChannels(double dt)
+    {
+        foreach (var ch in _channels.ToArray())
+        {
+            var e = ch.Caster;
+            if (!e.IsAlive || !e.Buffs.CanCast) { InterruptChannel(e); continue; }
+            ch.Elapsed += dt;
+            var spec = ch.Skill.Cast!;
+            if (!ch.Released && ch.Elapsed >= ch.Gate) Release(ch);
+            if (ch.Elapsed < ch.Hold) continue;
+            _channels.Remove(ch);
+            e.IsChanneling = false;
+            FinishPose(e, spec);
+            RaiseChannel(ch, "end");
+        }
+    }
+
+    /// <summary>Gồng đủ thời gian: dựng và thi hành mọi hiệu ứng của chiêu tại điểm đã chọn lúc bắt đầu.</summary>
+    private void Release(ActiveChannel ch)
+    {
+        ch.Released = true;
+        var immediate = new List<PendingStrike>();
+        for (int i = 0; i < ch.Skill.Effects.Count; i++)
+            BuildEffect(ch.Caster, ch.Skill, ch.Skill.Effects[i], i, ch.Level, ch.Target, ch.Result, immediate);
+        RaiseChannel(ch, "release");
+        foreach (var p in immediate) ExecuteStrike(p);
+        if (ch.Skill.Cast!.EndAnim != "") PlayClip(ch.Caster, ch.Skill.Cast.EndAnim, 1.0, 0.8);
+    }
+
+    private static void FinishPose(CombatEntity e, SkillCastSpec spec)
+    {
+        if (e.AnimState.StartsWith("Clip:" + spec.EndAnim + "*") && spec.EndAnim != "") return;
+        e.ActionLockTimer = 0;
+        e.AnimState = "Stand";
+    }
+
+    private static void PlayClip(CombatEntity e, string clip, double speed, double lockSeconds)
+    {
+        e.AnimState = SkillCastSpec.ClipState(clip, speed);
+        e.ActionSeq++;
+        e.ActionLockTimer = lockSeconds;
+    }
+
+    private void RaiseChannel(ActiveChannel ch, string phase)
+    {
+        OnChannel?.Invoke(new ChannelRecord(ch.Result.CastId, ch.Caster.Id, ch.Skill.Id, phase, ch.Hold, ch.Gate, phase == "release" ? ch.Result.Geometry : null));
+    }
+}

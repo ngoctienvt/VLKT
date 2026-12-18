@@ -1,0 +1,22 @@
+{
+  "name": "Worldtree",
+  "sequences": [
+    {
+      "name": "Stand",
+      "startMs": 0,
+      "endMs": 3333,
+      "nonLooping": false
+    }
+  ],
+  "particleEmitters2": [],
+  "ribbonEmitters": [],
+  "lights": [],
+  "stats": {
+    "geosets": 1,
+    "bones": 1,
+    "animations": 0,
+    "texturesEmbedded": 1,
+    "particleEmitters2": 0,
+    "ribbonEmitters": 0
+  }
+}

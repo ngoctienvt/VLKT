@@ -1,0 +1,4 @@
+allowBuilds:
+  '@jamiephan/casclib': set this to true or false
+onlyBuiltDependencies:
+  - "@jamiephan/casclib"

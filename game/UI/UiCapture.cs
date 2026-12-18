@@ -1,0 +1,168 @@
+using System.Linq;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Godot;
+
+namespace VLKT.UI;
+
+/// <summary>
+/// Chạy với tham số người dùng "ui-capture &lt;baseline|after&gt;": tự mở lần lượt các màn, chụp PNG vào thư mục plan, rồi thoát.
+/// Ví dụ: Godot --path game --resolution 1920x1080 -- ui-capture after
+/// </summary>
+public partial class UiCapture : Node
+{
+    public static bool LegacyLook { get; set; }
+
+    private MainController _main = null!;
+    private string _mode = "after";
+    private string _outDir = "";
+    private readonly List<(string name, Action setup, double wait)> _steps = new();
+
+    public void Begin(MainController main, string mode)
+    {
+        _main = main;
+        _mode = mode;
+        var args = OS.GetCmdlineUserArgs();
+        foreach (var a in args)
+        {
+            // Ví dụ: size=3840x2160 — thử ép cửa sổ vượt màn hình thật để chụp độ phân giải cao
+            if (!a.StartsWith("size=")) continue;
+            var wh = a[5..].Split('x');
+            DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.Borderless, true);
+            DisplayServer.WindowSetPosition(new Vector2I(0, 0));
+            DisplayServer.WindowSetSize(new Vector2I(int.Parse(wh[0]), int.Parse(wh[1])));
+        }
+        var size = DisplayServer.WindowGetSize();
+        string root = ProjectSettings.GlobalizePath("res://").Replace('\\', '/');
+        _outDir = mode == "hpbars"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1647-hp-bar-polish", "captures"))
+            : Path.GetFullPath(Path.Combine(root, "..", "plans", "261217-1550-ui-ux-overhaul", mode));
+        Directory.CreateDirectory(_outDir);
+        GD.Print($"[UI_CAPTURE] mode={mode} window={size.X}x{size.Y} out={_outDir}");
+        BuildSteps();
+        _ = RunAsync();
+    }
+
+    private void Key(Key k)
+    {
+        Input.ParseInputEvent(new InputEventKey { Keycode = k, PhysicalKeycode = k, Pressed = true });
+        Input.ParseInputEvent(new InputEventKey { Keycode = k, PhysicalKeycode = k, Pressed = false });
+    }
+
+    private void BuildSteps()
+    {
+        if (System.Array.IndexOf(OS.GetCmdlineUserArgs(), "frontend") >= 0)
+        {
+            if (System.Array.IndexOf(OS.GetCmdlineUserArgs(), "flow") >= 0)
+            {
+                _steps.Add(("", () => Key(Godot.Key.Enter), 1.0));      // Tiêu đề → chọn nhân vật (Chơi đơn)
+                _steps.Add(("flow-select", () => { }, 0.5));
+                _steps.Add(("", () => Key(Godot.Key.Enter), 1.0));      // Vào game
+                _steps.Add(("flow-loading", () => { }, 0.0));
+                _steps.Add(("flow-game", () => { }, 8.0));
+                return;
+            }
+            if (System.Array.IndexOf(OS.GetCmdlineUserArgs(), "joinfail") >= 0)
+            {
+                _steps.Add(("", () => _main.Ui.FrontEnd!.DebugShow("connecting"), 2.0));
+                _steps.Add(("fe-connecting", () => { }, 10.5));
+                _steps.Add(("fe-connect-timeout", () => { }, 0.2));
+                return;
+            }
+            foreach (var n in new[] { "title", "join", "select", "create", "lobby", "error", "loading" })
+            {
+                string name = n;
+                _steps.Add(($"fe-{name}", () => _main.Ui.FrontEnd!.DebugShow(name), name == "create" ? 3.0 : name == "loading" ? 0.3 : 1.0));
+            }
+            return;
+        }
+        if (_mode == "hpbars")
+        {
+            HpBarCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "render-check")
+        {
+            _steps.Add(("render-plaza", () => _main.StartHostGame("capture", "HiepKhach", "con_lon", "thien_su"), 6.0));
+            _steps.Add(("render-taphoa", () =>
+            {
+                _main.World.UpdateStreamingAround(-324f, 370f);
+                _main.Wc3Cam.PanTo(-324f, 370f);
+            }, 2.0));
+            _steps.Add(("render-southgate", () =>
+            {
+                _main.World.UpdateStreamingAround(-334f, 396f);
+                _main.Wc3Cam.PanTo(-334f, 396f);
+            }, 2.0));
+            return;
+        }
+        _steps.Add(("02-hud", () => _main.StartHostGame("capture", "HiepKhach", "thieu_lam", "tuc_gia"), 7));
+        if (_mode == "baseline")
+        {
+            foreach (var (n, k) in new[] { ("03-char-B", Godot.Key.B), ("04-skills-K", Godot.Key.K), ("05-inventory-I", Godot.Key.I), ("06-progression-U", Godot.Key.U), ("07-map-M", Godot.Key.M) })
+            {
+                var key = k;
+                _steps.Add((n, () => Key(key), 0.6));
+                _steps.Add(("", () => Key(Godot.Key.Escape), 0.3));
+            }
+            _steps.Add(("08-npc", () => _main.Hud.OpenNpcDialog("npc_tiem_duoc"), 0.6));
+        }
+        else
+        {
+            CaptureSteps.AppendAfter(_steps, _main, Key);
+        }
+    }
+
+    private async System.Threading.Tasks.Task RunAsync()
+    {
+        foreach (var (name, setup, wait) in _steps)
+        {
+            setup();
+            await ToSignal(GetTree().CreateTimer(wait), SceneTreeTimer.SignalName.Timeout);
+            if (string.IsNullOrEmpty(name)) continue;
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            var img = GetViewport().GetTexture().GetImage();
+            string res = $"{img.GetWidth()}x{img.GetHeight()}";
+            string file = Path.Combine(_outDir, $"{res}_{name}.png");
+            img.SavePng(file);
+            GD.Print($"[UI_CAPTURE] {file}");
+        }
+        GD.Print("[UI_CAPTURE_DONE]");
+        GetTree().Quit(0);
+    }
+}
+
+/// <summary>Các bước chụp sau khi làm lại UI (mở bằng WindowManager mới). Bổ sung dần theo từng phase.</summary>
+public static class CaptureSteps
+{
+    public static void AppendAfter(List<(string name, Action setup, double wait)> steps, MainController main, Action<Key> press)
+    {
+        steps.Add(("03-hud-clean", () => { }, 0.5));
+        foreach (var (n, k) in new[] { ("04-inventory-I", Key.I), ("05-character-B", Key.B), ("06-skills-K", Key.K), ("09-map-M", Key.M), ("10-progression-U", Key.U), ("12-test-sect-F8", Key.F8) })
+        {
+            var key = k;
+            steps.Add((n, () => press(key), 1.2));
+            steps.Add(("", () => press(Key.Escape), 0.4));
+        }
+        steps.Add(("13-pause-esc", () => press(Key.Escape), 0.8));
+        steps.Add(("", () => { main.Ui.Windows.Close("pause"); main.Ui.Windows.Open("settings"); }, 0.8));
+        steps.Add(("14-settings", () => { }, 0.3));
+        steps.Add(("", () => press(Key.Escape), 0.4));
+        steps.Add(("", () => main.Ui.Windows.Open("keybinds"), 0.6));
+        steps.Add(("15-keybinds", () => { }, 0.3));
+        steps.Add(("", () => main.Ui.Windows.Close("keybinds"), 0.3));
+        steps.Add(("", () => { if (main.Ui.Windows.Open("dungeon_result") is DungeonResultWindow w) w.SetResult("Tàng Kiếm Sơn Trang", true, 912, 3, 50, 500); }, 0.6));
+        steps.Add(("16-dungeon-result", () => { }, 0.3));
+        steps.Add(("", () => main.Ui.Windows.Close("dungeon_result"), 0.3));
+        steps.Add(("", () => main.Hud.NewHud?.ShowTutorial(), 0.6));
+        steps.Add(("17-tutorial", () => { }, 0.3));
+        steps.Add(("", () => { UiSettings.TutorialDone = true; main.Hud.NewHud?.HideTutorial(); }, 0.1));
+        steps.Add(("", () => { var q = main.Content.Quests.Keys.First(); main.Net.DoUiAction("accept", q); }, 0.6));
+        steps.Add(("11-quests-J", () => press(Key.J), 1.0));
+        steps.Add(("", () => press(Key.Escape), 0.3));
+        steps.Add(("07-npc-shop", () => main.Hud.OpenNpcDialog("npc_tiem_duoc"), 1.0));
+        steps.Add(("", () => press(Key.Escape), 0.3));
+        steps.Add(("08-npc-quest", () => main.Hud.OpenNpcDialog(main.Content.Npcs.Values.First(n => n.QuestIds.Count > 0).Id), 1.0));
+    }
+}

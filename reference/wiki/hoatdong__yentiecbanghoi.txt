@@ -1,0 +1,23 @@
+URL: https://sites.google.com/view/vlktwiki/hoatdong/yentiecbanghoi
+
+role="main" tabindex="0">Yến Tiệc Bang Hội
+ĐẦU BẾP BANG HỘI
+Mỗi 17 phút 25 giây Đầu Bếp Bang Hội sẽ xuất hiện ở Nam Biện Kinh
+Người chơi có thể mang theo các vật phẩm: Bàn Tiệc + Bộ Nấu Bếp + Bộ Đồ Ăn để tiến hành thiết lập Yến Tiệc.
+Vật phẩm Yến Tiệc Bang Hội có thể bấm chuột phải để đưa vào rương dụng cụ tiệc bang hội trong hành trang
+Sau khi Yến Tiệc được mở mỗi 10 giây sẽ nhận được Kinh Nghiệm, Cống Hiến Bang và Chân Khí
+Trong quá trình diễn ra yến tiệc, người chơi có thể tiến hành dâng các món ăn lên bàn tiệc, mỗi món ăn chỉ có thể dâng 1 lần:  Lợn Cắp Nách, Bò Kobe, Dê Bảy Nở, Thịt Nguội và Minh Mạng Chi Tửu 
+Tướng ứng với số lượng món ăn dâng lên bàn tiệc sẽ nhận được Lệnh Bài Bang Hội khi kết thúc Yến Tiệc: 
+1 món ăn: 1 lệnh bài
+2 món ăn: 2 lệnh bài
+3 món ăn: 4 lệnh bài
+4 món ăn: 8 lệnh bài
+5 món ăn: 16 lệnh bài
+Lệnh Bài Bang Hội có thể dùng để mua các vật phẩm ở Đầu Bếp Bang Hội
+- Mật Tịch Đồng Hành Sơ Cấp: 10 lệnh bài
+- Mật Tịch Đồng Hành Cao Cấp: 40 lệnh bài
+- Tu Chân Yếu Quyết: 3 lệnh bài
+Thuộc tính "Tăng điểm kinh nghiệm nhận được khi tiêu diệt quái vật" có tác dụng với kinh nghiệm của Yến Tiệc Bang Hội
+
+IMAGES (1):
+https://sites.google.com/sitesv-images-rt/APXyLQdPmphnMLBhJHvkGK76RtaRWd2iTbg2iVx0nT1b-5VqdFd8jSJISrRZNAFrXAbkoJEHuBMmh4oiymWy5AGscknfi3EgsgvJDIzOua5vud-LtbmVpHi3yEgocbeF_1Gl16xLPwtWmhOl7g1akGeZX6Ek9Lv75tKSPv0fIWRBUX7UOQe540T58BBRQJDZhMwNFHxq1uXc0iaNPj_qx059ubrDpEDKnmhCE6ZABEaxC20=w1280

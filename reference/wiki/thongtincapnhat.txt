@@ -1,0 +1,420 @@
+URL: https://sites.google.com/view/vlktwiki/thongtincapnhat
+
+role="main" tabindex="0">
+Thông Tin Cập Nhật Phiên Bản
+Thông tin cập nhật phiên bản 2.3:
+Tính Năng Mới:
+- Chuyển sinh tối đa 12
+- Cập nhật Đá Quý cấp 8
+- Cập nhật tính năng Hóa Cảnh
+- Cập nhật chuỗi nhiệm vụ Hiệp Khách Hành
+- Chuỗi sự kiện mùa hè 2025
+- Cập nhật tính năng Thánh Hỏa Đàn
+- Thêm độ khó thứ 4 [Tông Sư] (Chỉ thích hợp chơi đồng đội)
+- Hiển thị chỉ đường tại xa phu
+Điều Chỉnh Tính Năng Và Giao Diện:
+- Thời gian cơ bản thu thập nguyên liệu kỹ năng sống giảm 1.5 giây
+- Thu thập nguyên liệu kỹ năng sống nhận được ngẫu nhiên 1 - 3
+- Bảo lưu tiềm năng khi save
+- Tẩy tiềm năng và phân bổ lại tại Võ Sư Biện Kinh
+- Tự động kích hoạt AutoSave ở đầu trận (có thể tắt bằng lệnh -autosave-off)
+- Tăng tốc độ save game
+- Thêm nút về bổn môn ở xa phu
+- Bỏ thao tác bang hội tại Sứ Giả Bang Hội
+- Điều chỉnh thuộc tính mật tịch Tứ Linh Chiến Ý, Tứ Linh Vô Song
+- Khi mật tịch Siêu Cấp đạt cấp 10 sẽ mở thêm 1 dòng thuộc tính
+- Điều chỉnh các mốc danh hiệu lực chiến
+- Điều chỉnh thuộc tính một số Đá Quý
+- Thêm nút di chuyển đá quý từ trang bị này sang trang bị khác
+- Điều chỉnh tối ưu các loại giao diện
+- Cập nhật thêm hiển thị cho giao diện
+- Khi nâng cấp mật tịch bằng Nhân Sâm Quả thất bại sẽ cộng dồn tăng thêm 3% tỉ lệ nâng cấp lần sau cho đến khi thành công
+- Nguyên liệu chế tạo giới hạn 999 cái
+- Thêm hiệu ứng hiển thị lên Boss
+- Hiển thị tên và % sinh lực của Boss sau khi gây sát thương lên Boss. Tự động tắt sau 3 phút nếu Boss không chịu sát thương (Có thể tắt bằng lệnh -tathienthitenboss)
+- Khi đánh bại Võ Lâm Cao Thủ cùng môn phái chắc chắn rơi ra Trấn Phái Bảo Điển của hệ phái
+- Thay đổi giao diện khảm đá quý 
+- Thay đổi giao diện cường hóa 
+- Thay đổi giao diện hành trang 
+- Thay đổi giao diện NPC 
+- Thay đổi giao diện nhân vật
+- Thay đổi giao diện học kỹ năng
+- Thay đổi giao diện kỹ năng sống
+- Hiển thị vị trí nguyên liệu trên bản đồ nhỏ khi bấm vào nguyên liệu chế tạo trong giao diện kỹ năng sống
+- Thay đổi giao diện mật tịch
+- Thay đổi giao diện nhiệm vụ
+- Thay đổi giao diện màn hình chính
+- Thay đổi giao diện thời gian hoạt động
+- Thay đổi giao diện chọn nhân vật
+- Thêm nút Đăng Nhập sau khi Load Save, tự động nhập mật khẩu Save
+- Nhân vật sau khi Load sẽ xuất hiện ở bản đồ môn phái
+- Thay đổi giao diện Bán Trang Bị tại Tạp Hóa và tăng lên 18 ô
+- Thay đổi giao diện đồng hành, phím tắt đổi thành F8
+- Đồng hành được thu hồi ngay trong giao diện, không cần tới NPC
+- Tư chất đồng hành ảnh hưởng nhiều hơn đến thuộc tính tăng thêm cho nhân vật
+- Tư chất tối đa của đồng hành tăng lên 120
+- Hiển thị một số loại điểm đặc biệt trong cửa hàng
+- Khi đổi Quân Công Bài tại Mộc Quế Anh nhận được 1 điểm quân công, có thể dùng điểm quân công để đổi Tướng Quân Lệnh, Nguyên Soái Ấn
+- Khi đổi tài nguyên quân dụng sẽ nhận được quân công
+- Điều chỉnh Khinh Công
+- Cập nhật danh hiệu mới
+- Tối ưu hóa hệ thống nền tảng
+- Thêm Cọc Gỗ ở Nam Biện Kinh
+- Thêm nút Lưu Điểm Hồi Sinh - Hồi Thành tại Thủ Khố
+- Giới hạn cấp độ cường hóa tối đa theo phẩm chất trang bị
+- Giảm lực tấn công của nhân vật
+- Giảm lực tấn công của Creep và Boss
+- Tăng lượng sinh lực hồi phục từ Dược Phẩm
+- Thêm mã lệnh “-khongroitrangbilam” để kích hoạt Creep không rơi trang bị màu xanh lam
+- Nhâm mạch - Phong Trì tăng 20 tốc độ di chuyển mỗi cấp
+Trang Bị:
+- Điều chỉnh thuộc tính trang bị Hoàng Kim Môn Phái
+- Điều chỉnh chỉ số sát thương bạo kích của trang bị
+- Trang bị cường hóa tối đa +15
+- Tách cường hóa trang bị trả lại 100% Thiên Thạch (+30%)
+- Tách cường hóa trang bị trả lại 70% ngân lượng (+20%)
+- Trang bị Kim Xà không yêu cầu lực chiến
+- Điều chỉnh thuộc tính trang bị Kim Xà
+- Cập nhật trang bị Kim Xà 9
+- Cường hóa trang bị Kim Xà
+- Thay đổi thuộc tính nón Diệu Dương, Cửu Châu, Thông Thiên: tốc độ tấn công > chính xác
+- Thay đổi thuộc tính nhẫn Đông Phương Long Châu, Thiên Địa, Vô Cực: tốc độ tấn công > chính xác
+- Trang bị Huyết Sát (cs10) nâng cấp từ Thông Thiên
+- Vũ khí Trấn Phái (cs10) nâng cấp từ vũ khí Hoàng Kim Môn Phái
+- Nâng cấp trang sức Thái Hư > Cửu Thiên > Huyền Hoàng (cs4) > Hạo Nguyệt (cs7)
+- Trang bị Bạch Kim Viêm Đế (cs5) nâng cấp từ Thiên Chi Tàng Kiếm
+- Trang bị Vô Song Chiến Thần (cs12)
+- Giảm điểm tích lũy tàng kiếm yêu cầu nâng cấp trang bị Thiên Chi Tàng Kiếm còn 40000
+- Trang bị Long Đằng, Phụng Vũ, Lôi Hổ Tướng/Soái, Thanh Long Tướng/Soái có thể hạ xuống cấp độ thấp hơn tại Thợ Rèn (giao diện cường hóa)
+- Thêm thuộc tính điểm may mắn trên một số loại trang bị, gia tăng tỉ lệ rơi vật phẩm thu thập từ quái vật trên bản đồ luyện công
+- Thêm thuộc tính nón Bào Đường (Dã Tẩu) tăng may mắn
+- Nhẫn Cát Tinh Cao Chiếu (tăng may mắn) tỉ lệ rơi từ quái vật Tinh Anh
+- Thêm thuộc tính Thái Hư Huyền Bội, Cửu Thiên Huyền Bội tăng may mắn
+Vật Phẩm:
+- Túi dụng cụ tổ chức yến tiệc bang hội, có thể sử dụng để đưa các loại dụng cụ vào túi
+- Tăng giá bán Thiên Phật Châu và Phá Ma Chú
+- Ngân phiếu bang hội tự động chuyển đổi thành ngân quỹ bang
+- Lệnh bài cống hiến bang tự động chuyển đổi thành điểm cống hiến bang
+- Thêm vật phẩm Hồi Thành Phù (sau 10s về thành) bán tại Tạp Hóa
+- Ma Đao Thạch đổi tên thành Thiên Mệnh Đan, bảo lưu khi Save
+- Tối ưu hiển thị Icon vật phẩm
+- Thay đổi một số Icon vật phẩm
+- Tăng tỉ lệ rơi Uẩn Linh
+- Điều chỉnh tăng thời gian hiệu quả của dược phẩm bổ trợ Bách Chuyển Đan, Ngưng Bích Đan, Hội Thần Đan, Ngũ Độc Tán, Xích Hồn Đan, Cừ Hoàng Đan, Thần Hành Tán, Địch Hồn Đan lên 5 phút
+- Tăng thời gian hiệu quả của Bánh Bột Vàng, Minh Nguyệt Dạ, Tây Bắc Vọng lên 2 phút
+- Tăng tỉ lệ rơi vật phẩm thu thập từ quái vật
+- Điểu chỉnh vị trí vật phẩm nâng cấp trang bị Kim Xà
+- Tàng Kiếm Mật Tín, Tử Quang Mật Tín chuyển thành dạng kích hoạt khi mua
+Thao Tác:
+- Giảm thời gian giãn cách thao tác
+- Bỏ các nút thao tác trong hành trang
+- Chuột phải dùng vật phẩm và trang bị
+- Chuột trái di chuyển vật phẩm và trang bị
+- Chuột trái vào Dược Phẩm trong hành trang sẽ tự động cài đặt
+- Ctrl + Chuột trái vứt vật phẩm và trang bị
+- Shift + Chuột phải sử dụng vật phẩm x10
+- Điều chỉnh tối ưu thao tác với giao diện
+- Điều chỉnh tối ưu thao tác với NPC
+- Tự động cộng dồn số lượng vật phẩm khi đưa vào thủ khố
+- Giảm giãn cách chuyển đổi mật tịch giang hồ
+- Sử dụng phím tắt ~ để mở nhanh giao diện Mật Tịch Giang Hồ
+- Trong giao diện mật tịch có thể bấm chuột phải vào mật tịch và gán phím số 1 - 9 để cài đặt phím tắt chuyển đổi nhanh mật tịch
+- Giữ nút Ctrl và bấm tăng tiềm năng trong giao diện nhân vật có thể tăng 100 điểm
+- Ctrl bấm vào các vật phẩm tiêu hao trong cửa hàng sẽ mua số lượng x10
+- Để hiển thị thông tin nhân vật cần chỉ chuột vào Avatar nhân vật ngay bên trái thanh kỹ năng
+- Không phải đặt lại trang bị trong giao diện cường hóa 1-4, 6-7, 8-15
+Hoạt Động:
+- Cập nhật hoạt động Thánh Chiến Quang Minh Đỉnh với 12 Boss Thủ Lĩnh
+- Hiển thị khu vực xuất hiện rương tài nguyên 
+- Bỏ tính năng đổi Triệu Yêu Phù bằng tài nguyên 
+- Triệu Yêu Phù tỉ lệ rơi từ Thái Hư Huyễn Cảnh có thể triệu hồi trực tiếp Boss
+- Cập nhật Boss Bạch Hổ (cs6) và Cùng Kỳ (cs10) được triệu hồi từ Triệu Yêu Phù
+- Rương tài nguyên nhận được ngẫu nhiên 1-2 nguyên liệu chế tạo trong 3 cấp cao nhất và độ thành thục theo cấp nguyên liệu
+- Cập nhật Boss Hoàng Kim Nhậm Ngã Hành (cs10)
+- Cập nhật Boss Hoàng Kim Phù Tà (cs11)
+- Cập nhật Boss Xi Vưu (cs12) sau khi tiêu diệt La Thiên Quỷ Tổ ở Quỷ Môn Hồi Lang
+- Cập nhật Boss Hạo Hãn Kiếm Tôn ở Tàng Kiếm Sơn Trang (cs10)
+- Cập nhật Boss Võ Lâm Cao Thủ Minh Giáo
+- Tăng kinh nghiệm nhận được từ Yến Tiệc Bang Hội, kinh nghiệm tăng theo số món ăn
+Nhiệm Vụ:
+- Nhiệm vụ tân thủ khi gặp Chủ Dược Điếm cho 50 Kim Sáng Dược và Tiểu Hoàn Đơn
+- Tăng số lượng nhiệm vụ sư môn có thể tiếp nhận mỗi trận lên 30
+- Nhiệm vụ sư môn yêu cầu tiêu diệt quái vật sẽ bảo lưu số lượng đã tiêu diệt khi Save
+- Có thể bấm vào nhiệm vụ để hiển thị theo dõi nhiệm vụ trên màn hình chính
+- Điều chỉnh mô tả các nhiệm vụ
+- Thêm nhiệm vụ Dã Tẩu mới, thêm mô tả chi tiết nhiệm vụ, giảm số lượng vật phẩm yêu cầu từ bước 21- 30
+- Tăng kinh nghiệm nhận từ nhiệm vụ Hoàng Kim
+Tính năng VIP:
+- Auto nhặt vật phẩm trực tiếp rơi vào hành trang
+- Thêm phím tắt hồi thành phù
+- Auto trồng cây tứ linh chỉ cần bật 1 lần trong trận
+- Điều chỉnh giao diện Kỳ Trân Các
+- Khi sử dụng các vật phẩm VIP như Thần Nông Đơn, Cuốc Thần Nông sẽ tăng tỉ lệ +1 nguyên liệu chế tạo kỹ năng sống nhận được
+- Cuốc Thần Nông tăng 20% tỉ lệ thu thập
+- Tối ưu thao tác nhập mật khẩu
+- VIP 5 giảm thời gian thu thập nguyên liệu chế tạo 12%
+- Có thể gắn tối đa 4 ngoại trang lên nhân vật
+- Rương Thiên Thạch Tinh Thạch có thể mua tối đa 2 lần
+- VIP 8 nhận 1 Ngọn Lửa Ngũ Sắc ngẫu nhiên ở mốc hoạt bát 600
+- Sư Môn Lệnh Thư chuyển thành dạng điểm
+- Thiên Đao Tửu khi mua sẽ tăng thưởng trực tiếp cho Yến Tiệc Đang Hội đang mở, không tồn tại dạng vật phẩm
+Hệ phái:
+- Điều chỉnh hiển thị tên kỹ năng phụ của các phái
+- Tối ưu thao tác kỹ năng các môn phái
+- Mô tả thuộc tính chi tiết từng phái trên nút tăng tiềm năng
+- Ra mắt môn phái mới Minh Giáo với 2 hệ phái Minh Giáo Trận Binh và Minh Giáo Thánh Chiến
+Thiếu Lâm Võ Tông
+- Yếu quyết Đại Tu Di Chưởng có tỉ lệ 10 - 50% bạo kích tuyệt đối (bỏ qua kháng bạo kích kẻ địch)
+- Tăng sát thương Đại Tu Di Chưởng (+21%)
+- Giãn cách thi triển Đại Tu Di Chưởng giảm còn 0.5s
+- Đốc mạch tăng sát thương Đại Tu Di Chưởng 10% mỗi cấp (+2%)
+- Giãn cách Trấn Phái giảm còn 90 giây
+Thiếu Lâm Thiền Tông
+- Giảm sát thương cơ bản Đà Lôi Phá (-11%)
+- Phá Ma Chú giảm 20% tốc độ di chuyển kẻ địch
+- Phá Ma Chú cần 10 vật phẩm khi tác động đến kẻ địch cấp Thủ Lĩnh
+- Yếu quyết cao cấp La Lôi Quyết tăng tỉ lệ phát động chiêu thức phụ
+- Giảm sát thương cơ bản Đại Lực Kim Cang Chỉ (-23%)
+- Đốc mạch Đại Lực Kim Cang Chỉ gây sát thương lần 2: 20% mỗi cấp
+Thiếu Lâm Tục Gia
+- Nhâm Mạch tăng sát thương của Vô Thường Côn Pháp 15% mỗi cấp
+- Giãn cách Trấn Phái tăng lên 180 giây
+Dương Môn Thương Kỵ
+- Tăng sát thương thức thứ 2 của Thiên Hoành Thương (+66%)
+- Sát thương của Thiên Hoành Thương bỏ qua né tránh kẻ địch
+- Tăng sát thương thức thứ 2 của Bích Nguyệt Phi Tinh Thương (+50%)
+- Giãn cách Trấn Phái giảm còn 90 giây
+Dương Môn Cung Kỵ
+- Đốc mạch: Lưu Quang Tuyệt Ảnh Tiễn bắn trúng kẻ địch chuyển hóa sát thương thành sinh lực hồi phục cho bản thân 12% mỗi cấp
+- Tăng tốc độ bắn tên và tốc độ bay của mũi tên Liên Xạ Thuật
+- Chính Khí Tiễn khi trúng kẻ địch sẽ phát động kỹ năng trong phạm vi một khoảng thời gian, khiến mục tiêu đi qua bị trúng đòn. Giãn cách giảm còn 8 giây
+- Giãn cách Hồi Long Tiễn giảm còn 5 giây
+- Tăng sát thương Kỳ Môn Thuẫn (+66%), tăng phạm vi trên mỗi mũi tên
+- Tăng độc sát Xuyên Vân Lạc Hồng Tiễn (+50%)
+- Giãn cách Trấn Phái giảm còn 90 giây
+Nga My Phật Gia
+- Giãn cách Thanh Âm Phạn Xướng giảm còn 6s
+- Mỗi điểm gân cốt tăng thêm 10 sinh lực tối đa
+- Mỗi điểm thân pháp tăng thêm 1 công kích nội công
+- Tăng sát thương Đại Bi Chú lên kẻ địch (+30%)
+- Như Ý Kim Đỉnh Công: tăng sát thương (+25%) và độc sát (+40%)
+Nga My Tục Gia
+- Giãn cách Tùy Ý Khúc giảm còn 2 giây
+- Tăng phạm vi sát thương mỗi đạo cầm khí Tùy Ý Khúc
+- Tăng sát thương Bích Hải Tuyệt Âm Công (+25%). Mật tịch cao cấp giảm giãn cách 3 giây
+- Đốc mạch: Phúc Thủy Tâm Pháp tăng sát thương của toàn bộ cầm khúc 6% mỗi cấp
+- Yếu quyết cao cấp Khúc Nghệ Tinh Thông tăng công kích nội công
+- Yếu quyết cao cấp Mê Tâm Phiêu Hương Khúc tăng nhiều sát thương hơn (+20%)
+- Giãn cách Trấn Phái giảm còn 90 giây
+Võ Đang Đạo Gia
+- Thay đổi kỹ năng mật tịch Huyễn Ảnh Mê Tông thành gây sát thương tại vị trí chỉ định 5 lần (không lướt tới vị trí), chiêu thức phụ tăng tốc độ di chuyển và xuất chiêu
+- Thay đổi thuộc tính mật tịch cao cấp Huyễn Ảnh Mê Tông
+- Giãn cách Trấn Phái giảm còn 90 giây
+Võ Đang Tục Gia
+- Thiếu Âm Quyết tăng giới hạn sát thương khi bỏ qua phòng ngự kẻ địch
+- Nhâm Mạch: Thế Vân Tung tăng né tránh mỗi khi chịu sát thương
+- Yếu quyết Bút Pháp Quyết: tăng sát thương bạo kích
+- Thay đổi chiêu thức phụ của Càn Khôn Quyết, khiến bản thân miễn nhiễm sát thương trong 3s
+ - Yếu quyết cao cấp Càn Khôn Quyết: tăng tỉ lệ phát động chiêu thức phụ (tối đa 100%)
+- Yếu quyết Thượng Thanh Công Quyết: chuyển hóa sát thương thành sinh lực
+- Đốc mạch: thời gian hiệu quả giảm tỉ lệ phòng ngự của Thượng Thanh Vô Cực Công tăng lên 5s
+- Giãn cách Thượng Thanh Vô Cực Công tăng lên 7 giây
+- Mật tịch cao cấp Quân Tử Tiệt Phong Quyết: chuyển hóa điểm thân pháp thành công kích ngoại công 10% - 60%
+- Tăng sát thương Thất Tinh Quyết (+25%)
+- Tăng sát thương Thái Ất Tiêu Diêu Công (+25%)
+- Giãn cách Trấn Phái tăng lên 180 giây, hiệu quả duy trì tăng lên 20 giây
+Đường Môn Ám Khí
+- Tăng số lượng Ám Khí tạo ra mỗi 20 giây
+- Sức mạnh không còn tăng chính xác
+- Mỗi điểm thân pháp tăng 2 công kích ngoại
+- Mỗi điểm sức mạnh tăng 1 công kích ngoại
+- Tăng phòng ngự bỏ qua của yếu quyết cao cấp Bạo Vũ Lê Hoa, tăng giới hạn sát thương bỏ qua phòng ngự
+- Chiêu thức phụ Bạo Vũ Lê Hoa tăng thêm 10% sát thương
+- Yếu quyết Mãn Thiên Hoa Vũ và Bạo Vũ Lê Hoa tăng sát thương tối đa lên 50%
+- Thêm phím tắt S cho Phá Quan Thuật
+Cái Bang Tịnh Y
+- Tăng sát thương Bá Vương Quyền (+35%)
+- Yếu quyết Bá Vương Quyền tăng tỉ lệ chí mạng chiêu thức (20% -> 25%)
+- Tăng sát thương của Thông Tí Quyền (+10%)
+- Lục Hợp Quyền Pháp yếu quyết chuyển hóa sát thương thành sinh lực bản thân
+- Chiêu thức phụ Túy Điệp tăng thêm sát thương ngoại công (+15%)
+- Đốc Mạch: Thiên Cân Hạp khiến bản thân khi sinh lực dưới 50% hóa giải sát thương nhận vào 9% mỗi cấp
+- Thời gian hiệu quả Trấn Phái duy trì 30 giây
+Cái Bang Ô Y
+- Tăng sát thương Đả Cẩu Bổng Pháp (+30%)
+- Tăng giãn cách Đả Cẩu Bổng Pháp lên 7s
+ - Nhâm mạch: Thiên Cân Hạp tăng sinh lực tối đa 6000 mỗi cấp
+- Giãn cách Trấn Phái giảm còn 90 giây
+Ngũ Độc Tà Hiệp
+- Giãn cách Vạn Độc Đoạt Mệnh Đao giảm còn 2s
+- Giãn cách Thi Độc Thuật giảm còn 4s
+- Tăng độc sát của Thi Độc Thuật (+35%)
+- Tăng độc sát của Tà Độc Công (+37%)
+- Giãn cách Âm Tà Hấp Hồn Khí giảm còn 15s
+- Tăng tốc độ tấn công cương thi Thương Thần Doanh Thiên, Tiêu Thiên Hựu, Phi Thường Đạo Nhân
+- Tăng sát thương nội ngoại công của cương thi Kiếm Vương, Bắc Lục Lâm Minh Chủ, Hỏa Kỳ Lân, Ngô Việt Lão Tổ, Lãnh Hương Lăng, Huyền Giác, Thương Thần Doanh Thiên, Phi Thường Đạo Nhân, Tiêu Thiên Hựu (+37%)
+- Cương thi Lãnh Hương Lăng công kích hệ âm
+- Thôi Thi Tà Khí tăng 1% sát thương mỗi 65 thân pháp
+- Hiển thị trị Tà Linh ở màn hình chính [18-5]
+Ngũ Độc Cổ Sư
+- Tăng độc sát Vạn Cổ Thực Thiên (+50%)
+- Tăng độc sát Phong Cổ (+26%)
+- Tăng tốc độ bay của Phong Cổ
+- Tàm Cổ gây độc sát lên mục tiêu mỗi 2 giây
+- Giao diện Nuôi Cổ tăng thêm 2 ô
+- Sử dụng phím tắt F3 để bật/tắt giao diện nuôi cổ
+Côn Lôn Thiên Sư
+Thúy Yên Vũ Tiên
+Thúy Yên Linh Nữ
+- Giảm sát thương Ngọc Long Xuyên Nguyệt Quyết (-30%)
+- Chiêu thức phụ Ngọc Long Xuyên Nguyệt  Quyết chỉ tăng 50% sát thương
+- Giãn cách Ngọc Long Xuyên Nguyệt Quyết tăng lên 5s
+- Giãn cách Trấn Phái tăng lên 180 giây
+🔷Thông tin cập nhật phiên bản 2.31:
+- Fix mô tả căn cốt đồng hành ngược giữa gân cốt và thân pháp
+- Thêm bảng cài đặt tối ưu hệ thống, sử dụng lệnh "-bangcaidat" để mở
+- Fix lỗi mật tịch Thiếu Lâm Trượng
+- Fix lỗi trạng thái đẩy lùi
+- Chỉnh sửa các mô tả sai
+- Tối ưu hóa hệ thống
+- Fix một số lỗi nhỏ khác
+- Mở giới hạn Chuyển Sinh 3 (Lưu Ý: Thái Dịch Phổ Cs4 không rơi trong phiên bản này)
+🔷Thông tin cập nhật phiên bản 2.32:
+- Fix lỗi không thay đổi trang bị được
+- Thêm phím tắt F6 cho bảng cài đặt
+🔷Thông tin cập nhật phiên bản 2.33:
+- Tăng giới hạn số lần save lên 40/trận
+- Fix lỗi không thể thao tác trang bị được chế tạo sau khi mặc vào người
+- Fix một số mô tả sai
+- Giảm hiệu ứng tiêu hao sinh lực Huyền Thủy Trận (Minh Giáo Trận Binh) còn x80 tổng chỉ số
+- Có thể nhận thưởng hoạt bát từ xa khi đạt đủ điểm không cần tới NPC
+- Fix lỗi yếu quyết Đoạn Thủy Tâm Pháp của Nga My Tục Gia
+- Điều chỉnh thuộc tính nón Sư Môn Trung Cấp và Sơ Cấp của Nga My Tục Gia
+- Fix lỗi nhận được sai loại Đá Quý khi mua ở Thánh Hỏa Đàn
+- Fix một số lỗi nhỏ khác
+- Mở giới hạn Chuyển Sinh 6 (Lưu Ý: Thái Dịch Phổ chuyển sinh 4 không rơi trong phiên bản 2.32)
+🔷Thông tin cập nhật phiên bản 2.34
+- Fix lỗi bị dính hiển thị Rương Hoạt Bát khi chơi Online
+- Fix lỗi không thể click chuột phải liên tiếp vào vật phẩm trong hành trang
+(Có thể dùng Shift + Chuột Phải để dùng X10)
+- Khi trọng thương trong Mật Thất Sư Môn sẽ hồi sinh ở đầu cổng vào
+- Xóa bỏ trạng thái đẩy lùi Ngọc Nữ Kiếm Pháp (Nga My Kiếm)
+- Fix lỗi Bách Mạch Trung Khu không cần tăng mạch Bách Hội trước đó
+- Fix lỗi miễn nhiễm trạng thái của kỹ năng Dương Môn Cung Kỵ không hoạt động
+- Fix một số mô tả sai
+- Mở giới hạn chuyển sinh 8 (Lưu Ý: Thái Dịch Phổ chuyển sinh 7 không rơi trong phiên bản 2.33)
+🔷Thông tin cập nhật phiên bản 2.35
+- Fix thời gian vũ đạo Thu Nguyệt Phú của Thúy Yên Vũ tiên
+- Fix lỗi nhiệm vụ Hiệp Khách Hành Yến Tiệc Long Môn và Quang Minh Đỉnh
+- Fix các mô tả sai
+- Mở giới hạn Chuyển Sinh 10 (Lưu Ý: Thái Dịch Phổ chuyển sinh 9 không rơi trong phiên bản 2.34)
+- Fix lỗi hiển thị nguyên liệu kỹ năng sống nhận được khi mở Rương Tài Nguyên
+- Fix hiển thị Rương Hoạt Bát khi nhận thưởng bằng số quái vật tiêu diệt
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.36
+- Fix thời gian mở Yến Tiệc Long Môn
+- Fix thời gian rương tài nguyên tồn tại
+- Fix một số mô tả sai
+- Điều chỉnh thuộc tính mật tịch Đường Môn
+- Điều chỉnh thuộc tính một số loại vũ khí của Đường Môn
+- Mở giới hạn Chuyển Sinh 12 (Lưu Ý: Thái Dịch Phổ chuyển sinh 11 không rơi trong phiên bản 2.35)
+- Chỉ sử dụng vật phẩm trong Túi Dụng Cụ Bang Hội khi mở tiệc
+- Fix lỗi hiển thị nâng cấp trang bị Kim Xà 9
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.38
+- Yếu quyết Kỳ Môn Độn Quyết (Dương Gia Cung) tỉ lệ bỏ qua tất cả trạng thái
+- Nhâm Mạch - Bách Li (Dương Gia Cung) điều chỉnh thuộc tính: Huyễn Thần Quyết tăng 10% tỉ lệ bạo kích tối đa và chuyển hóa điểm thân pháp thành sát thương ngoại công trong thời gian hiệu quả
+- Cây Tứ Linh miễn nhiễm sát thương
+- Xóa vật phẩm trong phụ bản Thái Hư khi bắt đầu khiêu chiến
+- Auto nhặt vật phẩm (Tính năng VIP) có thể nhặt vật phẩm nhiệm vụ
+- Thêm tính năng của Tạp Hóa cho NPC Trần Lập Hoành (Đại Lý) và Diệp Lão (Phượng Tường)
+- Điều chỉnh kỹ năng Vạn Cổ Thực Thiên (Ngũ Độc Cổ Sư) thi triển tại vị trí chuột (tối đa 400 cự li)
+- Tăng lượng bạc Bảo Rương Tàng Kiếm theo cấp phụ bản
+- Tăng x2 lượng bạc nhận được khi sử dụng Mảnh Long Châu (Lương Sơn Bạc)
+- Fix một số mô tả sai
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.39
+- Sau khi chuyển sinh 10 không rơi Thái Dịch Phổ chuyển sinh 9
+- Thay đổi thuộc tính yếu quyết Vô Ngã Tâm Pháp (Võ Đang Kiếm): tỉ lệ bỏ qua trạng thái làm chậm, hỗn loạn
+- Điều chỉnh vị trí về hồi thành của Ngũ Độc
+- Điều chỉnh Auto kỹ năng Ngũ Độc Tà Hiệp: Thi Độc Thuật dùng trước Vạn Độc Đoạt Mệnh Đao
+- Tăng phạm vi của Tà Độc Công (Ngũ Độc Tà Hiệp). Tà Độc Công tác động tối đa 10 mục tiêu
+- Dẫn Hồn Chú chỉ định Cương Thi di chuyển tới vị trí không quá cự li 800
+- Âm Tà Hấp Hồn Khí (Ngũ Độc Tà Hiệp) duy trì trạng thái ngồi thiền tối đa 5 phút
+- Yếu quyết Tà Độc Quyết (Ngũ Độc Tà Hiệp): Cương Thi có tỉ lệ bỏ qua trạng thái hỗn loạn, đẩy lùi, phong bế 20% x cấp yếu quyết
+- Tăng hiệu quả giảm thời gian trạng thái của Thi Liệt Ma Công (Ngũ Độc Tà Hiệp)
+- Đại Bi Chú của Nga My Kiếm chỉ tiêu hao Xá Lợi Kim Đơn khi hồi sinh đồng đội
+- Lỗi Đại Tu Di Chưởng (Thiếu Lâm Quyền)
+- Lỗi quang minh đỉnh không nhận được ngân lượng
+- Tăng phạm vi tham chiến của quái vật Thái Hư
+- Nữ Oa Tinh Thạch vẫn rơi ở phụ bản Thạch Cổ Thư Viện cấp cao
+- Điều chỉnh vị trí xuất hiện Rương Tài Nguyên, bỏ 3 vị trí Tây Song Bản Nạp Bắc và Nam, Miêu Lĩnh
+- Quái vật (không phải thủ lĩnh) trong các phụ bản cấp thấp sẽ có nội phòng ngang với ngoại phòng
+- Điều chỉnh cơ chế kỹ năng Boss tăng tỉ lệ ưu tiên tấn công mục tiêu đứng gần nhất
+- Điều chỉnh ấn chuyển sinh Phụng Tử: tăng tỉ lệ xuất chiêu thêm 5%
+- Điều chỉnh ấn chuyển sinh Hổ Tử: tăng tỉ lệ vô cụ mỗi cấp chuyển sinh
+- Điều chỉnh ấn chuyển sinh Long Tử: tăng thêm sát thương nội ngoại công
+- Chỉnh sửa một số mô tả sai
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.391
+- Tăng thêm kinh nghiệm nhận được khi dâng món ăn lên Yến Tiệc Bang Hội
+- Điểm may mắn tăng tỉ lệ rơi trang bị xanh từ quái vật ở các khu vực luyện công (không tăng trong phụ bản)
+- Tăng thời gian tồn tại của Cây Tứ Linh
+- Tăng giới hạn cơ bản số lần di chuyển ở Thần Hành Thái Bảo lên 40
+- Chỉnh sửa một số mô tả sai
+- Fix lỗi Mộng Xà (Thúy Yên Vũ Tiên) không gây trạng thái Tê Liệt, tỉ lệ tê liệt giảm còn 30%
+- << Thử Nghiệm >> Tính năng Trang Bị Dự Phòng
+- Phím tắt Hồi Thành (VIP) không hoạt động khi mở giao diện mật tịch giang hồ
+- Giảm giãn cách Thôi Thi Tà Chú (Ngũ Độc Tà Hiệp) còn 10s, hiệu quả hồi phục yếu quyết tăng 5%, yếu quyết cao cấp mỗi 2s hồi phục 2% - 6% sinh lực cương thi
+- Auto sử dụng kỹ năng (VIP) tự động sử dụng Thôi Thi Tà Chú để hồi phục cho cương thi khi sinh lực thấp hơn 80%
+- Tối ưu thao tác đặt bẫy của Đường Môn Ám Khí
+- Rút ngắn thời gian tạo bẫy và ám khí của Đường Môn còn 15 giây, tăng số lượng ám khí tạo ra mỗi chu kỳ +5
+- Giảm giá bán Ám Khí của Đường Môn
+- Nhâm Mạch - Bách Li của Đường Môn Ám Khí tăng % độc sát gây ra
+- Yếu quyết cao cấp Bạo Vũ Lê Hoa Châm phòng ngự bỏ qua tăng lên 75% (+25%)
+- Yếu quyết cao cấp Mãn Thiên Hoa Vũ, tỉ lệ phát động chiêu thức phụ tối đa 100%
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.392
+- Tăng điểm cống hiến sư môn nhận được từ phụ bản Thư Viện Thạch Cổ
+- Có thể tiêu hao vàng để chọn đổi trực tiếp Da Sư Tinh, Hắc Ô Tinh Thạch, Thiết Tuyến Tinh Mộc bằng Quẻ Ly
+- Tăng phạm vi tham chiến của quái Sát Thủ Đường
+- Fix lỗi thời gian Buff Hạ Vũ Tiên Tử
+- Fix lỗi yếu quyết Thiên Âm Trấn Hồn Khúc của Nga My Đàn không kéo mục tiêu tới gần
+- Fix lỗi bảo lưu Hắc Diệu Thạch cấp 7 8 
+- Chỉnh sửa một số mô tả
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.393
+- Chỉnh sửa một số mô tả 
+- Fix lỗi chiêu thức phụ của Hồi Long Tiễn (Dương Gia Cung)
+- Nga My Đàn tự động ngắt hành động khi kết thúc cầm khúc
+- Điều chỉnh bảng thuộc tính khi chỉ chuột vào ảnh đại diện nhân vật
+- Tăng lực tấn công cơ bản của Ngọc Nữ Kiếm Pháp (Nga My Kiếm)
+- Tăng hiệu quả của kỹ năng Phật Âm Chiến Ý (Nga My Kiếm)
+- Yếu quyết cao cấp Phật Âm Chiến Ý (Nga My Kiếm) tăng hiệu quả khuếch đại sát thương gây ra (bao gồm độc sát)
+- Nga My Phật Ý (Nga My Kiếm) tăng thêm điểm gân cốt
+- Độ Nguyên Quyết (Nga My Kiếm) tăng thêm điểm nội công
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.394
+- Giảm thời gian về thành của Hồi Thành Phù còn 8 giây
+- Tăng điểm tích lũy Tàng Kiếm mua từ Hiệp Nghĩa Chi Chứng lên 9000
+- Tăng điểm tích lũy Tử Quang Các mua từ Hiệp Nghĩa Chi Chứng lên 15000
+- Tăng điểm sư môn mua từ Hiệp Nghĩa Chi Chứng lên 6000
+- Tăng điểm công trạng mua từ Hiệp Nghĩa Chi Chứng lên 9000
+- Chỉnh sửa một số mô tả
+- Tối ưu hóa hệ thống
+🔷Thông tin cập nhật phiên bản 2.395
+- Chỉnh sửa một số mô tả
+- Nông tang phổ nhận được ngẫu nhiên vàng hoặc chân khí khi cống hiến bang tối đa
+- Bấm Shift và chuột trái khi thao tác với Khí Hải (Kinh Mạch) sẽ tăng mỗi lần 100000 chân khí
+- Điều chỉnh thao tác NPC Sứ Giả Tàng Kiếm bên trong Tàng Kiếm Sơn Trang
+- Giảm giá bán Bồng Lai Lộ Thủy bằng điểm Hiệp Nghĩa Chi Chứng
+- Tăng thời gian hiệu quả của Minh Nguyệt Dạ, Bánh Bột Vàng, Tây Bắc Vọng lên 5 phút
+- Fix một số lỗi nhỏ khác
+🔷Thông tin cập nhật phiên bản 2.396
+- Fix lỗi ô thứ 6 kỹ năng đồng hành
+- Không thể lập tức dùng Bôn Lang Thương ngay sau khi thi triển Xảo Chiến Quyết (thời gian chờ 0.15s)
+- Fix lỗi Võ Đang Bút thỉnh thoảng bị âm né tránh
+- Fix một số lỗi nhỏ khác
+
+IMAGES (0):
+

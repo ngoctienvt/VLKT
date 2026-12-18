@@ -1,0 +1,2109 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Godot;
+using VLKT.Core;
+
+namespace VLKT.Net;
+
+public sealed class GroundLoot
+{
+    public string LootId { get; set; } = Guid.NewGuid().ToString("N")[..8];
+    public string ZoneId { get; set; } = "bien_kinh";
+    public string ItemId { get; set; } = "";
+    public string DisplayName { get; set; } = "";
+    public ItemRarity Rarity { get; set; } = ItemRarity.Common;
+    public int Quantity { get; set; } = 1;
+    public int Silver { get; set; } = 0;
+    public double X { get; set; }
+    public double Z { get; set; }
+    public double DespawnTimer { get; set; } = 90.0;
+}
+
+public sealed class PlayerSession
+{
+    public long PeerId { get; set; }
+    public string PlayerId { get; set; } = "";
+    public string ZoneId { get; set; } = "bien_kinh";
+    public CombatEntity Entity { get; set; } = new();
+    public Inventory Inventory { get; set; } = new();
+    public ProgressionState Progression { get; set; } = new();
+    public List<QuestProgress> Quests { get; set; } = new();
+    public Vector3 TargetMovePos { get; set; }
+    public bool HasMoveOrder { get; set; }
+    public Queue<(double x, double z)> MoveWaypoints { get; } = new();
+    public double RepathCooldown { get; set; }
+    public Vector2 LastPathGoal { get; set; }
+    /// <summary>Thời gian liên tục gần như không tiến được (cọ vào tường); quá ngưỡng thì tìm đường lại / dừng.</summary>
+    public double StuckTimer { get; set; }
+    /// <summary>Đường đi A* của đồng hành tới chỗ đứng cạnh chủ.</summary>
+    public Queue<(double x, double z)> CompanionWaypoints { get; } = new();
+    public double CompanionRepathTimer { get; set; }
+    public string AutoAttackTargetMobId { get; set; } = "";
+    /// <summary>Kỹ năng đang bật tự động dùng khi đánh thường ("" = đánh thường trơn), xem HeroBasicAttackRules.</summary>
+    public string AutoCastSkillId { get; set; } = "";
+    /// <summary>Chu kỳ vung đòn đánh thường (damage point/backswing gốc).</summary>
+    public BasicAttackSwing AttackSwing { get; } = new();
+    public CombatEntity? Companion { get; set; }
+    public bool IsDebugTestMode { get; set; }
+    /// <summary>Trạng thái trọng thương (xem CoopDeathRespawn.cs).</summary>
+    public DeathState Death { get; } = new();
+}
+
+/// <summary>
+/// Host-Authoritative Co-op Networking & Simulation (max 4 players, Radmin VPN ready).
+/// Handles: movement, WC3 auto-attack, skills, mob AI + respawn, ground loot drops,
+/// NPC shop/quest/progression actions, 15-dungeon runner, companion AI, and host saves.
+/// </summary>
+public partial class CoopNetworkManager : Node
+{
+    public const string GameVersion = "0.3.0-vlkt";
+    public const int DefaultPort = 7777;
+    public const int MaxPlayers = 4;
+
+    [Export] public string SaveRootDir { get; set; } = "E:/VoLamKyTruyen/saves";
+    [Export] public string RawDataDir { get; set; } = "E:/VoLamKyTruyen/data/raw";
+    [Export] public float SnapshotRateHz { get; set; } = 20f;
+    [Export] public float AutoSaveIntervalSeconds { get; set; } = 60f;
+    [Export] public double SnapshotRadiusMeters { get; set; } = 135.0;
+    [Export] public double AiActiveRadiusMeters { get; set; } = 45.0;
+
+    public Vector2 ViewFocusPos { get; set; } = new(-316f, 328f);
+    public ContentDatabase Content { get; set; } = new();
+    public PathingMap? Pathing { get; private set; }
+    public CombatWorld? Combat { get; private set; }
+    public Dictionary<string, MobCatalogEntry> MobCatalog { get; private set; } = new();
+    public bool IsHost => Multiplayer.MultiplayerPeer != null && Multiplayer.IsServer();
+    public bool IsNetworkConnected => Multiplayer.MultiplayerPeer != null &&
+                                      Multiplayer.MultiplayerPeer.GetConnectionStatus() == MultiplayerPeer.ConnectionStatus.Connected;
+
+    public Dictionary<long, PlayerSession> Sessions { get; } = new();
+    public Dictionary<string, (CombatEntity entity, MobAiController ai, string zoneId, double respawnTimer)> Mobs { get; } = new();
+    public Dictionary<string, GroundLoot> GroundLoots { get; } = new();
+    public DungeonInstance? ActiveDungeon { get; private set; }
+    public string ActiveDungeonZoneId { get; private set; } = "";
+
+    public event Action<string>? OnSystemMessage;
+    public event Action<string, string>? OnChatMessage;
+    public event Action<string>? OnStateSnapshotReceived;
+    public event Action<string, float, float, float, bool>? OnCombatVfxEvent;
+    public event Action<string>? OnAudioEvent;
+    /// <summary>Sự kiện chiến đấu chi tiết (cast/hit/buff/trap/summon) dạng JSON cho lớp VFX.</summary>
+    public event Action<string, string>? OnCombatNetEvent;
+
+    private readonly Random _rng = new();
+    private double _snapshotAccum;
+    private double _autoSaveAccum;
+
+    public override void _Ready()
+    {
+        Multiplayer.PeerConnected += OnPeerConnected;
+        Multiplayer.PeerDisconnected += OnPeerDisconnected;
+        Multiplayer.ConnectedToServer += OnConnectedToServer;
+        Multiplayer.ConnectionFailed += OnConnectionFailed;
+
+        LoadMapPortals();
+        Pathing = PathingMap.LoadFromRaw(RawDataDir);
+        if (Pathing != null)
+        {
+            GD.Print($"[VLKT] PathingMap loaded: {Pathing.Width}x{Pathing.Height} ({Pathing.CellMeters:F2}m/cell)");
+            Pathing.RegionSize(0); // dựng vùng liên thông ngay lúc nạp, tránh khựng ở lần sinh quái phụ bản đầu tiên
+        }
+        else
+        {
+            GD.PushWarning($"[CoopNetworkManager] Failed to load PathingMap from {RawDataDir}");
+        }
+    }
+
+    private void EnsureCombatWorld()
+    {
+        if (Combat != null) return;
+        Combat = new CombatWorld(Content.Skills, _rng)
+        {
+            Pathing = Pathing,
+            EntitySource = () => Sessions.Values.Select(p => p.Entity).Concat(Mobs.Values.Select(m => m.entity)).Concat(StressEntities())
+        };
+        Combat.OnCast += r => BroadcastCombatEvent(CombatNetEvents.Cast, CombatNetEvents.Serialize(CombatNetEvents.ToDto(r)));
+        Combat.OnBuff += b => BroadcastCombatEvent(CombatNetEvents.Buff, CombatNetEvents.Serialize(CombatNetEvents.ToDto(b)));
+        Combat.OnTrap += (t, phase) => BroadcastCombatEvent(CombatNetEvents.Trap, CombatNetEvents.Serialize(CombatNetEvents.ToDto(t, phase)));
+        Combat.OnSummon += (t, phase) => BroadcastCombatEvent(CombatNetEvents.Summon, CombatNetEvents.Serialize(CombatNetEvents.ToDto(t, phase)));
+        Combat.OnChannel += c => BroadcastCombatEvent(CombatNetEvents.Channel, CombatNetEvents.Serialize(CombatNetEvents.ToDto(c)));
+        Combat.OnStopOrder += entity =>
+        {
+            foreach (var session in Sessions.Values)
+            {
+                if (!ReferenceEquals(session.Entity, entity)) continue;
+                session.HasMoveOrder = false;
+                session.MoveWaypoints.Clear();
+                session.AutoAttackTargetMobId = "";
+                break;
+            }
+        };
+        Combat.OnStrike += strike =>
+        {
+            BroadcastCombatEvent(CombatNetEvents.Hit, CombatNetEvents.Serialize(CombatNetEvents.ToDto(strike, Combat.FindEntity)));
+            var casterEnt = Combat.FindEntity(strike.CasterId);
+            foreach (var hit in strike.Hits)
+            {
+                var victim = Combat.FindEntity(hit.VictimId);
+                if (victim == null) continue;
+                EmitCombatVfx(strike.SkillId, (float)victim.X, (float)victim.Z, (float)hit.Damage, hit.IsCrit);
+                if (hit.Damage > 0) ApplyBossDamageReflectIfActive(casterEnt, victim, hit.Damage);
+            }
+        };
+        // Mọi nguồn sát thương (đòn trễ, DoT, bẫy, thú triệu hồi) đều qua Sink nên tính kill và thưởng ở một chỗ.
+        Combat.Sink.OnDamaged += (credited, victim, _, _) => { if (!victim.IsPlayer) OnMobDamaged(victim, credited); };
+        Combat.Sink.OnKilled += (credited, victim, _) =>
+        {
+            if (victim.IsPlayer && credited != null) BossRageRules.OnKilledHero(credited);
+            if (victim.Team != 1 || victim.DeathCorpseTimer > 0 || credited == null) return;
+            var killer = Sessions.Values.FirstOrDefault(p => p.Entity.Id == credited.Id);
+            if (killer != null) HandleMobKilled(killer, victim);
+        };
+    }
+
+    /// <summary>Quái nhận sát thương: luật boss (Cuồng Bạo, 3% chiêu Điểm nhắm nguồn sát thương).</summary>
+    private void OnMobDamaged(CombatEntity mob, CombatEntity? source)
+    {
+        if (!mob.IsBoss || !Mobs.TryGetValue(mob.Id, out var m)) return;
+        if (m.ai.OnDamagedBy(mob, source, _rng, (b, skill, t) => Combat != null && Combat.TryMobCast(b, skill, t)))
+            Combat?.NotifyBossRage(mob);
+    }
+
+    /// <summary>Gửi sự kiện chiến đấu tới mọi client và phát cục bộ cho host.</summary>
+    private void BroadcastCombatEvent(string kind, string json)
+    {
+        OnCombatNetEvent?.Invoke(kind, json);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcCombatEvent, kind, json);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcCombatEvent(string kind, string json) => OnCombatNetEvent?.Invoke(kind, json);
+
+    private void AssignMovePath(PlayerSession s, double goalX, double goalZ, bool forceRecompute)
+    {
+        s.TargetMovePos = new Vector3((float)goalX, 0, (float)goalZ);
+        s.HasMoveOrder = true;
+
+        if (Pathing == null)
+        {
+            s.MoveWaypoints.Clear();
+            s.MoveWaypoints.Enqueue((goalX, goalZ));
+            return;
+        }
+
+        var newGoal = new Vector2((float)goalX, (float)goalZ);
+        if (s.LastPathGoal.DistanceSquaredTo(newGoal) > 1.0f) s.StuckTimer = 0.0; // lệnh mới, bỏ đếm kẹt cũ
+        if (!forceRecompute) _portalPendingGoal.Remove(s.PeerId); // lệnh mới (đuổi quái...) bỏ đích chờ qua cổng
+        if (!forceRecompute && s.RepathCooldown > 0 && s.MoveWaypoints.Count > 0 && s.LastPathGoal.DistanceSquaredTo(newGoal) < 1.0f)
+            return;
+
+        s.MoveWaypoints.Clear();
+        var path = Pathfinder.FindPath(Pathing, s.Entity.X, s.Entity.Z, goalX, goalZ, maxExpandedNodes: 12000);
+        if (path.Count > 0)
+        {
+            foreach (var pt in path) s.MoveWaypoints.Enqueue(pt);
+        }
+        else
+        {
+            s.HasMoveOrder = false;
+        }
+        s.RepathCooldown = 0.12;
+        s.LastPathGoal = newGoal;
+    }
+
+    /// <summary>Biến môi trường VLKT_PORT cho phép chạy kiểm thử song song với bản game đang mở (cổng mặc định đã bị chiếm).</summary>
+    private static int PortOverride(int port) => port == DefaultPort && int.TryParse(OS.GetEnvironment("VLKT_PORT"), out var p) ? p : port;
+
+    public Error HostRoom(int port = DefaultPort)
+    {
+        port = PortOverride(port);
+        var peer = new ENetMultiplayerPeer();
+        Error err = Error.Failed;
+        int usedPort = port;
+        for (int p = port; p < port + 5; p++)
+        {
+            err = peer.CreateServer(p, MaxPlayers - 1);
+            if (err == Error.Ok) { usedPort = p; break; }
+        }
+        if (err != Error.Ok)
+        {
+            OnSystemMessage?.Invoke($"Không thể tạo phòng (port {port}): {err}");
+            return err;
+        }
+        Multiplayer.MultiplayerPeer = peer;
+        EnsureCombatWorld();
+        SpawnInitialMobs();
+        OnSystemMessage?.Invoke($"Đã tạo phòng Co-op (tối đa {MaxPlayers} người) trên cổng {usedPort}. IP Radmin: chia sẻ IP 26.x.x.x cho bạn bè.");
+        return Error.Ok;
+    }
+
+    public Error JoinRoom(string ipAddress, int port = DefaultPort)
+    {
+        port = PortOverride(port);
+        var peer = new ENetMultiplayerPeer();
+        var err = peer.CreateClient(ipAddress, port);
+        if (err != Error.Ok)
+        {
+            OnSystemMessage?.Invoke($"Không thể kết nối tới {ipAddress}:{port}: {err}");
+            return err;
+        }
+        Multiplayer.MultiplayerPeer = peer;
+        OnSystemMessage?.Invoke($"Đang kết nối tới {ipAddress}:{port}...");
+        return Error.Ok;
+    }
+
+    private Guid _activityMatchId = Guid.NewGuid();
+
+    public void Disconnect()
+    {
+        if (IsHost) SaveAllPlayers();
+        Multiplayer.MultiplayerPeer?.Close();
+        Multiplayer.MultiplayerPeer = null;
+        Sessions.Clear();
+        _activityMatchId = Guid.NewGuid();
+        _mirrorSession = null;
+        _mirrorDungeon = null;
+    }
+
+    public PlayerSession CreateOrLoadLocalHostPlayer(string playerId, string charName, string sectId, string branch, bool testMaxLevel = true)
+        => RegisterPlayerInternal(1, playerId, charName, sectId, branch, testMaxLevel);
+
+    private void SpawnInitialMobs()
+    {
+        Mobs.Clear();
+        var opts = new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+
+        // 1. Load exact original map mob/boss stat catalog (z85 + zLS formulas)
+        string catPath = Path.Combine(RawDataDir, "mob-catalog.json");
+        if (Content.Sandbox is { } sandbox) MobCatalog = sandbox.Units;
+        else if (File.Exists(catPath))
+        {
+            try
+            {
+                MobCatalog = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, MobCatalogEntry>>(
+                    File.ReadAllText(catPath), opts) ?? new();
+            }
+            catch (Exception ex)
+            {
+                GD.PushWarning($"[CoopNetworkManager] Failed to load mob-catalog.json: {ex.Message}");
+            }
+        }
+
+        // 2. Load ALL 1,138 open-world creeps (dfvn/zqo) + 54 pre-placed bosses (iroz) from world-spawns.json
+        string wsPath = Path.Combine(RawDataDir, "world-spawns.json");
+        if (File.Exists(wsPath))
+        {
+            try
+            {
+                var ws = System.Text.Json.JsonSerializer.Deserialize<VLKT.World.WorldSpawnsFile>(
+                    File.ReadAllText(wsPath), opts);
+                if (ws != null)
+                {
+                    int creepIdx = 0;
+                    foreach (var sp in ws.WorldCreeps)
+                    {
+                        var ent = BuildMobEntity($"creep_{sp.UnitId}_{creepIdx++}", sp, isPreplacedBoss: false);
+                        var ai = BuildMobAi(sp.UnitId);
+                        Mobs[ent.Id] = (ent, ai, "world", 0.0);
+                    }
+
+                    int bossIdx = 0;
+                    foreach (var sp in ws.WorldBosses)
+                    {
+                        var ent = BuildMobEntity($"boss_{sp.UnitId}_{bossIdx++}", sp, isPreplacedBoss: true);
+                        var ai = BuildMobAi(sp.UnitId);
+                        Mobs[ent.Id] = (ent, ai, "world", 0.0);
+                    }
+
+                    GD.Print($"[VLKT] Spawned map-accurate world mobs: {creepIdx} creeps (dfvn/zqo) + {bossIdx} bosses (iroz) = {Mobs.Count} total (catalog={MobCatalog.Count})");
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                GD.PushWarning($"[CoopNetworkManager] Failed to load world-spawns.json: {ex.Message}");
+            }
+        }
+
+        GD.PushWarning("[CoopNetworkManager] world-spawns.json not found; falling back to Content.Mobs.");
+        int fallbackIdx = 0;
+        foreach (var mobDef in Content.Mobs.Values)
+        {
+            var ent = new CombatEntity
+            {
+                Id = $"mob_{mobDef.Id}_{fallbackIdx++}",
+                Name = mobDef.Name,
+                UnitTypeId = mobDef.Id,
+                IsBoss = mobDef.IsBoss,
+                Team = 1,
+                Level = mobDef.Level,
+                X = -282.0 + fallbackIdx * 4.0,
+                Z = 328.0,
+                HomeX = -282.0 + fallbackIdx * 4.0,
+                HomeZ = 328.0,
+                ExpReward = mobDef.ExpReward,
+                DropTableId = mobDef.DropTableId,
+                BaseStats = new CombatStats
+                {
+                    MaxHp = mobDef.MaxHp,
+                    NgoaiCong = mobDef.Attack,
+                    NgoaiPhong = mobDef.Defense,
+                    NoiPhong = mobDef.Defense,
+                    Element = mobDef.Element,
+                    TocChay = 260,
+                    BaseAttackCooldown = 1.35
+                }.WithJassMobStats(mobDef.Level, mobDef.TierChuyenSinh, mobDef.IsBoss, scaled: false),
+                CurrentHp = mobDef.MaxHp
+            };
+            Mobs[ent.Id] = (ent, new MobAiController(), "world", 0.0);
+        }
+    }
+
+    private CombatEntity BuildMobEntity(string id, VLKT.World.SpawnEntry sp, bool isPreplacedBoss)
+    {
+        MobCatalog.TryGetValue(sp.UnitId, out var cat);
+        // Vị trí đặt quái lấy từ map gốc có thể nằm sát/đè khối chặn đường: đẩy ra ô đi được gần nhất.
+        var (gx, gz) = ResolveWalkablePos(sp.X / 64.0, -sp.Y / 64.0);
+        double maxHp = cat?.MaxHp ?? Math.Max(300.0, sp.Hp);
+        double atk = cat?.Attack ?? Math.Max(20.0, sp.Level * 6.0);
+        double defPhy = cat?.NgoaiPhong ?? Math.Max(5.0, sp.Level * 1.5);
+        double defInt = cat?.NoiPhong ?? defPhy;
+        bool isInternal = cat?.IsInternalAttack ?? false;
+        bool isDummy = cat?.IsStaticDummy ?? false;
+        bool isBoss = cat?.IsBoss ?? (isPreplacedBoss && !isDummy);
+
+        return new CombatEntity
+        {
+            Id = id,
+            Name = !string.IsNullOrWhiteSpace(cat?.Name) ? cat.Name : sp.Name,
+            UnitTypeId = sp.UnitId,
+            IsBoss = isBoss,
+            IsStaticDummy = isDummy,
+            IsInternalAttack = isInternal,
+            Team = 1,
+            Level = cat?.Level ?? Math.Max(1, sp.Level),
+            ChuyenSinh = cat?.ChuyenSinh ?? 0,
+            X = gx,
+            Z = gz,
+            HomeX = gx,
+            HomeZ = gz,
+            FacingDeg = sp.FacingDeg,
+            CollisionRadius = cat?.CollisionRadius ?? 0.5,
+            RespawnSeconds = cat?.RespawnSeconds ?? (isBoss ? 180.0 : isDummy ? 30.0 : 12.0),
+            ExpReward = cat?.ExpReward ?? (isDummy ? 0 : isBoss ? 2500 : 120),
+            DropTableId = isDummy ? "" : (cat?.DropTableId ?? (isBoss ? "drop_wb_lv30" : "drop_train_lv1")),
+            BaseStats = new CombatStats
+            {
+                MaxHp = maxHp,
+                NgoaiCong = isInternal ? 10 : atk,
+                NoiKich = isInternal ? atk : 0,
+                NgoaiPhong = defPhy,
+                NoiPhong = defInt,
+                VoCuPct = cat?.VoCuPct ?? 0,
+                BaseAttackCooldown = cat?.AttackCooldown > 0 ? cat.AttackCooldown : 1.35,
+                TocChay = cat?.MoveSpeed ?? (isDummy ? 0 : 240)
+            }.WithJassMobStats(cat?.RawLevel ?? Math.Max(1, sp.Level), cat?.ChuyenSinh ?? 0, isBoss, scaled: false),
+            CurrentHp = maxHp
+        };
+    }
+
+    private MobAiController BuildMobAi(string unitId)
+    {
+        if (MobCatalog.TryGetValue(unitId, out var cat))
+        {
+            var ai = new MobAiController
+            {
+                AggroRange = cat.AcquireRange,
+                LeashRange = Math.Max(18.0, cat.AcquireRange * 2.0),
+                // Tầm vũ khí gốc (rangeN1/64); AI cộng bán kính va chạm hai bên như WC3 đo mép-tới-mép.
+                AttackRange = cat.AttackRange,
+                Skills = MobSkillCatalog.For(unitId) is { } kit ? new MobSkillBrain(kit) : null
+            };
+            ai.Swing.DamagePoint = cat.DamagePoint;
+            ai.Swing.Backswing = cat.Backswing;
+            ai.Swing.RangeBuffer = cat.RangeBuffer;
+            return ai;
+        }
+        return new MobAiController();
+    }
+
+    /// <summary>Quái đang hoạt động trong tick hiện tại (trong tầm AI của người chơi), dùng cho tách va chạm.</summary>
+    private readonly List<CombatEntity> _activeMobs = new();
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (!IsHost) return;
+        EnsureCombatWorld();
+        Combat?.Tick(delta);
+        TickCastAll(delta);
+        TickStress(delta);
+
+        // 1. Players: movement, auto-attack, companion, regen, death respawn
+        foreach (var s in Sessions.Values)
+        {
+            s.Entity.Tick(delta);
+            if (s.RepathCooldown > 0) s.RepathCooldown = Math.Max(0, s.RepathCooldown - delta);
+            if (TickPlayerDeath(s, delta)) continue;
+
+            // Passive HP/MP regen
+            var curStats = s.Entity.GetEffectiveStats();
+            s.Entity.CurrentHp = Math.Min(curStats.MaxHp, s.Entity.CurrentHp + curStats.MaxHp * 0.015 * delta);
+            s.Entity.CurrentMp = Math.Min(curStats.MaxMp, s.Entity.CurrentMp + curStats.MaxMp * 0.03 * (1.0 + curStats.MpRegenPct) * delta);
+
+            // Đang gồng: đứng yên, không đánh thường, không đi (mọi lệnh mới đã huỷ gồng ở Handle*).
+            bool ordersPaused = s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true;
+
+            // Đánh thường kiểu WC3: đuổi tới tầm vũ khí gốc của nhánh, vung đòn, trúng ở damage point.
+            if (!ordersPaused && !string.IsNullOrEmpty(s.AutoAttackTargetMobId))
+            {
+                if (Mobs.TryGetValue(s.AutoAttackTargetMobId, out var mt) && mt.entity.IsAlive && (mt.zoneId == "world" || mt.zoneId == s.ZoneId))
+                    TickHeroBasicAttack(s, mt.entity, mt.ai, curStats, delta);
+                else
+                {
+                    s.AutoAttackTargetMobId = "";
+                    s.AttackSwing.Cancel();
+                }
+            }
+            else if (s.AttackSwing.IsBusy)
+            {
+                s.AttackSwing.Cancel();
+            }
+
+            // Movement along A* waypoints with wall-sliding collision
+            bool playerMoved = false;
+            if (!ordersPaused && s.HasMoveOrder && s.Entity.Buffs.CanMove)
+            {
+                while (s.MoveWaypoints.Count > 0)
+                {
+                    var wp = s.MoveWaypoints.Peek();
+                    if (double.Hypot(wp.x - s.Entity.X, wp.z - s.Entity.Z) < 0.28)
+                        s.MoveWaypoints.Dequeue();
+                    else
+                        break;
+                }
+
+                if (s.MoveWaypoints.Count == 0)
+                {
+                    s.HasMoveOrder = false;
+                }
+                else
+                {
+                    var (tx, tz) = s.MoveWaypoints.Peek();
+                    double dx = tx - s.Entity.X;
+                    double dz = tz - s.Entity.Z;
+                    double dist = double.Hypot(dx, dz);
+                    if (dist >= 0.02)
+                    {
+                        double speedMeters = curStats.EffectiveMoveSpeed / 64.0;
+                        double step = Math.Min(dist, speedMeters * delta);
+                        double nx = s.Entity.X + (dx / dist) * step;
+                        double nz = s.Entity.Z + (dz / dist) * step;
+
+                        if (Pathing != null)
+                        {
+                            bool resolved = Pathing.TryResolveStep(s.Entity.X, s.Entity.Z, nx, nz, PathingMap.DefaultActorRadius, out double rx, out double rz);
+                            double movedDist = resolved ? double.Hypot(rx - s.Entity.X, rz - s.Entity.Z) : 0.0;
+                            if (movedDist > 1e-4)
+                            {
+                                // Quay mặt theo hướng đi tới waypoint, không theo hướng trượt tường (tránh giật mặt khi cọ tường).
+                                s.Entity.FaceTowards(tx, tz);
+                                s.Entity.X = rx;
+                                s.Entity.Z = rz;
+                                playerMoved = true;
+                            }
+                            // Tiến < 30% bước dự kiến = đang cọ tường/góc: sau 0.35s tìm đường lại, lần 2 vẫn kẹt thì dừng hẳn
+                            // thay vì đứng "đi bộ tại chỗ" vào tường.
+                            s.StuckTimer = movedDist < step * 0.3 ? s.StuckTimer + delta : 0.0;
+                            if (s.StuckTimer > 0.7)
+                            {
+                                s.MoveWaypoints.Clear();
+                                s.HasMoveOrder = false;
+                                s.StuckTimer = 0.0;
+                                playerMoved = false;
+                            }
+                            else if (s.StuckTimer > 0.35 && s.RepathCooldown <= 0)
+                            {
+                                IssueMoveOrder(s, s.TargetMovePos.X, s.TargetMovePos.Z, forceRecompute: true);
+                                s.RepathCooldown = 0.5;
+                            }
+                        }
+                        else
+                        {
+                            s.Entity.FaceTowards(nx, nz);
+                            s.Entity.X = nx;
+                            s.Entity.Z = nz;
+                            playerMoved = true;
+                        }
+                    }
+                }
+            }
+
+            if (s.Entity.ActionLockTimer <= 0)
+            {
+                s.Entity.AnimState = playerMoved ? "Walk" : "Stand";
+            }
+            if (playerMoved) TickMapPortals(s);
+
+            // Companion AI (Đồng Hành)
+            if (s.Companion != null)
+            {
+                s.Companion.Tick(delta);
+                double targetCx = s.Entity.X - 2.2;
+                double targetCz = s.Entity.Z - 2.2;
+                double cdx = targetCx - s.Companion.X;
+                double cdz = targetCz - s.Companion.Z;
+                double cdist = double.Hypot(cdx, cdz);
+                bool compMoved = false;
+                if (cdist > 18.0)
+                {
+                    // Teleport near owner if stuck far behind a wall
+                    s.Companion.X = s.Entity.X;
+                    s.Companion.Z = s.Entity.Z;
+                    s.CompanionWaypoints.Clear();
+                }
+                else if (cdist > 1.8)
+                {
+                    // Đồng hành đi theo A* (không cọ tường): tính lại đường mỗi 0.5s khi không đi thẳng được.
+                    double goalCx = targetCx, goalCz = targetCz;
+                    if (Pathing != null)
+                    {
+                        s.CompanionRepathTimer -= delta;
+                        if (s.CompanionRepathTimer <= 0)
+                        {
+                            s.CompanionRepathTimer = 0.5;
+                            s.CompanionWaypoints.Clear();
+                            var (sgx, sgz) = Pathing.SnapToWalkable(targetCx, targetCz, 8);
+                            if (!Pathing.HasClearance(s.Companion.X, s.Companion.Z, sgx, sgz))
+                                foreach (var pt in Pathfinder.FindPath(Pathing, s.Companion.X, s.Companion.Z, sgx, sgz, maxExpandedNodes: 3000))
+                                    s.CompanionWaypoints.Enqueue(pt);
+                        }
+                        while (s.CompanionWaypoints.Count > 0
+                               && double.Hypot(s.CompanionWaypoints.Peek().x - s.Companion.X, s.CompanionWaypoints.Peek().z - s.Companion.Z) < 0.3)
+                            s.CompanionWaypoints.Dequeue();
+                        if (s.CompanionWaypoints.Count > 0) (goalCx, goalCz) = s.CompanionWaypoints.Peek();
+                    }
+                    double gdx = goalCx - s.Companion.X, gdz = goalCz - s.Companion.Z;
+                    double gdist = Math.Max(1e-4, double.Hypot(gdx, gdz));
+                    double cstep = Math.Min(gdist, 5.5 * delta);
+                    double cnx = s.Companion.X + (gdx / gdist) * cstep;
+                    double cnz = s.Companion.Z + (gdz / gdist) * cstep;
+                    if (Pathing != null)
+                    {
+                        if (Pathing.TryResolveStep(s.Companion.X, s.Companion.Z, cnx, cnz, PathingMap.DefaultActorRadius, out double crx, out double crz))
+                        {
+                            if (double.Hypot(crx - s.Companion.X, crz - s.Companion.Z) > 1e-4)
+                            {
+                                s.Companion.FaceTowards(cnx, cnz);
+                                s.Companion.X = crx;
+                                s.Companion.Z = crz;
+                                compMoved = true;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        s.Companion.FaceTowards(cnx, cnz);
+                        s.Companion.X = cnx;
+                        s.Companion.Z = cnz;
+                        compMoved = true;
+                    }
+                }
+                // Attack player's target if nearby
+                if (!string.IsNullOrEmpty(s.AutoAttackTargetMobId) && Mobs.TryGetValue(s.AutoAttackTargetMobId, out var cmt) && cmt.entity.IsAlive)
+                {
+                    if (s.Companion.AttackCooldownTimer <= 0 && double.Hypot(cmt.entity.X - s.Companion.X, cmt.entity.Z - s.Companion.Z) < 6.0)
+                    {
+                        s.Companion.AttackCooldownTimer = 1.2;
+                        s.Companion.FaceTowards(cmt.entity.X, cmt.entity.Z);
+                        s.Companion.TriggerAction("Attack", 0.55);
+                        double dmg = Math.Max(15, curStats.NgoaiCong * 0.45);
+                        cmt.entity.CurrentHp = Math.Max(0, cmt.entity.CurrentHp - dmg);
+                        EmitCombatVfx("companion", (float)cmt.entity.X, (float)cmt.entity.Z, (float)dmg, false);
+                        if (!cmt.entity.IsAlive) HandleMobKilled(s, cmt.entity);
+                    }
+                }
+                if (s.Companion.ActionLockTimer <= 0)
+                {
+                    s.Companion.AnimState = compMoved ? "Walk" : "Stand";
+                }
+            }
+        }
+
+        // 2. Mobs AI & Respawn (spatially culled for 60 FPS with 1,192+ world mobs)
+        var allPlayers = Sessions.Values.Select(p => p.Entity).ToList();
+        double aiRadiusSq = AiActiveRadiusMeters * AiActiveRadiusMeters;
+        _activeMobs.Clear();
+        foreach (var mobId in Mobs.Keys.ToList())
+        {
+            var (mob, ai, zId, respawnTimer) = Mobs[mobId];
+            if (!mob.IsAlive)
+            {
+                mob.Tick(delta); // ticks DeathCorpseTimer so Death anim plays before despawn
+                if (!mobId.StartsWith("dg_")) // normal world mobs & world bosses respawn at home
+                {
+                    respawnTimer += delta;
+                    if (respawnTimer >= mob.RespawnSeconds)
+                    {
+                        mob.CurrentHp = mob.GetEffectiveStats().MaxHp;
+                        mob.X = mob.HomeX;
+                        mob.Z = mob.HomeZ;
+                        mob.AnimState = "Stand";
+                        mob.DeathCorpseTimer = 0;
+                        respawnTimer = 0.0;
+                    }
+                    Mobs[mobId] = (mob, ai, zId, respawnTimer);
+                }
+                continue;
+            }
+
+            if (allPlayers.Count == 0) continue;
+
+            // Spatial check: only tick buffs/AI for mobs within AiActiveRadiusMeters of any player
+            bool nearAnyPlayer = false;
+            for (int i = 0; i < allPlayers.Count; i++)
+            {
+                var pe = allPlayers[i];
+                double dx = pe.X - mob.X;
+                double dz = pe.Z - mob.Z;
+                if (dx * dx + dz * dz <= aiRadiusSq)
+                {
+                    nearAnyPlayer = true;
+                    break;
+                }
+            }
+            if (!nearAnyPlayer && zId == ActiveDungeonZoneId && _dgEscortEntity != null && _dgEscortEntity.IsAlive)
+            {
+                double edx = _dgEscortEntity.X - mob.X;
+                double edz = _dgEscortEntity.Z - mob.Z;
+                if (edx * edx + edz * edz <= aiRadiusSq) nearAnyPlayer = true;
+            }
+            if (!nearAnyPlayer) continue;
+
+            mob.Tick(delta);
+            _activeMobs.Add(mob);
+            if (!mob.IsStaticDummy)
+            {
+                var zonePlayers = zId == "world"
+                    ? allPlayers
+                    : Sessions.Values.Where(p => p.ZoneId == zId).Select(p => p.Entity).ToList();
+                if (zId == ActiveDungeonZoneId && _dgEscortEntity != null && _dgEscortEntity.IsAlive)
+                    zonePlayers.Add(_dgEscortEntity);
+                if (zonePlayers.Count > 0)
+                {
+                    ai.Update(
+                        mob,
+                        zonePlayers,
+                        delta,
+                        _rng,
+                        onHit: (victim, dmgRes) =>
+                        {
+                            EmitCombatVfx("mob_attack", (float)victim.X, (float)victim.Z, (float)dmgRes.FinalDamage, dmgRes.IsCrit);
+                        },
+                        pathing: Pathing,
+                        onAttacked: (attacker, victim) => Combat?.ReactToBasicAttack(attacker, victim),
+                        tryCast: (m, skill, t) => Combat != null && Combat.TryMobCast(m, skill, t),
+                        attackProc: (m, skill, t) => Combat != null && Combat.TryMobAttackProc(m, skill, t));
+                }
+            }
+        }
+
+        // 2b. Va chạm unit: quái không đứng chồng lên nhau hay lên anh hùng (WC3 collision).
+        if (_activeMobs.Count > 1 || (_activeMobs.Count > 0 && allPlayers.Count > 0))
+        {
+            var blockers = new List<CombatEntity>(allPlayers);
+            if (_dgEscortEntity != null && _dgEscortEntity.IsAlive) blockers.Add(_dgEscortEntity);
+            UnitSeparation.Resolve(_activeMobs, blockers, Pathing);
+        }
+
+        // 3. Ground Loot despawn timer
+        foreach (var lid in GroundLoots.Keys.ToList())
+        {
+            GroundLoots[lid].DespawnTimer -= delta;
+            if (GroundLoots[lid].DespawnTimer <= 0) GroundLoots.Remove(lid);
+        }
+
+        // 4. Active Dungeon Timer & Stage Mechanics
+        if (ActiveDungeon != null && !ActiveDungeon.IsCompleted && !ActiveDungeon.IsFailed)
+        {
+            ActiveDungeon.Tick(delta);
+            if (ActiveDungeon.IsFailed)
+            {
+                FailDungeon("Đã hết thời gian");
+            }
+            else
+            {
+                TickDungeonMechanics(delta);
+            }
+        }
+
+        // 5. Broadcast 20 Hz snapshots
+        _snapshotAccum += delta;
+        if (_snapshotAccum >= 1.0 / SnapshotRateHz)
+        {
+            _snapshotAccum = 0;
+            BroadcastSnapshots();
+        }
+
+        // 6. Auto-save
+        _autoSaveAccum += delta;
+        if (_autoSaveAccum >= AutoSaveIntervalSeconds)
+        {
+            _autoSaveAccum = 0;
+            SaveAllPlayers();
+        }
+    }
+
+    private void BroadcastSnapshots()
+    {
+        foreach (var (peerId, session) in Sessions)
+        {
+            var parts = new List<string>();
+            foreach (var p in Sessions.Values.Where(p => p.ZoneId == session.ZoneId))
+            {
+                parts.Add(FormattableString.Invariant($"P|{p.PeerId}|{p.Entity.Name}|{p.Entity.SectId}|{p.Entity.Level}|{p.Entity.X:F2}|{p.Entity.Z:F2}|{p.Entity.CurrentHp:F0}|{p.Entity.GetEffectiveStats().MaxHp:F0}|{p.Entity.CurrentMp:F0}|{p.Entity.FacingDeg:F0}|{p.Entity.AnimState}|{p.Entity.ActionSeq}|{p.Entity.Branch}|{(Combat?.StaminaProgressOf(p.Entity) ?? CombatEntity.StaminaMax):F2}"));
+                if (p.Companion != null)
+                {
+                    parts.Add(FormattableString.Invariant($"C|{p.Companion.Id}|{p.Companion.Name}|{p.Entity.Level}|{p.Companion.X:F2}|{p.Companion.Z:F2}|{p.Companion.CurrentHp:F0}|{p.Companion.GetEffectiveStats().MaxHp:F0}|{p.Companion.FacingDeg:F0}|{p.Companion.AnimState}|{p.Companion.ActionSeq}"));
+                }
+            }
+            if (session.ZoneId == ActiveDungeonZoneId && _dgEscortEntity != null && _dgEscortEntity.IsAlive)
+            {
+                parts.Add(FormattableString.Invariant($"C|{_dgEscortEntity.Id}|{_dgEscortEntity.Name}|{_dgEscortEntity.Level}|{_dgEscortEntity.X:F2}|{_dgEscortEntity.Z:F2}|{_dgEscortEntity.CurrentHp:F0}|{_dgEscortEntity.GetEffectiveStats().MaxHp:F0}|{_dgEscortEntity.FacingDeg:F0}|{_dgEscortEntity.AnimState}|{_dgEscortEntity.ActionSeq}|{_dgEscortEntity.UnitTypeId}"));
+            }
+            double snapRadiusSq = SnapshotRadiusMeters * SnapshotRadiusMeters;
+            double bossSnapRadiusSq = (SnapshotRadiusMeters * 1.8) * (SnapshotRadiusMeters * 1.8);
+            bool useViewFocus = peerId == 1;
+            foreach (var m in Mobs.Values)
+            {
+                if (!m.entity.IsAlive && m.entity.DeathCorpseTimer <= 0) continue;
+                if (m.zoneId != "world" && m.zoneId != session.ZoneId) continue;
+                double limitSq = m.entity.IsBoss ? bossSnapRadiusSq : snapRadiusSq;
+                double dx = m.entity.X - session.Entity.X;
+                double dz = m.entity.Z - session.Entity.Z;
+                bool inHeroRange = dx * dx + dz * dz <= limitSq;
+                bool inCamRange = false;
+                if (!inHeroRange && useViewFocus)
+                {
+                    double cdx = m.entity.X - ViewFocusPos.X;
+                    double cdz = m.entity.Z - ViewFocusPos.Y;
+                    inCamRange = cdx * cdx + cdz * cdz <= limitSq;
+                }
+                if (!inHeroRange && !inCamRange) continue;
+                parts.Add(FormattableString.Invariant(
+                    $"M|{m.entity.Id}|{m.entity.Name}|{m.entity.Level}|{m.entity.X:F2}|{m.entity.Z:F2}|{m.entity.CurrentHp:F0}|{m.entity.GetEffectiveStats().MaxHp:F0}|{(m.entity.IsBoss ? 1 : 0)}|{m.entity.UnitTypeId}|{m.entity.FacingDeg:F0}|{m.entity.ChuyenSinh}|{m.entity.AnimState}|{m.entity.ActionSeq}"));
+            }
+            foreach (var l in GroundLoots.Values.Where(l => l.ZoneId == session.ZoneId))
+            {
+                string lootItemKey = !string.IsNullOrEmpty(l.ItemId) ? l.ItemId : "silver";
+                parts.Add(FormattableString.Invariant($"L|{l.LootId}|{l.DisplayName}|{(int)l.Rarity}|{l.X:F2}|{l.Z:F2}|0|0|{lootItemKey}"));
+            }
+
+            string payload = string.Join(";", parts);
+            if (peerId == 1) OnStateSnapshotReceived?.Invoke(payload);
+            else RpcId(peerId, MethodName.RpcReceiveSnapshot, payload);
+        }
+    }
+
+    // ---- Handshake & Registration ----
+
+    private void OnPeerConnected(long id)
+    {
+        if (IsHost) OnSystemMessage?.Invoke($"Người chơi #{id} đã kết nối (chờ xác thực phiên bản...).");
+    }
+
+    private void OnPeerDisconnected(long id)
+    {
+        if (IsHost && Sessions.TryGetValue(id, out var s))
+        {
+            SavePlayer(s);
+            Sessions.Remove(id);
+            HandlePeerDisconnectDuringStageVote(id);
+            OnSystemMessage?.Invoke($"{s.Entity.Name} đã thoát (đã tự động lưu nhân vật).");
+        }
+    }
+
+    private void OnConnectedToServer() { OnSystemMessage?.Invoke("Đã kết nối máy chủ! Đang xác thực..."); OnJoinConnected?.Invoke(); }
+    private void OnConnectionFailed() { OnSystemMessage?.Invoke("Kết nối thất bại. Kiểm tra IP Radmin và cổng 7777."); OnJoinFailed?.Invoke("connection"); }
+
+    public void SendJoinHandshake(string playerId, string charName, string sectId, string branch, bool testMaxLevel = true, string? versionOverride = null)
+        => RpcId(1, MethodName.RpcHandshake, versionOverride ?? $"{GameVersion}/p{NetProtocol.Version}", Content.ContentHash, playerId, charName, sectId, branch, testMaxLevel);
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcHandshake(string clientVersion, string clientHash, string playerId, string charName, string sectId, string branch, bool testMaxLevel)
+    {
+        if (!IsHost) return;
+        long sender = Multiplayer.GetRemoteSenderId();
+        if (clientVersion != $"{GameVersion}/p{NetProtocol.Version}" || (!string.IsNullOrEmpty(Content.ContentHash) && clientHash != Content.ContentHash))
+        {
+            RpcId(sender, MethodName.RpcHandshakeResult, false, $"Sai phiên bản/giao thức/dữ liệu! Host={GameVersion}/p{NetProtocol.Version}/{Content.ContentHash}, bạn={clientVersion}/{clientHash}");
+            return;
+        }
+        var s = RegisterPlayerInternal(sender, playerId, charName, sectId, branch, testMaxLevel);
+        RpcId(sender, MethodName.RpcHandshakeResult, true, $"Chào mừng {s.Entity.Name} gia nhập giang hồ!");
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcHandshakeResult(bool ok, string msg) { OnSystemMessage?.Invoke(msg); OnHandshakeResult?.Invoke(ok, msg); }
+
+    private PlayerSession RegisterPlayerInternal(long peerId, string playerId, string charName, string sectId, string branch, bool testMaxLevel = true)
+    {
+        // In Debug Test Level 100 mode, always apply the newly chosen sect/branch and full Lv100 loadout
+        // instead of letting an older save override the chosen sect or items/skills.
+        var loaded = testMaxLevel ? null : SaveSystem.LoadPlayerSave(SaveRootDir, playerId);
+        var session = new PlayerSession
+        {
+            PeerId = peerId,
+            PlayerId = playerId,
+            ZoneId = loaded?.ZoneId ?? "bien_kinh",
+            Inventory = loaded?.Inventory ?? new Inventory(),
+            Progression = loaded?.Progression ?? new ProgressionState(),
+            Quests = loaded?.Quests ?? new List<QuestProgress>(),
+            IsDebugTestMode = testMaxLevel,
+            AutoCastSkillId = loaded?.AutoCastSkillId ?? ""
+        };
+
+        if (loaded != null && Content.Sandbox is { } saveCatalog)
+        {
+            var restored = saveCatalog.RestoreLegacyGear(session.Inventory);
+            if (restored.Converted + restored.Unresolved > 0)
+                GD.Print($"[VLKT] Legacy gear: converted={restored.Converted}, preserved={restored.Unresolved}");
+        }
+        session.Progression.EnterActivityMatch(_activityMatchId);
+        var sect = Content.Sects.GetValueOrDefault(loaded?.SectId ?? sectId);
+        var resolvedBranchDef = sect?.Branches.FirstOrDefault(b => b.Id == (loaded?.Branch ?? branch)) ?? sect?.Branches.FirstOrDefault();
+        if (loaded != null) SkillIdMigration.MigrateForBranch(loaded.SkillLevels, resolvedBranchDef, Content.Skills);
+
+        session.Entity = new CombatEntity
+        {
+            Id = $"player_{peerId}",
+            Name = loaded?.CharacterName ?? charName,
+            SectId = loaded?.SectId ?? sectId,
+            Branch = loaded?.Branch ?? branch,
+            IsPlayer = true,
+            Team = 0,
+            Level = loaded?.Level ?? 1,
+            Exp = loaded?.Exp ?? 0,
+            ChuyenSinh = session.Progression.ChuyenSinh,
+            SkillPoints = loaded?.SkillPoints ?? 5,
+            X = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosX : -316.0,
+            Z = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosZ : 328.0,
+            Potentials = loaded?.Potentials ?? new PotentialStats { UnspentPoints = 12 },
+            SkillLevels = loaded?.SkillLevels ?? new Dictionary<string, int>(),
+            BaseStats = new CombatStats
+            {
+                // Khởi tạo anh hùng như map gốc (dòng ~84365): EL 100, E6 100, E7 1,5; unit anh hùng 0 mana, 0 công gốc.
+                // 10 điểm sẵn mỗi tiềm năng cộng ở CombatEntity (JassCombatCurves.StartingPotential).
+                MaxHp = 100,
+                MaxMp = 0,
+                NgoaiCong = 0,
+                NoiKich = 0,
+                NgoaiPhong = 0,
+                NoiPhong = 0,
+                ChinhXac = 100,
+                StBaoKichPct = 1.5,
+                Element = sect?.Element ?? ElementType.Kim,
+                // Tốc chạy gốc anh hùng: unit H000..H00I umvs 280, JASS SaveReal(oh, $118); trần đi bộ 522 ($20A, z8K).
+                TocChay = JassCombatCurves.HeroBaseMoveSpeed
+            }
+        };
+
+        if (testMaxLevel)
+        {
+            DebugLoadout.ApplyDebugLevel100(session.Entity, session.Inventory, session.Progression, Content, sectId, branch, out string summary);
+            SendSystemMsgToPeer(peerId, summary);
+        }
+        else
+        {
+            var branchDef = sect?.Branches.FirstOrDefault(b => b.Id == session.Entity.Branch) ?? sect?.Branches.FirstOrDefault();
+            if (branchDef != null && branchDef.SkillIds.Count > 0 && !session.Entity.SkillLevels.ContainsKey(branchDef.SkillIds[0]))
+            {
+                session.Entity.SkillLevels[branchDef.SkillIds[0]] = 1;
+            }
+            if (loaded == null)
+            {
+                session.Inventory.AddItem("pot_hp_1", 5);
+                session.Inventory.AddItem("pot_mp_1", 5);
+                session.Inventory.AddItem("wpn_tan_thu", 1, stackable: false);
+            }
+            RefreshEntityModifiers(session);
+            session.Entity.CurrentHp = loaded?.CurrentHp > 0 ? loaded.CurrentHp : session.Entity.GetEffectiveStats().MaxHp;
+            session.Entity.CurrentMp = loaded?.CurrentMp > 0 ? loaded.CurrentMp : session.Entity.GetEffectiveStats().MaxMp;
+        }
+
+        // Bản lưu cũ có thể đứng trong tường mới (khối chặn đường của map): đẩy ra ô đi được gần nhất.
+        (session.Entity.X, session.Entity.Z) = ResolveWalkablePos(session.Entity.X, session.Entity.Z);
+        Sessions[peerId] = session;
+        return session;
+    }
+
+    public void SendSwitchSectDebug(string sectId, string branchId)
+    {
+        if (IsHost)
+        {
+            string msg = ActionSwitchSectDebug(1, sectId, branchId);
+            SendSystemMsgToPeer(1, msg);
+        }
+        else
+        {
+            RpcId(1, MethodName.RpcRequestSwitchSectDebug, sectId, branchId);
+        }
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcRequestSwitchSectDebug(string sectId, string branchId)
+    {
+        if (!IsHost) return;
+        long sender = Multiplayer.GetRemoteSenderId();
+        string msg = ActionSwitchSectDebug(sender, sectId, branchId);
+        SendSystemMsgToPeer(sender, msg);
+    }
+
+    public string ActionSwitchSectDebug(long peerId, string sectId, string branchId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (!s.IsDebugTestMode) return "Chỉ hỗ trợ đổi môn phái nhanh trong bản Debug Test Level 100.";
+        if (!DebugLoadout.ApplyDebugLevel100(s.Entity, s.Inventory, s.Progression, Content, sectId, branchId, out string summary))
+            return summary;
+        s.AutoAttackTargetMobId = "";
+        OnAudioEvent?.Invoke("levelup");
+        return summary;
+    }
+
+    public void RefreshEntityModifiers(PlayerSession s)
+    {
+        s.Entity.ExternalModifiers.Clear();
+        s.Entity.ExternalModifiers.AddRange(s.Inventory.CollectEquipmentModifiers(Content.Items, Content.Sets));
+        s.Entity.ExternalModifiers.AddRange(s.Progression.GetProgressionModifiers(s.Entity.SectId, s.Entity.Branch));
+        s.Entity.BaseStats.IsMounted = s.Inventory.Equipped.ContainsKey(EquipSlot.Mount);
+        SyncMatTichSkill(s);
+    }
+
+    /// <summary>Đồng bộ cấp kỹ năng ô 14 (DMp) và tầng Mật Tịch Cao Cấp (rl) theo JASS oJ0mi.</summary>
+    private void SyncMatTichSkill(PlayerSession s)
+    {
+        s.Entity.MatTichTier = s.Progression.MatTichTier;
+        s.Entity.MatTichCaoCapLevel = s.Progression.MatTichCaoCapLevel;
+        if (!Content.Sects.TryGetValue(s.Entity.SectId, out var sect)) return;
+        var branch = sect.Branches.FirstOrDefault(b => b.Id == s.Entity.Branch) ?? sect.Branches.FirstOrDefault();
+        if (branch == null) return;
+        string? mtSkillId = branch.SkillIds.FirstOrDefault(id => Content.Skills.TryGetValue(id, out var sk) && sk.IsMatTich);
+        if (mtSkillId == null) return;
+        int mtLv = s.Progression.MatTichSkillLevel;
+        if (s.Inventory.Equipped.TryGetValue(EquipSlot.Book, out var book))
+            mtLv = Math.Max(mtLv, Math.Clamp(1 + book.EnhanceLevel, 1, 10));
+        if (mtLv > 0)
+            s.Entity.SkillLevels[mtSkillId] = mtLv;
+        else if (!s.Entity.FreeCasting)
+            s.Entity.SkillLevels.Remove(mtSkillId);
+    }
+
+    // ---- Player Movement, Attack, Skills, Loot ----
+
+    public void SendMoveOrder(float x, float z)
+    {
+        if (IsHost) HandleMoveOrder(1, x, z);
+        else RpcId(1, MethodName.RpcRequestMove, x, z);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
+    private void RpcRequestMove(float x, float z) { if (IsHost) HandleMoveOrder(Multiplayer.GetRemoteSenderId(), x, z); }
+
+    private void HandleMoveOrder(long peerId, float x, float z)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return;
+        if (s.Death.IsDead) return;
+        Combat?.InterruptChannel(s.Entity);
+        s.AutoAttackTargetMobId = "";
+        IssueMoveOrder(s, x, z, forceRecompute: false);
+    }
+
+    public void SendAttackMob(string mobId)
+    {
+        if (IsHost) HandleAttackMob(1, mobId);
+        else RpcId(1, MethodName.RpcRequestAttackMob, mobId);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcRequestAttackMob(string mobId) { if (IsHost) HandleAttackMob(Multiplayer.GetRemoteSenderId(), mobId); }
+
+    private void HandleAttackMob(long peerId, string mobId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return;
+        if (s.Death.IsDead) return;
+        Combat?.InterruptChannel(s.Entity);
+        s.AutoAttackTargetMobId = mobId;
+    }
+
+    public void SendPickupLoot(string lootId)
+    {
+        if (IsHost) HandlePickupLoot(1, lootId);
+        else RpcId(1, MethodName.RpcRequestPickupLoot, lootId);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcRequestPickupLoot(string lootId) { if (IsHost) HandlePickupLoot(Multiplayer.GetRemoteSenderId(), lootId); }
+
+    private void HandlePickupLoot(long peerId, string lootId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return;
+        if (s.Death.IsDead) return;
+        if (!GroundLoots.TryGetValue(lootId, out var loot)) return;
+        Combat?.InterruptChannel(s.Entity);
+        if (double.Hypot(loot.X - s.Entity.X, loot.Z - s.Entity.Z) > 6.0)
+        {
+            AssignMovePath(s, loot.X, loot.Z, forceRecompute: true);
+            return;
+        }
+        if (!string.IsNullOrEmpty(loot.ItemId))
+        {
+            var itemDef = Content.Items.GetValueOrDefault(loot.ItemId);
+            bool stackable = itemDef == null || itemDef.Slot == EquipSlot.None;
+            if (!s.Inventory.AddItem(loot.ItemId, loot.Quantity, stackable))
+            {
+                OnAudioEvent?.Invoke("error");
+                SendSystemMsgToPeer(peerId, $"Hành trang đã đầy! Không thể nhặt {loot.DisplayName}.");
+                return;
+            }
+        }
+        if (loot.Silver > 0) s.Inventory.Silver += loot.Silver;
+        GroundLoots.Remove(lootId);
+        OnAudioEvent?.Invoke(loot.Silver > 0 && string.IsNullOrEmpty(loot.ItemId) ? "gold" : "loot");
+        SendSystemMsgToPeer(peerId, $"Đã nhặt: {loot.DisplayName}");
+        PushAllPlayerStates();
+        OnPlayerStateChanged?.Invoke();
+    }
+
+    public void SendCastSkill(string skillId, string targetId, float tx, float tz)
+    {
+        if (IsHost) HandleCastSkill(1, skillId, targetId, tx, tz);
+        else RpcId(1, MethodName.RpcRequestCastSkill, skillId, targetId, tx, tz);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcRequestCastSkill(string skillId, string targetId, float tx, float tz)
+    {
+        if (IsHost) HandleCastSkill(Multiplayer.GetRemoteSenderId(), skillId, targetId, tx, tz);
+    }
+
+    private void HandleCastSkill(long peerId, string skillId, string targetId, float tx, float tz)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return;
+        if (s.Death.IsDead) return;
+        if (!Content.Skills.TryGetValue(skillId, out var skill)) return;
+        EnsureCombatWorld();
+
+        CombatEntity? target = null;
+        if (!string.IsNullOrEmpty(targetId) && Mobs.TryGetValue(targetId, out var mt)) target = mt.entity;
+
+        string err = "";
+        if (Combat != null && Combat.TryCast(s.Entity, skill, target, tx, tz, out var castRes, out err) && castRes != null)
+        {
+            s.AttackSwing.Cancel(); // lệnh ra chiêu cắt đòn đánh thường đang vung, như WC3
+
+            if (Combat.IsChanneling(s.Entity))
+            {
+                // Lệnh gồng thay mọi lệnh đi/đánh đang có: nhân vật đứng tại chỗ.
+                s.HasMoveOrder = false;
+                s.MoveWaypoints.Clear();
+                s.AutoAttackTargetMobId = "";
+            }
+            OnAudioEvent?.Invoke("skill");
+        }
+        else if (!string.IsNullOrEmpty(err))
+        {
+            SendSystemMsgToPeer(peerId, err);
+            OnAudioEvent?.Invoke("error");
+        }
+    }
+
+    private void HandleMobKilled(PlayerSession killer, CombatEntity mob)
+    {
+        mob.AnimState = "Death";
+        mob.DeathCorpseTimer = 1.6;
+        Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
+        var source = Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId);
+        long expGain = mob.IsStaticDummy ? 0 : source != null
+            ? source.RecordKill(killer.Progression,killer.Entity.GetEffectiveStats().ExpBonusPct)
+            : mob.ExpReward > 0 ? mob.ExpReward : (def?.ExpReward ?? (mob.IsBoss ? 2500 : 120));
+        int lvGained = 0;
+        if (expGain > 0) killer.Progression.AddExp(killer.Entity, expGain, out lvGained);
+
+        // Static dummy (Cọc Gỗ, Cơ Quan Mộc Nhân, Tháp Canh...) không rớt đồ hay tiền.
+        bool currencyAwarded = false;
+        if (!mob.IsStaticDummy)
+        {
+            string dropId = !string.IsNullOrEmpty(mob.DropTableId) ? mob.DropTableId : (def?.DropTableId ?? "");
+            if (!string.IsNullOrEmpty(dropId) && Content.DropTables.TryGetValue(dropId, out var dt))
+            {
+                bool isDungeonEntity = mob.Id.StartsWith("dg_mob_") || mob.Id.StartsWith("dg_boss_") || mob.Id.StartsWith("dg_add_") || mob.Id.StartsWith("dg_chest_");
+                bool isHellDungeonMob = isDungeonEntity && ActiveDungeon?.Difficulty == DungeonDifficulty.Hell;
+                double dropRateMul = isHellDungeonMob ? 1.5 : 1.0;
+                double currencyMul = isHellDungeonMob ? 1.6 : 1.0;
+                int effectiveCs = isDungeonEntity && ActiveDungeon != null ? ActiveDungeon.EffectiveChuyenSinh : killer.Entity.ChuyenSinh;
+                var roll = dt.RollDetailed(killer.Entity.GetEffectiveStats().MayMan, _rng, dropRateMul, currencyMul, effectiveCs);
+
+                if (roll.Silver > 0 || roll.Gold > 0)
+                {
+                    var recipients = Sessions.Values
+                        .Where(p => p.PeerId == killer.PeerId
+                            || (p.ZoneId == killer.ZoneId && !p.Death.IsDead && double.Hypot(p.Entity.X - mob.X, p.Entity.Z - mob.Z) <= 35.0))
+                        .ToList();
+                    int partyCount = Math.Max(1, recipients.Count);
+                    int silverEach = roll.Silver > 0 ? Math.Max(1, roll.Silver / partyCount) : 0;
+                    int goldEach = roll.Gold > 0 ? Math.Max(1, roll.Gold / partyCount) : 0;
+
+                    foreach (var p in recipients)
+                    {
+                        if (silverEach > 0) p.Inventory.Silver += silverEach;
+                        if (goldEach > 0) p.Inventory.Gold += goldEach;
+                        if (goldEach > 0 || mob.IsBoss)
+                        {
+                            string rewardText = (silverEach > 0 && goldEach > 0)
+                                ? $"+{silverEach:N0} Bạc, +{goldEach:N0} Vàng"
+                                : goldEach > 0 ? $"+{goldEach:N0} Vàng" : $"+{silverEach:N0} Bạc";
+                            SendSystemMsgToPeer(p.PeerId, $"Chiến lợi phẩm từ {mob.Name}: {rewardText}.");
+                        }
+                    }
+                    if (goldEach > 0 || mob.IsBoss) OnAudioEvent?.Invoke("gold");
+                    currencyAwarded = true;
+                }
+
+                int k = 0;
+                foreach (var (itemId, qty) in roll.Items)
+                {
+                    var itemDef = Content.Items.GetValueOrDefault(itemId);
+                    var l = new GroundLoot
+                    {
+                        ZoneId = killer.ZoneId, ItemId = itemId, Quantity = qty,
+                        DisplayName = itemDef?.Name ?? itemId,
+                        Rarity = itemDef?.Rarity ?? ItemRarity.Green,
+                        X = mob.X + Math.Cos(k * 1.5) * 1.1,
+                        Z = mob.Z + Math.Sin(k * 1.5) * 1.1
+                    };
+                    GroundLoots[l.LootId] = l;
+                    k++;
+                }
+            }
+        }
+        if (currencyAwarded)
+        {
+            PushAllPlayerStates();
+            OnPlayerStateChanged?.Invoke();
+        }
+
+        foreach (var q in killer.Quests)
+        {
+            if (Content.Quests.TryGetValue(q.QuestId, out var qDef))
+                q.RecordEvent("kill", mob.UnitTypeId, qDef);
+        }
+
+        if (lvGained > 0)
+        {
+            RefreshEntityModifiers(killer);
+            OnAudioEvent?.Invoke("levelup");
+            SendSystemMsgToPeer(killer.PeerId, $"Chúc mừng {killer.Entity.Name} tăng lên cấp {killer.Entity.Level}! (+{lvGained * 4} tiềm năng, +{lvGained} kỹ năng)");
+        }
+
+        // Check active dungeon wave & boss progression
+        if (ActiveDungeon != null && !ActiveDungeon.IsCompleted && !ActiveDungeon.IsFailed && ActiveDungeon.CurrentStage != null)
+        {
+            var curStg = ActiveDungeon.CurrentStage;
+
+            if (mob.Id.StartsWith("dg_mob_") || mob.Id.StartsWith("dg_add_"))
+            {
+                if (HandleDungeonMobDeathMechanic(mob, killer, curStg))
+                {
+                    PushAllPlayerStates();
+                    OnPlayerStateChanged?.Invoke();
+                }
+                else if (mob.Id.StartsWith("dg_mob_"))
+                {
+                    // Hồi sinh quái nếu ải cần nhiều lượt giết hơn số lượng sống đồng thời (vd Tàng Kiếm ải 1: 15/20, Nhất Phẩm Đường: 16/30)
+                    if (curStg.MobRespawnSeconds > 0 && ActiveDungeon.RemainingWaveMobs > 1)
+                    {
+                        _dgPendingRespawns.Add((_dgStageElapsed + curStg.MobRespawnSeconds, mob.UnitTypeId,
+                            curStg.MobCenterX ?? mob.HomeX, curStg.MobCenterZ ?? mob.HomeZ,
+                            curStg.MobSpreadRadius, ResolveDungeonMobDropTableId(ActiveDungeon.Def, curStg)));
+                    }
+
+                    bool waveDone = ActiveDungeon.RecordWaveMobKilled();
+                    if (waveDone)
+                    {
+                        if (!curStg.HasAnyBoss)
+                        {
+                            // Ải thuần quái (Thái Hư, Sát Thủ Đường 1-5/7-11/13-17, Yến Tiệc Long Môn 1-6, LSB Cọp Rừng...)
+                            if (!string.IsNullOrWhiteSpace(curStg.DropTableId) && Content.DropTables.TryGetValue(curStg.DropTableId, out var stgDt))
+                            {
+                                var stgRoll = stgDt.RollDetailed(killer.Entity.GetEffectiveStats().MayMan, _rng, 1.0, 1.0, ActiveDungeon.EffectiveChuyenSinh);
+                                foreach (var (itemId, qty) in stgRoll.Items)
+                                {
+                                    bool stackable = !Content.Items.TryGetValue(itemId, out var itDef) || itDef.Slot == EquipSlot.None;
+                                    killer.Inventory.AddItem(itemId, qty, stackable);
+                                }
+                            }
+                            AdvanceOrCompleteDungeonStage(killer, mob.UnitTypeId);
+                        }
+                        else if (!curStg.BossSpawnsWithWave)
+                        {
+                            // Đã diệt đủ quái -> triệu hồi Boss (cùng quân mai phục nếu có cơ chế JASS)
+                            if (curStg.MechanicType == "tmt_ai1_tu_mon")
+                            {
+                                for (int k = 0; k < 16; k++)
+                                    SpawnSingleDungeonMob(ActiveDungeonZoneId, curStg, "n076", curStg.MobCenterX ?? mob.X, curStg.MobCenterZ ?? mob.Z, 12.0, "drop_tmt_mob", "dg_add_");
+                            }
+                            else if (curStg.MechanicType == "tmt_ai3_te_dan")
+                            {
+                                for (int k = 0; k < 20; k++)
+                                    SpawnSingleDungeonMob(ActiveDungeonZoneId, curStg, "n078", curStg.MobCenterX ?? mob.X, curStg.MobCenterZ ?? mob.Z, 12.0, "drop_tmt_mob", "dg_add_");
+                            }
+                            else if (curStg.MechanicType == "tvtc_ai3_bao_ruong")
+                            {
+                                for (int k = 0; k < 15; k++)
+                                    SpawnSingleDungeonMob(ActiveDungeonZoneId, curStg, "n07L", curStg.MobCenterX ?? mob.X, curStg.MobCenterZ ?? mob.Z, 12.0, "drop_tvtc_mob", "dg_add_");
+                            }
+                            SpawnCurrentDungeonStageBoss(ActiveDungeonZoneId);
+                        }
+                        else if (ActiveDungeon.RemainingBosses == 0)
+                        {
+                            AdvanceOrCompleteDungeonStage(killer, mob.UnitTypeId);
+                        }
+                    }
+                    else if (ActiveDungeon.RemainingWaveMobs <= 3 || ActiveDungeon.RemainingWaveMobs % 5 == 0)
+                    {
+                        BroadcastChatAll("[Phụ Bản]", $"{curStg.Name}: còn {ActiveDungeon.RemainingWaveMobs}/{ActiveDungeon.TotalWaveMobs} mục tiêu.");
+                    }
+                    PushAllPlayerStates();
+                    OnPlayerStateChanged?.Invoke();
+                }
+            }
+            else if (mob.Id.StartsWith("dg_boss_"))
+            {
+                // Lương Sơn Bạc Ải 3 (L94618, L94629): Lý Quỳ chết -> gọi Lỗ Trí Thâm ngay; cả 2 chết -> gọi Lâm Xung ngay
+                if (curStg.MechanicType == "lsb_ai3_ba_boss")
+                {
+                    if (mob.UnitTypeId == "n07Y")
+                    {
+                        var ltt = _dgPendingBosses.FirstOrDefault(p => p.boss.UnitId == "n07Z");
+                        if (ltt.boss != null)
+                        {
+                            _dgPendingBosses.Remove(ltt);
+                            SpawnDungeonBossEntity(ActiveDungeonZoneId, curStg, ltt.boss.UnitId, ltt.boss.Name, ltt.boss.Hp, ltt.boss.DropTableId, ltt.boss.SpawnX, ltt.boss.SpawnZ, ltt.bossIdx);
+                        }
+                    }
+                    else if (mob.UnitTypeId == "n07Z")
+                    {
+                        var lx = _dgPendingBosses.FirstOrDefault(p => p.boss.UnitId == "n080");
+                        if (lx.boss != null)
+                        {
+                            _dgPendingBosses.Remove(lx);
+                            SpawnDungeonBossEntity(ActiveDungeonZoneId, curStg, lx.boss.UnitId, lx.boss.Name, lx.boss.Hp, lx.boss.DropTableId, lx.boss.SpawnX, lx.boss.SpawnZ, lx.bossIdx);
+                        }
+                    }
+                }
+
+                bool stageCleared = ActiveDungeon.RecordBossKilled();
+
+                // Boss hồi sinh nhiều lần trong cùng ải (vd Tử Quang Các ải 2: Bá Kiều x3, L100868-100884)
+                if (!stageCleared && curStg.BossRespawnCount > 1 && mob.UnitTypeId == curStg.BossUnitId && ActiveDungeon.RemainingBosses > 0)
+                {
+                    int nextKillNum = curStg.BossRespawnCount - ActiveDungeon.RemainingBosses + 1;
+                    BroadcastChatAll("[Tử Quang Các]", $"{curStg.BossName} hồi sinh! (Lần {nextKillNum}/{curStg.BossRespawnCount})");
+                    SpawnDungeonBossEntity(ActiveDungeonZoneId, curStg, curStg.BossUnitId, curStg.BossName, curStg.BossHp,
+                        curStg.DropTableId, curStg.BossSpawnX, curStg.BossSpawnZ, nextKillNum);
+                }
+                else if (stageCleared)
+                {
+                    SpawnStageChests(ActiveDungeonZoneId, curStg);
+                    AdvanceOrCompleteDungeonStage(killer, mob.UnitTypeId);
+                }
+                else
+                {
+                    BroadcastChatAll("[Phụ Bản]", $"{curStg.Name}: còn {ActiveDungeon.RemainingBosses} Boss" + (ActiveDungeon.RemainingWaveMobs > 0 ? $" và {ActiveDungeon.RemainingWaveMobs} quái." : "."));
+                }
+                PushAllPlayerStates();
+                OnPlayerStateChanged?.Invoke();
+            }
+        }
+    }
+
+    private void AdvanceOrCompleteDungeonStage(PlayerSession killer, string killedUnitId)
+    {
+        if (ActiveDungeon == null || ActiveDungeon.WaitingForNextStage) return;
+        var prevStage = ActiveDungeon.CurrentStage;
+        string finishedStageName = prevStage?.Name ?? "";
+        int activity = ActiveDungeon.TakeStageActivity();
+        if (activity > 0)
+        {
+            foreach (var member in Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId))
+            {
+                member.Progression.AddPoint("hoat_bat", activity);
+                if (Content.Sandbox is { } rewards)
+                {
+                    var ids=rewards.DeliverCheckpoint(ActiveDungeon.Def.Id,ActiveDungeon.CurrentStageIndex+1,member.Inventory,_rng);
+                    foreach (var id in ids)
+                    {
+                        string status=member.Inventory.PendingStageRewards.ContainsKey(id) ? "Túi đầy, chờ nhận" : "Nhận";
+                        SendSystemMsgToPeer(member.PeerId,$"{status}: {Content.Items[id].Name}");
+                        GD.Print($"[DungeonReward] stage={ActiveDungeon.CurrentStageIndex+1} item={id} {status}");
+                    }
+                }
+                if (ActiveDungeon.Def.Id == "thai_hu" && Content.Sandbox is { } sandbox)
+                {
+                    string reward = sandbox.AwardThaiHuRing(member.Progression, ActiveDungeon.CurrentStageIndex+1, killedUnitId, _rng);
+                    SendSystemMsgToPeer(member.PeerId, reward);
+                    GD.Print($"[ThaiHu] stage={ActiveDungeon.CurrentStageIndex+1} unit={killedUnitId} {reward}");
+                }
+                SendSystemMsgToPeer(member.PeerId, $"{finishedStageName}: +{activity} Hoạt Bát.");
+            }
+            GD.Print($"[Dungeon] {ActiveDungeon.Def.Id} stage={ActiveDungeon.CurrentStageIndex+1} activity={activity}");
+        }
+        if (!ActiveDungeon.HasNextStage)
+        {
+            ActiveDungeon.CompleteCurrentStage();
+            ClearStageAdvanceNpcAndVote();
+            ResetDungeonStageRuntime();
+            ClearDungeonMobs(includeBosses: false);
+            string dgId = ActiveDungeon.Def.Id;
+            string dgName = ActiveDungeon.Def.Name;
+            double diffMul = ActiveDungeon.Difficulty == DungeonDifficulty.Hell ? 1.5 : 1.0;
+            int rewardGold = (int)Math.Round(ActiveDungeon.Def.RewardGold * diffMul);
+            long rewardCk = (long)Math.Round(ActiveDungeon.Def.RewardChanKhi * diffMul);
+            long rewardExp = (long)Math.Round(ActiveDungeon.Def.RewardExp * diffMul);
+            string ptKey = string.IsNullOrWhiteSpace(ActiveDungeon.Def.RewardPointKey) ? "hiep_nghia" : ActiveDungeon.Def.RewardPointKey;
+            int ptAmt = (int)Math.Round(ActiveDungeon.Def.RewardPointAmount * diffMul);
+            foreach (var ps in Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId || p.PeerId == killer.PeerId))
+            {
+                ps.Inventory.Gold += rewardGold;
+                ps.Progression.ChanKhi += rewardCk;
+                if (rewardExp > 0) ps.Progression.AddExp(ps.Entity, rewardExp, out _);
+                ps.Progression.AddPoint(ptKey, GuildShop.DungeonPoints(ps.Progression,ptKey,ptAmt,DateTimeOffset.UtcNow));
+                if (dgId == "thien_mon_tran") ps.Progression.AddPoint("quan_cong", (int)Math.Round(500 * diffMul));
+                foreach (var q in ps.Quests)
+                {
+                    if (Content.Quests.TryGetValue(q.QuestId, out var qDef))
+                        q.RecordEvent("dungeon", dgId, qDef);
+                }
+            }
+            BroadcastChatAll("[Phụ Bản]", $"CHÚC MỪNG! Tổ đội đã hoàn thành {dgName}! Toàn đội nhận +{rewardGold:N0} Vàng, +{rewardCk:N0} Chân Khí, +{rewardExp:N0} EXP. Bấm 'Rời phụ bản' hoặc mở bản đồ (M) để về Biện Kinh.");
+            BroadcastDungeonResult(dgName, true, (int)(ActiveDungeon.Def.TimeLimitSeconds - ActiveDungeon.RemainingSeconds), ActiveDungeon.ActiveStages.Count, rewardGold, (int)Math.Min(int.MaxValue, rewardCk));
+        }
+        else
+        {
+            // Không tự ý biến sang ải mới liền: dọn quái còn lại & triệu hồi Sứ Giả Chuyển Ải để người chơi nhặt đồ xong mới biểu quyết qua ải.
+            ResetDungeonStageRuntime();
+            ClearDungeonMobs(includeBosses: true);
+            ActiveDungeon.MarkStageClearedPendingAdvance();
+            var nextStage = ActiveDungeon.NextStage!;
+            var (nx, nz) = ResolveWalkablePos(killer.Entity.X + 2.4, killer.Entity.Z);
+            BroadcastDungeonStageNpc(true, (float)nx, (float)nz, $"Sứ Giả Chuyển Ải ({nextStage.Name})");
+            BroadcastChatAll("[Phụ Bản]", $"Đã vượt qua {finishedStageName}! Hãy nhặt hết vật phẩm rồi đối thoại với Sứ Giả Chuyển Ải để sang {nextStage.Name} (tất cả thành viên đồng ý mới chuyển).");
+            PushAllPlayerStates();
+        }
+    }
+
+    private void PerformAdvanceToNextDungeonStage()
+    {
+        if (ActiveDungeon == null || !ActiveDungeon.HasNextStage) return;
+        var prevStage = ActiveDungeon.CurrentStage;
+        ClearStageAdvanceNpcAndVote();
+        ClearDungeonMobs(includeBosses: true);
+        ActiveDungeon.CompleteCurrentStage();
+        var nextStage = ActiveDungeon.CurrentStage!;
+        BroadcastChatAll("[Phụ Bản]", $"Tổ đội đồng thuận tiến vào {nextStage.Name} ({ActiveDungeon.CurrentStageIndex + 1}/{ActiveDungeon.ActiveStages.Count}) — {nextStage.ObjectiveText}");
+        double prevX = prevStage?.PlayerSpawnX ?? ActiveDungeon.Def.EntryX;
+        double prevZ = prevStage?.PlayerSpawnZ ?? ActiveDungeon.Def.EntryZ;
+        double nextX = nextStage.PlayerSpawnX ?? ActiveDungeon.Def.EntryX;
+        double nextZ = nextStage.PlayerSpawnZ ?? ActiveDungeon.Def.EntryZ;
+        double stageMoveDist = Math.Sqrt((nextX - prevX) * (nextX - prevX) + (nextZ - prevZ) * (nextZ - prevZ));
+        if (stageMoveDist > 3.0)
+            TeleportPartyToDungeonStage(ActiveDungeonZoneId, nextStage, $"{ActiveDungeon.Def.Name} — {nextStage.Name}");
+        SpawnCurrentDungeonStageWave(ActiveDungeonZoneId);
+        PushAllPlayerStates();
+    }
+
+    // ---- Interactive UI / NPC Actions (Host-Authoritative) ----
+
+    public string ActionAllocatePotential(long peerId, string statCode, int amt)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        s.Entity.Potentials.TryAllocate(statCode, amt, out string msg);
+        RefreshEntityModifiers(s);
+        return msg;
+    }
+
+    public string ActionUpgradeSkill(long peerId, string skillId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (!Content.Skills.TryGetValue(skillId, out var sk)) return "Không tìm thấy kỹ năng.";
+        if (s.Entity.TryLearnSkill(sk, out string reason))
+            return $"Đã nâng {sk.Name} lên cấp {s.Entity.SkillLevels[skillId]}!";
+        // Thông báo lý do dùng tên kỹ năng thay cho mã nội bộ
+        if (!string.IsNullOrEmpty(sk.PrereqSkillId) && Content.Skills.TryGetValue(sk.PrereqSkillId, out var pre))
+            reason = reason.Replace(sk.PrereqSkillId, pre.Name);
+        return reason;
+    }
+
+    public string ActionBuyItem(long peerId, string itemId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (!Content.Items.TryGetValue(itemId, out var item)) return "Không tìm thấy vật phẩm.";
+        if (s.Inventory.Silver < item.BuyPriceSilver) return $"Không đủ bạc (cần {item.BuyPriceSilver}).";
+        if (!s.Inventory.AddItem(item.Id, 1, stackable: item.Slot == EquipSlot.None)) return "Túi đồ đã đầy.";
+        s.Inventory.Silver -= item.BuyPriceSilver;
+        OnAudioEvent?.Invoke("gold");
+        return $"Đã mua {item.Name} (-{item.BuyPriceSilver} bạc).";
+    }
+
+    public string ActionUseOrEquipItem(long peerId, string instanceId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        var inst = s.Inventory.Bag.FirstOrDefault(i => i.InstanceId == instanceId);
+        if (inst == null || !Content.Items.TryGetValue(inst.ItemId, out var def)) return "Không tìm thấy vật phẩm.";
+
+        if (def.Potion is { } potion)
+            return s.Entity.Potions.Use(s.Entity, s.Inventory, inst, potion);
+        if (def.IsConsumable)
+        {
+            if (def.ExpandKhiHaiAmount > 0)
+            {
+                if (!s.Progression.TryExpandKhiHai(def.ExpandKhiHaiAmount, out string khMsg)) return khMsg;
+                s.Inventory.RemoveItem(def.Id, 1);
+                return khMsg;
+            }
+            if (def.GrantKinhMachPoints > 0)
+            {
+                int maxUses = def.KinhMachMaxUses > 0 ? def.KinhMachMaxUses : 1;
+                if (!s.Progression.TryUseKinhMachPointItem(def.Id, maxUses, out string kmMsg)) return kmMsg;
+                s.Inventory.RemoveItem(def.Id, 1);
+                return kmMsg;
+            }
+            if (def.GrantChanKhi > 0)
+            {
+                s.Progression.ChanKhi += def.GrantChanKhi;
+                s.Inventory.RemoveItem(def.Id, 1);
+                return $"Bạn nhận được {def.GrantChanKhi:N0} chân khí.";
+            }
+
+            var st = s.Entity.GetEffectiveStats();
+            double mul = 1.0 + st.HieuLucThuocPct;
+            if (def.RestoreHp > 0) s.Entity.CurrentHp = Math.Min(st.MaxHp, s.Entity.CurrentHp + def.RestoreHp * mul);
+            if (def.RestoreMp > 0) s.Entity.CurrentMp = Math.Min(st.MaxMp, s.Entity.CurrentMp + def.RestoreMp * mul);
+            s.Inventory.RemoveItem(def.Id, 1);
+            return $"Đã dùng {def.Name}.";
+        }
+        if (s.Inventory.TryEquip(instanceId, s.Entity, Content.Items, out string err))
+        {
+            RefreshEntityModifiers(s);
+            return $"Đã trang bị {def.Name}.";
+        }
+        return err;
+    }
+
+    public string ActionEnhanceEquipped(long peerId, EquipSlot slot)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (!s.Inventory.Equipped.TryGetValue(slot, out var inst)) return "Ô trang bị trống.";
+        int cost = 150 * (inst.EnhanceLevel + 1);
+        if (s.Inventory.TryEnhance(inst.InstanceId, cost, out string err))
+        {
+            RefreshEntityModifiers(s);
+            return $"Cường hóa thành công lên +{inst.EnhanceLevel} (-{cost} bạc)!";
+        }
+        return err;
+    }
+
+    public string ActionAcceptQuest(long peerId, string questId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (!Content.Quests.TryGetValue(questId, out var def)) return "Không thấy nhiệm vụ.";
+        if (s.Quests.Any(q => q.QuestId == questId)) return "Đã nhận nhiệm vụ này rồi.";
+        s.Quests.Add(new QuestProgress { QuestId = questId });
+        OnAudioEvent?.Invoke("quest_new");
+        return $"Đã nhận nhiệm vụ: {def.Title} — {def.Description}";
+    }
+
+    public string ActionTurnInQuest(long peerId, string questId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        var qp = s.Quests.FirstOrDefault(q => q.QuestId == questId && q.Completed && !q.TurnedIn);
+        if (qp == null || !Content.Quests.TryGetValue(questId, out var def)) return "Chưa hoàn thành mục tiêu nhiệm vụ.";
+        qp.TurnedIn = true;
+        s.Progression.AddExp(s.Entity, def.RewardExp, out _);
+        s.Inventory.Silver += def.RewardSilver;
+        if (def.RewardGold > 0) s.Inventory.Gold += def.RewardGold;
+        if (def.RewardChanKhi > 0) s.Progression.ChanKhi += def.RewardChanKhi;
+        if (def.RewardKinhMachPoints > 0) s.Progression.AddKinhMachPoints(def.RewardKinhMachPoints);
+        s.Progression.SuMonPoints += def.RewardSuMonPoints;
+        foreach (var rid in def.RewardItems)
+        {
+            bool rewardStackable = !Content.Items.TryGetValue(rid, out var rDef) || rDef.Slot == EquipSlot.None;
+            s.Inventory.AddItem(rid, 1, rewardStackable);
+        }
+        RefreshEntityModifiers(s);
+        OnAudioEvent?.Invoke("quest_complete");
+        return $"Trả nhiệm vụ {def.Title} thành công! (+{def.RewardExp} Exp, +{def.RewardSilver} Bạc)";
+    }
+
+    private (double x, double z) ResolveWalkablePos(double x, double z)
+    {
+        return Pathing == null ? (x, z) : Pathing.SnapToWalkable(x, z, 28);
+    }
+
+    private void MoveSessionTo(PlayerSession s, string zoneId, double x, double z, string bannerText)
+    {
+        (x, z) = ResolveWalkablePos(x, z);
+        s.ZoneId = zoneId;
+        s.Entity.X = x;
+        s.Entity.Z = z;
+        s.HasMoveOrder = false;
+        s.MoveWaypoints.Clear();
+        s.StuckTimer = 0.0;
+        s.CompanionWaypoints.Clear();
+        s.AutoAttackTargetMobId = "";
+        s.Entity.AnimState = "Stand";
+        if (s.Companion != null)
+        {
+            var (cx, cz) = ResolveWalkablePos(x - 1.8, z - 1.8);
+            s.Companion.X = cx;
+            s.Companion.Z = cz;
+        }
+        NotifyPeerTeleported(s.PeerId, zoneId, (float)x, (float)z, bannerText);
+        if (s.PeerId != 1) PushPlayerState(s.PeerId);
+    }
+
+    // ClearDungeonMobs được định nghĩa trong CoopDungeonMechanics.cs
+
+    private void TeleportPartyToDungeonStage(string zoneId, DungeonStageDef stage, string bannerText)
+    {
+        double baseX = stage.PlayerSpawnX ?? ActiveDungeon?.Def.EntryX ?? 444.8;
+        double baseZ = stage.PlayerSpawnZ ?? ActiveDungeon?.Def.EntryZ ?? -352.8;
+        int idx = 0;
+        foreach (var ps in Sessions.Values)
+        {
+            double ox = idx == 0 ? 0.0 : Math.Cos(idx * 2.094) * 2.2;
+            double oz = idx == 0 ? 0.0 : Math.Sin(idx * 2.094) * 2.2;
+            var (tx, tz) = ResolveStagePos(stage, baseX + ox, baseZ + oz);
+            MoveSessionTo(ps, zoneId, tx, tz, bannerText);
+            idx++;
+        }
+    }
+
+    public bool ActiveDungeonReducedDifficulty { get; private set; }
+
+    public string ActionStartDungeon(long peerId, string dungeonId, DungeonDifficulty diff, bool reducedDifficulty = false, int startStageIndex = 0)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (!Content.Dungeons.TryGetValue(dungeonId, out var def)) return "Không tìm thấy phụ bản.";
+        int partyCs = Math.Max(diff == DungeonDifficulty.Hell ? def.HellReqChuyenSinh : def.ReqChuyenSinh, s.Entity.ChuyenSinh);
+        if (s.IsDebugTestMode)
+        {
+            int maxStageCs = def.Stages
+                .Where(st => diff == DungeonDifficulty.Hell || !st.HellOnly)
+                .Select(st => st.MinChuyenSinh)
+                .DefaultIfEmpty(0)
+                .Max();
+            partyCs = Math.Max(partyCs, maxStageCs);
+        }
+        if (reducedDifficulty) partyCs = Math.Max(def.ReqChuyenSinh, partyCs - 1);
+        var inst = new DungeonInstance(def, diff, partyCs);
+        if (!inst.CanEnter(s.Entity, out string reason, bypassRequirements: s.IsDebugTestMode)) return $"Chưa đủ điều kiện vào {def.Name}: {reason}";
+        if (s.IsDebugTestMode && startStageIndex > 0 && inst.ActiveStages.Count > 0)
+            inst.JumpToStage(Math.Clamp(startStageIndex, 0, inst.ActiveStages.Count - 1));
+        if (inst.CurrentStage == null) return $"Phụ bản {def.Name} chưa có dữ liệu ải.";
+
+        ClearStageAdvanceNpcAndVote();
+        ResetDungeonStageRuntime();
+        ClearDungeonMobs(includeBosses: true);
+        string targetZoneId = !string.IsNullOrWhiteSpace(def.ZoneId) ? def.ZoneId : "tang_kiem_son_trang";
+        ActiveDungeon = inst;
+        ActiveDungeonZoneId = targetZoneId;
+        ActiveDungeonReducedDifficulty = reducedDifficulty;
+
+        var stg = inst.CurrentStage;
+        string diffLabel = diff == DungeonDifficulty.Hell ? "Địa Ngục" : (reducedDifficulty ? "Giảm Cấp" : "Thường");
+        TeleportPartyToDungeonStage(targetZoneId, stg, $"{def.Name} — {stg.Name}");
+        SpawnCurrentDungeonStageWave(targetZoneId);
+        PushAllPlayerStates();
+
+        string objective = !string.IsNullOrWhiteSpace(stg.ObjectiveText)
+            ? stg.ObjectiveText
+            : (inst.TotalWaveMobs > 0
+                ? $"Tiêu diệt {inst.TotalWaveMobs} quái để triệu hồi Boss {stg.BossName}!"
+                : $"Đánh bại Boss {stg.BossName}!");
+        BroadcastChatAll("[Phụ Bản]", $"Đã mở {def.Name} ({diffLabel}, CS{inst.EffectiveChuyenSinh})! {stg.Name} ({inst.CurrentStageIndex + 1}/{inst.ActiveStages.Count}) — {objective}");
+        return $"Đã vào phụ bản {def.Name} ({diffLabel}) — {stg.Name}!";
+    }
+
+    public string ActionJumpDungeonStage(long peerId, int stageIndex)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (!s.IsDebugTestMode) return "Chỉ hỗ trợ ở chế độ Test Nhanh.";
+        if (ActiveDungeon == null) return "Bạn chưa ở trong phụ bản nào.";
+        if (!ActiveDungeon.JumpToStage(stageIndex))
+            return $"Ải không hợp lệ (chọn từ 1 đến {ActiveDungeon.ActiveStages.Count}).";
+
+        var stg = ActiveDungeon.CurrentStage!;
+        ClearStageAdvanceNpcAndVote();
+        ResetDungeonStageRuntime();
+        ClearDungeonMobs(includeBosses: true);
+        TeleportPartyToDungeonStage(ActiveDungeonZoneId, stg, $"{ActiveDungeon.Def.Name} — {stg.Name}");
+        SpawnCurrentDungeonStageWave(ActiveDungeonZoneId);
+        PushAllPlayerStates();
+
+        string objective = !string.IsNullOrWhiteSpace(stg.ObjectiveText)
+            ? stg.ObjectiveText
+            : (ActiveDungeon.TotalWaveMobs > 0
+                ? $"Tiêu diệt {ActiveDungeon.TotalWaveMobs} quái để triệu hồi Boss {stg.BossName}!"
+                : $"Đánh bại Boss {stg.BossName}!");
+        BroadcastChatAll("[Phụ Bản]", $"[Test] Nhảy tới {stg.Name} ({ActiveDungeon.CurrentStageIndex + 1}/{ActiveDungeon.ActiveStages.Count}) — {objective}");
+        return $"Đã nhảy tới {stg.Name} ({ActiveDungeon.CurrentStageIndex + 1}/{ActiveDungeon.ActiveStages.Count})!";
+    }
+
+    public string ActionLeaveDungeon(long peerId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (ActiveDungeon == null) return "Bạn không ở trong phụ bản nào.";
+        string name = ActiveDungeon.Def.Name;
+        string dgZone = ActiveDungeonZoneId;
+        ClearStageAdvanceNpcAndVote();
+        ResetDungeonStageRuntime();
+        ClearDungeonMobs(includeBosses: true);
+        ActiveDungeon = null;
+        ActiveDungeonZoneId = "";
+        foreach (var ps in Sessions.Values.Where(p => p.ZoneId == dgZone || p.PeerId == peerId))
+            MoveSessionTo(ps, "bien_kinh", -316.0, 328.0, UiTextFormatter.Zone("bien_kinh"));
+        PushAllPlayerStates();
+        BroadcastChatAll("[Phụ Bản]", $"Tổ đội đã rời khỏi {name} và trở về Biện Kinh.");
+        return $"Đã rời {name} về Biện Kinh.";
+    }
+
+    private void SpawnCurrentDungeonStageWave(string zoneId)
+    {
+        if (ActiveDungeon?.CurrentStage == null) return;
+        ResetDungeonStageRuntime();
+        var stg = ActiveDungeon.CurrentStage;
+
+        double playerX = stg.PlayerSpawnX ?? ActiveDungeon.Def.EntryX;
+        double playerZ = stg.PlayerSpawnZ ?? ActiveDungeon.Def.EntryZ;
+        double mobCx = stg.MobCenterX ?? (playerX + 12.0);
+        double mobCz = stg.MobCenterZ ?? playerZ;
+        double spread = Math.Clamp(stg.MobSpreadRadius, 4.0, 24.0);
+        string mobDrop = ResolveDungeonMobDropTableId(ActiveDungeon.Def, stg);
+
+        // Xác định loại quái cho ải (Thái Hư chọn ngẫu nhiên 1 trong 8 loại; Tứ Môn/Tế Đàn/Mật Thất/Quỷ Môn sinh đều theo danh sách)
+        string chosenSingleUnitId = !string.IsNullOrWhiteSpace(stg.MobUnitId)
+            ? stg.MobUnitId
+            : ResolveDungeonMobUnitId(ActiveDungeon.Def.Id);
+        bool cyclePool = stg.MobPoolUnitIds is { Count: > 0 } && stg.MechanicType != "thai_hu_stage";
+        if (stg.MechanicType == "thai_hu_stage" && stg.MobPoolUnitIds is { Count: > 0 })
+            chosenSingleUnitId = stg.MobPoolUnitIds[_rng.Next(stg.MobPoolUnitIds.Count)];
+
+        int spawnCount = Math.Max(0, stg.MobCount);
+        bool mobsRequired = stg.EffectiveMobsRequired;
+        string idPrefix = mobsRequired ? "dg_mob_" : "dg_add_";
+
+        if (stg.MobSpawnPoints is { Count: > 0 })
+        {
+            int seqIdx = 0;
+            foreach (var sp in stg.MobSpawnPoints)
+            {
+                int cnt = Math.Max(1, sp.Count);
+                for (int k = 0; k < cnt; k++)
+                {
+                    string uid = !string.IsNullOrWhiteSpace(sp.UnitId)
+                        ? sp.UnitId
+                        : (cyclePool ? stg.MobPoolUnitIds![seqIdx % stg.MobPoolUnitIds.Count] : chosenSingleUnitId);
+                    SpawnSingleDungeonMob(zoneId, stg, uid, sp.X, sp.Z, sp.Spread, mobDrop, idPrefix, fixedSuffix: seqIdx);
+                    seqIdx++;
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < spawnCount; i++)
+            {
+                string uid = cyclePool
+                    ? stg.MobPoolUnitIds![i % stg.MobPoolUnitIds.Count]
+                    : chosenSingleUnitId;
+                SpawnSingleDungeonMob(zoneId, stg, uid, mobCx, mobCz, spread, mobDrop, idPrefix, fixedSuffix: i);
+            }
+        }
+
+        int killTarget = stg.EffectiveMobKillTarget;
+        bool isEscortStage = stg.MechanicType == "tvtc_ai2_ho_tong";
+        bool spawnBossNow = !isEscortStage && stg.HasAnyBoss && (stg.BossSpawnsWithWave || killTarget == 0);
+        ActiveDungeon.BeginCurrentStage(isEscortStage ? 1 : killTarget, stg.EffectiveBossCount, bossAlreadySpawned: spawnBossNow);
+
+        if (spawnBossNow)
+        {
+            SpawnCurrentDungeonStageBoss(zoneId);
+        }
+
+        InitDungeonStageMechanics(zoneId, stg);
+    }
+
+    private void SpawnCurrentDungeonStageBoss(string zoneId)
+    {
+        if (ActiveDungeon?.CurrentStage == null) return;
+        var stg = ActiveDungeon.CurrentStage;
+
+        if (!string.IsNullOrWhiteSpace(stg.BossUnitId))
+        {
+            SpawnDungeonBossEntity(zoneId, stg, stg.BossUnitId, stg.BossName, stg.BossHp,
+                stg.DropTableId, stg.BossSpawnX, stg.BossSpawnZ, 0);
+        }
+
+        if (stg.ExtraBosses is { Count: > 0 })
+        {
+            for (int i = 0; i < stg.ExtraBosses.Count; i++)
+            {
+                var eb = stg.ExtraBosses[i];
+                if (eb.SpawnDelaySeconds > 0)
+                {
+                    _dgPendingBosses.Add((_dgStageElapsed + eb.SpawnDelaySeconds, eb, i + 1));
+                }
+                else
+                {
+                    SpawnDungeonBossEntity(zoneId, stg, eb.UnitId, eb.Name, eb.Hp,
+                        string.IsNullOrWhiteSpace(eb.DropTableId) ? stg.DropTableId : eb.DropTableId,
+                        eb.SpawnX, eb.SpawnZ, i + 1);
+                }
+            }
+        }
+    }
+
+    private static string ResolveDungeonMobDropTableId(DungeonDefinition def, DungeonStageDef stg)
+    {
+        if (!string.IsNullOrWhiteSpace(stg.MobDropTableId)) return stg.MobDropTableId;
+        if (def.ReqChuyenSinh >= 5) return "drop_dg_mob_cs5";
+        if (def.ReqChuyenSinh >= 1) return "drop_dg_mob_cs1";
+        return "drop_dg_mob_b0";
+    }
+
+    private static string ResolveDungeonMobUnitId(string dungeonId) => dungeonId switch
+    {
+        "tang_kiem" => "n05M",        // Tàng Kiếm Gia Đinh
+        "thai_hu" => "n069",          // Thái Hư Kiếm Sát
+        "tu_quang_cac" => "n06O",     // Li Yên Nữ Tướng
+        "thu_vien_thach_co" => "n07H",// Hoa Tặc
+        "luong_son_bac" => "n07V",    // Lương Sơn Hảo Hán
+        _ => "n00Y"                   // Đao Khách
+    };
+
+    public string ActionToggleCompanion(long peerId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        if (s.Companion != null)
+        {
+            s.Companion = null;
+            return "Đã thu hồi Đồng Hành.";
+        }
+        s.Companion = new CombatEntity
+        {
+            Id = $"comp_{peerId}",
+            Name = $"Đồng Hành của {s.Entity.Name}",
+            Team = 0,
+            Level = s.Entity.Level,
+            X = s.Entity.X - 2.0,
+            Z = s.Entity.Z - 2.0,
+            BaseStats = new CombatStats { MaxHp = 500, NgoaiCong = 45, TocChay = 340, BaseAttackCooldown = 2.0 },
+            CurrentHp = 500
+        };
+        return "Đã triệu hồi Đồng Hành chiến đấu cùng bạn!";
+    }
+
+    // ---- Chat & Commands ----
+
+    public void SendChatOrCommand(string text)
+    {
+        if (IsHost) HandleChatOrCommand(1, text);
+        else RpcId(1, MethodName.RpcChatOrCommand, text);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcChatOrCommand(string text) { if (IsHost) HandleChatOrCommand(Multiplayer.GetRemoteSenderId(), text); }
+
+    private void HandleChatOrCommand(long peerId, string text)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return;
+        string trimmed = text.Trim();
+        if (trimmed.StartsWith("/") && TryHandleTestCommand(peerId, s, trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries))) return;
+        if (trimmed.StartsWith("-"))
+        {
+            var parts = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 2 && int.TryParse(parts[1], out int amt))
+            {
+                SendSystemMsgToPeer(peerId, ActionAllocatePotential(peerId, parts[0], amt));
+                return;
+            }
+            if (trimmed == "-save") { SavePlayer(s); SendSystemMsgToPeer(peerId, "Đã lưu nhân vật lên máy chủ."); return; }
+            if (parts.Length >= 2 && parts[0].Equals("-phai", StringComparison.OrdinalIgnoreCase))
+            {
+                string targetSect = parts[1].ToLowerInvariant();
+                string targetBranch = parts.Length >= 3 ? parts[2].ToLowerInvariant() : "";
+                SendSystemMsgToPeer(peerId, ActionSwitchSectDebug(peerId, targetSect, targetBranch));
+                return;
+            }
+        }
+        BroadcastChatAll(s.Entity.Name, trimmed);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
+    private void RpcReceiveSnapshot(string payload) => OnStateSnapshotReceived?.Invoke(payload);
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcCombatVfx(string skillId, float x, float z, float dmg, bool isCrit)
+        => OnCombatVfxEvent?.Invoke(skillId, x, z, dmg, isCrit);
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcChatBroadcast(string sender, string msg) => OnChatMessage?.Invoke(sender, msg);
+
+    private void EmitCombatVfx(string skillId, float x, float z, float dmg, bool isCrit)
+    {
+        OnCombatVfxEvent?.Invoke(skillId, x, z, dmg, isCrit);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcCombatVfx, skillId, x, z, dmg, isCrit);
+    }
+
+    /// <summary>Cảnh báo vùng nguy hiểm trên mặt đất trong phụ bản: shape ("rect"|"circle"), tâm (cx,cz), kích thước (sizeX,sizeZ hoặc bán kính), thời lượng (giây), mã màu hex.</summary>
+    public event Action<string, float, float, float, float, float, string>? OnDungeonTelegraph;
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex)
+        => OnDungeonTelegraph?.Invoke(shape, cx, cz, sizeX, sizeZ, duration, colorHex);
+
+    private void BroadcastDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex = "#ff2222")
+    {
+        OnDungeonTelegraph?.Invoke(shape, cx, cz, sizeX, sizeZ, duration, colorHex);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcDungeonTelegraph, shape, cx, cz, sizeX, sizeZ, duration, colorHex);
+    }
+
+    /// <summary>Kết quả phụ bản (thắng/hết giờ): tên, thành công?, giây đã dùng, số ải, vàng và chân khí mỗi người nhận.</summary>
+    public event Action<string, bool, int, int, int, int, string>? OnDungeonResult;
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcDungeonResult(string name, bool success, int seconds, int stages, int gold, int chanKhi, string reason)
+        => OnDungeonResult?.Invoke(name, success, seconds, stages, gold, chanKhi, reason);
+
+    private void BroadcastDungeonResult(string name, bool success, int seconds, int stages, int gold, int chanKhi, string reason = "")
+    {
+        if (!success) ClearStageAdvanceNpcAndVote();
+        OnDungeonResult?.Invoke(name, success, seconds, stages, gold, chanKhi, reason);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcDungeonResult, name, success, seconds, stages, gold, chanKhi, reason);
+    }
+
+    // ---- NPC Chuyển Ải & Biểu quyết toàn đội đồng ý mới qua ải ----
+
+    public event Action<bool, float, float, string>? OnDungeonStageNpcChanged;
+    public event Action<int, string, string, int, int>? OnDungeonStageVoteStarted;
+    public event Action<int, int, int>? OnDungeonStageVoteUpdated;
+    public event Action<int, bool, string>? OnDungeonStageVoteEnded;
+
+    private bool _stageVoteActive;
+    private int _stageVoteId;
+    private string _stageVoteNextStageName = "";
+    private readonly HashSet<long> _stageVoteRequiredPeers = new();
+    private readonly HashSet<long> _stageVoteAgreedPeers = new();
+
+    private void ClearStageAdvanceNpcAndVote()
+    {
+        if (_stageVoteActive)
+        {
+            _stageVoteActive = false;
+            _stageVoteRequiredPeers.Clear();
+            _stageVoteAgreedPeers.Clear();
+            BroadcastDungeonStageVoteEnd(_stageVoteId, false, "");
+        }
+        BroadcastDungeonStageNpc(false, 0f, 0f, "");
+    }
+
+    private void BroadcastDungeonStageNpc(bool active, float x, float z, string npcName)
+    {
+        OnDungeonStageNpcChanged?.Invoke(active, x, z, npcName);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcDungeonStageNpc, active, x, z, npcName);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcDungeonStageNpc(bool active, float x, float z, string npcName)
+        => OnDungeonStageNpcChanged?.Invoke(active, x, z, npcName);
+
+    public void RequestDungeonStageAdvanceVote()
+    {
+        if (IsHost) HandleDungeonStageAdvanceVoteRequest(1);
+        else RpcId(1, MethodName.RpcRequestDungeonStageAdvanceVote);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcRequestDungeonStageAdvanceVote()
+    {
+        if (IsHost) HandleDungeonStageAdvanceVoteRequest(Multiplayer.GetRemoteSenderId());
+    }
+
+    private void HandleDungeonStageAdvanceVoteRequest(long peerId)
+    {
+        if (ActiveDungeon == null || !ActiveDungeon.WaitingForNextStage || !ActiveDungeon.HasNextStage)
+        {
+            SendSystemMsgToPeer(peerId, "Hiện chưa hoàn thành ải để chuyển sang ải tiếp theo.");
+            return;
+        }
+        if (_stageVoteActive)
+        {
+            SendSystemMsgToPeer(peerId, "Đang có cuộc biểu quyết chuyển ải, vui lòng chờ các thành viên xác nhận.");
+            return;
+        }
+        if (!Sessions.TryGetValue(peerId, out var initiator)) return;
+
+        var voters = Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId).ToList();
+        if (voters.Count == 0) voters.Add(initiator);
+
+        _stageVoteActive = true;
+        _stageVoteId++;
+        _stageVoteNextStageName = ActiveDungeon.NextStage?.Name ?? "Ải tiếp theo";
+        _stageVoteRequiredPeers.Clear();
+        _stageVoteAgreedPeers.Clear();
+        foreach (var v in voters) _stageVoteRequiredPeers.Add(v.PeerId);
+
+        BroadcastChatAll("[Phụ Bản]", $"{initiator.Entity.Name} đề nghị chuyển sang {_stageVoteNextStageName}. Cần tất cả thành viên đồng ý ({_stageVoteAgreedPeers.Count}/{_stageVoteRequiredPeers.Count}).");
+        foreach (long voterPeer in _stageVoteRequiredPeers)
+        {
+            if (voterPeer == 1)
+                OnDungeonStageVoteStarted?.Invoke(_stageVoteId, initiator.Entity.Name, _stageVoteNextStageName, 0, _stageVoteRequiredPeers.Count);
+            else
+                RpcId(voterPeer, MethodName.RpcDungeonStageVoteStart, _stageVoteId, initiator.Entity.Name, _stageVoteNextStageName, 0, _stageVoteRequiredPeers.Count);
+        }
+    }
+
+    public void SendDungeonStageVoteResponse(int voteId, bool agree)
+    {
+        if (IsHost) HandleDungeonStageVoteResponse(1, voteId, agree);
+        else RpcId(1, MethodName.RpcSubmitDungeonStageVoteResponse, voteId, agree);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcSubmitDungeonStageVoteResponse(int voteId, bool agree)
+    {
+        if (IsHost) HandleDungeonStageVoteResponse(Multiplayer.GetRemoteSenderId(), voteId, agree);
+    }
+
+    private void HandleDungeonStageVoteResponse(long peerId, int voteId, bool agree)
+    {
+        if (!_stageVoteActive || voteId != _stageVoteId || !_stageVoteRequiredPeers.Contains(peerId)) return;
+        string voterName = Sessions.TryGetValue(peerId, out var ps) ? ps.Entity.Name : $"Người chơi {peerId}";
+
+        if (!agree)
+        {
+            _stageVoteActive = false;
+            _stageVoteRequiredPeers.Clear();
+            _stageVoteAgreedPeers.Clear();
+            string reason = $"{voterName} chưa sẵn sàng chuyển ải (hãy nhặt đồ rồi đối thoại Sứ Giả Chuyển Ải lại).";
+            BroadcastChatAll("[Phụ Bản]", reason);
+            BroadcastDungeonStageVoteEnd(voteId, false, reason);
+            return;
+        }
+
+        _stageVoteAgreedPeers.Add(peerId);
+        int agreed = _stageVoteAgreedPeers.Count;
+        int total = _stageVoteRequiredPeers.Count;
+        if (total > 1)
+            BroadcastChatAll("[Phụ Bản]", $"{voterName} đồng ý sang {_stageVoteNextStageName} ({agreed}/{total}).");
+
+        if (_stageVoteAgreedPeers.IsSupersetOf(_stageVoteRequiredPeers))
+        {
+            _stageVoteActive = false;
+            _stageVoteRequiredPeers.Clear();
+            _stageVoteAgreedPeers.Clear();
+            BroadcastDungeonStageVoteEnd(voteId, true, "");
+            PerformAdvanceToNextDungeonStage();
+        }
+        else
+        {
+            BroadcastDungeonStageVoteUpdate(voteId, agreed, total);
+        }
+    }
+
+    private void HandlePeerDisconnectDuringStageVote(long peerId)
+    {
+        if (!_stageVoteActive || !_stageVoteRequiredPeers.Contains(peerId)) return;
+        _stageVoteRequiredPeers.Remove(peerId);
+        _stageVoteAgreedPeers.Remove(peerId);
+        if (_stageVoteRequiredPeers.Count == 0)
+        {
+            _stageVoteActive = false;
+            BroadcastDungeonStageVoteEnd(_stageVoteId, false, "");
+        }
+        else if (_stageVoteAgreedPeers.IsSupersetOf(_stageVoteRequiredPeers))
+        {
+            _stageVoteActive = false;
+            _stageVoteRequiredPeers.Clear();
+            _stageVoteAgreedPeers.Clear();
+            BroadcastDungeonStageVoteEnd(_stageVoteId, true, "");
+            PerformAdvanceToNextDungeonStage();
+        }
+        else
+        {
+            BroadcastDungeonStageVoteUpdate(_stageVoteId, _stageVoteAgreedPeers.Count, _stageVoteRequiredPeers.Count);
+        }
+    }
+
+    private void BroadcastDungeonStageVoteUpdate(int voteId, int agreed, int total)
+    {
+        OnDungeonStageVoteUpdated?.Invoke(voteId, agreed, total);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcDungeonStageVoteUpdate, voteId, agreed, total);
+    }
+
+    private void BroadcastDungeonStageVoteEnd(int voteId, bool approved, string reason)
+    {
+        OnDungeonStageVoteEnded?.Invoke(voteId, approved, reason);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcDungeonStageVoteEnd, voteId, approved, reason);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcDungeonStageVoteStart(int voteId, string initiatorName, string nextStageName, int agreedCount, int totalCount)
+        => OnDungeonStageVoteStarted?.Invoke(voteId, initiatorName, nextStageName, agreedCount, totalCount);
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcDungeonStageVoteUpdate(int voteId, int agreedCount, int totalCount)
+        => OnDungeonStageVoteUpdated?.Invoke(voteId, agreedCount, totalCount);
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcDungeonStageVoteEnd(int voteId, bool approved, string reason)
+        => OnDungeonStageVoteEnded?.Invoke(voteId, approved, reason);
+
+    private void BroadcastChatAll(string sender, string msg)
+    {
+        OnChatMessage?.Invoke(sender, msg);
+        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
+            Rpc(MethodName.RpcChatBroadcast, sender, msg);
+    }
+
+    private void SendSystemMsgToPeer(long peerId, string msg)
+    {
+        if (peerId == 1) OnSystemMessage?.Invoke(msg);
+        else RpcId(peerId, MethodName.RpcChatBroadcast, "[Hệ thống]", msg);
+    }
+
+    public void SavePlayer(PlayerSession s)
+    {
+        var data = new CharacterSaveData
+        {
+            PlayerId = s.PlayerId, CharacterName = s.Entity.Name, SectId = s.Entity.SectId,
+            Branch = s.Entity.Branch, ZoneId = s.ZoneId, PosX = s.Entity.X, PosZ = s.Entity.Z,
+            Level = s.Entity.Level, Exp = s.Entity.Exp, SkillPoints = s.Entity.SkillPoints,
+            CurrentHp = s.Entity.CurrentHp, CurrentMp = s.Entity.CurrentMp,
+            Potentials = s.Entity.Potentials, SkillLevels = s.Entity.SkillLevels,
+            Inventory = s.Inventory, Progression = s.Progression, Quests = s.Quests,
+            AutoCastSkillId = s.AutoCastSkillId
+        };
+        SaveSystem.SaveWithBackup(SaveRootDir, data);
+    }
+
+    public void SaveAllPlayers() { foreach (var s in Sessions.Values) SavePlayer(s); }
+}

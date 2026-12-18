@@ -1,0 +1,847 @@
+[
+  {
+    "id": "thieu_lam",
+    "name": "Thiếu Lâm",
+    "element": "Kim",
+    "homeZoneId": "thieu_lam_son",
+    "branches": [
+      {
+        "id": "tuc_gia",
+        "name": "Thiếu Lâm Tục Gia",
+        "weaponType": "Đao / Côn",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "thieu_lam_01",
+          "thieu_lam_02",
+          "thieu_lam_03",
+          "thieu_lam_04",
+          "thieu_lam_05",
+          "thieu_lam_06",
+          "thieu_lam_07",
+          "thieu_lam_08",
+          "thieu_lam_09",
+          "thieu_lam_10",
+          "thieu_lam_11",
+          "thieu_lam_12",
+          "thieu_lam_13",
+          "thieu_lam_14",
+          "thieu_lam_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "GanCot",
+            "stat": "NgoaiCong",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "vo_tong",
+        "name": "Thiếu Lâm Võ Tông",
+        "weaponType": "Triền Thủ",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "thieu_lam_vt_01",
+          "thieu_lam_vt_02",
+          "thieu_lam_vt_04",
+          "thieu_lam_vt_05",
+          "thieu_lam_vt_06",
+          "thieu_lam_vt_07",
+          "thieu_lam_vt_08",
+          "thieu_lam_vt_09",
+          "thieu_lam_vt_10",
+          "thieu_lam_vt_11",
+          "thieu_lam_vt_12",
+          "thieu_lam_vt_13",
+          "thieu_lam_vt_14",
+          "thieu_lam_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "ThanPhap",
+            "stat": "BaoKich",
+            "perPoint": 1,
+            "step": 20
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "StBaoKichPct",
+            "perPoint": 0.01,
+            "step": 20
+          }
+        ]
+      },
+      {
+        "id": "thien_tong",
+        "name": "Thiếu Lâm Thiền Tông",
+        "weaponType": "Thiền Trượng",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "thieu_lam_tt_01",
+          "thieu_lam_tt_02",
+          "thieu_lam_tt_03",
+          "thieu_lam_tt_04",
+          "thieu_lam_tt_05",
+          "thieu_lam_tt_06",
+          "thieu_lam_tt_07",
+          "thieu_lam_tt_08",
+          "thieu_lam_tt_09",
+          "thieu_lam_tt_10",
+          "thieu_lam_tt_11",
+          "thieu_lam_tt_12",
+          "thieu_lam_tt_13",
+          "thieu_lam_tt_14",
+          "thieu_lam_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "NoiCong",
+            "stat": "NoiKich",
+            "perPoint": 1,
+            "step": 1
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "TocDoXuatChieuPct",
+            "perPoint": 0.01,
+            "step": 20
+          }
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "GanCot",
+        "stat": "NgoaiCong",
+        "perPoint": 1
+      }
+    ]
+  },
+  {
+    "id": "duong_gia",
+    "name": "Dương Gia",
+    "element": "Kim",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "thuong_ky",
+        "name": "Dương Môn Thương Kỵ",
+        "weaponType": "Thương",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "duong_gia_01",
+          "duong_gia_02",
+          "duong_gia_03",
+          "duong_gia_04",
+          "duong_gia_05",
+          "duong_gia_06",
+          "duong_gia_07",
+          "duong_gia_08",
+          "duong_gia_09",
+          "duong_gia_10",
+          "duong_gia_11",
+          "duong_gia_12",
+          "duong_gia_13",
+          "duong_gia_14",
+          "duong_gia_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "GanCot",
+            "stat": "HieuLucThuocPct",
+            "perPoint": 0.01,
+            "step": 10
+          }
+        ]
+      },
+      {
+        "id": "cung_ky",
+        "name": "Dương Môn Cung Kỵ",
+        "weaponType": "Cung",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "duong_gia_ck_01",
+          "duong_gia_ck_02",
+          "duong_gia_ck_03",
+          "duong_gia_ck_04",
+          "duong_gia_ck_05",
+          "duong_gia_ck_06",
+          "duong_gia_ck_07",
+          "duong_gia_ck_08",
+          "duong_gia_ck_09",
+          "duong_gia_ck_10",
+          "duong_gia_ck_11",
+          "duong_gia_ck_12",
+          "duong_gia_ck_13",
+          "duong_gia_ck_14",
+          "duong_gia_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "ThanPhap",
+            "stat": "ChinhXac",
+            "perPoint": 2,
+            "step": 1
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "NgoaiCong",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "GanCot",
+        "stat": "HieuLucThuocPct",
+        "perPoint": 0.01,
+        "step": 10
+      }
+    ]
+  },
+  {
+    "id": "nga_my",
+    "name": "Nga My",
+    "element": "Thuy",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "phat_gia",
+        "name": "Nga My Phật Gia",
+        "weaponType": "Kiếm",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "nga_my_01",
+          "nga_my_02",
+          "nga_my_03",
+          "nga_my_04",
+          "nga_my_05",
+          "nga_my_06",
+          "nga_my_07",
+          "nga_my_08",
+          "nga_my_09",
+          "nga_my_10",
+          "nga_my_11",
+          "nga_my_12",
+          "nga_my_13",
+          "nga_my_14",
+          "nga_my_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "GanCot",
+            "stat": "MaxHp",
+            "perPoint": 10,
+            "step": 1
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "NoiKich",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "tuc_gia",
+        "name": "Nga My Tục Gia",
+        "weaponType": "Cầm",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "nga_my_tg_02",
+          "nga_my_tg_03",
+          "nga_my_tg_04",
+          "nga_my_tg_05",
+          "nga_my_tg_06",
+          "nga_my_tg_07",
+          "nga_my_tg_08",
+          "nga_my_tg_09",
+          "nga_my_tg_10",
+          "nga_my_tg_11",
+          "nga_my_tg_12",
+          "nga_my_tg_13",
+          "nga_my_tg_14",
+          "nga_my_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "ThanPhap",
+            "stat": "NoiKich",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "ThanPhap",
+        "stat": "NoiKich",
+        "perPoint": 1
+      },
+      {
+        "potential": "GanCot",
+        "stat": "MaxHp",
+        "perPoint": 10
+      }
+    ]
+  },
+  {
+    "id": "vo_dang",
+    "name": "Võ Đang",
+    "element": "Tho",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "dao_gia",
+        "name": "Võ Đang Đạo Gia",
+        "weaponType": "Kiếm",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "vo_dang_01",
+          "vo_dang_02",
+          "vo_dang_03",
+          "vo_dang_04",
+          "vo_dang_05",
+          "vo_dang_06",
+          "vo_dang_07",
+          "vo_dang_08",
+          "vo_dang_09",
+          "vo_dang_10",
+          "vo_dang_11",
+          "vo_dang_12",
+          "vo_dang_13",
+          "vo_dang_14",
+          "vo_dang_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "NoiCong",
+            "stat": "MaxMp",
+            "perPoint": 10,
+            "step": 1
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "TocDoXuatChieuPct",
+            "perPoint": 0.01,
+            "step": 20
+          }
+        ]
+      },
+      {
+        "id": "tuc_gia",
+        "name": "Võ Đang Tục Gia",
+        "weaponType": "Bút",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "vo_dang_tg_01",
+          "vo_dang_tg_02",
+          "vo_dang_tg_03",
+          "vo_dang_tg_04",
+          "vo_dang_tg_05",
+          "vo_dang_tg_06",
+          "vo_dang_tg_07",
+          "vo_dang_tg_08",
+          "vo_dang_tg_09",
+          "vo_dang_tg_10",
+          "vo_dang_tg_11",
+          "vo_dang_tg_12",
+          "vo_dang_tg_13",
+          "vo_dang_tg_14",
+          "vo_dang_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "ThanPhap",
+            "stat": "NeTranh",
+            "perPoint": 2,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "NoiCong",
+        "stat": "MaxMp",
+        "perPoint": 10
+      },
+      {
+        "potential": "ThanPhap",
+        "stat": "TocDoXuatChieuPct",
+        "perPoint": 0.01,
+        "step": 20
+      }
+    ]
+  },
+  {
+    "id": "duong_mon",
+    "name": "Đường Môn",
+    "element": "Moc",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "am_khi",
+        "name": "Đường Môn Ám Khí",
+        "weaponType": "Ám Khí",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "duong_mon_01",
+          "duong_mon_02",
+          "duong_mon_03",
+          "duong_mon_04",
+          "duong_mon_05",
+          "duong_mon_06",
+          "duong_mon_07",
+          "duong_mon_08",
+          "duong_mon_09",
+          "duong_mon_10",
+          "duong_mon_11",
+          "duong_mon_12",
+          "duong_mon_13",
+          "duong_mon_14",
+          "duong_mon_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "SucManh",
+            "stat": "NgoaiCong",
+            "perPoint": -1,
+            "step": 1
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "NgoaiCong",
+            "perPoint": 2,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "ThanPhap",
+        "stat": "NgoaiCong",
+        "perPoint": 2
+      },
+      {
+        "potential": "SucManh",
+        "stat": "NgoaiCong",
+        "perPoint": -1
+      }
+    ]
+  },
+  {
+    "id": "cai_bang",
+    "name": "Cái Bang",
+    "element": "Hoa",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "tinh_y",
+        "name": "Cái Bang Tịnh Y",
+        "weaponType": "Thủ Sáo",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "cai_bang_ty_01",
+          "cai_bang_ty_02",
+          "cai_bang_ty_03",
+          "cai_bang_ty_04",
+          "cai_bang_ty_05",
+          "cai_bang_ty_06",
+          "cai_bang_ty_07",
+          "cai_bang_ty_08",
+          "cai_bang_ty_09",
+          "cai_bang_ty_10",
+          "cai_bang_ty_11",
+          "cai_bang_ty_12",
+          "cai_bang_ty_13",
+          "cai_bang_ty_14",
+          "cai_bang_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "ThanPhap",
+            "stat": "NgoaiCong",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "o_y",
+        "name": "Cái Bang Ô Y",
+        "weaponType": "Côn",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "cai_bang_01",
+          "cai_bang_02",
+          "cai_bang_03",
+          "cai_bang_04",
+          "cai_bang_05",
+          "cai_bang_06",
+          "cai_bang_07",
+          "cai_bang_08",
+          "cai_bang_09",
+          "cai_bang_10",
+          "cai_bang_11",
+          "cai_bang_12",
+          "cai_bang_13",
+          "cai_bang_14",
+          "cai_bang_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "SucManh",
+            "stat": "NgoaiCong",
+            "perPoint": -1,
+            "step": 1
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "NgoaiCong",
+            "perPoint": 2,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "ThanPhap",
+        "stat": "NgoaiCong",
+        "perPoint": 2
+      },
+      {
+        "potential": "SucManh",
+        "stat": "NgoaiCong",
+        "perPoint": -1
+      }
+    ]
+  },
+  {
+    "id": "ngu_doc",
+    "name": "Ngũ Độc",
+    "element": "Moc",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "ta_hiep",
+        "name": "Ngũ Độc Tà Hiệp",
+        "weaponType": "Song Đao",
+        "primaryDamageKind": "Poison",
+        "skillIds": [
+          "ngu_doc_01",
+          "ngu_doc_02",
+          "ngu_doc_03",
+          "ngu_doc_04",
+          "ngu_doc_05",
+          "ngu_doc_06",
+          "ngu_doc_07",
+          "ngu_doc_08",
+          "ngu_doc_09",
+          "ngu_doc_10",
+          "ngu_doc_11",
+          "ngu_doc_12",
+          "ngu_doc_13",
+          "ngu_doc_14",
+          "ngu_doc_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "SucManh",
+            "stat": "NgoaiCong",
+            "perPoint": -2,
+            "step": 1
+          },
+          {
+            "potential": "ThanPhap",
+            "stat": "NgoaiCong",
+            "perPoint": 2,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "co_su",
+        "name": "Ngũ Độc Cổ Sư",
+        "weaponType": "Trảo",
+        "primaryDamageKind": "Poison",
+        "skillIds": [
+          "ngu_doc_cs_01",
+          "ngu_doc_cs_02",
+          "ngu_doc_cs_03",
+          "ngu_doc_cs_04",
+          "ngu_doc_cs_05",
+          "ngu_doc_cs_06",
+          "ngu_doc_cs_07",
+          "ngu_doc_cs_08",
+          "ngu_doc_cs_09",
+          "ngu_doc_cs_10",
+          "ngu_doc_cs_11",
+          "ngu_doc_cs_12",
+          "ngu_doc_cs_13",
+          "ngu_doc_cs_14",
+          "ngu_doc_c"
+        ],
+        "potentialRules": []
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "ThanPhap",
+        "stat": "NgoaiCong",
+        "perPoint": 2
+      },
+      {
+        "potential": "SucManh",
+        "stat": "NgoaiCong",
+        "perPoint": -2
+      }
+    ]
+  },
+  {
+    "id": "con_lon",
+    "name": "Côn Lôn",
+    "element": "Tho",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "thien_su",
+        "name": "Côn Lôn Thiên Sư",
+        "weaponType": "Kiếm",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "con_lon_01",
+          "con_lon_02",
+          "con_lon_03",
+          "con_lon_04",
+          "con_lon_05",
+          "con_lon_06",
+          "con_lon_07",
+          "con_lon_08",
+          "con_lon_09",
+          "con_lon_10",
+          "con_lon_11",
+          "con_lon_12",
+          "con_lon_13",
+          "con_lon_14",
+          "con_lon_c"
+        ]
+      },
+      {
+        "id": "kiem_ton",
+        "name": "Côn Lôn Kiếm Tôn",
+        "weaponType": "Kiếm",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "con_lon_01",
+          "con_lon_02",
+          "con_lon_03",
+          "con_lon_04",
+          "con_lon_05",
+          "con_lon_06",
+          "con_lon_07",
+          "con_lon_08",
+          "con_lon_09",
+          "con_lon_10",
+          "con_lon_11",
+          "con_lon_12",
+          "con_lon_13",
+          "con_lon_14",
+          "con_lon_c"
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "ThanPhap",
+        "stat": "NoiKich",
+        "perPoint": 1
+      }
+    ]
+  },
+  {
+    "id": "thuy_yen",
+    "name": "Thuý Yên",
+    "element": "Thuy",
+    "homeZoneId": "bien_kinh",
+    "branches": [
+      {
+        "id": "vu_tien",
+        "name": "Thuý Yên Vũ Tiên",
+        "weaponType": "Quạt",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "thuy_yen_01",
+          "thuy_yen_02",
+          "thuy_yen_03",
+          "thuy_yen_04",
+          "thuy_yen_05",
+          "thuy_yen_06",
+          "thuy_yen_07",
+          "thuy_yen_08",
+          "thuy_yen_09",
+          "thuy_yen_10",
+          "thuy_yen_11",
+          "thuy_yen_12",
+          "thuy_yen_13",
+          "thuy_yen_14",
+          "thuy_yen_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "ThanPhap",
+            "stat": "NgoaiCong",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "linh_nu",
+        "name": "Thuý Yên Linh Nữ",
+        "weaponType": "Sáo",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "thuy_yen_ln_01",
+          "thuy_yen_ln_02",
+          "thuy_yen_ln_03",
+          "thuy_yen_ln_04",
+          "thuy_yen_ln_05",
+          "thuy_yen_ln_06",
+          "thuy_yen_ln_07",
+          "thuy_yen_ln_08",
+          "thuy_yen_ln_09",
+          "thuy_yen_ln_10",
+          "thuy_yen_ln_11",
+          "thuy_yen_ln_12",
+          "thuy_yen_ln_13",
+          "thuy_yen_ln_14",
+          "thuy_yen_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "GanCot",
+            "stat": "NoiKich",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "potentialRules": [
+      {
+        "potential": "ThanPhap",
+        "stat": "NgoaiCong",
+        "perPoint": 1
+      }
+    ]
+  },
+  {
+    "id": "minh_giao",
+    "name": "Minh Giáo",
+    "element": "Hoa",
+    "homeZoneId": "quang_minh_dinh",
+    "branches": [
+      {
+        "id": "thanh_chien",
+        "name": "Minh Giáo Thánh Chiến",
+        "weaponType": "Đao",
+        "primaryDamageKind": "Physical",
+        "skillIds": [
+          "minh_giao_01",
+          "minh_giao_02",
+          "minh_giao_03",
+          "minh_giao_04",
+          "minh_giao_05",
+          "minh_giao_06",
+          "minh_giao_07",
+          "minh_giao_08",
+          "minh_giao_09",
+          "minh_giao_10",
+          "minh_giao_11",
+          "minh_giao_12",
+          "minh_giao_13",
+          "minh_giao_14",
+          "minh_giao_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "SucManh",
+            "stat": "NgoaiCong",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "tran_binh",
+        "name": "Minh Giáo Trận Binh",
+        "weaponType": "Bút",
+        "primaryDamageKind": "Internal",
+        "skillIds": [
+          "minh_giao_tb_01",
+          "minh_giao_tb_02",
+          "minh_giao_tb_03",
+          "minh_giao_tb_04",
+          "minh_giao_tb_05",
+          "minh_giao_tb_06",
+          "minh_giao_tb_07",
+          "minh_giao_tb_08",
+          "minh_giao_tb_09",
+          "minh_giao_tb_10",
+          "minh_giao_tb_11",
+          "minh_giao_tb_12",
+          "minh_giao_tb_13",
+          "minh_giao_tb_14",
+          "minh_giao_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "ThanPhap",
+            "stat": "NoiKich",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "huyet_nhan",
+        "name": "Minh Giáo Huyết Nhân",
+        "weaponType": "Trảo",
+        "primaryDamageKind": "Poison",
+        "skillIds": [
+          "minh_giao_01",
+          "minh_giao_02",
+          "minh_giao_03",
+          "minh_giao_04",
+          "minh_giao_05",
+          "minh_giao_06",
+          "minh_giao_07",
+          "minh_giao_08",
+          "minh_giao_09",
+          "minh_giao_10",
+          "minh_giao_11",
+          "minh_giao_12",
+          "minh_giao_13",
+          "minh_giao_14",
+          "minh_giao_c"
+        ],
+        "potentialRules": [
+          {
+            "potential": "SucManh",
+            "stat": "NgoaiCong",
+            "perPoint": 1,
+            "step": 1
+          }
+        ]
+      }
+    ],
+    "potentialRules": []
+  }
+]

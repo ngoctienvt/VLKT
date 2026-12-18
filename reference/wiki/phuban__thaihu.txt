@@ -1,0 +1,67 @@
+URL: https://sites.google.com/view/vlktwiki/phuban/thaihu
+
+role="main" tabindex="0">Thái Hư Huyễn Cảnh
+THAM GIA
+Phụ bản mở mỗi 20 phút
+Thời gian khiêu chiến: 9 phút 50 giây
+Yêu cầu cấp độ: 80
+NPC tham gia: Thần Du Chân Nhân ở Đại Lý
+NỘI DUNG
+Thái Hư Huyễn Cảnh Thường (Cấp độ 80 - Chuyển sinh 6)
+Phụ bản không có Boss mà chỉ có quái vật tinh anh
+Mỗi ải sẽ xuất hiện 40 quái vật ngẫu nhiên trong 8 loại quái vật, tiêu diệt toàn bộ quái vật vượt ải thành công
+Phụ bản có tất cả 10 ải, thuộc tính của quái vật sau mỗi ải sẽ mạnh hơn thuộc tính gốc
+Thái Hư Huyễn Cảnh Địa Ngục (Chuyển sinh 7 trở lên)
+Từ ải 1-10 giống như phụ bản Thường
+Chuyển sinh 7 có 13 ải, từ ải 11 quái vật sẽ xuất hiện theo loại riêng biệt của mỗi ải
+Chuyển sinh 8 9 10 có 15 ải, từ ải 13 quái vật sẽ xuất hiện theo loại riêng biệt của mỗi ải (ải 14 và 15 xuất hiện quái vật mang thuộc tính Âm)
+PHẦN THƯỞNG
+Danh vọng, chân khí, kinh nghiệm
+Vượt qua mỗi ải sẽ nhận được Vòng Thái Hư Bát Quái tùy thuộc vào loại quái: 
+- Thái Hư Thực Nhân Thảo: quẻ Càn, đổi được 3000 lượng bạc
+- Thái Hư Kiếm Sát: quẻ Khôn, đổi được 3000 chân khí
+- Thái Hư Phụng Hoàng: quẻ Khảm, đổi được 3 Thiên Thạch
+- Thái Hư Thố: quẻ Đoài, đổi được 20 vạn kinh nghiệm
+- Thái Hư Mao Ngưu: quẻ Cấn, đổi được ngẫu nhiên 1 trong 8 quẻ
+- Thái Hư Cầm Tiên Tử: quẻ Ly, đổi nguyên liệu chế tạo ngẫu nhiên Da Sư Tinh, Hắc Ô Tinh Thạch, Thiết Tuyến Tinh Mộc
+- Thái Hư Đà La Ni Tăng: quẻ Chấn, đổi ngựa Hốt Lôi Bác tại Mã Phu hoặc Trứng Linh Thú Sơ Cấp 
+- Thái Hư Ngọc Hư Tử: quẻ Tốn, đổi được 1000 công trạng
+Khi tiêu diệt quái vật có tỉ lệ rơi Triệu Yêu Phù cấp 1, sử dụng để triệu hồi Boss Hoàng Kim cấp thấp (có thể sử dụng bất cứ bản đồ nào ngoài thành thị)
+Ở phụ bản chuyển sinh cấp cao khi vượt ải có tỉ lệ rơi Triệu Yêu Phù cấp 2 3 4 (xem chi tiết tại đây)
+Khi hoàn thành 10 ải cấp độ chuyển sinh 4 trở lên sẽ rơi ra Nhân Sâm Vạn Năm. Nhân vật sử dụng sẽ tăng 100 điểm tất cả thuộc tính (mỗi nhân vật chỉ có thể sử dụng 1 lần)
+Thu thập đủ 8 Vòng Thái Hư Bát Quái có thể đổi Mật Tịch Giang Hồ Sơ Cấp
+Hoàn thành phụ bản chuyển sinh 8 sẽ nhận được Thái Hư Thần Du Đan (tăng điểm kinh mạch)
+Hoàn thành phụ bản chuyển sinh 9 sẽ nhận được Thái Hư Huyền Hoàng Đan (tăng điểm kinh mạch)
+Hoàn thành phụ bản chuyển sinh 10 sẽ nhận được Thái Hư Cửu Thiên Đan (tăng điểm kinh mạch)
+TRANG BỊ
+Khi thu thập đủ 8 loại Vòng Thái Hư Bát Quái có thể tới Thần Du Chân Nhân đổi một trang sức Thái Hư 80
+Khi vượt ải có cấp độ chuyển sinh 2 trở lên sẽ có tỉ lệ rơi Cửu Thiên Ngưng Lộ, mang vật phẩm tới Thần Du Chân Nhân có thể nâng cấp trang sức Thái Hư 80 thành trang sức Cửu Thiên chuyển sinh 2
+Khi vượt ải 4 trở lên của phụ bản từ chuyển sinh 4 sẽ có tỉ lệ rơi Huyền Hoàng Linh Dịch, mang vật phẩm tới Thần Du Chân Nhân có thể nâng cấp trang sức Thái Hư Cửu Thiên thành trang sức Huyền Hoàng chuyển sinh 4
+Khi vượt ải 8 trở lên của phụ bản từ chuyển sinh 7 sẽ có tỉ lệ rơi Hạo Nguyệt Ngưng Sương, mang vật phẩm tới Thần Du Chân Nhân có thể nâng cấp trang sức Thái Hư Cửu Thiên thành trang sức Hạo Nguyệt chuyển sinh 7
+
+IMAGES (25):
+https://sites.google.com/sitesv-images-rt/APXyLQeTT_dWhwNysImOX58j7yZUZUen5rbQKk71fEczAYXuozDY6i0-FBrZOHwkNtxfJqK_i8WNfKYjcgEg52WarHqqHsiqG4jOwZi3cWs71bv4ExyvisQKsV8RtfTy8wFmWIMIXh_075rU9_oajrxgblggBSH2GWaNFXjzhwCcPwGsTb98BuOVuPsL18eYsmP8EnQzRBzdrF5V675f2hMdmcRnGnYnY06rylBtGHDP=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfvz94oD0xTRbNbSgQ-xmpoUhmssJ_q_rqC_qn0lMVztw5FLC0WBkR40yyqdylSl6N5soTt28lGbOZYuSP2dYfiQWcEt-McALsaCCVpm4dwDSPrQ9sBH9cogJrZe3VuCwJ3_sT4Y2hVBptgFBryhAMUT4i2ALdTpujI4NadvAD4hcqrLtx5ogqBjO5AHjbyEZS3A16LkxH1zMR974srGk76V2CO0BEyLvVzA_HtYDA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQebkU0geNS2ALKbxtP1Ti0725V0rpprJCxnfl1zRFswArt7OliY5TLmmJpC4LZ1DU84FETx83TT4fcBtSrVb10O8vk7iN7pCa-LYw0WUljkFfQk321iTXNviwg_0cJlKM2ooUCgxaiLmUbSO1tqjTH9EC6zLE__xLpYRi4RlX4WRgrlN2QUWEhNHIbnNU8K7NBe_MvtrPTsIEKdU5b0UbY0B3I1HnGzWrYu1-CuXOY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf-uLEJ10xUp59SKwfeZ0ODE1oyquCWpyzJ0wzt8uaMFHuzK8YQzdOdpBQAno0veP-Q6MwcwtzpDFxhkAp831a0mXagIfalxb9QNLqJeicxR2bAkjGq64Bqe_rvHgBQi8Am2VmzxUfcOWAuNHYWXKVCZu5BKTtImM-kveynqhhQmx69pmhUaqAVyOYTN8SDYJ-OMKV_AtXDl7n0rMF7uUn2vITVVy5gMKBuoenh=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdm-DoQ0ECbmNrFfthtI_1bTV71yxaBxoldzwvXKB1pElLPBVMPjFCxi2Gn60tXt3eFBd8nlJzs3UiWgqm5jTXlccLMGIpzZJayg-U2P_PBLIuDbLCKBJF1XaYDXT8m7-_oPnFlqMv_nPIwW5DvmoJTvm4h9iocE9zzQqWs2omlbwFdzCILbwrkmZ-G7jYAayA22jgMn0u2_2DHzhbZhDXyGucDby2fWp3SpTsducU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdb3mSP740QzVlEVf3EucS637oH_bmd0D6r-pgdOiZApJqcXsp0FHs3BgV2tSGZWKTmqDhhBpnl3tI5mLHCCJ1YKT44ZOVRfjVXJZBRcTYow5aPnPFzMg3yf7fIm_eJXj2iGXFzn_ndNZBEeJj3rX4kgt0MZfoWKShshf6CX4yTjziR1wkxnUTrauPB6I99Di0V9b1fG23VurFm1GScAj5HTxHDbueZCG_sFJTpSlM=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQej5YOdxvKGvaPa61V0U7GsipJVycov5Jo46H9ePIBRQO4SbawemmcyB7Weyd3yfYP7-ERWlJDY8Zzx3h1aKlkyJRlylR2755MD1t7zvydNgmrzfxPPqfo7aaRcMbU71oCGiRHJ_kUIgeqo9lbUJcWvvgYpm4Py1qkmMTwxBhhS8MeZpMx7EcwbIEalLDw6YlPYjR1TBPAiWI_nKf0Uk4ZGf2VM77f_spvGHsvN1yY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfZjgcqRHKoMQ4njk5mefnG6JNcer-1jGdjA-JssSTZeO93myAyUeMbxbAXsVpZoF7Ssd3nEexgjMT-CMZFJInSio0-EvuaJNgM-6js5NJN3JtUbZkfHohW9x4zs7t2n-HmkdeeSVIDLaEtC83Q6aztEcibsyBV0ZFALAWeUA4nI6M1HN5S4cit5R940ooQyqGDQo6xwQjgxU-WfkIvgSl6o7UKz6UEG8pVn8KjxEM=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc_Rc8KtsXHyJQFLj3oJ4J8fUCYuo1xIUaKgeC1-XfA1RI3pTTsTt1NbBp9mnENVevhOrKYWN8SXcUCflbgCv1BtKKfM14kap-3m1SMaCrK8D8E1oFG075fSsKr4X3Ht1mhsp663n_uMwHn5c3KBZMeDXG738fbo8qE-a5YPV6Ix-viVcnK2YJNnkk_PbsQhJgmEzLhtU6dmFSBq8TNmsbd-wUPbfdNVdNFTa1R=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfSFAYEe13gKJ6hxqAGYH5ZFtedhWblpblB4bAX3a-EE25WtVJ4xWfAzR5Rqsgn6ynD-Si265rgG4MBxuc3SSG9o591TN6zQhNgmE3j4Z9oqnbTBzu-zcI0i4u1diNhIRMus_IHGIDBzSX2_rign0CvFKtUC7e5RTSf_5rxTFao5xKoJR0HS-JgE7oFuS0QvKX9Nfe2oC0XJMW2uvOZ5BtRyQuL6hDHFAEzAqL4Wp4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe-oNRi0Wji6Cu-9Vhf9HwLAbQqXN1qygX-6gf66T9BhrUERBpPwlYkVz92wtAgbzg32FGrtZRKJY8gNd5fPK9HG9egirvbk8uJRanvxyJzQhxxubUCVGZALQOkL1-NxkN5hbtozi6CgxZqTlxxxbCjk_x5w5ia-73pmFC7CfFFIHT9XPsZInj87Euogo17cbZl8J9I9VWJRJMLu1Aj9osreCSteWEWzA9W_lKb=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfWJSZ4yMqA5-JBoQqdLwylMNR48aJHWxl9YnOX3oYbjzUFOJtXQyXVaQAchYg60q2nRf-7xWP3OGW7aC-zxB458NQLDZLZQVAWPWrt3YfpFXmh5p4JuIiQD3jPSUJjy8hWLKjsaycHgGeqrr8PNzOfmSUNdxK7x6Vgxog3TMRMu-r1PWQ5C45J35Zf4qZ9j2OP_5hyWwrEIVjeXDgfV0daN9ECBY9vtSY7GeJU3d8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc9F6c-Ecs28AZTN_qTo7e00kz3Hl5AFf3zimwCl6VDn5Nbjg6A18P9QAa7d7W-WlDMrINllfAPh_jD3O-soM3AEGfywXF1ATHYjDfCBa7O6e8k2IYfykTlqMMJIGJn4cGK3wf7bYtW9JVktKoIr2T2Ot8ZgSrQaAyIa1a5TCLoKXpCDUY06R8j0iOfBIvNkd-2IXaUopkhMVWk_wxq6s8KTcToseMk_7AwG2tBTxA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQchHZVYnGFiif8G2Xxwx4712kSOrmlTyPJVJ91iVZpWUpfOdaxuQiIZMSCtSdVUzA0_x72zZCSfzGcwWRpQ84WhrGbLXSGBp5vxzutzAxY6r9jQeRC5B91HCWVfSrleA3d492XvOMK87n4NCWsCINPuzzAWQwtt76c8RLm0UJGQ05sPVub6Yq8ChsJa1jV9cD1HoxPKi0pn4GT9lxU7oY-GEeb0auc8UfdgipvtybA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcz3V0QIMt3lnhlGJfLFUlCNNONWil1cnW_nSAh_wp_19DUf0PDoqKUoCB3SrVxYi6hWekAmaJ1YgDSp02OC_NtjZnCyvMwAS8ao5anhv1NXKZWnoO7JHNzC9yPdWwCxdsd_UDiKKqn1_YgJiIJOw1UD5fFM2fvVZEvVmWWwyoIw8Ia16OsVFOphxJ_XcYCeRCbO0eYvYH_IY3SqdHJ0YsfnlllFlqQ2AXPm5NG=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeXos_6ke3HDvuPolOtP9yy-WiWnANw2DVZU2HLRK9lZjEhNEbTWHuAsf3VvJHfdD0vVBDJDqdjZjToqRbgpRysCD2xufXE6_s5XCepMXulLLkNVyIi3s2puOxuq8G3GrFxpJ3ENo4HtcX2gLDuwE0ALC0L3dN7rSkJsBibi9LGy3BwaS_cQG-VIcR7bE-GbH8XYJlbWbZNDymiFkxDzuiJzAB8GaQXA3c49r6j=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdZOA33trAPqZLZaWyt1XMRuv5YkbpSbuN7bCOCO5Qbk0xSdGcgJMjpP_xYdFMMA-hfuvxGQZDJ6LIgMsLOQ2hvaOQSpAemFOpQP9_01UJA-SFv9CANx30cs_OXSImk1kt1wYiBEpO2i6HOumayTuix76GkKK71n-P016L83hLDbyjASe2GQNNPXWBhhT8bEEyiPawRQzVoIn3hQsYFoePoR-g=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfJCyHiEI9QxYNIZqzvC1j8ibgIR0pIFvF1d1z3Dm8QBg6p9gkx8L81KFISHMbv4octyzySnQKhhPxnrcM2ykqFK2j_1mxn4EjRhgaBWaPyEwtcyPWJ5RAGRh079IcUOJlRN6xePOkNTvPSZ8VLmyLL0ftpHogeEOombKMilejLhY2TTINQTpDEkKwhlFedNGDySKWgcREN31tnm8I54Uc68ZMXbCbth68zjMDN6Ow=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfzfT2e8dL2LTL-RxytKXjuc3BuOQmdXr8QSpwfHcH0BDsCopgziHcw4dbuR1l0GDrAHx1eMkbpSvg29GW3WWRlwNrvXRrONWBHYJOPCXLF6ieTM7qBeCz7XneAH2-xX8jdMOLsTUz9nAecSNFwvMCFJMPmQjT3sehZarIhHHQGm_3VuY50YcJ8dl_IrcJdgb7tfI4dVryhaiF5XpBwpjaatgtSR8ThcbRWpZLjgtQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcWh5ysRXIAA7wGb_BChRkzXLAgSe-YwBKxkhyza4Z5HViXilnhaxQI-X7hKAGEaoxCg5z8dEuH1UxoOz5lmcK7gp752SN1gdpiP7_r-N_70dEqSS8fX1ifA72IUQYh-gT-9m-XSMgDygrv2F7yK0PISmUUHNR-6ixZaWR37UcGoI3T1sCBWExsQ6VCF4nZoo240aovN8Lc9Np50OMi0VGWvrwu4NBlL3AlIoeeRb8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfhuHW7U5_6A-kUGozcf4vuMoz1luOxHVCeoSTi4bLRtPhfGCnVWgbD4ZPSMN9gstq3hGQpUdoMt9Dy0cgHKw_t1l_ndN7elvjClO9DKuuUeg6_YybUCC7mRHm4cd75XOSqG2-IG7bmWPt52n2t97WNksDdNGyr_c_8fo7f_mKeA2lv57uQjkiJWEPabOw_3i1rE5REcVDkDZOlplPe-0Ln9dGIOFtA0xWEzEOXT-c=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfL9fNdVjjdGOq5QCbWZeXDTs2ZnyttsN2fUam827H5aRm62z_cNjcA6CWiUNAz39rCMdBrhIFvF099vkhgSBfgmB6QkmAOu_rOGVyadmLoLSHxvfhjpfTku5rCCu4QSnNgSxitldJdykF_gBbgQ9mf4rRQRpnK992r_qn55ynI2rxaj1hYoZt1TC2ocrskNvBHBhMpFVpKoJUXeGeLDu5eVDhBYcwqKss1ilgJ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfed0T9Z5dluLMby8SttZQpU4xTT3LMjdw2GbMEF8_9h4BPwGNWQD1qXQCdczTg6dPzsWhTklr7O9xbCLZyYopZW_-NHp9ctqhk09C51KlMlCTHPkPFwJMqqsIiuqXqioJbVq_crzA948tLm3IlTQj7NsSLQb0jq27Q16qP6N-UYV1g7MOUDB9VWA-YlaGXMm8EmKVg47Cj6Ig6D3nMoHDeY8g3bVTTghVFkPLM=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcaSZwxsGv-IZxXBbcmWt16UqDx3gPjuiiCsKdZgKuQJZfnlXCKuUcQzwKSsgMsqH6v_Bly--na8p-PJuCw4uZ4xwlpwiycgXUuEUZxceWKNY-rHzsXkD4zSyhEnclGRCSjiE-OqePS97B8k-N-GC5IeaGgZ8vXciBP_vCt7gBENtPW9MxnwiV1XOYNzj_tn4EbukwZLguGMvDVNrxl8w8fXr_IcThWfYcOFUXSO80=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc4kEdVIWv3Rb4k4Gvp8gFrz6kKf4adm03FizvC3Uz7E08pVNmzjBFtwGjhEhRCLvjIylRqYKb2NfdRI2wvvFfQf4_p5C8u86F_GJfeQ4eiQOjcJK7jPGvjunnDDdicEcIvRZPY2PCv4KUhviJgq_jHtHzhodwrIB5WTLnReZNar31eMFtSzjqc2EfbGvZVti9_Qk99qc6Tr1zfUvciX0nN-A1wZb1RofyAnj1w=w1280

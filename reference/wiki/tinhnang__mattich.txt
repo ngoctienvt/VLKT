@@ -1,0 +1,40 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/mattich
+
+role="main" tabindex="0">Mật Tịch Môn Phái
+MẬT TỊCH
+Khi người chơi nhận thưởng tích lũy mốc 50 nhiệm vụ sư môn sẽ nhận được Mật Tịch Môn Phái
+Phím tắt thao tác Mật Tịch là Y
+Mật Tịch Môn Phái khi tăng cấp sẽ gia tăng điểm thuộc tính tiềm năng
+Khi nâng cấp Mật Tịch đến cấp độ 10 sẽ mở ra kỹ năng Mật Tịch. Mỗi 10 cấp tiếp kỹ năng mật tịch sẽ tăng thêm 1 cấp, tối đa 10 cấp
+Mật Tịch Cao Cấp
+Có thể nâng cấp tại "NPC Bán Trang Bị Cao Cấp ở môn phái" các phái khi Mật Tịch sơ đạt cấp độ 100
+Yêu cầu nâng cấp: nhân vật đạt Chuyển Sinh 3, ngân lượng, điểm Sư Môn đạt cấp 6 và Thiên Tàng Quyển (rơi từ Cao Thủ Môn Phái chuyển sinh 3 trở lên, cao thủ cùng hệ phái sẽ tăng tỉ lệ rơi)
+Nâng cấp kỹ năng mật tịch, thêm 1 dòng thuộc tính (hiển thị dưới cùng trong kỹ năng)
+Yếu quyết sơ cấp giới hạn ở cấp độ 5
+Yếu quyết cao cấp sẽ có hiệu quả khi cấp độ của Mật Tịch Cao Cấp đạt 20
+Yếu quyết cao cấp sẽ tăng theo cấp độ của Mật Tịch Cao Cấp (mỗi 20 cấp mật tịch tăng 1 cấp yếu quyết cao)
+Có thể nâng cấp yếu quyết sơ cấp lên cao cấp
+TĂNG CẤP MẬT TỊCH
+Để tăng cấp mật tịch cần sử dụng 1 trong 3 vật phẩm: 
+Tiểu Nhân Sâm Quả: tỉ lệ nâng cấp 30% (hoàn thành nhiệm vụ Sư Môn, Boss Thế Giới)
+Đại Nhân Sâm Quả: tỉ lệ nâng cấp 80% (hoàn thành nhiệm vụ Sư Môn, trồng cây Tứ Linh)
+Tu Chân Yếu Quyết: tỉ lệ nâng cấp 100% (đổi ở Hành Cước Thương Nhân, đổi ở Đầu Bếp Bang Hội, nhận thưởng mốc tích lũy Sư Môn)
+Khi sử dụng Nhân Sâm Quả tăng cấp mật tịch thất bại sẽ gia tăng tỉ lệ của lần sau
+YẾU QUYẾT
+Yếu quyết sau khi nhận được sẽ được lưu trữ ở giao diện Mật Tịch (Y)
+Chi tiết về thuộc tính yếu quyết xem ở mục Môn Phái
+Mỗi 20 cấp độ mật tịch sẽ cho một ô yếu quyết, người chơi có thể ép các loại yếu quyết để bổ trợ cho kỹ năng vốn có, thuộc tính của yếu quyết sẽ tăng theo cấp mật tịch mỗi 20 cấp độ.
+Khi nhận thưởng tích lũy nhiệm vụ sư môn từ 60 trở lên, người chơi sẽ nhận được Yếu Quyết kỹ năng từ thấp đến cao. 
+Yếu quyết có thể tháo ra
+Ngoài ra có thể mua yếu quyết ngẫu nhiên tại Hành Cước Thương Nhân bằng điểm tích lũy Mộc Nhân khi tham gia Mật Thất Sư Môn
+Yếu Quyết Kỹ Năng Trấn Phái nhận được từ nhận thưởng tích lũy sư môn 200 nhiệm vụ
+Yếu Quyết Cao Cấp
+Khi nhận được yếu quyết tương ứng đã tồn tại sẽ đổi thành Yếu Quyết Tàn Quyển
+Sử dụng Yếu Quyết Tàn Quyển để nâng cấp Yếu Quyết Sơ Cấp thành Cao Cấp tại Hành Cước Thương Nhân
+Số lượng Mảnh Yếu Quyết Cao Cấp yêu cầu sẽ tùy vào cấp Yếu Quyết cần nâng cấp
+Cấp độ Yếu Quyết Cao Cấp sẽ được tính theo cấp độ của Mật Tịch Cao Cấp (mỗi 20 cấp độ mật tịch tăng 1 cấp độ yếu quyết)
+
+IMAGES (3):
+https://sites.google.com/sitesv-images-rt/APXyLQdG7N-7JmiptmzAMBPPyyEAF_ABWY_rhUn-fyfEWfCp1yPm38BjSi1ECpy96mqxsMiEyg3hnZwOQPDOST3--SM_n9MrA_X5RNj0OqIvcMOx18Yv969Kg9TGaGTE5RL3JKr9UIQR9OY78NtwBWNXM-exWrIUe7Y2SxC85WeX4Ybr5nDvEDKpdlVRFyS4OD6sD1UhfJbaHwKV4_LtJslBcJEv8VR4Xr9njkphOsGchLw=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdqcfqHebolQizCrGWxjYc-4C6-KnzN-8XgHjP7DQMLcdYdYtKOJ19yve901jQFTyS4u1lcbw23oOy9DKjz-lpW1E-XTvKRu9sdHMuAZRgO_wP2vABpj3XN3C9ZJoY_PGF5mV4vWcIJLT_9dI49Su3GJ_tdBIVmRl-mIkLOBRsg36828KjccbAdrLDcwQ-MIRNj0Tfon1TlIRQ_8PWOvTtn4HcK1dpIOp76o9zZ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcxWMYQJETDwWECVVU-2h_mVtCFw31ETbCvjCcWiFT8lf71Jza_OBoV7Z-QG5csw_DDaeipFJmRTkPpOqYEzKhvHa3zCbAe1E_8BGqwVJ8FoatZlYjrW1KoBlh67e25n-ntmFuPz3mqnri6Ac_onIeyx04Ba0Zue8AI3uM4ioMlJogXSOSC3zxlpD2VDY3r6G1ydFVbhlEqwB9mkx4D-wpyZ_6X2hPqAWMiXG6GXck=w1280

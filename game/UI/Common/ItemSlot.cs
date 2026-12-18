@@ -1,0 +1,215 @@
+using System;
+using Godot;
+
+namespace VLKT.UI;
+
+/// <summary>Dữ liệu kéo-thả giữa các ô (túi đồ, trang bị, thanh hành động).</summary>
+public sealed class SlotDragData
+{
+    public string Source { get; init; } = "";   // "bag" | "equip" | "hotbar" | "skill"
+    public string Key { get; init; } = "";      // instanceId, tên ô trang bị, id kỹ năng...
+    public Texture2D? Icon { get; init; }
+}
+
+/// <summary>
+/// Ô vuông dùng chung: icon, viền màu phẩm chất, số lượng góc dưới phải, "+N" cường hoá góc trên trái,
+/// quét hồi chiêu, khoá, tooltip, chuột trái/phải, kéo-thả.
+/// </summary>
+public partial class ItemSlot : Control
+{
+    private readonly TextureRect _icon = new() { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
+    private readonly Label _glyph = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
+    private readonly Label _count = new() { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
+    private readonly Label _plus = new() { MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
+    private readonly Label _hotkey = new() { MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
+    private readonly ColorRect _dim = new() { Color = new Color(0, 0, 0, 0.55f), MouseFilter = MouseFilterEnum.Ignore, Visible = false };
+    private readonly Label _cdText = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
+    private readonly Label _lock = new() { Text = "🔒", HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore, Visible = false };
+    private StyleBoxFlat _frame = VlktTheme.Flat(UiColors.SlotBg, UiColors.JadeDark, 3, 2, 0, 0);
+    private double _cdFraction;
+    private bool _hover;
+    private bool _selected;
+    private bool _hasContent;
+    private static Texture2D? _emptySlotTex;
+    private static bool _emptySlotChecked;
+
+    public SlotDragData? DragData { get; set; }
+    public Func<string>? TooltipProvider { get; set; }
+    public Func<SlotDragData, bool>? CanDrop { get; set; }
+    public Action<SlotDragData>? Dropped { get; set; }
+    public Action? LeftClicked { get; set; }
+    public Action? RightClicked { get; set; }
+    public Action? ShiftLeftClicked { get; set; }
+    public Action<Vector2>? DraggedOutside { get; set; }
+
+    public ItemSlot(float size = 48)
+    {
+        CustomMinimumSize = new Vector2(size, size);
+        MouseFilter = MouseFilterEnum.Stop;
+        FocusMode = FocusModeEnum.None;
+    }
+
+    public override void _Ready()
+    {
+        foreach (var c in new Control[] { _icon, _glyph, _dim, _cdText, _lock, _count, _plus, _hotkey })
+        {
+            c.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+            AddChild(c);
+        }
+        _icon.OffsetLeft = _icon.OffsetTop = 3; _icon.OffsetRight = _icon.OffsetBottom = -3;
+        _glyph.AddThemeFontSizeOverride("font_size", VlktTheme.FontHeader);
+        _count.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
+        _count.OffsetRight = -3; _count.OffsetBottom = -1;
+        _plus.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
+        _plus.AddThemeColorOverride("font_color", UiColors.Accent);
+        _plus.OffsetLeft = 3; _plus.OffsetTop = 0;
+        _hotkey.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
+        _hotkey.AddThemeColorOverride("font_color", UiColors.Accent);
+        _hotkey.OffsetLeft = 3; _hotkey.OffsetTop = 0;
+        _cdText.AddThemeFontSizeOverride("font_size", VlktTheme.FontHeader);
+        _lock.AddThemeFontSizeOverride("font_size", VlktTheme.FontHeader);
+        TooltipService.Attach(this, () => TooltipProvider?.Invoke() ?? "");
+        MouseEntered += () => { _hover = true; QueueRedraw(); };
+        MouseExited += () => { _hover = false; QueueRedraw(); };
+    }
+
+    public override void _Draw()
+    {
+        if (!_emptySlotChecked)
+        {
+            _emptySlotChecked = true;
+            _emptySlotTex = UiAssets.Ui("buttons/FrameButton_otrong.png");
+        }
+        _frame.BorderColor = _hover ? UiColors.GoldBright : _selected ? UiColors.Accent : _frameColor;
+        _frame.BorderWidthLeft = _frame.BorderWidthRight = _frame.BorderWidthTop = _frame.BorderWidthBottom = (_hover || _selected) ? 2 : 1;
+        DrawStyleBox(_frame, new Rect2(Vector2.Zero, Size));
+
+        // Họa tiết hoa sen / bát quái chìm trong ô trống (đặc trưng VLKT 2.396)
+        if (!_hasContent)
+        {
+            var inner = new Rect2(2, 2, Size.X - 4, Size.Y - 4);
+            if (_emptySlotTex != null)
+            {
+                DrawTextureRect(_emptySlotTex, inner, false, new Color(0.55f, 0.85f, 0.82f, 0.32f));
+            }
+            else
+            {
+                var c = Size / 2f;
+                float r = Mathf.Min(Size.X, Size.Y) * 0.34f;
+                var col = new Color(UiColors.Jade, 0.14f);
+                for (int i = 0; i < 8; i++)
+                {
+                    float a = i * Mathf.Pi / 4f;
+                    DrawLine(c, c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r, col, 1.2f, true);
+                }
+                DrawArc(c, r * 0.42f, 0, Mathf.Tau, 16, col, 1.2f, true);
+            }
+        }
+        // Viền sáng nội nhẹ trên cạnh trên để tạo khối ngọc
+        DrawLine(new Vector2(2, 2), new Vector2(Size.X - 2, 2), new Color(1, 1, 1, 0.08f), 1f);
+
+        if (_cdFraction > 0.001)
+        {
+            // Quét hồi chiêu dạng nan quạt từ trên, theo chiều kim đồng hồ
+            var center = Size / 2;
+            float r = Size.Length();
+            float start = -Mathf.Pi / 2f + (float)(1 - _cdFraction) * Mathf.Tau;
+            var pts = new System.Collections.Generic.List<Vector2> { center };
+            const int steps = 24;
+            for (int i = 0; i <= steps; i++)
+            {
+                float a = start + (-Mathf.Pi / 2f + Mathf.Tau - start) * i / steps;
+                var p = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                pts.Add(new Vector2(Mathf.Clamp(p.X, 0, Size.X), Mathf.Clamp(p.Y, 0, Size.Y)));
+            }
+            DrawColoredPolygon(pts.ToArray(), new Color(0, 0, 0, 0.6f));
+        }
+    }
+
+    private Color _frameColor = UiColors.JadeDark;
+
+    /// <summary>Đánh dấu ô đang được chọn (viền vàng kim).</summary>
+    public void SetSelected(bool selected) { _selected = selected; QueueRedraw(); }
+
+    /// <summary>Đặt nội dung ô. Truyền null/empty để làm trống.</summary>
+    public void SetContent(Texture2D? icon, string glyph, Color frame, int count = 0, int plus = 0, bool dimmed = false)
+    {
+        _hasContent = icon != null || !string.IsNullOrEmpty(glyph);
+        _icon.Texture = icon;
+        _glyph.Text = icon == null ? glyph : "";
+        _glyph.AddThemeColorOverride("font_color", frame);
+        _frameColor = frame;
+        _count.Text = count > 1 ? count.ToString() : "";
+        _plus.Text = plus > 0 ? $"+{plus}" : "";
+        _icon.Modulate = dimmed ? new Color(1, 1, 1, 0.4f) : Colors.White;
+        QueueRedraw();
+    }
+
+    public void SetEmpty(Color? frame = null)
+    {
+        SetContent(null, "", frame ?? UiColors.JadeDark);
+    }
+
+    public void SetHotkey(string key) => _hotkey.Text = key;
+
+    public void SetLocked(bool locked) { _lock.Visible = locked; _dim.Visible = locked; }
+
+    public void SetDim(bool dim) => _dim.Visible = dim;
+
+    /// <summary>Hồi chiêu: remaining/total giây. total ≤ 0 hoặc remaining ≤ 0 thì tắt.</summary>
+    public void SetCooldown(double remaining, double total)
+    {
+        _cdFraction = remaining > 0.05 && total > 0 ? Math.Clamp(remaining / total, 0, 1) : 0;
+        _cdText.Text = _cdFraction > 0 ? (remaining >= 10 ? $"{remaining:F0}" : $"{remaining:F1}") : "";
+        QueueRedraw();
+    }
+
+    public override void _GuiInput(InputEvent e)
+    {
+        if (e is InputEventMouseButton { Pressed: true } mb)
+        {
+            if (mb.ButtonIndex == MouseButton.Left)
+            {
+                if (mb.ShiftPressed && ShiftLeftClicked != null) ShiftLeftClicked();
+                else LeftClicked?.Invoke();
+            }
+            else if (mb.ButtonIndex == MouseButton.Right) RightClicked?.Invoke();
+        }
+    }
+
+    public override Variant _GetDragData(Vector2 atPosition)
+    {
+        if (DragData == null) return default;
+        var preview = new TextureRect { Texture = DragData.Icon, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, CustomMinimumSize = new Vector2(44, 44), Modulate = new Color(1, 1, 1, 0.85f) };
+        SetDragPreview(preview);
+        _dragWrapper = new DragWrapper { Data = DragData };
+        return _dragWrapper;
+    }
+
+    private DragWrapper? _dragWrapper;
+
+    public override bool _CanDropData(Vector2 atPosition, Variant data)
+        => data.AsGodotObject() is DragWrapper w && CanDrop != null && CanDrop(w.Data);
+
+    public override void _DropData(Vector2 atPosition, Variant data)
+    {
+        if (data.AsGodotObject() is DragWrapper w) Dropped?.Invoke(w.Data);
+    }
+
+    public override void _Notification(int what)
+    {
+        // Thả ra ngoài mọi ô hợp lệ: báo cho chủ ô (dùng để vứt đồ)
+        if (what == NotificationDragEnd && _dragWrapper != null)
+        {
+            var vp = GetViewport();
+            bool ok = vp.GuiIsDragSuccessful();
+            if (!ok && DragData != null) DraggedOutside?.Invoke(GetGlobalMousePosition());
+            _dragWrapper = null;
+        }
+    }
+
+    private partial class DragWrapper : RefCounted
+    {
+        public SlotDragData Data { get; init; } = null!;
+    }
+}

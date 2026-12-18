@@ -1,0 +1,47 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/mattichgiangho
+
+role="main" tabindex="0">Mật Tịch Giang Hồ
+GIỚI THIỆU
+Để mở giao diện Mật Tịch Giang Hồ cần bật giao diện nhân vật (phím B). Sau đó bấm trực tiếp vào biểu tượng mật tịch giang hồ ở cột bên phải (bên dưới mật tịch môn phái). Hoặc bấm nhanh phím tắt ~
+Chọn lựa và bấm vào Mật Tịch Giang Hồ trong các ô hiện lên bên phải để sử dụng
+Khi sử dụng mật tịch nào thì thuộc tính của mật tịch đó sẽ tăng cho nhân vật
+Phím tắt sử dụng kỹ năng Mật Tịch Giang Hồ đang trang bị là V
+Mật tịch giang hồ có 4 phẩm chất, nếu đã sở hữu mật tịch sẽ nhận được 1-4 Mảnh Mật Tịch tùy vào phẩm chất mật tịch
+Có thể sử dụng Mảnh Mật Tịch để đổi Võ Lâm Mật Tịch (Hạ - Trung - Thượng - Siêu) yêu cầu 1 mảnh, 4 mảnh, 8 mảnh, 20 mảnhtại Đặc Sứ Võ Lâm ở Biện Kinh
+Sử dụng Võ Lâm Mật Tịch tương ứng để tăng cấp cho Mật Tịch Giang Hồ
+Mật Tịch Giang Hồ có 10 cấp độ, mỗi cấp độ sẽ nâng cao kỹ năng mật tịch
+Mật Tịch Giang Hồ - Sơ Cấp tăng vĩnh viễn cho nhân vật 1 điểm tất cả thuộc tính mỗi cấp độ (kể cả khi không trang bị)
+Mật Tịch Giang Hồ - Trung Cấp tăng vĩnh viễn cho nhân vật 2 điểm tất cả thuộc tính mỗi cấp độ (kể cả khi không trang bị)
+Mật Tịch Giang Hồ - Cao Cấp tăng vĩnh viễn cho nhân vật 3 điểm tất cả thuộc tính mỗi cấp độ (kể cả khi không trang bị)
+Mật Tịch Giang Hồ - Siêu Cấp tăng vĩnh viễn cho nhân vật 4 điểm tất cả thuộc tính mỗi cấp độ (kể cả khi không trang bị)
+Lăng Ba Vi Bộ chỉ có thể nâng cấp khi nhận được mật tịch đã có, không thể tăng cấp bằng Võ Lâm Mật Tịch
+Có thể gán Mật Tịch Giang Hồ vào các phím số từ 1 - 9 để thay đổi nhanh mật tịch, thao tác lần lượt là:
+Bấm [phím ~] để mở giao diện Mật Tịch Giang Hồ
+Bấm chuột phải vào mật tịch giang hồ cần gán phím tắt
+Bấm phím số 1 - 9 để chọn phím cần gán
+Sau khi gán sẽ có danh sách các mật tịch được gán vào phím số
+Khi cần thay đổi mật tịch bạn chỉ cần bấm [phím ~] sau đó bấm phím số 1 - 9 để thay đổi mật tịch
+Lưu Ý:  Khi mở giao diện Mật Tịch sẽ không thể bơm máu từ phím số được
+CÁC LOẠI MẬT TỊCH GIANG HỒ
+Mật Tịch Tứ Linh sau khi đạt cấp 10 sẽ tăng thêm 1 dòng thuộc tính
+CÁCH SỞ HỮU
+Mật Tịch Giang Hồ Sơ Cấp: 
+- Đổi 8 Vòng Thái Hư Bát Quái tại Thần Du Chân Nhân
+- Sự kiện Thất Tịch
+Mật Tịch Giang Hồ Trung Cấp: 
+- Boss Hoàng Kim chuyển sinh 2 - 6 có tỉ lệ rơi
+- Sự kiện Phiên Bản
+Mật Tịch Giang Hồ Cao Cấp: 
+- Boss Hoàng Kim chuyển sinh 4 - 12 có tỉ lệ rơi
+- Sự kiện Phiên Bản
+Mật Tịch Giang Hồ Siêu Cấp:
+- Tỉ lệ rơi ra khi đánh bại Môn Chủ Đậu Hạo (Thư Viện Thạch Cổ chuyển sinh 7)
+- Sự kiện Phiên Bản
+- Tứ Linh Phổ có thể đổi tại Thánh Hỏa Đàn ở Quang Minh Đỉnh
+- Lăng Ba Vi Bộ Tàn Quyển có thể trao đổi bằng Hiệp Nghĩa Chi Chứng
+
+IMAGES (4):
+https://sites.google.com/sitesv-images-rt/APXyLQfsgV-ibvZY-DHXco9eOlbYeGAk2ajO6TxyFyC7IMHPU6Hl2cYleRrQEZqXfK1Y1oXVBEZGXpYCeU39U36pbbabzzpwG8RNqfuFIIFdUWsmpIHuFjXMg-eFUrNa-yiAkrX1QaL-NegjDJ7MPL3YeYJVFV212QONcoVl3n42Zom1aqHRbvGLRgqTJbUHSiowipE7_lPl0VN9XC9XhFzH4wJTS3Ytp9gW1tSTX31Q=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQegfYQxvRb9eTWTi39VEdNMr908AOdJZROZk3pF7PIxgHa92Tey6g9sK3sdmWqTvDMw_ZTK0zGCQxW0YfXtIITIsgReMXdGoOyV36YZDXutX2v_XBuXT85SrAaBNFohXE515xUtm-q6721oL3Xr3W7RcqdkuL2Uh68Ew-U8PI-8OBwqPA-L9BTyTS6lt_ZdRW7KUMLBr9xjlqLIrUwm7si5Gu1cbVG7XKMzFj9vV38=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe38PqUnVwHWnbd_z91-9mZlX2TtnOD5NM7eIDUQwmCU8K_hISKfHnuYzNGzNv8YKVD5khnHRYM2IPzbbhcHz0mAxCAojwgSj3i7y6DSqfsygsgvQGt2HETuWEPZW3yObjntOD-EvpdhVNJb6Rodlu3TiP8SZtomembZLMVUNYDOAK3wOdOSqZoXuvRUPpdQPSVp0gA_ymXSJEIAP11FWnCuEuYjqfFKelM7p7IxFs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf1gP3Y9hnAofyfPRQncfz9T4BEFGG3PM-FQCSgfxaMUaZ6PFCkAnyOhEtJPGlGYuvPGlKNIXA59H6OfXAGJAxSYul8JXfKHgrYrx-6sUNorhOjyFUQ3yhnaYNKfI07FergIV1momoOTfqAJWbWASrImUb45eTitkVAZTdYoa9xcWIaOA_4l19_-fxsm9ppIYWTPtc1FE8vQr1L8-VtIKlx6_MsnTf8C82C_HdAKm8=w1280

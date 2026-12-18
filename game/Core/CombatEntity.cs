@@ -1,0 +1,254 @@
+using System;
+using System.Collections.Generic;
+
+namespace VLKT.Core;
+
+public sealed class CombatEntity
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string UnitTypeId { get; set; } = "";
+    public string SectId { get; set; } = "";
+    public string Branch { get; set; } = "";
+    public bool IsPlayer { get; set; }
+    public bool IsBoss { get; set; }
+    /// <summary>Boss đang Cuồng Bạo (map gốc ability M2Ar), xem <see cref="BossRageRules"/>.</summary>
+    public bool Enraged { get; set; }
+    public bool IsStaticDummy { get; set; }
+    public bool IsInternalAttack { get; set; }
+    public int Team { get; set; } // 0 = players/allies, 1 = hostile
+
+    /// <summary>Chủ sở hữu (triệu hồi thú); sát thương/EXP quy về chủ.</summary>
+    public string OwnerId { get; set; } = "";
+    public bool IsSummon { get; set; }
+    /// <summary>Thời gian sống còn lại của triệu hồi thú (giây); &lt;=0 khi không phải triệu hồi.</summary>
+    public double LifetimeRemaining { get; set; }
+
+    public double X { get; set; }
+    public double Z { get; set; }
+    /// <summary>Bán kính va chạm (mét) = collision của unit WC3 / 64; anh hùng gốc 32 → 0,5. Dùng cho tầm đánh mép-tới-mép và tách quái.</summary>
+    public double CollisionRadius { get; set; } = 0.5;
+    public double HomeX { get; set; }
+    public double HomeZ { get; set; }
+    public double FacingDeg { get; set; } = 270.0;
+    public double RespawnSeconds { get; set; } = 12.0;
+    public long ExpReward { get; set; } = 80;
+    public string DropTableId { get; set; } = "drop_train_lv1";
+
+    /// <summary>Thể lực dùng cho Khinh Công: tối đa StaminaMax, hồi 1 điểm mỗi StaminaRegenSeconds.</summary>
+    public int Stamina { get; set; } = StaminaMax;
+    /// <summary>Thời điểm (giờ combat) hồi điểm thể lực kế tiếp; chỉ có nghĩa khi Stamina &lt; StaminaMax.</summary>
+    public double StaminaNextAt { get; set; }
+    public const int StaminaMax = 3;
+    public const double StaminaRegenSeconds = 3.0;
+    /// <summary>Nộ Khí (Minh Giáo Thánh Chiến DyD, mặc định tối đa 10 ô).</summary>
+    public int NoKhi { get; set; }
+    public int MaxNoKhi { get; set; } = 10;
+    public void AddNoKhi(int delta) => NoKhi = Math.Clamp(NoKhi + delta, 0, MaxNoKhi);
+
+    public int Level { get; set; } = 1;
+    public long Exp { get; set; }
+    public int ChuyenSinh { get; set; }
+    public int SkillPoints { get; set; } = 1;
+
+    public PotentialStats Potentials { get; set; } = new();
+    public CombatStats BaseStats { get; set; } = new();
+    public BuffManager Buffs { get; } = new();
+    public List<StatModifier> ExternalModifiers { get; } = new();
+    public Dictionary<string, int> SkillLevels { get; set; } = new();
+    public Dictionary<string, double> SkillCooldowns { get; } = new();
+
+    /// <summary>Danh mục kỹ năng để tính bị động và thưởng tag; gán bởi CombatWorld.Register.</summary>
+    public IReadOnlyDictionary<string, SkillDefinition>? SkillCatalog { get; set; }
+    /// <summary>Cổng sát thương duy nhất cho độc/bẫy/đợt trễ; gán bởi CombatWorld.Register.</summary>
+    public CombatDamageSink? DamageSink { get; set; }
+    /// <summary>Đang gồng kỹ năng (đồng bộ bởi CombatWorld.Channel để xét miễn khống chế khi gồng).</summary>
+    public bool IsChanneling { get; set; }
+    public bool IsDisplaced { get; internal set; }
+    /// <summary>Bậc Mật Tịch (0/1/2 = qL) và tầng phụ Mật Tịch Cao Cấp (0..10 = rl[lk]).</summary>
+    public int MatTichTier { get; set; }
+    public int MatTichCaoCapLevel { get; set; }
+    /// <summary>Hệ ngũ hành của Trận Kỳ đặt gần nhất (MGTB Phụ Kỳ Lệnh Dyz[DyL[lk]]).</summary>
+    public ElementType? LastZoneElement { get; set; }
+    /// <summary>Chế độ test: không tốn nội lực, không hồi chiêu.</summary>
+    public bool FreeCasting { get; set; }
+
+    public double CurrentHp { get; set; } = 500;
+    public double CurrentMp { get; set; } = 200;
+    public double AttackCooldownTimer { get; set; }
+    public bool IsAlive => CurrentHp > 0;
+
+    // Animation & action synchronization (host -> clients)
+    public string AnimState { get; set; } = "Stand";
+    public int ActionSeq { get; set; }
+    public double ActionLockTimer { get; set; }
+    public double DeathCorpseTimer { get; set; }
+    /// <summary>Bất tử (công cụ test /god): không nhận sát thương từ quái.</summary>
+    public bool Invulnerable { get; set; }
+    /// <summary>1 hit hạ quái (công cụ test /god): mọi đòn đánh/kỹ năng trúng quái đều hạ gục ngay.</summary>
+    public bool OneHitKill { get; set; }
+    /// <summary>Tên kẻ đánh cuối cùng gây sát thương lên thực thể này (hiện ở màn trọng thương).</summary>
+    public string LastAttackerName { get; set; } = "";
+    /// <summary>Máu ở lần AI quái kiểm trước, để nhận ra quái vừa bị đánh.</summary>
+    public double AiLastHp { get; set; } = double.MaxValue;
+
+    public void TriggerAction(string animState, double lockDuration = 0.6)
+    {
+        AnimState = animState;
+        ActionSeq++;
+        ActionLockTimer = Math.Max(ActionLockTimer, lockDuration);
+    }
+
+    public void FaceTowards(double targetX, double targetZ)
+    {
+        double dx = targetX - X, dz = targetZ - Z;
+        if (dx * dx + dz * dz > 1e-6)
+        {
+            // WC3 GLB models face +X; R_y(yaw)*(1,0,0) = (cos(yaw), 0, -sin(yaw)) -> yaw = atan2(-dz, dx)
+            FacingDeg = Math.Atan2(-dz, dx) * (180.0 / Math.PI);
+        }
+    }
+
+    public CombatStats GetEffectiveStats()
+    {
+        var allMods = new List<StatModifier>(ExternalModifiers);
+        allMods.AddRange(Buffs.GetModifiers());
+        allMods.AddRange(GetPassiveModifiers());
+        var stats = CombatStats.Compute(BaseStats, Potentials, allMods, SectPotentialRules.For(SectId, Branch),
+            IsPlayer ? JassCombatCurves.StartingPotential : 0);
+        foreach (var b in Buffs.ActiveBuffs)
+            if (b.Def.OverrideElement is { } ovEl) stats.Element = ovEl;
+        return stats;
+    }
+
+    /// <summary>Chỉ số cộng vĩnh viễn từ các kỹ năng bị động đã học, theo cấp.</summary>
+    public IEnumerable<StatModifier> GetPassiveModifiers()
+    {
+        if (SkillCatalog == null) yield break;
+        int basePot = IsPlayer ? JassCombatCurves.StartingPotential : 0;
+        double effTp = Potentials.ThanPhap + basePot;
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk)) continue;
+            foreach (var pm in sk.PassiveMods) yield return new StatModifier("passive:" + id, pm.Stat, pm.At(lv));
+            if (sk.PassiveThanPhapCritDiv18MinusL)
+            {
+                int div = Math.Max(1, 18 - lv);
+                yield return new StatModifier("passive:" + id + ":tp_crit", StatKey.BaoKich, Math.Floor(effTp / div));
+            }
+            if (sk.PassiveCaoCapThanPhapToNgoaiCong && MatTichCaoCapLevel > 0)
+            {
+                double bonus = Math.Floor((0.10 + 0.05 * MatTichCaoCapLevel) * effTp);
+                yield return new StatModifier("passive:" + id + ":rl_ngoai", StatKey.NgoaiCong, bonus);
+            }
+        }
+    }
+
+    /// <summary>Hệ số nhân sát thương cho kỹ năng mang tag (vd "loi" từ Lôi Tế).</summary>
+    public double GetTagDamageMultiplier(IEnumerable<string> tags)
+    {
+        double mult = 1.0;
+        if (SkillCatalog == null) return mult;
+        var tagSet = new HashSet<string>(tags);
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.TagDamageBonus == null) continue;
+            if (tagSet.Contains(sk.TagDamageBonus.Tag)) mult += sk.TagDamageBonus.At(lv);
+        }
+        return mult;
+    }
+
+    public int SkillPointCostFor(SkillDefinition skill)
+    {
+        if (skill.SkillPointCost > 0) return skill.SkillPointCost;
+        int cur = SkillLevels.GetValueOrDefault(skill.Id, 0);
+        return cur < 3 ? 1 : cur < 6 ? 2 : cur < 9 ? 3 : 5;
+    }
+
+    public bool CanLearnSkill(SkillDefinition skill, out string reason)
+    {
+        if (skill.IsMatTich)
+        {
+            reason = "Kỹ năng Mật Tịch mở khóa qua tu luyện Mật Tịch (Y) đạt cấp 10 hoặc trang bị Mật Tịch.";
+            return false;
+        }
+        int cur = SkillLevels.GetValueOrDefault(skill.Id, 0);
+        if (cur >= skill.MaxLevel) { reason = "Kỹ năng đã đạt cấp tối đa."; return false; }
+        int needCs = skill.RequiredChuyenSinh > 0 ? skill.RequiredChuyenSinh : (skill.IsTranPhai ? 4 : 0);
+        if (ChuyenSinh < needCs)
+        {
+            reason = skill.IsTranPhai ? "Kỹ năng Trấn Phái yêu cầu Chuyển Sinh 4." : $"Cần Chuyển Sinh {needCs}.";
+            return false;
+        }
+        if (skill.RequiredLevelBase > 0)
+        {
+            int needLv = skill.RequiredLevelBase + skill.RequiredLevelStep * cur;
+            if (Level < needLv) { reason = $"Cần cấp nhân vật {needLv}."; return false; }
+        }
+        if (!string.IsNullOrEmpty(skill.PrereqSkillId))
+        {
+            int preLv = SkillLevels.GetValueOrDefault(skill.PrereqSkillId, 0);
+            if (preLv < skill.PrereqLevel)
+            {
+                reason = $"Cần {skill.PrereqSkillId} đạt cấp {skill.PrereqLevel}.";
+                return false;
+            }
+        }
+        int cost = SkillPointCostFor(skill);
+        if (SkillPoints < cost) { reason = $"Cần {cost} điểm kỹ năng (hiện có {SkillPoints})."; return false; }
+        reason = "OK";
+        return true;
+    }
+
+    public bool TryLearnSkill(SkillDefinition skill, out string reason)
+    {
+        if (!CanLearnSkill(skill, out reason)) return false;
+        int cost = SkillPointCostFor(skill);
+        SkillPoints -= cost;
+        SkillLevels[skill.Id] = SkillLevels.GetValueOrDefault(skill.Id, 0) + 1;
+        return true;
+    }
+
+    public PotionState Potions { get; } = new();
+
+    public void Tick(double dt)
+    {
+        Potions.Tick(this, dt);
+        if (AttackCooldownTimer > 0) AttackCooldownTimer = Math.Max(0, AttackCooldownTimer - dt);
+        if (ActionLockTimer > 0)
+        {
+            ActionLockTimer = Math.Max(0, ActionLockTimer - dt);
+            if (ActionLockTimer <= 0 && IsAlive && (AnimState == "Attack" || AnimState == "Spell" || AnimState.StartsWith("Clip:")))
+                AnimState = "Stand";
+        }
+        if (!IsAlive && DeathCorpseTimer > 0)
+        {
+            DeathCorpseTimer = Math.Max(0, DeathCorpseTimer - dt);
+        }
+        foreach (var k in new List<string>(SkillCooldowns.Keys))
+        {
+            SkillCooldowns[k] = Math.Max(0, SkillCooldowns[k] - dt);
+            if (SkillCooldowns[k] <= 0) SkillCooldowns.Remove(k);
+        }
+        Buffs.Tick(dt, buff =>
+        {
+            if (!IsAlive) return;
+            var effStats = (buff.Def.FullHealOnTick || buff.Def.TickHeal > 0 || buff.Def.TickHealPctMaxHp > 0 || buff.Def.TickMpPctMaxMp > 0)
+                ? GetEffectiveStats() : null;
+            if (buff.Def.FullHealOnTick) CurrentHp = effStats!.MaxHp;
+            else
+            {
+                double heal = buff.Def.TickHeal + (buff.Def.TickHealPctMaxHp > 0 ? buff.Def.TickHealPctMaxHp * effStats!.MaxHp : 0);
+                if (heal > 0) CurrentHp = Math.Min(effStats!.MaxHp, CurrentHp + heal);
+            }
+            if (buff.Def.TickMpPctMaxMp > 0)
+                CurrentMp = Math.Min(effStats!.MaxMp, CurrentMp + buff.Def.TickMpPctMaxMp * effStats.MaxMp);
+            if (buff.Def.TickNoKhiGain != 0) AddNoKhi(buff.Def.TickNoKhiGain);
+            if (buff.Def.TickDamage > 0)
+            {
+                if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, buff.Def.TickDamage, buff.Def.Id);
+                else CurrentHp = Math.Max(0, CurrentHp - buff.Def.TickDamage);
+            }
+        });
+    }
+}

@@ -1,0 +1,54 @@
+using System.Collections.Generic;
+
+namespace VLKT.Core;
+
+public readonly record struct HitEntry(string VictimId, double Damage, bool IsCrit, bool IsDodged, bool Killed);
+
+/// <summary>Một đòn (một đợt/lần nổ): tất cả nạn nhân gom chung để phát một sự kiện mạng.</summary>
+public sealed class StrikeRecord
+{
+    public int CastId { get; init; }
+    public int StrikeIndex { get; init; }
+    public string CasterId { get; init; } = "";
+    public string SkillId { get; init; } = "";
+    public int EffectIndex { get; init; }
+    public int Wave { get; init; }
+    public double X { get; init; }
+    public double Z { get; init; }
+    public List<HitEntry> Hits { get; } = new();
+}
+
+public sealed record BuffRecord(string EntityId, string BuffId, double Duration, bool Applied);
+public sealed record TrapRecord(string TrapId, string OwnerId, string SkillId, double X, double Z, double Radius, double Lifetime);
+public sealed record SummonRecord(string EntityId, string OwnerId, string SkillId, string UnitId, double X, double Z, double Lifetime);
+public sealed record HealRecord(string EntityId, double Amount);
+
+/// <summary>Kết quả một lần cast: đủ dữ liệu cho mạng và VFX.</summary>
+public sealed class SkillCastResult
+{
+    internal Dictionary<string, double>? SharedRolls;
+    public CastGeometry? Geometry { get; set; }
+    public int CastId { get; init; }
+    public string CasterId { get; init; } = "";
+    public string SkillId { get; init; } = "";
+    public int Level { get; init; }
+    public double OriginX { get; init; }
+    public double OriginZ { get; init; }
+    public double DirX { get; init; }
+    public double DirZ { get; init; }
+    public double TargetX { get; init; }
+    public double TargetZ { get; init; }
+    public string TargetId { get; init; } = "";
+    public double DashEndX { get; set; }
+    public double DashEndZ { get; set; }
+    public bool Dashed { get; set; }
+    public double DashSeconds { get; set; }
+    public double DashJumpHeight { get; set; }
+    /// <summary>Các đòn đã xảy ra ngay lúc cast (đòn trễ đến sau qua CombatWorld.OnStrike).</summary>
+    public List<StrikeRecord> ImmediateStrikes { get; } = new();
+    public List<BuffRecord> Buffs { get; } = new();
+    public List<TrapRecord> Traps { get; } = new();
+    public List<SummonRecord> Summons { get; } = new();
+    public List<HealRecord> Heals { get; } = new();
+    public int ScheduledStrikes { get; set; }
+}

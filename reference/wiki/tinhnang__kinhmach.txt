@@ -1,0 +1,41 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/kinhmach
+
+role="main" tabindex="0">Kinh Mạch
+GIỚI THIỆU
+Để mở giao diện Kinh Mạch bấm phím L
+Kinh mạch bao gồm 4 đại mạch phân bổ ra các tiểu mạch khác nhau, sử dụng điểm kinh mạch để đả thông từng huyệt vị (theo phân bổ của tiểu mạch)
+Sau khi đả thông huyệt vị có thể tiếp tục tăng cấp huyệt vị đến tối đa cấp 6 (phụ thuộc vào cảnh giới Đan Điền)
+Đan điền có thể dung nạp chân khí đến giới hạn của khí hải (phân làm 6 cảnh giới Võ Giả, Võ Tướng, Võ Vương, Võ Tôn, Võ Hoàng, Võ Thánh tương ứng cấp độ huyệt vị từ 1 - 6) 
+Nhấp vào biểu tượng Đan Điền ở giữa giao diện để dung nạp chân khí (tiêu hao mỗi lần 20000 chân khí)
+Sử dụng Kinh Mạch Đồng Nhân, Ngân Nhân, Kim Nhân sẽ mở rộng khí hải
+TĂNG ĐIỂM KINH MẠCH
+Mỗi cấp chuyển sinh nhận được 8 điểm kinh mạch
+Khi hoàn thành mỗi nhiệm vụ Hoàng Kim sẽ nhận được 3 điểm kinh mạch
+Sử dụng Huyền Hoàng Bảo Đan tăng 3 điểm kinh mạch (tối đa 5 cái): mua tại cửa hàng sự kiện mỗi phiên bản
+Sử dụng Thái Hư Thần Du Đan tăng 3 điểm kinh mạch (tối đa 1 cái): hoàn thành Thái Hư Huyễn Cảnh chuyển 8
+Sử dụng Thái Hư Huyền Hoàng Đan tăng 3 điểm kinh mạch (tối đa 1 cái): hoàn thành Thái Hư Huyễn Cảnh chuyển 9
+Sử dụng Thái Hư Cửu Thiên Đan tăng 3 điểm kinh mạch (tối đa 1 cái): hoàn thành Thái Hư Huyễn Cảnh chuyển 10
+Sử dụng Phụng Hoàng Chân Huyết tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Hỏa Phụng (Tử Quang Các chuyển 9)
+Sử dụng Hỗn Nguyên Nhất Khí Hoàn (cấp 1) tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Võ Lâm Dị Sĩ Đỗ Bá Vương
+Sử dụng Hỗn Nguyên Nhất Khí Hoàn (cấp 2) tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Võ Lâm Dị Sĩ Cực Lạc Đồng Tử
+Sử dụng Hỗn Nguyên Nhất Khí Hoàn (cấp 3) tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Võ Lâm Dị Sĩ Trịnh Thiên Đức
+Sử dụng Hỗn Nguyên Nhất Khí Hoàn (cấp 4) tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Võ Lâm Dị Sĩ Ám Liệp
+Sử dụng Hỗn Nguyên Nhất Khí Hoàn (cấp 5) tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Võ Lâm Dị Sĩ U Trạch Chi Ảnh
+Sử dụng Hỗn Nguyên Nhất Khí Hoàn (cấp 6) tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Võ Lâm Dị Sĩ Thiên Diện
+Sử dụng Kỳ Lân Chân Huyết tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Boss triệu hồi Kỳ Lân Thú
+Sử dụng Tiên Thiên Bảo Khí tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Boss Bang Hội Bộ Phi Yên
+Sử dụng Chiến Thần Hoàn tăng 3 điểm kinh mạch (tối đa 1 cái): đánh bại Lý Nguyên Khánh (Yến Tiệc Long Môn)
+Sử dụng Yêu Đế Thánh Kinh (tầng 1) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 1
+Sử dụng Yêu Đế Thánh Kinh (tầng 2) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 2
+Sử dụng Yêu Đế Thánh Kinh (tầng 3) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 3
+Sử dụng Yêu Đế Thánh Kinh (tầng 4) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 4
+Sử dụng Yêu Đế Thánh Kinh (tầng 5) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 5
+Sử dụng Yêu Đế Thánh Kinh (tầng 6) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 6
+Sử dụng Yêu Đế Thánh Kinh (tầng 7) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 7
+Sử dụng Yêu Đế Thánh Kinh (tầng 8) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 8
+Sử dụng Yêu Đế Thánh Kinh (tầng 9) tăng 3 điểm kinh mạch (tối đa 1 cái): nhận thưởng Cửu Tầng Yêu Tháp tầng 9
+
+IMAGES (3):
+https://sites.google.com/sitesv-images-rt/APXyLQfHcqYLAGWVVkC1TpD8V59EMgEVqtVhiwJiOsAjLcX_9_4SvBhMHc5Xf8CLJs-VFJ8gD8vN0aqFA0SjwTh2bd9dIp7u_75I0IZHX-oXAAaXO2O-Mg7IRu1qvqu71Z6HPznh1knlvbBtXuasYu9yoJwkY9fv1sEWZWxQU9cZQd6wP8W1Kry-bgZHGudAS4iokxgSFf07-18cEbqlN5arImSnkiLop_UO79Kvo19x=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcvHVCJNqVNlHvSY33vaOwN0fmO0M4fo2ZeE0EYNGlNdvBVCd-PNeFkeETWu3U_hyvC43TjrS47urk0AB0yR6wBjlPVnDRmQXUjsOsnslIw_C5VZiQGn-K1VfZLE9tC_W-lT_zMwVWwhB7L9_Wa6tbIbR1v3C6g02yImxCbxdf96yg26py4cNfvHMuTPMo8pTUSZJTe7xKsVhber3u2jHyb2cCDHYIzo1u2H7wojyU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdpUzo4wYA8nmI8xI7mxXvg_IhOkxv0LPSpdH4omGDroAiW1xYENT_6H5m4tkw6MACCwHpEYxl0Sr4MW6qLF8BT-8TSWZD56igISmYT0BnWaATD6UaEhZ6_6-91Rine5BvbFrpzGioVVLJs6AIJTbhcHSdoR5JpqqXXti_Ueww9pVLNh7jw8fIwz7HPJFOj8xMO9cxCb7OQtRnUILa03TbS7y9i26uELd0G7qWbUPU=w1280

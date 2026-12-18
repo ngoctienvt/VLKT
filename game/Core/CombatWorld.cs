@@ -1,0 +1,175 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace VLKT.Core;
+
+public sealed class PendingStrike
+{
+    public int CastId, StrikeIndex, EffectIndex, Wave, Level;
+    public double DueAt;
+    public CombatEntity Caster = null!;
+    public SkillDefinition Skill = null!;
+    public double OriginX, OriginZ, DirX, DirZ, CenterX, CenterZ;
+    public double DashStartX, DashStartZ;
+    public CombatEntity? Target;
+    public bool WaveProcResolved;
+    public double DamageMult = 1.0;
+    public double ExtraStun;
+    public double ExtraBuffDuration;
+    public BuffDefinition? ExtraBuff;
+    /// <summary>Đạn bay dần (SkillEffectDef.TravelSpeed): quãng đường đã quét và các mục tiêu đã trúng.</summary>
+    public double TravelFrom;
+    public System.Collections.Generic.HashSet<string>? TravelHits;
+    /// <summary>Hiệu ứng con (OnHit / OnEnd) thay cho Skill.Effects[EffectIndex].</summary>
+    public SkillEffectDef? Effect;
+    public int TotalWaves = 1;
+    public bool KnockbackGuaranteed;
+    public string? ZoneGroup;
+    public int ZoneInstanceId;
+}
+
+public sealed class ActiveTrap
+{
+    public string Id = "";
+    public CombatEntity Owner = null!;
+    public SkillDefinition Skill = null!;
+    public int Level, EffectIndex;
+    public double X, Z, Radius, Remaining;
+}
+
+/// <summary>
+/// Trạng thái combat phía host: danh sách thực thể, đòn trễ, bẫy, triệu hồi và cổng sát thương.
+/// Logic cast nằm ở CombatWorld.Cast.cs, thực thi đòn ở CombatWorld.Strike.cs.
+/// </summary>
+public sealed partial class CombatWorld
+{
+    public Random Rng { get; }
+    public CombatDamageSink Sink { get; } = new();
+    public IReadOnlyDictionary<string, SkillDefinition> Catalog { get; }
+    public Func<IEnumerable<CombatEntity>> EntitySource { get; set; } = () => Array.Empty<CombatEntity>();
+    /// <summary>Tạo chỉ số cho triệu hồi thú theo unit id; null = dùng mặc định.</summary>
+    public Func<string, CombatEntity, CombatStats?>? SummonStats { get; set; }
+    /// <summary>Lưới pathing để chặn Dash không xuyên tường; null = không chặn.</summary>
+    public PathingMap? Pathing { get; set; }
+    public double Time { get; private set; }
+
+    public List<ActiveTrap> Traps { get; } = new();
+    public List<CombatEntity> Summons { get; } = new();
+    private readonly List<PendingStrike> _pending = new();
+    private int _nextCastId = 1, _nextSpawnId = 1, _nextZoneId = 1;
+
+    public event Action<SkillCastResult>? OnCast;
+    public event Action<StrikeRecord>? OnStrike;
+    public event Action<CombatEntity>? OnStopOrder;
+    public event Action<BuffRecord>? OnBuff;
+    public event Action<TrapRecord, string>? OnTrap;      // "created" | "triggered" | "expired" | "cleared"
+    public event Action<SummonRecord, string>? OnSummon;  // "created" | "expired"
+
+    public CombatWorld(IReadOnlyDictionary<string, SkillDefinition> catalog, Random? rng = null)
+    {
+        Catalog = catalog;
+        Rng = rng ?? new Random();
+        Sink.ResolveEntity = FindEntity;
+    }
+
+    public IEnumerable<CombatEntity> AllEntities() => EntitySource().Concat(Summons);
+
+    public CombatEntity? FindEntity(string id) => AllEntities().FirstOrDefault(e => e.Id == id);
+
+    public void Register(CombatEntity e)
+    {
+        e.SkillCatalog = Catalog;
+        e.DamageSink = Sink;
+    }
+
+    public int PendingCount => _pending.Count;
+
+    /// <summary>Xóa hết đòn trễ, bẫy, triệu hồi, buff trên các thực thể (lệnh /reset).</summary>
+    public void ResetTransient()
+    {
+        _pending.Clear();
+        foreach (var d in _displacements) d.Entity.IsDisplaced = false;
+        _displacements.Clear();
+        foreach (var c in _channels.ToArray()) InterruptChannel(c.Caster);
+        ResetForms();
+        foreach (var t in Traps) OnTrap?.Invoke(ToRecord(t), "cleared");
+        Traps.Clear();
+        foreach (var s in Summons) OnSummon?.Invoke(new SummonRecord(s.Id, s.OwnerId, "", s.UnitTypeId, s.X, s.Z, 0), "expired");
+        Summons.Clear();
+        foreach (var e in EntitySource()) e.Buffs.Dispel(false);
+    }
+
+    public void Tick(double dt)
+    {
+        Time += dt;
+        foreach (var e in EntitySource()) if (e.DamageSink == null) Register(e);
+
+        // Đòn trễ đến hạn (theo thứ tự thời gian)
+        // Cộng dồn dt và tính delay + wave * interval có thể lệch vài ulp ở cùng nhịp.
+        const double schedulingTolerance = 1e-9;
+        foreach (var p in _pending.Where(p => p.DueAt <= Time + schedulingTolerance).OrderBy(p => p.DueAt).ToList())
+        {
+            _pending.Remove(p);
+            ExecuteStrike(p);
+        }
+
+        TickDisplacements(dt);
+        TickChannels(dt);
+        BossRageRules.ApplyAura(AllEntities());
+        TickForms(dt);
+        TickTraps(dt);
+        TickSummons(dt);
+    }
+
+    private void TickTraps(double dt)
+    {
+        for (int i = Traps.Count - 1; i >= 0; i--)
+        {
+            var t = Traps[i];
+            t.Remaining -= dt;
+            if (t.Remaining <= 0)
+            {
+                Traps.RemoveAt(i);
+                OnTrap?.Invoke(ToRecord(t), "expired");
+                continue;
+            }
+            bool tripped = AllEntities().Any(e => e.IsAlive && e.Team != t.Owner.Team && double.Hypot(e.X - t.X, e.Z - t.Z) <= t.Radius);
+            if (!tripped) continue;
+            Traps.RemoveAt(i);
+            OnTrap?.Invoke(ToRecord(t), "triggered");
+            ExecuteStrike(new PendingStrike
+            {
+                CastId = 0, StrikeIndex = NextStrikeIndex(0), EffectIndex = t.EffectIndex, Level = t.Level,
+                Caster = t.Owner, Skill = t.Skill, OriginX = t.X, OriginZ = t.Z, DirX = 1, DirZ = 0,
+                CenterX = t.X, CenterZ = t.Z, DashStartX = t.X, DashStartZ = t.Z
+            });
+        }
+    }
+
+    private void TickSummons(double dt)
+    {
+        for (int i = Summons.Count - 1; i >= 0; i--)
+        {
+            var s = Summons[i];
+            s.LifetimeRemaining -= dt;
+            if (s.IsAlive && s.LifetimeRemaining > 0) continue;
+            Summons.RemoveAt(i);
+            OnSummon?.Invoke(new SummonRecord(s.Id, s.OwnerId, "", s.UnitTypeId, s.X, s.Z, 0), "expired");
+        }
+    }
+
+    private static TrapRecord ToRecord(ActiveTrap t)
+        => new(t.Id, t.Owner.Id, t.Skill.Id, t.X, t.Z, t.Radius, t.Remaining);
+
+    private readonly Dictionary<int, int> _strikeCounters = new();
+    private int NextStrikeIndex(int castId)
+    {
+        _strikeCounters.TryGetValue(castId, out int n);
+        _strikeCounters[castId] = n + 1;
+        return n;
+    }
+
+    private void RaiseBuff(BuffRecord r) => OnBuff?.Invoke(r);
+    private string NewSpawnId(string prefix) => $"{prefix}_{_nextSpawnId++}";
+}

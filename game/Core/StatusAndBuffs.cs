@@ -1,0 +1,170 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace VLKT.Core;
+
+[Flags]
+public enum ControlStatus
+{
+    None = 0,
+    Slow = 1 << 0,      // Làm chậm
+    Stun = 1 << 1,      // Choáng
+    Root = 1 << 2,      // Tê liệt
+    Wounded = 1 << 3,   // Thọ thương (+30% dmg, interrupts on consecutive hits)
+    Seal = 1 << 4,      // Điểm huyệt / Phong bế
+    Confuse = 1 << 5,   // Hỗn loạn
+    Knockback = 1 << 6, // Đẩy lùi / kéo tới
+    Knockdown = 1 << 7  // Đánh ngã
+}
+
+public sealed class BuffDefinition
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public bool IsDebuff { get; set; }
+    public bool Dispellable { get; set; } = true;
+    public double Duration { get; set; } = 5.0;
+    public int MaxStacks { get; set; } = 1;
+    public double TickInterval { get; set; } = 0.0;
+    public double TickDamage { get; set; }
+    public DamageKind TickDamageKind { get; set; } = DamageKind.Poison;
+    public double TickHeal { get; set; }
+    public ControlStatus Control { get; set; } = ControlStatus.None;
+    public List<StatModifier> Modifiers { get; set; } = new();
+    /// <summary>Khi người mang buff bị đánh thường: xác suất (0..1) làm choáng kẻ đánh trong AttackerStunSeconds giây.</summary>
+    public double AttackerStunChance { get; set; }
+    public double AttackerStunSeconds { get; set; }
+    /// <summary>Tỉ lệ khống chế gốc (thang 0–100, tham số m6 của zz?); bị chia bởi giảm tỉ lệ của mục tiêu.</summary>
+    public double ControlRatePct { get; set; } = 100;
+    /// <summary>Khi bị đánh thường: xác suất (0..1) hồi AttackedNoKhiGain ô Nộ Khí (vd. Kim Lô Hộ Thể 30% +1).</summary>
+    public double AttackedNoKhiChance { get; set; }
+    public int AttackedNoKhiGain { get; set; }
+    /// <summary>Xác suất (0–100) hóa giải toàn bộ sát thương nhận vào (vd. Ngưng Bích Hỏa: 2 + 2×L %).</summary>
+    public double DamageNegateChancePct { get; set; }
+    /// <summary>Mỗi nhịp TickInterval hồi đầy 100% sinh lực (vd. Càn Khôn Đại Na Di: mỗi 0.5s).</summary>
+    public bool FullHealOnTick { get; set; }
+    /// <summary>Ghi đè thời gian gồng chiêu chịu tốc độ xuất chiêu về giá trị này (vd. Quang Minh Ngũ Hành Trận: 0.125s).</summary>
+    public double FastChannelSeconds { get; set; }
+    /// <summary>Tăng giới hạn số vùng trận pháp đồng thời của người mang buff (vd. Quang Minh Ngũ Hành Trận: +3 → 5 trận).</summary>
+    public int ExtraZoneCap { get; set; }
+    /// <summary>Miễn mọi khống chế trong lúc đang gồng chiêu (map gốc: Côn Lôn SBP, Thiếu Lâm Võ Tông VSv).</summary>
+    public bool ControlImmuneWhileChanneling { get; set; }
+    /// <summary>Mỗi nhịp TickInterval hồi tỉ lệ này của sinh lực tối đa (vd. TLTT 2+L%, MGTC 5+L%).</summary>
+    public double TickHealPctMaxHp { get; set; }
+    /// <summary>Mỗi nhịp TickInterval hồi tỉ lệ này của nội lực tối đa (vd. TLTT Vô Niệm Vô Trần: 5%).</summary>
+    public double TickMpPctMaxMp { get; set; }
+    /// <summary>Mỗi nhịp TickInterval hồi thêm bấy nhiêu ô Nộ Khí (vd. MGTC Hồi Phong Trảm Nhật Công: +1/s).</summary>
+    public int TickNoKhiGain { get; set; }
+    /// <summary>Miễn dịch chính xác các loại khống chế trong mask này (vd. TLTT Vô Trần: Choáng|Hỗn loạn|Tê liệt|Phong bế).</summary>
+    public ControlStatus ImmuneControls { get; set; } = ControlStatus.None;
+    /// <summary>Xác suất (0–100) giảm một nửa sát thương nhận vào (map gốc NDCS Linh Cổ S6V = 5 + L).</summary>
+    public double DamageHalveChancePct { get; set; }
+    /// <summary>Ghi đè hệ ngũ hành của người mang buff (vd. MGTB Phụ Kỳ Lệnh chuyển theo Trận Kỳ gần nhất).</summary>
+    public ElementType? OverrideElement { get; set; }
+
+    public BuffDefinition CloneDefinition() => new()
+    {
+        Id = Id, Name = Name, IsDebuff = IsDebuff, Dispellable = Dispellable, MaxStacks = MaxStacks,
+        TickInterval = TickInterval, TickDamage = TickDamage, TickDamageKind = TickDamageKind,
+        TickHeal = TickHeal, Control = Control, Duration = Duration,
+        AttackerStunChance = AttackerStunChance, AttackerStunSeconds = AttackerStunSeconds,
+        ControlRatePct = ControlRatePct,
+        AttackedNoKhiChance = AttackedNoKhiChance, AttackedNoKhiGain = AttackedNoKhiGain,
+        DamageNegateChancePct = DamageNegateChancePct, FullHealOnTick = FullHealOnTick,
+        FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
+        ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
+        TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
+        ImmuneControls = ImmuneControls, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
+        Modifiers = new List<StatModifier>(Modifiers)
+    };
+}
+
+public sealed class BuffInstance
+{
+    public BuffDefinition Def { get; }
+    public string SourceEntityId { get; }
+    public double Remaining { get; set; }
+    public int Stacks { get; set; } = 1;
+    public double TickTimer { get; set; }
+
+    public BuffInstance(BuffDefinition def, string sourceEntityId)
+    {
+        Def = def;
+        SourceEntityId = sourceEntityId;
+        Remaining = def.Duration;
+        TickTimer = def.TickInterval;
+    }
+}
+
+public sealed class BuffManager
+{
+    private readonly List<BuffInstance> _buffs = new();
+    public IReadOnlyList<BuffInstance> ActiveBuffs => _buffs;
+
+    public void Apply(BuffDefinition def, string sourceEntityId)
+    {
+        var existing = _buffs.FirstOrDefault(b => b.Def.Id == def.Id);
+        if (existing != null)
+        {
+            existing.Remaining = Math.Max(existing.Remaining, def.Duration);
+            existing.Stacks = Math.Min(def.MaxStacks, existing.Stacks + 1);
+            return;
+        }
+        _buffs.Add(new BuffInstance(def, sourceEntityId));
+    }
+
+    /// <summary>Bỏ buff cùng Id (nếu có) rồi gắn bản mới: thi triển lại buff tự thân tính lại chỉ số như map gốc.</summary>
+    public void Replace(BuffDefinition def, string sourceEntityId)
+    {
+        _buffs.RemoveAll(b => b.Def.Id == def.Id);
+        _buffs.Add(new BuffInstance(def, sourceEntityId));
+    }
+
+    public bool Remove(string buffId) => _buffs.RemoveAll(b => b.Def.Id == buffId) > 0;
+
+    public int Dispel(bool debuffsOnly = true)
+    {
+        return _buffs.RemoveAll(b => b.Def.Dispellable && (!debuffsOnly || b.Def.IsDebuff));
+    }
+
+    public ControlStatus GetActiveControl()
+    {
+        ControlStatus mask = ControlStatus.None;
+        foreach (var b in _buffs) mask |= b.Def.Control;
+        return mask;
+    }
+
+    public bool CanMove => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Root | ControlStatus.Knockdown | ControlStatus.Knockback)) == 0;
+    public bool CanAttack => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Knockdown)) == 0;
+    public bool CanCast => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Seal | ControlStatus.Knockdown)) == 0;
+    public bool IsWounded => (GetActiveControl() & ControlStatus.Wounded) != 0;
+
+    public IEnumerable<StatModifier> GetModifiers()
+    {
+        foreach (var b in _buffs)
+        {
+            foreach (var m in b.Def.Modifiers)
+                yield return m with { Value = m.Value * b.Stacks };
+        }
+    }
+
+    public void Tick(double dt, Action<BuffInstance>? onTickEffect = null)
+    {
+        for (int i = _buffs.Count - 1; i >= 0; i--)
+        {
+            var b = _buffs[i];
+            b.Remaining -= dt;
+            if (b.Def.TickInterval > 0)
+            {
+                b.TickTimer -= dt;
+                if (b.TickTimer <= 0)
+                {
+                    b.TickTimer += b.Def.TickInterval;
+                    onTickEffect?.Invoke(b);
+                }
+            }
+            if (b.Remaining <= 0) _buffs.RemoveAt(i);
+        }
+    }
+}

@@ -1,0 +1,38 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/kimxa
+
+role="main" tabindex="0">Trang Bị Kim Xà
+TRANG BỊ KIM XÀ
+Người chơi có thể tiến hành chế tạo và nâng cấp 3 trang bị Kim Xà tại NPC Mạc Tam ở Đại Lý
+Khi chế tạo và nâng cấp yêu cầu điểm lực chiến tương ứng (sau khi chế tạo yêu cầu sẽ nằm trên trang bị kim xà mang trong nhân vật - nút B)
+Chế tạo và nâng cấp trang bị Kim Xà cần Tẩy Tâm Thạch và Luyện Lô Thiết có cấp độ tương ứng
+Trang bị Kim Xà gồm có 3 loại: Ngoại Công, Phòng Ngự và Nội Công. 
+Khi mang 3 món Áo Choàng, Giày, Huy Chương cùng 1 loại sẽ sinh ra cộng hưởng và kích hoạt thuộc tính ẩn của cấp độ đó. (Lưu Ý: phối hợp các loại trang bị khác nhau sẽ không sinh ra cộng hưởng)
+Khi nâng cấp Trang Bị Kim Xà có thể chọn loại mong muốn
+Có thể dùng Tẩy Tâm Thạch cùng cấp độ để thay đổi loại trang bị Kim Xà hiện tại
+Trang bị Kim Xà có thể cường hóa để gia tăng thuộc tính cơ bản, tiêu hao Thiên Thạch, Mảnh Thiên Thạch và Thiên Thạch Tinh Thạch, cấp độ cường hóa tối đa phụ thuộc cấp Kim Xà hiện tại
+THUỘC TÍNH KIM XÀ
+Thuộc tính cộng hưởng khi mang 3 món cùng loại: 
+TẨY TÂM THẠCH và LUYỆN LÔ THIẾT
+Tẩy Tâm Thạch cấp 1: Mua tại Cửa Hàng Bang Hội ở Biện Kinh (Sứ Giả Bang Phái)
+Tẩy Tâm Thạch cấp 2: Mua tại Cửa Hàng Bang Hội ở Biện Kinh (Sứ Giả Bang Phái)
+Tẩy Tâm Thạch cấp 3: rơi từ Cửu Tuyệt Kiếm Ma - Tàng Kiếm Sơn Trang (chuyển sinh 1)
+Tẩy Tâm Thạch cấp 4: rơi từ Bảo Rương Lý Đại Chủy - Sát Thủ Đường (chuyển sinh 2)
+Tẩy Tâm Thạch cấp 5: rơi từ Bảo Rương Tử Quang Các - Tử Quang Các (chuyển sinh 3)
+Tẩy Tâm Thạch cấp 6: rơi từ Cửu Tuyệt Kiếm Ma - Tàng Kiếm Sơn Trang (chuyển sinh 4)
+Tẩy Tâm Thạch cấp 7: rơi từ Công Tôn Thắng - Lương Sơn Bạc (chuyển sinh 6)
+Tẩy Tâm Thạch cấp 8: rơi từ Lý Nguyên Khánh - Yến Tiệc Long Môn
+Tẩy Tâm Thạch cấp 9: rơi từ Cùng Kỳ - Boss Triệu Hồi (chuyển sinh 10)
+Luyện Lô Thiết cấp 1: rơi từ Boss Hoàng Kim Mị Ảnh Hồ Ly
+Luyện Lô Thiết cấp 2: rơi từ Boss Hoàng Kim Độc Giác Băng Thú, Như Hoa, Lam Ngọc Châu
+Luyện Lô Thiết cấp 3: rơi từ Boss Hoàng Kim Kiếm Vương
+Luyện Lô Thiết cấp 4: rơi từ Boss Hoàng Kim Bắc Lục Lâm Minh Chủ
+Luyện Lô Thiết cấp 5: rơi từ Boss Hoàng Kim Mãng Cổ Chu Cáp
+Luyện Lô Thiết cấp 6: rơi từ Boss Hoàng Kim Huyền Giác
+Luyện Lô Thiết cấp 7: rơi từ Boss Hoàng Kim Tiêu Thiên Hựu
+Luyện Lô Thiết cấp 8: rơi từ Boss Hoàng Kim Đào Hoa Đảo Chủ Hoàng Long
+Luyện Lô Thiết cấp 9: rơi từ Boss Hoàng Kim Phù Tà
+
+IMAGES (3):
+https://sites.google.com/sitesv-images-rt/APXyLQcvd0sxirkJvd59i8uxIzra7KO-KKui7AqG5-u5-Sh4GDGbFrPK66Evk7tdcJ6PpiA361eX_6YZEdFXv3I2NQvTiLG0uiIlxF9LIelueaZ8Xqs13VHjrVCF7eaKMCZZTCMzY10PffDFxLcAVeBI2LopFOpdprqQCVr72_ljMuXoS2gS5xxbyGU9yP9yekAFU4yfaNW7vPou94oAozEHlmOT9g8fPv6PBQFGvGVlkq0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdtryRFL-cseoSQGT8vdwoHWNj2vGNUSGbRIGZ_HVzYwHfGfejlHfkulpx4rgwodMP_qdoj4QsNVTO0ArTyCOJOia_NrerAS0a22PBN3FkuXdB0cuNakQCZvW5olzZs071yG2BoMPUuZGFBLUVSp3XwgyPd54B6f91S0xwkfvH_cGBCLADzom-cwf6PbOTJIZs3IlOgIGLfKjAcS7rfuKXRzKNswf1c8helcasE_C8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfI3itS_EwsYEBi1Yn8JsRpbfkVUVy4HUXdcGjKz1279rqJxB0jfGcFZ7qMXMWIyQi2753ohwPhShoDhsFiy3NGkPeth4GpqfQpXkYOmhPN2pOLA-tDATzdV4cPAgGikFx1bVIbGIbAg5qSz3lUGGYNVPb2OiS2Grpnk6Si6EosHSFDM-uk1_p8RlzWDeJHxVi5WhbX7lThm-AD9e5TbcEyyeaz5zVKVi4WnOXA=w1280

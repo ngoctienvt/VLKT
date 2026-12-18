@@ -1,0 +1,22 @@
+URL: https://sites.google.com/view/vlktwiki/phuban/yentieclongmon
+
+role="main" tabindex="0">Yến Tiệc Long Môn
+THAM GIA
+NPC tham gia: Tiểu Nhị ở Long Môn Khách Điếm
+Phụ bản mỗi 31 phút sẽ mở 1 lần
+Thời gian phụ bản 18 phút, ra vào tự do
+Khi người chơi chết thời gian trở vào sẽ tăng thêm 20 giây
+Cấp độ tham gia phụ bản là chuyển sinh 2
+NỘI DUNG
+Mỗi ải sẽ xuất hiện 20 Nhất Phẩm Đường Cao Thủ
+Khi tiêu diệt toàn bộ kẻ địch sẽ xuất hiện ngẫu nhiên 8 nguyên liệu thu thập Khoáng, Gỗ, Tơ, Da, Thuốc
+Người chơi có thể chọn bỏ qua nhặt nguyên liệu tại NPC Lý Nguyên Khánh để bắt đầu ải tiếp theo
+Sau mỗi ải cấp độ chuyển sinh của kẻ địch sẽ tăng thêm 1 (nếu người chơi dưới cấp độ chuyển sinh của ải sẽ bị đưa ra ngoài)
+Sau 7 ải sẽ xuất hiện Boss Lý Nguyên Khánh 
+PHẦN THƯỞNG
+Danh vọng, công trạng, kinh nghiệm, ngân lượng, nguyên liệu kỹ năng sống
+Đánh bại Lý Nguyên Khánh nhận được Địa Linh Tinh Hoa, Chiến Thần Hoàn (tăng điểm kinh mạch)
+
+IMAGES (2):
+https://sites.google.com/sitesv-images-rt/APXyLQfS0lu--ZEnLvE24LntC2cRrDrIKH7KdOQA6YgaiO43Gf7OoLffdfbB4Jzyop3TRAKHbHuqVvcjru-RFliYO8O6wvaczSpNjj-1rFMeTlCg7lttDOmVFMvQp_98e_BBI352oZLF9IlIpaGTQtQ8R8cIeqgSkE-VRJXZEXLtpQ79PhPd2W2FPmWatz_8Hvbw1Jy_EPAnhLIEDrow-WHmC_sBZnvzWRRoQ_h1vfEr=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdwHWaAHfz47IhNmg106Nk-doZUNKEElWWV1B3QS-PUouRzKF47-_QT6kjK9Co6qvhs3KGVjj44qceYUHk93c4HqUc2i-uZ7lBwlO1PJ1MAZzm5Nt-WAlmByPMxHhG4h86DAlylHFDNGQh8OHFQu_cSKrF-XOEe2W275MwK7YLJzE-5mHh3o8PBDK3U6pNXoyKkl5cazLTbdjpYhNQIi2QT3GBNh3Vp1FqT0J2QK8M=w1280

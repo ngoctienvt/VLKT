@@ -1,0 +1,80 @@
+URL: https://sites.google.com/view/vlktwiki/phuban/luongsonbac
+
+role="main" tabindex="0">Lương Sơn Bạc
+THAM GIA
+Phụ bản mở mỗi 45 phút
+Thời gian khiêu chiến: 20 phút
+Yêu cầu cấp độ: chuyển sinh 5
+NPC tham gia: Tống Giang ở Dã Trư Lâm
+Phụ bản có thể ra vào tự do, giãn cách vào tăng lên sau mỗi lần
+NỘI DUNG
+Ải 1:
+- Xuất hiện 10 Lương Sơn Hảo Hán và Boss Xích Phát Quỷ Lưu Đường
+Ải 2:
+- Gồm 4 đợt, mỗi đợt xuất hiện 10 Cọp Rừng, trong 2 phút không tiêu diệt hết sẽ biến mất và phải khiêu chiến lại đợt đó
+- Kết thúc 4 đợt xuất hiện 2 Boss Nhất Trượng Thanh Hổ Tam Nương và Nụy Cước Hổ Vương Anh
+Ải 3:
+- Xuất hiện 10 Bang Chúng Huyền Vũ Đường và Boss Hắc Toàn Phong Lý Quỳ
+- Sau 3 phút sẽ xuất hiện tiếp Boss Hoa Hòa Thượng Lỗ Trí Thâm(Nếu Lý Quỳ chết sẽ xuất hiện)
+ - Sau 7 phút sẽ xuất hiện tiếp Boss Báo Tử Đầu Lâm Xung (Nếu Lỗ Trí Thâm chết sẽ xuất hiện)
+Ải 4:
+- Xuất hiện 15 Bang Chúng Tụ Nghĩa Đường
+- Đánh bại toàn bộ Creep chờ 30 giây sẽ xuất hiện Boss Song Tiên Hô Diên Chước
+- Đánh bại Boss sau 15 giây sẽ tiếp tục xuất hiện Boss Đại Đao Quan Thắng (ải chuyển sinh 5 kết thúc)
+- Đánh bại Boss sau 15 giây sẽ tiếp tục xuất hiện Boss Nhập Vân Long Công Tôn Thắng (ải chuyển sinh 6)
+- Đánh bại Boss sau 15 giây sẽ tiếp tục xuất hiện Boss Hành Giả Võ Tòng (ải chuyển sinh 7)
+- Đánh bại Boss sau 15 giây sẽ tiếp tục xuất hiện Boss Trí Đa Tinh Ngô Dụng (ải chuyển sinh 8)
+- Đánh bại Boss sau 15 giây sẽ tiếp tục xuất hiện Boss Cập Thời Vũ Tống Giang (ải chuyển sinh 8)
+PHẦN THƯỞNG
+Danh vọng, kinh nghiệm, chân khí
+Mảnh Long Châu Địa - Nhân - Thiên- Huyền - Hoàng - Tiên (có thể sử dụng trực tiếp để nhận được Bạc)
+ĐÔNG PHƯƠNG LONG CHÂU
+Thu thập đủ 6 Mảnh Long Châu Địa - Nhân - Thiên - Tiên - Huyền - Hoàng và Thất Thải Linh Lung có thể tới Tô Tinh Hà ở Tây Song Bản Nạp Nam chế tạo Đông Phương Long Châu. 
+Mảnh Long Châu có xác suất rơi khi kết liễu Boss ở các ải
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội
+Khi chế tạo Đông Phương Long Châu cho phép chọn một trong 3 loại
+NHẪN THIÊN ĐỊA
+Có thể chọn lựa 1 trong 3 loại cần nâng cấp
+Yêu cầu Chuyển sinh 7
+Yêu cầu chế tạo: 
+1000 vàng + Đông Phương Long Châu/Nhật Nguyệt Giới/Thiên Địa Giới + 100 Thiên Địa Tinh Hoa + Thất Thải Linh Lung + Thiên Môn Kim Lệnh + 35 Thiên Thạch Tinh Thạch
+Thiên Địa Tinh Hoa nhận được khi tham gia Lương Sơn Bạc chuyển sinh 7
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội
+Thiên Môn Kim Lệnh nhận được khi đánh bại Gia Luật Hạo Thiên ở Thiên Môn Trận chuyển sinh 5
+Có thể nâng cấp thành Nhật Nguyệt Giới
+NHẪN NHẬT NGUYỆT
+Có thể chọn lựa 1 trong 3 loại cần nâng cấp
+Yêu cầu Chuyển sinh 8
+Yêu cầu chế tạo: 
+1000 vàng + Đông Phương Long Châu/Nhật Nguyệt Giới/Thiên Địa Giới + 100 Nhật Nguyệt Tinh Hoa + Thất Thải Linh Lung + Thiên Môn Kim Lệnh + 35 Thiên Thạch Tinh Thạch
+Nhật Nguyệt Tinh Hoa nhận được khi tham gia Lương Sơn Bạc chuyển sinh 8
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội
+Thiên Môn Kim Lệnh nhận được khi đánh bại Gia Luật Hạo Thiên ở Thiên Môn Trận chuyển sinh 5
+Có thể nâng cấp thành Thiên Địa Giới
+VÔ CỰC MINH TINH
+Yêu cầu Chuyển sinh 10
+Nâng cấp tại NPC Tô Tinh Hà ở Tây Song Bản Nạp Nam
+Vô Cực: 
+2000 vàng + Thiên Địa Giới + Vô Cực Nguyên Tinh + Thất Thải Linh Lung + 1000 Xu Cổ + 50 Thiên Thạch Tinh Thạch
+Minh Tinh:
+2000 vàng + Nhật Nguyệt Giới + Minh Tinh Chi Hồn + Thất Thải Linh Lung + 1000 Xu Cổ + 50 Thiên Thạch Tinh Thạch
+Vô Cực Nguyên Tinh nhận được tại Yêu Tháp tầng 10
+Minh Tinh Chi Hồn nhận được tại Yêu Tháp tầng 9
+
+IMAGES (16):
+https://sites.google.com/sitesv-images-rt/APXyLQeDfWFQvSHdHT5hAG9t7xI8UDRy8aB9qhExdDhgmdJzhB3nG-nvFjLQe5BpA-w540jbUIpuLy3n4lvrbr_D3gqxUrouM636S8rkRNBOUTqxYTlHXw5Rc_knRD_KaExjd5twzuJ-M8LDqK-3rqkx7gNqcPnDlGYIOG2pF-TXO3e8otnTiJYOBX-04_cyW5_k5iN9JtoxHKePYfe0r5HiJ8etdpFJDeTNUmlR8K5Ru6k=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfdPJw40gdaQxKQIYeEebgYimTKWP52uD32uGPlcNr5zklGmI4lqhEcYZhnaSWi7G9r7u_aBlBqJhe0yg8VjK1AcBdJBkrucJbuprlBj5OXS6TZZ1JPpOVter15uVZVVJOudBqODKNoLNQheg3hn4F6JVyQ7j-IE7Xp01hgDC3ZsdKKvmKjI3hrak8n9WZZULpCbv13_MuMwlMhER8WW3MJCfJbgIJmE9qsW9O6aO0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQePwArXW111dB7uN7MdOwhUI68IoQ6hpNjVEq6bIDyOGgc1FOj0bYRuAkJPbJ5zYhJW10pa4xODzsxCwmx4-pw3g0tZLK8sSHhKBRrFjWefzDrJy-D7kVGYzjfzon_MDTlNmY1j-cwvSxFrHiVHLTFXKEx3LFr8Lhh9l8HPihw9bKFIhZrt5QSwYh-MyXXUPss8NKjsaoYs9WUTrgB4wJHsSqZ1tWh4IhNVE9P57w0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcO_BPiVe4t-V5EKTYfdp4drytvVxosmj4jOgeBSY_CjdY29KQUAdbdT16YnC1poNncYIcAbYxfDvOZii6OP31JEEzFEmxmg74EL35LQ2iv91P_o5-tCkckNBc0Uon-Js6L1CCXLI9jTyfsKbhbchaKN2Q1PXTmszLSp_qTISwafcCgG-cBfuH7WTWTJ2km9sfquS5xv-RVvwEf2enb4E92MwBKgVs0Kv94aygXQ68=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdec4iiu56hb1EwUhB9N07ZyejaqTEl_BWfF3K3G9us2ILoasSTu4hhkUCZIY9V8KeGnVBQsYU3IO7M_FfYURF2z6pWqg-KTEzRGT3Q_7r2lECBO8P0wStk7LVhqO2B0uKZE2HnYLSLfuHPRQ6Z5GrMOaDTQHSZhk0C9keGuS3XDyVfqstUm0Xm4c8mXUUfXirQw0bHxrsTWaoDuvDJPmvSbgLq3Q1KmhPm685RiI4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcfmF9x-nLFNRvcwCkcDjwyBwmsbS1aYuJLC-5A6b1wZQ5B6odzk9gt9WLl6pbWl4kQf5AQ_8IlxWQoflYu_CZp5AW3X32XcmcAkEzZKQOBGtbpSJfRQevHEEeoQYdYL2YMZ_1lYYZ07WiRhAvWvOfQj7XDjm6tYdbh3YMgo1kAwBnprG4u6vFRzVAXnBFXOYodK5kW3UuZMYL_fOVFKX-Fvi-IN4mR5D7UE1jF1p0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf8ItJLH1WV13iCgYR44qOVwPr9d23rS_2Ry15BuQ01a4VHNhOAzdV-iUK0BJVvp16IMBMr2IWjM0fKGhqU30WhaJ_pvu7kPU5jaCRAOVP4yirzuaIJFDUWMCjC0HgAG_-oGF2d4R7BbigOivUXZqlNEP2oyKf_roOAgrHavW2HHoT-j3bsNr5qTMTqKOEBs6Okob1htK2kaB_hq_SH7xUJOkR-R9oPoz5a6cGWg0A=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdeI-uj8dJFSpxdOjYa7_KHveR8hmETxyLhOKc56agZci8MsJ9VI5uLUNEvWLSzXQYg9rsgof4kKD6ujabsfniJRG_R0Gs7OzG5DmUQ6MW9H2G4AASe0OspYRmFZBq4CA9r4X5N_v_eWS-OWcHOlT0N_EHxQHXr7elyX8nlomL37oUSQ3OmhITAyBminHnixyIxUk4Iort7r_XIcg1NK0pBiOZTyvF-B1jOUfwDC4E=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdEfQBmh4ayG7UvVhBb45oM7ooajhMFvILwGys93PuFFpwDCPjrEZXkfCvRa5haAXKQAkAtORkGGnmLY9moacEl7Gc8ZcQmmfHcuoCniOGIwYfN3PfDmkXxmxQd9etL7XFEiJO28tWMpiL7S1pIV3jqJAgtw3u9stOrmoIzCRTRBBN-Vx56iDRWpCx2E2fGGGC1Y5aWRVWtJmijWp4rFyU-rQ-tmPCSMTymyo3JAsg=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcFRaFus-x-R-X4DfaFChLIUGygqWypUOd2JyyV53p14lRiLJe4FUiv-SMRQIVrFDE9ia3sfnC6enZtSVWG1ML96ON5Gpwui9PkB6ULVNhwdo6EzOS16BMKQsTsqyLHm9FDJB_FcoE3beNqBZngMviF2IRc3bC2_4m_SY66Luo2IWo_B6HjedJ3FAm_AoqTfF6_toLjm68QCSxrruOX3CW7JDZU8M7NTit7ja4RFzk=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcWIFJPrQCQI1VEzERK9dV1jrhnoprAXEff5GU0oBKPcaHoZbazm0GypEJ8zzxbNvilkExiI6pF2Ies6Is7MMT7yTWQKTQMc4LMLgGDedklavxBo2bipRD6kHz1iAp17PoFt84dstJVKPSWkK-JS1-jSxKMdyctkXYi9uWD98_d_k2k1OVU77RMZA0tVv2BfRBcP6CAmgz21CGmSglB96gNHOR5cSvJlYfn_Ql0ytY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd_lTp-p6pZTAaH-7JAq8zlvt3M4hvH6Avl2p7x6GmiIyS8aWydD1kn23w1PkyRhE6_dP9YQdHm24ggJUm9T2HwVuC9IOlIFm9MD8sYdb_Egx5qtBw-ydPJ9-jMHDE95shFOgUvLmIwhH93WPkV7vVPY2dDCRFTVJD1fHBmCx4j-5V9rtuqZsI6XEAD2GRqHL2SfPkn2fJC1tZt86pqs67nvuENl49HXfEXz-j8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfLko9-jFRlaqpkmB34LGJ_t7zTxvZJTpcqVxiT4D0bUumIKbgoeu9LaNOecDOroftHMLh2pH5qmqt8b7VUM-zmGUHECvlryzXOPUfkKr6qKHeq-LKQ9u-hwmwl4n1WGScsEnN3NTPaP-0FUCsgGoqLgsErYUClxjlyM74Gn80BxpDdp9crvD4PzQ4dj_NmgIsEShGl_T0MT7x7oApQzQEfx_Q-FCwrAqr5PjKfXjI=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd030fwq0tYAG3EWeH9XBqJiYOlFzs-cJvAKJ4BHRd-0V12p3L-r8JaMoNzmoIckkSTYEJlxIyPFM58t-r1clRYQoVBvfI4oOYKntR6CGlzCVl6HvHSKx-NDPqNWD44YtCwDcR18xj40LBTknr_281MgQiABhIwHLWqRzeSWoSvku0MjseJMJ0WrKgjiEAri8yxj_Wrls_6yjU8R1FXKarMMZvZpHvgPwJER3yMH4s=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeaW4qSGH-rT0g_730XG3E2Rgs1xJh36ACzO09MJgo_L8agE5SV3-NN7g2ObF4YcxRfvEe4eIc8D4fLyDEbBIvRsMDxCSPdkiz4GpJxGnZYWdSsSA1LVcK1fwDs_IDz1rOQ-4e407o5NK8cCyHrFG0ksUL34EycribL619tg6d1EQDQodYdazw9XQ2uMNxFRF1tXaV3JMgqTj4Vw9KvnE2T8Ctu0CV2g32JdxpCTEg=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdnJAhSo-Zoy93uBHir9jdOooyIRYRmm8aX9S6YFu41_GxT9kKHhFV-d8XDYExiO0_cV4kT4wJ_GFlnISDZ882szhekVqKpSchOrzFE9pYpssrzyXHkc2ffYTWPUgZzcPFlSsqX6ZJaunpVUcqFWD2jpPiE9-EbNXEm9r-iG3inlsczQc-rftnQ3GGqj5MJrUWOFYjQXLR89RSKS0UC6ioShLvQZwV3KwKHQMIuZAw=w1280

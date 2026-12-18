@@ -1,0 +1,41 @@
+URL: https://sites.google.com/view/vlktwiki/phuban/nhatphamduong
+
+role="main" tabindex="0">Tây Hạ Nhất Phẩm Đường
+THAM GIA
+Phụ bản bất cứ lúc nào. 
+Sau 45 phút khi kết thúc phụ bản có thể mở lần kế tiếp
+Yêu cầu cấp độ: chuyển sinh 6
+NPC tham gia: Thác Bạc Hoằng ở Phượng Tường
+NỘI DUNG
+Phụ bản có 5 ải, vượt qua 5 ải hoàn thành phụ bản
+Cao Thủ Tây Hạ sẽ xuất hiện liên tiếp mỗi 5s cho đến khi đạt số lượng 15 (tự động tìm và tấn công người chơi)
+Khi tiêu diệt 30 Cao Thủ Tây Hạ thì xuất hiện cùng lúc 3 Boss Cùng Hung Cực Ác, Hung Thần Ác Sát, Vô Ác Bất Tác
+Sau khi tiêu diệt cả 3 Boss thì Boss Ác Quán Mãn Doanh sẽ xuất hiện ở giữa
+Đánh bại Ác Quán Mãn Doanh, Boss Thác Bạc Hoằng sẽ xuất hiện ở khu vực phía dưới
+Cuối cùng sau khi đánh bại Thác Bạc Hoằng, Boss Lý Thăng Dương sẽ xuất hiện ở cuối bản đồ
+Sau khi đánh bại Lý Thanh Dương sẽ xuất hiện 3 Bảo Rương Nhất Phẩm Đường
+PHẦN THƯỞNG
+Danh vọng, kinh nghiệm
+Thanh Long Tinh Phách
+Phá hủy Bảo Rương Nhất Phẩm Đường nhận ngẫu nhiên Thiên Thạch, Vàng hoặc Chân Khí
+TRANG BỊ THANH LONG TƯỚNG QUÂN
+Chuyển sinh 6 có thể sử dụng
+Nâng cấp từ trang bị Thiên Chi Tướng Quân tại NPC Khấu Chuẩn (Biện Kinh)
+Trang bị Thiên Chi Tướng Quân + 600 vàng + Thất Thải Linh Lung + Thiên Môn Kim Lệnh + 100 Thanh Long Tinh Phách + 25 Thiên Thạch Tinh Thạch 
+TRANG BỊ THANH LONG NGUYÊN SOÁI
+Chuyển sinh 8 có thể sử dụng
+Nâng cấp từ trang bị Thiên Chi Nguyên Soái tại NPC Khấu Chuẩn (Biện Kinh)
+Trang bị Thiên Chi Nguyên Soái + 800 vàng + Thất Thải Linh Lung + 2 Thiên Môn Kim Lệnh + 200 Thanh Long Tinh Phách + 35 Thiên Thạch Tinh Thạch
+
+IMAGES (11):
+https://sites.google.com/sitesv-images-rt/APXyLQdpRZR4NIrEUOdlWb8TaL29ywYXrMM2-YNsyyOnMzt26W5wMGyxFlBZM0uJOoNJY3KLYk29ukkSj8N0oe24TqzBKkvjmcqtXctwthIo_0NEIqiiO4CDFGBxJO0I1PFTY9l51J2_EIm14dQvbjSQT6MKAY797ysj-qMtm6TYV5ZSyYKAszOIFWSK8RYmIzXYQoi054l539SypDHhNlsCDjPsmHUTEd67axNi2JILTMQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcULDkvPanaBRGlUYJM1mwgPE2IdRzeJsfg7WqCi7-RX4Gy9GzYTArpXrREIVsg-1CP_7ovQFEOmshjycOHTuyyzfc7w6mVwTOxYJ8xGUNc5pFshYHU6y5Yn_0J-J2ntmtv_Gsd-x7Ekhsgwkd1EcklYcKGWqG4hvhrx0IlZC0g59W-PqaCiVhWkyiLV5u-jVqilxJ6Y8TRj-7x9VnyBv-qYkY3VGdKhQ1K9AlyP40=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc0r4djX7iLaYSYum9y7mRs4Jp9z9eV0pQdlIUf_8iRTkK-SidftEhuj7GGyUBgjkI8wX-r6Otcyimiykw4-XLC6AjbhowyRW_tOTdw3_RTXIbwqnQ03bm5wYaOZQMPVn6Kuo6mr7CozgjVkKy1j9TYSROjyJ2yCKK9IGIEa7eOQK97NoLi_2dzf7m1P4EZDix_q_aHJTUIqrzChmnhlFw86_C8djd6tNTi-UtY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdUBzJVY49Gjh-yU_-oRIT7iwT3vtAZhi29axyfxZytmK8f0yxK-p2SlsrIfCsC1fe1zB9K8Wze0qXR3vJAg4EgPovwf2EzX3r0sNY54Ukq2941tDnzY1eVTXn4uZBvJguAAs1BwNt2CNRDUsiE1v57Al5yGmk2xe0SuZIBdYIzoYU0Mydkc6PcKWJ9Mg39xWV_QdKD87QO3agBnnH9BCpuejWG9OwJ-goZR-Oq_aQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfw58dYHIIQLHmxSvbthiWP7F2q90Xb6czy0TAIfMRgnD9DPsUDuyyY6RORVKVtnBEEyweeVCpQR2kSzHmDguXNRmqh8Bb4DkRCWWuWq_1_Hzu5CivWEKJWgMbUj8JX1jigf0nqSw0toKR0CzWefLKwgs3mHdqyIqdK6kU6BAQvNgHW3qHHlX3CpUl8RRjtV5Lob88w5cG1nFp9GvlmVeMow9FmbQyTUHhCiZrFdr4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdEnxd9Ghd7GikF4lM_oT2ZOjFB9iPz1NFoCrLK4PA37nzsP3Xq5bUCledxVk0Y84owEE1cRa6eYMjGPEFWHr70p4hXS6Do6k6d8z3eVbz6iMGhJTlJd72mey7wbtN5dnQq3oCvANxvAvwmFzD2sbNKotJ1zClWFPl6R8zDX8B0yu-IBK0RpvVqeboaTnp5rBhOFSxY5RwZ1YEj3yRLJo_40TL7Yt1DWywTbcBEzl0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcS0I-_W06EtK1BwFpaSU-oG2mX_OA5BDwIJWNOaaORV1E5vEC8fVsnCJ_v0eb_ZvYfGLiaVCQduUQ6UQ5WNB50unzQwb3Tto9SWRaF3GPAW6JaZIQxkg8fzbKYG0ZPrnGc6wT_bjXBWW9Bt4W6krmUu2S9o6X59ToMQTbVGeSmhJut_l9faVJTogii6LjvvE0AEu86_UPN909tx-uiOSgPvSD0v3J6jhiy7Vo1=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdXYPqOLoKoeLpb80KAIfOSsoGDJ8bmMksT4sxu6OnJaD_PVL6U6635RuzusSod8av_cCSuBTXHPehmXeX8IdVn03SItt54EW7D9lxxuCh9ga-vnKkApIp1qAq1Zig00-9I1WSeTOMw3HuEhjID8Gfa_VQsI78a5fS6Vj_nmDn7IDZzGpD3bAqU8gIupaiictAU7LZJMwYn3BJqbRcjy4xTCI-X7Zj_t8T7axkEGac=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfxtK5TTgqzmDuhH69XPIy3WYw1L6TKhFLQfOT-AB0bZ8rLlp2LGHzCJErnx0HkkNSzTmLD1PdvV5fGCrT0bDhyKA_2foxGoaXArBR1J6H8RGJrSEcwc6Riks7z3pDq4nu0KMXrWIkYjDpn09QpsmZC_kMvN3Kg-pYHbEBStRMweK6S2tzE20_3Bsqv3ONaeyHLGAjBbNTh-6bs_7-cdIFLwr0JmrP5xGdOBqTFzn4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQczpqOh2J1OwfVViJmPt5lWTr-vyPWXWqGtQUsHGdNpTVMJAsio4qaE9YmT5Q2krIQOqDfrsVnYQCZI9Lme9dBl-5QUl6V13_z3vOH_sT9S9RkwzNIGhQ-3QDvw4H0WbUDj7vcvcGAJVkVHIX5iIe0xEAAfdW8-zUx4UysuytWuzlUAyuLngzMg37-bZtTOzV8loCOrh5wOe9YU5garLPNRAyzYeVBGf8JDKr3R=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfX88hjptQci8tBWQVDK7JxRJpHJ9ati8VBaE3SbUrs-pLi74iTnD3NiqdwZ2U0WggKF8B25dQbmFGDSloIMYOqPNxz8sCI_HWHY3UaBTf_Wq_2zp-R3H9GVR-D9lGTogxOzbOn4NZ2lsy56IMBXDwtZJCAVCWMpiurbfbe94vHLzd2SvkKJLft-j5lSas=w1280

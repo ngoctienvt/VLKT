@@ -1,0 +1,30 @@
+URL: https://sites.google.com/view/vlktwiki/phuban/cuutangyeuthap
+
+role="main" tabindex="0">CỬU TẦNG YÊU THÁP
+NỘI DUNG
+Sau phút 30 trong trò chơi có thể tới NPC Diệp Tử Thu ở Côn Lôn Phái để tiến vào Yêu Tháp
+Yêu Tháp có tất cả 9 tầng, mỗi tầng sẽ tăng 1 cấp chuyển sinh, khi khiêu chiến thì chỉ có người chơi đạt đủ cấp độ chuyển sinh của mỗi tầng được phép ở lại 
+Trong thời gian khiêu chiến người chơi bên ngoài không thể vào Yêu Tháp
+Khi Thủ Lĩnh của mỗi tầng bị đánh bại thì toàn bộ người chơi đã tham gia khiêu chiến đều nhận được phần thưởng (nhận thưởng tại NPC Diệp Tử Thu)
+Thủ Lĩnh Cửu Tầng Yêu Tháp:
+Tầng 1: Thần Ngạc (chuyển 2)
+Tầng 2: Bách Liệt (chuyển 3)
+Tầng 3: Kim Tượng (chuyển 4)
+Tầng 4: Lam Điểu (chuyển 5)
+Tầng 5: Liệt Hỏa (chuyển 6)
+Tầng 6: Huyết Nhãn (chuyển 7)
+Tầng 7: Yêu Hạt (chuyển 8)
+Tầng 8: Quỷ Tâm (chuyển 9)
+Tầng 9: Yêu Đế (chuyển 10)
+PHẦN THƯỞNG
+Nhận thưởng tại NPC Diệp Tử Thu sau khi tiêu diệt Thủ Lĩnh mỗi tầng (có thể nhận thưởng cộng dồn nhiều tầng trong trận)
+Ngân lượng, danh vọng, chân khí
+Yêu Đế Thánh Kinh (tăng điểm kinh mạch)
+Kinh Mạch Đồng Nhân, Kinh Mạch Ngân Nhân, Kinh Mạch Kim Nhân
+Thái Dịch Hỗn Nguyên Công Phổ tầng 9 (Boss Quỷ Tâm tại tầng 8)
+Minh Tinh Chi Hồn, Vô Cực Nguyên Tinh (chế tạo nhẫn Vô Cực, Minh Tinh)
+Chiêu Yêu Kỳ (triệu hồi Kỳ Lân Thú)
+
+IMAGES (2):
+https://sites.google.com/sitesv-images-rt/APXyLQdwjAgkpVY40v7_H-mukRr4fMxsyYYFrUYT9y4H8eYhYNgvgJ2hQGBgtNjVuUXDahS40_MiYJoK58MnECS3FcNNZq8rpRNcSQZwCc6NbhB6Sqvl3tcLVfgg_mWEZqh9VhIfTg1EagIn-UOoh941US1OSQtyf6ngPTAwSrlkjzqFXaEs0KQfM0foFG_cVfo__uei4zrZtfquW7lnn4WEEF41e4Tdh2YroehEYx1G=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc4XJNxjPL-HCcs_JjPk6aCfGqMrXS0tndfcWUrpkeU7BCXbqUIiNHD1g7Rv4yuWlujpx2IFlTH43H8nOiT8z2HifsgFBQU_5fcx_wuFDFfLvvLKamf40y3QQOUqVU9Kosj2Ua0K73rDKJsxhU9FGJkqqehfsJOKmQAEO4IOKI_-on7WPdEUUGTM-NQcjI=w1280

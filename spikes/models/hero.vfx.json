@@ -1,0 +1,281 @@
+{
+  "name": "HeroKeeperoftheGrove",
+  "sequences": [
+    {
+      "name": "Stand - 1",
+      "startMs": 1667,
+      "endMs": 3333,
+      "nonLooping": false
+    },
+    {
+      "name": "Attack -1",
+      "startMs": 12500,
+      "endMs": 13667,
+      "nonLooping": false
+    },
+    {
+      "name": "Walk",
+      "startMs": 20000,
+      "endMs": 21200,
+      "nonLooping": false
+    },
+    {
+      "name": "Death",
+      "startMs": 30633,
+      "endMs": 33967,
+      "nonLooping": false
+    },
+    {
+      "name": "Spell",
+      "startMs": 34633,
+      "endMs": 36133,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand -2",
+      "startMs": 40633,
+      "endMs": 43967,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand -3",
+      "startMs": 47967,
+      "endMs": 51300,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand Ready",
+      "startMs": 67300,
+      "endMs": 68967,
+      "nonLooping": false
+    },
+    {
+      "name": "Dissipate",
+      "startMs": 130633,
+      "endMs": 133300,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand Channel",
+      "startMs": 140633,
+      "endMs": 142300,
+      "nonLooping": false
+    },
+    {
+      "name": "Attack -2",
+      "startMs": 147300,
+      "endMs": 148467,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand Victory",
+      "startMs": 148967,
+      "endMs": 152300,
+      "nonLooping": false
+    }
+  ],
+  "particleEmitters2": [
+    {
+      "name": "BlizParticle Flower",
+      "objectId": 116,
+      "parentId": 42,
+      "pivot": [
+        0.26649999618530273,
+        1.6327030658721924,
+        -0.5726875066757202
+      ],
+      "speed": -0.9375,
+      "variation": 0,
+      "latitude": 180,
+      "gravity": 0,
+      "emissionRate": 29.5,
+      "width": 0,
+      "length": 0,
+      "filterMode": 1,
+      "rows": 8,
+      "columns": 8,
+      "texturePath": "Textures\\Clouds32_anim.blp",
+      "segmentColors": [
+        {
+          "0": 0.3294120132923126,
+          "1": 0.7411760091781616,
+          "2": 0.02745099924504757
+        },
+        {
+          "0": 0.521569013595581,
+          "1": 1,
+          "2": 0.2980389893054962
+        },
+        {
+          "0": 0.8039219975471497,
+          "1": 1,
+          "2": 0.16078400611877441
+        }
+      ],
+      "segmentAlphas": {
+        "0": 0,
+        "1": 75,
+        "2": 255
+      },
+      "segmentScaling": {
+        "0": 0.2750000059604645,
+        "1": 0.15625,
+        "2": 0.0015625000232830644
+      }
+    },
+    {
+      "name": "BlizParticle02",
+      "objectId": 117,
+      "parentId": 47,
+      "pivot": [
+        0.36800000071525574,
+        1.3023937940597534,
+        0.4783796966075897
+      ],
+      "speed": 2.1875,
+      "variation": 0.019999999552965164,
+      "latitude": 20,
+      "gravity": 5.46875,
+      "emissionRate": 50,
+      "width": 0,
+      "length": 0.00046874998952262104,
+      "filterMode": 1,
+      "rows": 1,
+      "columns": 1,
+      "texturePath": "Textures\\Flare.blp",
+      "segmentColors": [
+        {
+          "0": 0.6313729882240295,
+          "1": 0.8117650151252747,
+          "2": 0.282353013753891
+        },
+        {
+          "0": 0.36470600962638855,
+          "1": 0.36470600962638855,
+          "2": 0.1254899948835373
+        },
+        {
+          "0": 0.1450980007648468,
+          "1": 0.3215689957141876,
+          "2": 0.11372499912977219
+        }
+      ],
+      "segmentAlphas": {
+        "0": 255,
+        "1": 255,
+        "2": 0
+      },
+      "segmentScaling": {
+        "0": 0.234375,
+        "1": 0.15625,
+        "2": 0.078125
+      }
+    },
+    {
+      "name": "BlizParticle03",
+      "objectId": 118,
+      "parentId": 47,
+      "pivot": [
+        0.36800000071525574,
+        1.3023937940597534,
+        0.4783796966075897
+      ],
+      "speed": 1.5625,
+      "variation": 0.019999999552965164,
+      "latitude": 20,
+      "gravity": 5.46875,
+      "emissionRate": 30,
+      "width": 0,
+      "length": 0.00046874998952262104,
+      "filterMode": 1,
+      "rows": 8,
+      "columns": 8,
+      "texturePath": "Textures\\Clouds32_anim.blp",
+      "segmentColors": [
+        {
+          "0": 0.5254899859428406,
+          "1": 0.6745100021362305,
+          "2": 0.23529399931430817
+        },
+        {
+          "0": 0.2901960015296936,
+          "1": 0.2941179871559143,
+          "2": 0.10196100175380707
+        },
+        {
+          "0": 0.09411770105361938,
+          "1": 0.20784300565719604,
+          "2": 0.07450979948043823
+        }
+      ],
+      "segmentAlphas": {
+        "0": 255,
+        "1": 255,
+        "2": 0
+      },
+      "segmentScaling": {
+        "0": 0.15625,
+        "1": 0.109375,
+        "2": 0.078125
+      }
+    },
+    {
+      "name": "BlizParticle01",
+      "objectId": 119,
+      "parentId": -1,
+      "pivot": [
+        0.4854593873023987,
+        2.0662968158721924,
+        0.6812750101089478
+      ],
+      "speed": 2.1875,
+      "variation": 0,
+      "latitude": 30.5,
+      "gravity": 0,
+      "emissionRate": 30,
+      "width": 0.15263031423091888,
+      "length": 0.07631249725818634,
+      "filterMode": 1,
+      "rows": 8,
+      "columns": 8,
+      "texturePath": "Textures\\Clouds32_anim.blp",
+      "segmentColors": [
+        {
+          "0": 0.050980400294065475,
+          "1": 0.5176470279693604,
+          "2": 0.11764699965715408
+        },
+        {
+          "0": 0.4666669964790344,
+          "1": 0.9058820009231567,
+          "2": 0.1254899948835373
+        },
+        {
+          "0": 0.7529410123825073,
+          "1": 1,
+          "2": 0.09411770105361938
+        }
+      ],
+      "segmentAlphas": {
+        "0": 255,
+        "1": 255,
+        "2": 0
+      },
+      "segmentScaling": {
+        "0": 0.05156249925494194,
+        "1": 0.15625,
+        "2": 0.625
+      }
+    }
+  ],
+  "ribbonEmitters": [],
+  "lights": [],
+  "stats": {
+    "geosets": 14,
+    "bones": 101,
+    "animations": 12,
+    "texturesEmbedded": 3,
+    "particleEmitters2": 4,
+    "ribbonEmitters": 0
+  }
+}

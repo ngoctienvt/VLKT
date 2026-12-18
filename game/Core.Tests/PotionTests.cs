@@ -1,0 +1,52 @@
+using Xunit;
+namespace VLKT.Core.Tests;
+
+public class PotionTests
+{
+    private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(
+        Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Content")));
+    private readonly CombatEntity player = new() {CurrentHp=1,CurrentMp=0,
+        BaseStats=new CombatStats {MaxHp=100000,MaxMp=100000}};
+    private readonly Inventory bag = new();
+    private string Drink(string id)
+    {
+        var stack = bag.Bag.First(x => x.ItemId == id);
+        return player.Potions.Use(player,bag,stack,Db.Items[id].Potion!);
+    }
+    [Fact]
+    public void HpAndMpTickSeparatelyAndDoNotStackAcrossRanks()
+    {
+        player.Level=50;
+        bag.AddItem("pot_hp_1"); bag.AddItem("pot_mp_1"); bag.AddItem("pot_hp_2");
+        Drink("pot_hp_1"); Drink("pot_mp_1");
+        player.Tick(.75);
+        Assert.Equal(1,player.CurrentHp);
+        player.Tick(.25);
+        Assert.Equal(1501,player.CurrentHp);
+        Assert.Equal(300,player.CurrentMp);
+        player.Tick(13.9);
+        Assert.Equal(15001,player.CurrentHp);
+        Assert.Equal(3000,player.CurrentMp);
+        Assert.Contains("giãn cách",Drink("pot_hp_2"));
+        player.Tick(.1);
+        Drink("pot_hp_2");
+        Assert.Empty(bag.Bag);
+    }
+    [Fact]
+    public void HighestRankRequiresBothLevelAndRebirthAndDeathStopsTicks()
+    {
+        Assert.Equal(20,Db.Items.Values.Count(x=>x.Potion != null));
+        bag.AddItem("map_item_274");
+        player.Level=100; player.ChuyenSinh=7;
+        Assert.Contains("Cấp độ",Drink("map_item_274"));
+        player.Level=99; player.ChuyenSinh=8;
+        Assert.Contains("Cấp độ",Drink("map_item_274"));
+        player.Level=100; Drink("map_item_274");
+        player.Tick(1);
+        Assert.Equal(28001,player.CurrentHp);
+        player.CurrentHp=0; player.Tick(1);
+        Assert.Equal(0,player.CurrentHp);
+        player.CurrentHp=1; player.Tick(8);
+        Assert.Equal(1,player.CurrentHp);
+    }
+}

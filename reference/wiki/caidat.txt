@@ -1,0 +1,116 @@
+URL: https://sites.google.com/view/vlktwiki/caidat
+
+role="main" tabindex="0">Cài Đặt & Hướng Dẫn
+Cài đặt:
+Custom Map chơi trên nền tảng Warcraft III 1.31.1 Public Test của Blizzard Entertainment.
+Download Map VLKT 2.396 (6/10/2025):
+- Link Drive 1
+- Link Drive 2
+- Link Mediafire
+Thông tin cập nhật các phiên bản
+Đăng Nhập Gmail nếu bạn không Download được
+Lưu ý khi chơi phải đặt tên nhân vật (PlayerName) tối thiểu 6 ký tự
+Vui lòng cài đặt VLKT_Data_Pack2.3 và chạy AllowLocalFilePRT trước khi chơi phiên bản 2.3 (xem hướng dẫn bên dưới)
+WarcraftIII 1.31.1 (Phiên bản Warcraft để chơi được Custom Map)
+Vào game bằng  "war3.exe" trong thư mục x86_64
+Lần đầu vào Game sẽ hiện lên cửa sổ "Bonjour ..." chọn Yes
+Cài đặt Local Files
+(AllowLocalFile là file chỉnh sửa Regedit trong máy cho phép Warcraft III sử dụng Data Pack đặt trong thư mục, chỉ cần cài đặt một lần đầu tiên nếu máy bạn chưa có, bạn có thể tự chỉnh sửa thủ công theo hướng dẫn bên dưới)
+Tải AllowLocalFilePRT
+(Pass giải nén: kvct)
+Giải nén File vừa tải về sẽ nhận được file AllowLocalFilePRT.exe. 
+Bấm chuột phải vào AllowLocalFilePRT.exe chọn Run as administrator. Chờ vài giây kết thúc bằng phím Enter
+(Nếu hệ thống báo lỗi có thể tắt phần mềm diệt Virus và Windows Defender) 
+Nếu bị lỗi không chạy được file bạn có thể thực hiện theo 1 trong 2 cách sau đây:
+Cách 1: Chỉnh Regedit 
+- Ấn Windows + R hoặc chuột phải vào Window chọn Run. Nhập lệnh regedit
+- Tìm theo đường dẫn Computer\HKEY_CURRENT_USER\Software\Blizzard Entertainment\Warcraft III Public Test
+- Tại khung bên phải hiện lên click 2 lần vào Allow Local Files nhập giá trị 1 sau đó bấm OK
+- Nếu không tìm thấy  Allow Local Files có thể sửa Dword 32 thành Allow Local Files và nhập giá trị 1 sau đó bấm OK 
+Cách 2: Import trực tiếp Regedit
+- Tải Regedit
+ (Link Dự Phòng nếu không tải được)
+- Sau khi tải về giải nén và Run, kết thúc.
+(Nếu hệ thống báo lỗi có thể tắt phần mềm diệt Virus và Windows Defender) 
+Cách 3:  Đối với quán Net chặn Regedit, bạn hãy tải  file Regedit theo cách 2 bên trên và ấn Enter liên tục vào File tải về đến khi có thông báo thành công
+Cài đặt VLKT_Data
+Lưu Ý: VLKT_Data là bộ cài một số hình ảnh trong Map, chỉ phải cài đặt khi có thông báo thay đổi.
+Để tránh ghi đè File, bạn nên tạo thêm một thư mục tách riêng Warcraft 3 VLKT và KVCT, LTK cũng như các Custom Map có bộ cài đặt khác
+Tải bộ cài đặt VLKT_Data_Pack2.3
+(Link Dự Phòng nếu không tải được)
+Giải nén File VLKT_Data_Pack được tải về vào thư mục chứa War3
+(Các file trong VLKT_Data_Pack và ReplaceableTextures phải nằm trực tiếp trong thư mục Warcraft 1.31.1, không có folder trung gian nào khi giải nén)
+(Khi điều chỉnh vị trí Folder hoặc cài đặt phải thoát khỏi Game mới hiển thị)
+Cài đặt Map Võ Lâm Kỳ Truyện
+Download Map VLKT.w3x bằng 1 trong các Link bên trên
+Copy và Paste Map vừa tải về vào đúng thư mục theo đường dẫn "Documents\Warcraft III Public Test\Maps" 
+(Nếu bạn không tìm thấy thư mục Warcraft III Public Test có thể vào Game và tạo một Map bất kỳ trong đó)
+(Lưu Ý: Documents không nằm trong thư mục chứa War3)
+(Có thể tạo thêm một thư mục trong Folder Maps để dễ tìm khi vào trò chơi)
+Lần đầu vào Game sẽ mặc định là War3 Reign Of Chaos. Chuyển sang Frozen Throne bằng cách ấn vào biểu tượng bên phải dòng Single Play
+Host và chơi game
+(Lưu ý phải host Map trong "Local Area Network (LAN)" và đặt tên tối thiểu 6 ký tự)
+Một số lưu ý quan trọng:
+Bị văng Game khi chơi Online lúc vừa vào Game
+Bạn lưu ý khi LoadingScreen (màn hình chờ vào game) đang chạy, không nên bấm trực tiếp vào màn hình hoặc Tab/Click ra ngoài hay sang Web, ứng dụng, phần mềm ... khác. Giai đoạn này ngốn Ram rất nhiều và dễ dẫn đến tình trạng văng Game khi vừa tải xong
+Tại sao đã có Map vẫn phải Download khi vào Room người khác ? 
+Đặt Map trong thư mục "Documents\Warcraft III Public Test\Maps"
+Tôi không tìm thấy chỗ đặt Map như các phiên bản Warcraft 1.24 1.29 ...
+Đặt Map trong thư mục "Documents\Warcraft III Public Test\Maps"
+(Thư mục này không nằm trong thư mục Warcraft)
+Không tìm thấy Map khi vào Game
+Trường hợp 1: bạn đang chơi ở War3 Reign of chaos
+Cách fix: ấn vào biểu tượng War3 Frozen Throne bên cạnh dòng Single Player ở giao diện khi vào Game
+Trường hợp 2: quá nhiều Map mặc định nên không thể tìm thấy
+Cách fix: tạo thêm 1 thư mục bất kỳ trong thư mục Maps, rồi đặt VLKT vào đó
+Làm thế nào để đưa Game về dạng Window (cửa sổ) hoặc Fullscreen (toàn màn hình) ?
+Cách đơn giản nhất là ấn "Alt + Enter" rồi chỉnh tỉ lệ tùy thích bằng cách kéo góc màn hình game. 
+Cách thứ 2 là vào phần Option >> Video >> Window Mode
+Có thể kết nối Lan ở đâu ? 
+Có thể kết nối thông qua RadminVPN hoặc các ứng dụng có khả năng kết nối LAN
+Vào Game thì bị Crash, không chơi được
+Nếu bạn host ở chế độ Single Mode thì phải chuyển sang Local Area Network (LAN)
+Chơi được vài giây, vừa vào game thì Crash/Dis/Văng Game ...
+Đặt tên nhân vật khi vào Game dài hơn 6 ký tự và không nên có khoảng trắng hoặc các ký tự đặc biệt (ký tự đặc biệt có thể sử dụng bao gồm ". _ #")
+Không sử dụng được Cheat Engineer để Hack Speed ?
+Warcraft 1.31 đã chặn công cụ này nên không thể Hack Speed
+Lag, giật, văng Game - Máy cấu hình trung bình thấp:
+Khi bạn làm nhiều việc trên máy, di chuyển cửa sổ màn hình Game hoặc thu nhỏ cửa sổ Game đều có thể dẫn đến FPS bị tụt và không ổn định, tùy vào cấu hình máy của bạn mà đôi khi có thể dẫn đến trạng thái văng khỏi trò chơi, vì thế hãy hạn chế và cẩn thận khi thực hiện những việc này.
+Camera càng cao thì áp lực cho hệ thống càng lớn, có thể dẫn đến Lag, giật và giảm FPS (tùy vào cấu hình máy). Nên nếu máy bạn có cấu hình trung bình thấp, không nên đặt camera quá cao (1800 trở xuống)
+Trước khi thay đổi Tab hoặc bấm ra ngoài màn hình cần F10 trong War3
+Bị Lag, Delay trong quá trình chơi ? (Quan Trọng)
+- Do Wacraft 3 là Game cũ nên có khả năng không tương thích với đồ họa của các dòng máy mới hiện tại, bạn cần thêm một thao tác để điều chỉnh 
+- Vào folder game mà bạn cài game >> thư mục x86_64
+- Chuột phải vào war3.exe ấn Send To >> Desktop (Create Shortcut)
+- Chuột phải Shortcut vừa tạo ngoài màn hình, chọn Properties
+- Tại dòng Target, trỏ chuột vể cuối, cách ra 1 cái, rồi thêm dòng này vào -graphicsapi Direct3D9
+Lỗi "the application encountered an unexpected error" 
+Trường hợp 1: Do máy bạn không có đầu ra phụ kiện âm thanh (loa, tai nghe ...)
+Hoặc bị lỗi âm thanh, cách fix:
+Windows R >> Nhập "control" >> Bấm vào mục "Sound" >> Chuột phải Speakers chọn Configure Speakers >> Chọn Stereo >> Next >> Next ...
+Trường hợp 2: Do System Windows không tương thích, trường hợp này không có cách Fix chính xác, bạn có thể thử theo các cách sau đây:
+- Cách 1: Reset máy, vào lại Game nếu được thì không cần xem các cách sau
+------------------------------------------
+- Cách 2: Thêm vào shortcut được tạo ngoài Desktop (xem lại phần "Bị Lag, Delay trong quá trình chơi ?") tiền tố -graphicsapi Direct3D9
+------------------------------------------
+- Cách 3: 
+1. Xóa hết Folder cài war3 1.31
+2. Vào C:\Program Files xóa luôn Folder Blizzard
+3. Tab File >> Change Folder And Search Option >> Tab View >> Tích vào Show Hidden Files, folders...
+4. Vào C:\ProgramData xóa luôn Folder Blizzard Entertainment
+5. Cài lại war3 1.31 
+------------------------------------------
+- Cách 4: 
+1. Ctrl + R, nhập regedit
+2. Tìm theo đường dẫn này
+HKEY_CURRENT_USER >> Software >> Blizzard Entertainment >> xóa hết 3 dòng trong này
+3. Cài lại War3 1.31 
+------------------------------------------
+-Trên đây là tất cả những cách có thể fix được, và hiện tại chưa có thêm cách khắc phục nào khác, nếu bạn đã thử hết tất cả những cách này mà vẫn không fix được thì chỉ còn cách thử cập nhật Windows hoặc Back up/Cài lại Windows về như trạng thái ban đầu (không khuyến khích nếu máy bạn có chứa những dữ liệu quan trọng). Rất tiếc về sự cố này!-
+Kết Nối Online
+Để chơi Online cùng nhau thì bạn có thể chơi thông qua Radmin VPN (Xem hướng dẫn tại Group Custom Map Kiếm Hiệp War3). Nếu bạn có ứng dụng LAN khác có thể sử dụng để chơi tùy ý, chúc bạn chơi vui vẻ
+
+IMAGES (3):
+https://sites.google.com/sitesv-images-rt/APXyLQe37fagTQH7lNiE_Zm0JbGEnjNUFW0Ay-kIh4tKYA6R29sQyH7YrOOJNsJ1k5YWkQ-ZqUGBb7DufwMEkLwnmdGw_8qxxtqBSMI2CnuI-2wFcusGYcARKNuEbKFSd4xCyIDQijCrZ0NrQsQHxcEZJEjPrvQZJZqmhHXjTTvIh0j4l0icqwC4q7nrsTOLpjHmysjTuE8UvYcPmOrGeaKyrnWEfndZdR7t_p8tgsn3u6U=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe7upZ6We44Y7XRtxbihYr03_ofaNpRZc_vzS_MwUX3QhW9JxRjP7DU4s8RQtlieg--q52e4FV3usSj0NIsX7R_LxU_GWeCpv_Cx0sbBa2vQjnZxcUegc6EeiXbopow3d0YHOkNsBZrLESn-mkIcwgpjwGGW2FqgXPt3ThJKXs5LtsepLJOrNJUdAFndkyveCicMxLRNvXjHQ7eGnkIs_VwPmd8bhXNGN0hOFzMDt8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeGX0uSOBvCTb_sMLXfTwQtWBoH3vfQnRK7rSVD9Wlq-1val1F3XwSyWCOHqz8bjhDfnuQVQPf-dlbnDHjlp6XGsKKbsX-6AL7UdNbkOgJGEfOh9r9sKtUSqVO5XPGNUGHK7dReTczPp1aW2xPOAfRj5d74WMg3nVLAOSu1VKbAdyh4arIT33pMg0K0JU_tD8geAl9cioKy2WapCTMYRQ0Z48zoQM-PbWXGICwP=w1280

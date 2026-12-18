@@ -1,0 +1,244 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Godot;
+
+namespace VLKT.Presentation.Vfx.Mdx;
+
+/// <summary>
+/// Một hiệu ứng dựng từ model MDX gốc: mesh và xương từ .glb, particle/ribbon/vật liệu từ .vfx.json.
+/// Chạy các chuỗi hoạt hoạ giống game gốc: Birth → Stand (giữ theo thời gian yêu cầu) → Death, rồi chờ hạt tàn hết thì tự xoá.
+/// </summary>
+public partial class MdxEffect : Node3D
+{
+    private static readonly Dictionary<string, (Node3D scene, MdxSidecar? sc)> Templates = new();
+
+    private MdxSidecar _sc = new();
+    private Node3D _scene = null!;
+    private AnimationPlayer? _anim;
+    private readonly List<MdxParticleEmitter> _pe = new();
+    private readonly List<MdxRibbonEmitter> _re = new();
+    private readonly List<string> _stages = new();
+    private int _stage = -1;
+    private MdxSequence? _seq;
+    private float _localMs;
+    /// <summary>Thời gian đã ở pha hiện tại (không quay vòng), dùng để đếm thời gian giữ pha Stand.</summary>
+    private float _stageMs;
+    private bool _emitting = true;
+    private bool _holdForever;
+    private float _holdMs;
+    private float _deadTimer;
+
+    /// <summary>Số giây giữ pha Stand trước khi chuyển sang Death; âm = giữ mãi cho tới khi gọi Destroy().</summary>
+    private MdxEffect(float holdSeconds) { _holdMs = holdSeconds * 1000f; _holdForever = holdSeconds < 0; }
+
+    /// <summary>Dựng hiệu ứng từ file glb; trả null nếu thiếu file. Model chỉ có pha Death sẽ chạy Death ngay (giống AddSpecialEffect rồi DestroyEffect liền).</summary>
+    public static MdxEffect? Create(string glbPath, float holdSeconds)
+    {
+        if (!Templates.TryGetValue(glbPath, out var t) || !GodotObject.IsInstanceValid(t.scene))
+        {
+            if (!File.Exists(glbPath)) return null;
+            var doc = new GltfDocument(); var state = new GltfState();
+            if (doc.AppendFromFile(glbPath, state) != Error.Ok || doc.GenerateScene(state) is not Node3D scene) return null;
+            var sc = MdxSidecar.Load(Path.ChangeExtension(glbPath, ".vfx.json"));
+            t = (scene, sc);
+            Templates[glbPath] = t;
+        }
+        var fx = new MdxEffect(holdSeconds) { _sc = t.sc ?? new MdxSidecar() };
+        fx._scene = (Node3D)t.scene.Duplicate();
+        fx.AddChild(fx._scene);
+        fx._anim = FindAnimationPlayer(fx._scene);
+        fx.SetupSurfaces(fx._scene);
+        return fx;
+    }
+
+    private static AnimationPlayer? FindAnimationPlayer(Node n)
+    {
+        if (n is AnimationPlayer ap) return ap;
+        foreach (var c in n.GetChildren()) { var r = FindAnimationPlayer(c); if (r != null) return r; }
+        return null;
+    }
+
+    private sealed class Surface { public ShaderMaterial Mat = null!; public MdxLayerDef Layer = null!; public MdxGeosetDef? Geo; public float LastAlpha = -1; }
+    private readonly List<Surface> _surfaces = new();
+
+    /// <summary>Gán vật liệu riêng cho từng mặt lưới của hiệu ứng này (mỗi lớp của vật liệu MDX là một lớp trộn) để hoạt hoạ độ mờ không ảnh hưởng bản khác.</summary>
+    private void SetupSurfaces(Node root)
+    {
+        int order = 0;
+        void Walk(Node node)
+        {
+            if (node is MeshInstance3D mi && mi.Mesh != null)
+                for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++, order++)
+                {
+                    var geo = order < _sc.Geosets.Count ? _sc.Geosets[order] : null;
+                    int idx = geo?.MaterialId ?? -1;
+                    if (OS.GetEnvironment("VLKT_FXDEBUG") != "") { var arr = mi.Mesh.SurfaceGetArrays(s); var vs = arr[(int)Mesh.ArrayType.Vertex].AsVector3Array(); var mn = vs.Length > 0 ? vs[0] : Vector3.Zero; var mx = mn; foreach (var v in vs) { mn = new Vector3(Mathf.Min(mn.X, v.X), Mathf.Min(mn.Y, v.Y), Mathf.Min(mn.Z, v.Z)); mx = new Vector3(Mathf.Max(mx.X, v.X), Mathf.Max(mx.Y, v.Y), Mathf.Max(mx.Z, v.Z)); } GD.Print($"[MDX] surf {order} verts={vs.Length} min={mn} max={mx} skin={mi.Skin != null} node={mi.Name}"); }
+                    if (idx < 0)
+                    {
+                        string name = mi.Mesh.SurfaceGetMaterial(s)?.ResourceName ?? "";
+                        if (!name.StartsWith("mat_") || !int.TryParse(name.AsSpan(4), out idx)) continue;
+                    }
+                    if (idx >= _sc.Materials.Count || _sc.Materials[idx].Layers.Count == 0) continue;
+                    Material? first = null; ShaderMaterial? prev = null;
+                    foreach (var l in _sc.Materials[idx].Layers)
+                    {
+                        var m = (ShaderMaterial)MdxMaterials.Make(l.Texture, MdxMaterials.BlendOfLayer(l.FilterMode), atlas: false, twoSided: true,
+                            depthWrite: l.FilterMode <= 1, alphaCut: l.FilterMode == 1).Duplicate();
+                        if (first == null) first = m; else prev!.NextPass = m;
+                        prev = m;
+                        _surfaces.Add(new Surface { Mat = m, Layer = l, Geo = geo });
+                    }
+                    mi.SetSurfaceOverrideMaterial(s, first);
+                    if (OS.GetEnvironment("VLKT_FXDEBUG2") == order.ToString()) mi.SetSurfaceOverrideMaterial(s, new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, AlbedoColor = Colors.Red, CullMode = BaseMaterial3D.CullModeEnum.Disabled });
+                }
+            foreach (var c in node.GetChildren()) Walk(c);
+        }
+        Walk(root);
+        if (OS.GetEnvironment("VLKT_FXDEBUG") != "") GD.Print($"[MDX] {_sc.Name} surfaces={order} geosets={_sc.Geosets.Count} layers={_surfaces.Count} pe={_sc.ParticleEmitters2.Count} re={_sc.RibbonEmitters.Count}");
+    }
+
+    private void UpdateSurfaces(float t, float s, float e)
+    {
+        foreach (var f in _surfaces)
+        {
+            float a = f.Layer.Tracks.Alpha != null && f.Layer.Tracks.Alpha.TrySample(t, s, e, _sc.GlobalSequences, out var lv) ? lv[0] : f.Layer.Alpha;
+            var tint = Colors.White;
+            if (f.Geo != null)
+            {
+                a *= f.Geo.Tracks.Alpha != null && f.Geo.Tracks.Alpha.TrySample(t, s, e, _sc.GlobalSequences, out var gv) ? gv[0] : f.Geo.Alpha;
+                if (f.Geo.UseColor)
+                {
+                    var c = f.Geo.Color;
+                    if (f.Geo.Tracks.Color != null && f.Geo.Tracks.Color.TrySample(t, s, e, _sc.GlobalSequences, out var cv) && cv.Length >= 3) c = cv;
+                    tint = new Color(c[0], c[1], c[2]);
+                }
+            }
+            if (Mathf.Abs(a - f.LastAlpha) > 1e-3f) { f.Mat.SetShaderParameter("alpha_mul", a); f.LastAlpha = a; }
+            f.Mat.SetShaderParameter("tint", new Vector3(tint.R, tint.G, tint.B));
+        }
+    }
+
+    public static void ClearTemplates()
+    {
+        foreach (var template in Templates.Values)
+            if (GodotObject.IsInstanceValid(template.scene)) template.scene.Free();
+        Templates.Clear();
+    }
+
+    public override void _Ready()
+    {
+        BuildEmitters();
+        BuildStages();
+        NextStage();
+    }
+
+    private void BuildEmitters()
+    {
+        foreach (var d in _sc.ParticleEmitters2) _pe.Add(new MdxParticleEmitter(d, _sc, this, Binder(d.Name, d.Pivot)));
+        foreach (var d in _sc.RibbonEmitters) _re.Add(new MdxRibbonEmitter(d, _sc, this, Binder(d.Name, d.Pivot)));
+    }
+
+    /// <summary>Vị trí/hướng của nút phát: xương cùng tên nếu có (đi theo hoạt hoạ), nếu không thì điểm gốc cố định của model.</summary>
+    private Func<Transform3D> Binder(string name, float[] pivot)
+    {
+        var skel = FindSkeleton(_scene);
+        int bone = skel?.FindBone(name) ?? -1;
+        if (skel != null && bone >= 0) return () => skel.GlobalTransform * skel.GetBoneGlobalPose(bone);
+        var local = new Vector3(pivot[0], pivot[1], pivot[2]);
+        return () => GlobalTransform * new Transform3D(Basis.Identity, local);
+    }
+
+    private static Skeleton3D? FindSkeleton(Node n)
+    {
+        if (n is Skeleton3D s) return s;
+        foreach (var c in n.GetChildren()) { var r = FindSkeleton(c); if (r != null) return r; }
+        return null;
+    }
+
+    private void BuildStages()
+    {
+        bool birth = _sc.Sequence("birth") != null, stand = _sc.Sequence("stand") != null, death = _sc.Sequence("death") != null;
+        if (birth) _stages.Add("birth");
+        if (stand && (_holdMs > 0 || _holdForever)) _stages.Add("stand");
+        if (death) _stages.Add("death");
+        if (_stages.Count == 0 && _sc.Sequences.Count > 0) _stages.Add(_sc.Sequences[0].Name);
+    }
+
+    /// <summary>Báo hiệu ứng kết thúc (như DestroyEffect): chạy nốt Death rồi dọn.</summary>
+    /// <summary>Tóm tắt nội dung model để hiển thị trong phòng thử hiệu ứng.</summary>
+    public string Describe()
+    {
+        string seqs = string.Join(", ", _sc.Sequences.ConvertAll(q => $"{q.Name} {(q.EndMs - q.StartMs) / 1000f:0.0#}s"));
+        int live = 0; foreach (var p in _pe) live += p.Alive;
+        return $"{_sc.Name}\nChuỗi: {seqs}\nParticle {_sc.ParticleEmitters2.Count} (đang sống {live}) · Ribbon {_sc.RibbonEmitters.Count} · Mặt lưới {_sc.Geosets.Count} · Lớp vật liệu {_surfaces.Count}\nGiai đoạn: {(_stage >= 0 && _stage < _stages.Count ? _stages[_stage] : "đã xong")}";
+    }
+
+    /// <summary>Hệ số tốc độ chạy hoạt hoạ, hạt và dải (BlzSetSpecialEffectTimeScale).</summary>
+    public float TimeScale { get; set; } = 1f;
+
+    public void Destroy() { _holdForever = false; _holdMs = 0; }
+
+    private void NextStage()
+    {
+        _stage++;
+        if (OS.GetEnvironment("VLKT_FXDEBUG") != "") GD.Print($"[MDX] {_sc.Name} stage->{_stage} of [{string.Join(',', _stages)}] hold={_holdMs} forever={_holdForever}");
+        if (_stage >= _stages.Count) { _emitting = false; _seq = null; return; }
+        _seq = _sc.Sequence(_stages[_stage]);
+        _localMs = 0;
+        _stageMs = 0;
+        if (_seq != null && _anim != null)
+        {
+            string anim = FindAnim(_seq.Name);
+            if (anim != "" && OS.GetEnvironment("VLKT_FXDEBUG3") == "")
+            {
+                // Stand lặp liên tục trong suốt thời gian giữ (như WC3); Birth/Death chạy một lần.
+                bool loop = _seq.Name.Equals("stand", StringComparison.OrdinalIgnoreCase);
+                _anim.GetAnimation(anim).LoopMode = loop ? Animation.LoopModeEnum.Linear : Animation.LoopModeEnum.None;
+                _anim.Play(anim); _anim.SpeedScale = 1f;
+            }
+        }
+    }
+
+    private string FindAnim(string seq)
+    {
+        if (_anim == null) return "";
+        foreach (var a in _anim.GetAnimationList()) if (string.Equals(a, seq, StringComparison.OrdinalIgnoreCase)) return a;
+        return "";
+    }
+
+    public override void _Process(double delta)
+    {
+        float dt = (float)delta * TimeScale;
+        float s = 0, e = 0, t = 0;
+        if (_seq != null)
+        {
+            _localMs += dt * 1000f; _stageMs += dt * 1000f; s = _seq.StartMs; e = _seq.EndMs; t = s + _localMs;
+            float len = e - s;
+            bool isStand = _seq.Name.Equals("stand", StringComparison.OrdinalIgnoreCase);
+            if (isStand && !_holdForever && _stageMs >= _holdMs) NextStage();
+            else if (isStand && _localMs >= len) { _localMs %= Math.Max(1f, len); t = s + _localMs; }
+            else if (!isStand && _localMs >= len) { NextStage(); }
+        }
+        UpdateSurfaces(t, s, e);
+        _scene.Visible = _seq != null;
+        foreach (var p in _pe) p.Update(dt, t, s, e, _emitting);
+        foreach (var r in _re) r.Update(dt, t, s, e, _emitting);
+        if (_emitting) return;
+        // Đã hết các pha: chờ hạt và dải còn lại tàn rồi giải phóng.
+        int alive = 0;
+        foreach (var p in _pe) alive += p.Alive;
+        foreach (var r in _re) alive += r.Alive;
+        _deadTimer += dt;
+        if (alive == 0 || _deadTimer > 8f) Cleanup();
+    }
+
+    private void Cleanup()
+    {
+        foreach (var p in _pe) p.Free();
+        foreach (var r in _re) r.Free();
+        QueueFree();
+    }
+
+    public override void _ExitTree() { foreach (var p in _pe) p.Free(); foreach (var r in _re) r.Free(); }
+}

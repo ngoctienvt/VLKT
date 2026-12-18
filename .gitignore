@@ -1,0 +1,30 @@
+# Engine binary & source map (too large for GitHub)
+Godot_v4.7.2-stable_mono_win64/
+*.w3x
+
+# Extracted / raw game data & local saves
+data/
+VLKT23_Data_Pack/
+saves/
+tools/extract/data/
+
+# Heavy plan screenshots / captures
+plans/**/after/
+plans/**/baseline/
+plans/**/captures/
+plans/**/render-check/
+
+# Dependencies
+node_modules/
+
+# Godot / .NET build output
+.godot/
+bin/
+obj/
+.vs/
+*.user
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

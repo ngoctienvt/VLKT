@@ -1,0 +1,303 @@
+[
+  {
+    "id": "npc_su_gia_tan_thu",
+    "name": "Sứ Giả Tân Thủ (Biện Kinh)",
+    "zoneId": "bien_kinh",
+    "greeting": "Chào mừng hiệp khách tới Biện Kinh! Hãy nhận nhiệm vụ tân thủ rồi ra Ngoại Ô rèn luyện võ công.",
+    "questIds": [
+      "q_tan_thu_1",
+      "q_tan_thu_2",
+      "q_hiep_khach_hanh"
+    ],
+    "shopItemIds": [
+      "pot_hp_1",
+      "pot_mp_1",
+      "wpn_tan_thu",
+      "arm_tan_thu"
+    ],
+    "teleportZoneId": "ngoai_o_bien_kinh",
+    "openWindowId": "quests"
+  },
+  {
+    "id": "npc_tiem_duoc",
+    "name": "Chủ Dược Điếm",
+    "zoneId": "bien_kinh",
+    "greeting": "Kim Sáng Dược, Bạch Vân Tán, Đại Hoàn Đơn đủ cả — lại có dịch vụ trị thương hồi phục nguyên khí miễn phí!",
+    "shopItemIds": [
+      "pot_hp_1",
+      "pot_hp_2",
+      "hoi_sinh_dan",
+      "pot_hp_3",
+      "pot_hp_4",
+      "pot_hp_5",
+      "pot_mp_1",
+      "pot_mp_2",
+      "pot_mp_3",
+      "pot_mp_4"
+    ],
+    "canHealFull": true
+  },
+  {
+    "id": "npc_su_gia_tang_kiem",
+    "name": "Sứ Giả Tàng Kiếm",
+    "zoneId": "bien_kinh",
+    "greeting": "Đạt cấp 50 có thể cùng tổ đội 4 người khiêu chiến Tàng Kiếm Sơn Trang (7 ải), đoạt Bảo Binh & Chiến Giáp Tàng Kiếm.",
+    "shopItemIds": [
+      "wpn_tang_kiem",
+      "arm_tang_kiem",
+      "pot_hp_3",
+      "pot_mp_3"
+    ],
+    "dungeonId": "tang_kiem"
+  },
+  {
+    "id": "npc_quan_ly_bang",
+    "name": "Quản Lý Bang Hội",
+    "zoneId": "bien_kinh",
+    "greeting": "Cửa Hàng Bang Hội cung cấp Tẩy Tâm Thạch, Luyện Lô Thiết, Linh Phách Đơn chế tạo Kim Xà và Tuấn Mã.",
+    "shopItemIds": [
+      "mat_tay_tam_1",
+      "mat_luyen_lo_1",
+      "mat_linh_phach",
+      "mount_tuyet_anh",
+      "mount_xich_tho"
+    ],
+    "openWindowId": "progression"
+  },
+  {
+    "id": "npc_chuyen_sinh",
+    "name": "Bắc Đẩu Lão Nhân (Chuyển Sinh)",
+    "zoneId": "bien_kinh",
+    "greeting": "Đạt cấp 100 có thể tiến hành Chuyển Sinh (CS1–CS12), đột phá Hoá Cảnh và đả thông Kinh Mạch.",
+    "shopItemIds": [
+      "mat_linh_phach",
+      "mat_tay_tam_1",
+      "mat_luyen_lo_1"
+    ],
+    "openWindowId": "progression"
+  },
+  {
+    "id": "npc_tiem_trang_phuc",
+    "name": "Chủ Tiệm Trang Phục",
+    "zoneId": "bien_kinh",
+    "greeting": "Chiến y, hộ giáp tinh chế từ tân thủ tới cao thủ cùng bảo thạch hộ thân, mời hiệp khách chọn lựa!",
+    "shopItemIds": [
+      "arm_tan_thu",
+      "arm_hao_hiep",
+      "arm_kim_ngoc",
+      "arm_tang_kiem",
+      "gem_luc_1",
+      "gem_hoang_1"
+    ]
+  },
+  {
+    "id": "npc_tho_ren",
+    "name": "Thợ Rèn",
+    "zoneId": "bien_kinh",
+    "greeting": "Binh khí sắc bén, Luyện Lô Thiết và Bảo Thạch khảm nạm — mở Hành Trang để cường hóa trang bị lên +10!",
+    "shopItemIds": [
+      "wpn_tan_thu",
+      "wpn_hiep_khach",
+      "wpn_tang_kiem",
+      "mat_luyen_lo_1",
+      "mat_tay_tam_1",
+      "gem_hong_1",
+      "gem_lam_1",
+      "gem_hong_2",
+      "gem_lam_2"
+    ],
+    "openWindowId": "inventory"
+  },
+  {
+    "id": "npc_tap_hoa",
+    "name": "Chủ Tiệm Tạp Hóa",
+    "zoneId": "bien_kinh",
+    "greeting": "Tạp hóa giang hồ gì cũng có: thuốc hồi phục, bảo thạch khảm đồ, nguyên liệu Kim Xà và Hoàng Phiêu Mã!",
+    "shopItemIds": [
+      "pot_hp_1",
+      "pot_hp_2",
+      "pot_mp_1",
+      "pot_mp_2",
+      "gem_hong_1",
+      "gem_lam_1",
+      "gem_luc_1",
+      "gem_hoang_1",
+      "mat_tay_tam_1",
+      "mat_luyen_lo_1",
+      "mat_linh_phach",
+      "mount_hoang_phieu"
+    ]
+  },
+  {
+    "id": "npc_ma_phu",
+    "name": "Mã Phu",
+    "zoneId": "bien_kinh",
+    "greeting": "Tuấn mã thượng hạng giúp hành tẩu giang hồ như gió — từ Hoàng Phiêu Mã đến Xích Thố Bảo Mã!",
+    "shopItemIds": [
+      "mount_hoang_phieu",
+      "mount_tuyet_anh",
+      "mount_xich_tho"
+    ]
+  },
+  {
+    "id": "npc_thu_kho",
+    "name": "Thủ Khố",
+    "zoneId": "bien_kinh",
+    "greeting": "Ta giúp hiệp khách bảo quản hành trang và bảo lưu tiến trình trò chơi (-save) an toàn tuyệt đối.",
+    "openWindowId": "inventory",
+    "canSaveGame": true
+  },
+  {
+    "id": "npc_xa_phu",
+    "name": "Xa Phu",
+    "zoneId": "bien_kinh",
+    "greeting": "Hiệp khách muốn đi đâu? Ta có thể đưa tới Biện Kinh, bãi luyện công hoặc mở Bản Đồ & Phụ Bản ngay!",
+    "teleportZones": [
+      "bien_kinh",
+      "ngoai_o_bien_kinh",
+      "thieu_lam_son"
+    ],
+    "openWindowId": "map"
+  },
+  {
+    "id": "npc_vo_su",
+    "name": "Võ Sư",
+    "zoneId": "bien_kinh",
+    "greeting": "Luyện võ cần nắm vững chiêu thức và chọn đúng binh khí. Hãy mở Bảng Kỹ Năng để nâng cấp võ công!",
+    "shopItemIds": [
+      "wpn_tan_thu",
+      "wpn_hiep_khach",
+      "pot_hp_1",
+      "pot_mp_1"
+    ],
+    "openWindowId": "skills"
+  },
+  {
+    "id": "npc_da_tau",
+    "name": "Dã Tẩu",
+    "zoneId": "bien_kinh",
+    "greeting": "Giang hồ rộng lớn, hoàn thành nhiệm vụ Dã Tẩu và Hiệp Khách Hành sẽ nhận được vô số kinh nghiệm và bạc!",
+    "questIds": [
+      "q_tan_thu_1",
+      "q_tan_thu_2",
+      "q_hiep_khach_hanh"
+    ],
+    "openWindowId": "quests"
+  },
+  {
+    "id": "npc_chuong_mon",
+    "name": "Chưởng Môn Sư Môn",
+    "zoneId": "bien_kinh",
+    "greeting": "Đệ tử bản phái hãy siêng năng tu luyện võ công và khiêu chiến Mật Thất Sư Môn để khảo nghiệm thực lực!",
+    "shopItemIds": [
+      "wpn_hiep_khach",
+      "arm_hao_hiep",
+      "pot_hp_2",
+      "pot_mp_2"
+    ],
+    "dungeonId": "mat_that_su_mon",
+    "openWindowId": "skills"
+  },
+  {
+    "id": "npc_dg_thai_hu",
+    "name": "Thần Du Chân Nhân",
+    "zoneId": "bien_kinh",
+    "greeting": "Thái Hư Huyễn Cảnh ẩn chứa 8 ải thử thách tâm ma (Lv80+). Vượt ải nhận lượng lớn kinh nghiệm và bảo vật!",
+    "dungeonId": "thai_hu"
+  },
+  {
+    "id": "npc_dg_tu_quang_cac",
+    "name": "Tử Quang Các Sứ Giả",
+    "zoneId": "bien_kinh",
+    "greeting": "Tử Quang Các (CS1+) là nơi cao thủ tranh phong. Hiệp khách đã sẵn sàng khiêu chiến chưa?",
+    "dungeonId": "tu_quang_cac"
+  },
+  {
+    "id": "npc_dg_sat_thu_duong",
+    "name": "Sát Thủ Oa Oa",
+    "zoneId": "bien_kinh",
+    "greeting": "Sát Thủ Đường (CS2+) đầy rẫy sát thủ tinh nhuệ. Chỉ kẻ mạnh nhất mới sống sót trở ra!",
+    "dungeonId": "sat_thu_duong"
+  },
+  {
+    "id": "npc_dg_tan_lang",
+    "name": "Tượng Thần Bí (Tần Lăng)",
+    "zoneId": "bien_kinh",
+    "greeting": "Lăng mộ Tần Thủy Hoàng (CS2+) ẩn chứa Bạch Khởi và vô vàn cổ vật tuyệt thế.",
+    "dungeonId": "tan_lang"
+  },
+  {
+    "id": "npc_dg_yen_tiec_long_mon",
+    "name": "Tiểu Nhị Long Môn Khách Điếm",
+    "zoneId": "bien_kinh",
+    "greeting": "Yến Tiệc Long Môn (CS2+) sắp khai tiệc, nhưng sát cơ tứ phía. Hiệp khách có dám tham dự?",
+    "dungeonId": "yen_tiec_long_mon"
+  },
+  {
+    "id": "npc_dg_thien_mon_tran",
+    "name": "Tổng Binh Nhạn Môn Quan",
+    "zoneId": "bien_kinh",
+    "greeting": "Quân Liêu bày Thiên Môn Trận (CS3+) uy hiếp biên ải. Xin hiệp khách xuất binh phá trận!",
+    "dungeonId": "thien_mon_tran"
+  },
+  {
+    "id": "npc_dg_thu_vien_thach_co",
+    "name": "Trận Pháp Thạch Cổ",
+    "zoneId": "bien_kinh",
+    "greeting": "Thư Viện Thạch Cổ (CS4+) bị tà phái chiếm giữ. Hãy vào dẹp loạn và đoạt bí kíp!",
+    "dungeonId": "thu_vien_thach_co"
+  },
+  {
+    "id": "npc_dg_quy_mon_hoi_lang",
+    "name": "Huyền Diệt Tôn Giả",
+    "zoneId": "bien_kinh",
+    "greeting": "Quỷ Môn Hồi Lang (CS4+) âm khí ngút trời. Chỉ cao thủ tu vi thâm hậu mới có thể trấn áp!",
+    "dungeonId": "quy_mon_hoi_lang"
+  },
+  {
+    "id": "npc_dg_luong_son_bac",
+    "name": "Tống Giang",
+    "zoneId": "bien_kinh",
+    "greeting": "Lương Sơn Bạc (CS5+) tụ nghĩa anh hùng. Hiệp khách muốn tỷ thí võ nghệ cùng các đầu lĩnh chăng?",
+    "dungeonId": "luong_son_bac"
+  },
+  {
+    "id": "npc_dg_trieu_hoi_boss",
+    "name": "Tế Đàn Triệu Hồi Boss",
+    "zoneId": "bien_kinh",
+    "greeting": "Cổ trận triệu hồi Ma Đầu tuyệt thế (CS5+). Đánh bại chúng để thu thập trang bị cực phẩm!",
+    "dungeonId": "trieu_hoi_boss"
+  },
+  {
+    "id": "npc_dg_nhat_pham_duong",
+    "name": "Sứ Giả Nhất Phẩm Đường",
+    "zoneId": "bien_kinh",
+    "greeting": "Tây Hạ Nhất Phẩm Đường (CS6+) quy tụ đại cao thủ Tây Hạ. Hãy cẩn trọng khi bước vào!",
+    "dungeonId": "nhat_pham_duong"
+  },
+  {
+    "id": "npc_dg_quang_minh_dinh",
+    "name": "Tập Nguyên Chân Nhân",
+    "zoneId": "bien_kinh",
+    "greeting": "Quang Minh Đỉnh (CS7+) là quyết chiến đỉnh cao của võ lâm trung nguyên!",
+    "dungeonId": "quang_minh_dinh"
+  },
+  {
+    "id": "npc_dg_cuu_tang_yeu_thap",
+    "name": "Thế Ngoại Cao Nhân",
+    "zoneId": "bien_kinh",
+    "greeting": "Cửu Tầng Yêu Tháp (CS10–12) gồm 9 tầng thử thách tối thượng dành cho bậc chí tôn võ lâm.",
+    "dungeonId": "cuu_tang_yeu_thap"
+  },
+  {
+    "id": "npc_giang_ho",
+    "name": "Nhân Sĩ Giang Hồ",
+    "zoneId": "bien_kinh",
+    "greeting": "Hiệp khách đi đường cẩn thận! Nếu cần tra cứu khu vực, phụ bản hay bán chiến lợi phẩm, ta luôn sẵn lòng giúp đỡ.",
+    "shopItemIds": [
+      "pot_hp_1",
+      "pot_mp_1"
+    ],
+    "openWindowId": "map"
+  }
+]

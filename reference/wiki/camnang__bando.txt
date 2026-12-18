@@ -1,0 +1,129 @@
+URL: https://sites.google.com/view/vlktwiki/camnang/bando
+
+role="main" tabindex="0">Bản Đồ và NPC
+Bản Đồ Các Khu Vực Trong Trò Chơi:
+Biện Kinh - Linh Bảo Sơn - Nhị Long Lĩnh - Hạnh Hoa Thôn
+Lưu Manh: Đông, Tây, Nam Biện Kinh
+Thỏ Trắng: Đông, Tây, Nam Biện Kinh
+Hổ Vàng: Linh Bảo Sơn
+Liệp Hổ: Linh Bảo Sơn
+Thương Viên: Bắc Biện Kinh
+Đao Khách: Tây Biện Kinh
+Tống Đao Binh: Tây Bắc Biện Kinh
+Quan Sứ: Hạnh Hoa Thôn
+Thiết Giáp Trùng: Hạnh Hoa Thôn
+Thảo Khấu: Nhị Long Sơn
+Sơn Tặc: Nhị Long Sơn
+Biện Kinh Phủ
+(NPC Thần Du Chân Nhân đã chuyển đổi vị trí sang Đại Lý)
+Côn Lôn
+Thiếu Lâm - Thiếu Thất Sơn
+Cái Bang - Dã Trư Lâm
+Heo Rừng: Thiếu Lâm, Dã Trư Lâm
+Hổ Vàng: Thiếu Lâm
+Mao Ngưu: Thiếu Lâm
+Tà Tăng: Thiếu Lâm
+Phi Tặc: Dã Trư Lâm
+Thảo Khấu: Dã Trư Lâm
+Sơn Tặc: Lương Sơn Bạc
+Nga My - Vũ Lăng Sơn - Kiếm Môn Quan
+Ngọc Phong: Vũ Lăng Sơn
+Hồ Ly: Vũ Lăng Sơn
+Tây Hạ Đao Binh: Kiếm Môn Quan
+Tây Hạ Kỵ Binh: Kiếm Môn Quan
+Thiên Ba Dương Phủ - Dương Môn - Nhạn Môn Quan - Đại Thảo Nguyên - Bộ Lạc Vương Kỳ
+Tống Tiễn Thủ: Nhạn Môn Quan
+Tống Quân Tử Sĩ: Nhạn Môn Quan
+Võ Sĩ Dị Tộc: Đại Thảo Nguyên
+Tiễn Thủ Dị Tộc: Đại Thảo Nguyên
+Võ Đang - Phục Ngưu Sơn
+Đường Môn - Điểm Thương Sơn
+Sói Xám: Điểm Thương Sơn
+Nhãn Kính Xà: Điểm Thương Sơn
+Gấu Xám: Võ Đang
+Thương Khách: Võ Đang
+Kiếm Cuồng: Phục Ngưu Sơn
+Đao Tuyệt: Phục Ngưu Sơn
+Ngũ Độc - Vân Mộng Trạch
+Cóc Độc: Vân Mộng Trạch
+Cá Sấu: Vân Mộng Trạch
+Giang Tân Thôn - Phong Đô Quỷ Thành
+Quạ Đen: Giang Tân Thôn
+Hủ Thi: Giang Tân Thôn
+Tiểu Hồng Đao Quỷ: Phong Đô Quỷ Thành
+Ác Quỷ: Phong Đô Quỷ Thành
+Phong Ma Động
+Khô Lâu: Phong Ma Động
+Du Hồn: Phong Ma Động
+Đại Lý - Miêu Lĩnh
+Trúc Ty Động
+Địa Sát: Trúc Ty Động
+Xi Hỏa Giáo Đồ: Trúc Ty Động
+Miêu Lĩnh Hộ Ấn: Miêu Lĩnh
+Miêu Lĩnh Thổ Ty: Miêu Lĩnh
+Tây Song Bản Nạp Bắc
+Long Nhãn Động
+Hắc Tinh Tinh: Bắc Tây Song Bản Nạp
+Dã Mao Tượng: Bắc Tây Song Bản Nạp
+Phản Quân Tuần La: Bắc Tây Song Bản Nạp
+Xi Hỏa Đại Trưởng Lão: Long Nhãn Động
+Tây Song Bản Nạp Nam
+Phản Quân Tuần La: Nam Tây Song Bản Nạp
+Vệ Sĩ Phản Quân: Nam Tây Song Bản Nạp
+Thiếu Lâm Mật Thất
+Thiên Tầm Tháp
+Thạch Nhân: Mật Thất Thiếu Lâm
+Đồng Nhân: Mật Thất Thiếu Lâm
+Thiên Tầm Pháp Tăng: Thiên Tầm Tháp
+Ngũ Độc Mê Cung
+Phượng Tường - Bắc Phượng Tường - Bên Ngoài Tần Lăng - Long Môn Khách Điếm
+Nhện Độc: Ngũ Độc Mê Cung
+Thực Nhân Thảo: Ngũ Độc Mê Cung
+Nhất Phẩm Đường Mật Sứ: Bắc Phượng Tường
+Tráng Hán Tây Bắc: Bắc Phượng Tường
+Cao Thủ Quan Ngoại: Bắc Phượng Tường
+Yên Hán Tây Bắc: Bắc Phượng Tường
+Đạo Mộ Tặc: Bắc Phượng Tường
+Thiên Sư Động
+Quỷ Môn Hồi Lang
+Xích Luyện Hỏa Hồ: Thiên Sư Động
+Liệt Nhan Li Long: Thiên Sư Động
+Oán Linh: Quỷ Môn Hồi Lang
+Quỷ Môn Đao Binh: Quỷ Môn Hồi Lang
+Phụng Nhãn Động
+Thúy Yên - Đào Hoa Đảo
+Bạch Đầu Điêu: Phụng Nhãn Động
+Tử Dạ Hổ: Phụng Nhãn Động
+Thiết Giáp Trùng: Đào Hoa Đảo
+Ngọc Phong: Đào Hoa Đảo
+Phượng Tường Phủ
+Minh Giáo - Quang Minh Đỉnh
+
+IMAGES (27):
+https://sites.google.com/sitesv-images-rt/APXyLQcx5IfmwCQrAZu7wCqqzH0BsPC2KOOPTMh9DDYRIyNc6zvTuYP55t0KVsl_y1aqV2EHcj04_tkmH2zyOT2EjfSuqC2I336SAjlK3ykKz000IxPP9s1dKDvmrYdz1mho79GirPjrwFXm5Cqf-I6wCXwo8sPZtFGnM7paeZB9j5RlbBB0XraArny_FzHwvpbOCMCbbdxlhC3JxmQGPPxtvs41_pvlsuB0Mn0cnHYXwzc=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQefpPFXmSMy5lv-Yl68QZomK7XX9ztk0lE3Qxebj3ovvx_gBFZTcijQttlaqSnhud4E9KUx3cCaclNg6IPDGs10PZhFb89kl5ky_RT00Qxb-8SMjFV5D867r7E5zjF_bUIhkiwXHOBugsT-FsgssYWzdr6BDRXmXPDIY0Z_kYC5KDibz5nITGtGHlgeMcxgAbpH-IWlvXIyv3fgWvJJbmeXX7IZBfAdCvR6YFLW=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf7CGJ6DzCOlYTxrlInTOLmJhAJNbSuEXTb0rkon1kpcbn91iVtpJgne726SowvgjNXfv5_MKYTEfw81QKvVcoIwmTMJytaiefjnOcXI2gAkV2KMSUWKsu3uSeGPUxt9KaAbggGPymrCiGKbDoLYlP_nBz_W7xaAEHMrASbjKjBVkvt1aC67859AW6dbV_J_N4yWn_6FCFrdCqa8r0I6SNqIefoRzOXX8pXW3fTtX8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcFoUZNvHeDHmZLI1-xiLosrqifM-IdNDkaXOyM8kgpjo4zHOs6D4XlhqzJ78Sp9x86uE8abFnH7avrpJAbaI5XMEK9m2ni4F4u1NbPl3kQ7q2BguUXf62t6_AFwLfWCvmmH61zrfraT1vU1mGl9zJISg3IYwVthWnjzOxv8bmCc-iF95RGy7tzIWDGw_pJnL1InQoejvvvGouVyMsVJHPWcr5boO_SqZUNb-qVx_c=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc4ZpDcXWQmXF8R1zc146um3IKcSvMUW-kHFFtk3EBf886hGZ314QpJg_nTh6LkOxCW_zSfUCG4jc6zXvCWVYsgbgBggSqmlAAlpOtMy8-dgPfJHTMlSBEJJf7ytfdjURHa-CFIV2Dw24DQeBaXSD6i_ZgK3p2pmAKitj0tThhzN1UMLfExHSRnY02CiYPOAP0BYzbgFa0GCnECFISHoX5dGjtDmUQfsN5Gz5zr=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdQPjzN3fq9wCA-9r9sL9SAOJ4F13ech2IslpfMTon_3JSFSWo9wRDg1vS_OsveIiOAja4NC5yDaQMGcbnxOFidjXoejfYWDj265l51sxmk-LG4P9mrTi45Dbm1bhUwX_Fp7Fuw2urhbJBNTRoJPvIw2T46e647hKAp3MHKs_1yC4-az7D9J4GqJtdhEiIluWj3-fEJE0lqU_DWyRTRef5Z4hlAuKYkCN0LiOZo=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfY3XTcKBGWqUYhCL8dUciTgldzIeAHo7wyHHtDEdU9V-nXb9ki6t_ki7lWb26CggrAPA2Jo1QXdU56-znplpxRzOg7HkmJZKSta6gNJyxL4yn308C_QFrpQrF5p_rJLhFtwaBcVKqBVlg_2_3rb2MCFZGBiGV_SSq2N90KdgoO9biFnzj_HLLY25kKdOofnNN58RvYRPYiqE_Tcyp9FtZVfjk6d77mU9Fln0sV=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQflWz0H_YNbHxlSplCe4VfURIL1Bgd0cug7a6VtwXGMy4yl-v6jMdn6FO0TxMSyQ0XMCadbskNuqhnUcNUDQXiJsZzT3cC840Cq3wlUa_kfOznMZ4oTIdMPIH4wA4pkBRvDJjF1nAVOY6LhccghHNPl8tpv8ZNWF_wKHnEoUvZEd7fD0c4_NbHmR_XWuPXjl60OJHApsouPr0Z03-uW5go56fMp7CXwOJjBsBs3zXA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd5fVA9GbfnBhvsWs1_aOSmOYQ4kdNqNcHG64qgNwN3bB5p5FR4OQGaHXrORC4_4m0nC2A0kMuqNoOVtkXz9F6VLZl94_Y8XYKdXvT88wtfhx9gmYuWCFoEawQaEdDRz2OwICDC9yIKtcj0h5mTKZYmDtmE28ZXB3k8UOuRVRWaUuZE5tjsyHmwVqhFnCVRYUh4990CW9WGgtsBIC19wSFTKLkFbR587-MIkj3P=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfyZWlU8JdEpMCfGBt7AGBmVDbFItpbNmQaY9bguVSqQQssr4-upnGSoxBgVx21AgNsAdPt_nG13ukPVlLf53Fz7-JIuFE9pBo8gaTmVEY6lxtoXo4NtvZQ6lATV5R2xybDJdTjHqtjRaEPRoqkga5j7vYJ9pOqlyFbFQ9Yr02f6QMPdYOLb_avo3U0-OfoNgLqWVtyWZscKXeNZkJowUA8hCqG_hYTA640RsfCN10=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdapDOKn1Bn75uWQLBQ5rDIvuRMwWDwwOmwGRMjf387Rn4DE0uRwl6Yse9g7my_BwTJTACXUJgTpkbh0Zf6n_LOUMIdPsOT_y2haRMB3k3PIRm1FwzmLgwg02VBhkOoaQFkdo29uvEmtQ4wrnq68bwzhWrLQRtHfX4HAIczhur0Yh8I47rkmGtbHh1FhabZbBDfUzvHo3LYlztaipcolaEgM_WOzJHKHT5E536B=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfxR_kHOpTSPHBQxlLQMArxRRoaODsMBr_7WFNdc99ey3e-Z87xnd7Pbrn5lzUEg2rP-jThh5amw14jqmIB5vWvrBh07mUWKec7b-bpUdPli1ajfc3JxkSGoUFJCmnMydgcQrjZ2KPmrxYA-G9d9R2LiWgTwOxDgpD9YtfvD6_fUJ4f1eWTGzTHxDQ8RRxDeDQeDMj-2ElzJyK4E3WR2ukI5HXCUY1e2qO3dPIxnno=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQek_3PNjSXUP5T-oQ3tPCIhUJLjZwstnz-GEsIWl4_6HVICYCJecWUHxb4oaTc6gewWOQXDtKtLd9Jy0RlqagzQWzk4c-gu2DX0vbWmb1fVZGMZzxnfzULNdDllEE07xcImET43Nd0Q2szGKwWVQZUKw1G8KghDSicr6swuug4x622VGWeAnBsOke62bnMdJkQzXZ-3p3TnDNRYAOA334p7Tml-etLoRy9C6gs_qw8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdEJgoJEq3vJ09u6_wIYCnVRQpZUrnJS-NrZJtQirxlNkpSP6aYtPZs9Fd1d2NsUyeWwqK2wd_cs4nEBdtZdiK7DV0fWB550g7i8-vi71bout4nzAq5aIFIrUGKPar8kjDkMLKE4C08l212ik6XGSAgWzQZ-2wCxXgCb4lg1ACz019Q9mhIgNdrECauFo3UBqokywsgJPADqW68SKpD1AQ7SvSqB0chCS3RHLM6KVM=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcZxyE5ZmYVdJzZ50bZx78V5BObmb7-uJ2_SoF6L1_a7uHbVaXaPLKici13sIAoG6JPc5eEhE_3zFlS2JaPXOUEQmr0LeFfE9AKEznXUaX4rHunOtBzLtXCOcAxXUyS94o036JCjsV8kECV1qygDAbdojITKUQVsa8HhbAZRpxA7z9ZEg3d2RmmFyGhrMIf6YusAhbe35BzD1f0IYbtxk5zPK-1T2G2zuuD6_Yh=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcIISDtmB0n7uWtcX6GxKqbVA6w84Qqx0nG4P3VeRg16yrrkJEvLAqEWKaP2TboUYBTAoUPOF1hhz9AMLTTAmCA6TKJJIi6gLrge3eaX2QjheB03FB5or6PQbFEffYGSBP-0ETWKSOXg7H7alyETFO3450KxKI2ergWJWyH9iFZd2EaS_1j7ocsA7o6E_nsGh03qLyTfJBe1bF2st7afmDvf0p0zv-KJRj8SFJu=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfxbSFxORO3M9CHsDWYUVnKyq1dhsFSSPHdIWHrvDDdTrP-p3LDzE4aIUidCHPF4iGgz1oWKm6kgD6HwK7Tpk9ym_zkLXvYHH-uXAQjXfcZMwNYG8gWqP6eE-p-WVGmgh1rCzLfBf6XoyrLqC-1W3yDtmz9-JeKgdCxJPKWeBsmLjqud_ZcG6OjqK0L367jW2j_2Z8U3E-dYbbXWdM8H0-1Bl44idTvs9u4EhyOQAs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfMZKlWSA3jaNYc9jzDaMbVqjSgib5O-aE5rMrP3KGrhDxBkLLpqfEHsUFqSLOjGaBgv0IZNXxKBS_nN8JaDU-3loP5s5bDejnereNeDWPibaZTxw9lrmj5bwqbuNEtDJWT3bUteKwwo5JBQSd6edYngbnWtbeuf4Oiroz6CUv3HKMEelZeAOyhyzlxs3Mu2J9UY5R9i2w6N80pJwqXbuci-pOiybwD1oGQav2fr6A=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQddWYMeKB3--B8o80xenWhVriXo71CMg7ldv5-r1e1HBtzu8UazTSr3TvbEe9xk3YbYDckThZyrY6seEQB7VxxHK7LxBUHGIp2VzVcS7EFJT0GLkKcdQbqX0qOugCrlMypySchR0QhuzvwAEjmrFPDq1UY5sK2B1SMgH1BhgZ_X4j4Y-3vorgX4jERvpePJsnjR_5RiYeAZJiwiRubfmnSZofG79GtOEt5aEXTWdrU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfN6rfEFWgUqB1XFVYXbXxHO1SG5UVF5q4sNnW82yUcHsXGv46v5iwuq8xo5UBEP9FnlxYDsOq8ABo7dNXG9jtBL8I2VIshXc2ha0u-TvL1OQX3pEuLoNGf3-Et_2Yfh1s-sRx4CDva7VEee_Y2l7xIo4BtrrjyRu62HDm3idXHCqU9TpMs2O3opV2WJ-S3NqCvKXh_vX--b-F03YiY-ixScwqRkEB1v67TOsL3vKc=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeYzJBUGJbAKbBwPQbIHUIH8CbypVJKYEQr2Uta2cEgdmlfjuBZ6sFGoWJY7losmYE6uzJZ2I1D_xTE3JguMdUfQcLe9WEMRyCe-iIxC4boyzP8AvpKDnva_YPjWAFM4PsZWdPErILa7HEgaEq17Ir5dv8bYDVBEL1C6VlBaIA973S-VvJwh41pdkTeHP1D0VA9lENMqrLJ9IR67kCANvQc7-9dIFrnnzyMhxyFINo=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdOCWugnx-jqbwJmemYyb21G9CGQWAfWbTalGbTO9eA5joqRsdgev5fBx-BGdnNgAsQermEEG8ETe56n1d9S8afZ0Te7eyV1aN4PMs1wJ4FCc8XNeo0Vs3qjQpm8ZZA9EEdwJug0JIBZ4_JZ6xYHPeeTAbXV_xnpoSesbw5H_3tOwleovbJIA8SP5wyEjcd8FlFjADYb-Ar6iDh9I3jC83RC2cMYY3bFOR9W2Lx=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfZ1Jzg-n62QOEJIqmcz-yYEcIi0XtkN1kGj1U9McoV0RKsPl1baeYRNTccsaXbj6qNB1ZPMPA-S8Otoco4LRuq6M3P1F5Z5WF9kL7SL-XEuY9FUEmaPZQIGMrzYyKQ7HPLXx1Yk_GKImSo3OOpJDZCecUEzvvg5-HsI3PiCuIBToddFjbr88lpQeld303e7IpsCPz7XoNLdHdP0eX_adRk0M-CDxN8nCcJUYkvC4E=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdOi6rbeK9lpd962W05y-Z6H5__z7piQzB_UKe1PW4mi9QDRxO8sDTPKucF6N_wa3-RSxSiSYUMejEG51W6a6dutEQ61CFqSYORBUcuhhsKBAP690RgeG2lJQ7ldCDmLD_05ib0XVwuyPzxrXQMcDumk5t5ptEANtvjiHQ-r4CpRSYxb5yYNgcH50EQ1WB6AdoT62KtEV9lzBVE9iXhLdEyhsxAwSSfh1_DVSQTtM8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfJL6h02Y2yzWdkrAOSjiDOppRwXzlB9MqI7EVov3q8esGX71n_34fej43p_F_REKT7FIdw7FolssNqePGxc3quiXLR_8zz-cwLKrFsrMt9nxdnmOCgQ6tSVgUAnUcJd9k2uw2YvVlmGrittoh7gQDhXqK_ja9dZpYL8blNtAqQ3kp6Oazc8I0sSpHyanVRis9ksKpLKEXq5PQXzIfEuGcjid6F8bzwP7G0urZ2mFs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeEEfE1pqoD_lmhlxElFsiUj6YPzumcwupqE0gVlGyuZEaP2_1Ml3ti7QbMPz_NJLWTO8OJQystZrphO9hJRrhtkkfGsIMOZNNMjKAYPekkswv3-jITSSKZ6JY-kab6mVwvFG2TNHc31cMdHIS1bxpkLa9peWSHuYveGkwJIDaARblV6e4jULWcyjMO9gfnnK3l4Jqi_FZu2Zcn7N7yMWtpWuxosTorSxkXmUPy=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdc2jlUrURJJZDN22rFSrhSSs2CBeMkIyL3fRJvs0Uv_7Y6q5ZbFzrOHrHVx4TsKMANeC39ErAdIx8H9ewQNX5SURvn9GrCYY8cmZDJUQHRqxMBZ9_LEsSaN6k_VLhc1pWs4BM3wBT0TmVuUDzM_5wbyebiohgdkPEMuVgyxLP1mkzAct_CRs1r-pHbfnzScxH9WhrbYCpLRplAiU5HeIVVqDQ-jXUzPbeSq8vjuj0=w1280

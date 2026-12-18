@@ -1,0 +1,50 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/chuyensinh
+
+role="main" tabindex="0">Chuyển Sinh
+CHUYỂN SINH/CẢI LÃO HOÀN ĐỒNG
+Khi người chơi đạt cấp độ tối đa 100 có thể đến Thế Ngoại Cao Nhân ở Biện Kinh để tiến hành Chuyển Sinh. 
+Khi chuyển sinh sẽ tiêu hao một lượng tài nguyên nhất định và yêu cầu các loại điểm, vật phẩm đặc thù
+Sau khi chuyển sinh nhân vật sẽ trở lại cấp độ 40 và tăng thêm 1 số thuộc tính (chỉ số tiềm năng trước đó vẫn giữ nguyên)
+Trong trò chơi có tối đa 12 cấp độ chuyển sinh (Phiên bản 2.3)
+Kinh nghiệm luyện cấp sẽ giảm theo cấp chuyển sinh của người chơi
+Sau khi Chuyển Sinh có thể nhận phần thưởng tại Quan Viên Thoái Nhiệm
+Chuyển sinh cần điểm Chân Khí, điểm Chân Khí nhận được thông qua phụ bản Thái Hư Huyễn Cảnh, Thư Viện Thạch Cổ, Quỷ Môn Hồi Lang, Yến Tiệc Bang Hội, Trồng Cây Tứ Linh, nhận thưởng hoạt bát ...
+CHỌN HƯỚNG CHUYỂN SINH
+Thuộc tính chuyển sinh chia làm 4 hướng, cần chọn trước khi Chuyển Sinh
+Thuộc tính chuyển sinh có thể thay đổi sau khi Chuyển Sinh
+Sau khi chuyển sinh có thể kiểm tra thuộc tính trong giao diện nhân vật (B)
+Long Tử: (công kích)
+- Tất cả thuộc tính
+- Sát thương nội ngoại công
+- Tỉ lệ chính xác
+Phụng Tử: (xuất chiêu)
+- Tất cả thuộc tính
+- Tỉ lệ phát động chiêu thức phụ
+- Tốc độ xuất chiêu
+Hổ Tử: (phòng ngự)
+- Tất cả thuộc tính
+- Sinh lực, nội lực tối đa
+- Vô cụ
+Ưng Tử: (phá địch)
+- Tất cả thuộc tính
+- Giảm tỉ lệ trúng trạng thái xấu
+- Phá địch
+YÊU CẦU CHUYỂN SINH
+VẬT PHẨM CHUYỂN SINH
+Thái Dịch Hỗn Nguyên Phổ tầng 1: rơi trực tiếp vào hành trang người kết liễu Cửu Tuyệt Kiếm Ma - Tàng Kiếm Sơn Trang
+Thái Dịch Hỗn Nguyên Phổ tầng 2: rơi trực tiếp vào hành trang người kết liễu Bảo Rương Tử Quang Các - Tử Quang Các
+Thái Dịch Hỗn Nguyên Phổ tầng 3: rơi trực tiếp vào hành trang người kết liễu Bảo Rương Lý Đại Chủy - Sát Thủ Đường
+Thái Dịch Hỗn Nguyên Phổ tầng 4: rơi trực tiếp vào hành trang người kết liễu Gia Luật Hạo Thiên - Thiên Môn Trận
+Thái Dịch Hỗn Nguyên Phổ tầng 5: rơi trực tiếp vào hành trang người kết liễu Tây Môn Phi Tuyết - Thư Viện Thạch Cổ
+Thái Dịch Hỗn Nguyên Phổ tầng 6: rơi trực tiếp vào hành trang người kết liễu Đại Đao Quan Thắng - Lương Sơn Bạc
+Thái Dịch Hỗn Nguyên Phổ tầng 7: rơi trực tiếp vào hành trang người kết liễu Tần Thủy Hoàng - Tần Lăng Bí Thất
+Thái Dịch Hỗn Nguyên Phổ tầng 8: rơi trực tiếp vào hành trang người kết liễu La Thiên Quỷ Tổ - Quỷ Môn Hồi Lang
+Thái Dịch Hỗn Nguyên Phổ tầng 9: rơi trực tiếp vào hành trang người kết liễu Lý Thăng Dương - Tây Hạ Nhất Phẩm Đường Chuyển Sinh 8
+Thái Dịch Hỗn Nguyên Phổ tầng 10: rơi trực tiếp vào hành trang người kết liễu Quỷ Tâm - Cửu Tầng Yêu Tháp tầng 8
+Thái Dịch Hỗn Nguyên Phổ tầng 11: rơi trực tiếp vào hành trang người kết liễu Hạo Hãn Kiếm Tôn - Tàng Kiếm Sơn Trang Chuyển Sinh 10
+Thái Dịch Hỗn Nguyên Phổ tầng 12: rơi trực tiếp vào hành trang người kết liễu Dương Đỉnh Thiên - Quang Minh Đỉnh Chuyển Sinh 11
+
+IMAGES (3):
+https://sites.google.com/sitesv-images-rt/APXyLQcRG0alFafN6Qzojmvi7fjTfXVgzL9Il1k1tZYkpbv_mG1HZOVObT6IP-m7AdS2KnD6QcX0uqLrzqPWTQ3KhjF9Reyq4CWzMF3IAGMkBnPGjQgah5C2A8S6VLsyoyaTbU8mbkAVKg0j4OLdJtpWboVi4foc2aSnzTjJbhyB1Ktg-7-P-bCIiDETYixqpjQldTKDWfi2MViHGBM47ey6Y8cRkrJO9lzFMISP3llc=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcyuCPw8GqPI5WaRe6DiolOCjIaFmhJ1wl5AECk-1HQppk_ooctOOZZ_ZkGDvEoMq7f85E7sZx9dis7QGy6nRoCudahS-dctjgHH3khe3Rn-RYD70pwchJHREScHURYZhGBMDRH_r3DV4ObphObhMfiS4CijRc5MZxLaj7mBOm-5m7P2pWNBKACSwxG_TwzfWiv0CUXxD5yPFiM8kPjse6ATSMeMdNjZhC_IYqUa8w=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeDKyw5i8QA4C1R3T9jXpxLIfOdxkKV6Q7q_Ok8_1Azttv3jd9ko7Vb8M9jJD43pjTLaX48NtTl5G5L7_EkQyVdMg9F14-FdjgBBW6z2e_IpbK5Jky_g21xNUjxCLn_XOXiVz553dBA7uJovaUNzwjxtZpJUK2a2E62RJjAojkQbJf_OaOp6cGevS0OjCfP1pHL9f7wDND3RJwRVyqvrqxN2PbrnaM_jBiCjllREuA=w1280

@@ -1,0 +1,25 @@
+{
+  "manifest": {
+    "sha256": "486287411c6125961b590a9b28ee9e7b764cf46c59aa8d039461aedf58de9331",
+    "staticExecuteSites": 273,
+    "runtimeExecutions": 268,
+    "triggersCreated": 1468,
+    "triggersWithEventsOrHandlers": 1467,
+    "units": 358,
+    "slots": 753,
+    "recipes": 631,
+    "quests": 19,
+    "thaiHu": 6,
+    "rings": 9,
+    "potions": 20,
+    "tierGear": 134,
+    "newDefinitions": 333,
+    "linkedItems": 501,
+    "unresolvedRequirements": 0,
+    "pendingEquipmentOutputs": 0,
+    "dynamicGrants": 20,
+    "worldSites": 10
+  },
+  "unresolved": [],
+  "pendingEquipmentOutputs": []
+}

@@ -1,0 +1,36 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/thucuoi
+
+role="main" tabindex="0">Thú Cưỡi
+THÚ CƯỠI
+Thú cưỡi nâng cao tốc độ di chuyển cho nhân vật
+Ngoài Dương Môn Thương Kỵ và Cung Kỵ các phái khác không thể tấn công trên ngựa
+Người chơi đạt cấp 30 có thể tới NPC Mã Phu ở cổng tây Biện Kinh để mua thú cưỡi (cần đáp ứng điều kiện mua)
+Ngoài ra thú cưỡi còn được nhận thông qua tính năng VIP và Sự Kiện ở các phiên bản
+Dương Môn khi đạt cấp độ 30 có thể tới gặp Xa Thái Quân ở Thiên Ba Dương Phủ nhận thú cưỡi miễn phí
+CÁC LOẠI THÚ CƯỠI
+Đằng Vụ
+Hốt Lôi Bác
+Hãn Huyết Bảo Mã
+Lưu Quang
+Ô Vân Đạp Tuyết
+Phiêu Vũ
+Ngọc Thố
+Tam Vĩ Hồ
+KỴ THUẬT (KỸ THUẬT CHIẾN ĐẤU)
+Người chơi có thể tới Lưu Điển ở Đại Lý để học Kỵ Thuật
+Mỗi cấp kỵ thuật sẽ tăng thêm 50 tốc độ di chuyển khi cưỡi ngựa (tiêu hao 500 vàng)
+Giới hạn cấp Kỵ Thuật phụ thuộc vào cấp độ chuyển sinh của người chơi
+Dương Gia Thương và Cung mỗi lần tăng tốc độ di chuyển sẽ tăng giới hạn tốc độ di chuyển thêm 30 (tối đa 840)
+Tốc độ tăng thêm từ kỵ thuật tác dụng với tất cả thú cưỡi, không mất khi thay đổi thú cưỡi
+
+IMAGES (10):
+https://sites.google.com/sitesv-images-rt/APXyLQdWFS1ozrJ_qpLMgmzWtwFOHTIv23fKZT5m7yX6MrUUbD0vD-lkspLXf2pNn_mG9TWF_rIqkp41OzMEQ4OqbZLihEODrBbRqmdn0fcmgiNUdh_IQ-F9_qIfQ1ltJktWfjMEc_ZUQKaoVVm1aCUhbflVof-G-R6KA5jUnYyX7_Yq6bSs4R4h1apwLzq3DAXYDTx9knhUwJO4LfbrVnA9EpXO7duS7UUDJkiWingombs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdBp1Lxfz5g9Er1LpU0oMcS5VQzFJmCe_s1LWSvVXgCsJaeEguqLSBzG4b2R4yL0WuAVI5yRg_9mgNKnOKVn-E-HV1kgP3i5zxlVjRa6DG-sth5nXGA4yuqYTM2ODtQPjAGJmoFEtJfnpNJX85mfKliM6p4RGUDOpDJrwKefWE662aNigbDhJzlD-Kp3UwDewTYvhSWqVW-lULacMfNyImmpIygfKXyEZ0LU4bpkNA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfW8mrH6IC3OaZQp6ORqehmAOB1ZCYF1RtEy1FOxEyhgBFBZuHhKYIt8nQ40hWI_07Py-Kdk8E6gNTXnDswojQDnsnRQjIvA2CyT8dlWJ2TcQbS_lI83TzN428WR5HAet0NZFTY7SoSlUpKPVOEb2I2qOABuzfVSLG1R0lvu-TwyhWtsaYbl6BVh6XUec32HU-ujwzT-4B8vrztRlDi0LrvrgDhL0CfqotUX5IPP5I=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfTyr84xHJsrV0ctCDV4xVb6DVb3T9h0Mf_wdbsSnhDTIFn58CuTvRNicOttYa1Xw0lB6JJKMsBkK7df3dIoXAK7eWRJpIppIZijmlgGJ8QFGHAQmmmuWwJjdtpQDVtiFDZFyuAbUAMj98jI2NTPAKz7uTBH5Xq45LtCMJdenOPacX1sxWBOxHCK49U-I1pPuC5kWbuWS_JuzJb8XWYUXGMS7dEpeD8QsYQrnFD4GU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeTTyLoj_BiN8zyYa0KWxN1CwIH_HRLVO2RCm_1Vs36wKkc-h8NYhg2Z8GqqLYqZUxWLcNWAfAmkwa5Krwl0j7aJdlFnOZuM_Q_DK28xrcJpx5vT7y-T7iQuroAk2QwTNW-TuoSzUMYkIkUp5JaS7FvFzE0k3UtBu4_A4s4toms2CLeRIyLQgbLFdnCLtcW332NkGLnBCkPhKSmexNQ3akezfqZOIZhJhkuTWR8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQemtgSwjYTUmTL4zt6BpijqDIAvVnGuDT1iDSgfvSac6RGiyWVaSQ7jLVY9EQKmeTTn-eRb9RGJghoQ5x9ngfck2E1kFqXST279kzqMw9wEWfNE33b4AU9oMhU7JtbhmLFpZ8rIeTQeFZUF0eQPTnPGmRLzKrJXD0fJbacw0UJz09Ev3o3e2EKxX85p-Q-YpBgrQZw1kBGVjg4IqdlcyfBOW7IIsk5WWDWLLTHchvc=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQezsb305N9qEF6sJiaOAQgogURRKXgU6rb_7jd4YcZCtrED2ra3SEjRfg0bK_G-76zAs7Y4bOkSQ8tsBtLOKaLLhFsvlXPjOxHOHNRB46xG0alryYrgyinNd0yq8TzA41TT7LpxYBC_bOmiwY_HY7bHOLB0RejC__E89Iwvsge7i3NBvzHgRJxcs0gWYxIJ79zPeL2NJj8Qcbi00kpo3EA07w0MPuYqxSShVNAhW7A=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcTe1kIvihTJ8RoY_sRP5LytleIxlxDGxry--Z-5qpzvFOwotO1vGzNk5qIxTDC9Tsq76HMlCmcZIBpNDIcebnl-el_4uLMwUVC_jJy88pvX8FVBQbQ6ohYtqlNakVUYeRbvSAIjQf69scCvDGjj-e49mJ9juTFbfMXD1-IWZXywB1XjT1XJ2gnCbBmKJNSpm1UkGJhqzzEKqAfvX0vhsGZjaycKCxOQ6vZ7RoBnes=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdYq7weB7BkXgP_Ze2j1ogvfuV3lSi6-_HyELZlU8Zw7ux4HmlNGPaJnSNEobrsSgNxA0i9hy4G73udemPmEMtiu31jaZXHvaEyVoieiGOFjSV9jgImALykbHspTFk3VXEbWd1YIDvVj7HfkzqIkoPzjIMPSrYZCz1XhwxWUvp5PpeJQub4tw0NPoCo6L_w74Iog-XSbZV36__H5SaopyYr5t7Z4xJr4UwSY0Td=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQczF3spRJPuv8RX0weX97dwlAN5uMf_lBun1BIXxOsh8zQ4jj2yuSFSUT-GOaSDc-YkGLvYdMhirxSbQSwqUC3mH90HzY9zf0hEmZMLqrGa4Dvp-4Z2Af5TD_ws3-b3KjnFLbUSTl2KlsUfHIlR7nCJWle2bsEsc6ssCxyUQU_7mLGBVxp8zLA9ijF9ABA8komSypYOBwYTNGEnpBTHtJuR-lKOSxeUNeKTDewo=w1280

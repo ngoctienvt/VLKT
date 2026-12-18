@@ -1,0 +1,58 @@
+using System.Collections.Generic;
+
+namespace VLKT.Core;
+
+/// <summary>
+/// Trường của SkillEffectDef cho hiệu ứng nối tiếp và dời vị trí (map gốc: đẩy lùi zzy → zzk, nhảy Ven,
+/// đạn dừng ở địch đầu tiên rồi nổ, DoT gọi VrK mỗi nhịp lên đúng nạn nhân).
+/// </summary>
+public sealed partial class SkillEffectDef
+{
+    /// <summary>Đẩy nạn nhân chừng này mét trong KnockbackSeconds (âm = kéo về phía tâm). Boss (TAUREN) không bị đẩy.</summary>
+    public double KnockbackDistance { get; set; }
+    public double? PullStopDistance { get; set; }
+    public double KnockbackSeconds { get; set; }
+    /// <summary>Hướng đẩy: "cast" = hướng thi triển / hướng đạn bay (zzy(…, cS)); "away" = từ tâm đòn ra nạn nhân.</summary>
+    public string KnockbackDirection { get; set; } = "away";
+    /// <summary>Tỉ lệ đẩy lùi (0–100, mặc định 100; vd. Chích Phong Tuyền 80%, nâng lên 100% khi phát động phụ hiệu).</summary>
+    public double KnockbackChancePct { get; set; } = 100;
+    /// <summary>Chỉ đẩy lùi ở đợt cuối cùng (vd. Chích Phong Tuyền đợt 5/5).</summary>
+    public bool KnockbackFinalWaveOnly { get; set; }
+
+    /// <summary>Dash: thời gian lướt/nhảy tới điểm đích (0 = dịch ngay). Map gốc Ven(lA, x, y, cao, giây).</summary>
+    public double DashSeconds { get; set; }
+    /// <summary>Dash: tốc độ bay ngang (m/s); >0 thì thời gian = cự li thực tế / DashSpeed (Khinh Công: 48 wc3 / 0.03125s = 24 m/s).</summary>
+    public double DashSpeed { get; set; }
+    /// <summary>Khoảng cách mỗi nhịp; 0 nếu di chuyển liên tục.</summary>
+    public double DashStep { get; set; }
+    public bool AfterDash { get; set; }
+    public double DashForwardOffset { get; set; }
+    public string WaveAnim { get; set; } = "";
+    public double WaveAnimSpeed { get; set; } = 1;
+    public bool PreventProcRefresh { get; set; }
+    // zFO: one proc roll shared by both strikes, with an optional buff gate.
+    public string SecondStrikeBuff { get; set; } = "";
+    public string SecondStrikeSkill { get; set; } = "";
+    public double SecondStrikeScale { get; set; } = 1;
+    public double SecondStrikePerLevel { get; set; }
+    public bool ProcReplacesStun { get; set; }
+    public double DamagePerPreviousTarget { get; set; }
+    public double StopOrderPct { get; set; }
+    public double StopOrderPerLevel { get; set; }
+    /// <summary>Dash: độ cao đỉnh cung nhảy parabol (m); Khinh Công map gốc: 1280×0.25 wc3 = 320 wc3 = 5.0m.</summary>
+    public double DashJumpHeight { get; set; }
+
+    /// <summary>Đạn bay dần dừng ngay ở lượt trúng đầu tiên (map gốc GroupClear + đặt bộ đếm về 0).</summary>
+    public double CoatingChancePct { get; set; }
+    public string SharedProcKey { get; set; } = "";
+    public double BurstRadius { get; set; }
+    public double RepeatOriginRadius { get; set; }
+    public bool StopOnFirstHit { get; set; }
+
+    /// <summary>Hiệu ứng con chạy riêng trên từng nạn nhân trúng đòn (không bị né): tâm và mục tiêu là nạn nhân,
+    /// dùng cho DoT qua phòng thủ (shape Single, Waves/WaveInterval) hoặc nổ quanh nạn nhân.</summary>
+    public List<SkillEffectDef> OnHit { get; set; } = new();
+
+    /// <summary>Hiệu ứng con chạy tại điểm cuối của đạn bay dần (điểm dừng hoặc hết tầm).</summary>
+    public List<SkillEffectDef> OnEnd { get; set; } = new();
+}

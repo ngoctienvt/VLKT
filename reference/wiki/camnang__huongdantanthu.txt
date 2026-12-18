@@ -1,0 +1,46 @@
+URL: https://sites.google.com/view/vlktwiki/camnang/huongdantanthu
+
+role="main" tabindex="0">Hướng Dẫn Tân Thủ
+Hướng Dẫn Tân Thủ:
+Bước chân vào thế giới Võ Lâm Kỳ Truyện, bạn hãy chọn nhân vật mà mình yêu thích và muốn trải trải nghiệm
+Đầu game, hãy bấm phím N (Nhiệm Vụ) và bắt đầu với nhiệm vụ tân thủ. Tới gặp Dã Tẩu đứng ngay tại khu vực đầu tiên
+Khi làm nhiệm vụ Tân Thủ tới cấp 11, nhiệm vụ sẽ yêu cầu bạn đánh Thỏ Xám. 
+- Lúc này hãy bấm nút I và mặc vào bộ trang bị sơ cấp trong hành trang. 
+- Sau đó tới Dược Điếm mua một ít Kim Sáng Tán, Tiểu Hoàn Đơn. (Để sử dụng Dược Phẩm cần bấm chuột phải vào bình dược phẩm trong hành trang để cài đặt vào phím tắt 1 - 2). 
+- Bấm nút K để tiến hành tăng điểm kỹ năng cho nhân vật 
+- Sử dụng lệnh -sm, -gc, -nc, -tp hoặc bấm B để tăng điểm tiềm năng cho nhân vật (tùy vào hệ phái bạn chơi mà điểm tiềm năng sẽ được tăng khác nhau)
+Bước vào cổng dịch chuyển ở các cổng thành để tiến ra khỏi thành Biện Kinh. Thỏ Xám xuất hiện ở các khu vực Đông - Tây - Nam Biện Kinh
+Sau khi hoàn thành nhiệm vụ tân thủ bạn sẽ có các hướng sau đây để tiếp tục hành trình:
+- Tiếp nhận và hoàn thành các nhiệm vụ Thế Giới, đây là những nhiệm vụ tương đối như Dán Chiếu Thư, bạn có thể hoàn thành ngay sau khi kết thục nhiệm vụ tân thủ để nhận được một lượng bạc và kinh nghiệm
+- Tiếp nhận và hoàn thành các chuỗi nhiệm vụ Hoàng Kim, các chuỗi nhiệm vụ này khá dài nhưng nó là nhiệm vụ chính tiếp theo sau nhiệm vụ tân thủ bạn phải hoàn thành theo tiến trình. Đầu tiên hãy tới Phạm Trọng Yêm ở Nam Biện Kinh để nhận nhiệm vụ Thân Thế Chi Mê, Khấu Chuẩn ở Biện Kinh nhận nhiệm vụ Vì Nước Vì Dân, Vương Nghiệp Vĩ ở Biện Kinh nhận nhiệm vụ Hành Hiệp Trượng Nghĩa. Bạn nên nhận một lượt nhiều nhiệm vụ và làm cùng nhau sẽ hiệu quả hơn 
+- Nhận và làm nhiệm vụ Dã Tẩu tại Dã Tẩu, nhiệm vụ này sẽ cho bạn một lượng lớn bạc và cũng là cách kiếm bạc nhiều nhất ở giai đoạn đầu, nếu gặp vật phẩm khó bạn có thể hủy nhiệm vụ, trong quá trình làm Dã Tẩu bạn còn nhận được Hạt Giống Tứ Linh mang lại rất nhiều kinh nghiệm (xem cách tìm các vật phẩm thu thập tại đây)
+- Trở về môn phái tại Xa Phu, tới gặp Chưởng Môn để tiếp nhận nhiệm vụ Sư Môn. Nhiệm vụ Sư Môn sẽ yêu cầu bạn hoàn đánh một số quái vật ngang với cấp độ, đây là nhiệm vụ mang lại lượng kinh nghiệm nhiều nhất trong giai đoạn đầu, bạn có thể nhận và làm song song với các nhiệm vụ khác
+Ở giai đoạn đầu bạn chú ý nhặt các nguyên liệu trên Map và bấm vào nút O để chế tạo các loại trang bị từ Kỹ Năng Sống, trang bị chế từ Kỹ Năng sống sẽ sử dụng được mỗi 20 cấp độ, đây là những loại trang bị khá thích hợp cho giai đoạn chuyển sinh 0 (xem chi tiết tại đây)
+Khi nhận được Hạt Giống Cây Tứ Linh từ nhiệm vụ Dã Tẩu, tới Tạp Hóa Biện Kinh mua Tiên Lộ và tiến hành trồng cây (xem chi tiết tại đây)
+Khi đủ 10000 danh vọng có thể nhận Trứng Đồng Hành Sơ Cấp tại NPC Vân Du Chân Nhân Đại Lý (xem chi tiết tại đây)
+Khi đủ 5000 điểm cống hiến Sư Môn có thể mua bộ trang bị sư môn tại Chưởng Môn các phái
+Mỗi 10 nhiệm vụ sư môn sẽ nhận thưởng mốc Sư Môn được 1 lần tại NPC Chưởng môn các phái, khi hoàn thành 50 tích lũy nhiệm vụ sẽ nhận được Mật Tịch Môn Phái
+Bấm P để xem thời gian các hoạt động, một số Boss Hoàng Kim như Nguyệt Lượng Thố, Độc Vĩ Hạt bạn hoàn toàn có thể đánh ở giai đoạn đầu, theo sức mạnh tăng trưởng, hãy tìm đánh những Boss Hoàng Kim mạnh hơn (xem chi tiết tại đây). Boss Hoàng Kim cũng rơi ra các loại trang sức đặc biệt, bạn có thể sử dụng chúng ở giai đoạn đầu trò chơi
+Bấm I để kiểm tra số lượng Thiên Thạch, Mảnh Thiên Thạch, hãy cố gắng cường hóa bộ trang bị +4 đến +7 để mang cho bạn thêm thuộc tính tấn công và phòng thủ, cường hóa có thể tách ra để thay đổi sang trang bị khác (xem chi tiết tại đây)
+Khi đạt cấp độ 30, bạn có thể mua ngựa tại Mã Phu ở Biện Kinh (Dương Môn sẽ được miễn phí nhận ngựa tại Xa Thái Quân ở Thiên Ba Dương Phủ)
+Kiểm tra điểm hoạt bát trên bảng chiến tích, khi đủ 100 điểm có thể tới Đặc Sứ Võ Lâm đứng giữa thành Biện Kinh nhận thưởng, ở giai đoạn đầu hoạt bát chủ yếu kiếm được từ nhiệm vụ Sư Môn, nhiệm vụ Dã Tẩu và đánh Boss Hoàng Kim cấp thấp (xem chi tiết tại đây)
+Mỗi 100 điểm hoạt bát đồng thời sẽ nhận được 1 Huân Chương Anh Hùng tại NPC Hoàn Nhan Y Y, bạn có thể dùng Huân Chương Anh Hùng để đổi Đá Quý, sau đó tới NPC Thợ Rèn Mãnh Nham ở Biện Kinh hoặc Phượng Tường để khảm đá quý vào trang bị, đây là tính năng mang lại một lượng thuộc tính rất lớn ở đầu game, chú ý đừng bỏ qua (Khảm đá quý)
+Khi đạt cấp độ 50, bạn có thể tới Sứ Giả Tàng Kiếm ở Biện Kinh để báo danh và tham gia Tàng Kiếm, hoạt động mở mỗi 20 phút. Trong Tàng Kiếm sẽ có cơ hội nhận được các loại trang bị khác (Bạn không nhất thiết phải cố gắng đi hết các ải, chỉ cần đi các ải có khả năng đánh để lấy kinh nghiệm và điểm)
+Khi khoảng cấp độ 60 70 và đủ sức đánh Boss Hoàng Kim Mị Ảnh Hồ Ly ở Vũ Lăng Sơn - Nga My, bạn có thể tiến hành nâng cấp trang bị Kim Xà ở NPC Mạc Tam tại Đại Lý (xem chi tiết tại đây). Ở giai đoạn đầu, cách để kiếm Ngân Quỹ Bang là hoàn thành 30 nhiệm vụ Dã Tẩu trong trận và nhận thưởng mốc hoạt bát.
+Mỗi 15 phút, Tài Nguyên Chiến sẽ mở ra, ở các khu vực sơ cấp cũng sẽ có Rương Tài Nguyên, bạn hãy tìm và mở Rương Tài Nguyên này để nhận được điểm Công Trạng dùng để mua các loại trang bị theo Quân Hàm (xem chi tiết tại đây). 
+Xem các loại trang bị theo từng cấp chuyển sinh tại đây: Tổng Hợp Trang Bị
+Đây là sơ lược những hướng dẫn căn bản nhất trong trò chơi. Chúc bạn có những trải nghiệm vui vẻ với Võ Lâm Kỳ Truyện!
+Mẹo Tân Thủ:
+Bấm giữ chuột trái rồi di chuột có thể chọn được mục tiêu khi khó click trúng
+Bấm F1 sẽ đưa giao diện về nhân vật, bấm thêm 1 lần F1 sẽ đưa màn hình về vị trí nhân vật chính
+1 Vàng = 1000 Bạc
+Một số vị trí ở xa có thể di chuyển tới bằng NPC Thần Hành Thái Bảo đứng ở mỗi thành (tiêu hao vàng)
+Nhặt trang bị và bán tại Tạp Hóa ở Biện Kinh mang lại cho bạn một lượng vàng khá lớn
+Nhiệm vụ sư môn có độ khó được tính theo số mốc nhiệm vụ bạn đã hoàn thành, khi tới ngưỡng độ khó vượt quá bản thân, đừng nên cố chấp hoàn thành, chỉ tiêu tốn thời gian của bạn
+Bạn có thể tẩy điểm kỹ năng, tiềm năng và kinh mạch tại NPC Võ Sư ở gần Dã Tẩu Biện Kinh
+Hướng dẫn mang tính sơ bộ, trong quá trình chơi các bạn có thể cải biến để phù hợp với môn phái và lối chơi bản thân
+Hướng dẫn khác:
+Bạn có thể tham gia Discord để giao lưu và tham khảo một số Hướng Dẫn được viết bởi người chơi.
+
+IMAGES (0):
+

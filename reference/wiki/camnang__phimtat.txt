@@ -1,0 +1,67 @@
+URL: https://sites.google.com/view/vlktwiki/camnang/phimtat
+
+role="main" tabindex="0">Phím Tắt và Mã Lệnh
+Phím Tắt: 
+Chỉ chuột vào Avatar (ảnh đại diện) của nhân vật bên phải Minimap để hiển thị Thông Tin Nhân Vật và các Thuộc Tính Khác
+Phím tắt: 
+Nhân vật: B
+Hành trang: I
+Kỹ năng: K
+Mật tịch: Y
+Kỹ năng sống: O
+Nhiệm vụ: N
+Đồng hành: F8
+Thời gian hoạt động: P
+Mật tịch giang hồ: ~
+Hóa cảnh: U
+Kinh mạch: L
+Hiệp khách hành: F7
+Danh hiệu: phím số 0
+Đưa camera về nhân vật: F1
+Lên/xuống ngựa: M
+Bật/tắt PK: /
+Thoát khỏi trò chơi: F10 E X hoặc Alt F4
+Bang hội: H
+Mở bảng cài đặt tối ưu hệ thống: F6
+Thao tác với hành trang:
+Chuột phải: sử dụng vật phẩm
+Chuột trái lên vật phẩm và bấm vào ô trống để di chuyển vật phẩm
+Chuột phải lên dược phẩm hồi phục (thuốc): sẽ đưa dược phẩm đến ô sử dụng (mặc định phím số 1 và 2)
+Shift + Chuột phải: sử dụng vật phẩm x10 lần
+Ctrl + Chuột trái: vứt bỏ vật phẩm
+4 Nút trong hành dưới cùng hành trang lần lượt là:
+Túi Thiên Thạch: chỉ chuột vào để xem số lượng Mảnh Thiên Thạch, Thiên Thạch, Thiên Thạch Tinh Thạch
+Vòng Thái Hư Bát Quái: xem số lượng vòng Thái Hư Bát Quái nhận được khi tham gia Thái Hư Huyễn Cảnh
+Rương Dụng Cụ Tiệc Bang Hội: chuột phải sử dụng các vật phẩm Yến Tiệc Bang Hội sẽ đưa vào rương
+Túi Đá Quý: bấm chuột trái vào để mở giao diện lưu trữ đá quý (số lượng đá quý sẽ hiển thị dần khi có đá quý cấp cao hơn). Bấm chuột trái vào Đá Quý khi muốn ghép 4 viên thành 1 viên
+Thao tác khác:
+Ctrl + Chuột trái tại cửa hàng Môn Phái, Tạp Hóa hoặc Dược Điếm có thể mua mỗi lần x10 số lượng
+Ctrl + Phím số 1 - 9 khi đang chọn Cây Tứ Linh có thể gán số vào Cây, khi bấm phím đã gán sẽ động chọn Cây Tứ Linh đang trồng
+Thao tác với Mật Tịch Giang Hồ:
+Có thể gán Mật Tịch Giang Hồ vào các phím số từ 1 - 9 để thay đổi nhanh mật tịch, thao tác lần lượt là:
+Bấm [phím ~] để mở giao diện Mật Tịch Giang Hồ
+Bấm chuột phải vào mật tịch giang hồ cần gán phím tắt
+Bấm phím số 1 - 9 để chọn phím cần gán
+Sau khi gán sẽ có danh sách các mật tịch được gán vào phím số
+Khi cần thay đổi mật tịch bạn chỉ cần bấm [phím ~] sau đó bấm phím số 1 - 9 để thay đổi mật tịch
+Lưu Ý:  Khi mở giao diện Mật Tịch sẽ không thể bơm máu từ phím số được
+Mã Lệnh: 
+-sm xx: tăng xx điểm sức mạnh (-smmax tăng tối đa điểm sức mạnh)
+-gc xx: tăng xx điểm gân cốt (-gcmax tăng tối đa điểm gân cốt)
+-nc xx: tăng xx điểm nội công (-ncmax tăng tối đa điểm nội công)
+-tp xx: tăng xx điểm thân pháp (-tpmax tăng tối đa điểm thân pháp)
+-zoom xxxx: chỉnh camera, tối đa 2000 (sau khi chỉnh camera, bấm TAB sẽ đưa về độ cao này)
+-tn: kiểm tra tài nguyên thu thập
+-autosave-off: tắt tính năng tự động Save (xem tại đây)
+-showstat: hiển thị thuộc tính chênh lệch của bản thân và kẻ địch
+-botro: kiểm tra các dược phẩm bổ trợ đang sử dụng
+-keyhp X: cài đặt phím tắt sử dụng thuốc hồi phục sinh lực (mặc định 1)
+-keymp X: cài đặt phím tắt sử dụng thuốc hồi phục nội lực (mặc định 1)
+-ev: kiểm tra thông tin sự kiện
+-bangcaidat: mở bảng cài đặt tối ưu hệ thống (phiên bản 2.31)
+-fixshop: fix lỗi cửa hàng bị dính ô vật phẩm sau khi tắt
+
+IMAGES (3):
+https://sites.google.com/sitesv-images-rt/APXyLQcDvaPeRYxtrj9yjHvFbmuGPhmvEBHFP5VnlUsV39DFAzQsENQDhI59tKjl0EJGAwkslUwvT14ugTjmaiSOl1L4JlpZVxV60vcro0HaeAAqKPPRZpXAVdXraKOytnwLJb2BwbvgVsRpRPMacn7JoZH6rJUIKWTyIRsAWlfhqd-H_qP26j2oi3NrqKWC1_Kqc6W3eU1cU9_PiAzAZiIYHR4hXgVlS94LM26qD0ii6TQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfc-lUm_QEXTBKqjyMr2hbosMFSTyKXlHSSQocOucJ-3yksdPK0Y2qqXyYCGlWpcVfvxuPF0BlbDW6---v6H4juLl9jCR4ezvtNtZ6yacaPptRFVDBhv7U_OBWPti7YpApqY8LT3-xbrbBcs8RL7dhUS2zqY-dh_Ii0pV3VpyFh8N0Z0tGKfXrkfR9cNvvjQzSjGqyyuIBTQ7rWj5CeeIouFS8v18nJHnm6YXFIknY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQegfYQxvRb9eTWTi39VEdNMr908AOdJZROZk3pF7PIxgHa92Tey6g9sK3sdmWqTvDMw_ZTK0zGCQxW0YfXtIITIsgReMXdGoOyV36YZDXutX2v_XBuXT85SrAaBNFohXE515xUtm-q6721oL3Xr3W7RcqdkuL2Uh68Ew-U8PI-8OBwqPA-L9BTyTS6lt_ZdRW7KUMLBr9xjlqLIrUwm7si5Gu1cbVG7XKMzFj9vV38=w1280

@@ -1,0 +1,88 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/kynangsong
+
+role="main" tabindex="0">Kỹ Năng Sống
+KỸ NĂNG THU THẬP
+Phím tắt để mở Kỹ Năng Sống là O
+Mỗi khoảng thời gian trên bản đồ sẽ xuất hiện các loại Khoáng Thạch, Tơ, Thuộc Da, Gỗ, Thảo Dược Thần Bí kèm cấp độ thu thập
+Theo thời gian chơi trong trận, tỉ lệ xuất hiện 2 nguyên liệu cùng loại trên bản đồ sẽ giảm dần
+Người chơi có thể tìm các vật phẩm trên và tiến hành thu thập, thời gian thu thập sẽ tiêu tốn vài giây
+Khi thu thập nguyên liệu sẽ nhận được một lượng điểm thành thục nhất định, khi độ thành thục đạt yêu cầu sẽ tăng cấp độ thu thập
+Khi cả 4 kỹ năng thu thập đều đạt cấp độ 4 6 8 10, người chơi sẽ nhận được hỗ trợ giảm thời gian thu thập Rương Tài Nguyên tương ứng 0.5, 1, 1.5, 2 giây
+Khi thu thập Rương Tài Nguyên trong Tài Nguyên Chiến cũng gia tăng độ thành thục kỹ năng sống
+Thời gian thu thập Kỹ Năng Sống cơ bản là 3.5 giây, giảm thêm dựa vào tính năng VIP và thuộc tính đồng hành. Tối thiểu giảm còn 0.5 giây
+KỸ NĂNG CHẾ TẠO
+Khi thu thập đủ 3 loại nguyên liệu mỗi cấp, người chơi có thể tiến hành chế tạo trang bị cấp độ tương ứng. 
+3 Gỗ và 3 Khoáng cùng cấp có thể chế tạo vũ khí
+3 Da và 3 Tơ cùng cấp có thể chế tạo phòng cụ
+Thuộc tính được tạo thành sẽ ngẫu nhiên 1 - 3 dòng tùy thuộc vào cấp độ trang bị
+Thu thập Thảo Dược có thể chế tạo các loại Dược Phẩm phục hồi Sinh Nội Lực tương ứng (khi bấm 1 lần nữa vào nút chế tạo sẽ chuyển qua lại 2 trang chế tạo Sinh/Nội)
+Thảo Dược có thể chế tạo ra các loại thuốc hồi phục cấp chuyển sinh 4 - 8
+Thảo Dược cũng có thể dùng để chế tạo các loại Dược Phẩm Bổ Trợ (gia tăng sức mạnh cho nhân vật) tại NPC Du Phương Đại Phu ở Phượng Tường
+VỊ TRÍ NGUYÊN LIỆU CHẾ TẠO
+Khi bấm trực tiếp vào nguyên liệu chế tạo trong giao diện Kỹ Năng Sống sẽ hiển thị vị trí của nguyên liệu trong bản đồ nhỏ
+Khoáng: 
+Tinh Thiết (Nam Biện Kinh)
+Bách Luyện Cang (Dã Trư Lâm-Cái Bang)
+Ô Kim Thạch (Linh Bảo Sơn)
+Hàn Thiết (Đào Hoa Đảo)
+Thái Bạch Tinh Kim (Giang Tân Thôn)
+Huyền Thiết (Tây Bắc Biện Kinh)
+Thiên Thanh Thạch (Đại Thảo Nguyên)
+Hắc Ô Thạch (Phong Ma Động)
+Xích Thiết (Miêu Lĩnh)
+Vân Mẫu (Phong Đô Quỷ Thành)
+Gỗ:
+Tùng Mộc (Đông Biện Kinh)
+Dương Mộc (Điểm Thương Sơn-Đường Môn)
+Sam Mộc (Vũ Lăng Sơn-Nga My)
+Thiết Mộc (Tây Biện Kinh)
+Ngô Đồng (Võ Đang)
+Trùng Mộc (Vân Mộng Trạch-Ngũ Độc)
+Thiết Chương Mộc (Thiếu Lâm)
+Thiết Tuyến Mộc (Trúc Ti Động)
+Ba La Mộc (Long Nhãn Động)
+Đàn Mộc (Tây Song Bản Nạp Nam)
+Kéo Tơ:
+Tàm Tơ (Nam Biện Kinh)
+Tơ Ngũ Sắc (Dã Trư Lâm-Cái Bang)
+Cẩm Tuyến (Vũ Lăng Sơn-Nga My)
+Lang Chu Tơ (Hạnh Hoa Thôn)
+Hồng Tơ (Giang Tân Thôn)
+Linh Chu Tơ (Phục Ngưu Sơn)
+Kim Tàm Tơ (Thiếu Lâm)
+Thiên Tàm Tơ (Ngũ Độc Mê Cung)
+Lãnh Trùng Tơ (Tây Song Bản Nạp Bắc)
+Thái Vân Tơ (Phong Đô Quỷ Thành)
+Da:
+Lông Thỏ (Đông Biện Kinh)
+Da Sói (Điểm Thương Sơn-Đường Môn)
+Da Hổ (Linh Bảo Sơn)
+Da Cáo (Vũ Lăng Sơn)
+Da Bạch Hổ (Võ Đang)
+Da Gấu (Nhị Long Sơn)
+Loan Điểu Vũ  (Bắc Biện Kinh)
+Da Sư Tử (Mật Thất Thiếu Lâm)
+Chu Tước Vũ (Phụng Nhãn Động)
+Da Linh Ngao (Tây Song Bản Nạp Nam)
+Thuốc:
+Ba Đậu (Tây Biện Kinh)
+Tàng Hồng Hoa (Hạnh Hoa Thôn)
+Cát Cánh (Vân Mộng Trạch)
+Mộc Nhĩ (Nhị Long Sơn)
+Hoàng Liên (Phục Ngưu Sơn)
+Điền Thất (Trúc Ti Động)
+Xạ Hương (Bắc Tây Song Bản Nạp)
+Nhân Sâm (Phụng Nhãn Động)
+Ngọc Linh Chi (Long Nhãn Động)
+Tuyết Liên Tử (Ngũ Độc Mê Cung)
+
+IMAGES (9):
+https://sites.google.com/sitesv-images-rt/APXyLQeLnYtUZ1a9I_exbWcdlEjfpmCWtWxq9VE9Iob6difF8R8LVIOcqqmPZbqJc2leizHtuf9XfIN_3u8ELU9F07m5FYPxmjP3EneCcoVU8r4QkUKGCpnaLxWN_LOoRLaamEpIUqsSKpa72ituJM5iQDC8iFc4fMA9r65oi9xKvJnx0DDkiZQBO3Mb9WzAi373uVYLWoQ_0BfBrBJwdyryDmTQV0agkn-0vOwwGo5B_u4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcxeFnZoz-b2ZtJ2Kd47sFeAzOTlaFLGwbzhia9MuueWJ6NBw1IXtXyu9rCVqeb_zxACPv3mif7oD_T3yqz0ySmxe0Ap5k1-UQnaa3-8hRQS-53ZWzGsz27mhrJV1PxzX8qvSY-nBP59W3AZA-iocPFpKGg1-wj18St0KyBnpY5poRxFfe-XqyPpXE-0oBKhjLcEAU63KKm1AOxekAMYWs9M6hxzqtuYGsT9cVKOd8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQexx-7sKQ4_IXAT3cl9oeUk2xOM8dV9Q76QMyT5YuEFA25K80HJggOMtY7A-yUZzvaY4pjqEnXm7nD4VDqLyEQDst1IXg84OD4NHOEPtF7qp9YLrwWLPtIP306BvMqyAeg1YUKi7kj7TkbWIf5SeEVEgBXynwhXmQuFainwi1EDI3E4k4EC2uQxR5f3EH0EaVT0ZGBGGg6MOQ-zTEPUNyHRH1IFdJL3ob40dAwH=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcOh7nM99NsQzXfUgQfDvlm2OVfHysif-tY_ceNsc2P4uGVuu5CzcDxJT21-KhaUR30FMKQtgHf8BXE6YjBL0vYK_AWv_Q8_2stKaNub1S1s_FUOqWnNjTWOzfapl0Vc5PwNmpmeBI1TG4hBjV-XypMGu0nFvl9II1820x3jXs48Ec8ldEhGlP97MMZInQNUOGj43oru1UQoT4l576rXKs4oQKZoftsOowQhzbIMUU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcS-2NxskPv5xm8QrahTUSCSaeokrSLiEuhR-dC7UHVBTgvgZ2_3DgyhfQ6clyfgdsbw9G5hPFRAO0ASDnsfGo_gy9ns2kyXSJ_R1Hjo_f4SA3WBJZbKvRevzSYybv2OaKp2-mrQMMddhHi6fnoqC5QkO2ifudrKRz0jE1UCXStkZf-GfnUQrPddbHImuUlai0OGcrBGRCb36kuUti3kJcPvXDI9UqsCRs1Jn7WAms=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc5liXEK63i-O7_7FIvbhJHSCXPy84oQruZluswfGOatmRZO-cWET-PWwIevEudzNRO5wXSpQ7jMdAHLQjokw4etkIgGTv_G0C0eCtUt9JV4gKVgw5JEv_rIg91EQIeewE25_7AO5kIfEcr4nc5U-Qi0DoTn2fACaUg23gDnSkHb41VrkYV155dEfVmtYTyn6Eityu7hdgmqPTrslYR72wc7GoAnqGP4wrZXPkM46w=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdPXUMFsHFCulrUB-v5uhcKDp87u7qUboJ-hvUISscfTvbI6XymrwESnVHzfZIvfF05djrYp1x4YK6nkD7fLwxbkkOzD9zs2COcrA7ALJ_mlHJcOIaS6WL8oQf1I-Ghm5HDUK0aSjoLXtZPD6DqCSAmb0DymiYrW630WN383LdKX7ytJ0YP8wbWCjYIvAGvf-UICojZMU_Daj-F2NvJXXJxDqiqQHtqYi-Nci1MLQU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcNDi-wY09Si5MtVD-5_rwlGOnYBAWjBeYLuhy2ckuoYosCfav3hpaLbsuJCkJb6H0BcpCwWGfzmnkNi7yyRXVL0Ne_mu74SBpsgqoru_eBx9R_bRTZo-XmrVXwhnAvKQMxhs3xcY116rg0gYjLF00pIfWenK--rH-CN39jXzXUlzHMeAPYYYKAE2sine7D6eCfAkQ7Q2NZmGsGPyFtwst2BnnzZ-ZZjKl-qVYcAyQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf-1YR0c2Lq48TXNS2f0DFU6Q1hdQA_2v7lqk4p6uD5mGI4Uk0JCHVCg8e1LHNroaPfCr3bOJyzXi-Z--FxYvwhWXDEFPAyFbmNkV9VZL1n9Cmbbwgwnk0LO3u0KG0zSQOd05VRTAhZjahQbz6ggEIWbTXxX2Q7AHVI-63MrNg0kkCpf6UjokHAeosxnQqLQI4nudrH5yikxPJoHGbquAn_EKDm48HurhE7KYRg1sI=w1280

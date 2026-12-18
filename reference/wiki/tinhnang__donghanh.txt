@@ -1,0 +1,45 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/donghanh
+
+role="main" tabindex="0">Đồng Hành
+ĐỒNG HÀNH - CHÂN NGUYÊN
+Phím tắt giao diện đồng hành là F8
+Đồng hành nhận được khi sử dụng Đồng Hành Chân Nguyên
+Đồng hành xuất chiến sẽ gia tăng thuộc tính cho nhân vật
+Tùy vào loại Trứng Linh Thú (6 loại) sẽ cho ra đồng hành có hình dáng và thuộc tính cơ bản khác nhau
+Đồng hành có 3 loại điểm: tư chất, căn cốt và linh lực
+Tư chất đồng hành (tối đa 120 điểm) sẽ quyết định số kỹ năng cao cấp mà đồng hành có thể học được và điểm thuộc tính gia tăng cho chủ nhân
+Căn cốt đồng hành bao gồm 4 loại điểm sức mạnh, thân pháp, nội công, gân cốt. Tùy vào loại đồng hành mà căn cốt sẽ tăng thuộc tính gì 
+Có thể sử dụng Đồng Hành Tẩy Tủy Đan (4 loại) để thay đổi Căn Cốt của đồng hành (khi thu hồi sẽ xóa bỏ căn cốt tẩy tủy)
+Điểm linh lực đồng hành là điểm yêu cầu để tăng cấp đồng hành
+Trứng Linh Thú không bảo lưu khi Save
+Đồng Hành Chân Nguyên sau khi sử dụng có thể bảo lưu
+Khi thu hồi đồng hành sẽ bảo lưu tất cả thuộc tính của đồng hành và trả lại các Kỹ Năng đã học dưới dạng Sách Kỹ Năng. Khi đồng hành mới xuất chiến sẽ kế thừa tất cả thuộc tính trước đó
+TRỨNG LINH THÚ
+Trứng Linh Thú sơ cấp: tư chất ngẫu nhiên 10-30
+- Nhận khi đạt 10000 danh vọng tại NPC Vân Du Chân Nhân ở Đại Lý
+- Nhận được khi đổi Vòng Thái Hư Bát Quái - Chấn
+Trứng Linh Thú trung cấp: tư chất ngẫu nhiên 20-40 (nhận thông qua hoạt động)
+Trứng Linh Thú cao cấp: tư chất ngẫu nhiên 30-50 (nhận thông qua hoạt động)
+Trứng Linh Thú siêu cấp: tư chất ngẫu nhiên 40-60 (nhận thông qua hoạt động)
+Bách Yêu Nguyên Thần: tư chất ngẫu nhiên 50-80 (nhận thông qua hoạt động)
+Địa Linh Tinh Hoa: tư chất ngẫu nhiên 60-120 (nhận thông qua hoạt động)
+(Xem chi tiết hoạt động tại Cẩm Nang Vật Phẩm)
+TĂNG CẤP ĐỒNG HÀNH
+Có thể cho Đồng Hành sử dụng Linh Lực Hoàn để gia tăng điểm linh lực.
+Khi điểm Linh Lực đạt mức tối đa có thể tới Vân Du Chân Nhân dùng Tiên Linh Quả để tăng cấp đồng hành. 
+Số lượng Tiên Linh Quả tiêu hao phụ thuộc vào cấp độ Đồng Hành
+Tiên Linh Quả có thể nhận được thông qua đổi 4 vật phẩm: Thanh Long Quả, Bạch Hổ Diệp, Huyền Vũ Căn, Chu Tước Hoa, nhận được khi trồng cây Tứ Linh tại NPC Lưu Điển ở Đại Lý
+Đồng hành có tất cả 9 cấp độ, mỗi cấp độ sẽ cho thêm 1 dòng thuộc tính. Từ cấp 4 sẽ mở ra ô kỹ năng lĩnh ngộ
+Linh Lực Hoàn: rơi từ Boss Hoàng Kim, trồng Cây Tứ Linh
+KỸ NĂNG ĐỒNG HÀNH
+Đồng hành từ cấp 4 trở lên có thể học kỹ năng
+Kỹ năng đồng hành phân làm 2 loại sơ cấp và cao cấp, số lượng kỹ năng cao cấp đồng hành có thể học bị giới hạn  bởi tư chất của đồng hành
+Khi kế thừa đồng hành sẽ trả lại sách kỹ năng đã học
+Sách kỹ năng đồng hành có thể dùng Kim Ngọc Diệp và Lệnh Bài Bang Hội đổi ở Đầu Bếp Bang Hội (xem phần Yến Tiệc Bang Hội)
+
+IMAGES (5):
+https://sites.google.com/sitesv-images-rt/APXyLQfvJGTwhdZc4MIdAKeERscGcNrG_KJUt6xrVtrtYHiOo8xVytVArWow_pvYsejIVhZ-pLUAtSUPTeq91Ulhe1QUTHNeMO6yBhAoKMFNPl639I1uod7-_UZGiVU1r2RzoCutXyU8tT4BxLUxOPu9xTkDJS7Lma_0Uvgaxpk04g7lVg1oNAve28-T21UI5iuNauUc4M9tBAoq1CnShamXM3ycc-YFx5DvIYOPX-u2=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdGUkjIkOcOFs0E-y0U-iJ99yLENE0vw6tN2TRTbHiMMgpUygVBSz7BtLzGdGqWuif1WJq_QUN48Pyypa5y5klxY7VlbxiHLgroMUmr7-8Dn4UzgNsMuMCehu0Xs_2hrNrvSSlWBc43jGt0ZXCkMR2xNiPUDSV__RTfzBK4rXTezJNgdb77Gkxtjv6V8iXB9PAwoR_djt3iVjMiwgaaIY-_1Y85YhMgxcvu_tIlgyw=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQei_zXTJ6sIEvlevEFpSnTz_dOHDoYCGh6mOoEaSvef4NAe2UUbkKxUSRWVm4r5oVSC6rYTIK6hN8HbWCReIhpddVwm1bzZsvYlkpYNyMgGACE8rg4i9MvjTTpSH2W1iS8A_KE2-JvVp1oM3jj8mIImpXXEh8YcEo2kSVddelRa0hTg9zBPSnLDC1jevNvB6gw7kUlnz-BTeAnkvJKFQ5deynv_5XOowypxgz444NA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeZVq-xQVrzfkUpsyeMz5iIvHCWR11rcGJXuYL1USG3mcs3YSEc1rSqXitC4J_7xgIEJdbMhCQg1DyySmycjZmIURAvlQs1lFHMzEsnB5t6HJdKyyORPFq_6Wu7GSkzFc1CU8cHyoMnj9DFHymYVXalmDcTJI9JHHTusAGt4sFXaIZUxa_xAsL_qpGBMKxpvUAiLd6ASEiP-BIWtBuDAIhbPP7wbzdpn4_8ajjVWVE=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQclgLUlQkg8NUlenlJCJ-kvDxLTXcABBhN_6KPt0KSZ_l99NBC6jrOs_GutasUj15qV3vWueuYCVWMR2NGMhmiBAvq3iRrlBybeXYuRjZqO9JpKuVp7ahffUpTi9qKpuFJ0av0uTIcpOJV2NS6jUVedkEK4Yn4DnOPXxuYQY7hkhQqU4cDLmOckFjPGwTcfhLwtuQIMOIqUwPLDWd0JWTX5wnw3-CEYgaQNFKPhXSE=w1280

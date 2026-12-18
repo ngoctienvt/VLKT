@@ -1,0 +1,57 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+
+namespace VLKT.Core;
+
+/// <summary>Phiên bản giao thức chiến đấu co-op. Tăng khi đổi định dạng sự kiện; host từ chối client lệch bản.</summary>
+public static class NetProtocol
+{
+    public const int Version = 4;
+}
+
+public readonly record struct ScatterPoint(double X, double Z);
+public sealed class CastGeometry
+{
+    public List<ScatterPoint>? MissileOrigins { get; set; }
+    public List<ScatterPoint>? Scatter { get; set; }
+    public List<double>? Angles { get; set; }
+}
+
+public sealed record CastEventDto(int CastId, string CasterId, string SkillId, int Level,
+    double Ox, double Oz, double Dx, double Dz, double Tx, double Tz, string TargetId,
+    bool Dashed, double DashEx, double DashEz, double DashSeconds = 0, double DashJumpHeight = 0, CastGeometry? Geometry = null);
+
+public sealed record HitDto(string VictimId, double Damage, bool IsCrit, bool IsDodged, bool Killed, double Vx, double Vz);
+
+public sealed record HitEventDto(int CastId, int StrikeIndex, string CasterId, string SkillId, int EffectIndex,
+    int Wave, double X, double Z, List<HitDto> Hits);
+
+public sealed record ChannelEventDto(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null);
+
+public sealed record BuffEventDto(string EntityId, string BuffId, double Duration, bool Applied);
+public sealed record TrapEventDto(string Phase, string TrapId, string OwnerId, string SkillId, double X, double Z, double Radius, double Lifetime);
+public sealed record SummonEventDto(string Phase, string EntityId, string OwnerId, string SkillId, string UnitId, double X, double Z, double Lifetime);
+
+/// <summary>Tuần tự hoá sự kiện chiến đấu thành JSON để gửi qua RPC và để test round-trip.</summary>
+public static class CombatNetEvents
+{
+    public const string Cast = "cast", Hit = "hit", Buff = "buff", Trap = "trap", Summon = "summon", Channel = "channel";
+
+    public static CastEventDto ToDto(SkillCastResult r) => new(r.CastId, r.CasterId, r.SkillId, r.Level,
+        r.OriginX, r.OriginZ, r.DirX, r.DirZ, r.TargetX, r.TargetZ, r.TargetId, r.Dashed, r.DashEndX, r.DashEndZ,
+        r.DashSeconds, r.DashJumpHeight, r.Geometry);
+
+    public static HitEventDto ToDto(StrikeRecord s, System.Func<string, CombatEntity?> find) => new(
+        s.CastId, s.StrikeIndex, s.CasterId, s.SkillId, s.EffectIndex, s.Wave, s.X, s.Z,
+        s.Hits.Select(h => { var v = find(h.VictimId); return new HitDto(h.VictimId, h.Damage, h.IsCrit, h.IsDodged, h.Killed, v?.X ?? s.X, v?.Z ?? s.Z); }).ToList());
+
+    public static ChannelEventDto ToDto(ChannelRecord c) => new(c.CastId, c.CasterId, c.SkillId, c.Phase, c.Seconds, c.GateSeconds, c.Geometry);
+
+    public static BuffEventDto ToDto(BuffRecord b) => new(b.EntityId, b.BuffId, b.Duration, b.Applied);
+    public static TrapEventDto ToDto(TrapRecord t, string phase) => new(phase, t.TrapId, t.OwnerId, t.SkillId, t.X, t.Z, t.Radius, t.Lifetime);
+    public static SummonEventDto ToDto(SummonRecord s, string phase) => new(phase, s.EntityId, s.OwnerId, s.SkillId, s.UnitId, s.X, s.Z, s.Lifetime);
+
+    public static string Serialize<T>(T dto) => JsonSerializer.Serialize(dto);
+    public static T? Deserialize<T>(string json) => JsonSerializer.Deserialize<T>(json);
+}

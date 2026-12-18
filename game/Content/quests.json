@@ -1,0 +1,64 @@
+[
+  {
+    "id": "q_tan_thu_1",
+    "title": "Sơ Nhập Giang Hồ",
+    "giverNpcId": "npc_su_gia_tan_thu",
+    "description": "Tiêu diệt 5 Thỏ Xám tại Ngoại Ô Biện Kinh.",
+    "reqLevel": 1,
+    "objectives": [
+      {
+        "kind": "kill",
+        "targetId": "n00I",
+        "requiredCount": 5
+      }
+    ],
+    "rewardExp": 600,
+    "rewardSilver": 300,
+    "rewardSuMonPoints": 100,
+    "rewardItems": [
+      "wpn_tan_thu",
+      "pot_hp_1"
+    ]
+  },
+  {
+    "id": "q_tan_thu_2",
+    "title": "Diệt Trừ Lưu Manh",
+    "giverNpcId": "npc_su_gia_tan_thu",
+    "description": "Tiêu diệt 5 Lưu Manh tại Ngoại Ô Biện Kinh.",
+    "reqLevel": 5,
+    "objectives": [
+      {
+        "kind": "kill",
+        "targetId": "n00J",
+        "requiredCount": 5
+      }
+    ],
+    "rewardExp": 1500,
+    "rewardSilver": 600,
+    "rewardSuMonPoints": 250,
+    "rewardItems": [
+      "arm_tan_thu",
+      "gem_hong_1"
+    ]
+  },
+  {
+    "id": "q_hiep_khach_hanh",
+    "title": "Hiệp Khách Hành (F7)",
+    "giverNpcId": "npc_su_gia_tan_thu",
+    "description": "Tiêu diệt Boss Diêu Lập Thành (Ngoại Ô Biện Kinh) để nhận Linh Phách Đơn.",
+    "reqLevel": 10,
+    "objectives": [
+      {
+        "kind": "kill",
+        "targetId": "n03B",
+        "requiredCount": 1
+      }
+    ],
+    "rewardExp": 5000,
+    "rewardSilver": 1500,
+    "rewardSuMonPoints": 500,
+    "rewardItems": [
+      "mat_linh_phach"
+    ]
+  }
+]

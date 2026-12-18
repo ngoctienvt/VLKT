@@ -1,0 +1,654 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Godot;
+using VLKT.Core;
+using VLKT.Net;
+
+namespace VLKT.UI;
+
+/// <summary>
+/// Giao diện đối thoại & cửa hàng NPC chuẩn bản gốc Võ Lâm Kỳ Truyền 2.396:
+/// - Chế độ Menu (SHOP_TYPE_1): 1..6 lựa chọn dạng "- Tên chức năng:\nMô tả" (vàng/trắng).
+/// - Chế độ Lưới 5×4 = 20 ô (SHOP_TYPE_2 hoặc khi chọn mục từ Menu): icon vật phẩm + tooltip đầy đủ
+///   (yêu cầu vàng/tích lũy/nguyên liệu/trang bị cũ, chỉ số, thuộc tính bộ) + thanh chân Tích lũy / Vàng / Bạc.
+/// - Chế độ Bán Trang Bị (Chủ Tiệm Tạp Hóa), Cường Hóa & Hạ Cấp (Thợ Rèn), Nhiệm Vụ (option 1).
+/// </summary>
+public partial class NpcDialogWindow : GameWindow
+{
+    private enum ViewMode { Menu, ShopGrid, Sell, Enhance, Quest }
+
+    private readonly MainController _main;
+    private string _npcId = "";
+    private string? _rawUnitId;
+    private string? _displayNameOverride;
+    private NpcDefinition? _npc;
+    private NpcUnitBindingDef? _binding;
+
+    private ViewMode _mode = ViewMode.Menu;
+    private string _gridTitle = "";
+    private List<int> _activeSlots = new();
+    private string _activePointLabel = "";
+    private string _activePointKey = "";
+    private string _selectedEnhanceInstanceId = "";
+
+    private VBoxContainer _content = null!;
+
+    public NpcDialogWindow(MainController main)
+    {
+        _main = main;
+        WindowId = "npc";
+        WindowTitle = "Hội thoại";
+        HelpText = "Bấm vào lựa chọn để mở cửa hàng, nâng cấp, bán đồ hoặc vào phụ bản. Trong cửa hàng 5×4: rê chuột xem chi tiết, bấm trái mua/chế tạo, giữ Shift + bấm để mua x10.";
+        SetContentSize(new Vector2(390, 380));
+    }
+
+    public void SetNpc(string npcId, string? displayNameOverride = null, string? rawUnitId = null)
+    {
+        _npcId = npcId;
+        _rawUnitId = string.IsNullOrWhiteSpace(rawUnitId) ? null : rawUnitId;
+        _displayNameOverride = string.IsNullOrWhiteSpace(displayNameOverride) ? null : displayNameOverride;
+        _npc = _main.Content.Npcs.GetValueOrDefault(npcId)
+            ?? _main.Content.Npcs.GetValueOrDefault("npc_giang_ho");
+
+        _binding = _main.Content.NpcCatalog.FindNpc(_rawUnitId, _displayNameOverride ?? _npc?.Name);
+
+        // Xác định chế độ mở đầu đúng bản gốc: SHOP_TYPE_2 mở thẳng lưới 5x4, SHOP_TYPE_1 mở Menu 1..6 dòng
+        if (_binding != null && _binding.ShopType == 2 && _binding.DirectShopSlots.Any(x => x > 0))
+        {
+            _mode = ViewMode.ShopGrid;
+            _gridTitle = _displayNameOverride ?? _binding.Name;
+            _activeSlots = _binding.DirectShopSlots;
+            _activePointLabel = _binding.PointLabel;
+            _activePointKey = _binding.PointKey;
+        }
+        else
+        {
+            _mode = ViewMode.Menu;
+            _gridTitle = "";
+            _activeSlots = new List<int>();
+            _activePointLabel = "";
+            _activePointKey = "";
+        }
+        Refresh();
+    }
+
+    protected override void Build()
+    {
+        _content = new VBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        _content.AddThemeConstantOverride("separation", 8);
+        Body.AddChild(_content);
+    }
+
+    private void ScheduleRefresh() => CallDeferred(nameof(Refresh));
+
+    public override void Refresh()
+    {
+        var s = _main.Net.LocalSession;
+        if (s == null || _content == null) return;
+
+        foreach (var c in _content.GetChildren()) { _content.RemoveChild(c); c.QueueFree(); }
+
+        string baseName = _displayNameOverride ?? _binding?.Name ?? _npc?.Name ?? "NPC";
+        WindowTitle = string.IsNullOrEmpty(_gridTitle) || _mode == ViewMode.Menu ? baseName : _gridTitle;
+
+        switch (_mode)
+        {
+            case ViewMode.Menu:
+                BuildMenuView(s);
+                break;
+            case ViewMode.ShopGrid:
+                BuildShopGridView(s);
+                break;
+            case ViewMode.Sell:
+                BuildSellView(s);
+                break;
+            case ViewMode.Enhance:
+                BuildEnhanceView(s);
+                break;
+            case ViewMode.Quest:
+                BuildQuestView(s);
+                break;
+        }
+    }
+
+    // ---- 1. CHẾ ĐỘ MENU ĐỐI THOẠI (SHOP_TYPE_1 — 1..6 dòng vàng/trắng) ----
+
+    private void BuildMenuView(PlayerSession s)
+    {
+        var options = new List<(int id, string title, string desc)>();
+        if (_binding != null && _binding.MenuOptionIds.Count > 0)
+        {
+            foreach (int optId in _binding.MenuOptionIds)
+            {
+                var def = _main.Content.NpcCatalog.GetMenuOption(optId);
+                if (def != null) options.Add((def.Id, def.Title, def.Description));
+            }
+        }
+
+        // Fallback cho các NPC không có trong bảng VeJ gốc
+        if (options.Count == 0 && _npc != null)
+        {
+            if (_npc.QuestIds.Count > 0) options.Add((1, "Nhiệm Vụ", "Đối thoại và nhận/trả nhiệm vụ với NPC"));
+            if (_npc.ShopItemIds.Count > 0) options.Add((9, "Cửa Hàng", "Mua các vật phẩm do NPC cung cấp"));
+            if (_npc.CanHealFull) options.Add((-100, "Trị Thương", "Hồi đầy Sinh Lực và Nội Lực (Miễn phí)"));
+            if (_npc.CanSaveGame) options.Add((148, "Bảo Lưu Trò Chơi", "Lưu tiến trình nhân vật hiện tại"));
+            if (!string.IsNullOrEmpty(_npc.DungeonId))
+            {
+                string dgName = UiTextFormatter.Dungeon(_main.Content, _npc.DungeonId);
+                options.Add((-200, dgName, $"Khiêu chiến phụ bản {dgName}"));
+            }
+            if (!string.IsNullOrEmpty(_npc.TeleportZoneId) || _npc.TeleportZones.Count > 0)
+                options.Add((-300, "Di Chuyển", "Dịch chuyển tới các thành thị và khu vực luyện công"));
+        }
+
+        // Tự động co giãn chiều cao theo số lựa chọn (giống FrameUI_NPCMenu1/2/3 bản gốc)
+        int targetH = options.Count <= 2 ? 210 : (options.Count <= 4 ? 320 : 420);
+        SetContentSize(new Vector2(400, targetH));
+
+        var list = new VBoxContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        list.AddThemeConstantOverride("separation", 6);
+        _content.AddChild(list);
+
+        foreach (var (optId, title, desc) in options)
+        {
+            var btn = CreateMenuOptionButton(title, desc);
+            int capturedId = optId;
+            string capturedTitle = title;
+            btn.Pressed += () => HandleMenuOption(capturedId, capturedTitle, s);
+            list.AddChild(btn);
+        }
+
+        // Nếu là Chủ Dược Điếm có hồi máu nhanh, thêm 1 dòng tiện ích
+        if (_npc?.CanHealFull == true && !options.Any(o => o.id == -100))
+        {
+            var healBtn = CreateMenuOptionButton("Trị Thương", "Hồi phục đầy đủ Sinh Lực và Nội Lực miễn phí");
+            healBtn.Pressed += () => _main.Net.DoUiAction("heal");
+            list.AddChild(healBtn);
+        }
+    }
+
+    private static Button CreateMenuOptionButton(string title, string desc)
+    {
+        var btn = new Button
+        {
+            FocusMode = Control.FocusModeEnum.None,
+            Alignment = HorizontalAlignment.Left,
+            CustomMinimumSize = new Vector2(360, string.IsNullOrWhiteSpace(desc) ? 38 : 54),
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+        };
+        var normal = new StyleBoxFlat
+        {
+            BgColor = new Color(0.05f, 0.14f, 0.16f, 0.55f),
+            BorderColor = new Color(0.24f, 0.45f, 0.46f, 0.5f),
+            BorderWidthBottom = 1, BorderWidthTop = 1, BorderWidthLeft = 1, BorderWidthRight = 1,
+            CornerRadiusBottomLeft = 3, CornerRadiusBottomRight = 3, CornerRadiusTopLeft = 3, CornerRadiusTopRight = 3,
+            ContentMarginLeft = 10, ContentMarginRight = 10, ContentMarginTop = 6, ContentMarginBottom = 6
+        };
+        var hover = (StyleBoxFlat)normal.Duplicate();
+        hover.BgColor = new Color(0.11f, 0.28f, 0.30f, 0.85f);
+        hover.BorderColor = new Color(0.85f, 0.72f, 0.32f, 0.9f);
+        btn.AddThemeStyleboxOverride("normal", normal);
+        btn.AddThemeStyleboxOverride("hover", hover);
+        btn.AddThemeStyleboxOverride("pressed", hover);
+
+        var rtb = new RichTextLabel
+        {
+            BbcodeEnabled = true,
+            FitContent = true,
+            ScrollActive = false,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            AnchorRight = 1,
+            AnchorBottom = 1,
+            OffsetLeft = 10,
+            OffsetRight = -10,
+            OffsetTop = 5,
+            OffsetBottom = -5,
+        };
+        rtb.AddThemeFontSizeOverride("normal_font_size", 14);
+        string text = string.IsNullOrWhiteSpace(desc)
+            ? $"[color=#ffd24a]- {title}:[/color]"
+            : $"[color=#ffd24a]- {title}:[/color]\n[color=#e8efe9]{desc}[/color]";
+        rtb.Text = text;
+        btn.AddChild(rtb);
+        return btn;
+    }
+
+    private void HandleMenuOption(int optId, string title, PlayerSession s)
+    {
+        // 1. Kiểm tra nếu option mở lưới 5×4 (theo đúng bJoo trong war3map.readable.j)
+        var grid = _main.Content.NpcCatalog.GetOptionGrid(optId, _binding?.UnitId ?? _rawUnitId);
+        if (grid != null && grid.Slots.Any(x => x > 0))
+        {
+            _mode = ViewMode.ShopGrid;
+            _gridTitle = title;
+            _activeSlots = grid.Slots;
+            _activePointLabel = grid.PointLabel;
+            _activePointKey = grid.PointKey;
+            ScheduleRefresh();
+            return;
+        }
+
+        // 2. Các option chức năng đặc biệt đúng bản gốc
+        switch (optId)
+        {
+            case 1: // Nhiệm Vụ
+                _mode = ViewMode.Quest;
+                _gridTitle = $"{WindowTitle} — Nhiệm Vụ";
+                ScheduleRefresh();
+                break;
+            case 10: // Mở Thủ Khố
+                _main.Ui.Windows.Open("inventory");
+                Manager?.Close(WindowId);
+                break;
+            case 12: // Bán Trang Bị (Chủ Tiệm Tạp Hóa)
+                _mode = ViewMode.Sell;
+                _gridTitle = "Bán Trang Bị";
+                ScheduleRefresh();
+                break;
+            case 13: // Cường Hóa và Hạ Cấp (Thợ Rèn)
+                _mode = ViewMode.Enhance;
+                _gridTitle = "Cường Hóa và Hạ Cấp";
+                ScheduleRefresh();
+                break;
+            case 14: // Ghép 5 Mảnh Thiên Thạch -> Thiên Thạch (1 vàng)
+                _main.Net.DoUiAction("combine_stone", "", "", 1);
+                ScheduleRefresh();
+                break;
+            case 15: // Ghép 5 Thiên Thạch -> Thiên Thạch Tinh Thạch (4 vàng)
+                _main.Net.DoUiAction("combine_stone", "", "", 2);
+                ScheduleRefresh();
+                break;
+            case 115: // Khảm Đá Quý
+                _main.Ui.Windows.Open("socket");
+                Manager?.Close(WindowId);
+                break;
+            case 32: // Đối Thoại (Sứ Giả Tàng Kiếm bên trong phó bản)
+            case 42: // Bắt Đầu Vượt Ải (Tử Quang Các Sứ Giả)
+            case 130: // Khiêu Chiến Yêu Tháp
+                _main.Net.DoUiAction("dungeon_next_stage");
+                Manager?.Close(WindowId);
+                break;
+            case 33: // Rời Khỏi Tàng Kiếm Sơn Trang
+            case 131: // Rời Yêu Tháp
+                _main.Net.DoUiAction("leave_dungeon");
+                Manager?.Close(WindowId);
+                break;
+            case 43: // Nhận Đồng Hành
+            case 44: // Tiến Cấp Đồng Hành
+            case 48: // Thu Hồi Đồng Hành
+                _main.Net.DoUiAction("companion");
+                Manager?.Close(WindowId);
+                break;
+            case 46: // Tẩy Điểm Kỹ Năng (Võ Sư)
+                ConfirmDialog.Ask("Tẩy toàn bộ điểm kỹ năng đã nâng?", () => _main.Net.DoUiAction("reset_skills"), "Tẩy điểm");
+                break;
+            case 138: // Tẩy Điểm Kinh Mạch (Võ Sư)
+                ConfirmDialog.Ask("Tẩy toàn bộ điểm Kinh Mạch đã đả thông?", () => _main.Net.DoUiAction("kinhmach_reset"), "Tẩy điểm");
+                break;
+            case 140: // Tẩy Tiềm Năng (Võ Sư)
+                ConfirmDialog.Ask("Tẩy toàn bộ điểm Tiềm Năng đã phân bổ?", () => _main.Net.DoUiAction("reset_potentials"), "Tẩy điểm");
+                break;
+            case 51: // Mật Thất Sư Môn
+                _main.Net.DoUiAction("dungeon", "mat_that_su_mon", "normal");
+                Manager?.Close(WindowId);
+                break;
+            case 72: // Khiêu Chiến Nhất Phẩm Đường
+                _main.Net.DoUiAction("dungeon", "nhat_pham_duong", "normal");
+                Manager?.Close(WindowId);
+                break;
+            case 73: // Yến Tiệc Long Môn
+                _main.Net.DoUiAction("dungeon", "yen_tiec_long_mon", "normal");
+                Manager?.Close(WindowId);
+                break;
+            case 129: // Vào Yêu Tháp
+                _main.Net.DoUiAction("dungeon", "cuu_tang_yeu_thap", "normal");
+                Manager?.Close(WindowId);
+                break;
+            case 145: // Thánh Chiến Quang Minh Đỉnh
+                _main.Net.DoUiAction("dungeon", "quang_minh_dinh", "normal");
+                Manager?.Close(WindowId);
+                break;
+            case 148: // Lưu Điểm Hồi Sinh
+                _main.Net.DoUiAction("save");
+                break;
+            case -100: // Fallback Trị Thương
+                _main.Net.DoUiAction("heal");
+                break;
+            case -200: // Fallback Dungeon
+                if (!string.IsNullOrEmpty(_npc?.DungeonId))
+                {
+                    _main.Net.DoUiAction("dungeon", _npc.DungeonId, "normal");
+                    Manager?.Close(WindowId);
+                }
+                break;
+            case -300: // Fallback Teleport
+                _main.Ui.Windows.Open("map");
+                Manager?.Close(WindowId);
+                break;
+            default:
+                _main.Net.DoUiAction("direct_upgrade", "", "", optId);
+                ScheduleRefresh();
+                break;
+        }
+    }
+
+    // ---- 2. CHẾ ĐỘ LƯỚI CỬA HÀNG 5×4 (20 Ô — Ảnh 1, 3, 4) ----
+
+    private void BuildShopGridView(PlayerSession s)
+    {
+        SetContentSize(new Vector2(395, 375));
+
+        var gridPanel = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
+        var grid = new GridContainer { Columns = 5 };
+        grid.AddThemeConstantOverride("h_separation", 6);
+        grid.AddThemeConstantOverride("v_separation", 6);
+        gridPanel.AddChild(grid);
+        _content.AddChild(gridPanel);
+
+        for (int i = 0; i < 20; i++)
+        {
+            var slotControl = new ItemSlot(56);
+            int sid = i < _activeSlots.Count ? _activeSlots[i] : 0;
+            var shopSlot = sid > 0 ? _main.Content.NpcCatalog.GetShopSlot(sid) : null;
+            if (shopSlot != null)
+            {
+                var icon = string.IsNullOrEmpty(shopSlot.IconPath) ? null : UiAssets.Load(shopSlot.IconPath);
+                slotControl.SetContent(icon, shopSlot.Title[..1], UiColors.ForRarity(shopSlot.Rarity));
+                var captured = shopSlot;
+                slotControl.TooltipProvider = () => BuildShopSlotTooltip(captured, s);
+                slotControl.LeftClicked = () => ClickShopSlot(captured, 1);
+                slotControl.RightClicked = () => ClickShopSlot(captured, 1);
+                slotControl.ShiftLeftClicked = () => ClickShopSlot(captured, 10);
+            }
+            else
+            {
+                slotControl.SetEmpty();
+            }
+            grid.AddChild(slotControl);
+        }
+
+        // Thanh chân cửa sổ chuẩn bản gốc: Tích lũy / Điểm phụ (trái) + Vàng + Bạc (phải)
+        var foot = new HBoxContainer();
+        foot.AddThemeConstantOverride("separation", 12);
+        if (!string.IsNullOrEmpty(_activePointLabel) && !string.IsNullOrEmpty(_activePointKey))
+        {
+            int pts = s.Progression.GetPoint(_activePointKey);
+            var ptLbl = ScreenKit.Text($"{_activePointLabel}: {UiTextFormatter.Number(pts)}", VlktTheme.FontSmall, new Color(0.92f, 0.95f, 0.92f), true);
+            ptLbl.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            foot.AddChild(ptLbl);
+        }
+        else
+        {
+            var spacer = new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+            foot.AddChild(spacer);
+        }
+
+        foot.AddChild(ScreenKit.Text($"Vàng: {UiTextFormatter.Number(s.Inventory.Gold)}", VlktTheme.FontSmall, new Color(1f, 0.84f, 0.25f), true));
+        foot.AddChild(ScreenKit.Text($"Bạc: {UiTextFormatter.Number(s.Inventory.Silver)}", VlktTheme.FontSmall, new Color(0.86f, 0.90f, 0.94f), true));
+        _content.AddChild(foot);
+
+        // Thanh nút điều hướng nhỏ ở đáy (Quay lại menu nếu mở từ SHOP_TYPE_1, Trị thương nếu là Dược Điếm)
+        var nav = new HBoxContainer();
+        nav.AddThemeConstantOverride("separation", 8);
+        if (_binding != null && _binding.ShopType == 1 && _binding.MenuOptionIds.Count > 0)
+        {
+            nav.AddChild(ScreenKit.Small("← Quay lại", () => { _mode = ViewMode.Menu; _gridTitle = ""; ScheduleRefresh(); }, 105));
+        }
+        if (_npc?.CanHealFull == true)
+        {
+            var hBtn = ScreenKit.Small("Trị thương", () => _main.Net.DoUiAction("heal"), 105);
+            nav.AddChild(hBtn);
+        }
+        if (nav.GetChildCount() > 0) _content.AddChild(nav);
+    }
+
+    private void ClickShopSlot(NpcShopSlotDef slot, int qty)
+    {
+        bool isSpecialDirectSlot = slot.Id is 395 or 396 or 397 or 398
+            or 90 or 91 or 92 or 93 or 94 or 95 or 105 or 106 or 638 or 639 or 737 or 738
+            or 51 or 52 or 53 or 54 or 55 or 56 or 419 or 420 or 640 or 641 or 739 or 740
+            or (>= 115 and <= 125) or 538 or 539
+            or 30 or 31 or 32 or 36 or 37 or 38
+            or (>= 76 and <= 82) or 107;
+        if (slot.KimXa != null || (!isSpecialDirectSlot && slot.ActionKind == "craft_upgrade" && (slot.PriceGold >= 20 || !string.IsNullOrEmpty(slot.ReqEquipmentName))))
+        {
+            ConfirmDialog.Ask($"Xác nhận chế tạo / nâng cấp {slot.Title}?", () =>
+            {
+                _main.Net.DoUiAction("shop_slot", slot.Id.ToString(), "", 1);
+                ScheduleRefresh();
+            }, "Đồng ý");
+            return;
+        }
+        _main.Net.DoUiAction("shop_slot", slot.Id.ToString(), "", qty);
+        if (slot.ActionKind is "teleport" or "dungeon_challenge" or "dungeon_enter" or "dungeon_reduce")
+            Manager?.Close(WindowId);
+        else
+            ScheduleRefresh();
+    }
+
+    private string BuildShopSlotTooltip(NpcShopSlotDef slot, PlayerSession s)
+    {
+        var sb = new StringBuilder();
+        string titleCol = UiColors.Hex(UiColors.ForRarity(slot.Rarity));
+        sb.Append($"[b][color=#{titleCol}]{slot.Title}[/color][/b]\n\n");
+        if (slot.KimXa is { } rule)
+        {
+            var piece = s.Progression.KimXa[rule.Part];
+            sb.AppendLine($"{piece.Label} · Cấp {piece.Tier}/9 · +{piece.Enhance}/15");
+            if (rule.Quote(s.Progression) is not { } cost) return sb + "Chưa đủ cấp hoặc đã đạt giới hạn.";
+            sb.AppendLine($"Vàng: {s.Inventory.Gold:N0}/{cost.Gold:N0}");
+            foreach (var (id, count) in cost.Materials)
+                sb.AppendLine($"{_main.Content.Items[id].Name}: {s.Inventory.Bag.Where(x => x.ItemId == id).Sum(x => x.Quantity)}/{count}");
+            return sb.ToString();
+        }
+        if (!string.IsNullOrWhiteSpace(slot.TooltipBbcode))
+            sb.Append(slot.TooltipBbcode);
+
+        // Hiển thị nhanh tình trạng đáp ứng điều kiện của nhân vật
+        var checks = new List<string>();
+        if (slot.PriceGold > 0)
+        {
+            bool ok = s.Inventory.Gold >= slot.PriceGold;
+            checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Vàng: {s.Inventory.Gold:N0}/{slot.PriceGold:N0}[/color]");
+        }
+        if (slot.PriceSilver > 0)
+        {
+            bool ok = s.Inventory.Silver >= slot.PriceSilver;
+            checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Bạc: {s.Inventory.Silver:N0}/{slot.PriceSilver:N0}[/color]");
+        }
+        if (slot.PointCost > 0 && !string.IsNullOrEmpty(slot.PointType))
+        {
+            int cur = s.Progression.GetPoint(slot.PointType);
+            bool ok = cur >= slot.PointCost;
+            checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]{NpcShopLogic.PointDisplayName(slot.PointType)}: {cur:N0}/{slot.PointCost:N0}[/color]");
+        }
+        if (slot.RequiredBranch.Length > 0)
+        {
+            bool branchOk = s.Entity.SectId == slot.RequiredSect && s.Entity.Branch == slot.RequiredBranch;
+            checks.Add($"[color=#{UiColors.Hex(branchOk ? UiColors.Good : UiColors.Error)}]{slot.BranchLabel}[/color]");
+        }
+        foreach (var mat in slot.ReqMaterials)
+        {
+            int have = mat.ResourceKey.Length > 0 ? NpcShopLogic.ResourceCount(s.Progression, mat.ResourceKey) : NpcShopLogic.CountMatchingMaterial(s.Inventory, mat, _main.Content.Items);
+            if (slot.UsesThaiHuRings)
+                have = (int)Math.Min(int.MaxValue,(long)have + NpcShopLogic.ResourceCount(s.Progression,"bat-quai:"+mat.ItemId));
+            bool ok = have >= mat.Qty;
+            checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]{mat.Name}: {have}/{mat.Qty}[/color]");
+        }
+        if (!string.IsNullOrWhiteSpace(slot.ReqEquipmentName))
+        {
+            bool ok = NpcShopLogic.FindPrerequisite(s.Inventory, slot, _main.Content.Items) != null;
+            checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Trang bị {slot.ReqEquipmentName}: {(ok ? "Đã có" : "Chưa có trong túi")}[/color]");
+        }
+        if (checks.Count > 0)
+        {
+            sb.Append("\n\n[color=#9fb5b0]Hiện có:[/color]\n").Append(string.Join("\n", checks));
+        }
+        sb.Append("\n[color=#9fb5b0]Bấm chuột: thực hiện · Shift+Bấm: mua x10[/color]");
+        return sb.ToString();
+    }
+
+    // ---- 3. CHẾ ĐỘ BÁN TRANG BỊ (Chủ Tiệm Tạp Hóa — Option 12) ----
+
+    private void BuildSellView(PlayerSession s)
+    {
+        SetContentSize(new Vector2(420, 420));
+        _content.AddChild(ScreenKit.Text("Chọn vật phẩm trong hành trang để bán nhận Bạc:", VlktTheme.FontSmall, UiColors.TextDim, false));
+
+        var sc = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        var grid = new GridContainer { Columns = 6 };
+        grid.AddThemeConstantOverride("h_separation", 6);
+        grid.AddThemeConstantOverride("v_separation", 6);
+        sc.AddChild(grid);
+        _content.AddChild(sc);
+
+        var sellable = s.Inventory.Bag.Where(i => _main.Content.Items.GetValueOrDefault(i.ItemId)?.SellPriceSilver > 0).ToList();
+        if (sellable.Count == 0)
+        {
+            _content.AddChild(ScreenKit.Text("Không có trang bị/vật phẩm nào có thể bán.", VlktTheme.FontSmall, UiColors.TextDim, false));
+        }
+        else
+        {
+            foreach (var inst in sellable)
+            {
+                var def = _main.Content.Items[inst.ItemId];
+                var slot = new ItemSlot(56);
+                var icon = string.IsNullOrEmpty(def.IconPath) ? null : UiAssets.Load(def.IconPath);
+                slot.SetContent(icon, def.Name[..1], UiColors.ForRarity(def.Rarity), inst.Quantity, inst.EnhanceLevel);
+                slot.TooltipProvider = () => ItemTooltip.Build(inst, s, _main.Content) + $"\n[color=#ffd24a]Bấm để bán (+{UiTextFormatter.Number(def.SellPriceSilver)} bạc)[/color]";
+                string id = inst.InstanceId;
+                int qty = inst.Quantity;
+                slot.LeftClicked = () => ConfirmDialog.Ask($"Bán {def.Name}{(qty > 1 ? $" x{qty}" : "")} lấy {UiTextFormatter.Number((long)def.SellPriceSilver * qty)} bạc?", () =>
+                {
+                    _main.Net.DoUiAction("sell", id, "", qty);
+                    ScheduleRefresh();
+                }, "Bán");
+                grid.AddChild(slot);
+            }
+        }
+
+        var foot = new HBoxContainer();
+        foot.AddChild(ScreenKit.Small("← Quay lại", () => { _mode = ViewMode.Menu; _gridTitle = ""; ScheduleRefresh(); }, 105));
+        var money = ScreenKit.Text($"Vàng: {UiTextFormatter.Number(s.Inventory.Gold)}   Bạc: {UiTextFormatter.Number(s.Inventory.Silver)}", VlktTheme.FontSmall, new Color(1f, 0.84f, 0.25f), true, HorizontalAlignment.Right);
+        money.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        foot.AddChild(money);
+        _content.AddChild(foot);
+    }
+
+    // ---- 4. CHẾ ĐỘ CƯỜNG HÓA & HẠ CẤP (Thợ Rèn Mãnh Nham / Lưu — Option 13) ----
+
+    private void BuildEnhanceView(PlayerSession s)
+    {
+        SetContentSize(new Vector2(460, 440));
+        var equips = s.Inventory.Equipped.Values.Concat(s.Inventory.Bag)
+            .Where(i => _main.Content.Items.GetValueOrDefault(i.ItemId)?.Slot != EquipSlot.None)
+            .ToList();
+
+        if (equips.Count > 0 && !equips.Any(e => e.InstanceId == _selectedEnhanceInstanceId))
+            _selectedEnhanceInstanceId = equips[0].InstanceId;
+
+        _content.AddChild(ScreenKit.Text("Chọn trang bị (đang mặc hoặc trong túi) để Cường Hóa / Hạ Cấp:", VlktTheme.FontSmall, UiColors.TextDim, false));
+
+        var sc = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, CustomMinimumSize = new Vector2(0, 150) };
+        var grid = new GridContainer { Columns = 7 };
+        grid.AddThemeConstantOverride("h_separation", 6);
+        grid.AddThemeConstantOverride("v_separation", 6);
+        sc.AddChild(grid);
+        _content.AddChild(sc);
+
+        foreach (var inst in equips)
+        {
+            var def = _main.Content.Items[inst.ItemId];
+            var slot = new ItemSlot(52);
+            var icon = string.IsNullOrEmpty(def.IconPath) ? null : UiAssets.Load(def.IconPath);
+            bool sel = inst.InstanceId == _selectedEnhanceInstanceId;
+            slot.SetContent(icon, def.Name[..1], sel ? new Color(1f, 0.85f, 0.2f) : UiColors.ForRarity(def.Rarity), 1, inst.EnhanceLevel);
+            slot.TooltipProvider = () => ItemTooltip.Build(inst, s, _main.Content);
+            string id = inst.InstanceId;
+            slot.LeftClicked = () => { _selectedEnhanceInstanceId = id; ScheduleRefresh(); };
+            grid.AddChild(slot);
+        }
+
+        var selected = equips.FirstOrDefault(e => e.InstanceId == _selectedEnhanceInstanceId);
+        if (selected != null && _main.Content.Items.TryGetValue(selected.ItemId, out var selDef))
+        {
+            var (goldCost, stoneId, stoneName, stoneQty) = EquipmentEnhanceLogic.GetEnhanceCost(selected.EnhanceLevel);
+            int haveStone = s.Inventory.Bag.Where(i => i.ItemId == stoneId).Sum(i => i.Quantity);
+            var card = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
+            var cv = new VBoxContainer();
+            cv.AddThemeConstantOverride("separation", 4);
+            cv.AddChild(ScreenKit.Text($"{selDef.Name} (+{selected.EnhanceLevel})", VlktTheme.FontBody, UiColors.ForRarity(selDef.Rarity), true));
+            cv.AddChild(ScreenKit.Text($"Yêu cầu lên +{selected.EnhanceLevel + 1}: {goldCost} Vàng (có {s.Inventory.Gold}) + {stoneQty} {stoneName} (có {haveStone})", VlktTheme.FontSmall, UiColors.Text, false));
+            var btnRow = new HBoxContainer();
+            btnRow.AddThemeConstantOverride("separation", 8);
+            var enhBtn = ScreenKit.Big("Cường Hóa", () => { _main.Net.DoUiAction("enhance_stone", selected.InstanceId); ScheduleRefresh(); }, 140, true);
+            enhBtn.Disabled = selected.EnhanceLevel >= 15;
+            var downBtn = ScreenKit.Small("Hạ Cấp (-1)", () => { _main.Net.DoUiAction("downgrade_equip", selected.InstanceId); ScheduleRefresh(); }, 110);
+            downBtn.Disabled = selected.EnhanceLevel <= 0;
+            btnRow.AddChild(enhBtn);
+            btnRow.AddChild(downBtn);
+            cv.AddChild(btnRow);
+            card.AddChild(cv);
+            _content.AddChild(card);
+        }
+        else
+        {
+            _content.AddChild(ScreenKit.Text("Chưa có trang bị nào để cường hóa.", VlktTheme.FontSmall, UiColors.TextDim, false));
+        }
+
+        var foot = new HBoxContainer();
+        foot.AddThemeConstantOverride("separation", 8);
+        foot.AddChild(ScreenKit.Small("← Quay lại", () => { _mode = ViewMode.Menu; _gridTitle = ""; ScheduleRefresh(); }, 105));
+        foot.AddChild(ScreenKit.Small("Ghép Mảnh (5→1)", () => { _main.Net.DoUiAction("combine_stone", "", "", 1); ScheduleRefresh(); }, 135));
+        foot.AddChild(ScreenKit.Small("Ghép Thiên Thạch", () => { _main.Net.DoUiAction("combine_stone", "", "", 2); ScheduleRefresh(); }, 135));
+        _content.AddChild(foot);
+    }
+
+    // ---- 5. CHẾ ĐỘ NHIỆM VỤ (Option 1) ----
+
+    private void BuildQuestView(PlayerSession s)
+    {
+        SetContentSize(new Vector2(480, 420));
+        var sc = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+        var list = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        list.AddThemeConstantOverride("separation", 6);
+        sc.AddChild(list);
+        _content.AddChild(sc);
+
+        var qids = _npc?.QuestIds ?? new List<string>();
+        if (qids.Count == 0)
+        {
+            list.AddChild(ScreenKit.Text("Hiện tại ta chưa có nhiệm vụ nào giao cho hiệp khách.", VlktTheme.FontSmall, UiColors.TextDim, false));
+        }
+        else
+        {
+            foreach (var qid in qids)
+            {
+                if (!_main.Content.Quests.TryGetValue(qid, out var q)) continue;
+                var prog = s.Quests.FirstOrDefault(x => x.QuestId == qid);
+                var card = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
+                var v = new VBoxContainer();
+                v.AddChild(ScreenKit.Text(q.Title, VlktTheme.FontBody, UiColors.Accent, true));
+                var d = ScreenKit.Text(q.Description, VlktTheme.FontSmall, UiColors.Text, false);
+                d.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+                d.CustomMinimumSize = new Vector2(410, 0);
+                v.AddChild(d);
+                v.AddChild(ScreenKit.Text(QuestLogWindow.RewardText(q, _main.Content), VlktTheme.FontSmall, UiColors.Good, false));
+                bool lvOk = s.Entity.Level >= q.ReqLevel && s.Progression.ChuyenSinh >= q.ReqChuyenSinh;
+                var btn = new Button { FocusMode = Control.FocusModeEnum.None, SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd };
+                string id = qid;
+                if (prog == null) { btn.Text = "Nhận nhiệm vụ"; btn.Disabled = !lvOk; btn.Pressed += () => { _main.Net.DoUiAction("accept", id); ScheduleRefresh(); }; }
+                else if (prog.Completed && !prog.TurnedIn) { btn.Text = "Trả nhiệm vụ"; btn.Pressed += () => { _main.Net.DoUiAction("turnin", id); ScheduleRefresh(); }; }
+                else { btn.Text = prog.TurnedIn ? "Đã hoàn thành" : "Đang làm"; btn.Disabled = true; }
+                v.AddChild(btn);
+                card.AddChild(v);
+                list.AddChild(card);
+            }
+        }
+
+        _content.AddChild(ScreenKit.Small("← Quay lại", () => { _mode = ViewMode.Menu; _gridTitle = ""; ScheduleRefresh(); }, 105));
+    }
+}

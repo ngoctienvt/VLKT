@@ -1,0 +1,99 @@
+[
+  {
+    "role": "hero",
+    "name": "Demigod",
+    "sourcePath": "units\\nightelf\\HeroKeeperoftheGrove\\HeroKeeperoftheGrove",
+    "glbBytes": 765844,
+    "stats": {
+      "geosets": 14,
+      "bones": 101,
+      "animations": 12,
+      "texturesEmbedded": 3,
+      "particleEmitters2": 4,
+      "ribbonEmitters": 0
+    },
+    "sequences": [
+      "Stand - 1",
+      "Attack -1",
+      "Walk",
+      "Death",
+      "Spell",
+      "Stand -2",
+      "Stand -3",
+      "Stand Ready"
+    ],
+    "status": "OK"
+  },
+  {
+    "role": "boss",
+    "name": "Footman",
+    "sourcePath": "units\\human\\Footman\\Footman",
+    "glbBytes": 346092,
+    "stats": {
+      "geosets": 5,
+      "bones": 40,
+      "animations": 12,
+      "texturesEmbedded": 2,
+      "particleEmitters2": 0,
+      "ribbonEmitters": 0
+    },
+    "sequences": [
+      "Stand - 1",
+      "Stand - 2",
+      "Stand Victory",
+      "Stand - 4",
+      "Attack - 1",
+      "Attack - 2",
+      "Walk",
+      "Stand Defend"
+    ],
+    "status": "OK"
+  },
+  {
+    "role": "mob",
+    "name": "Ancient of Lore",
+    "sourcePath": "buildings\\nightelf\\AncientOfLore\\AncientOfLore",
+    "glbBytes": 1047808,
+    "stats": {
+      "geosets": 12,
+      "bones": 180,
+      "animations": 16,
+      "texturesEmbedded": 4,
+      "particleEmitters2": 5,
+      "ribbonEmitters": 1
+    },
+    "sequences": [
+      "stand",
+      "walk",
+      "Attack",
+      "stand - 2",
+      "Morph",
+      "stand alternate",
+      "Stand Work Alternate",
+      "Death"
+    ],
+    "status": "OK"
+  },
+  {
+    "role": "tree",
+    "name": "WESTRING_DOOD_ASWT",
+    "sourcePath": "Doodads\\Ashenvale\\Structures\\Worldtree\\Worldtree",
+    "glbBytes": 314564,
+    "stats": {
+      "geosets": 1,
+      "bones": 1,
+      "animations": 0,
+      "texturesEmbedded": 1,
+      "particleEmitters2": 0,
+      "ribbonEmitters": 0
+    },
+    "sequences": [
+      "Stand"
+    ],
+    "status": "OK"
+  },
+  {
+    "role": "effect_particle",
+    "status": "MISSING"
+  }
+]

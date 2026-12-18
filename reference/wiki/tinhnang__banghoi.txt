@@ -1,0 +1,97 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/banghoi
+
+role="main" tabindex="0">Bang Hội
+THAO TÁC BANG HỘI
+NPC thao tác Sứ Giả Bang Hội
+Giao diện Bang Hội (phím tắt H)
+Khi tham gia các hoạt động có xác suất nhận được Lệnh Bài Cống Hiến Bang, mang theo LB tới sứ giả bang hội sẽ nhận được điểm cống hiến bang
+Khi cống hiến đạt đủ sẽ tăng cấp độ bang hội, bang hội có 10 cấp độ
+Khi người chơi nhận thưởng năng động và tham gia các hoạt động, sự kiện sẽ nhận được Ngân Phiếu Bang Hội [5000 - 1 vạn - 2 vạn], mang tới NPC sứ giả bang hội sẽ làm tăng ngân quỹ của bang hội
+Ngân quỹ bang hội có thể sử dụng để mua các vật phẩm ở Cửa Hàng Bang Hội
+CỐNG HIẾN BANG và NGÂN PHIẾU BANG HỘI
+Khi tham gia các hoạt động ngẫu nhiên nhận được điểm cống hiến bang
+Khi nhận thưởng hoạt bát sẽ nhận được điểm cống hiến bang
+Cống hiến bang nhận được trực tiếp thông qua các hoạt động: Tử Quang Các và Yến Tiệc Bang Hội
+Khi hoàn thành 20 nhiệm vụ Dã Tẩu trong trận sẽ nhận được Ngân Phiếu Bang Hội ngẫu nhiên
+Khi nhận thưởng hoạt bát sẽ nhận được Ngân Phiếu Bang Hội
+Khi tham gia Sự Kiện ở các phiên bản sẽ nhận được Ngân Phiếu Bang Hội
+Nhận thưởng Chuyển Sinh sẽ nhận được Ngân Phiếu Bang Hội
+CỬA HÀNG BANG HỘI
+Thiên Mệnh Đan cấp 1: bang hội cấp 1, 1000 ngân quỹ
+Thiên Mệnh Đan cấp 2: bang hội cấp 2, 2000 ngân quỹ
+Thiên Mệnh Đan cấp 3: bang hội cấp 4, 4000 ngân quỹ
+Thiên Mệnh Đan cấp 4: bang hội cấp 6, 6000 ngân quỹ
+Thiên Mệnh Đan cấp 5: bang hội cấp 8, 8000 ngân quỹ
+Tàng Kiếm Mật Tín: bang hội cấp 5, 20000 ngân quỹ (sử dụng trong 30 phút tăng x2 điểm tích lũy Tàng Kiếm nhận được)
+Thất Thải Linh Lung: bang hội cấp 6, 200000 ngân quỹ 
+Tẩy Tâm Thạch 1: bang hội cấp 1, 10000 ngân quỹ
+Tẩy Tâm Thạch 2: bang hội cấp 1, 20000 ngân quỹ
+Đồng Hành Tẩy Tủy Đơn: bang hội cấp 3, 20000 ngân quỹ
+Đồng Hành Tẩy Tủy Đơn: bang hội cấp 3, 20000 ngân quỹ
+Đồng Hành Tẩy Tủy Đơn: bang hội cấp 3, 20000 ngân quỹ
+Đồng Hành Tẩy Tủy Đơn: bang hội cấp 3, 20000 ngân quỹ
+Điền Thất Sa Đảm Hoàn x10: bang hội cấp 7, 8000 ngân quỹ
+Thất Xảo Bổ Tâm Đơn x10: bang hội cấp 7, 8000 ngân quỹ
+Linh Chi Tục Mệnh Hoàn x10: bang hội cấp 10, 12000 ngân quỹ
+Dao Trì Đại Hoàn Đơn x10: bang hội cấp 10, 12000 ngân quỹ
+Tử Quang Mật Tín: bang hội cấp 9, 20000 ngân quỹ (sử dụng trong 30 phút tăng x2 điểm tích lũy Tử Quang Các nhận được) 
+Khi mang theo các loại Phiếu Ưu Đãi Bang Hội (10% 15% 20%) sẽ chiết khấu hoàn trả lại một lượng ngân quỹ bang đã tiêu hao (thứ tự ưu tiên sử dụng trong hành trang tính từ trái sang phải, từ trên xuống dưới)
+HUY HIỆU BANG HỘI
+Huy hiệu bang hội kích hoạt khi cấp bang hội đạt yêu cầu, gia tăng vĩnh viễn thuộc tính cho nhân vật
+Kết Nghĩa: không có huy hiệu
+Huề Thủ: không có huy hiệu 
+Kim Lan: phá địch + 5%, vô cụ + 5% 
+Tề Tâm: phá địch + 8%, vô cụ + 8%
+Đồng Hưởng: phá địch + 11%, vô cụ + 11%
+Phó Hỏa: phá địch + 14%, vô cụ + 14% 
+Quần Hùng: phá địch + 17%, vô cụ + 17%
+Hợp Mưu: phá địch + 20%, vô cụ + 20% 
+Chí Khí: phá địch + 23%, vô cụ + 23%
+Đồng Cừu: phá địch + 26%, vô cụ + 26%
+PHÚC LỢI BANG HỘI
+Phúc lợi bang hội nhận thưởng tại Sứ Giả Bang Hội khi bang hội tăng cấp (nhận thưởng 1 lần với mỗi mốc):
+Nhận khi bang hội tăng cấp độ:
+Bang hội đạt cấp 2: 20 vàng, 20 mảnh thiên thạch, 1 ngân phiếu 1 vạn lượng
+Bang hội đạt cấp 3: 30 vàng, 30 mảnh thiên thạch, 1 ngân phiếu 1 vạn lượng
+Bang hội đạt cấp 4: 40 vàng, 10 thiên thạch, 1 ngân phiếu 2 vạn lượng
+Bang hội đạt cấp 5: 50 vàng, 20 thiên thạch, 1 ngân phiếu 2 vạn lượng
+Bang hội đạt cấp 6: 60 vàng, 40 thiên thạch, 2 ngân phiếu 2 vạn lượng
+Bang hội đạt cấp 7: 70 vàng, 10 thiên thạch tinh thạch, 2 ngân phiếu 2 vạn lượng
+Bang hội đạt cấp 8: 80 vàng, 15 thiên thạch tinh thạch, 2 ngân phiếu 2 vạn lượng
+Bang hội đạt cấp 9: 90 vàng, 20 thiên thạch tinh thạch, 3 ngân phiếu 2 vạn lượng
+Bang hội đạt cấp 10: 100 vàng, 25 thiên thạch tinh thạch, 3 ngân phiếu 2 vạn lượng
+NHIỆM VỤ BANG HỘI
+Khi bang hội đạt cấp 4 có thể tới NPC Sứ Giả Bang Hội ở các thành thị tiếp nhận 3 nhiệm vụ
+Nhiệm vụ thu thập: yêu cầu thu thập 5 vật phẩm
+Nhiệm vụ thí luyện: yêu cầu đánh bại 100 quái vật
+Nhiệm vụ phụ bản: yêu cầu vượt qua phụ bản
+Mỗi nhiệm vụ sẽ nhận được phần thưởng kinh nghiệm, vàng, cống hiến bang, lệnh bài bang hội, túi đá quý cấp 1 - 2
+Khi hoàn thành cả 3 nhiệm vụ bang hội sẽ nhận được Sinh Thần Cang (không bảo lưu khi Save) và nhiều phần thưởng hơn
+Có thể sử dụng Sinh Thần Cang tại Dã Trư Lâm để gọi Boss Bộ Phi Yên 
+Đánh bại Bộ Phi Yên sẽ rơi ra Vũ Khí Tử Kim, Túi Đá Quý 1-4, Tiên Thiên Bảo Khí và toàn bộ người chơi trong trận nhận được vàng, danh vọng, người triệu hồi nhận được thêm Thiên Thạch, cống hiến bang hội, ngân phiếu bang hội 2 vạn
+Cấp Boss tính theo cấp chuyển sinh của người triệu gọi
+VŨ KHÍ TỬ KIM
+Rơi ngẫu nhiên từ Boss Bộ Phi Yên
+Chế tạo tại NPC Trịnh Quán Chi ở Đại Lý
+
+IMAGES (20):
+https://sites.google.com/sitesv-images-rt/APXyLQfxuZIwRp1_jhPdtUHyWJu5q3qvWy0-z9AVg-DqIarFHQhdVhNvxBsdisZu5zs1xJLWezbPbrhgqQMwVumBZDg65DeZk3Lk3p6HUPvKdRwQteCmYWsWDmHLpxVuucX_wTGMhS95Q7Ro2BYBjqYvcNW1A69AIWvLjbrSzVRjCweg_pRnlfBd6v1kBB3pQfHdh_aQxqjrWdkJM5eSZlifXqWui-h24WZTJgisj-x4XSQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf74fHh675TxNPTquFoXTXM-CcedPF9PqvN9Demf5uWlH534jQGTZ5TwT82yQKIB0KgsZdPfvv9DuMg5VG2-ZtgoPrGlnA_St_aWPhQ_dbUhCYRjGpVWUMQp6yBPOY899arkPU8887UyCxH-Nmqv4-1yqXvDXRwlCuSQ7236DIZQdHtPBjnaao1wM_zx9oo0TdzRKeidxHsQWSI1thh1vmlJ8T_tv3Unkgea2vNzBw=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe7ZTyVKO3Y-D7mNJGCc2UnEkqUhpbVMrQ8fmryMCtSY1HxQ9WXLQB8pUEur3JywXVZ5aksTC3rYPtUd-RlC24TC-VUPETj1jokHjZLaOHlbHgVCikhZ78vkqY--eUrK_4X6p6sN1_F37gtJ6jxRdoA2vfxwDVTam1z3l3X0sw7yO2WlXB_vtgqL3ARkn9ZJX89LMppJPUJvUowmkW-3bEcVMhf-seAN0b591W0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQei7yWAfEDr4toFh59bWcNFAN7ixESj5qqE3i0V3r8OlRwJ3w6QMuR0daUWiIvMs0PQXPb4Yqdn4R5-L9fVfv7bVMmGy_UWpj4pu2YAH2i7adVlSDEdkDc8mxSmGPq9H12EwlN-70DDgeyBgpXwZPqdRsQWH-_2rSs3y_Lqy70qKEs-mmVhPfNEZ4Kfhz846_liO5ggdlStIWpVb7mwLPyD1wrtI72rk_qxNW4Vavo=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQccJRbLrWMXzGbHTqT7VL0xTxVIQfIsMj1N5fIcE3mVXl4Jga_wmXD-5TN8oM15oMxZPQSxURVO9E7CkAzgM_zs7HjQuRiwlJ5Uvcq5K42l1gf_K7FZ6-JfSu2SD5wNGVFmFkdIz2kv6qQH5yvIeSjiFYbESrctfVhh3WeQWFdDsYSMAZ1xkvGinDDvdLgMUwBgZuKPefT5WwFXrQckuJh4GV1JYNH3x7R1yStUK8s=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQepG6DEFGyd8O5K9UxjKVbKzTeXEJCn-7gEF2G6_Pum6jZ1OVx3siCEfAKi0MnRYejxHU2x-rsexIE86QRwBgiRwK4LSSVxSySvD5tsE9shJFgbXxhFYebeMp3IxJzi5GkZa_jbghoCjmPwpadLhoQJEZ8aCmcloQOL-h3JS3rxAvuexT2IYREZE8h2iSnzVLM5eEJozyG3yOLMHZPQRUI8Fqk_ISo2FAr1aXX8Gts=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc2fhmOBDwPpZejZMR_fEBhZMRbzA-VdS1-yI7t_hxHwjhBrGQepp6kMVO8Re0dMgTsgb2xJTnjNNzu0j5rhhwix2trjlpFCIo7XiC00r16vbZ4pZRlhXMLBWa7_HRi2yT0fe4iwOSj1pvMi_AXJkAU0Ef0Hu3YrjsPCYxcsPduJvnGAtWR1MrMimLEH5LSzadXDpVck-IwiOqO8Df2KgsiW2uoP1WHXomDVY-d4fU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfBMRIlYaGWx6nnxKA1dbQE-dzRpTeCk9gBN41rjs_etZ9dp2BqoyAlrST1LplJivyoeh4ntnd6py28AJa7Yd7CLDmiX2fkvgIpn6LW-OUl2lJL4-KJ5825GprrruD71waDT-GD21i7_UM5xZX-bhuefpKkIVSHLi7jIWzXc58VfDeNO0YYK0wz8efFnGUbd4HzP1BM2atE76hzgfDTqCeTpERy8ZpU_5V6UE1KLcY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdBbd1eHzYFBriM0j47lVvEnAGA31H8KB0TtLvpynuOiPpKYbcM2c0ppci4_PwXmzMOfqU922MIsqTkjjjPZWwIKgz3atPAsOC9AzU7zkZzFlwwQqnAaQ9VUhzxqXx14tH7oKTMoC0zV2L6S3IhNiZDfCNJW3fQSXvF4mrQctE3w034iHZkfRV0-XMqe6ACrWrpuKQV5wDcOySrCPT5m1B46mZGj6y2KAkJtGc3L9M=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQenDJzm2Z5JbSWz_DRDz4pHI4bclz6fa0l82oZiQD9MB03XEvrS9bEoCeSvl2nDXxAeGckw5h4inWeP5-tCLXn0ZlQgHS0--VFE8z8LH2Z0ZPLXcIxlfi2lnq0-DMslG5zNVkYZk9H4qgVJ9Y4NByIDe0MOQss678-8zDpWPWSg-Kf-rLpwHojVaGbmDO6MCjLQUPRsHzgZch1WQvO3oqoYkds8zBMbuu6AO49P=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdJAq6kAbGW_MaxkFu58UWHOAOQFBC2D6I1Xq_aC3s_SxqaDXFGu6nxtZdGvR8lZQlnuZ5S1KkHUwyAVArms7hkp7xcB_AbRaCKV_0ab2fY5D7PtS7iUlFSiFO3jn-1IQQMuLTutjgoLXA6mmZBdxmJh_g-XbmMc24zzP01yvNSlBBtv4fRtSHIHZXc1hRXipDwHpgq7l0zeqBmlCDA_EU_7S8IkmD0XF3l7lcUsh4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfqrPKGNPukvjUbxYjlZQjgIyKzAWFiGIFlp9NrPPtQy7ksEdkOoHODvr5GleiPx5i3j4lXNbV8n5Pdjes46rQWB_gGbhkC8GLyNh5eA4ipLIfUOxsgSIB195vd84KvilKzk1gVkIumEkkianKaqKieovScUftucw0yKXY2XxkurQuIpHd0WDNBPoZwsrrV3xHKCPYZw99m2kMHHTq87eeKpF15YXsJBOFvh3ClENw=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQevwWoGz9q_MUms-A33HivQgWkE3YMO_kmEkIL2yCUFKvuLqN56F-jz1iQl1ppiex28CeqFBcrPU9GLnDlMtQOG2MQ4cS7t_8CgDfPjfi7ZC-iH9simOpKfo_nA2bsQUg21oLEZanJuaOSF8UsIbJuzX0IqkETwe4Iv0tr96y4LXsRc58WUz-kaK1f9AGl2ajKa1BmFiRWn8baQdgLeOk0VREzqaUyHRZEGc5r0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcVPIgnVdQqrzsE41IpBOdhnt6F2plJsAkPeAq1b7PAMSAXryT-p3J9y0BlrHdsvTtA_p3Vax5QdJjlw66vt3M2wycgtOMD6B3H-mMMZ28VUoWZomdhclPJ5l_7SNhcnU8f1wP0Y0C5NskAX-gXaolD8uGwKLVtF9yzz56dEv0eNsl4O3rsqfqQpcB_TK8mB9YHGO3B95J1y32HsxY429aP1-zROl4QHsuuj7i6=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdn4f2ep8p7FWqgxPtOwrWrFTQb2nj1dnxnDe3t-YraetpgZKqDtajbxTsORTDlgg_cpQwBMrVZvIU8iEgskp8wlG3ZdZo0ZXIO2kT4_4da4eAcqe_vv4P60YyOPYJR0YqfulJJ389BCQkUBiIfBcLuTVo_oeM47_bOc-6Id7J6hsftw5-Zh6-FDuCgSaiGlZWNcEm6MJu1YAVcN_TnEtKsWWOeMHdrR8qFgIiU41c=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe9tVy9SLU8FBHqe05rFrGmATMSS3e9iNlLKKkkhRFhuN5Z9HMS7rb6MsD1rCbcnfHJah-PrVBSXVWiL6uj6p5Ltt8VBfo2uIkXTp-ULJMmLzF-rTUPJiJcYSz2QlV4AccAeDNSYECsQwu1oIY2XAA70NLbhnU1uAD-In_m4ggbKubQLxzxNPEyvaQrIl0Uo5HiafOuRW53DEDhJ7FfnLMzcpUOCHmwySGtt4aO=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcniApm66suGPZFNi4BP2_0KeThHbJgGbM4n2EDU2pcvXi3_ll9WXjjVBr3wlyJogw5I-lwrlown24QGzMOSOS_H8gB101zyijNkNdhiUuKSibDOMrXHvypRrq6Z0WpW-1oiJq3EA2IVv1UYW80jIStwRkhcVLGveYloe6WrvdjgkiEw-bgV5TwJBUE0W9DQKhHB7U6gu_jH2vN2IjtYNe8Rb6wmaGwlbPxZ3g6=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfj0hQUxtIVTO2mSKTAVPMbQYLhBHjt2S6N0qs52pprQ2ceqNXKVUHRkVWPaI6uPtRONF-U_MxvZtGPGXc85eXc-8nBIwR8w4k5BCGh4U2kDSdEZK3T9MNALZ2FqxNuXO0YiclKxmjG9gWT4RsNIm1g9MPTN54NZRQjfffmrwo6ZnbOFdLoiHvtjktcaTg-NEQClrviLD1UxJj8mkYIwV0cLbk8xL4okkCkXnt8Wbs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcwZQOQv2VrkiY7GmdbGTKAJTEfv0d7M1pQ_PQWnke53wL4rTPJyYOr9uXW6g514KHYx6BTRt3uVZj1QaIfaG_T8zNvSZORsE8_FLhQQCQjlgAp2bY1R07j8zT5FjyXj1bvCZNlO2-HwWrwYVvIyJwUpxDg6zMS5yKcDmoG_Ct-V3-VgcnFBEGt98Af-_yyCLdbqlcb3Bm7v7uSJmMk6a2RJraBjOztcHcWJcZv=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdONYCYtv87k8X_rs9Q2ukqOF36zfeOE8vuMC8QVMHFMtIoYvfRiCh0RIDQdCdLrgav0DKVk8SN5gMSWceSrONr7cliQEZYWTmIAUh89iVWDL32gFyrTtcqk5f8HP7XbQggkNLULSXWo98CqCpi3kW7m52oRnWjxeva-zfDAj6yGONkI-5S7drEI9AEgrcMytOGy657k3UPG8u5ZYC1_tyZTZfW90aHh0jIn6Z3hH8=w1280

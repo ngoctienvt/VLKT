@@ -1,0 +1,111 @@
+using System;
+using System.Collections.Generic;
+
+namespace VLKT.Core;
+
+/// <summary>
+/// Dời vị trí theo thời gian (map gốc zzk: mỗi nhịp flaj dịch Ww/số nhịp theo góc W0, tắt va chạm) và hiệu ứng con
+/// của một đòn (OnHit trên từng nạn nhân, OnEnd tại điểm cuối đạn).
+/// </summary>
+public sealed partial class CombatWorld
+{
+    private sealed class Displacement
+    {
+        public CombatEntity Entity = null!;
+        public double Vx, Vz, Remaining, Interval, Accumulated;
+    }
+
+    private readonly List<Displacement> _displacements = new();
+
+    /// <summary>Dời entity (dx, dz) mét đều trong seconds giây; seconds ≤ 0 thì dịch ngay.</summary>
+    public void Displace(CombatEntity e, double dx, double dz, double seconds, double interval = 0)
+    {
+        _displacements.RemoveAll(d => ReferenceEquals(d.Entity, e));
+        e.IsDisplaced = seconds > 0;
+        if (seconds <= 0) { MoveClamped(e, e.X + dx, e.Z + dz); return; }
+        _displacements.Add(new Displacement { Entity = e, Vx = dx / seconds, Vz = dz / seconds, Remaining = seconds, Interval = interval });
+    }
+
+    public bool IsDisplaced(CombatEntity e) => _displacements.Exists(d => ReferenceEquals(d.Entity, e));
+
+    private void TickDisplacements(double dt)
+    {
+        for (int i = _displacements.Count - 1; i >= 0; i--)
+        {
+            var d = _displacements[i];
+            if (!d.Entity.IsAlive)
+            {
+                d.Entity.IsDisplaced = false;
+                _displacements.RemoveAt(i);
+                continue;
+            }
+            d.Accumulated += dt;
+            double elapsed = d.Interval > 0 ? Math.Floor((d.Accumulated + 1e-10) / d.Interval) * d.Interval : d.Accumulated;
+            if (elapsed <= 0) continue;
+            d.Accumulated -= elapsed;
+            double step = Math.Min(elapsed, d.Remaining);
+            MoveClamped(d.Entity, d.Entity.X + d.Vx * step, d.Entity.Z + d.Vz * step);
+            d.Remaining -= step;
+            if (d.Remaining <= 1e-9)
+            {
+                d.Entity.IsDisplaced = false;
+                _displacements.RemoveAt(i);
+            }
+        }
+    }
+
+    private void MoveClamped(CombatEntity e, double tx, double tz)
+    {
+        if (Pathing != null)
+        {
+            double len = double.Hypot(tx - e.X, tz - e.Z);
+            (tx, tz) = Pathing.ClampDash(e.X, e.Z, tx, tz, len);
+        }
+        e.X = tx; e.Z = tz;
+    }
+
+    /// <summary>Đẩy lùi / kéo nạn nhân theo eff (zzy): boss không bị đẩy; miễn theo fT (ControlImmunePct) và Wp (KnockbackResistPct).</summary>
+    private void ApplyKnockback(PendingStrike p, SkillEffectDef eff, CombatEntity v)
+    {
+        double distance = eff.PullStopDistance is { } stop
+            ? stop - double.Hypot(v.X - p.OriginX, v.Z - p.OriginZ) : eff.KnockbackDistance;
+        if (distance == 0 || v.IsBoss) return;
+        if (eff.KnockbackFinalWaveOnly && p.Wave < p.TotalWaves - 1) return;
+        double chance = p.KnockbackGuaranteed ? 100.0 : eff.KnockbackChancePct;
+        if (chance <= 0 || chance < 100.0 && Rng.NextDouble() * 100.0 > chance) return;
+        var st = v.GetEffectiveStats();
+        if (Rng.NextDouble() * 100 < st.ControlImmunePct || Rng.NextDouble() < st.KnockbackResistPct) return;
+        double dx, dz;
+        if (eff.KnockbackDirection == "cast") { dx = p.DirX; dz = p.DirZ; }
+        else
+        {
+            dx = v.X - p.CenterX; dz = v.Z - p.CenterZ;
+            double len = double.Hypot(dx, dz);
+            if (len < 1e-6) { dx = p.DirX; dz = p.DirZ; } else { dx /= len; dz /= len; }
+        }
+        Displace(v, dx * distance, dz * distance, eff.KnockbackSeconds);
+        if (eff.KnockbackSeconds > 0)
+            GiveBuff(p.Caster, v, new BuffDefinition
+            {
+                Id = "knockback_skill", Name = "Đẩy lùi", IsDebuff = true, Duration = eff.KnockbackSeconds, Control = ControlStatus.Knockback
+            }, null);
+    }
+
+    /// <summary>Xếp lịch các hiệu ứng con tại (cx, cz), mục tiêu target (shape Single dùng target), kế thừa hệ số của đòn cha.</summary>
+    private void ScheduleChildren(PendingStrike parent, List<SkillEffectDef> kids, double cx, double cz, CombatEntity? target)
+    {
+        foreach (var kid in kids)
+            for (int w = 0; w < Math.Max(1, kid.Waves); w++)
+            {
+                var c = new PendingStrike
+                {
+                    CastId = parent.CastId, StrikeIndex = NextStrikeIndex(parent.CastId), EffectIndex = parent.EffectIndex, Wave = w,
+                    Level = parent.Level, DueAt = Time + kid.Delay + w * kid.WaveInterval, Caster = parent.Caster, Skill = parent.Skill,
+                    Effect = kid, OriginX = cx, OriginZ = cz, DirX = parent.DirX, DirZ = parent.DirZ, CenterX = cx, CenterZ = cz,
+                    DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = parent.DamageMult
+                };
+                if (c.DueAt <= Time) ExecuteStrike(c);
+                else _pending.Add(c);
+            }
+    }
+}

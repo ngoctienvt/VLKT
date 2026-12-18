@@ -1,0 +1,35 @@
+using Godot;
+using VLKT.UI;
+
+namespace VLKT.Presentation;
+
+/// <summary>Gắn dấu '!' (nhiệm vụ mới, vàng) và '?' (chờ trả, xanh) lên đầu NPC; cập nhật 2 lần mỗi giây.</summary>
+public partial class NpcMarkers : Node
+{
+    private readonly MainController _main;
+    private double _t;
+    public NpcMarkers(MainController main) { _main = main; }
+
+    public override void _Process(double delta)
+    {
+        _t -= delta;
+        if (_t > 0) return;
+        _t = 0.5;
+        var session = _main.Net?.LocalSession;
+        foreach (var n in _main.World.InteractiveNpcs)
+        {
+            if (!GodotObject.IsInstanceValid(n.node)) continue;
+            char c = NpcQuestMarker.For(n.npcId, session, _main.Content);
+            var lbl = n.node.GetNodeOrNull<Label3D>("QuestMark");
+            if (c == '\0') { if (lbl != null) lbl.Visible = false; continue; }
+            if (lbl == null)
+            {
+                lbl = new Label3D { Name = "QuestMark", Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, FontSize = 76, OutlineSize = 14, NoDepthTest = true, Shaded = false, Position = new Vector3(0, 2.85f, 0) };
+                n.node.AddChild(lbl);
+            }
+            lbl.Visible = true;
+            lbl.Text = c.ToString();
+            lbl.Modulate = c == '!' ? new Color(1f, 0.85f, 0.2f) : new Color(0.45f, 0.9f, 1f);
+        }
+    }
+}

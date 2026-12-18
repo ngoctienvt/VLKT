@@ -1,0 +1,56 @@
+URL: https://sites.google.com/view/vlktwiki/hoatdong/hoatbat
+
+role="main" tabindex="0">Hoạt Bát
+ĐIỂM HOẠT BÁT
+Khi tham gia các hoạt động trong trò chơi sẽ nhận được điểm hoạt bát
+Phụ bản có cấp độ cao hơn sẽ nhận được nhiều điểm hoạt bát hơn, khi hoàn thành phụ bản sẽ nhận được thêm một lượng điểm hoạt bát (tối đa 15 điểm mỗi ải)
+Điểm hoạt bát có thể xem trong bảng chiến tích
+Điểm hoạt bát trong trận không bảo lưu mà chỉ lưu tích lũy điểm hoạt bát
+Khi điểm hoạt bát đạt 100 trở lên có thể nhận thưởng tại Đặc Sứ Võ Lâm đứng giữa thành Biện Kinh
+THƯỞNG HOẠT BÁT
+[ 100 điểm ]:
+ 10 vàng, 2000 chân khí, 100 danh vọng, 1000 công trạng, 5 mảnh thiên thạch,
+ Bộ Đồ Ăn, Lệnh Bài Cống Hiến Bang, 1 Ngân Phiếu 5000 Lượng, Túi Thảo Dược (Tiểu)
+[ 200 điểm ]:
+ 10 vàng, 3000 chân khí, 200 danh vọng, 1000 công trạng, 10 mảnh thiên thạch,
+ Hạt Giống Tứ Linh, Lệnh Bài Cống Hiến Bang, 1 Ngân Phiếu 5000 Lượng, Túi Thảo Dược (Tiểu)
+[ 300 điểm ]:
+ 15 vàng, 4000 chân khí, 300 danh vọng, 2000 công trạng, 5 thiên thạch,
+ Hạt Giống Tứ Linh, Lệnh Bài Cống Hiến Bang, 1 Ngân Phiếu 1 Vạn lượng, Túi Thảo Dược (Tiểu)
+[ 400 điểm ]:
+ 20 vàng, 6000 chân khí, 400 danh vọng, 2000 công trạng, 10 thiên thạch,
+ Bộ Đồ Ăn, Nông Tang Phổ, Lệnh Bài Cống Hiến Bang, 1 Ngân Phiếu 1 Vạn lượng, Túi Thảo Dược (Trung)
+[ 600 điểm ]:
+ 30 vàng, 8000 chân khí, 600 danh vọng, 3000 công trạng, 15 thiên thạch,
+ 1 Mảnh Mật Tịch, Hạt Giống Tứ Linh, Lệnh Bài Cống Hiến Bang, 1 Ngân Phiếu 2 vạn lượng, Linh Lực Hoàn, Túi Thảo Dược (Trung)
+[ 800 điểm ]:
+ 40 vàng, 10000 chân khí, 800 danh vọng, 4000 công trạng, 5 thiên thạch tinh thạch,
+ 2 Mảnh Mật Tịch, Nông Tang Phổ, Lệnh Bài Cống Hiến Bang, 1 Ngân Phiếu 2 vạn lượng, Minh Mạng Chi Tửu, Túi Thảo Dược (Trung), Ngọn Lửa 5 Màu
+[ 1000 điểm ]:
+ 50 vàng, 12000 chân khí, 1000 danh vọng, 5000 công trạng, 5 thiên thạch tinh thạch,
+ 3 Mảnh Mật Tịch, Lệnh Bài Cống Hiến Bang, 2 Ngân Phiếu 2 vạn lượng, Minh Mạng Chi Tửu, Linh Lực Hoàn, Túi Thảo Dược (Đại), Ngọn Lửa 5 Màu
+[ 1200 điểm ]:
+ 60 vàng, 14000 chân khí, 1200 danh vọng, 6000 công trạng, 5 thiên thạch tinh thạch,
+ 3 Mảnh Mật Tịch, Nông Tang Phổ, Lệnh Bài Cống Hiến Bang, 2 Ngân Phiếu 2 vạn lượng, Hạt Giống Tứ Linh, Minh Mạng Chi Tửu, Túi Thảo Dược (Đại), Ngọn Lửa 5 Màu
+[ 1500 điểm ]:
+ 70 vàng, 16000 chân khí, 1500 danh vọng, 7000 công trạng, 10 thiên thạch tinh thạch,
+ 3 Mảnh Mật Tịch, Lệnh Bài Cống Hiến Bang, 2 Ngân Phiếu 2 vạn lượng, Linh Lực Hoàn, Minh Mạng Chi Tửu, Bảo Rương Thần Nông, Ngọn Lửa 5 Màu
+Khi tích lũy hoạt bát đạt 6000 trở lên có thể nhận thưởng tích lũy hoạt bát tại Đặc Sứ Võ Lâm
+Cửa Hàng Hiệp Nghĩa
+Từ 2.191 mỗi 100 điểm hoạt bát sẽ được chuyển đổi thành 10 Hiệp Nghĩa Chi Chứng, sử dụng để trao đổi các vật phẩm ở cửa hàng Hiệp Nghĩa
+Trấn Phái Bảo Điển (Hệ Phái): 189 Hiệp Nghĩa Chi Chứng
+Nông Tang Phổ x5: 34 Hiệp Nghĩa Chi Chứng
+Yếu Quyết Tàn Quyển: 49 Hiệp Nghĩa Chi Chứng
+Tiền Xu Cổ x100: 169 Hiệp Nghĩa Chi Chứng
+Mảnh Mật Tịch x7: 99 Hiệp Nghĩa Chi Chứng
+Vũ Khí Sát Thủ Đường của hệ phái: 299 Hiệp Nghĩa Chi Chứng
+Lệnh Bài Tàng Kiếm (6000 tích lũy Tàng Kiếm): 49 Hiệp Nghĩa Chi Chứng
+Lệnh Bài Tử Quang Các (12000 tích lũy Tử Quang Các): 49 Hiệp Nghĩa Chi Chứng
+Lệnh Bài Chiến Trường (6000 công trạng): 99 Hiệp Nghĩa Chi Chứng
+Lệnh Bài Môn Phái (3000 cống hiến Sư Môn): 99 Hiệp Nghĩa Chi Chứng
+Lăng Ba Vi Bộ Tàn Quyển: 389 Hiệp Nghĩa Chi Chứng
+Bồng Lai Lộ Thủy: 7 Hiệp Nghĩa Chi Chứng
+
+IMAGES (2):
+https://sites.google.com/sitesv-images-rt/APXyLQfmpaeWrdcDTUGWRI62_GXEm76-5Hd27i724kWZmiVLa-YpXax8VtswCtHqSjKYTpcbm6VkmZ0B9tpOjHbGzwo7if9fVPtcDaDiL11JTStZNULTjs6bBoQC3nF7ZZ5HDIDiZk16ul5kSbP2i5M9XpBquAgBoeBfPR4rm8nRZ37-PwDLRHqKT2r_SXsNsWOftG19p949W5q94BqllHLoygNwn8Gn3Pqw9ZCcBAWL=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfW8p3hzEUOF3U3fsiFVtMwqojZnWuNZ0WQLrnA5OvflGYGQz1yTXNKS912LsgcdXvb0G02arfZS25ObCorT-669QoxHtLtuJ9buenrNAdzeijS2oOZ_h4oApJcFxbK6aDQK3eWj6DrNCcd0KY762wEp7KN-gOatR_n0Tu1sqbC3VJvJVxImf03m1DvOf-akZabgdwScYOC7fV4eXFiyBfb4zci9P9YWEXMzMsjhr4=w1280

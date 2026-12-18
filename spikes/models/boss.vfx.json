@@ -1,0 +1,94 @@
+{
+  "name": "Footman",
+  "sequences": [
+    {
+      "name": "Stand - 1",
+      "startMs": 167,
+      "endMs": 1667,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand - 2",
+      "startMs": 1833,
+      "endMs": 4333,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand Victory",
+      "startMs": 4500,
+      "endMs": 6833,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand - 4",
+      "startMs": 7000,
+      "endMs": 12267,
+      "nonLooping": false
+    },
+    {
+      "name": "Attack - 1",
+      "startMs": 12500,
+      "endMs": 13500,
+      "nonLooping": false
+    },
+    {
+      "name": "Attack - 2",
+      "startMs": 13667,
+      "endMs": 14667,
+      "nonLooping": false
+    },
+    {
+      "name": "Walk",
+      "startMs": 17667,
+      "endMs": 18467,
+      "nonLooping": false
+    },
+    {
+      "name": "Stand Defend",
+      "startMs": 18833,
+      "endMs": 19833,
+      "nonLooping": false
+    },
+    {
+      "name": "Walk Defend",
+      "startMs": 20000,
+      "endMs": 21100,
+      "nonLooping": false
+    },
+    {
+      "name": "Death",
+      "startMs": 21333,
+      "endMs": 24367,
+      "nonLooping": false
+    },
+    {
+      "name": "Decay Flesh",
+      "startMs": 25000,
+      "endMs": 85000,
+      "nonLooping": false
+    },
+    {
+      "name": "Attack Defend",
+      "startMs": 92200,
+      "endMs": 93200,
+      "nonLooping": false
+    },
+    {
+      "name": "Decay Bone",
+      "startMs": 159967,
+      "endMs": 219967,
+      "nonLooping": false
+    }
+  ],
+  "particleEmitters2": [],
+  "ribbonEmitters": [],
+  "lights": [],
+  "stats": {
+    "geosets": 5,
+    "bones": 40,
+    "animations": 12,
+    "texturesEmbedded": 2,
+    "particleEmitters2": 0,
+    "ribbonEmitters": 0
+  }
+}

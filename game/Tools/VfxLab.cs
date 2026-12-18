@@ -1,0 +1,191 @@
+using System;
+using System.IO;
+using System.Linq;
+using Godot;
+using VLKT.Presentation.Vfx;
+using VLKT.Presentation.Vfx.Mdx;
+
+namespace VLKT.Tools;
+
+/// <summary>
+/// Phòng thử hiệu ứng độc lập (không cần vào game/mạng): chọn model gốc, phát, lặp, giữ lâu, chỉnh tốc độ,
+/// xoay/zoom camera để so sánh từng hiệu ứng với clip tham chiếu. Chạy: Godot --path game res://VfxLab.tscn
+/// </summary>
+public partial class VfxLab : Node3D
+{
+    private VfxModelLibrary _lib = null!;
+    private Camera3D _cam = null!;
+    private Node3D _stage = null!;
+    private ItemList _list = null!;
+    private LineEdit _filter = null!;
+    private SpinBox _hold = null!, _height = null!, _repeat = null!;
+    private CheckBox _loop = null!;
+    private Label _info = null!, _status = null!;
+    private MdxEffect? _fx;
+    private MeshInstance3D? _dummy;
+    private string[] _all = Array.Empty<string>();
+    private string _current = "";
+    private float _yaw = 0.6f, _pitch = 0.45f, _dist = 17f, _loopT;
+    private Vector3 _target = new(3, 1.5f, 0);
+
+    public override void _Ready()
+    {
+        string raw = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "data", "raw"));
+        _lib = new VfxModelLibrary(raw);
+        _all = Directory.GetFiles(Path.Combine(raw, "vfx"), "*.glb").Select(f => Path.GetFileNameWithoutExtension(f)).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
+        LoadActorLists(raw);
+        SetupWorld();
+        SetupUi();
+        Refill();
+        var args = OS.GetCmdlineUserArgs();
+        string pre = args.FirstOrDefault(a => a.StartsWith("model="))?.Substring(6) ?? "";
+        if (double.TryParse(args.FirstOrDefault(a => a.StartsWith("hold="))?.Substring(5), out var hv)) _hold.Value = hv;
+        string hero = args.FirstOrDefault(a => a.StartsWith("hero="))?.Substring(5) ?? "";
+        string boss = args.FirstOrDefault(a => a.StartsWith("boss="))?.Substring(5) ?? "";
+        int hi = _heroes.FindIndex(h => h.Label == hero), bi = _bosses.FindIndex(b => b.Label.StartsWith(boss + " "));
+        if (hero != "" && hi >= 0) { _heroPick.Select(hi + 1); SetCaster(_heroes[hi]); SelectSect(_heroes[hi].Id); }
+        if (boss != "" && bi >= 0) { _bossPick.Select(bi + 1); SetTarget(_bosses[bi]); }
+        if (args.Contains("chest")) _where.Select(1);
+        if (pre != "") { _current = pre; Play(); }
+        string castKey = args.FirstOrDefault(a => a.StartsWith("cast="))?.Substring(5) ?? "";
+        if (castKey != "") GetTree().CreateTimer(0.6).Timeout += () => { var sk = _sectSkills.FirstOrDefault(x => x.Hotkey == castKey); if (sk != null) Cast(sk); };
+        float shotAt = float.TryParse(args.FirstOrDefault(a => a.StartsWith("at="))?.Substring(3), out var sa) ? sa : 1.2f;
+        string shot = args.FirstOrDefault(a => a.StartsWith("shot="))?.Substring(5) ?? "";
+        if (shot != "")
+        {
+            if (args.Contains("close")) { _dist = 7; _target = new Vector3(0, 2, 0); UpdateCam(); }
+            GetTree().CreateTimer(shotAt).Timeout += () => { GetViewport().GetTexture().GetImage().SavePng(shot); GetTree().Quit(); };
+        }
+    }
+
+    private void SetupWorld()
+    {
+        var env = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color(0.07f, 0.08f, 0.1f), AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = new Color(0.55f, 0.55f, 0.6f), AmbientLightEnergy = 0.8f };
+        AddChild(new WorldEnvironment { Environment = env });
+        AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, 30, 0) });
+        var ground = new MeshInstance3D { Mesh = new PlaneMesh { Size = new Vector2(80, 80) } };
+        ground.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.32f, 0.3f, 0.26f) };
+        AddChild(ground);
+        // Lưới 1 m để ước lượng kích thước hiệu ứng.
+        var im = new ImmediateMesh();
+        im.SurfaceBegin(Mesh.PrimitiveType.Lines);
+        for (int i = -10; i <= 10; i++)
+        {
+            im.SurfaceAddVertex(new Vector3(i, 0.01f, -10)); im.SurfaceAddVertex(new Vector3(i, 0.01f, 10));
+            im.SurfaceAddVertex(new Vector3(-10, 0.01f, i)); im.SurfaceAddVertex(new Vector3(10, 0.01f, i));
+        }
+        im.SurfaceEnd();
+        AddChild(new MeshInstance3D { Mesh = im, MaterialOverride = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, AlbedoColor = new Color(1, 1, 1, 0.12f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha } });
+        // Nhân vật giả cao 1.8 m để so tỉ lệ.
+        _dummy = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.3f, Height = 1.8f }, Position = new Vector3(0, 0.9f, 0), MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.6f, 0.65f, 0.8f) } };
+        AddChild(_dummy);
+        _stage = new Node3D { Name = "Stage" };
+        AddChild(_stage);
+        _cam = new Camera3D { Fov = 45, Current = true };
+        AddChild(_cam);
+        UpdateCam();
+    }
+
+    private void SetupUi()
+    {
+        var layer = new CanvasLayer();
+        AddChild(layer);
+        var panel = new PanelContainer { Position = new Vector2(8, 8), CustomMinimumSize = new Vector2(330, 0) };
+        layer.AddChild(panel);
+        var v = new VBoxContainer();
+        panel.AddChild(v);
+        _filter = new LineEdit { PlaceholderText = "Lọc model (vd CLTS, tiaset, vanloi)…" };
+        _filter.TextChanged += _ => Refill();
+        v.AddChild(_filter);
+        _list = new ItemList { CustomMinimumSize = new Vector2(0, 150) };
+        _list.ItemSelected += i => { _current = _list.GetItemText((int)i); Play(); };
+        v.AddChild(_list);
+        SetupSkillUi(layer); SetupCastingUi(layer);
+        SetupActorUi(v);
+        _hold = Spin(v, "Giữ pha Stand (giây, -1 = mãi):", 0, -1, 30, 0.1);
+        _height = Spin(v, "Nâng cao so với mặt đất (m):", 0, 0, 5, 0.1);
+        _loop = new CheckBox { Text = "Tự lặp lại" };
+        v.AddChild(_loop);
+        _repeat = Spin(v, "Chu kỳ lặp (giây):", 4, 1, 30, 0.5);
+        var row = new HBoxContainer();
+        v.AddChild(row);
+        Btn(row, "Phát lại", Play);
+        Btn(row, "Kết thúc (Death)", () => _fx?.Destroy());
+        Btn(row, "Xoá", Clear);
+        var sp = new HSlider { MinValue = 0.1, MaxValue = 2, Step = 0.05, Value = 1 };
+        sp.ValueChanged += x => Engine.TimeScale = x;
+        v.AddChild(new Label { Text = "Tốc độ phát (0.1x – 2x)" });
+        v.AddChild(sp);
+        _status = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(300, 0) };
+        v.AddChild(_status);
+        _info = new Label { Position = new Vector2(350, 8) };
+        layer.AddChild(_info);
+    }
+
+    private static SpinBox Spin(Container parent, string text, double val, double min, double max, double step)
+    {
+        parent.AddChild(new Label { Text = text });
+        var s = new SpinBox { MinValue = min, MaxValue = max, Step = step, Value = val };
+        parent.AddChild(s);
+        return s;
+    }
+
+    internal static void Btn(Container parent, string text, Action act) { var b = new Button { Text = text }; b.Pressed += act; parent.AddChild(b); }
+
+    private void Refill()
+    {
+        string f = _filter.Text.Trim();
+        _list.Clear();
+        foreach (var n in _all) if (f == "" || n.Contains(f, StringComparison.OrdinalIgnoreCase)) _list.AddItem(n);
+        _status.Text = $"{_list.ItemCount}/{_all.Length} model · Chuột phải xoay · Chuột giữa kéo · Lăn zoom · Space phát lại";
+    }
+
+    private void Clear() { if (_fx != null && IsInstanceValid(_fx)) _fx.QueueFree(); _fx = null; }
+
+    private void Play()
+    {
+        Clear();
+        if (_current == "") return;
+        _fx = _lib.SpawnEffect(_current, (float)_hold.Value);
+        if (_fx == null) { _info.Text = $"Không dựng được {_current}"; return; }
+        _stage.AddChild(_fx);
+        _fx.Position = EffectAnchor();
+        _loopT = 0;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_fx != null && IsInstanceValid(_fx)) _info.Text = _fx.Describe();
+        else if (_current != "") _info.Text = _current + "\n(đã xong)";
+        _loopT += (float)delta / Mathf.Max((float)Engine.TimeScale, 0.01f);
+        if (_loop.ButtonPressed && _current != "" && _loopT >= _repeat.Value) Play();
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (e is InputEventMouseMotion m)
+        {
+            if (m.ButtonMask.HasFlag(MouseButtonMask.Right)) { _yaw -= m.Relative.X * 0.008f; _pitch = Mathf.Clamp(_pitch + m.Relative.Y * 0.008f, -0.2f, 1.5f); UpdateCam(); }
+            else if (m.ButtonMask.HasFlag(MouseButtonMask.Middle))
+            {
+                var b = _cam.GlobalTransform.Basis;
+                _target += (-b.X * m.Relative.X + b.Y * m.Relative.Y) * 0.02f * (_dist / 14f);
+                UpdateCam();
+            }
+        }
+        else if (e is InputEventMouseButton w && w.Pressed)
+        {
+            if (w.ButtonIndex == MouseButton.WheelUp) { _dist = Mathf.Max(2, _dist * 0.9f); UpdateCam(); }
+            else if (w.ButtonIndex == MouseButton.WheelDown) { _dist = Mathf.Min(80, _dist * 1.1f); UpdateCam(); }
+            else if (w.ButtonIndex == MouseButton.Left) CancelChannel(); // click đất = lệnh đi: huỷ gồng
+        }
+        else if (e is InputEventKey k && k.Pressed && !k.Echo) { if (k.Keycode == Key.Space) Play(); else if (k.Keycode == Key.Escape) CancelChannel(); else TryHotkey(k.Keycode); }
+    }
+
+    private void UpdateCam()
+    {
+        var off = new Vector3(Mathf.Sin(_yaw) * Mathf.Cos(_pitch), Mathf.Sin(_pitch), Mathf.Cos(_yaw) * Mathf.Cos(_pitch)) * _dist;
+        _cam.Position = _target + off;
+        _cam.LookAt(_target);
+    }
+}

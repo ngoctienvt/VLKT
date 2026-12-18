@@ -1,0 +1,48 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/duocphambotro
+
+role="main" tabindex="0">Dược Phẩm Bổ Trợ
+CHẾ TẠO TỪ THẢO DƯỢC
+Dược phẩm bổ trợ có thể lưu lại khi Save
+Chế tạo bằng vàng và nguyên liệu thảo dược, yêu cầu cấp độ chuyển sinh
+Hiệu quả dược phẩm kéo dài 180 - 300 giây, không thể dùng khi chưa hết hiệu quả (khi trọng thương không mất hiệu quả)
+NPC chế tạo dược phẩm là Du Phương Đại Phu ở Phượng Tường
+Dược phẩm có cấp độ: (5 cấp độ - chuyển 0, chuyển 1, chuyển 2, chuyển 3, chuyển 5)
+Tiêu hao 6 12 18 24 30 vàng
+Bách Chuyển Đan: Tăng sát thương nội ngoại công 15% 20% 25% 30% 35%
+Chế tạo bằng nguyên liệu cấp 2 4 6 8 10 x5 cái + nguyên liệu 1 3 5 7 9 x3 cái
+Ngưng Bích Hoàn: hấp thụ sát thương nhận vào 6% 9% 12% 15% 18%
+Chế tạo bằng nguyên liệu cấp 2 4 6 8 10 x5 cái + nguyên liệu 1 3 5 7 9 x3 cái
+Hội Thần Đan: Tăng sinh lực nội lực 15% 20% 25% 30% 35%
+Chế tạo bằng nguyên liệu cấp 2 4 6 8 10 x5 cái + nguyên liệu 1 3 5 7 9 x3 cái
+Ngũ Độc Tán: Tăng tỉ lệ độc sát 15% 20% 25% 30% 35%
+Chế tạo bằng nguyên liệu cấp 2 4 6 8 10 x5 cái + nguyên liệu 1 3 5 7 9 x3 cái
+Tinh Quang Lộ: Giảm ảnh hưởng của thuộc tính âm 35% 45% 55% 65% 75%
+Chế tạo bằng nguyên liệu cấp 2 4 6 8 10 x5 cái + nguyên liệu 1 3 5 7 9 x3 cái
+Dược phẩm không cấp độ:
+Xích Hồn Đan: Tăng tốc độ tấn công 120
+Chế tạo bằng nguyên liệu cấp 1 x6
+Tiêu hao 6 vàng
+Cừ Hoàng Đan: Tăng tốc độ xuất chiêu 30%
+Chế tạo bằng nguyên liệu cấp 3  x6
+Tiêu hao 12 vàng
+Thần Hành Tán: Tăng tốc độ di chuyển 120
+Chế tạo bằng nguyên liệu cấp 5  x6
+Tiêu hao 18 vàng
+Địch Hồn Đan: Giảm thời gian bị trạng thái xấu 35%
+Chế tạo bằng nguyên liệu cấp 7  x6
+Tiêu hao 24 vàng
+Bích Ba Đan: Tăng 800 né tránh, 80 bạo kích, 800 chính xác
+Chế tạo bằng nguyên liệu cấp 9  x6
+Tiêu hao 30 vàng
+DƯỢC PHẨM TĂNG THUỘC TÍNH
+Khi tham gia các sự kiện sẽ nhận được
+Vật phẩm có thể xếp chồng và bảo lưu khi Save
+Minh Nguyệt Dạ: tăng nội công và hồi phục nội lực 120 giây
+Bánh Bột Vàng: tăng sức mạnh và hồi phục sinh lực 120 giây
+Tây Bắc Vọng: tăng gân cốt và sinh lực tối đa trong 120 giây
+Khi sử dụng các loại Dược Phẩm, trên bảng chiến tích hoặc trong giao diện B ảnh đại diện nhân vật sẽ hiển thị dòng thuộc tính được tăng có màu xanh lá
+Người chơi có thể kiểm tra đã sử dụng Dược Phẩm Bổ Trợ bằng mã lệnh "-botro"
+
+IMAGES (2):
+https://sites.google.com/sitesv-images-rt/APXyLQck3xC7Wdfs-cNENS6Ylf-CDmkSI0ZKnLAdCVuHncbOK3PdzgXA7Hr56fFPkveyrxafrusfKQly0O0GqWwmjb1nBVNrbAWNPs8ousbdI7w4Guo0fmBmuzI8M_cB7Q_oR2qEuw7kMNJfyBJhFzfwPnAD4kw1LOUIMT_1KHWHm-WoiVgY8WYJT0HLEoD71_R4e_06IuY1D1SmF3G37n2VE9q7nzy4ha5yQzL46JzA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeo2KTmQboKVKsUeQX1NOoapujWSK2SFloY9hmcuGIwEx2_oCQACS06EokY1kib9EFgxWK4KVESj__6xa3kQvi6G8EG-Z3ZU9TKvNc1cbqPa57zSnCkbOiR4prLSpcnrgXytWkd7g8aCJV_OnNaUuTvblgUME8GYIeeJKAhMaLqnXNJqs3Ce22CneCT0FkLyjicLVlJkEcmD2j6UH507-qPHiB4jMcpFJMhks4Fb2U=w1280

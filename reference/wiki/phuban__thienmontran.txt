@@ -1,0 +1,109 @@
+URL: https://sites.google.com/view/vlktwiki/phuban/thienmontran
+
+role="main" tabindex="0">Thiên Môn Trận
+THAM GIA
+Phụ bản bất cứ lúc nào. 
+Sau 45 phút khi kết thúc phụ bản có thể mở lần kế tiếp
+Yêu cầu cấp độ: chuyển sinh 3
+NPC tham gia: Phiêu Kỵ Tướng Quân Quách Quân Bằng ở Biện Kinh
+NỘI DUNG
+Phụ bản có 5 ải, vượt qua 5 ải hoàn thành phụ bản
+Ải 1: Boss Gia Luật Bá Nham
+Ải 2: Boss Liêu Quốc Đại Lực Sĩ
+Ải 3: Boss Đại Tướng Tiêu Thiên Hựu
+Ải 4: Boss Thượng Cổ Hung Thú Đào Ngột
+Ải 5: Boss Gia Luật Hạo Thiên
+PHẦN THƯỞNG
+Danh vọng, công trạng, kinh nghiệm
+Khi tiêu diệt kẻ địch trong phụ bản có tỉ lệ rơi ra Quân Công Bài, có thể dùng để đổi điểm tại NPC Mộc Quế Anh ở Dương Môn, đồng thời nhận được điểm quân công
+Điểm quân công có thể dùng đổi vật phẩm chế tạo trang bị Tướng Quân, Nguyên Soái
+PHONG HIỆU CÔNG TRẠNG
+Hiệu Úy: 10000 điểm công trạng
+Tiên Phong: 20000 điểm công trạng, có thể mua trang sức Tiên Phong
+Đô Thống: 50000 điểm công trạng, có thể mua trang phục Đô Thống
+Tướng Quân: 150000 điểm công trạng, có thể mua trang bị Tướng Quân
+Nguyên Soái: 300000 điểm công trạng, có thể mua trang bị Nguyên Soái
+Đại Nguyên Soái: 450000 điểm công trạng, có thể nâng cấp trang bị Lôi Hổ Nguyên Soái
+TRANG BỊ
+Trang sức Tiên Phong có thể mua trực tiếp tại NPC Phiêu Kỵ Tướng Quân Quách Quân Bằng khi điểm công trạng đủ cấp Tiên Phong
+Trang phục Đô Thống có thể chế tạo tại NPC Phiêu Kỵ Tướng Quân Quách Quân Bằng khi điểm công trạng đủ cấp Đô Thống. Nguyên liệu chế tạo cần: Da Sư Tinh + Linh Chu Tơ x3 + Da Gấu x3
+Da Sư Tinh đổi từ Vòng Thái Hư Bát Quái
+Linh Chu Tơ và Da Gấu là nguyên liệu thu thập từ kỹ năng sống cấp 6
+Chế tạo trang bị Tướng Quân khi điểm công trạng đạt cấp Tướng Quân cần:
+Da Sư Tinh + Thiên Tàm Tơ x3 + Da Sư Tử x3 + Tướng Quân Lệnh = Trang phục Tướng Quân
+Thiết Tuyến Tinh Mộc + Hắc Ô Thạch x3 + Thiết Tuyến Mộc x3 + Tướng Quân Lệnh = Trang sức Tướng Quân
+Da Sư Tinh và Thiết Tuyến Tinh Mộc đổi từ Vòng Thái Hư Bát Quái
+Thiên Tàm Tơ và Da Sư Tử là nguyên liệu thu thập từ kỹ năng sống cấp 8
+Hắc Ô Thạch và Thiết Tuyến Mộc là nguyên liệu thu thập từ kỹ năng sống cấp 8
+Tướng Quân Lệnh rơi ra khi kết liễu Gia Luật Hạo Thiên trong Thiên Môn Trận
+Chế tạo trang bị Nguyên Soái khi điểm công trạng đạt cấp Nguyên Soái cần:
+Da Sư Tinh + Lãnh Trùng Tơ x3 + Chu Tước Vũ x3 + Nguyên Soái Ấn = Trang phục Nguyên Soái
+Hắc Ô Tinh Thạch + Xích Thiết x3 + Ba La Mộc x3 + Nguyên Soái Ấn = Trang sức Nguyên Soái
+Da Sư Tinh và Hắc Ô Tinh Thạch đổi từ Vòng Thái Hư Bát Quái
+Lãnh Trùng Tơ, Chu Tước Vũ, Xích Thiết, Ba La Mộc là nguyên liệu thu thập từ kỹ năng sống cấp 9
+Nguyên Soái Ấn có tỉ lệ rơi khi kết liễu Gia Luật Hạo Thiên trong Thiên Môn Trận cấp chuyển sinh 4 trở lên
+NÂNG CẤP TRANG BỊ TƯỚNG QUÂN, NGUYÊN SOÁI
+Trang bị Tướng Quân có thể nâng cấp thành Thiên Chi Tướng Quân tại NPC Binh Bộ Thị Lang ở Biện Kinh
+Nguyên liệu cần để nâng cấp: 
+Thất Thải Linh Lung + Nữ Oa Tinh Thạch + 10 Thiên Thạch Tinh Thạch + Trang Bị Tướng Quân
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội
+Nữ Oa Tinh Thạch nhận được khi đánh bại Tây Môn Phi Tuyết - Thư Viện Thạch Cổ
+Trang bị Thiên Chi Tướng Quân có thể nâng cấp thành Lôi Hổ Tướng Quân hoặc Thanh Long Tướng Quân
+Trang bị Nguyên Soái có thể nâng cấp thành Thiên Chi Nguyên Soái tại NPC Binh Bộ Thị Lang ở Biện Kinh
+Nguyên liệu cần để nâng cấp: 
+Thất Thải Linh Lung + Phi Yên Thạch + 20 Thiên Thạch Tinh Thạch + Trang Bị Nguyên Soái
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội
+Phi Yên Thạch nhận được khi đánh bại Tây Môn Phi Tuyết - Thư Viện Thạch Cổ cấp chuyển sinh 5
+Trang bị Thiên Chi Nguyên Soái có thể nâng cấp thành Lôi Hổ Nguyên Soái hoặc Thanh Long Nguyên Soái
+NÂNG CẤP TRANG BỊ LÔI HỔ TƯỚNG QUÂN, NGUYÊN SOÁI
+Trang bị Thiên Chi Tướng Quân có thể nâng cấp thành Lôi Hổ Tướng Quân tại NPC Dương Nghiệp ở Nhạn Môn Quan
+Nguyên liệu cần để nâng cấp: 
+Trang bị Thiên Chi Tướng Quân + 500 vàng + Thất Thải Linh Lung + Thiên Môn Kim Lệnh + 100 Lôi Hổ Tinh Phách + 20 Thiên Thạch Tinh Thạch 
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội
+Thiên Môn Kim Lệnh nhận được khi đánh bại Gia Luật Hạo Thiên trong Thiên Môn Trận chuyển sinh 5 trở lên
+Lôi Hổ Tinh Phách nhận được khi đánh bại kẻ địch trong Thiên Môn Trận chuyển sinh 5 trở lên (có thể xếp chồng)
+Trang bị Thiên Chi Nguyên Soái có thể nâng cấp thành Lôi Hổ Nguyên Soái tại NPC Dương Nghiệp ở Nhạn Môn Quan
+Nguyên liệu cần để nâng cấp: 
+Trang bị Thiên Chi Nguyên Soái + 700 vàng + Thất Thải Linh Lung + Thiên Môn Kim Lệnh + 200 Lôi Hổ Tinh Phách + 30 Thiên Thạch Tinh Thạch  
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội
+Thiên Môn Kim Lệnh nhận được khi đánh bại Gia Luật Hạo Thiên trong Thiên Môn Trận chuyển sinh 5 trở lên
+Lôi Hổ Tinh Phách nhận được khi đánh bại kẻ địch trong Thiên Môn Trận chuyển sinh 5 trở lên (có thể xếp chồng)
+
+IMAGES (37):
+https://sites.google.com/sitesv-images-rt/APXyLQdkChPtSHgb2Vu2qzXnzYJ9l6vD7EMsQona7-5oD9LdbkAHx505152SMCT5vOyEClAzBaMI1DmUc82dLoHxbDxpnvyQ58tmq1mghkVzbO4cHLmwMrE7dI2uayb_YTzgYBHKY-i_SfvVCbRguRWkiDf5-kYO3HKOVYtMnc-LCZj7Z5ZEhzyDxpucHfTvaZUsfbUtYwoqgVhCUkF9xaoxxE99_BNlOJh29YAyoBdaE_w=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdmUWZsBG34PWD9RwSRvhIO0vrzMcKS8tTd4ZApgovMzLAf1kLzL-x-ZlleaNz3PXkTWcYhkByngNMmI1WhqSq6VjVEwb9qbS2o4zYi113OxJ6cs67oU0c1deKB96WiQYtCef-bEm9k0r8CKY_f2I8P0QjA5kcgNNS0MzDR8Z4XktcQctfr-9smTQswF9s66UDBHor1g93HOFerre5SZYWZR1XdhPObI8Drwr254-E=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeSacyvOC4UFWtdHOlvNWJPqGt6Igam8AAPemzDBAD97QHZVVUm2vnduSEsYP4pMKkMUXTOPXv3y2TuhybFwl95nLnuo_ZRaaYYkwqM445UOkgeVvA1HDonzdlRKe5nHJxqyNhI-2k130Szief8QDEQ4y0c9sxa8or62cZhIuxyr7sEp25GlREtyZgEn7UOLc6-jZLu_wAyAxZ3BwT9c7tBXWwHhmmuePSyYdPdTfw=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcv_DW7X8-faIosGOACt0WXOKSo7hoiPQpB9_Akrrl24u23uvpZCZXR-jRCkbhNtQI3RPklJs5__zfkAZ7e1RDIbr7Hey_nsABsTqIVJQyZTmbfv16e9um6Kllw7QLmd47LoqAd2eZ8upgITqP2vcQMcQaY79PI54oIC5OM2Rcq06Z1F7D04SMW9vEwNkJFPD67zwGyZqt64EQfdUjjLToQOJlSJprlNUnjIiJV3hs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc9XByVSf7s749iQUuWtYJbYjQ_sT_AgTGCX-WM7af9egcvS2y4k8-zYDKXs27zJrZ-MbJ3xk3XkVcGnTLc1DHpezy71bF2axm-8kpEfNBsKzoCRHZo3fz3r-W_tXtLxggWAfKkWDwXdOybbtdsI4X6x5Re9T0qnau895FpUCQ8xMT5SwawTe0BhmyaaiFDc8yhUgk9u-YIVVz6HcyJYsvfQueRS8gheDtqUriqVrM=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe3rwm7ytk3hYY6zX_NmnM2C1k11X6UdJ5ei3HXuj8D70qkKs6odT-pHDzggq6WN48gq1bsHDGnHA5woPjhklsb1fcDRN_YXK-e9GHipZ489DBIewQrhQL_NTgwUUdyP9HjPeKJCKLllcDL8-Kmo9vIsyq9SnAyaDpegTt8IJ95OVUz4XmnHG2_5lgcnrrLoXDIMB5yiROQmo--fgabk09ZzSgfC8U57PnpEB8E=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcMEDpRb3af658wiG5_UqFd_SpyLK9CcGe4-Hizy0dQ0az4IfddAVnUAhYZ_5w8RDOjnxYipWy0RsGEtgPw6ILtz0DZS78BtPlT34Ynt2QNprYLUsgfVNt4xyJyWnyMnMNvr-JyTOgErTK6B9Z6cAwC89AlSuzpgDbcyWFDR6yVs9iDOLvHEXMacy3VnW8WCNbQbnOOSygrF0y0s45Dja6TSF8tA9UHAEBOob3QfRk=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcpK6KeyV8Hz7FJbiLOYgIRsCBIuTFuwG0FxCw3R4VbUUmCTd2SqKurPGevByDRH_ikw7kNrfdjE4OCWI1oq-rVuChkorNoWbWM7TGVssqkO9KKdLCamUyRATyYP01GC1ywI6v8j5J-73vosDk8G7_pMPE5SKxa4IVJ1IYQLaK_JUXOc3yynnfuwNaCIyH33E8gUKbx3CXVsFwWKlH4fZbVzXOEvGkCB50A295cEoE=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQekgo2n9mxl2ATrpulf_c-KQHrQpQ9sZPpRleHKMOfKiNX0tW5OivpS6IGxBVZZPh6K_88lqzHSZYC2gR_e_yBbR7Fbxty_hJA3ITKG7wFXsNJXJG0lPMTP4wsmQkQ3nX5ADecAUIexZuJrFl8XbPXDzB0FBcLHmoI4nmw3tLybbVYQWRSvOU4lNgA3tNN5lT3yaLtSkg0nRHGBWkDXPIFOXJQeEzfFY-ZDBC50Rxs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcvJzKG4pEvf1J72sLORvIqjlUtPr9TbpFJYUmE3Inxb3raUxH06b8tzqbVuA2CA3-5fmEl2idIpr-vh2MWzCx6H5Y1-LahDNbt2AdjvFHeE0WsUMcymRzXdaa2l8zt1dYW5fpF_fQZccpCmwDfqmd40fhQL5QJVyOhdbbLTA9JctaceTCY7JNaxePIWC3ewo_PGKVuXGh3kieOPpH2sLtKuLI2eu5xV6ymGO2LKcM=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQffXA8tM-e0DMW72yQDP4BALNUXW2VTXmlE3rriggxJ0J22Wy1-fXOUqUbvfuWRGDr8Ru--Juh2EnSI5boQ0bVtJPfJFF-SUrI7Cc6ORFsOGR7UZSGJyB_m7FKsoQwYOuB9unJ3_B14W9Ph6uubEBAG-uc9xP9xzw3JeBl8zIdhSKb5canyLeDvZAgAQ7YgLvmRRerufWheVHBMm7MB8CKqeAcstEzpvE-4RYFgZSU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcM-zYoPesNkdt_3yrr6_e1S4DnwDlqsMhRH_5JnddQSUmQ6hsaAlEUtYVOV1B_6mOH6s_8mvbHASB8Iyj0N3rHKlquJQwBfniODGTGsQ1rA0mYDcedlpj6W4qCR2BH0zdvrJ-sVV_kU_LqTeTS_3Upop8VIhmfMWSEKJyvGtvJ83X1hXLMB_5P9ETjkw80jawnEAKnrACFPtrWQfUBStmuo_GquWVPb3kFkgyA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd6znexGve9uHY_W8PLbbFPF0DIhZwGvvKkIZe8P4f1ifi89hm2Dc_ey1iy249J9NtDbZ5lePRCYIX0uvr3pYBuni-hVNzEqV3_UmEXx1TCAv9bHrrB76F00Lk41OLEUQ59WSdvmd57DHjaLm3H_MK0rm1w7GTPSze7rRTe46zraccgNgRmQc1aUM6q=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcYxdq8Jc2xw9ElpHLTKmsxuJF2_YUAhHQWlA2owMkz-F9AcLjHEvqIhrvK-6vOZV_i8jC00oEprVLuDW4G6L2ayWB3zhWThqrrw_-Nur88RNw9DwP-1ZMYQF6sdIl310ftIAqlVJ06MDc1SgJrDEcWqk7z5_ARSBbFaGfvjeF_hdtzKNkML0U60JiJWJOySxVx4NBZaawze9PNKXVOAu2rBQfyHVXZeOyiDR48=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcAF5UwT02muE7RVw_kZ6HWliX9VDrGVNxvZGsZ9St8_vHB7cBunSeg3I7yejiCcBrlVBSr-QOX5tf90QZ-oah1SXiFbRnWnGR-gnvZq6midVa_Bl04fv-GaGAYh-rhpBLF1Yb0Dr2v15q5o3E0Ur5n0RK-pRzV8nfCDdd1zypeqdy-xB41VYn6j0hm956-kO0MX1-miUlHtnhvU4gL__dBDp6Lr07ojgtlLt6u=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQckhZRJvK94-4CUTInSuNu4stAjEa2tFqvGSmUP38v3QvMHULsZVr5cFVoXwMB-6vjUYTn4Q8ozO753QmJUslq8bMJeNKvmGkbBqdatydevPZze_4PeuNeY2dg5z78H4g9LinZb-P7_nq2cKeZjhYNRpaJ9dQhxBUTt05X6Rji1TKt1Dwdz1Ir3gBpzqW6_Y2FBjD-RMtnRlBR599C9FIuFIyjmxeSf751Bmg7yLdw=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc1rZnSkG0SC6mRbwzRekxDkbzP7hfzvimp1fMmKvQDkVlPL7x1aWZQBJP_t7RxeA9FQeoesfG9Fllu4rm0zImuBH9e2klBA5dfiB8YXYLsPD7SroIB5Mkv1e5JjN71S5f6P_cIRHBkEJIrGgAK4RR7wtTPnlmI0YnnKBHQl2bEimmkdkhTXgMILeZnud_RJZcsHPq2pdANRX3zkXpI-FqRxBh_Tk9OYHxDT3Tv=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfhOuqmJ8oJ3FvAP2NFjFkpSVDc_PJh71eh-14ZKndBrcJrlhqwXoxBpiJyLrl6bSAOMzdMJlLwSYYTByAASImDg4QVJw1v-jB-8BdmcUnk7O3Q56FSGw8-_yGsAjguPCGYRlQH73AxoXBQvDxcfrXbdg_gdhhK5rxTRy-0w6RDMHafTeRPA3fH1C-KpseH0whnSWN0T02CcxhDejMoziifglUZ7WYzUWBxhe6dlqo=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdRKN1JM1Q0xW0Zbht2p8kfxDqKT-Rp1siljgpleOQrFW0Tcm7RwiJzWQzEkmaQo6pxR1Rfi60f0KT19lzEWz19u3jr-Vb-GehaWO17S26LvQ7ByVf4o36KHbUB53U6g7AVQHMMoSFiOOFuo7RtwwR13mIcgvbxeasjvva3adLPddxFQcmgbo7DbJVwGExXSnYONUhDJ2vOsiStHkoZ0vqLlslbijo2vUQdZhkE=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdD3XomiH-zQGpDaGZ6Cj0-AGBbOR6m_6F3QugDYz_StgWvoXXeMnLVnC3A9inWAAzp6kWPT56h05eFTM1N-3GXGZdGsjq7K2mEjVdz_WSwHP23lp_9X4RRAX4QG22A3T-3i7xVY_JxdHqkshESuX0pezW9G0u7z61gOhnJiYpWnfoCmuT9kqoubEkYfU8h33IavdTwNqIsPgouy6UDjVdy-KEJRd_Viaupcr0Me1s=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcJoFOnYL9OK5GUVXD81ujTaBz05Sk0bwc5BVDzBpY5hAz-t4qxAjcCArSx4YzMXctb31FwiRd6GJH0m4uTfsgZSgOTeyHDW6rnX6A9sREZxPaqFpMD9-OuRsn7_NOdj9A7dO0M7DQ0H4wJwk3ut1ycLJSA1fJJvfZJe9XtdnkIA0hS0Uhq7qaJWUt8tCjhprvnwkU3N8fQpo843qMffxDE_QIetVCX-OC3R4vA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdV1nMpdoK6aMTU_DAh_zi1qh9TXQrozvhKcxiKD69IROHnz_tAKsU6aE30tgLXaR_QevhLEomM7fQWOR9iqj0SfIw4UO7Tfg-a9w726wIjdf7-2nwqACgaL8pSYIGs5Fz9tnT0ZvbGRW_8XmIZZEOaWf39nLYtMy_R7m6Ps87LSSVdL29X5DzRZtMGRWDvHiphgDbfzCMvMaDEr8ZVX1eltXWRlUysADRjZOBD8BY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdj3Rq_61fhyyA87OBaY5xB2AVKThQ2CSHCmD5Owq6LeKjy471ccy1V9XBt2UcANQn19uNWPb9720YICVxpSPU8LNhy1gxSIT2N5qcUXfd7FuwcgBY2ZwJvZVb5L650Rd1LFBG7PRskGm2tlxhExzLISb-xNSxcZlhx4ZzpZSLrcnSjs8tbRzJtCk81CodMJ1d5z_L1YdIOI1vkaS3eIWXxH-enE_MEersedb7p=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcv4kl-1hbrOqlp3F8lBaf5s_Q0H9n4ALXREq5t9CnfnyGHrD77zr4jMljTvSVY9wgqiH6XLk6_xC4AzYN_Y-Jiz_Ag2kaWZJtixLq7qVmX9VaqRjCxyoEolxzwbtB70dcWL5KEzMCaZpdvteCu3wS1t5ggw-K9o0KQ5Y-qg2ntZS2iyhBhwHu9n2ydJ0POQtF6A7ywvMAdJAkxpambLVbNHIfEGB6mRTU6iq_khIk=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQemHlZYihe_H30OBmWlq3OilJ9V4RcWhF2eMI4ZFa-iiLmpsN_iQ47pXSRNEO_07jWOZWbz50aX2ZVZT_AMf0EpYmF4kZiWti446CG6xMw6yVk_hSLE6oeCoQkyiI08nlfauYMDb3CheCGwre092yfQc3TvdIlPBjKkb1awvMnhPhGspmCrZi6uK_IzjBUlYsgiQ0Hy_eU71lyUqLB0kfCZcWNPCf06zVFvhHCF=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdqky-NSyLHL5PU91eXvytuJdw0c7GopT__PMWxlcWeSYDojMZ0Z8XQ2m8ZzCMujykBHJsrk8piInnPCSwfHMVWjyIw5JvYoZzVonu3rnDw1OVJvCWErVlUveG8Jwoqkt-bI3nb1KM-IUUvX0IemXgdOZe6Hlm4d3X4ZXLlfYHYUSoyxvfxd3472b59RRR3DEKHzdf7JfWEdVWldO_9pVFDCYsdCtKu-DCuUBVTtSg=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQehlT0Po3tzYPx0FUbXH5RMXsPClKLp_DuF0PbS_KAD6FUj6vmSSLLV9fjf0q4_bH7qDIFGaTzZQn_sxjQHNwAGmf0Y2E0cttgkSuAg5UuOYbwo-d8tsxOivtQcpPmMrnCBEhuGhDAUG2NlfqE8xhmSWQk8ZRepuCklGJ_x8BI2RNQSVhUVX7TQwXiTAsvTYiV7EfSINIOXll6bd1DyTBXs4ps2UjKEQSlODaQ4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf2nr0fuu-0Bv8579pmzlYPfH-_3tGNld7TL-mB7GOi_kkEtF6ItUSYtzzygd3zaQOdHtsKSWO82acqvK6Ikyj3K0CQSrd81p4NfL7-VF2wn1R6r7FmEFEPQmt2xBbYP63IXg31T0yO_TQ-rdUm1qm7KZzRXM4ZrjZliWcDRraXwA2o2JTBfK-ZFPSnoZC2Bpekta5uJjIHGCifWNOTyl0SOKysS9ibe1bRaANGYJ4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd80eYC9r1wFyvh8T60APsrunoIkn4mZNdVSNOjxD-IfUn_XMWMF6DQ4CYEa1cVyePkyi-O8Nz7NTVF1jzIqfTaZbP8stEmWliJnjaKyEaVEBbwUS1NwwnAJ8D6gF9A8HWhQVG9phSRWw-QiqyrVTiKFInlQlaMMIxbi-cRWCR_mA9Xu3Nz72DrI0o-SIWO-z3VeYqgKxv8qPW0dACt8XaF84jXT_4UICpN--8jbf0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcljSIc0e_NcJJbVSZZzqCbI-LWuHEkGhIMlGwFM9TrWImPW2W92xF7GLOAiVqimvi2I2kRX9_fAcinYWJGe6FZuilvlxiqfNRAcPMzlHY3sbJ_VSrNhUBQcjcBidJMDxlM0iAEJg55TOZzM3C-57xoS8gniBi_PUQ9Kwrnm4gavYjPAxyXjd38WL9Nl0B46BcngNgP7ToaUNTMtia9W64jsnAyCz4u0FMC-f8cewc=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQchuiY09CqjYbPS1F0ipG2hWQ1W5ufW2hk293qHgcBfarhSEClFW_ujM9VS-BjBQQ-odxi3ondrub3KZA5-3wCtLkmJs0BunDBCLPpAsKaxCg6UgdwQ1T2CM9_xhPYAUi5ZXWuFbSx6MgisTsD5Wl78d202OEbn86nlihsyzPSy73pRv2fMejDHsbRRJnNZewSuKTQ8SUq2fIR_8nU9Ub6tEy5rJwDwVQM43fQn=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcZWoERyYW2f365rrpFv6MiITopq7bM6IMD3bvHZrLDwS6ByfaAIIATdMe5PcA_C3MT6DR7zgZ3f2etXTRZhvpeqKgi-O9AqR5jE1IXgJVcZYXs-U6sSxknlGdnl1k-hhA8pbqeGhATRgJkLHY2BDRpyw0d_l9QV25BbAWUUbh6nj2qH_4rVCIXfAc969c=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfdN_W2xpbEEMtUEsTFzdhK-xAAKXM6uvP9tEA4tcq46-FQHvKV04TnNwoIkyh5m5Yw3qvxW3UfudZ_EHDErbRcW30O3pa0ho9fny32tC5hT4mSsnTnoF39pbF6u5qhI5Yvw7BQUVCk--xnfGp9FSPRUbFXq5fT6ca1TJtLXry1oYJTx9fUtTFrQK07eB6oETQ9_r2gJtown0lgBwuRiNTFoUYVq713PlYOez1ctZo=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQceABGdpMYRU48Pr-8strg1wm51jl9S6lSekU7Qzj7N2ugXO6MiOMavts3XSTazxtoKucCNywB8T2aE_cbirAAZk0tOX29dkheB1FjBoFHR2_lc4HaQA7_Nkpgeio8Ew4HjTQxF_1wLCJ4PpWJSxvDLGrCOL6kcNbRuoEmix3PEGMrgTvxdG-lUJnGVYSudEBZvK6Nxx7_62GVCN6dGDPMVCR0hIm-UksS_tut5E3E=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfNrWinfn1yebX_SJDS5WWWq8MlcAY2iDlTFqpj6RSgyiSXyFLDXwqTuOhQLHCUyL4fYObj3CbF6H3j1s4CYO4-etpifPBWqEiiP-CUrN0PbIdJgnCVV0CUqqEIq0sEgEeJ57E3_dCuco0NrZ3q-18aiUMSuJZkjh9RMGpUnJRL_-G8-lozKrTeiDIb6_NVPGxjVgVUQHXu1j1kqubq-RIgX2J4URXg8Q6C5IFPNow=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcZ2ZE_R8zOyKcxpCnU2MbYbV3TR3WrxOHM54heca0oD9WMtRu_B1_fwv12SGxAqbI-KDeDCGc0rZEeG5GZwdYMGMEIyenqQ5tjdjptlU9Moy1mxvwJHKTgkNtS_CgFQaKHPLHPYPmHKb51HwCbPm-RNLllrpwfgJv-i_CamoSSqik3rVtaEYhZiO-3JrUr-RWMOy16wHwCTB_9mu7WTlo4l7MG7n15QcY11gAGZv8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcA2-UB7T0FIotZV3MOAZX8JE0D4dYkeIvgjvg60-3tLk6HA8ZpFtobrRlncAeQ0bXNdZ3HOYtlmBKV5NofG9No393mRreS4VfLXT3JH7wRt0u0tQNd8UDRlF9kxUIl9KrshK-PJJHw6pXMII4laioZ3dJz62pkQJs9kBf0g27cC5AzjvJzihL4L8U8eipGcj0-ELtkT0bOdNxpZLZjatnetcn8A6tXakk6slDdwkQ=w1280

@@ -1,0 +1,18 @@
+URL: https://sites.google.com/view/vlktwiki/hoatdong/tainguyenchien
+
+role="main" tabindex="0">Tài Nguyên Chiến
+TÀI NGUYÊN CHIẾN
+Tài Nguyên Chiến diễn ra mỗi 15 phút 15 giây 1 lần và kéo dài trong 7 phút. 
+Khi bắt đầu hoạt động có 12 Rương Tài Nguyên được đặt ở 4 khu vực ngẫu nhiên trên bản đồ
+Người chơi thu thập Rương Tài Nguyên sẽ nhận được điểm Công Trạng và Gỗ Quân Dụng, Thảo Dược Quân Dụng hoặc Lúa Mạch Quân Dụng (Kiểm tra số lượng bằng lệnh -tn)
+Tìm NPC Binh Bộ Thị Lang ở doanh trại Biện Kinh để tiến hành đổi tài nguyên: Mỗi 10 Gỗ Quân Dụng, Thảo Dược Quân Dụng hoặc Lúa Mạch Quân Dụng có thể đổi 500 điểm công trạng
+Tài nguyên cũng có thể dùng để đổi các loại Thảo Dược từ cấp 1 đến 10
+Khi thu thập Rương Tài Nguyên sẽ nhận được ngẫu nhiên nguyên liệu chế tạo kỹ năng sống trong 3 cấp cao nhất và độ thành thục
+QUÂN CÔNG
+Quân công nhận được khi đổi tài nguyên lấy công trạng tại Binh Bộ Thị Lang
+Quân công còn nhận được khi đổi Quân Công Bài tại Mộc Quế Anh ở Dương Môn
+Quân công sử dụng để mua một số vật phẩm chế tạo trang bị chiến trường
+
+IMAGES (2):
+https://sites.google.com/sitesv-images-rt/APXyLQdXEQkX-tBdGfrqfCo3816tFMzHA76jVi_Ap9mxLsIq7kBhiWDzNmKeumxkB2g9btd-zc38lTEQOsqtlA6gLZxY0j7sg7TMdCp_t6lIMJYNI8apdLb1K9-LS99ezGn9PAYzmdaWKKNVrABFqTmDJItn8Xxa8szhBT84fjIDYNc1dMr3DXuJF8e8n9Y2Tf5Th3JcQh_VplHDpcv8KZaASG3PfotqbLDxiQgdl0Gf2Os=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd_c7A_otv47dqbNRc9EF43KPQ9m7Zwm-PrYk7sIZBCkBLQGYkrM7M3S-OgAEcZrZXqZuaey8gkDfktLmZrM2AhAELhnYhri3rEmFHWmTGmu3lcjXVt_CYDl19-XGhrrdJQtA98Nd6kNrcuPMk-7MvHmShMtVD35iidCYbeLAKfvo9hE8c-GN7r1e6ZHVQNypeXyj4jiM4EUMPsa6jQhjW87ee21SxSoTJnA3py_C4=w1280

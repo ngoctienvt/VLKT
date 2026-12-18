@@ -1,0 +1,51 @@
+URL: https://sites.google.com/view/vlktwiki/hoatdong/nhiemvu
+
+role="main" tabindex="0">Nhiệm Vụ
+NHIỆM VỤ TÂN THỦ
+Tiếp nhận nhiệm vụ tại Dã Tẩu ở Biện Kinh đầu trò chơi. 
+Sau khi hoàn thành sẽ đạt hơn cấp độ 10 và 1 bộ trang bị cơ bản, vàng, mảnh thiên thạch và các loại dược phẩm bổ trợ tân thủ
+Phím tắt để mở nhiệm vụ là N
+Sau khi hoàn thành nhiệm vụ Tân Thủ tại Võ Sư có thể kích hoạt Khinh Công (phím tắt C)
+NHIỆM VỤ THẾ GIỚI
+Có thể tiếp nhận nhiệm vụ thế giới sau khi hoàn thành nhiệm vụ tân thủ
+Nhiệm vụ thế giới tương đối đơn giản thực hiện
+NHIỆM VỤ HOÀNG KIM
+Có thể tiếp nhận nhiệm vụ Hoàng Kim sau khi hoàn thành nhiệm vụ tân thủ
+Nhiệm vụ hoàng kim là các chuỗi nhiệm vụ tương đối dài trong trò chơi. 
+Theo quá trình phát triển, người chơi có thể nhận và hoàn thành các nhiệm vụ hoàng kim từ cấp thấp đến cao
+Nhiệm vụ hoàng kim mang lại rất nhiều ngân lượng và kinh nghiệm, danh vọng
+NHIỆM VỤ DÃ TẨU
+Nhiệm vụ Dã Tẩu tiếp nhận tại NPC Dã Tẩu ở Biện Kinh
+Nhiệm vụ sẽ yêu cầu bạn tìm một vật phẩm để hoàn trả, độ khó sẽ tăng dần theo tích lũy nhiệm vụ đã hoàn thành (bước thứ 10 trở lên tăng phần thưởng nhận được)
+Mỗi 50 tích lũy nhiệm vụ có thể nhận được 1 gói phần thưởng
+Theo số lượng tích lũy thì phần thưởng sẽ tăng lên
+Nhiệm vụ Dã Tẩu mang lại một lượng lớn Bạc, có tỉ lệ nhận được Hạt Giống Cây Tứ Linh trong quá trình hoàn thành. Khi hoàn thành 20 nhiệm vụ sẽ nhận được Ngân Phiếu Bang Hội sử dụng để tăng ngân quỹ bang
+Mỗi trận có 20 lần hủy nhiệm vụ, khi hủy sẽ tiêu hao 1 điểm Tích Lũy Dã Tẩu
+Khi nhận tích lũy Dã Tẩu ở  mốc 200 trở lên sẽ nhận được thêm 1 trang bị cố định ở mỗi mốc
+NHIỆM VỤ SƯ MÔN
+Nhiệm vụ Sư Môn có thể nhận ở Chưởng Môn các phái
+Khi tiếp nhận nhiệm vụ sẽ yêu cầu bạn đi đánh một số lượng quái vật nhất định hoặc tiêu diệt 1 Boss Hoàng Kim
+Phần thưởng khi tiêu diệt Boss Hoàng Kim sẽ x2 phần thưởng tiêu diệt quái vật
+Độ khó sẽ tăng dần theo tích lũy nhiệm vụ
+Mỗi 10 tích lũy nhiệm vụ Sư Môn có thể nhận thưởng mốc tích lũy 1 lần
+Nhiệm vụ Sư Môn có phần thưởng là: kinh nghiệm, danh vọng, cống hiến sư môn. Có tỉ lệ nhận được Đại Nhân Sâm và Tiểu Nhân Sâm để nâng cấp Mật Tịch
+Khi hoàn thành Nhiệm Vụ Sư Môn có tỉ lệ nhận được Lệnh Bài Sư Môn để tiến nhập Mật Thất Sư Môn
+Khi nhận thưởng tích lũy nhiệm vụ Sư Môn mốc 50 sẽ nhận được Mật Tịch Môn Phái
+Khí nhận thưởng tích lũy nhiệm vụ Sư Môn mốc 60 trở lên sẽ nhận được Yếu Quyết từ thấp đến cao
+
+IMAGES (15):
+https://sites.google.com/sitesv-images-rt/APXyLQfltA91o2AhQDtq_AJNCNUdusCElTEgNPVzQEb2wkyvl_OXo4NS7QX-c1ykWXKXv8dxG5P7RMj8psUO8YWIeAi7vdwsswsHlhqKBOYfkPVup13f1jq2Uooxd-4rTr78f_QI9CLEFUIXHKHrgTn5EMUhxiyZitkRjPz9QtOM9QCeTEbTGkeEMefgPMsjf2TFHWKrg0QHeLpIFJdurF9Nukb66ppzoxoZ9_ptJM-bEGQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc4tN6gaKzSTLawcveu6RlxpzKY3iwIDcQ4YkCcBzh1Cpt9hKaaQGXXRFTqV6fTc_M44nfDVjc-TUqqHBCqvA4Rv3Ns3QY5apB0lbcNG6jWgqBjDer-L1gAcVGpK9vQu0jB2ZXRgi18WV4z_wYNfOdWx7DPuNZTKidqE7ddTmaiGxVFBokBT7vreL2_TK6rGLQ9amvBIGVxuPqsrB5LPCNtY1LDXJle4Z5QWw0WmeU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQehPhkLzMTC6qmltz6N1lsLwpIpTntlH5NyY74uF4jYjceazPSRC8xwL-iJyYJLusKsIeZOtt4qC-9_4ciqcBKbzcy4VvEZc35AvMy2dqK-DukP9Ao8UsDTQxbF2dvByTiy-kYBRqPfLIGV186GGoplqJ-KAwjydV-2ddONjEEsgM8k2MIhLrQti3YWlO4otOyiZcBsIWYRG4SY5ptl1PoQ6nwkUbiBjNROJ0jVTMg=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQda1YSx-I2LfQL_0eFookgt3x3WZuEx_voWvsWlMfXikaMXpM4YNDoDrtsmxUtT__CHdz7uH58KvmtI1gNf08g915CreLL9l9RMgfAmMNDcMkAAFTR9xe4W3x8-1cPYPtgkW7uLk7T2RXAA9qg0Il4164ik75COpEPbaU6AYjxgYUXK0D4CrjON4JKXrlwd9Cux_YHtMWU7AZz59Rspa7fWQCD-EYE3Jv0YcxPftx0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQexC7J9sqot2-XbJtF5q_mjd9jh-EqSFFM2zSpYRb8Xn0NVVRRAlyG-Jne66uDdsc0N6uvEzB-riBDksL6WlVJUz8U_UG7gVMchPhBqhv88iJ56A2Y9yak6HMKwOeZ4cFoMHn_cxBwolB2nsTLQNIb6jyYxJDieS4h2XeX_uIEsDiiADL2bVP499YMIP05Zw2TxhfMFswoIG_helrsLNz6XkXYzAFwPazTQx08IOEQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdg8nEXfr-DFAj4Rc15cd6J4nPpPessfbl57QlN7F713DUNcFxI29Nt5odkQ5wknLl5W5URHOejwn5sMF5LQ-SP9AhyPoJuq4xw4FoHFqBGmUrdj1ozCfVqBmGv5TAlLz1Y1lpDry8macSM15L3qnGqA509xzukCM61OP9FXr0iGfowkK97LZwnF4EmGmI1KtcWsrxFdIqdDqMchwyOf7DKiIgzvaN5yO1FsfrXoMQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQclveXcDPMIKXPjg6JF539DOK6FCCzeK3H8F3J7Ta_FkQggfcIAYGSq8_8Bgol2WHesQsiseeqTEydHzIsdTdS23Hd6YuG_Ed_2AeVvwcA1cr0WhIzdei2gNEBEYnaHrvTyiHMBnA_m6shMGnbdTVtDyS6BVZoHN-g78C2IweU-DIKnYdcpMqS_mrWPP1iKf7RucjnIJltdsOQtARy8wLL352vzUjRCwqQIgG8GQP4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdEybgXje2dDm5nQ0wie3S9AgXyABXQvTu_JVskQ4qaSZKbWhERFtPhfIUDrLOPbRocM2DweobiGx5EzAcScSGCik-ONBYmtlbX8t8P0mARJM0IVmmjQKOSdMEcwGxeAh9a7ADLWL8ZE_acrVxI_4qKWP0oLe5-_f2-Koa6ROSn9KQpy6DYvEFFEKwpWAPoqEDy8eX-E57hzT353vHw15Ix6YY4EJWahLrkQSUmn1k=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcuPTCZk4xiPHS31W0GrgvJ3AiYMrFwyzlqZyIRw8e2zXTp44Cr45IiZOuTJpPutHWSVbgXa-iFDgyW8OpSeDWEDRSoUa4IHtxyih4Gpgke9uVKONOwXS9TZ2R5lgwhQ2tW3FESBu3Xec17qlrSMLvNF8kO-ZmgHvZhGnLh2d1FnPYNH1iVZ9BOyltCwXpeSFs4VbDLYFr-XtDgcnLLIalIUg-KTZ2GQj4_0dip69c=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdGFiwVVccKqYC2pb7Z1ns-Hfdq8-N9nDvVwg4AYk6dVbT0a76fecvECavboJsCdqIAHHLoAn_11_4S1v-GeHOdE6kOjFWUXVMvjfepMgUWOXEdjgPO5ZXfC-D4JTbb4lnLHK_0ZS21Qa2iJqGFeARmYJU-uAjFD6nIYykmqhdK1fbmMzQ7-jxm4ZyvBGc=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeQE6iiBGC8slDNm-MZ5oRsxuRvjOS7SYRbOvQbuAesGKPgdifYD0L99iq8tv842n6zS4FPfTMCCny21SM5UcWjuVPjXrNKvgCYqRO-jWI8zR0RME5CVJVChu1pJsQlBUQPBfRAUESI_lXN313qoxHo9vf9pU72idJ9oml8_26pVfxaED0oO4hXbCEhsSR7MzLF7urhIWJYF-jo22MVyXJNU_ABb7VyGdMtd8H8G8c=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfgKZPhvrDZlTGZ3CqM48ce-CVpxbmfDlsv0QfX0tIOv8GeZf4LcPG2AsbggwpjXFbQHgC-2Ce9U5e4DHufEmMPw8EkhkM61QxV7W1JoS0E3eRZZ5l3QszqiktyIYU8-8vpJNquke0Z4y04y44QDWuUiz9wtC4aGgzQfi_357orOgm2-Us4ipEpEWL4QlsAaovEfm7trpw5REQ8Jc9egnYWfEg3of0m5yGqEDCSXJs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeKa1WbisHZXraRy-82z_UCZLHObYd-U9Dekpd-vWLsjzTFq-6YZBAoZyotjx5VXRc15v-sxtlaOSKon7b4ke1wA1e3Hw9FZD_Ra55J87U57JUwNNxXbowO5Zk6uv9cLsrK4ejbhCpVyxe1vcmfTcPLPTIeEIgmkzPckdL-jnC7ZviR6HBsRSM55f0iuv9bemxvRlyDYiNzZFxjdcCJZVtr0oh7Y2aYk6y5aA5soH0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeRZXuHCjug94p4XK0DxIlP5pRnwR7jXrBgbPdqBqLV2g3sdQq6fWtQHv3zcdMUf1bHSV1qVbLMcyaRQ-r97V9Hv9xbQtvQwWE0E6fyXLgKKkvqZbzfzK8KEYV_zMNcEZnRehnfq3eRiRGVr9G0Nd4qM60itYwYcIhhJ8BVJcGfFqjfc6zyhewMldNAM9Q9p7aGJ9iiIF1-hUp-MEX9JylNhbh02AR8EuJ7_OLUG4Q=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeiwsr4Ms7eCeRGvD-UapD8kj0xD53saM45irbzs_ox4c2Q85_AvLn9DN4yixhgnmpfYMJ2uO_CXIbIDKjAWDIfalhw0uO_lI8-IO3CvgKqiC3C5mTeQqR6ywxrxloBblEqzmH10fHYqv3MVsHbBKslmhPzxCPR6pP5XHgZIYh1hBavjEmSLaSAqpQprAzGkqXUUFB-psVgWVjv23iRPZldAGPAZCbEGqSbxK3IOTk=w1280

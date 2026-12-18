@@ -1,0 +1,57 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/trangbi
+
+role="main" tabindex="0">Trang Bị
+TRANG BỊ CƠ BẢN
+Phím tắt mở trang bị nhân vật là B
+Trang bị bao gồm 6 món hàng bên trái: Nón, Áo, Quần, Nhẫn, Bội, Vũ Khí
+Trang bị đặc biệt ở 6 món hàng bên phải gồm: Áo Choàng Kim Xà, Huy Chương Kim Xà, Giày Kim Xà, Mật Tịch Môn Phái, Mật Tịch Giang Hồ, Thú Cưỡi
+CƯỜNG HÓA TRANG BỊ
+Có thể tiến hành cường hóa trang bị tại NPC Thợ Rèn Mãnh Nham ở Biện Kinh
+Khi cường hóa tiêu hao bạc và Mảnh Thiên Thạch, Thiên Thạch, Thiên Thạch Tinh Thạch (xem trong Túi Thiên Thạch ở Hành Trang)
+Chỉ có thể cường hóa 4 loại trang bị Nón, Áo, Quần, Vũ Khí. Không thể cường hóa trang sức
+Cấp cường hóa từ +1 đến +4 tiêu hao Mảnh Thiên Thạch
+Cấp cường hóa từ +5 đến +7 tiêu hao Thiên Thạch
+Cấp cường hóa từ +8 đến +15 tiêu hao Thiên Thạch Tinh Thạch
+Bạc và Thiên Thạch tiêu hao đối với vũ khí sẽ gấp 2 lần đối với phòng cụ
+Cường hóa phòng cụ tăng 2 điểm nội ngoại phòng mỗi cấp
+Cường hóa vũ khí tăng 10% nội/ngoại công kích của vũ khí mỗi cấp
+Khi tách cường hóa sẽ trả lại 100% số Thiên Thạch đặt vào và 70% ngân lượng đã tiêu hao
+Có thể ghép 5 Mảnh Thiên Thạch thành 1 Thiên Thạch. 5 Thiên Thạch thành 1 Thiên Thạch Tinh Thạch
+Nút Hạ Cấp sử dụng để giảm cấp trang bị đã nâng cấp như:
+- Lôi Hổ Tướng Quân, Nguyên Soái, Thanh Long Tướng Quân, Nguyên Soái hạ cấp thành trang bị Thiên Chi Tướng Quân, Nguyên Soái
+- Long Đằng, Phụng Vũ hạ cấp thành trang bị Tử Quang Viêm Đế
+Cấp độ cường hóa tối đa phụ thuộc phẩm chất trang bị, trong đó:
+Trang bị Tinh Chế màu lam: tối đa + 7
+Trang bị Tốt màu lục: tối đa + 7
+Trang bị Hiếm màu tím: tối đa + 11
+Trang bị Sử Thi màu cam: tối đa + 14
+Trang bị Hoàng Kim màu vàng: tối đa + 15
+Trang bị Truyền Thuyết màu đỏ: tối đa + 15
+UẨN LINH TRANG BỊ
+Trang bị có thể Uẩn Linh bao gồm Nón, Áo, Quần
+Thuộc tính uẩn linh cố định với nhân vật, không ảnh hưởng khi thay đổi trang bị
+Vật phẩm uẩn linh nhận được khi tiêu diệt Boss Hoàng Kim (không bảo lưu khi save game)
+Khi sử dụng vật phẩm Uẩn Linh trong hành trang sẽ kích hoạt thuộc tính Uẩn Linh ngẫu nhiên tùy vào loại trang bị và cấp độ Uẩn Linh
+Khi sử dụng vật phẩm Uẩn Linh cấp cao hơn Uẩn Linh hiện tại sẽ nâng cấp độ Uẩn Linh trang bị lên cấp cao hơn 1 và vẫn giữ lại thuộc tính hiện tại, đồng thời giá trị thuộc tính tăng sẽ cao hơn cấp trước đó (Tối đa tăng đến cấp 6)
+Khi đạt cấp Uẩn Linh cao hơn sẽ mở ra các thuộc tính Uẩn Linh mới
+Sử dụng vật phẩm Uẩn Linh đồng cấp sẽ tẩy luyện thuộc tính Uẩn Linh ngẫu nhiên trong cấp độ
+Khi tẩy luyện thuộc tính uẩn linh sẽ rơi vào ngẫu nhiên tất cả thuộc tính từ cấp thấp đến cấp hiện tại. (ví dụ khi tẩy luyện uẩn linh cấp 3 thì đều có khả năng ra các dòng cấp 1 2 3)
+KHẢM ĐÁ QUÝ
+Đá quý có 4 loại và 8 cấp độ
+Đá quý khi khảm vào trang bị đối với mỗi loại sẽ có 1 thuộc tính khác nhau
+Mỗi 2 trang bị có thể khảm 2 đá quý không giống nhau
+Để khảm hoặc tách đá quý khỏi trang bị cần tìm NPC Mãnh Nham tại Biện Kinh hoặc Thợ Rèn Lưu ở Phượng Tường
+Đá quý khi nhận được sẽ đưa vào Túi Đá Quý (Bấm phím I mở giao diện hành trang, nút thứ 4 trong 4 nút ở hàng cuối cùng)
+Có thể Di Chuyển Đá Quý từ trang bị này sang trang bị khác tại NPC
+Đá quý có thể nhận được thông qua trao đổi Huân Chương Anh Hùng tại NPC Hoàn Nhan Y Y ở Phượng Tường
+Mỗi 100 điểm hoạt bát trong trận sẽ đổi được 1 Huân Chương Anh Hùng (Không bảo lưu khi Save/Load)
+
+IMAGES (8):
+https://sites.google.com/sitesv-images-rt/APXyLQdf0R_g8Vs88ELsn1VXAY6tWgeh0if5n6-480xbWVHxjbxXCjpKotRYdEloVibfWHS7iebTOQu9kntvxYSNwuvdIGDsfcZV_8Ml4eK66oH6D1hd-ksKA-73LAsQRcmOsV3I_73PX92lbrv5KOKvHj1ebHQBEi49eOSkne9BOBzkTjA6zztuI2eYwQJbtMeKDnWm9HrQmtTf8o9xSvRPSfyeDg9aW-xl9AP5qaGGMVQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcLfCJyqrTEcK6ltdvYvuCyINApvlvBiGx7Sr4sFJTj8s8jGRo3QuLojQyjXaI7NnOg2-8Kt3316-xZavIUySQLCCShmw-4Nxa5HEHVeCfNy9Le-qXXQw6OUHdWQh2HGV78UO0LrcLukwSQdO9gsUGQTb1MvsVmB-nRFtrJLJ5IUFAEC64KQkPgniBjf9ckrVmjiK2cuKtdzKyVx0jpNw1gFYiWMoJJ6qGe7eO8Zro=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdV1Fyqmy56efpN6Asyl_IgJUSaBGzRsD4hzRZnQffcjF99Z0OK7gNaVPjaFnvUWi_1hffDHXZt4QYh2C6zrdZKMgW1KbENyrTeaeIpoMr8kG3jJEySdW_KuaDzeCfDr7ioX6yr6Wz_xBTSbzgCdGouu8aGrizWPI-RgyfJDarOsrchoeGCVtywCNJ0MklQ6wc_GmhDF6tIIChenShrtN6VQMHBrkadrIwwGAL_NV4=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf5HRjWIItApMNrIVeQRA0ecM3_8NyfU67M14zfJRwU1MNw97-oJt5ZzMhFipDHk6jSGs7yFl_mU-4qvghRHl4vy-o3HMHDOXLnONkltNKJOed9m77jU-JZ3e-xJlhvM0gCoBPz9idbIVwCKBzur5FfsGMOCden3tjA33dVb1xF7tEjCd7JCo5M4i_AiDKQx7WG8gJPob0eXXXv-WS7SVGHMoe6HAlnskJ0GGBNkgs=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQecoasJI4r-R-1mKnjlvW8oUOe0lsPpVVw1tNFYsGX7W1uhiVbWHsnmhAu1A-U41s6MGTkcvMOGazYP3lW5pDVwZEnegMs02nOd7-ORVECog9G68xjk1-2GnefhLHZ_X6CewQq_nkWMfL3Lfss9cxDiwhmmivYTIbbYJgRe-9WvWQm37cxZ6wokMUEiZJA7wFSAx_X2_fdUCR7GvXMDaZw7IH16J6B7gAO_wv-dwzQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcQ67gm1iwKLqVqmghVAX6mv5tsMcrEozSbz0bcPYrA29NoIg2-ncGtUSmdVDYJBowramNrCKICVTMJsqKySitDCPHaSXFdPD4dxSKF85JxnOUwl5VJpEgeN1S5trjSojohh1r-Hfxqfi41K8Dtmrox4za4ck3gSXfZbYiU8MTmcibCUVZW4XAFChJzlhWiW_sk61K5_Wz2jZxUjDc5cyTxcJ0Mv5GywarcGhj45Bc=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQduxXF-KkJHYp2g51bnimqLbTVeYvzPyWLrV7xCC3NzpJWqxmpVebf3eQRoX2cfsWwzH0WeFeic5KExvneiLU3n1c4hdnYxURiAPymN6nJGXMqY0QxhBBFb_JZAzGSTT0ASIuP-hpDYY8l4V6vvCvYKSeqgUR5CNDR9A-8bLa1Jz_XDwCK12aK3vlaO-uoxMUJcY6pwwOXPQp990uoOG-At6E620XnBfdRDKXtj=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd1FlP05gXdgQLVHpaux1qTFl-X9RYuaE2cmpVcxjmNrrWths7nD07WWvMPlpi5YiyHpiVLB0BfDOnaCGcclEm6N09IpayU-H6vtVfwKgtI790h6Z9di4E3lg-xLRj9Ziffzostgfkpt8XoH1cjkTZ_xvMbuRYj_Md4rT2zHQPF6t970PJVjRKDdhIN9IYjt25irqeHLYGvmZi_JuIf2UXNXL8EHCh2inJXdLOpHJU=w1280

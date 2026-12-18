@@ -1,0 +1,6 @@
+[0.232] host: start host=True bots=True secs=40
+[3.364] host: peer connected 1875486985
+[3.397] host: peer connected 33293722
+[3.446] host: peer connected 530956545
+[41.210] host: FINAL kills=4 hp=90 accepted=141 rejected=297
+[43.198] host: RESULT host players=4 kills=4

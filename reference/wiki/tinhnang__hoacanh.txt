@@ -1,0 +1,35 @@
+URL: https://sites.google.com/view/vlktwiki/tinhnang/hoacanh
+
+role="main" tabindex="0">Hóa Cảnh
+GIỚI THIỆU
+Để mở giao diện Kinh Mạch bấm phím U
+Nhân vật khi đạt cấp độ tối đa nhận được kinh nghiệm sẽ chuyển hóa thành 1 lượng điểm Kinh Nghiệm Hóa Cảnh nhất định (Tất cả nguồn nhận được kinh nghiệm đều chuyển hóa). Có thể sử dụng vật phẩm Bồng Lai Lộ Thủy để tăng kinh nghiệm hóa cảnh
+Người chơi có thể dùng Kinh Nghiệm Hóa Cảnh và Linh Phách Đơn để kích hoạt 1 mạch Hóa Cảnh
+Mỗi mạch hóa cảnh sẽ tăng một thuộc tính quy định, sau khi kích hoạt đủ 10 mạch, người chơi có thể sử dụng Hồi Tiên Đơn để tăng cấp Hóa Cảnh lên cấp cao hơn.
+Cấp độ Hóa Cảnh tối đa ở phiên bản 2.3 là 6
+Giới hạn kinh nghiệm hóa cảnh 999999
+THUỘC TÍNH HÓA CẢNH
+Mỗi cấp độ Hóa Cảnh gia tăng:
+130 điểm tiềm năng (x6 = 780)
+Khuếch đại sát thương gây ra (5% x6 = 30%)
+Thu nhỏ sát thương nhận vào (5% x6 = 30%)
+VẬT PHẨM
+Hồi Tiên Đơn: (Sử dụng tăng cấp độ Hóa Cảnh)
+Nhận thưởng Hiệp Khách Hành (3 viên)
+Nhận thưởng hoàn thành tất cả nhiệm vụ Hoàng Kim và Thế Giới (1 viên)
+Nhận thưởng Hoạt Bát mốc 36000 (1 viên)
+Nhận thưởng mốc lực chiến Uy Chấn Cổ Kim 76700 (1 viên)
+Linh Phách Đơn: (Sử dụng kích hoạt mạch Hóa Cảnh)
+Nhận thưởng Hiệp Khách Hành (40 viên)
+Mua tại Thánh Hỏa Đàn ở Quang Minh Đỉnh
+Nhận thưởng trùng sinh (12 viên)
+Nhận thưởng hoàn thành tất cả nhiệm vụ Hoàng Kim và Thế Giới (1 viên)
+Nhận thưởng mốc lực chiến Uy Chấn Cổ Kim 76700 (1 viên)
+Bồng Lai Lộ Thủy: (Sử dụng tăng kinh nghiệm hóa cảnh)
+Mua tại cửa hàng Hiệp Nghĩa Chi Chứng (Đặc Sứ Võ Lâm)
+Mua bằng điểm sự kiện tại Cửa Hàng Sự Kiện (Sứ Giả Sự Kiện)
+
+IMAGES (3):
+https://sites.google.com/sitesv-images-rt/APXyLQeltENgBCyBgytNbX5DiYh83s62fJdTR3Xrt96-uamIemyRgVbiI6ikxQxJwvA4b3tiCZiD5KSy2C8MBKcJ2r-CvG8fFCU2m4OgTZrAxAsCHIIL58_Tm1MBWfWIqdhwN-DItqWtVDVMEmpSt_RaVWcDLnG5psv6DBuZJytHSw_rCkjHrpGGncIAOU-exoKXDk69ehf23EyJyk2GoF5NDSxdGNmxsU22nib_GlD4B20=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeRHHIOf--4spSKiN5AboNc0KqHYao3iqymEjPWvJ2MD_G-KQ6ZJImemd7sTytjqvWnrym7aqQdWIi_-BmD1cUoB7cZZp77MHUlpq35Mf-_6UvQUaq3phU1-PMUw3AEwhhcTtt3TB0LVDQvTieBRkVddpHyaAFaTJYQXWA22U6Y1rSMzUhr3EdJa2T3tidk9Tp53zWTuHcijQEkwKzNpaf4k6fZjzMzrKhVSSJ9BcU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeWB6gr3sKZnRLkKPma20JWETIPhhJXq4HMGhKDvE7g3dI8ef0rPeoKS-Hm_ilyE8ZmHtCGhidJIJSEUrEs5iFpn39pb3yxN0H3c0meysGXRnzjeqvXZ7_0VjwHm18ZsRoMlhRvd_Rt9DRmGX8pgNfkqzaQJNri0GF20_t3i4yGOkqOwfsfjPnV7YIKyVk8GoMUgpVmuMLwDMPi-dDM2x7Qb_wjwHSYL5BaS8RGclw=w1280

@@ -1,0 +1,3393 @@
+[
+  {
+    "id": "drop_train_lv1",
+    "silverChance": 0.7,
+    "minSilver": 8,
+    "maxSilver": 22,
+    "maxDrops": 1,
+    "entries": [
+      {
+        "itemId": "pot_hp_1",
+        "baseChance": 0.14
+      },
+      {
+        "itemId": "pot_mp_1",
+        "baseChance": 0.11
+      },
+      {
+        "itemId": "wpn_tan_thu",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "arm_tan_thu",
+        "baseChance": 0.03
+      }
+    ]
+  },
+  {
+    "id": "drop_train_lv30",
+    "silverChance": 0.75,
+    "minSilver": 25,
+    "maxSilver": 60,
+    "maxDrops": 1,
+    "entries": [
+      {
+        "itemId": "pot_hp_2",
+        "baseChance": 0.14
+      },
+      {
+        "itemId": "pot_mp_2",
+        "baseChance": 0.11
+      },
+      {
+        "itemId": "wpn_hiep_khach",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "arm_hao_hiep",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "gem_hong_1",
+        "baseChance": 0.015
+      },
+      {
+        "itemId": "gem_lam_1",
+        "baseChance": 0.015
+      }
+    ]
+  },
+  {
+    "id": "drop_train_lv60",
+    "silverChance": 0.8,
+    "minSilver": 65,
+    "maxSilver": 140,
+    "maxDrops": 2,
+    "entries": [
+      {
+        "itemId": "pot_hp_3",
+        "baseChance": 0.14
+      },
+      {
+        "itemId": "pot_mp_3",
+        "baseChance": 0.11
+      },
+      {
+        "itemId": "arm_kim_ngoc",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "gem_hong_1",
+        "baseChance": 0.02
+      },
+      {
+        "itemId": "gem_lam_1",
+        "baseChance": 0.02
+      },
+      {
+        "itemId": "gem_luc_1",
+        "baseChance": 0.02
+      },
+      {
+        "itemId": "gem_hoang_1",
+        "baseChance": 0.02
+      },
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 0.008
+      }
+    ]
+  },
+  {
+    "id": "drop_train_cs1",
+    "silverChance": 0.85,
+    "minSilver": 150,
+    "maxSilver": 320,
+    "maxDrops": 2,
+    "entries": [
+      {
+        "itemId": "pot_hp_4",
+        "baseChance": 0.14
+      },
+      {
+        "itemId": "pot_mp_4",
+        "baseChance": 0.11
+      },
+      {
+        "itemId": "gem_luc_1",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "gem_hoang_1",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.015
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.015
+      },
+      {
+        "itemId": "mat_tay_tam_1",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 0.015
+      },
+      {
+        "itemId": "hoi_sinh_dan",
+        "baseChance": 0.01
+      }
+    ]
+  },
+  {
+    "id": "drop_train_cs4",
+    "silverChance": 0.9,
+    "minSilver": 300,
+    "maxSilver": 650,
+    "maxDrops": 2,
+    "entries": [
+      {
+        "itemId": "pot_hp_5",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "pot_mp_4",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "mat_tay_tam_1",
+        "baseChance": 0.04
+      },
+      {
+        "itemId": "mat_luyen_lo_1",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 0.015
+      },
+      {
+        "itemId": "hoi_sinh_dan",
+        "baseChance": 0.015
+      }
+    ]
+  },
+  {
+    "id": "drop_dg_mob_b0",
+    "silverChance": 0.85,
+    "minSilver": 60,
+    "maxSilver": 130,
+    "maxDrops": 1,
+    "entries": [
+      {
+        "itemId": "pot_hp_3",
+        "baseChance": 0.16
+      },
+      {
+        "itemId": "pot_mp_3",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "gem_hong_1",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "gem_lam_1",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "gem_luc_1",
+        "baseChance": 0.02
+      },
+      {
+        "itemId": "gem_hoang_1",
+        "baseChance": 0.02
+      },
+      {
+        "itemId": "mat_tay_tam_1",
+        "baseChance": 0.04
+      }
+    ]
+  },
+  {
+    "id": "drop_dg_mob_cs1",
+    "silverChance": 0.9,
+    "minSilver": 160,
+    "maxSilver": 340,
+    "maxDrops": 2,
+    "entries": [
+      {
+        "itemId": "pot_hp_4",
+        "baseChance": 0.16
+      },
+      {
+        "itemId": "pot_mp_4",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "mat_tay_tam_1",
+        "baseChance": 0.05
+      },
+      {
+        "itemId": "mat_luyen_lo_1",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 0.02
+      },
+      {
+        "itemId": "hoi_sinh_dan",
+        "baseChance": 0.015
+      }
+    ]
+  },
+  {
+    "id": "drop_dg_mob_cs5",
+    "silverChance": 0.95,
+    "minSilver": 350,
+    "maxSilver": 750,
+    "maxDrops": 2,
+    "entries": [
+      {
+        "itemId": "pot_hp_5",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "pot_mp_4",
+        "baseChance": 0.13
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.04
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.04
+      },
+      {
+        "itemId": "mat_luyen_lo_1",
+        "baseChance": 0.05
+      },
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 0.025
+      },
+      {
+        "itemId": "hoi_sinh_dan",
+        "baseChance": 0.02
+      }
+    ]
+  },
+  {
+    "id": "drop_wb_lv30",
+    "silverChance": 1.0,
+    "minSilver": 200,
+    "maxSilver": 450,
+    "goldChance": 0.25,
+    "minGold": 1,
+    "maxGold": 2,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "pot_hp_2",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "wpn_hiep_khach",
+        "baseChance": 0.28
+      },
+      {
+        "itemId": "arm_hao_hiep",
+        "baseChance": 0.28
+      },
+      {
+        "itemId": "gem_hong_1",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "gem_lam_1",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "gem_luc_1",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "gem_hoang_1",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "mount_hoang_phieu",
+        "baseChance": 0.1
+      }
+    ]
+  },
+  {
+    "id": "drop_wb_lv60",
+    "silverChance": 1.0,
+    "minSilver": 450,
+    "maxSilver": 900,
+    "goldChance": 0.5,
+    "minGold": 2,
+    "maxGold": 5,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "mat_luyen_lo_1",
+        "baseChance": 0.75
+      },
+      {
+        "itemId": "arm_kim_ngoc",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "gem_hong_1",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "gem_lam_1",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "gem_luc_1",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "gem_hoang_1",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "kimxa_cloak_1",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "kimxa_boots_1",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "kimxa_badge_1",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 0.2
+      }
+    ]
+  },
+  {
+    "id": "drop_wb_cs1",
+    "silverChance": 1.0,
+    "minSilver": 1000,
+    "maxSilver": 2200,
+    "goldChance": 0.75,
+    "minGold": 5,
+    "maxGold": 12,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "mat_luyen_lo_1",
+        "baseChance": 0.7
+      },
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "kimxa_cloak_3",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "kimxa_boots_3",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "kimxa_badge_3",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "mount_tuyet_anh",
+        "baseChance": 0.08
+      },
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "hoi_sinh_dan",
+        "baseChance": 0.25
+      }
+    ]
+  },
+  {
+    "id": "drop_wb_cs5",
+    "silverChance": 1.0,
+    "minSilver": 2200,
+    "maxSilver": 4500,
+    "goldChance": 1.0,
+    "minGold": 12,
+    "maxGold": 25,
+    "maxDrops": 4,
+    "entries": [
+      {
+        "itemId": "wpn_tuyet_the_cs5",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.6
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "kimxa_cloak_5",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_boots_5",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_badge_5",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "mount_xich_tho",
+        "baseChance": 0.08
+      },
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "km_huyen_hoang_dan",
+        "baseChance": 0.08
+      }
+    ]
+  },
+  {
+    "id": "drop_wb_cs10",
+    "silverChance": 1.0,
+    "minSilver": 4500,
+    "maxSilver": 8500,
+    "goldChance": 1.0,
+    "minGold": 25,
+    "maxGold": 50,
+    "maxDrops": 4,
+    "entries": [
+      {
+        "itemId": "arm_bach_kim_cs10",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "kimxa_cloak_9",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "kimxa_boots_9",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "kimxa_badge_9",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "km_huyen_hoang_dan",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.75
+      }
+    ]
+  },
+  {
+    "id": "drop_mat_that",
+    "silverChance": 1.0,
+    "minSilver": 250,
+    "maxSilver": 550,
+    "goldChance": 0.4,
+    "minGold": 1,
+    "maxGold": 3,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "wpn_hiep_khach",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "arm_hao_hiep",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "gem_hong_1",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "gem_lam_1",
+        "baseChance": 0.4
+      },
+      {
+        "itemId": "pot_hp_2",
+        "baseChance": 0.5
+      },
+      {
+        "itemId": "mat_tay_tam_1",
+        "baseChance": 0.4
+      }
+    ]
+  },
+  {
+    "id": "drop_tang_kiem",
+    "silverChance": 1.0,
+    "minSilver": 500,
+    "maxSilver": 1100,
+    "goldChance": 0.7,
+    "minGold": 3,
+    "maxGold": 8,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "wpn_tang_kiem",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "arm_tang_kiem",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.45
+      },
+      {
+        "itemId": "gem_hong_1",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "gem_lam_1",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "kimxa_cloak_2",
+        "baseChance": 0.1
+      },
+      {
+        "itemId": "kimxa_boots_2",
+        "baseChance": 0.1
+      },
+      {
+        "itemId": "kimxa_badge_2",
+        "baseChance": 0.1
+      }
+    ]
+  },
+  {
+    "id": "drop_thai_hu",
+    "silverChance": 1.0,
+    "minSilver": 700,
+    "maxSilver": 1500,
+    "goldChance": 0.8,
+    "minGold": 5,
+    "maxGold": 10,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "arm_kim_ngoc",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.55
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "km_thai_hu_than_du_dan",
+        "baseChance": 0.15
+      }
+    ]
+  },
+  {
+    "id": "drop_tu_quang_cac",
+    "silverChance": 1.0,
+    "minSilver": 1000,
+    "maxSilver": 2000,
+    "goldChance": 0.85,
+    "minGold": 8,
+    "maxGold": 15,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "mat_luyen_lo_1",
+        "baseChance": 0.65
+      },
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.55
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "kimxa_cloak_3",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_boots_3",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_badge_3",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "km_phung_hoang_chan_huyet",
+        "baseChance": 0.15
+      }
+    ]
+  },
+  {
+    "id": "drop_cs2_boss",
+    "silverChance": 1.0,
+    "minSilver": 1500,
+    "maxSilver": 3000,
+    "goldChance": 0.9,
+    "minGold": 10,
+    "maxGold": 20,
+    "maxDrops": 3,
+    "entries": [
+      {
+        "itemId": "mat_linh_phach",
+        "baseChance": 0.6
+      },
+      {
+        "itemId": "gem_hong_2",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "gem_lam_2",
+        "baseChance": 0.35
+      },
+      {
+        "itemId": "kimxa_cloak_4",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "kimxa_boots_4",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "kimxa_badge_4",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "hoi_sinh_dan",
+        "baseChance": 0.3
+      }
+    ]
+  },
+  {
+    "id": "drop_cs5_boss",
+    "silverChance": 1.0,
+    "minSilver": 2500,
+    "maxSilver": 4500,
+    "goldChance": 1.0,
+    "minGold": 15,
+    "maxGold": 30,
+    "maxDrops": 4,
+    "entries": [
+      {
+        "itemId": "wpn_tuyet_the_cs5",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "kimxa_cloak_5",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "kimxa_boots_5",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "kimxa_badge_5",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "kimxa_cloak_6",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "kimxa_boots_6",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "kimxa_badge_6",
+        "baseChance": 0.12
+      },
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "km_huyen_hoang_dan",
+        "baseChance": 0.1
+      }
+    ]
+  },
+  {
+    "id": "drop_trieu_hoi_boss",
+    "silverChance": 1.0,
+    "minSilver": 3000,
+    "maxSilver": 6000,
+    "goldChance": 1.0,
+    "minGold": 20,
+    "maxGold": 40,
+    "maxDrops": 4,
+    "entries": [
+      {
+        "itemId": "wpn_tuyet_the_cs5",
+        "baseChance": 0.25
+      },
+      {
+        "itemId": "kimxa_cloak_7",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_boots_7",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_badge_7",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "km_ky_lan_chan_huyet",
+        "baseChance": 0.2
+      },
+      {
+        "itemId": "km_huyen_hoang_dan",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "mount_xich_tho",
+        "baseChance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "drop_cs10_boss",
+    "silverChance": 1.0,
+    "minSilver": 5000,
+    "maxSilver": 9000,
+    "goldChance": 1.0,
+    "minGold": 30,
+    "maxGold": 60,
+    "maxDrops": 4,
+    "entries": [
+      {
+        "itemId": "arm_bach_kim_cs10",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "kimxa_cloak_8",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_boots_8",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_badge_8",
+        "baseChance": 0.18
+      },
+      {
+        "itemId": "kimxa_cloak_9",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "kimxa_boots_9",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "kimxa_badge_9",
+        "baseChance": 0.15
+      },
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 0.3
+      },
+      {
+        "itemId": "km_huyen_hoang_dan",
+        "baseChance": 0.2
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_tk_boss_1",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "eq_10cd_thiet_tuyen_lap",
+          "eq_10ce_tham_lang_y",
+          "eq_10cf_xich_lan_trang"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "eq_11fa_tong_quan_ngoai_trang",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ba_lon_cap_nach",
+        "baseChance": 0.1,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_boss_2",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "eq_10cd_thiet_tuyen_lap",
+          "eq_10ce_tham_lang_y",
+          "eq_10cf_xich_lan_trang"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "eq_11fb_tong_quan_kho",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ba_lon_cap_nach",
+        "baseChance": 0.1,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_boss_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "eq_10d0_to_mau_luc_gioi_chi",
+          "eq_10d1_dang_giao_bich"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "eq_11fd_tieu_thu_gioi_chi",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ba_lon_cap_nach",
+        "baseChance": 0.1,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_boss_4",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "eq_10d0_to_mau_luc_gioi_chi",
+          "eq_10d1_dang_giao_bich"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "eq_11f9_trang_chu_mao",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ba_lon_cap_nach",
+        "baseChance": 0.1,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_boss_5",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "eq_11fc_truong_lao_chi_hoan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "eq_10d2_tham_lang_ho_uyen",
+          "eq_10d3_tham_lang_thu",
+          "eq_10d4_tham_lang_tich_truong",
+          "eq_10d5_tham_lang_truong_thuong",
+          "eq_10d6_tham_lang_cung",
+          "eq_10d7_tham_lang_to_cam",
+          "eq_10d8_tham_lang_kiem",
+          "eq_10d9_tham_lang_thich",
+          "eq_10da_tham_lang_cham",
+          "eq_10db_tham_lang_bong",
+          "eq_10dc_tham_lang_song_dao",
+          "eq_10dd_tham_lang_trao",
+          "eq_10de_tham_lang_gioi_dao",
+          "eq_10df_tham_lang_phien",
+          "eq_10e0_tham_lang_tieu",
+          "eq_10d9_tham_lang_thich"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ba_lon_cap_nach",
+        "baseChance": 0.1,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_boss_6",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "eq_10d2_tham_lang_ho_uyen",
+          "eq_10d3_tham_lang_thu",
+          "eq_10d4_tham_lang_tich_truong",
+          "eq_10d5_tham_lang_truong_thuong",
+          "eq_10d6_tham_lang_cung",
+          "eq_10d7_tham_lang_to_cam",
+          "eq_10d8_tham_lang_kiem",
+          "eq_10d9_tham_lang_thich",
+          "eq_10da_tham_lang_cham",
+          "eq_10db_tham_lang_bong",
+          "eq_10dc_tham_lang_song_dao",
+          "eq_10dd_tham_lang_trao",
+          "eq_10de_tham_lang_gioi_dao",
+          "eq_10df_tham_lang_phien",
+          "eq_10e0_tham_lang_tieu",
+          "eq_10d9_tham_lang_thich"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ba_lon_cap_nach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_81_tay_tam_thach_cap_3",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 1
+      },
+      {
+        "itemId": "dg_c3_trung_linh_thu_trung_cap",
+        "baseChance": 0.3,
+        "exactChance": true,
+        "minChuyenSinh": 1
+      },
+      {
+        "poolItemIds": [
+          "orig_576_tang_kiem_tu_kim_mao",
+          "orig_577_tang_kiem_kim_lu_thuong",
+          "orig_578_tang_kiem_o_kim_phuc"
+        ],
+        "baseChance": 0.15,
+        "exactChance": true,
+        "minChuyenSinh": 2,
+        "chancePerChuyenSinh": 0.075
+      },
+      {
+        "poolItemIds": [
+          "orig_579_tang_kiem_bao_chau",
+          "orig_580_tang_kiem_ky_thach",
+          "orig_581_tang_kiem_kim_an"
+        ],
+        "baseChance": 0.05,
+        "exactChance": true,
+        "minChuyenSinh": 2,
+        "chancePerChuyenSinh": 0.025
+      },
+      {
+        "itemId": "mat_tang_kiem_lenh",
+        "baseChance": 0.4,
+        "exactChance": true,
+        "minChuyenSinh": 3,
+        "chancePerChuyenSinh": 0.1
+      },
+      {
+        "itemId": "dg_84_tay_tam_thach_cap_6",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 4
+      },
+      {
+        "itemId": "dg_13a_van_thach",
+        "baseChance": 0.5,
+        "exactChance": true,
+        "minChuyenSinh": 6
+      },
+      {
+        "itemId": "dg_1a7_mat_na_than_bi",
+        "baseChance": 0.3,
+        "exactChance": true,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_boss_7",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "orig_576_tang_kiem_tu_kim_mao",
+          "orig_577_tang_kiem_kim_lu_thuong",
+          "orig_578_tang_kiem_o_kim_phuc",
+          "orig_579_tang_kiem_bao_chau",
+          "orig_580_tang_kiem_ky_thach",
+          "orig_581_tang_kiem_kim_an"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "eq_10d2_tham_lang_ho_uyen",
+          "eq_10d3_tham_lang_thu",
+          "eq_10d4_tham_lang_tich_truong",
+          "eq_10d5_tham_lang_truong_thuong",
+          "eq_10d6_tham_lang_cung",
+          "eq_10d7_tham_lang_to_cam",
+          "eq_10d8_tham_lang_kiem",
+          "eq_10d9_tham_lang_thich",
+          "eq_10da_tham_lang_cham",
+          "eq_10db_tham_lang_bong",
+          "eq_10dc_tham_lang_song_dao",
+          "eq_10dd_tham_lang_trao",
+          "eq_10de_tham_lang_gioi_dao",
+          "eq_10df_tham_lang_phien",
+          "eq_10e0_tham_lang_tieu",
+          "eq_10d9_tham_lang_thich"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1e9_huyen_kim",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tk_chest",
+    "silverChance": 1.0,
+    "minSilver": 1980,
+    "maxSilver": 3980,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_tqc_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_tqc_boss_1",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ac_tu_quang_ky_lan_vu",
+        "baseChance": 0.2,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tqc_boss_2",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ab_tu_quang_kim_thien_ti",
+        "baseChance": 0.2,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tqc_boss_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ad_tu_quang_liet_diem_cam",
+        "baseChance": 0.2,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tqc_boss_4",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_ae_thuong_co_ky_lan_huyet",
+        "baseChance": 0.2,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tqc_boss_5",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_af_manh_tiet_hoanh_thu",
+        "baseChance": 0.2,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tqc_boss_6",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tqc_chest",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "dg_ab_tu_quang_kim_thien_ti",
+          "dg_ac_tu_quang_ky_lan_vu",
+          "dg_ad_tu_quang_liet_diem_cam",
+          "dg_ae_thuong_co_ky_lan_huyet",
+          "dg_af_manh_tiet_hoanh_thu"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_83_tay_tam_thach_cap_5",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 3
+      },
+      {
+        "itemId": "dg_b3_viem_de_thach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 6
+      },
+      {
+        "itemId": "dg_133_da_dia_long",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 8
+      },
+      {
+        "itemId": "dg_c3_trung_linh_thu_trung_cap",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tqc_boss_7",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_199_hoa_phung_linh",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_std_mob_1",
+    "silverChance": 1.0,
+    "minSilver": 90,
+    "maxSilver": 140,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_std_mob_2",
+    "silverChance": 1.0,
+    "minSilver": 140,
+    "maxSilver": 190,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_std_mob_3",
+    "silverChance": 1.0,
+    "minSilver": 140,
+    "maxSilver": 240,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_std_boss_1",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bd_de_bay_no",
+        "baseChance": 0.15,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_std_boss_2",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bd_de_bay_no",
+        "baseChance": 0.15,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_std_boss_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bd_de_bay_no",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1a9_am_sat_lenh",
+        "baseChance": 0.3,
+        "exactChance": true,
+        "minChuyenSinh": 5
+      }
+    ]
+  },
+  {
+    "id": "drop_std_chest",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "poolItemIds": [
+          "eq_1325_ham_yen_thu",
+          "eq_1326_phu_yen_truong",
+          "eq_1327_ha_yen_thuong",
+          "eq_1328_hanh_yen_cung",
+          "eq_1329_phi_yen_kiem",
+          "eq_132a_van_yen_cam",
+          "eq_132b_huyen_yen_kiem",
+          "eq_132c_vu_yen_but",
+          "eq_132d_tang_yen_cham",
+          "eq_132e_van_yen_thu",
+          "eq_132f_luu_yen_con",
+          "eq_1330_troc_yen_nhan",
+          "eq_1331_yeu_yen_trao",
+          "eq_1332_pha_yen_dao",
+          "eq_1333_lac_yen_chi",
+          "eq_1334_ngoc_yen_dich",
+          "eq_1335_linh_yen_but",
+          "eq_1336_diet_yen_dao"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_82_tay_tam_thach_cap_4",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 2
+      },
+      {
+        "itemId": "dg_aa_pha_quan_lenh",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 5
+      },
+      {
+        "itemId": "dg_137_huyen_viem_cuong",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 8
+      },
+      {
+        "itemId": "dg_c4_trung_linh_thu_cao_cap",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_thai_hu_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_ca_trieu_yeu_phu_cap_1",
+        "baseChance": 0.01,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_a6_cuu_thien_ngung_lo",
+        "baseChance": 0.03,
+        "exactChance": true,
+        "minChuyenSinh": 2
+      },
+      {
+        "itemId": "dg_1eb_huyen_hoang_linh_dich",
+        "baseChance": 0.03,
+        "exactChance": true,
+        "minChuyenSinh": 4
+      },
+      {
+        "itemId": "dg_1ec_hao_nguyet_ngung_suong",
+        "baseChance": 0.03,
+        "exactChance": true,
+        "minChuyenSinh": 7
+      }
+    ]
+  },
+  {
+    "id": "drop_thai_hu_stage",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_88_hat_giong_tu_linh",
+        "baseChance": 0.11,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.01
+      },
+      {
+        "itemId": "dg_bb_bo_kobe",
+        "baseChance": 0.08,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_cb_trieu_yeu_phu_cap_2",
+        "baseChance": 0.08,
+        "exactChance": true,
+        "minChuyenSinh": 2
+      },
+      {
+        "itemId": "dg_cc_trieu_yeu_phu_cap_3",
+        "baseChance": 0.08,
+        "exactChance": true,
+        "minChuyenSinh": 4
+      },
+      {
+        "itemId": "dg_1f0_trieu_yeu_phu_cap_4",
+        "baseChance": 0.08,
+        "exactChance": true,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_thai_hu_final",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_d0_nhan_sam_van_nam",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 4
+      },
+      {
+        "itemId": "dg_134_viem_linh_ti",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 8
+      },
+      {
+        "itemId": "dg_1f0_trieu_yeu_phu_cap_4",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_tmt_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_a1_quan_cong_bai",
+        "baseChance": 0.05,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tmt_boss_1",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bc_thit_nguoi",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_132_loi_ho_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 3,
+        "maxQty": 9,
+        "minChuyenSinh": 5,
+        "qtyPerChuyenSinh": 2,
+        "qtyCsOffset": 4
+      }
+    ]
+  },
+  {
+    "id": "drop_tmt_boss_2",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bc_thit_nguoi",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_132_loi_ho_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 3,
+        "maxQty": 9,
+        "minChuyenSinh": 5,
+        "qtyPerChuyenSinh": 2,
+        "qtyCsOffset": 4
+      }
+    ]
+  },
+  {
+    "id": "drop_tmt_boss_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bc_thit_nguoi",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_132_loi_ho_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 3,
+        "maxQty": 12,
+        "minChuyenSinh": 5,
+        "qtyPerChuyenSinh": 2,
+        "qtyCsOffset": 3
+      }
+    ]
+  },
+  {
+    "id": "drop_tmt_boss_4",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bc_thit_nguoi",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_132_loi_ho_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 6,
+        "maxQty": 12,
+        "minChuyenSinh": 5,
+        "qtyPerChuyenSinh": 2,
+        "qtyCsOffset": 2
+      }
+    ]
+  },
+  {
+    "id": "drop_tmt_boss_5",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_a7_tuong_quan_lenh",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 3
+      },
+      {
+        "itemId": "dg_a8_nguyen_soai_an",
+        "baseChance": 0.0,
+        "exactChance": true,
+        "minChuyenSinh": 4,
+        "chancePerChuyenSinh": 0.08333
+      },
+      {
+        "itemId": "dg_131_thien_mon_kim_lenh",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 5
+      },
+      {
+        "itemId": "dg_132_loi_ho_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 6,
+        "maxQty": 15,
+        "minChuyenSinh": 5,
+        "qtyPerChuyenSinh": 2,
+        "qtyCsOffset": 1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c4_trung_linh_thu_cao_cap",
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_bc_thit_nguoi",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tvtc_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_tvtc_box",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c0_nong_tang_pho",
+        "baseChance": 0.05,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tvtc_boss_1",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c0_nong_tang_pho",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_69_bi_kip_pha_khong_tram_anh",
+          "dg_6a_bi_kip_khinh_linh_tan_tat",
+          "dg_6b_bi_kip_vo_hanh_vo_tuong",
+          "dg_6c_bi_kip_ich_tho_dien_duong",
+          "dg_6d_bi_kip_chan_khi_ho_the",
+          "dg_6e_bi_kip_cuong_cong",
+          "dg_6f_bi_kip_am_phong_thuc_cot"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tvtc_boss_2",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c0_nong_tang_pho",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_69_bi_kip_pha_khong_tram_anh",
+          "dg_6a_bi_kip_khinh_linh_tan_tat",
+          "dg_6b_bi_kip_vo_hanh_vo_tuong",
+          "dg_6c_bi_kip_ich_tho_dien_duong",
+          "dg_6d_bi_kip_chan_khi_ho_the",
+          "dg_6e_bi_kip_cuong_cong",
+          "dg_6f_bi_kip_am_phong_thuc_cot"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tvtc_boss_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c0_nong_tang_pho",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_69_bi_kip_pha_khong_tram_anh",
+          "dg_6a_bi_kip_khinh_linh_tan_tat",
+          "dg_6b_bi_kip_vo_hanh_vo_tuong",
+          "dg_6c_bi_kip_ich_tho_dien_duong",
+          "dg_6d_bi_kip_chan_khi_ho_the",
+          "dg_6e_bi_kip_cuong_cong",
+          "dg_6f_bi_kip_am_phong_thuc_cot"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tvtc_boss_4",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c0_nong_tang_pho",
+        "baseChance": 0.15,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_70_bi_kip_huyen_vu_vo_song",
+          "dg_71_bi_kip_vo_hinh_chi_co",
+          "dg_72_bi_kip_linh_quang_nhat_thiem",
+          "dg_73_bi_kip_ngung_than_quyet",
+          "dg_74_bi_kip_kinh_dao_quyet",
+          "dg_75_bi_kip_nguyen_thuy_bao_no",
+          "dg_76_bi_kip_thiet_bo_sam"
+        ],
+        "baseChance": 0.2,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tvtc_boss_5",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c0_nong_tang_pho",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b1_nu_oa_tinh_thach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 4
+      },
+      {
+        "itemId": "dg_b2_phi_yen_thach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 5
+      },
+      {
+        "poolItemIds": [
+          "dg_70_bi_kip_huyen_vu_vo_song",
+          "dg_71_bi_kip_vo_hinh_chi_co",
+          "dg_72_bi_kip_linh_quang_nhat_thiem",
+          "dg_73_bi_kip_ngung_than_quyet",
+          "dg_74_bi_kip_kinh_dao_quyet",
+          "dg_75_bi_kip_nguyen_thuy_bao_no",
+          "dg_76_bi_kip_thiet_bo_sam"
+        ],
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c5_trung_linh_thu_sieu_cap",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tvtc_boss_6",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c0_nong_tang_pho",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_70_bi_kip_huyen_vu_vo_song",
+          "dg_71_bi_kip_vo_hinh_chi_co",
+          "dg_72_bi_kip_linh_quang_nhat_thiem",
+          "dg_73_bi_kip_ngung_than_quyet",
+          "dg_74_bi_kip_kinh_dao_quyet",
+          "dg_75_bi_kip_nguyen_thuy_bao_no",
+          "dg_76_bi_kip_thiet_bo_sam"
+        ],
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "itemId": "orig_683_lang_ba_vi_bo_tan_quyen",
+        "baseChance": 0.0625,
+        "exactChance": true,
+        "minChuyenSinh": 7,
+        "chancePerChuyenSinh": 0.0125,
+        "chanceCsOffset": 6
+      },
+      {
+        "itemId": "dg_18a_tu_linh_pho_tan_quyen",
+        "baseChance": 0.1875,
+        "exactChance": true,
+        "minChuyenSinh": 7,
+        "chancePerChuyenSinh": 0.0375,
+        "chanceCsOffset": 6
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_lsb_boss_1",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_d1_manh_long_chau_hoang",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.12,
+        "chanceCsOffset": 4
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 3,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 3,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_2",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_d2_manh_long_chau_huyen",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.12,
+        "chanceCsOffset": 4
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 3,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 3,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_d3_manh_long_chau_nhan",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.12,
+        "chanceCsOffset": 4
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 3,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 3,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_4",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_d4_manh_long_chau_dia",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.12,
+        "chanceCsOffset": 4
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_5",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_d5_manh_long_chau_thien",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "chancePerChuyenSinh": 0.12,
+        "chanceCsOffset": 4
+      },
+      {
+        "itemId": "dg_c6_bach_yeu_nguyen_than",
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_6",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_85_tay_tam_thach_cap_7",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 6
+      },
+      {
+        "itemId": "dg_d6_manh_long_chau_tien",
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_d1_manh_long_chau_hoang",
+          "dg_d2_manh_long_chau_huyen",
+          "dg_d3_manh_long_chau_nhan",
+          "dg_d4_manh_long_chau_dia",
+          "dg_d5_manh_long_chau_thien"
+        ],
+        "baseChance": 0.7,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_7",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_d1_manh_long_chau_hoang",
+          "dg_d2_manh_long_chau_huyen",
+          "dg_d3_manh_long_chau_nhan",
+          "dg_d4_manh_long_chau_dia",
+          "dg_d5_manh_long_chau_thien",
+          "dg_d6_manh_long_chau_tien"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_8",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_d1_manh_long_chau_hoang",
+          "dg_d2_manh_long_chau_huyen",
+          "dg_d3_manh_long_chau_nhan",
+          "dg_d4_manh_long_chau_dia",
+          "dg_d5_manh_long_chau_thien",
+          "dg_d6_manh_long_chau_tien"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 2,
+        "maxQty": 5,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_lsb_boss_9",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "poolItemIds": [
+          "dg_d1_manh_long_chau_hoang",
+          "dg_d2_manh_long_chau_huyen",
+          "dg_d3_manh_long_chau_nhan",
+          "dg_d4_manh_long_chau_dia",
+          "dg_d5_manh_long_chau_thien",
+          "dg_d6_manh_long_chau_tien"
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_135_thien_dia_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 5,
+        "maxQty": 5,
+        "minChuyenSinh": 7
+      },
+      {
+        "itemId": "dg_136_nhat_nguyet_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 5,
+        "maxQty": 5,
+        "minChuyenSinh": 8
+      }
+    ]
+  },
+  {
+    "id": "drop_tl_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_tl_boss_1",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 12,
+        "maxQty": 21
+      }
+    ]
+  },
+  {
+    "id": "drop_tl_boss_2",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 18,
+        "maxQty": 30
+      }
+    ]
+  },
+  {
+    "id": "drop_tl_boss_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_138_hoa_thi_bich",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_12e_minh_phong_ngoc_boi",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 24,
+        "maxQty": 45
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_tl_sub_tram_mo",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_13f_cuu_chau_lenh_phong_cu",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 6,
+        "maxQty": 12
+      }
+    ]
+  },
+  {
+    "id": "drop_tl_sub_co_quan",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_13e_cuu_chau_lenh_trang_suc",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 9,
+        "maxQty": 15
+      }
+    ]
+  },
+  {
+    "id": "drop_tl_sub_quy_mau",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_13d_cuu_chau_lenh_vu_khi",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 9,
+        "maxQty": 18
+      }
+    ]
+  },
+  {
+    "id": "drop_npd_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_npd_boss_123",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_198_thanh_long_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "qtyPerChuyenSinh": 1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.1,
+        "exactChance": true,
+        "minChuyenSinh": 7
+      }
+    ]
+  },
+  {
+    "id": "drop_npd_boss_4",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_198_thanh_long_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 4,
+        "maxQty": 4,
+        "qtyPerChuyenSinh": 1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.15,
+        "exactChance": true,
+        "minChuyenSinh": 7
+      }
+    ]
+  },
+  {
+    "id": "drop_npd_boss_5",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_198_thanh_long_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 6,
+        "maxQty": 6,
+        "qtyPerChuyenSinh": 1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.25,
+        "exactChance": true,
+        "minChuyenSinh": 7
+      }
+    ]
+  },
+  {
+    "id": "drop_npd_boss_6",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_198_thanh_long_tinh_phach",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 10,
+        "maxQty": 10,
+        "qtyPerChuyenSinh": 1
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.3,
+        "exactChance": true,
+        "minChuyenSinh": 7
+      }
+    ]
+  },
+  {
+    "id": "drop_npd_chest",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [],
+    "goldChance": 0.34,
+    "minGold": 40,
+    "maxGold": 40
+  },
+  {
+    "id": "drop_qmd_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_qmd_ngu_tan_nhan",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1e6_huyet_sat_lenh_trang_suc",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "minChuyenSinh": 10
+      }
+    ]
+  },
+  {
+    "id": "drop_qmd_phap_vuong",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1e7_huyet_sat_lenh_phong_cu",
+        "baseChance": 0.2,
+        "exactChance": true,
+        "minChuyenSinh": 10
+      }
+    ]
+  },
+  {
+    "id": "drop_qmd_ta_huu_su",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_1e8_huyet_van_phien",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1e5_huyet_sat_lenh_vu_khi",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minChuyenSinh": 11
+      }
+    ]
+  },
+  {
+    "id": "drop_qmd_duong_dinh_thien",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.5,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_b7_ban_tiec",
+        "baseChance": 0.1,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_qm_mob",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_qm_huyet_lien",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c5_trung_linh_thu_sieu_cap",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_qm_da_hanh",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c6_bach_yeu_nguyen_than",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_qm_sat_luc",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_142_thong_thien_lenh_phong_cu",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_qm_van_cot",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_141_thong_thien_lenh_trang_suc",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_140_thong_thien_lenh_vu_khi",
+        "baseChance": 0.2,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_qm_la_thien",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_140_thong_thien_lenh_vu_khi",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_qm_xi_vuu",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_ytlm_mob",
+    "silverChance": 1.0,
+    "minSilver": 200,
+    "maxSilver": 300,
+    "maxDrops": 0,
+    "entries": []
+  },
+  {
+    "id": "drop_ytlm_boss",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "dg_86_tay_tam_thach_cap_8",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_ctyt_1_3",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_ctyt_4_5",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_ctyt_6",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1a8_chieu_yeu_ky",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_ctyt_7",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1a8_chieu_yeu_ky",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_ctyt_8",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_19f_minh_tinh_chi_hon",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1a8_chieu_yeu_ky",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_ctyt_9",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_19e_vo_cuc_nguyen_tinh",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1a8_chieu_yeu_ky",
+        "baseChance": 0.3,
+        "exactChance": true
+      }
+    ]
+  },
+  {
+    "id": "drop_thb_ky_lan",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 16,
+        "maxQty": 16
+      },
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1c5_but_muc",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ],
+    "goldChance": 1.0,
+    "minGold": 40,
+    "maxGold": 40
+  },
+  {
+    "id": "drop_thb_thien_dien",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_19b_sat_than_lenh",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 18,
+        "maxQty": 18
+      },
+      {
+        "itemId": "km_kim_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1c5_but_muc",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ],
+    "goldChance": 1.0,
+    "minGold": 50,
+    "maxGold": 50
+  },
+  {
+    "id": "drop_thb_am_liep",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_19a_sat_tinh_lenh",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 12,
+        "maxQty": 12
+      },
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1c5_but_muc",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ],
+    "goldChance": 1.0,
+    "minGold": 30,
+    "maxGold": 30
+  },
+  {
+    "id": "drop_thb_bach_ho",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 25,
+        "maxQty": 25
+      },
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 0.3,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 0.1,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1c5_but_muc",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ],
+    "goldChance": 1.0,
+    "minGold": 30,
+    "maxGold": 30
+  },
+  {
+    "id": "drop_thb_cung_ky",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": [
+      {
+        "itemId": "dg_1e4_tay_tam_thach_cap_9",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_13c_tien_xu_co",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 35,
+        "maxQty": 35
+      },
+      {
+        "itemId": "km_dong_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "km_ngan_nhan",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true,
+        "minQty": 1,
+        "maxQty": 2
+      },
+      {
+        "itemId": "dg_c7_dia_linh_tinh_hoa",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      },
+      {
+        "itemId": "dg_1c5_but_muc",
+        "baseChance": 1.0,
+        "guaranteed": true,
+        "exactChance": true
+      }
+    ],
+    "goldChance": 1.0,
+    "minGold": 50,
+    "maxGold": 50
+  },
+  {
+    "id": "drop_mt_moc_nhan",
+    "silverChance": 0.0,
+    "minSilver": 0,
+    "maxSilver": 0,
+    "maxDrops": 0,
+    "entries": []
+  }
+]

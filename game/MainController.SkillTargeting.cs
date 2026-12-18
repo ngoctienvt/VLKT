@@ -1,0 +1,42 @@
+using Godot;
+using VLKT.Core;
+
+namespace VLKT;
+
+/// <summary>Chọn điểm/mục tiêu khi bấm phím kỹ năng theo kiểu của map gốc (<see cref="SkillCastSpec.Targeting"/>).</summary>
+public partial class MainController
+{
+    /// <summary>Điểm mặt đất dưới con trỏ chuột, null nếu không trỏ vào đất.</summary>
+    private Vector3? MouseGround()
+    {
+        float y = _actorNodes.TryGetValue(_localPeerKey, out var hero) ? hero.GlobalPosition.Y : 0f;
+        return Wc3Cam.RaycastGround(GetViewport().GetMousePosition(), y, World.Terrain);
+    }
+
+    /// <summary>
+    /// Điểm và mục tiêu gửi lên host. point/facing: vị trí chuột (host tự kéo về bán kính tối đa);
+    /// self: chính nhân vật; unit: quái gần chuột nhất, không có thì quái đang chọn.
+    /// Trả false nếu kỹ năng không dùng kiểu chọn mới (giữ cách cũ: mục tiêu đang chọn).
+    /// </summary>
+    private bool ResolveSkillTarget(SkillDefinition skill, Vector3 heroPos, out Vector3 point, out string mobId)
+    {
+        point = heroPos; mobId = "";
+        var spec = skill.Cast;
+        if (spec == null) return false;
+        var mouse = MouseGround();
+        switch (spec.Targeting)
+        {
+            case SkillTargeting.Self:
+                return true;
+            case SkillTargeting.Unit:
+                string near = mouse.HasValue ? FindNearestActorKey(mouse.Value, 3.5f, includePlayer: false) : "";
+                string key = near.StartsWith("M_") ? near : _selectedEntityId;
+                if (key.StartsWith("M_")) mobId = key[2..];
+                if (_actorNodes.TryGetValue(key, out var node)) point = node.GlobalPosition;
+                return true;
+            default:
+                if (mouse.HasValue) point = mouse.Value;
+                return true;
+        }
+    }
+}

@@ -1,0 +1,39 @@
+URL: https://sites.google.com/view/vlktwiki/camnang/saveload
+
+role="main" tabindex="0">Save/Load
+Hướng Dẫn Save/Load khi có File
+Trong quá trình chơi bạn có thể ấn "-save" để tiến hành Save trò chơi, mỗi trận có thể save 20 lần
+(Lưu Ý: 20 lần Save này là đối với mỗi trận, khi bạn thoát ra và Load lại Save trước đó sẽ có thêm 20 lần Save khác)
+File Save sẽ được lưu tại thư mục "Documents\Warcraft III Public Test\CustomMapData\VLKT" tương ứng với "Player name" và "hệ phái" bạn đang chơi
+Lưu Ý: khi bạn ấn "-save" thì File Save tương ứng với tên nhân vật và hệ phái tại đây sẽ bị chép đè (Overwrite)
+Khi Save thành công sẽ có thông báo trên màn hình !
+Ở lần chơi sau đó, bạn muốn Load lại nhân vật đã chơi trước đó thì cần chọn nhân vật và bấm bấm vào nút Khôi Phục Nhân Vật
+Chờ hệ thống chạy xong sẽ hiển thị thông tin nhân vật đang Load, bấm Đăng Nhập sẽ vào trò chơi
+File "save.txt" của bạn phải không qua chỉnh sửa, và nằm đúng trong thư mục "Documents\Warcraft III Public Test\CustomMapData\VLKT"
+Load Save cũ hơn so với Save hiện tại
+Tại thư mục "VLKT-SaveCode", bạn có thể tìm thấy các file save được đánh số "Tên người chơi + Tên phái + Số", đây là toàn bộ các file save mà người chơi đã save trong quá trình chơi, số cao nhất là save mới nhất của bạn
+Để lấy Save cũ hơn, người chơi có thể Copy File Save được đánh số thấp hơn và Paste vào thư mục "VLKT\Tên người chơi"
+Sau khi Paste, bạn cần đổi tên File Save, xóa số thứ tự trên đó (Trước khi đổi tên cần xóa File Save đang có trong thư mục VLKT)
+Hoàn tất quá trình, bạn có thể sử dụng AutoLoad với Save vừa thay đổi
+Copy Save, Load trên máy khác
+Cách 1: Copy cả Folder VLKT sau đó Paste vào đúng thư mục "Documents\Warcraft III Public Test\CustomMapData" ở máy khác (Ảnh 1)
+Cách 2: Copy file "Tên người chơi + Tên Phái" trong thư mục "Documents\Warcraft III Public Test\CustomMapData\VLKT\Tên người chơi" (Ảnh 2)
+> Trong thư mục "CustomMapData\VLKT" ở máy khác, bạn tạo 1 thư mục con với tên thư mục là tên nhân vật (playername) của bạn, sau đó đặt (paste) file save vừa copy vào (Ảnh 3)
+> Lưu Ý: nếu bạn copy file save ở phần SaveCode, cần xóa chữ số cuối cùng
+Tính năng AutoSave
+Autosave được kích hoạt mặc định trong trò chơi, để tắt tính năng này bạn sử dụng lệnh "-autosave-off"
+Sau khi khởi động, mỗi 15 phút hệ thống sẽ tiến hành bật chế độ Auto Save (trên bảng chiến tích bên cạnh tên bạn sẽ có (AT) )
+Khi bạn trở về Biện Kinh, Phượng Tường, Đại Lý, hệ thống sẽ tự động Save lại nhân vật đang chơi và AutoSave sẽ tiếp tục hoạt động giãn cách 15 phút sau
+AutoSave không ảnh hưởng đến giới hạn 20 lần Save trận
+AutoSave không giới hạn trong trận
+
+IMAGES (9):
+https://sites.google.com/sitesv-images-rt/APXyLQcWydERtHt_oupWcpRBqYfRnM9zwrDJC6OkF7uD20MxhIX3GnfSwtw1Kn7J9khtOyE-5RuSVZzUNEIVIxFlqw30SerDOYhWNj9qY8lqT811PNhdBg-wlvpQcUeScFObYkEwF1hGjws8BPZYx-SN7EjW-jBJ-WTFNbVRvcr_26cjaLRtdcQnDc6keBnF9T6y1HfeNRcHI8vFp7HxAa3b3cemerc0wX2hz4ME4Y6b=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfMD-cmb-Eod5S0TaCrsP8yg6cxVPEYjNLrWKVuXx0h2RiIkIodJ2APm5nB-GVRUgqdRqoBO-B5HN5LuEnkGLdYx7jj_ZMiTEQly1vz9MLn9cShZJWdCiF97PFD11eT07IA0wyPFjr_MUqOzNFFEI4cJ8T-vwkrUqfXGqmbmwsI6pgOmwR8UAGTQGfa0klxhdVgdevUb9bWoaurYUr_vZIPdH-bdzjEipcUuHqGubM=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQc9Lk4LkjAsWyZdSrwrm-YZq2B0YGk4pG-T8ZclKBN63vYtAZ2Zs75wxHQSWAg23UO_g_dI649Nk7ydTNNjMY4mizz7I19g_hWAKvrxCB63zEnksOcGYzdGPPK-I5OLvFvyMTvikxwF-LEcgDkDP-LN9E_-3iEWTaep0ekh2TzOXKCVy6CA9RpYr29QFvrDUM20oe6PZVND-mPf_2Q3WAQMzVV6BaK-lnrKoLawFCo=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe94Eq3Io5A5lzynJ-vkFTkTl_1BeDFkwVBvHoi1zKQdG8YfXSBrfk2W8XXzu1P5pGI2sGIjqtKIp2Su9nKnAwCv2Hm2o9pEUvtv1w3JqqzhmjToOHFxjrxo80q9l_h2qh9fFRCv_WyqepTE6RZigrzbz0kply9_vvPf83oVxdH0YzZJNKGDgW38HWWNvY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQca8cB-fV6t3A1S7BNGQETWZvneKhpYsi6sDgwUNPhNwvzsb0FI-wycYSVDMhyLp69iFuLJitJ5kwAlZU38708E2HNp9GXy_OZgwXrveiVxwOYH1GPtGgEnHCY30-TT3Kjhhgjv7TqdUqv2zWjDPZ18ZGI6PJswGSat5pXlrDir_d0jxLR83fFO3SOcSOWnGpWLChecZMra3VBuaKGUTmuS0OjGiaEIV0f52ZHj-i0=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcNkpyUMbio0czKN6reKlWW50NrvJd9C_gMnVeRAo4PPnh_ASUjV3iwPql0Bcybf2A1fpkqSp0rm8L9eGT1NAaZWba35ke2PGk8Gza67qlQkcc5IKRen6O6zudpgNxjqZkxGElfxzujcA0nsAG_iv1VN_yp-zDmcD5yBuBC4cg_QwFSkbvTaEFGEOU8tnT284ljnuuavauLQ7RiByaI4KGJMT_6NgwNWcFxjKyW=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcOsSgJNp0_5tBRumYQYVaMeZjfYlMJR8sBqTR_kZje0P-bhI-2uyVtXcopZzG68akGGHzcZq5AA1snkMs6f-pyxf0j_9_lWBuLcvLj2qgPmNsiLJ2m_juJiVFfpQKq8lSpMEP42YC2jKPWgH4UQ4CP2NtyNX334l80qYD-Wu6V-yNJfM8mTtMUoU-mofT7kej4s9d0bTq1VZLgEbLGOTsz0a8vl9YhbSo9Oj-XtmQ=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcjgIoKT_XEA_xkjswS45bU5szMjC-JuTuCrbWJSDLos2qz2GMChl20hZWRWoD3-M3gE-lP3KUNrxQifls-UZukxoFGAruKsKZF4fl4cX7K7sBB1PEuJAKqFZGFEEAyKs3oAztWwxL93800hXaP6KiPWj6d8IXdwI7yDZ8o42Axj0xXNrVa6DqFNZC16xekftFgnlu6OufsTHHwsGfyWj6GKUS88Xx9_pqhIwzs-uk=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfZy_VKjQKdWGrwCPynwBgfZIst5snMqtlN8ugQ8DY0w7Iv-i3poVJiLXQj0uvYSucyaWGKKKknYA3fGVFXpidLc1Dna8MQH77YiS-3WXXJ7TTTgnZumzT1mq5rYvts_4N0zwpCmQHKqEfIVvtvWbwmdjjSKtH3TJ27Dg_PDRXZr8czuUk8N-4Hwj8dLHmgYW7iF3j3NC20sZOgTFf2Whaz9nWLHoYdui-GIwFA=w1280

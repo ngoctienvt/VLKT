@@ -1,0 +1,404 @@
+using System;
+using System.Collections.Generic;
+
+namespace VLKT.Core;
+
+public enum SkillEffectKind { Damage, Heal, ApplyBuff, Projectile, AoE, Dash, Summon, Aura, Trap, ClearTraps }
+
+/// <summary>Dạng vùng trúng của một effect.</summary>
+public enum SkillShape { TargetCircle, SelfCircle, Cone, Line, Single }
+
+public enum TargetTeam { Enemy, Ally, Self }
+
+/// <summary>Nguồn gốc của một con số trong dữ liệu kỹ năng.</summary>
+public enum SkillSourceKind { Jass, ObjectData, Description, Placeholder }
+
+public sealed class AudioSpec
+{
+    /// <summary>Âm thanh khi thi triển kỹ năng (tương đối với data/raw/audio/, vd "skills/khuxaconsound.mp3").</summary>
+    public string CastSound { get; set; } = "";
+    /// <summary>Âm thanh pha 2 / trúng đích (vd "skills/vanloi2.mp3" cho kỹ năng có 2 pha như trong JASS gốc).</summary>
+    public string ImpactSound { get; set; } = "";
+    /// <summary>Đúng với 14 kỹ năng cầm khúc / vận công 2D trong JASS (CreateSound 2D, dừng khi ngắt chiêu).</summary>
+    public bool IsChannel2D { get; set; }
+    /// <summary>Hệ số âm lượng (1.0 = 127/127 như uX=$7F trong JASS gốc).</summary>
+    public double Volume { get; set; } = 1.0;
+}
+
+public sealed class VfxSpec
+{
+    public string Archetype { get; set; } = "";
+    public string Element { get; set; } = "";
+    public string CastModel { get; set; } = "";
+    public string MissileModel { get; set; } = "";
+    public string ImpactModel { get; set; } = "";
+    public string BuffModel { get; set; } = "";
+    public string Attach { get; set; } = "origin"; // origin | chest | weapon | ground
+    public string Tint { get; set; } = "";
+    public double Scale { get; set; } = 1.0;
+    /// <summary>Thời gian gồng đứng trước khi chiêu phát (người thi triển giữ tư thế, model gắn ngực).</summary>
+    public VfxChannel? Channel { get; set; }
+    /// <summary>Chuỗi hiệu ứng theo đúng trình tự của map gốc; có thì thay cho cách dựng theo kiểu chiêu.</summary>
+    public List<VfxStep> Steps { get; set; } = new();
+}
+
+/// <summary>Gồng đứng: giữ hoạt hoạ Spell và model gắn người thi triển trong <see cref="Seconds"/>, xong thì phát chiêu.</summary>
+public sealed class VfxChannel
+{
+    public double Seconds { get; set; }
+    public string Model { get; set; } = "";
+    public string Attach { get; set; } = "chest";
+    public string EndAnim { get; set; } = "";
+}
+
+/// <summary>
+/// Một bước hiệu ứng. Kind: attach (gắn vào người thi triển, giữ Hold giây; Hold 0 = chỉ chạy pha Death), point (đặt tại điểm Anchor),
+/// ring (Count điểm quanh Anchor bán kính Radius, góc StartDeg + StepDeg*k), scatter (điểm ngẫu nhiên trong Radius quanh Anchor),
+/// sweep (model lao theo từng góc trong Angles với Speed m/s, đi Distance m; rẽ nhánh Branch khi dừng), hit (tại vị trí từng kẻ bị trúng).
+/// Thời điểm = (hết gồng) + At, lặp Repeat lần cách nhau Every giây.
+/// </summary>
+public sealed class VfxStep
+{
+    public string Kind { get; set; } = "point";
+    public string Model { get; set; } = "";
+    public string Anchor { get; set; } = "target";   // chest | origin | overhead | target | caster
+    public double At { get; set; }
+    public double Hold { get; set; }
+    public int Repeat { get; set; } = 1;
+    public double Every { get; set; }
+    public int Count { get; set; } = 1;
+    public double Radius { get; set; }
+    public double StartDeg { get; set; }
+    public double StepDeg { get; set; }
+    public bool Centre { get; set; }
+    public string CentreModel { get; set; } = "";
+    public List<double> Angles { get; set; } = new();
+    public bool AnglesRelative { get; set; }
+    public double Speed { get; set; }
+    public double Distance { get; set; }
+    public double StopRadius { get; set; }
+    public double Scale { get; set; } = 1.0;
+    public string EndModel { get; set; } = "";
+    public List<double> BranchAngles { get; set; } = new();
+    public double BranchScale { get; set; } = 1.0;
+    /// <summary>Tốc độ chạy hoạt hoạ của model khi lao (map gốc đặt 5 cho Bạo Lôi Phù).</summary>
+    public double TimeScale { get; set; } = 1.0;
+    public string From { get; set; } = "target";     // sweep xuất phát: target | caster
+    /// <summary>sweep: nhân bản mỗi đạn ở các khoảng lệch vuông góc này (mét) so với hướng bay.</summary>
+    public List<double> Offsets { get; set; } = new();
+    /// <summary>point: xoay model theo hướng thi triển (map gốc BlzSetSpecialEffectYaw của model cảnh báo đường thẳng).</summary>
+    public bool Face { get; set; }
+    public bool Square { get; set; }
+    public double ForwardOffset { get; set; }
+    public double HeightOffset { get; set; }
+    public double FallSeconds { get; set; }
+    public int WaveStride { get; set; } = 1;
+    public bool MatchesWave(int effectIndex, int wave) => Kind is "pulse" or "wave" &&
+        EffectIndex == effectIndex && WaveStride > 0 && wave % WaveStride == 0;
+    public int EffectIndex { get; set; }
+}
+
+public sealed class TrapDef
+{
+    public double Lifetime { get; set; } = 30;
+    public double TriggerRadius { get; set; } = 2.0;
+}
+
+public sealed class SummonDef
+{
+    public string UnitId { get; set; } = "";
+    public int Count { get; set; } = 1;
+    public double Lifetime { get; set; } = 30;
+}
+
+/// <summary>Hiệu ứng kích hoạt theo xác suất (vd "Tinh Không Tịch Lịch: 8% phát động").</summary>
+public sealed class ProcDef
+{
+    public string Name { get; set; } = "";
+    public double ChanceBase { get; set; }
+    public double ChancePerLevel { get; set; }
+    public double ChanceCap { get; set; } = 100;
+    public double DamageMultiplier { get; set; } = 1.0;
+    public double StunSeconds { get; set; }
+    public int ExtraWaves { get; set; }
+    public double ExtraDuration { get; set; }
+    /// <summary>Phụ hiệu của buff: chỉ số OwnStat của buff được cộng thêm OwnStatPct × chỉ số đó hiện có của người thi triển.</summary>
+    public StatKey? OwnStat { get; set; }
+    public double OwnStatPct { get; set; }
+    /// <summary>Phụ hiệu của buff: cộng thêm giá trị cố định vào chỉ số FlatStat (vd. Viêm Minh Gia Thân +30 Ngoại Phòng).</summary>
+    public StatKey? FlatStat { get; set; }
+    public double FlatStatValue { get; set; }
+    /// <summary>Phụ hiệu hồi thêm ô Nộ Khí (vd. Liệt Diệm Thôn Nhật +1, Khoa Phụ Trục Nhật +1, Liệt Hỏa Ngưng Bích +3).</summary>
+    public int NoKhiGain { get; set; }
+    /// <summary>Phụ hiệu nâng xác suất đẩy lùi lên 100% (vd. Chước Diệm Huyền Mang).</summary>
+    public bool KnockbackGuaranteed { get; set; }
+    /// <summary>Phụ hiệu gắn thêm buff này lên mọi mục tiêu trúng đòn của lần thi triển.</summary>
+    public BuffDefinition? TargetBuff { get; set; }
+    /// <summary>Phụ hiệu gắn thêm buff tự thân lên người thi triển (vd. VDK Kiếm Ảnh Phi Sương).</summary>
+    public BuffDefinition? SelfBuff { get; set; }
+    /// <summary>Phụ hiệu buff tự thân cộng thêm hồi nội lực % theo nhịp (vd. TLTT Vô Niệm Vô Trần: 0.05).</summary>
+    public double TickMpPctMaxMp { get; set; }
+    public double Chance(int level) => Math.Min(ChanceCap, ChanceBase + ChancePerLevel * level);
+}
+
+/// <summary>Chỉ số cộng thêm của kỹ năng bị động: Value = Base + PerLevel*cấp.</summary>
+public sealed class PassiveModDef
+{
+    public StatKey Stat { get; set; }
+    public double Base { get; set; }
+    public double PerLevel { get; set; }
+    public double At(int level) => Base + PerLevel * level;
+}
+
+/// <summary>Bị động tăng sát thương kỹ năng mang tag (vd Lôi Tế -> "loi").</summary>
+public sealed class TagDamageBonusDef
+{
+    public string Tag { get; set; } = "";
+    public double Base { get; set; }
+    public double PerLevel { get; set; }
+    public double At(int level) => Base + PerLevel * level;
+}
+
+/// <summary>Thưởng tầng Mật Tịch Cao Cấp (map gốc qL == 2, rl[lk] = 1..10) của kỹ năng ô 14.</summary>
+public sealed class CaoCapBonusDef
+{
+    /// <summary>Hệ số nhân sát thương và độc theo rl: DamageMultBase + DamageMultPerRl × rl (vd. DGC/NMK: 1.1 + 0.03×rl).</summary>
+    public double DamageMultBase { get; set; }
+    public double DamageMultPerRl { get; set; }
+    /// <summary>Tăng dồn sát thương mỗi đợt (vd. VDK: +15% mỗi đợt, 1.15^wave).</summary>
+    public double WaveEscalationPct { get; set; }
+    /// <summary>Miễn khống chế (fT +100) cho bản thân trong bấy nhiêu giây khi thi triển (vd. VDK: 2s).</summary>
+    public double SelfControlImmuneSeconds { get; set; }
+    /// <summary>Hồi % sinh lực tối đa mỗi lần đánh trúng (vd. CBQ: 0.06 + 0.01×rl).</summary>
+    public double HitHealPctMaxHpBase { get; set; }
+    public double HitHealPctMaxHpPerRl { get; set; }
+    /// <summary>Kéo dài thời gian hiệu lực buff/debuff thêm mỗi tầng rl (vd. TYLN: +1s/rl).</summary>
+    public double ExtraDurationPerRl { get; set; }
+    /// <summary>Chỉ số cộng thêm cho bản thân theo rl (vd. CLTS wg 8×rl, TLTT 4 tiềm năng 30+30×rl, TLTG Gân cốt 50×rl, MGTC ES 40×rl + DPZ 20).</summary>
+    public List<PassiveModDef> SelfBuffMods { get; set; } = new();
+    /// <summary>Thời gian buff tự thân riêng khi effect không phải ApplyBuff (vd. TLTG 8s, DMAK 4+L s).</summary>
+    public double SelfBuffDuration { get; set; }
+    /// <summary>Chỉ số tự thân cộng theo % chỉ số hiện có × rl (vd. MGTB NoiKich 2%×rl).</summary>
+    public List<PassiveModDef> SelfOwnStatMods { get; set; } = new();
+    /// <summary>Cộng Nội công bằng min(Thân pháp, capBase + capPerRl×rl) (NDCS Linh Cổ).</summary>
+    public double ThanPhapToNoiCongCapBase { get; set; }
+    public double ThanPhapToNoiCongCapPerRl { get; set; }
+    /// <summary>Debuff gắn thêm lên mục tiêu trúng đòn theo rl (vd. NMD TakeExtraNoiPct 0.08+0.02×rl 5s; TYVT NeTranhPct/ChinhXacPct -0.04×rl 10s).</summary>
+    public List<PassiveModDef> TargetDebuffMods { get; set; } = new();
+    public double TargetDebuffDuration { get; set; }
+    /// <summary>Đánh ngã (zLD) mục tiêu trúng đòn theo rl (vd. CBB: tỉ lệ 20+5×rl %, 3s).</summary>
+    public double TargetKnockdownChanceBase { get; set; }
+    public double TargetKnockdownChancePerRl { get; set; }
+    public double TargetKnockdownSeconds { get; set; }
+}
+
+public sealed partial class SkillEffectDef
+{
+    public SkillEffectKind Kind { get; set; }
+    public DamageKind DamageKind { get; set; } = DamageKind.Physical;
+    public SkillShape Shape { get; set; } = SkillShape.TargetCircle;
+    public TargetTeam TargetTeam { get; set; } = TargetTeam.Enemy;
+    public double FlatBase { get; set; }
+    public double FlatPerLevel { get; set; }
+    /// <summary>Hệ số theo chỉ số tấn công; cấp L: StatScale + StatScalePerLevel*L (1.0 = 100%).</summary>
+    public double StatScale { get; set; } = 1.0;
+    public double StatScalePerLevel { get; set; }
+    public double Radius { get; set; } = 3.0;
+    public double ConeAngleDeg { get; set; } = 120;
+    public double LineWidth { get; set; } = 2.0;
+    public double Length { get; set; } = 8.0;
+    /// <summary>Số đòn (cùng thời điểm, mỗi đòn một lần tính sát thương).</summary>
+    public int Hits { get; set; } = 1;
+    public int Waves { get; set; } = 1;
+    public double WaveInterval { get; set; }
+    /// <summary>Vùng nổ tiến một bước trước mỗi nhịp, tính từ điểm xuất chiêu cố định.</summary>
+    public double WaveAdvance { get; set; }
+    public double WaveAngleDeg { get; set; }
+    /// <summary>Mỗi đợt lấy lại vị trí hiện tại của người thi triển làm tâm (vùng quanh thân đi theo nhân vật).</summary>
+    public bool FollowCaster { get; set; }
+    /// <summary>Số kẻ trúng tối đa mỗi đợt, chọn ngẫu nhiên trong vùng; 0 = không giới hạn.</summary>
+    public int MaxTargets { get; set; }
+    /// <summary>Không mở lượt quét tiếp theo khi đã trúng đủ số mục tiêu này (jZuf8).</summary>
+    public int MissileScanLimit { get; set; }
+    /// <summary>Sát thương thuộc tính Quang: không chịu tương khắc ngũ hành, không bị hóa giải ngũ hành.</summary>
+    public bool Quang { get; set; }
+    /// <summary>Hệ số sát thương lên kẻ địch không phải Thủ Lĩnh (1 = không đổi).</summary>
+    public double NonBossDamageMult { get; set; } = 1.0;
+    /// <summary>Đạo phù dò đường: bay theo hướng thi triển tối đa ProbeRange, dừng ở kẻ địch đầu tiên cách đường bay
+    /// ≤ ProbeRadius; từ điểm dừng phóng các nhánh Line theo BranchAnglesDeg (độ, lệch so với hướng bay).</summary>
+    public List<double> BranchAnglesDeg { get; set; } = new();
+    public double ProbeRange { get; set; }
+    public double ProbeRadius { get; set; }
+    public double ProbeSpeed { get; set; }
+    /// <summary>Đạo song song: mỗi nhánh nhân bản ở các khoảng lệch vuông góc này (mét, ±) so với đường bay.</summary>
+    public List<double> LateralOffsets { get; set; } = new();
+    /// <summary>Hệ số nhân trên công kích gốc của người thi triển (map gốc BlzGetUnitBaseDamage: ngoại công, hoặc nội kích
+    /// với quái đánh nội), độc lập với loại phòng thủ DamageKind. Dùng cho kỹ năng boss.</summary>
+    public bool ScaleOnBaseAttack { get; set; }
+    /// <summary>Không nhân hệ số Cuồng Bạo dù ScaleOnBaseAttack (map gốc tUknf: đòn đánh của boss giữ OV = 1).</summary>
+    public bool IgnoreRage { get; set; }
+    /// <summary>Các buff gắn thêm lên mỗi mục tiêu trúng đòn, mỗi đợt một lần (map gốc gọi nhiều zz?(nguồn, đích, tỉ lệ %, giây)
+    /// liền nhau; tỉ lệ ghi ở BuffDefinition.ControlRatePct để chịu kháng như mọi khống chế).</summary>
+    public List<BuffDefinition> HitBuffs { get; set; } = new();
+    /// <summary>Đạn chia đều 360° từ điểm đích (map gốc: A5×(360/n)+lệch, A5 = 1..n): n = Waves (+ExtraWaves của phụ hiệu),
+    /// góc WC3 tuyệt đối, shape Line.</summary>
+    public bool SpreadEven { get; set; }
+    public double SpreadOffsetDeg { get; set; }
+    /// <summary>Đạn bay dần (m/s): đường Line được quét từ gốc tới cuối theo thời gian, mỗi đạn trúng mỗi mục tiêu một lần.</summary>
+    public double TravelSpeed { get; set; }
+    /// <summary>JASS GroupEnumUnitsInRange tại đầu đạn sau mỗi bước flaj, kể cả ngoài hai đầu đoạn.</summary>
+    public bool SampleMissileDisc { get; set; }
+    /// <summary>Đạn bay dần xuất phát cách gốc chừng này mét theo hướng bay (map gốc: x + 50·cos(cS)); Length tính từ gốc, gồm cả đoạn này.</summary>
+    public double MissileStartOffset { get; set; }
+    /// <summary>Mục tiêu trúng đòn mất tỉ lệ này của nội lực hiện có (map gốc SetUnitState(mana, mana × (1 − x))).</summary>
+    public double TargetManaLossPct { get; set; }
+    /// <summary>Mục tiêu trúng đòn mất tỉ lệ này của sinh lực hiện có, không qua phòng thủ và không làm chết
+    /// (map gốc SetUnitState(life, life × (1 − x))).</summary>
+    public double TargetHpLossPct { get; set; }
+    /// <summary>Hệ ngũ hành cố định của đòn (map gốc VrK(…, fa/fv/fM/f4/ft) = Kim/Mộc/Thủy/Hỏa/Thổ theo z8E);
+    /// null = hệ của người thi triển (z8c).</summary>
+    public ElementType? Element { get; set; }
+    /// <summary>Đạo hội tụ: mỗi đợt (Waves, WaveInterval) xuất phát từ điểm trên vòng tròn bán kính RingRadius quanh điểm đích,
+    /// góc RingStartDeg + RingStepDeg × đợt, bay thẳng về tâm (shape Line).</summary>
+    public double RingRadius { get; set; }
+    public double RingStartDeg { get; set; }
+    public double RingStepDeg { get; set; }
+    public double Delay { get; set; }
+    /// <summary>Mỗi đợt rơi ngẫu nhiên quanh điểm đích trong bán kính này (0 = đúng điểm đích).</summary>
+    public double ScatterRadius { get; set; }
+    /// <summary>Mỗi đợt rơi ngẫu nhiên trong hình vuông cạnh 2 × giá trị này quanh điểm đích
+    /// (map gốc GetRandomReal(x − h, x + h), GetRandomReal(y − h, y + h)).</summary>
+    public double ScatterSquareHalf { get; set; }
+    public double Duration { get; set; }
+    public double ProjectileSpeed { get; set; } = 16.0;
+    public double DashDistance { get; set; } = 6.0;
+    public bool DashDamages { get; set; }
+    public double IgnoreDefensePct { get; set; }
+    public bool IgnoreDodge { get; set; }
+    public double StunSeconds { get; set; }
+    /// <summary>Heal: hồi thêm % sinh lực tối đa của người nhận.</summary>
+    public double HealPctMaxHp { get; set; }
+    /// <summary>Heal theo Nội Kích (vd. NMK Như Ý Kim Đỉnh Công: 15% × (7+3L) × Nội Kích).</summary>
+    public double HealScaleBase { get; set; }
+    public double HealScalePerLevel { get; set; }
+    public string? SkillTag { get; set; }
+    public BuffDefinition? Buff { get; set; }
+    /// <summary>Chỉ số buff tăng theo cấp kỹ năng (Base + PerLevel × cấp), ghi đè Buff.Modifiers khi thi triển.</summary>
+    public List<PassiveModDef> BuffMods { get; set; } = new();
+    /// <summary>Chỉ số buff cộng thêm theo tỉ lệ (Base + PerLevel × cấp) của chỉ số hiện có trên người thi triển (vd. TLVT ES, TLTT/DGT giáp).</summary>
+    public List<PassiveModDef> BuffOwnStatMods { get; set; } = new();
+    /// <summary>Tỉ lệ hồi máu mỗi nhịp theo cấp của buff (Base + PerLevel × cấp; vd. TLTT 0.02+0.01L, MGTC 0.05+0.01L).</summary>
+    public double BuffTickHealPctBase { get; set; }
+    public double BuffTickHealPctPerLevel { get; set; }
+    /// <summary>Xoá hồi chiêu các kỹ năng này khi thi triển (vd. DGT Trấn Quân Phi Long Thương).</summary>
+    public List<string> ResetCooldownSkillIds { get; set; } = new();
+    /// <summary>Hệ số tăng sát thương tối đa theo ngoại phòng mục tiêu (vd. CBB Quỳ Thiên Du Long Côn: trần 3.0).</summary>
+    public double ArmorBonusDamageCap { get; set; }
+    /// <summary>Độc DoT tính theo tiềm năng thay vì công kích: "NoiCong" (NMK) hoặc "SmTp" (DGC Sức Mạnh + Thân Pháp).</summary>
+    public string? DotPotentialKind { get; set; }
+    /// <summary>Xác suất giảm một nửa sát thương nhận vào theo cấp (NDCS S6V: 5 + L %).</summary>
+    public double DamageHalveBase { get; set; }
+    public double DamageHalvePerLevel { get; set; }
+    /// <summary>Hệ số cộng thêm theo tổng 4 tiềm năng: min(Cap, (SM+GC+NC+TP)/Divisor * 0.01) (vd. CBQ: Divisor=15, Cap=2.5).</summary>
+    public double AllPotentialBonusDivisor { get; set; }
+    public double AllPotentialBonusCap { get; set; }
+    /// <summary>Kéo địch không phải Thủ Lĩnh về tâm điểm đích (vd. DMAK Thiên La Liên Châu Võng).</summary>
+    public bool PullToCenter { get; set; }
+    /// <summary>Ghi đè hệ ngũ hành buff tự thân theo Trận Kỳ đặt gần nhất (vd. MGTB Phụ Kỳ Lệnh).</summary>
+    public bool MatchLastZoneElement { get; set; }
+    /// <summary>Thưởng tầng Mật Tịch Cao Cấp (rl[lk] = 1..10) của effect này.</summary>
+    public CaoCapBonusDef? CaoCap { get; set; }
+    /// <summary>Thời gian buff theo cấp (0 = dùng Buff.Duration).</summary>
+    public double BuffDurationBase { get; set; }
+    public double BuffDurationPerLevel { get; set; }
+    /// <summary>Trần thời gian buff sau khi nhân kéo dài buff (0 = không kẹp; vd. Ngưng Bích Hỏa tối đa 30s).</summary>
+    public double BuffDurationCap { get; set; }
+    /// <summary>Xác suất hóa giải sát thương theo cấp của buff (Base + PerLevel × cấp, thang 0–100; vd. Ngưng Bích Hỏa 2 + 2L).</summary>
+    public double DamageNegateBase { get; set; }
+    public double DamageNegatePerLevel { get; set; }
+    /// <summary>Hệ số nội kích cộng thêm vào sát thương ngoại công (vd. Dương Viêm Bạo: 0.8 × hệ số × Nội Kích).</summary>
+    public double BonusInternalScale { get; set; }
+    /// <summary>Mục tiêu không phải Thủ Lĩnh mất tỉ lệ này của sinh lực hiện có nếu còn > tỉ lệ đó (vd. Nghiệp Hỏa Trận: 0.03).</summary>
+    public double NonBossTargetHpLossPct { get; set; }
+    /// <summary>Nhóm vùng trận pháp (vd. "tran_ky"): giới hạn tối đa ZoneMaxActive vùng đồng thời; đặt thêm sẽ huỷ vùng cũ nhất.</summary>
+    public string? ZoneGroup { get; set; }
+    public int ZoneMaxActive { get; set; }
+    /// <summary>Tung phụ hiệu riêng cho mỗi đợt thay vì một lần lúc thi triển (vd. Huyền Thủy Trận, Bàn Mộc Trận, Thổ Lao Trận).</summary>
+    public bool ProcPerWave { get; set; }
+    /// <summary>Đổi vị trí với mục tiêu không phải Thủ Lĩnh, hoặc dịch chuyển tới điểm đích (vd. Càn Khôn Nghịch Chuyển).</summary>
+    public bool SwapWithTarget { get; set; }
+    /// <summary>Sát thương mỗi nhịp của DoT = (DotScaleBase + DotScalePerLevel × cấp) × chỉ số tấn công của người thi triển.</summary>
+    public double DotScaleBase { get; set; }
+    public double DotScalePerLevel { get; set; }
+    public TrapDef? Trap { get; set; }
+    public SummonDef? Summon { get; set; }
+    public string? SummonUnitId { get; set; }
+    public List<ProcDef> Procs { get; set; } = new();
+    public Dictionary<string, string> Sources { get; set; } = new();
+
+    public double ScaleAt(int level) => StatScale + StatScalePerLevel * level;
+}
+
+public sealed class SkillDefinition
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string SectId { get; set; } = "";
+    public string Branch { get; set; } = "";
+    public string Hotkey { get; set; } = "";
+    public int Slot { get; set; }
+    public int MaxLevel { get; set; } = 10;
+    public bool IsTranPhai { get; set; }
+    /// <summary>Kỹ năng ô 14 (Mật Tịch Cao Cấp): mở khóa qua tu luyện Mật Tịch, không học bằng điểm kỹ năng.</summary>
+    public bool IsMatTich { get; set; }
+    /// <summary>Giãn cách khi đã đột phá Mật Tịch Cao Cấp (qL >= 2; vd. NMD giảm từ 10s xuống 7s).</summary>
+    public double CaoCapCooldown { get; set; }
+    /// <summary>Bị động VDB: cộng thêm Thân pháp / (18 - L) vào Bạo kích.</summary>
+    public bool PassiveThanPhapCritDiv18MinusL { get; set; }
+    /// <summary>Bị động VDB Cao Cấp (rl > 0): cộng (0.10 + 0.05×rl) × Thân pháp vào Ngoại công.</summary>
+    public bool PassiveCaoCapThanPhapToNgoaiCong { get; set; }
+    public bool IsPassive { get; set; }
+    public string? PrereqSkillId { get; set; }
+    public int PrereqLevel { get; set; } = 3;
+    public int RequiredChuyenSinh { get; set; }
+    /// <summary>Cấp nhân vật cần để học cấp kế tiếp = Base + Step * (cấp kỹ năng hiện có).</summary>
+    public int RequiredLevelBase { get; set; }
+    public int RequiredLevelStep { get; set; }
+    /// <summary>Điểm kỹ năng mỗi cấp; 0 = dùng bậc mặc định cũ.</summary>
+    public int SkillPointCost { get; set; }
+    public double CastTime { get; set; }
+    public double Cooldown { get; set; } = 4.0;
+    /// <summary>Thể lực tiêu hao mỗi lần dùng (Khinh Công: 1).</summary>
+    public int StaminaCost { get; set; }
+    /// <summary>Nộ Khí tiêu hao để thi triển (Minh Giáo Thánh Chiến: 2, 3 hoặc 10 ô).</summary>
+    public int NoKhiCost { get; set; }
+    /// <summary>Nộ Khí hồi thêm khi thi triển (vd. Thiên Kiếp Phần +1, Cuồng Diễm Bôn +1).</summary>
+    public int NoKhiGain { get; set; }
+    /// <summary>Bị động: mỗi đòn đánh thường hồi thêm bấy nhiêu ô Nộ Khí (vd. Thánh Hỏa Đao Pháp +1).</summary>
+    public int BasicAttackNoKhiGain { get; set; }
+    public double ManaCost { get; set; } = 20.0;
+    public double ManaCostPerLevel { get; set; }
+    public double Range { get; set; } = 5.0;
+    public string Description { get; set; } = "";
+    public string IconPath { get; set; } = "";
+    public string VfxModelPath { get; set; } = "";
+    public int BranchIndex { get; set; }
+    public string? HookName { get; set; }
+    public VfxSpec Vfx { get; set; } = new();
+    /// <summary>Cách thi triển theo map gốc (mục tiêu, gồng, animation); null = chiêu tức thời kiểu cũ.</summary>
+    public SkillCastSpec? Cast { get; set; }
+    public AudioSpec Audio { get; set; } = new();
+    public List<string> Tags { get; set; } = new();
+    public List<PassiveModDef> PassiveMods { get; set; } = new();
+    public TagDamageBonusDef? TagDamageBonus { get; set; }
+    public List<SkillEffectDef> Effects { get; set; } = new();
+    public Dictionary<string, string> Sources { get; set; } = new();
+
+    public double ManaAtLevel(int level) => ManaCost + ManaCostPerLevel * Math.Max(0, level - 1);
+    public double CooldownFor(CombatEntity e) => (CaoCapCooldown > 0 && e.MatTichTier >= 2) ? CaoCapCooldown : Cooldown;
+}
+
+public interface ISkillHook
+{
+    void OnCast(CombatEntity caster, CombatEntity? target, SkillDefinition skill, int level, double targetX, double targetZ);
+}

@@ -1,0 +1,61 @@
+URL: https://sites.google.com/view/vlktwiki/phuban/tangkiem
+
+role="main" tabindex="0">Tàng Kiếm Sơn Trang
+THAM GIA
+Phụ bản mở mỗi 25 phút
+Thời gian khiêu chiến: 9 phút 30 giây
+Yêu cầu cấp độ: 50
+NPC tham gia: Sứ Giả Tàng Kiếm ở Biện Kinh
+NỘI DUNG
+Phụ bản có tất cả 7 ải và 6 Boss, trong thời gian quy định vượt qua các ải hoàn thành phụ bản
+Ải 1: Boss Tổng Quản Ngoại Viện
+Ải 2: Boss Tổng Quản Nội Viện
+Ải 3: Boss Đại Tiểu Thư
+Ải 4: Boss Đại Trang Chủ
+Ải 5: Boss Tàng Kiếm Đại Trưởng Lão
+Ải 6: Mê Cung
+Ải 7: Cửu Tuyệt Kiếm Ma
+Mỗi ải đều xuất hiện Bảo Rương, phá vỡ sẽ nhận được ngẫu nhiên bạc
+Tàng Kiếm Sơn Trang Địa Ngục (Chuyển sinh 10): 
+Phụ bản sẽ có thêm ải thứ 8 xuất hiện Boss Hạo Hãn Kiếm Tôn
+PHẦN THƯỞNG
+Danh vọng, tích lũy Tàng Kiếm, kinh nghiệm, bạc
+TRANG BỊ
+Khi đánh bại Boss ở mỗi ải sẽ rơi ra bộ Tàng Kiếm Sơ Cấp (cấp độ 80)
+Khi đánh bại Boss ở mỗi ải xác suất rơi trang bị Tàng Kiếm Trung Cấp (cấp độ 100)
+Khi đánh bại Cửu Tuyệt Kiếm Ma ở phụ bản có cấp độ trùng sinh 2 trở lên sẽ có xác suất rơi trang bị Tàng Kiếm Cao Cấp (chuyển sinh 2)
+Bộ Tàng Kiếm Cao Cấp có thể đổi bằng tích lũy Tàng Kiếm tại Sứ Giả Tàng Kiếm ở Biện Kinh
+NÂNG CẤP TRANG BỊ THIÊN CHI TÀNG KIẾM
+Vật phẩm cần để nâng cấp bao gồm: Trang Bị Tàng Kiếm Cao Cấp + Thất Thải Linh Lung + Tàng Kiếm Lệnh + 10 Thiên Thạch Tinh Thạch + 40000 tích lũy Tàng Kiếm
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội bằng ngân quỹ bang
+Tàng Kiếm Lệnh khi vượt ải Tàng Kiếm cấp độ chuyển sinh 3 trở lên có xác suất nhận được từ Cửu Tuyệt Kiếm Ma
+Nâng cấp trang bị tại NPC Sứ Giả Tàng Kiếm ở Biện Kinh
+NÂNG CẤP TRANG BỊ BẠCH KIM VIÊM ĐẾ
+Vật phẩm cần để nâng cấp bao gồm: 
+Trang bị Thiên Chi Tàng Kiếm + 600 vàng + Thất Thải Linh Lung +  Tàng Kiếm Lệnh + 20 Thiên Thạch Tinh Thạch + 60000 tích lũy Tàng Kiếm
+Thất Thải Linh Lung mua tại Cửa Hàng Bang Hội bằng ngân quỹ bang
+Tàng Kiếm Lệnh khi vượt ải Tàng Kiếm cấp độ chuyển sinh 3 trở lên có xác suất nhận được từ Cửu Tuyệt Kiếm Ma
+Nâng cấp trang bị tại NPC Sứ Giả Tàng Kiếm ở Biện Kinh
+
+IMAGES (21):
+https://sites.google.com/sitesv-images-rt/APXyLQcYL7WBT0H-vjLenOJfYLVlUVip7_MBU5duNfuhCb_76cpNo_QaxwUcWmYeyLW5GTtJelrlpoELx9NP4m7OSknQf8rpS-7jv-n5bsRYcKQW8U48sLa5iazooeu8qnH-5LJm2rF6-MVw9lFE0zJISPrUIya7LIwf57Ema4f8INvhcGgWZ1GdZnj-dWQXJg7TXASvOootmTSZ1Cffyfup7dIX4LOjQpzMDh_lVurow2Q=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQca3dmz_4IoNdPXoh4_XAxyt4FcktazR8-M-vWPuYjwjLaoOKLrrHaMYRv1ThtMtqRaF61kReqhAtrmVju2v6r0q2ZRQUw2HzHt_I8OJwS7GFLhf9VMI8VicrWYrHkU9VForiJ7EQSEpo2d-oGINQP9k8UtLBPb_aw9KcKM2rZdmNcG4ewDoj4_aJUI8rll1z9c-_XtA1nl7fsn4C0PxgrDX7QZW_6NVwsAWYIQsSI=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd8Eb6KtivUuwo2QAMQbfnTRq6z0b2OsxE76RbYz1pV2urSNH2Rs5pYdS4d7Px75LDOaaFwyZcU6QM16l6QXieQucuMr8TuFeYvRYnMHxQNxu0OTGTlIKpJXiVNu-EXlT6O9hSDgaux8t5dNfQ9Xvv79qf_f_Zuag6e0Dvjv3XViN_N-nT2H8m6v-dhFlbz5YrWqgn8hdHqdwyU0gUYILgFbRtMoUTOFViAiLq6Rr8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcogUZhzgPjitH7q_F1Uct5M4eNTClR-qjTCvKmbAOL4T16bkE9ANER7grHWYbr1iJ0IBYSrqUn7O8jkik4R6CzDOi4DufGaNMmPZld9menKPmtk31rM-1VD51rVxJw38f9kPxqGecDIkvvqyEIzSdx4ru3Es4twKMtSN0RgVdmrDnp0M9f-FxlkeOw95GG7VYODlzwJUzlNiPxYSyknkBSu-5L4G2BINtfFH_cYXA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf6SyvIPejeWs3nCHQms71IQ4vrozdAFaVHmaxuXhmgCWvohAA1FyWh97gFi1Yi6iJPhE8-9f0tis-rMVY7Ps8VUuJmYWA23tFOOZd_GY6vEeT05xvNEwDQR5PWtEi4FShrvJ7D4VpyLVHQOqfirDNcUnyunOuxorU3RUc_iTDLbN1cRGiuwPiWsBV75kIuKoELUTy341OzO9kXuRHXGu_1-ODUdUNVaT5AvJiv9DY=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQfgABxCdLqmwC-DCZ6U800o1sC-dtyCwLo_vc8hcCX627Hbo_JkFhxr0cWQbQIvtL6Xm9R7IUnl-G5gcupRCA5n1YjZMnht08L_-k7eijbI05QOS_GhaupTN7rHQEuV8F_oReTb2GZkI9_FB_unscdJUM0N0mH6VnjuYpY4zMmsx1eF1-vHCyvdu0qdCzB03g2wiCwYIWzo4jhrOBCXVtFQBznk6bxll2AZP38CQak=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdwRw1s4g-MGnEgxiQaHjYFLJiq6SN5BJAzlB61HYYDPvmVqLqyiMqoBCuy7qzHgdjt855P1u0HGbsHEt-dWCk20RROLIC5A9fzccQv5OybE5j_t6nQHGJ6uyR_y11Obux1ER2K__iooZv2aVQJlmuL_PJKXY5p9VYGCVj0C4BmJ2TGl9uDhohJ4NBxeNs3rFqxK4RVin_qKNpsgVDcsTDprJQQjQ-i8RP2oVFQw-g=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQf-qlNkour6iN_fQNFuxYy4OIx7wURdllrqi8QbItfEdkY3DELSfLHUqzzK7ug8WRYDYoRHH7eB5Q5mVWSDMyt3E_2lrtrpNeW33R3i0lTk-TH23EoYyBiFZWKJbYZ8uop7QxoMIbuYMrr0gy1embYt8Z4vaNZUQVa0i-AWEOnqSdcYNcD07ypkCzBAbbXqiIcTSohyKVah8ykQWrzi5zFNcXXYhIZ7b5cV-ZBC=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQe5tZP0TrTM4ZVOgRMXfvjwa4xuH8gNxgCvSlpHwwHBWA0nomNAOTW2LUn9owzBWX6VaVwidwgwTQuMFRoB8jpzD-G9DLEsBnRnk4wUt7YUWwH57KN0CPzPR0h5c8mPUrCXzWEynZeN-6Kwf4oj1m8yDbrSX0tBhAePQFXBGrv3JFMdii92xCQr4GfTBekxBheWLSYAJhz3H1e9DquqJaHZ8JyI_5AoXHnFIYyI=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQce_52UvywDZsh5K_5PSRPEEMzPwgm1si531pKhOdv2B60iC5gGqMtI-cVkERFxLJ7KskK3aUu4l6O6aGBVFZCiJdeWTb7J7mvDecXPhoWb4HnmJumurLpBPFTWouX9X-0GUxEruvaJbOXCXex2CrZMIc3_ZE-qnj0eYVaCUnSGlNdcvqSgtSts13LRENhU6xZZFKXpUaVKqz0qbbuFyeCKz3F4o_CD8LdTaJTOORA=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcVoiJcO6GTtlJo9FHDRg19_wcd_AUY0-Q8QUkcXWgBn_3rmUJedsYP16wX17p5NMoVMYlID48ltOHT6nfJN1VUBKPNjC75ELeF_4iJnwhVi4AVmpr5LVd3u71X_EXBnHKIg97PbhXhZ9zabEjVlgE27r4TDa_10IKnSkPrQ_lN1A46YNSutcDEkFmT_BKiX6P9RvrD8WwAu1vT1XXignJhyIIfHhjd88lu7aCmHQo=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdmUu0_7Si8AVjWZM_NqeGnfjodCZBdUgrokgXJPkXV-mq57HTW57ZU-AN3OH67xopr9Tuq-KuldLChgtTi9VnnLrtYpwaQl856_5owIllYoXUM0Ueid-cdkH1o6HAV8CBz1zG6mvOTndDFSmn-OF5xjhl267w2PDeVMY6FJEzoyECsCasO6F7SkihzN8E7s85NxcLcq3MbGEAfWQ_xOhiIu5pznSirenViFmQT=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdtN9NyOnqteWZjeFVXIYekXcN2tlSgA-zjB-2gn3OZGJQQdLQtD0mdH7y3Z6QQz91BafHBuup04SEZ6kIhmyw9QQ69hythmyBjFYq62Mm45wlcOSEHmALSOg62dxHQ-kwTFF_xHFxXIVo9zZsfGQHdH6eVXIuF1T9jLoZrAErVR_RjZbqFajpj_lAcdBhzEj-EM9eDvAOvlWOoA9yXYJtGLuoQnxnySASqJe9n=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQdkU6ei_3Naw_M63dN-QW6P9yvi8QOVbbjnZemMtVLPsHuxAgn2XBL66e7SEv42N9LE5LciFvs5ryvQ3OAdhguCqN-24hsJF03ga4Qu_1E2MteuF_s8IYFZgdFEJrHfGEM9_q2iyKBe72JeBmq4hZOxE8NqEamy_DhTnuRlBBnLOLrVFnALj1WdGaSYCXs_M9jXxqaGPoYmW3YLvXpzzixjajYLdVlL5MafuKNi=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcFDwKnLbyVuxLUsB01Kua8dzJJnl5vJLLvUuflOgLIDMN6Gg6z2MpHHlkL2F_81pKkcJqaUxkgV9hsBF-rsTo7daFMPOKzim598c7BTCfM8SXGVWc2dyMlrVrdNGwSvzxcJiDHAwwYR5SsaYVCMHdTPnudYEinX7s2KkX3hP1k44HjJrIY9vDkyskgfSGezRoxnqJqLj8DOv0OA6PuBedDfZssD04W92ZsC7GU=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQduY0XpgzEwFglOnTA4wC_n31Mgl-ZCRUS0AaZlsEUSKcRJW2pYC0SRstiaoqKUxgCgf50N1rN-XF2wH4RjSA0I51UsX359omBlQKTlgnngu0KpPGp5UiURpGA5cp-_LMoK3Lzm8D1juf5lciuxo5tHPTETEy3X9hhz7bIz9lVR1g2tfsVuB4iLmWKnHlT7qI0KGut3D0ciT0EToMCBrSaI7tTT7sgJ9Ehr5A=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQcEYwQbS_LE0ZK1GQOenY24lRpN-iz5CAYKitpHmU2KnSh9fpfhYJRZxPNU0IbUiMcBCqzDNMNoe14kA4FWIuYghLGIPUlexPQPpSXco7KHnGvXcfO374Yxlm2xHPJZ3qyd4DbDOkZU_tDb_GLDFgwHHgeN6Dqjq9QW9rGrv0qGAgSNz0PiRhWatQmb7zOr1DdITWmTHWp-ah6RLCA0dmAIfwggOSLgkYf81bqNUg8=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQeoE_TqDflHhhwSdKzEFz6KYKEPI8zvH08byeebLeliJoqFD1dL4oSOJY5oX2HlR428U7ebSM3LIX0lqT-gEVoqSrzRXX-jL1z4Y2f8VCjyzCfn_LlUEhxpBjc_yscWLks1pdtU2PlWdU_wyhC7F09Aq3WOWmC56qvvRlWUZq0xMTtoWNL6YsjQljBady-S8kyP-Q-XRT95-jal0AHINIoJYgnRGVah7vyKJZGt=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQffBGo4YLva4-4fLJ1aSMAL2Pczt6JMmk4IwZMswiqxxCLZPibLu3GT2MvHUW77DOyLxYxyHgP0mr4hgVUOW-I3srwd8OnAntOWnwQq_LrRi-jivDvP9gwLf1m-3Ov7YHbBayVHKgEN-nMJ0yxH8Y2zxew4Pz-iM6VzwaWMCvdAt4Y3ehlKk8JWfdCOHhxhccqEBHfck5HVb2efEX6SQCtVDsowqYR_dmEt_zAv=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQd5g_fZURqEAKb1HU44nTlaI6qZHZxp8S6jDjDaS59ojU8Mitmh_v0zvkyIRjiLkUtWVr3PMPNT_2K02IuicyK_AM_NN-huddnMzZlK5R0b8uD9mTgGoubNwAJX_BYrPcH1qO8gtYZ8vpwOeJyFhm88XorAwYxsPw7LK3wDrijc5Ma_WyumU-l1thFnzxmaRqL9-kf06yNr6pM5nnbTLAvWO5DhPcde5DNa44Iw=w1280
+https://sites.google.com/sitesv-images-rt/APXyLQegWDS0WBxO7S8VLpM6ixwYar7bGDTYCUvrLjhw5SsLxBAm3KqH7dlCobF3qm2fZSPquctLXU_0-vxdnHguhqjt1ryzF_7EnMkkLJO4VSJoSj4HpIKNKTPtJaJS2NtzJyJh8tkNK5XZfxMTiOlSSgcgfgaxx04-S46i2Dh2QBCvBBp9wxt9CekcS4NMUTREF7L_BksunrwpQCc49--lW9KsaGJ5zb__vzxqjis0=w1280

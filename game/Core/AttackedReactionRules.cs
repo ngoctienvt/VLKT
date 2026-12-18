@@ -1,0 +1,42 @@
+using System;
+
+namespace VLKT.Core;
+
+/// <summary>
+/// Phản ứng khi một thực thể bị đánh thường (sự kiện "bị công kích" của map gốc).
+/// Buff có AttackerStunChance (vd. Huyền Phong Triền Ý) có thể làm choáng kẻ đánh; Thủ Lĩnh miễn khống chế.
+/// </summary>
+public static class AttackedReactionRules
+{
+    /// <summary>Gọi khi attacker vung đòn đánh thường vào victim (kể cả khi bị né). Trả về buff choáng đã gắn, hoặc null.</summary>
+    public static BuffDefinition? OnAttacked(CombatEntity attacker, CombatEntity victim, Random rng)
+    {
+        if (!attacker.IsAlive || !victim.IsAlive || ReferenceEquals(attacker, victim)) return null;
+        // 1. Phản ứng tăng Nộ Khí của bên bị đánh (vd. Kim Lô Hộ Thể 30% +1 Nộ Khí, kể cả khi bị boss đánh).
+        foreach (var b in victim.Buffs.ActiveBuffs)
+        {
+            var d = b.Def;
+            if (d.AttackedNoKhiChance > 0 && d.AttackedNoKhiGain != 0 && rng.NextDouble() < d.AttackedNoKhiChance)
+                victim.AddNoKhi(d.AttackedNoKhiGain);
+        }
+        if (attacker.IsBoss) return null;
+        // 2. Phản ứng choáng ngược kẻ đánh thường (vd. Huyền Phong Triền Ý).
+        foreach (var b in victim.Buffs.ActiveBuffs)
+        {
+            var d = b.Def;
+            if (d.AttackerStunChance <= 0 || d.AttackerStunSeconds <= 0) continue;
+            if (rng.NextDouble() >= d.AttackerStunChance) continue;
+            var stun = new BuffDefinition
+            {
+                Id = "stun_" + d.Id, Name = "Choáng", IsDebuff = true,
+                Duration = d.AttackerStunSeconds, Control = ControlStatus.Stun
+            };
+            // Choáng đi qua kháng khống chế như zzQ của map gốc.
+            var resolved = ControlResistRules.Resolve(attacker, stun, rng);
+            if (resolved == null) return null;
+            attacker.Buffs.Apply(resolved, victim.Id);
+            return resolved;
+        }
+        return null;
+    }
+}

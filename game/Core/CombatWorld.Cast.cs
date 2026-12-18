@@ -1,0 +1,517 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace VLKT.Core;
+
+public sealed partial class CombatWorld
+{
+    /// <summary>Cast một kỹ năng; đòn có delay/đợt được xếp lịch và chạy trong Tick.</summary>
+    public bool TryCast(CombatEntity caster, SkillDefinition skill, CombatEntity? target,
+        double tx, double tz, out SkillCastResult? result, out string error,
+        IReadOnlyDictionary<string, ISkillHook>? hooks = null)
+    {
+        result = null;
+        if (!caster.IsAlive) { error = "Nhân vật đã tử vong."; return false; }
+        if (!caster.Buffs.CanCast) { error = "Đang bị khống chế, không thể xuất chiêu."; return false; }
+        if (FormBlocksCast(caster, out error)) return false;
+        if (skill.IsPassive) { error = "Kỹ năng bị động, không thể thi triển."; return false; }
+        int lv = caster.SkillLevels.GetValueOrDefault(skill.Id, 0);
+        if (lv <= 0) { error = "Chưa học kỹ năng này."; return false; }
+        if (skill.Cast?.RequiresMount == true && !caster.GetEffectiveStats().IsMounted)
+        { error = "Kỹ năng chỉ có thể thi triển khi cưỡi ngựa!"; return false; }
+        if (!caster.FreeCasting)
+        {
+            if (caster.SkillCooldowns.GetValueOrDefault(skill.Id, 0) > 0) { error = "Kỹ năng đang hồi."; return false; }
+            if (caster.CurrentMp < skill.ManaAtLevel(lv)) { error = "Không đủ nội lực."; return false; }
+            if (skill.StaminaCost > 0 && StaminaOf(caster) < skill.StaminaCost) { error = "Không đủ thể lực."; return false; }
+            if (skill.NoKhiCost > 0 && caster.NoKhi < skill.NoKhiCost) { error = $"Cần {skill.NoKhiCost} ô Nộ Khí để thi triển kỹ năng."; return false; }
+        }
+        Register(caster);
+        var spec = skill.Cast;
+        if (spec?.Targeting == SkillTargeting.Unit && target == null) { error = "Cần chọn mục tiêu."; return false; }
+        // Lệnh mới thay lệnh cũ: đang gồng chiêu khác thì huỷ chiêu đó (như WC3 đổi order).
+        InterruptChannel(caster);
+        if (spec?.Targeting == SkillTargeting.Self) { target = null; tx = caster.X; tz = caster.Z; }
+        if (target != null) { tx = target.X; tz = target.Z; }
+        double ox = caster.X, oz = caster.Z, dx = tx - ox, dz = tz - oz, d = double.Hypot(dx, dz);
+        double dirX, dirZ;
+        if (d > 1e-6) { dirX = dx / d; dirZ = dz / d; }
+        else { double r = caster.FacingDeg * Math.PI / 180.0; dirX = Math.Cos(r); dirZ = -Math.Sin(r); d = 0; }
+        // Giới hạn điểm đích trong tầm thi triển (kỹ năng chọn điểm); dash tự giới hạn theo DashDistance
+        bool hasDash = skill.Effects.Any(e => e.Kind == SkillEffectKind.Dash);
+        double clamp = spec != null ? (spec.Targeting == SkillTargeting.Point ? spec.PointRange : 0)
+            : (skill.Effects.Any(e => e.Shape == SkillShape.TargetCircle) ? skill.Range : 0);
+        if (!hasDash && clamp > 0 && d > clamp) { tx = ox + dirX * clamp; tz = oz + dirZ * clamp; }
+
+        if (!caster.FreeCasting)
+        {
+            caster.CurrentMp -= skill.ManaAtLevel(lv);
+            double cd = skill.CooldownFor(caster);
+            if (cd > 0) caster.SkillCooldowns[skill.Id] = cd;
+            if (skill.StaminaCost > 0) SpendStamina(caster, skill.StaminaCost);
+            if (skill.NoKhiCost > 0) caster.AddNoKhi(-skill.NoKhiCost);
+        }
+        if (skill.NoKhiGain != 0) caster.AddNoKhi(skill.NoKhiGain);
+        if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
+        if (spec != null && spec.Anim != "") PlayClip(caster, spec.Anim, spec.AnimSpeedFor(caster.GetEffectiveStats().TocDoXuatChieuPct), Math.Max(0.58, spec.HoldSeconds));
+        else caster.TriggerAction("Spell", 0.58);
+
+        var res = new SkillCastResult
+        {
+            CastId = _nextCastId++, CasterId = caster.Id, SkillId = skill.Id, Level = lv,
+            OriginX = ox, OriginZ = oz, DirX = dirX, DirZ = dirZ, TargetX = tx, TargetZ = tz,
+            TargetId = target?.Id ?? ""
+        };
+        var immediate = new List<PendingStrike>();
+        bool gated = spec != null && spec.Gated;
+        if (!gated)
+            for (int i = 0; i < skill.Effects.Count; i++)
+                BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
+
+        OnCast?.Invoke(res);
+        if (spec != null && spec.HoldSeconds > 0) StartChannel(caster, skill, res, target, lv);
+        if (spec != null && spec.FormSeconds > 0) StartForm(caster, skill, res.CastId);
+        foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
+
+        if (!string.IsNullOrEmpty(skill.HookName) && hooks != null && hooks.TryGetValue(skill.HookName, out var hook))
+            hook.OnCast(caster, target, skill, lv, tx, tz);
+
+        result = res;
+        error = "";
+        return true;
+    }
+
+    private void BuildEffect(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv,
+        CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
+    {
+        if (eff.ResetCooldownSkillIds.Count > 0)
+            foreach (var sid in eff.ResetCooldownSkillIds) caster.SkillCooldowns.Remove(sid);
+        if (eff.ZoneGroup == "tran_ky" && eff.Element is { } zEl)
+            caster.LastZoneElement = zEl;
+        if (eff.CaoCap is { } cc && caster.MatTichCaoCapLevel > 0)
+        {
+            int rl = caster.MatTichCaoCapLevel;
+            if (cc.SelfControlImmuneSeconds > 0)
+            {
+                var imm = new BuffDefinition
+                {
+                    Id = $"buff_cc_imm_{skill.Id}", Name = $"{skill.Name} (Miễn khống chế)", IsDebuff = false,
+                    Duration = cc.SelfControlImmuneSeconds,
+                    Modifiers = new List<StatModifier> { new($"cc_imm_{skill.Id}", StatKey.ControlImmunePct, 100) }
+                };
+                caster.Buffs.Replace(imm, caster.Id);
+                RaiseBuffGiven(caster, imm, res);
+            }
+            bool separateSelfBuff = eff.Kind != SkillEffectKind.ApplyBuff || (eff.Buff?.IsDebuff ?? false);
+            if (separateSelfBuff && cc.SelfBuffMods.Count > 0)
+            {
+                double dur = cc.SelfBuffDuration > 0 ? cc.SelfBuffDuration
+                    : (eff.BuffDurationBase + eff.BuffDurationPerLevel * lv > 0 ? eff.BuffDurationBase + eff.BuffDurationPerLevel * lv : 8.0);
+                var sb = new BuffDefinition
+                {
+                    Id = $"buff_cc_self_{skill.Id}", Name = $"{skill.Name} (Cao Cấp)", IsDebuff = false, Duration = dur,
+                    Modifiers = cc.SelfBuffMods.Select(m => new StatModifier($"cc_self_{skill.Id}", m.Stat, m.At(rl))).ToList()
+                };
+                caster.Buffs.Replace(sb, caster.Id);
+                RaiseBuffGiven(caster, sb, res);
+            }
+        }
+        switch (eff.Kind)
+        {
+            case SkillEffectKind.Heal: ApplyHeal(caster, eff, lv, res); break;
+            case SkillEffectKind.ApplyBuff: ApplyBuffEffect(caster, eff, res, target); break;
+            case SkillEffectKind.Summon: SpawnSummons(caster, skill, eff, res); break;
+            case SkillEffectKind.Trap: PlaceTrap(caster, skill, eff, idx, lv, res); break;
+            case SkillEffectKind.ClearTraps: ClearTraps(caster, eff, res); break;
+            case SkillEffectKind.Dash: DashAndStrike(caster, skill, eff, idx, lv, target, res, immediate); break;
+            default: ScheduleDamage(caster, skill, eff, idx, lv, target, res, immediate); break;
+        }
+    }
+
+    private void ScheduleDamage(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv,
+        CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
+    {
+        double dmgMult = 1.0, stun = eff.StunSeconds, extraBuffDur = 0;
+        int extraWaves = 0;
+        bool kbGuaranteed = false;
+        BuffDefinition? extraBuff = null;
+        if (eff.CaoCap is { } ccDmg && caster.MatTichCaoCapLevel > 0 && ccDmg.DamageMultBase > 0)
+            dmgMult *= ccDmg.DamageMultBase + ccDmg.DamageMultPerRl * caster.MatTichCaoCapLevel;
+        if (!eff.ProcPerWave)
+        {
+            foreach (var proc in RollProcs(caster, eff, lv, res))
+            {
+                dmgMult *= proc.DamageMultiplier;
+                stun += proc.StunSeconds;
+                extraWaves += proc.ExtraWaves;
+                extraBuffDur += proc.ExtraDuration;
+                if (proc.NoKhiGain != 0) caster.AddNoKhi(proc.NoKhiGain);
+                if (proc.KnockbackGuaranteed) kbGuaranteed = true;
+                if (proc.SelfBuff != null) GiveBuff(caster, caster, proc.SelfBuff, res);
+                extraBuff ??= proc.TargetBuff;
+            }
+        }
+        int zoneId = 0;
+        if (!string.IsNullOrEmpty(eff.ZoneGroup) && eff.ZoneMaxActive > 0)
+        {
+            int cap = eff.ZoneMaxActive + caster.Buffs.ActiveBuffs.Sum(b => b.Def.ExtraZoneCap);
+            var activeIds = _pending
+                .Where(x => x.Caster.Id == caster.Id && x.ZoneGroup == eff.ZoneGroup && x.ZoneInstanceId > 0)
+                .Select(x => x.ZoneInstanceId).Distinct().OrderBy(id => id).ToList();
+            while (activeIds.Count >= cap)
+            {
+                int oldest = activeIds[0];
+                _pending.RemoveAll(x => x.ZoneInstanceId == oldest);
+                activeIds.RemoveAt(0);
+            }
+            zoneId = _nextZoneId++;
+        }
+        if (eff.SpreadEven)
+        {
+            ScheduleSpread(caster, skill, eff, idx, lv, target, res, immediate, Math.Max(1, eff.Waves + extraWaves),
+                dmgMult, stun - eff.StunSeconds, extraBuff);
+            return;
+        }
+        if (eff.RingRadius > 0)
+        {
+            ScheduleRing(caster, skill, eff, idx, lv, target, res, immediate, dmgMult, stun - eff.StunSeconds, extraBuff);
+            return;
+        }
+        if (eff.BranchAnglesDeg.Count > 0 || eff.LateralOffsets.Count > 0)
+        {
+            ScheduleBranches(caster, skill, eff, idx, lv, target, res, immediate, dmgMult, stun - eff.StunSeconds, extraBuff);
+            return;
+        }
+        int waves = Math.Max(1, eff.Waves + extraWaves);
+        if (eff.SecondStrikeBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.SecondStrikeBuff))
+            waves = 2;
+        double secondScale = eff.SecondStrikeScale;
+        if (eff.SecondStrikeSkill.Length > 0)
+            secondScale += eff.SecondStrikePerLevel * caster.SkillLevels.GetValueOrDefault(eff.SecondStrikeSkill);
+        for (int w = 0; w < waves; w++)
+        {
+            double ox = res.OriginX, oz = res.OriginZ;
+            if (eff.RepeatOriginRadius > 0)
+            {
+                if (w > 0)
+                {
+                    double angle = Rng.Next(-6, 7) * Math.PI / 12;
+                    ox += eff.RepeatOriginRadius * (res.DirX * Math.Cos(angle) + res.DirZ * Math.Sin(angle));
+                    oz += eff.RepeatOriginRadius * (res.DirZ * Math.Cos(angle) - res.DirX * Math.Sin(angle));
+                }
+                ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(ox, oz));
+            }
+            double cx = res.TargetX, cz = res.TargetZ;
+            if (eff.AfterDash && res.Dashed)
+            {
+                cx = res.DashEndX + res.DirX * eff.DashForwardOffset;
+                cz = res.DashEndZ + res.DirZ * eff.DashForwardOffset;
+            }
+            if (eff.WaveAdvance > 0)
+                (cx, cz) = SkillHitShapeResolver.WaveCenter(eff, w, res.OriginX, res.OriginZ, res.DirX, res.DirZ);
+            if (!eff.FollowCaster && eff.ScatterRadius > 0)
+            {
+                double a = Rng.NextDouble() * Math.PI * 2, r = Math.Sqrt(Rng.NextDouble()) * eff.ScatterRadius;
+                cx += Math.Cos(a) * r; cz += Math.Sin(a) * r;
+            }
+            if (!eff.FollowCaster && eff.ScatterSquareHalf > 0)
+            {
+                cx += (Rng.NextDouble() * 2 - 1) * eff.ScatterSquareHalf;
+                cz += (Rng.NextDouble() * 2 - 1) * eff.ScatterSquareHalf;
+            }
+            if (!eff.FollowCaster && (eff.ScatterSquareHalf > 0 || eff.ScatterRadius > 0))
+                ((res.Geometry ??= new()).Scatter ??= new(waves)).Add(new(cx, cz));
+            var p = new PendingStrike
+            {
+                CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, Level = lv,
+                DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + eff.Delay + w * eff.WaveInterval, Caster = caster, Skill = skill,
+                OriginX = ox, OriginZ = oz, DirX = res.DirX, DirZ = res.DirZ,
+                CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
+                Target = target, DamageMult = w == 1 ? dmgMult * secondScale : dmgMult, ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,
+                KnockbackGuaranteed = kbGuaranteed, ZoneGroup = eff.ZoneGroup, ZoneInstanceId = zoneId
+            };
+            if (p.DueAt <= Time) immediate.Add(p);
+            else { _pending.Add(p); res.ScheduledStrikes++; }
+        }
+    }
+
+    private void DashAndStrike(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv,
+        CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
+    {
+        if (eff.SwapWithTarget && target != null && target.IsAlive && !target.IsBoss)
+        {
+            double ox = caster.X, oz = caster.Z;
+            double tx = target.X, tz = target.Z;
+            caster.X = tx; caster.Z = tz;
+            target.X = ox; target.Z = oz;
+            res.Dashed = true; res.DashEndX = tx; res.DashEndZ = tz;
+            foreach (var proc in RollProcs(caster, eff, lv))
+                if (proc.TargetBuff != null) GiveBuff(caster, caster, proc.TargetBuff, res);
+            return;
+        }
+        double step = Math.Min(eff.DashDistance, Math.Max(0, double.Hypot(res.TargetX - res.OriginX, res.TargetZ - res.OriginZ)));
+        if (eff.DashStep > 0) step = Math.Max(1, Math.Floor(step / eff.DashStep)) * eff.DashStep;
+        else if (step < 1e-6) step = eff.DashDistance; // không có điểm đích: lướt theo hướng mặt
+        double ex = res.OriginX + res.DirX * step, ez = res.OriginZ + res.DirZ * step;
+        if (Pathing != null)
+        {
+            (ex, ez) = Pathing.ClampDash(res.OriginX, res.OriginZ, ex, ez, step);
+        }
+        res.Dashed = true; res.DashEndX = ex; res.DashEndZ = ez;
+        double actualDist = double.Hypot(ex - res.OriginX, ez - res.OriginZ);
+        double interval = eff.DashStep > 0 && eff.DashSpeed > 0 ? eff.DashStep / eff.DashSpeed : 0;
+        double dashDur = interval > 0 ? Math.Max(1, Math.Ceiling(actualDist / eff.DashStep - 1e-9)) * interval
+            : eff.DashSpeed > 0 ? Math.Max(0.06, actualDist / eff.DashSpeed) : eff.DashSeconds;
+        res.DashSeconds = dashDur;
+        res.DashJumpHeight = eff.DashJumpHeight;
+        double dmgMult = 1.0;
+        if (!eff.ProcPerWave) foreach (var proc in RollProcs(caster, eff, lv))
+        {
+            dmgMult *= proc.DamageMultiplier;
+            if (proc.NoKhiGain != 0) caster.AddNoKhi(proc.NoKhiGain);
+            if (eff.SwapWithTarget && proc.TargetBuff != null) GiveBuff(caster, caster, proc.TargetBuff, res);
+        }
+        if (dashDur > 0)
+        {
+            // Nhảy / lướt trong dashDur (map gốc Ven / Khinh Công zxl: V_G=48/flaj = 24m/s, đỉnh 5m).
+            Displace(caster, ex - caster.X, ez - caster.Z, dashDur, interval);
+            if (!eff.DashDamages) return;
+            AddStrike(new PendingStrike
+            {
+                CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Level = lv,
+                DueAt = Time + dashDur, Caster = caster, Skill = skill, OriginX = ex, OriginZ = ez,
+                DirX = res.DirX, DirZ = res.DirZ, CenterX = ex, CenterZ = ez, DashStartX = ex, DashStartZ = ez,
+                DamageMult = dmgMult
+            }, res, immediate);
+            return;
+        }
+        caster.X = ex; caster.Z = ez;
+        if (!eff.DashDamages) return;
+        immediate.Add(new PendingStrike
+        {
+            CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Level = lv,
+            DueAt = Time, Caster = caster, Skill = skill, OriginX = res.OriginX, OriginZ = res.OriginZ,
+            DirX = res.DirX, DirZ = res.DirZ, CenterX = ex, CenterZ = ez,
+            DashStartX = res.OriginX, DashStartZ = res.OriginZ, DamageMult = dmgMult
+        });
+    }
+
+    private void ApplyHeal(CombatEntity caster, SkillEffectDef eff, int lv, SkillCastResult res)
+    {
+        var healer = caster.GetEffectiveStats();
+        double amount = eff.FlatBase + eff.FlatPerLevel * (lv - 1);
+        if (eff.HealScaleBase != 0 || eff.HealScalePerLevel != 0)
+            amount += (eff.HealScaleBase + eff.HealScalePerLevel * lv) * healer.NoiKich;
+        if (eff.CaoCap is { } cc && caster.MatTichCaoCapLevel > 0 && cc.DamageMultBase > 0)
+            amount *= cc.DamageMultBase + cc.DamageMultPerRl * caster.MatTichCaoCapLevel;
+        foreach (var e in HealTargets(caster, eff, res))
+        {
+            double a = amount + eff.HealPctMaxHp * e.GetEffectiveStats().MaxHp;
+            e.CurrentHp = Math.Min(e.GetEffectiveStats().MaxHp, e.CurrentHp + a);
+            res.Heals.Add(new HealRecord(e.Id, a));
+        }
+    }
+
+    private List<CombatEntity> HealTargets(CombatEntity caster, SkillEffectDef eff, SkillCastResult res)
+        => SkillHitShapeResolver.Select(eff, caster, res.OriginX, res.OriginZ, res.DirX, res.DirZ,
+            res.TargetX, res.TargetZ, null, AllEntities());
+
+    private void ApplyBuffEffect(CombatEntity caster, SkillEffectDef eff, SkillCastResult res, CombatEntity? target)
+    {
+        if (eff.Buff == null) return;
+        if (eff.MatchLastZoneElement && caster.LastZoneElement == null)
+        {
+            // JASS xkhy: thi triển Phụ Kỳ Lệnh khi chưa có Trận Kỳ sẽ xóa bỏ trạng thái.
+            caster.Buffs.Remove(eff.Buff.Id);
+            return;
+        }
+        IEnumerable<CombatEntity> recipients;
+        if (eff.Buff.IsDebuff && eff.TargetTeam == TargetTeam.Enemy)
+            recipients = SkillHitShapeResolver.Select(eff, caster, res.OriginX, res.OriginZ, res.DirX, res.DirZ,
+                res.TargetX, res.TargetZ, target, AllEntities());
+        else
+            recipients = HealTargets(caster, eff, res);
+        var def = LeveledBuff(caster, eff, res.Level);
+        if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el)
+        {
+            def = CloneBuff(def);
+            def.OverrideElement = el;
+        }
+        if (eff.Procs.Count > 0 && !eff.Buff.IsDebuff)
+        {
+            // Thi triển lại: bỏ buff cũ trước để phụ hiệu tính theo chỉ số gốc của bản thân.
+            var list = recipients.ToList();
+            foreach (var r in list) r.Buffs.Remove(def.Id);
+            def = LeveledBuff(caster, eff, res.Level);
+            if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el2) { def = CloneBuff(def); def.OverrideElement = el2; }
+            def = WithBuffProcs(caster, eff, res.Level, def);
+            foreach (var r in list) { r.Buffs.Replace(def, caster.Id); RaiseBuffGiven(r, def, res); }
+            return;
+        }
+        if ((eff.BuffOwnStatMods.Count > 0 || (eff.CaoCap?.SelfOwnStatMods.Count > 0)) && !eff.Buff.IsDebuff)
+        {
+            var list = recipients.ToList();
+            foreach (var r in list) r.Buffs.Remove(def.Id);
+            def = LeveledBuff(caster, eff, res.Level);
+            if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el3) { def = CloneBuff(def); def.OverrideElement = el3; }
+            foreach (var r in list) { r.Buffs.Replace(def, caster.Id); RaiseBuffGiven(r, def, res); }
+            return;
+        }
+        foreach (var r in recipients)
+        {
+            if (eff.PullToCenter && eff.Buff.IsDebuff && !r.IsBoss)
+                Displace(r, res.TargetX - r.X, res.TargetZ - r.Z, 0.1);
+            GiveBuff(caster, r, def, res);
+        }
+    }
+
+    /// <summary>Tạo bản sao buff với chỉ số / thời gian / sát thương DoT theo cấp kỹ năng và tầng Mật Tịch Cao Cấp (rl).</summary>
+    private static BuffDefinition LeveledBuff(CombatEntity caster, SkillEffectDef eff, int lv)
+    {
+        var b = eff.Buff!;
+        bool hasRl = eff.CaoCap != null && caster.MatTichCaoCapLevel > 0;
+        if (eff.BuffMods.Count == 0 && eff.BuffOwnStatMods.Count == 0
+            && eff.BuffDurationBase == 0 && eff.BuffDurationPerLevel == 0
+            && eff.BuffTickHealPctBase == 0 && eff.BuffTickHealPctPerLevel == 0
+            && eff.DotScaleBase == 0 && eff.DotScalePerLevel == 0
+            && eff.DamageNegateBase == 0 && eff.DamageNegatePerLevel == 0
+            && eff.DamageHalveBase == 0 && eff.DamageHalvePerLevel == 0
+            && !hasRl)
+            return b;
+        var c = CloneBuff(b);
+        if (eff.BuffDurationBase != 0 || eff.BuffDurationPerLevel != 0)
+        {
+            double dur = eff.BuffDurationBase + eff.BuffDurationPerLevel * lv;
+            if (!b.IsDebuff && eff.BuffDurationCap > 0)
+                dur = Math.Min(eff.BuffDurationCap, dur * (1.0 + Math.Max(0.0, caster.GetEffectiveStats().DefenseBuffDurationPct)));
+            c.Duration = dur;
+        }
+        if (eff.DamageNegateBase != 0 || eff.DamageNegatePerLevel != 0)
+            c.DamageNegateChancePct = eff.DamageNegateBase + eff.DamageNegatePerLevel * lv;
+        if (eff.DamageHalveBase != 0 || eff.DamageHalvePerLevel != 0)
+            c.DamageHalveChancePct = eff.DamageHalveBase + eff.DamageHalvePerLevel * lv;
+        if (eff.BuffTickHealPctBase != 0 || eff.BuffTickHealPctPerLevel != 0)
+            c.TickHealPctMaxHp = eff.BuffTickHealPctBase + eff.BuffTickHealPctPerLevel * lv;
+        foreach (var m in eff.BuffMods) c.Modifiers.Add(new StatModifier(b.Id, m.Stat, m.At(lv)));
+        int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
+        if (eff.BuffOwnStatMods.Count > 0)
+        {
+            var st = caster.GetEffectiveStats();
+            foreach (var m in eff.BuffOwnStatMods)
+            {
+                double cur = m.Stat switch
+                {
+                    StatKey.SucManh => caster.Potentials.SucManh + basePot,
+                    StatKey.NoiCong => caster.Potentials.NoiCong + basePot,
+                    StatKey.GanCot => caster.Potentials.GanCot + basePot,
+                    StatKey.ThanPhap => caster.Potentials.ThanPhap + basePot,
+                    _ => StatValue(st, m.Stat)
+                };
+                c.Modifiers.Add(new StatModifier(b.Id, m.Stat, Math.Floor(m.At(lv) * cur)));
+            }
+        }
+        if (eff.DotScaleBase != 0 || eff.DotScalePerLevel != 0)
+        {
+            double coef = eff.DotScaleBase + eff.DotScalePerLevel * lv;
+            if (eff.DotPotentialKind == "NoiCong")
+                c.TickDamage = coef * (caster.Potentials.NoiCong + basePot);
+            else if (eff.DotPotentialKind == "SmTp")
+                c.TickDamage = coef * (caster.Potentials.SucManh + caster.Potentials.ThanPhap + basePot * 2);
+            else
+            {
+                var st = caster.GetEffectiveStats();
+                double stat = eff.DamageKind == DamageKind.Physical ? st.NgoaiCong : st.NoiKich;
+                c.TickDamage = coef * stat;
+            }
+        }
+        if (hasRl)
+        {
+            var cc = eff.CaoCap!;
+            int rl = caster.MatTichCaoCapLevel;
+            if (cc.ExtraDurationPerRl != 0) c.Duration += cc.ExtraDurationPerRl * rl;
+            if (c.TickDamage > 0 && cc.DamageMultBase > 0) c.TickDamage *= cc.DamageMultBase + cc.DamageMultPerRl * rl;
+            if (!b.IsDebuff)
+            {
+                foreach (var m in cc.SelfBuffMods) c.Modifiers.Add(new StatModifier(b.Id + ":rl", m.Stat, m.At(rl)));
+                if (cc.SelfOwnStatMods.Count > 0)
+                {
+                    var st = caster.GetEffectiveStats();
+                    foreach (var m in cc.SelfOwnStatMods)
+                        c.Modifiers.Add(new StatModifier(b.Id + ":rl", m.Stat, Math.Floor(m.At(rl) * StatValue(st, m.Stat))));
+                }
+                if (cc.ThanPhapToNoiCongCapBase > 0 || cc.ThanPhapToNoiCongCapPerRl > 0)
+                {
+                    double effTp = caster.Potentials.ThanPhap + basePot;
+                    double cap = cc.ThanPhapToNoiCongCapBase + cc.ThanPhapToNoiCongCapPerRl * rl;
+                    c.Modifiers.Add(new StatModifier(b.Id + ":rl_tp", StatKey.NoiCong, Math.Min(effTp, cap)));
+                }
+            }
+            else if (cc.TargetDebuffMods.Count > 0)
+            {
+                foreach (var m in cc.TargetDebuffMods) c.Modifiers.Add(new StatModifier(b.Id + ":rl", m.Stat, m.At(rl)));
+            }
+        }
+        return c;
+    }
+
+    private void GiveBuff(CombatEntity source, CombatEntity victim, BuffDefinition def, SkillCastResult? res)
+    {
+        var resolved = ControlResistRules.Resolve(victim, def, Rng);
+        if (resolved == null) return;
+        victim.Buffs.Apply(resolved, source.Id);
+        RaiseBuffGiven(victim, resolved, res);
+    }
+
+    private void RaiseBuffGiven(CombatEntity victim, BuffDefinition def, SkillCastResult? res)
+    {
+        var rec = new BuffRecord(victim.Id, def.Id, def.Duration, true);
+        res?.Buffs.Add(rec);
+        RaiseBuff(rec);
+    }
+
+    private void SpawnSummons(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, SkillCastResult res)
+    {
+        var def = eff.Summon ?? new SummonDef { UnitId = eff.SummonUnitId ?? "", Count = 1 };
+        for (int i = 0; i < Math.Max(1, def.Count); i++)
+        {
+            double a = i * (2 * Math.PI / Math.Max(1, def.Count));
+            var s = new CombatEntity
+            {
+                Id = NewSpawnId("summon"), Name = def.UnitId, UnitTypeId = def.UnitId, Team = caster.Team,
+                OwnerId = caster.Id, IsSummon = true, LifetimeRemaining = def.Lifetime,
+                X = res.TargetX + Math.Cos(a) * 1.2, Z = res.TargetZ + Math.Sin(a) * 1.2, ExpReward = 0
+            };
+            s.BaseStats = SummonStats?.Invoke(def.UnitId, caster) ?? new CombatStats { MaxHp = 1000, NgoaiCong = 60, NoiKich = 60, BaseAttackCooldown = 2.0 };
+            s.CurrentHp = s.BaseStats.MaxHp;
+            Register(s);
+            Summons.Add(s);
+            var rec = new SummonRecord(s.Id, caster.Id, skill.Id, def.UnitId, s.X, s.Z, def.Lifetime);
+            res.Summons.Add(rec);
+            OnSummon?.Invoke(rec, "created");
+        }
+    }
+
+    private void PlaceTrap(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv, SkillCastResult res)
+    {
+        var def = eff.Trap ?? new TrapDef();
+        var t = new ActiveTrap
+        {
+            Id = NewSpawnId("trap"), Owner = caster, Skill = skill, Level = lv, EffectIndex = idx,
+            X = res.TargetX, Z = res.TargetZ, Radius = def.TriggerRadius, Remaining = def.Lifetime
+        };
+        Traps.Add(t);
+        var rec = ToRecord(t);
+        res.Traps.Add(rec);
+        OnTrap?.Invoke(rec, "created");
+    }
+
+    private void ClearTraps(CombatEntity caster, SkillEffectDef eff, SkillCastResult res)
+    {
+        foreach (var t in Traps.Where(t => t.Owner == caster && double.Hypot(t.X - res.TargetX, t.Z - res.TargetZ) <= eff.Radius).ToList())
+        {
+            Traps.Remove(t);
+            OnTrap?.Invoke(ToRecord(t), "cleared");
+        }
+    }
+}

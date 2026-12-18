@@ -1,0 +1,222 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+
+namespace VLKT.Presentation;
+
+/// <summary>
+/// Per-actor WC3 animation state machine:
+/// - Resolves Stand / Walk / Attack / Spell / Death clip names accurately across heterogeneous GLB models
+/// - Configures LoopMode (Linear for Stand/Walk, None for Attack/Spell/Death)
+/// - Replays Attack/Spell cleanly on every ActionSeq increment without being clobbered by 20Hz snapshots
+/// - Cycles through multiple Attack variants (Attack 1 / Attack 2) for natural combat feel
+/// </summary>
+public sealed class ActorAnimator
+{
+    private readonly AnimationPlayer? _ap;
+    private readonly string? _standClip;
+    private readonly string? _walkClip;
+    private readonly List<string> _attackClips = new();
+    private readonly List<string> _spellClips = new();
+    private readonly string? _deathClip;
+
+    private int _lastActionSeq;
+    private int _attackVariantIdx;
+    private double _actionLockTimer;
+    private bool _isDead;
+    private bool _clipMode;
+
+    /// <summary>Clip đứng thay thế khi đang biến thân (ví dụ "Stand Walk Alternate"); khi di chuyển vẫn dùng clip chạy. null = bình thường.</summary>
+    public string? LocoOverride { get; set; }
+
+    public ActorAnimator(Node3D actorRoot)
+    {
+        _ap = FindAnimationPlayer(actorRoot);
+        if (_ap == null) return;
+
+        var all = _ap.GetAnimationList();
+        ConfigureLoopModes(_ap, all);
+
+        _standClip = PickBest(all, "stand", exclude: new[] { "hit", "channel", "death", "gold", "defend", "alternate" })
+                  ?? PickBest(all, "stand", exclude: new[] { "death" });
+
+        _walkClip = PickBest(all, "walk", exclude: new[] { "gold", "defend", "alternate", "spin" })
+                 ?? PickBest(all, "walk", exclude: Array.Empty<string>());
+
+        _attackClips.AddRange(CollectAll(all, "attack", exclude: new[] { "off", "spin", "gold" }));
+        if (_attackClips.Count == 0)
+            _attackClips.AddRange(CollectAll(all, "attack", exclude: new[] { "off" }));
+
+        _spellClips.AddRange(CollectAll(all, "spell", exclude: new[] { "gold" }));
+        if (_spellClips.Count == 0)
+            _spellClips.AddRange(_attackClips);
+        if (_attackClips.Count == 0)
+            _attackClips.AddRange(_spellClips);
+
+        _deathClip = PickBest(all, "death", exclude: new[] { "alternate" })
+                  ?? PickBest(all, "death", exclude: Array.Empty<string>());
+
+        if (!string.IsNullOrEmpty(_standClip))
+        {
+            _ap.Play(_standClip);
+        }
+    }
+
+    public static void ConfigureLoopModes(AnimationPlayer ap, string[]? animNames = null)
+    {
+        animNames ??= ap.GetAnimationList();
+        foreach (string name in animNames)
+        {
+            var anim = ap.GetAnimation(name);
+            if (anim == null) continue;
+            string low = name.Trim().ToLowerInvariant();
+            bool isLooping = (low.StartsWith("stand") || low.StartsWith("walk") || low.Contains("channel"))
+                             && !low.Contains("death")
+                             && !low.Contains("attack")
+                             && !low.Contains("hit");
+            anim.LoopMode = isLooping ? Animation.LoopModeEnum.Linear : Animation.LoopModeEnum.None;
+        }
+    }
+
+    public void Update(double dt, string serverAnim, int actionSeq, bool isMoving, float actualSpeedMps = 4.0f)
+    {
+        if (_ap == null || !GodotObject.IsInstanceValid(_ap)) return;
+
+        if (_actionLockTimer > 0)
+            _actionLockTimer = Math.Max(0, _actionLockTimer - dt);
+
+        if (serverAnim == "Death")
+        {
+            if (!_isDead)
+            {
+                _isDead = true;
+                _actionLockTimer = 0;
+                _ap.SpeedScale = 1.0f;
+                if (!string.IsNullOrEmpty(_deathClip))
+                {
+                    _ap.Stop();
+                    _ap.Play(_deathClip);
+                }
+            }
+            return;
+        }
+
+        if (_isDead)
+        {
+            _isDead = false;
+            _lastActionSeq = actionSeq;
+        }
+
+        // Clip chỉ định (chiêu có animation gốc, gồng): giữ clip suốt khi host còn báo trạng thái này.
+        bool isClip = serverAnim.StartsWith("Clip:");
+        if (isClip && (actionSeq != _lastActionSeq || !_clipMode))
+        {
+            _lastActionSeq = actionSeq;
+            PlayNamedClip(serverAnim);
+            return;
+        }
+        if (isClip) return;
+        if (_clipMode) { _clipMode = false; _actionLockTimer = 0; }
+
+        // New attack or spell swing triggered by host
+        if (actionSeq != _lastActionSeq)
+        {
+            _lastActionSeq = actionSeq;
+            string? clip = serverAnim == "Spell"
+                ? PickNext(_spellClips)
+                : PickNext(_attackClips);
+
+            if (!string.IsNullOrEmpty(clip))
+            {
+                _ap.SpeedScale = 1.0f;
+                _ap.Stop();
+                _ap.Play(clip);
+                double len = _ap.GetAnimation(clip)?.Length ?? 0.6;
+                _actionLockTimer = Math.Clamp(len, 0.35, 0.85);
+                return;
+            }
+        }
+
+        // Keep playing active Attack/Spell swing until finished (allow slight cancel if moving away)
+        if (_actionLockTimer > 0)
+        {
+            if (!(isMoving && _actionLockTimer < 0.28))
+                return;
+            _actionLockTimer = 0;
+        }
+
+        bool shouldWalk = serverAnim == "Walk" || (string.IsNullOrEmpty(serverAnim) && isMoving);
+        string? locoClip = (shouldWalk ? null : ResolveOverride()) ?? (shouldWalk ? (_walkClip ?? _standClip) : _standClip);
+        _ap.SpeedScale = shouldWalk ? Mathf.Clamp(actualSpeedMps / 3.8f, 0.9f, 2.25f) : 1.0f;
+        if (!string.IsNullOrEmpty(locoClip) && (_ap.CurrentAnimation != locoClip || !_ap.IsPlaying()))
+        {
+            _ap.Play(locoClip);
+        }
+    }
+
+    /// <summary>Phát clip từ trạng thái "Clip:&lt;tên&gt;*&lt;tốc độ&gt;"; không có clip đó thì dùng clip Spell kế tiếp.</summary>
+    private void PlayNamedClip(string state)
+    {
+        string body = state[5..];
+        int star = body.LastIndexOf('*');
+        string name = star >= 0 ? body[..star] : body;
+        float speed = star >= 0 && float.TryParse(body[(star + 1)..], System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : 1f;
+        string? clip = _ap!.GetAnimationList().FirstOrDefault(a => string.Equals(a.Trim(), name, StringComparison.OrdinalIgnoreCase))
+                       ?? PickNext(_spellClips);
+        _clipMode = true;
+        if (string.IsNullOrEmpty(clip)) return;
+        _ap.SpeedScale = speed;
+        _ap.Stop();
+        _ap.Play(clip);
+    }
+
+    private string? ResolveOverride() => string.IsNullOrEmpty(LocoOverride) ? null
+        : _ap!.GetAnimationList().FirstOrDefault(a => string.Equals(a.Trim(), LocoOverride, StringComparison.OrdinalIgnoreCase));
+
+    private string? PickNext(List<string> list)
+    {
+        if (list.Count == 0) return null;
+        string clip = list[_attackVariantIdx % list.Count];
+        _attackVariantIdx++;
+        return clip;
+    }
+
+    private static string? PickBest(string[] names, string keyword, string[] exclude)
+    {
+        var matches = CollectAll(names, keyword, exclude);
+        return matches.Count > 0 ? matches[0] : null;
+    }
+
+    private static List<string> CollectAll(string[] names, string keyword, string[] exclude)
+    {
+        var list = new List<(int score, string name)>();
+        foreach (string raw in names)
+        {
+            string trimmed = raw.Trim();
+            string low = trimmed.ToLowerInvariant();
+            if (!low.Contains(keyword)) continue;
+            if (exclude.Any(ex => low.Contains(ex))) continue;
+
+            int score = 100 + trimmed.Length;
+            if (low == keyword) score = 0;
+            else if (low == keyword + " 1" || low == keyword + " - 1" || low == keyword + " -1") score = 10;
+            else if (low == keyword + " 2" || low == keyword + " - 2") score = 15;
+            else if (low.StartsWith(keyword)) score = 30 + trimmed.Length;
+            list.Add((score, raw));
+        }
+        return list.OrderBy(x => x.score).Select(x => x.name).ToList();
+    }
+
+    public static AnimationPlayer? FindAnimationPlayer(Node node)
+    {
+        if (node is AnimationPlayer ap) return ap;
+        foreach (Node c in node.GetChildren())
+        {
+            var found = FindAnimationPlayer(c);
+            if (found != null) return found;
+        }
+        return null;
+    }
+}

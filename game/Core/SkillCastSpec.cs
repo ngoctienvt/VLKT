@@ -1,0 +1,78 @@
+using System;
+
+namespace VLKT.Core;
+
+/// <summary>Cách chọn mục tiêu khi bấm phím kỹ năng.</summary>
+public static class SkillTargeting
+{
+    /// <summary>Điểm dưới chuột, kéo về bán kính <see cref="SkillCastSpec.PointRange"/> nếu xa hơn.</summary>
+    public const string Point = "point";
+    /// <summary>Chỉ lấy hướng từ nhân vật tới chuột (chiêu bắn thẳng).</summary>
+    public const string Facing = "facing";
+    /// <summary>Không cần mục tiêu: tác dụng lên bản thân.</summary>
+    public const string Self = "self";
+    /// <summary>Cần một kẻ địch (đang chọn hoặc gần chuột nhất).</summary>
+    public const string Unit = "unit";
+}
+
+/// <summary>
+/// Cách thi triển của một kỹ năng theo map gốc: kiểu mục tiêu, thời gian gồng (follow-through của ability Channel),
+/// có phải chờ gồng xong mới ra đòn không, và animation nhân vật dùng khi gồng.
+/// </summary>
+public sealed class SkillCastSpec
+{
+    public bool RequiresMount { get; set; }
+    public string Targeting { get; set; } = SkillTargeting.Point;
+    /// <summary>Bán kính tối đa của điểm chuột (m); 0 = không giới hạn.</summary>
+    public double PointRange { get; set; }
+    /// <summary>Thời gian nhân vật phải đứng gồng (s); 0 = không gồng.</summary>
+    public double ChannelSeconds { get; set; }
+    /// <summary>Đúng: hiệu ứng chỉ ra sau <see cref="GateSeconds"/> nếu không bị huỷ; sai: ra ngay, gồng chỉ giữ tư thế.</summary>
+    public bool Gated { get; set; }
+    /// <summary>Thời điểm chiêu bùng phát khi <see cref="Gated"/> (s); 0 = bằng <see cref="ChannelSeconds"/>.</summary>
+    public double GateSeconds { get; set; }
+    /// <summary>Tên clip animation của nhân vật khi thi triển, ví dụ "Spell Six".</summary>
+    public string Anim { get; set; } = "";
+    /// <summary>Tốc độ phát clip (SetUnitTimeScale của map gốc).</summary>
+    public double AnimSpeed { get; set; } = 1.0;
+    /// <summary>Clip phát khi gồng xong (SetUnitAnimation cuối kênh), rỗng nếu không có.</summary>
+    public string EndAnim { get; set; } = "";
+    /// <summary>Hiện thanh gồng với tên này (VaE của map gốc); rỗng = không hiện.</summary>
+    public string BarLabel { get; set; } = "";
+    /// <summary>Độ dài thanh (s); 0 = bằng thời gian gồng. Vô Cực Phong Lôi hiện 10 s dù chỉ gồng 1 s.</summary>
+    public double BarSeconds { get; set; }
+
+    /// <summary>Thời gian trạng thái biến thân sau khi thi triển (s); 0 = không có. Vô Cực Phong Lôi: 10 s.</summary>
+    public double FormSeconds { get; set; }
+    /// <summary>Độ cao bay khi biến thân (m), từ SetUnitFlyHeight của map gốc.</summary>
+    public double FlyHeight { get; set; }
+    /// <summary>Clip đứng/chạy khi biến thân (AddUnitAnimationProperties "Alternate").</summary>
+    public string FormAnim { get; set; } = "";
+    /// <summary>Tốc chạy cộng thêm khi biến thân (đơn vị WC3).</summary>
+    public double FormMoveSpeed { get; set; }
+    /// <summary>Khoá mọi kỹ năng khác trong lúc biến thân.</summary>
+    public bool FormLocksSkills { get; set; }
+    /// <summary>Miễn dịch sát thương cộng thêm khi biến thân (1 = 100%, trần chung 99,9%).</summary>
+    public double FormDamageImmunity { get; set; }
+    /// <summary>Thời gian gồng (và cổng) chia cho (1 + tốc độ xuất chiêu) của người thi triển, như map gốc si40 = t/(1+Bu).</summary>
+    public bool HasteScaled { get; set; }
+    /// <summary>Tốc độ diễn hoạt × (1 + tốc xuất chiêu × AnimHasteFactor); map gốc SetUnitTimeScale(1.5*(1+Bu/2)) → 0.5.</summary>
+    public double AnimHasteFactor { get; set; }
+    /// <summary>Khi tốc xuất chiêu ≥ 2: diễn hoạt × thêm (1 + tốc xuất chiêu × AnimHasteHighFactor) (Bạo Lôi Phù: 1/8).</summary>
+    public double AnimHasteHighFactor { get; set; }
+
+    /// <summary>Tốc độ diễn hoạt thực tế theo tốc độ xuất chiêu của người thi triển.</summary>
+    public double AnimSpeedFor(double haste)
+    {
+        double s = AnimSpeed * (1.0 + Math.Max(0.0, haste) * AnimHasteFactor);
+        if (AnimHasteHighFactor > 0 && haste >= 2.0) s *= 1.0 + haste * AnimHasteHighFactor;
+        return s;
+    }
+
+    public double EffectiveGate => Gated ? (GateSeconds > 0 ? GateSeconds : ChannelSeconds) : 0;
+    public double HoldSeconds => Math.Max(ChannelSeconds, EffectiveGate);
+
+    /// <summary>Chuỗi AnimState gửi cho client để phát đúng clip: "Clip:&lt;tên&gt;*&lt;tốc độ&gt;".</summary>
+    public static string ClipState(string clip, double speed) =>
+        FormattableString.Invariant($"Clip:{clip}*{speed:0.###}");
+}

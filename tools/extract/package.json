@@ -1,0 +1,23 @@
+{
+  "name": "vlkt-extract",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "VLKT w3x + DataPack + CASC extraction pipeline to data/raw",
+  "scripts": {
+    "extract": "node src/index.mjs",
+    "extract:core": "node src/index.mjs --no-models --no-textures",
+    "extract:spike-models": "node src/spike-models.mjs"
+  },
+  "dependencies": {
+    "@jamiephan/casclib": "^0.4.0",
+    "@wowserhq/stormjs": "^0.4.1",
+    "mdx-m3-viewer": "^5.12.0",
+    "pngjs": "^7.0.0",
+    "tga-js": "^1.1.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@jamiephan/casclib"
+    ]
+  }
+}

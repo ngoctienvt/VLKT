@@ -1,0 +1,9 @@
+[0.250] c2: start host=False bots=True secs=40
+[0.269] c2: connected as 33293722
+[0.271] c2: peer connected 1
+[0.282] c2: peer connected 1875486985
+[0.331] c2: peer connected 530956545
+[38.093] c2: FINAL host kills=4 hp=90 | local kills=4 hp=90 -> SYNC_OK
+[40.111] c2: peer disconnected 1
+[40.112] c2: server disconnected
+[40.126] c2: RESULT snapshots=794 maxSnapGap=125ms inputLatency[n=776 avg=29.1ms p95=47.0ms max=79.0ms] rtt[n=77 avg=16.9ms p95=32.0ms max=32.0ms] finalChecked=1 mismatch=0
