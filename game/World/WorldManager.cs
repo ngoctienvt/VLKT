@@ -124,11 +124,13 @@ public partial class WorldManager : Node3D
 
     private Node3D _chunksRoot = null!;
     /// <summary>
-    /// Doodad không vẽ: D069 = hiệu ứng cổng dịch chuyển (EFF_dichchuyen). Vật liệu cộng sáng (additive) của WC3
-    /// bị vẽ thành alpha thường nên nền đen của texture glow hiện thành cột đen ở các cổng thành.
-    /// D018 = khói (DD_khoi2): cùng lỗi additive, hiện thành mảng xám đen lớn phủ mặt đất (vd cạnh cổng Hoa Dung Đạo).
+    /// Doodad không vẽ. Trống: D069 (cổng dịch chuyển) và D018 (khói) từng bị ẩn vì lớp cộng sáng bị vẽ thành alpha thường;
+    /// nay <see cref="DoodadSurfaceMaterials"/> đọc filterMode từ sidecar và vẽ đúng kiểu cộng sáng.
     /// </summary>
-    private static readonly HashSet<string> HiddenDoodadIds = new() { "D069", "D018" };
+    private static readonly HashSet<string> HiddenDoodadIds = new();
+
+    /// <summary>Vật liệu surface doodad: sửa lớp cộng sáng, ghép texture nâng cấp semi (bật/tắt cùng terrain semi).</summary>
+    private DoodadSurfaceMaterials _doodadMaterials = new(null);
 
     private Node3D _doodadsRoot = null!;
     private Node3D _spawnsRoot = null!;
@@ -323,6 +325,7 @@ public partial class WorldManager : Node3D
         if (ResourceLoader.Load<Shader>("res://Presentation/Shaders/water_semi.gdshader") is { } waterShader)
             _waterMatSemi = new ShaderMaterial { Shader = waterShader };
         UseSemiRealisticTerrain = Array.IndexOf(OS.GetCmdlineUserArgs(), "wc3-terrain") < 0;
+        _doodadMaterials.SetSemiEnabled(UseSemiRealisticTerrain);
     }
 
     private Material ActiveWaterMaterial =>
@@ -334,10 +337,11 @@ public partial class WorldManager : Node3D
     private Material? ActiveTerrainMaterial =>
         UseSemiRealisticTerrain && _terrainMatSemi != null ? _terrainMatSemi : _terrainMat;
 
-    /// <summary>Chuyển qua lại giữa terrain WC3 và semi-realistic, áp ngay cho các chunk đang tải.</summary>
+    /// <summary>Chuyển qua lại giữa WC3 và semi-realistic (terrain, nước, vật liệu model), áp ngay cho phần đang tải.</summary>
     public void SetSemiRealisticTerrain(bool enabled)
     {
         UseSemiRealisticTerrain = enabled && _terrainMatSemi != null;
+        _doodadMaterials.SetSemiEnabled(UseSemiRealisticTerrain);
         var mat = ActiveTerrainMaterial;
         if (mat == null)
             return;
@@ -419,9 +423,21 @@ public partial class WorldManager : Node3D
         if (File.Exists(npcPoolPath))
             _npcModelPool = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(npcPoolPath), opts) ?? new();
 
+        // Chạy với "wc3-terrain" thì không nạp texture nâng cấp, khỏi tốn bộ nhớ cho thứ không hiển thị.
+        bool wantSemi = Array.IndexOf(OS.GetCmdlineUserArgs(), "wc3-terrain") < 0;
+        _doodadMaterials = new DoodadSurfaceMaterials(
+            wantSemi ? ModelTextureUpgrades.TryLoad(Path.Combine(RawDataDir, "textures", "models-semi")) : null);
         IndexWorldAssetsByChunk();
         BuildWalkableSurfaces();
     }
+
+    /// <summary>Thống kê vật liệu model để log khi đo hiệu năng.</summary>
+    public string DoodadMaterialStats =>
+        $"upgradesAvailable={_doodadMaterials.Upgrades?.AvailableCount ?? 0} texturesLoaded={_doodadMaterials.Upgrades?.LoadedCount ?? 0} " +
+        $"textureLoadMs={_doodadMaterials.Upgrades?.LoadMilliseconds ?? 0:F0} semiSurfaces={_doodadMaterials.SwitchableSurfaceCount} " +
+        $"additiveSurfaces={_doodadMaterials.AdditiveSurfaceCount} glbLoadMs={_doodadGlbLoadTimer.Elapsed.TotalMilliseconds:F0}";
+
+    private readonly System.Diagnostics.Stopwatch _doodadGlbLoadTimer = new();
 
     /// <summary>Mặt cầu đi được (doodad cầu) để nhân vật đứng trên ván cầu chứ không chìm xuống đáy sông.</summary>
     public WalkableSurfaceMap WalkableSurfaces { get; } = new();
@@ -919,6 +935,7 @@ public partial class WorldManager : Node3D
             return null;
         }
 
+        _doodadGlbLoadTimer.Start();
         try
         {
             var doc = new GltfDocument();
@@ -926,25 +943,32 @@ public partial class WorldManager : Node3D
             if (doc.AppendFromFile(glbPath, state) != Error.Ok) { _doodadMeshCache[doodId] = null; return null; }
             var root = doc.GenerateScene(state);
             var list = new List<(Mesh, Transform3D)>();
-            CollectMeshInstances(root, Transform3D.Identity, list);
+            CollectMeshInstances(root, Transform3D.Identity, list, _doodadMaterials.ReadContext(glbPath, state));
             root?.QueueFree();
             _doodadMeshCache[doodId] = list.Count > 0 ? list : null;
             return _doodadMeshCache[doodId];
         }
-        catch
+        catch (Exception ex)
         {
+            GD.PushWarning($"[WorldManager] Không nạp được model doodad {doodId} ({glbPath}): {ex.Message}");
             _doodadMeshCache[doodId] = null;
             return null;
         }
+        finally
+        {
+            _doodadGlbLoadTimer.Stop();
+        }
     }
 
-    private static void CollectMeshInstances(Node? node, Transform3D parentXform, List<(Mesh, Transform3D)> outList)
+    private void CollectMeshInstances(Node? node, Transform3D parentXform, List<(Mesh, Transform3D)> outList,
+                                      DoodadSurfaceMaterials.GlbContext ctx)
     {
         if (node == null) return;
         Transform3D xform = node is Node3D n3 ? parentXform * n3.Transform : parentXform;
         if (node is MeshInstance3D mi && mi.Mesh != null)
         {
             int surfCount = mi.Mesh.GetSurfaceCount();
+            bool surfaceIsGeoset = ctx.Sidecar != null && ctx.Sidecar.Geosets.Count == surfCount;
             bool hasAnyValidSurface = false;
             for (int s = 0; s < surfCount; s++)
             {
@@ -955,9 +979,12 @@ public partial class WorldManager : Node3D
                 if (!isWhitePlaceholder)
                 {
                     hasAnyValidSurface = true;
-                    // Copy surface override material onto the Mesh itself if present so MultiMesh preserves all per-surface materials
-                    var ov = mi.GetSurfaceOverrideMaterial(s);
-                    if (ov != null) mi.Mesh.SurfaceSetMaterial(s, ov);
+                    // Gán vật liệu lên chính Mesh (MultiMesh không giữ override của MeshInstance3D):
+                    // vật liệu đã sửa cộng sáng, hoặc gốc/semi tuỳ công tắc.
+                    if (mat is StandardMaterial3D textured)
+                        _doodadMaterials.Apply(mi.Mesh, s, textured, ctx, surfaceIsGeoset);
+                    else if (mi.GetSurfaceOverrideMaterial(s) is { } ov)
+                        mi.Mesh.SurfaceSetMaterial(s, ov);
                 }
                 else if (surfCount > 1)
                 {
@@ -975,7 +1002,7 @@ public partial class WorldManager : Node3D
             }
         }
         foreach (Node c in node.GetChildren())
-            CollectMeshInstances(c, xform, outList);
+            CollectMeshInstances(c, xform, outList, ctx);
     }
 
     private void RebuildZoneSpawns(ZoneDefinition zone)
