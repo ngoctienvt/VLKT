@@ -259,6 +259,7 @@ public partial class MainController : Node3D
             var cap = new UiCapture { Name = "UiCapture" };
             AddChild(cap);
             string mode = cmdArgs.Contains("atmosphere") ? "atmosphere"
+                : cmdArgs.Contains("terrain") ? "terrain"
                 : cmdArgs.Contains("hpbars") ? "hpbars"
                 : cmdArgs.Contains("render-check") ? "render-check"
                 : cmdArgs.Contains("baseline") ? "baseline" : "after";

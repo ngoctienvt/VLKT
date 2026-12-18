@@ -1,0 +1,332 @@
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+// Terrain semi-realistic: thay autotile WC3 bằng vật liệu PBR lặp liền theo toạ độ thế giới.
+// - Mỗi đỉnh lưới (tile_map) mang mã tile WC3 (R) và biến thể (G). tile_lut tra cặp (tile, biến thể) ra layer vật liệu,
+//   vì một tile WC3 như Zsan là cả bộ sàn khác nhau (gỗ, đá phiến, gạch...). Layer 0 trong bảng = giữ ảnh WC3 gốc.
+// - Đất, cỏ: trộn 4 góc ô theo trọng số song tuyến có nhiễu + độ cao (alpha của albedo), chuyển tiếp tự nhiên.
+// - Nền nhân tạo (cờ 1): ranh giới gọn, không trộn mẫu phụ để mạch gạch không bị chồng hình.
+// - Normal map theo quy ước của tools/terrain/prepare-semi-realistic-terrain-textures.py: R = +u, G = +v (hàng ảnh đi xuống).
+//   Hệ trục dựng theo thế giới (u = +X, v = +Z), không phụ thuộc tangent của mesh.
+
+uniform sampler2DArray albedo_layers : source_color, filter_linear_mipmap_anisotropic, repeat_enable; // RGB màu, A độ cao
+uniform sampler2DArray normal_layers : filter_linear_mipmap_anisotropic, repeat_enable;              // RGB normal, A roughness
+uniform sampler2DArray tile_atlas : source_color, filter_linear_mipmap, repeat_disable;              // atlas WC3 cho tile chưa có vật liệu
+uniform sampler2D tile_map : filter_nearest, repeat_disable;
+uniform sampler2D tile_lut : filter_nearest, repeat_disable;  // 18 biến thể × 16 tile: R = layer + 1, G = cờ
+uniform sampler2D shadow_map : filter_linear, repeat_disable;
+uniform sampler2D border_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable; // dải viền: hoa văn chạy ngang
+uniform sampler2D border_normal : filter_linear_mipmap_anisotropic, repeat_enable;
+
+uniform bool has_atlas = false;
+uniform bool has_border = false;
+uniform float border_width_cells = 0.32;   // bề rộng viền tính theo ô (1 ô = 2 m), như dải viền trong hình chuyển tiếp WC3
+uniform float border_repeat_meters = 2.56; // dải viền lặp lại sau bao nhiêu mét dọc theo mép
+uniform bool has_shadow_map = false;
+uniform int cliff_layer = 8;
+
+uniform float offset_x = -480.0;
+uniform float offset_y = -480.0;
+uniform float cell_size = 2.0;
+uniform int cells_x = 480;
+uniform int cells_y = 480;
+
+uniform float texture_meters = 6.0;        // một lần lặp texture phủ bao nhiêu mét
+uniform float cliff_texture_meters = 5.0;
+uniform float cliff_slope_threshold = 0.68;
+uniform float blend_jitter = 0.35;         // độ lượn của đường chuyển tiếp giữa đất, cỏ
+uniform float blend_height_contrast = 0.45; // độ cao ảnh hưởng mạnh tới đâu (cỏ mọc qua khe đá)
+uniform float blend_sharpness = 0.18;      // nhỏ = ranh giới gọn, lớn = loang mềm
+uniform float normal_strength = 1.0;
+uniform float macro_variation = 0.14;      // biến thiên sáng tối tầm rộng để che chỗ lặp
+uniform float detail_mix = 0.35;           // trộn mẫu thứ hai (xoay, tỉ lệ khác) để che chỗ lặp, chỉ cho đất cỏ
+
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+
+const int FLAG_MAN_MADE = 1;
+const int FLAG_ROTATE_90 = 2;
+const int FLAG_BORDER = 4;
+
+// ---------- nhiễu ----------
+float hash12(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float value_noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash12(i), hash12(i + vec2(1.0, 0.0)), u.x),
+               mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+    return value_noise(p) * 0.55 + value_noise(p * 2.03 + 17.1) * 0.30 + value_noise(p * 4.11 + 41.7) * 0.15;
+}
+
+// ---------- bảng tra vật liệu ----------
+struct Corner {
+    int tile;
+    int variation;
+    int layer;   // -1 = giữ ảnh WC3
+    int flags;
+    int key;     // hai góc cùng key thì cho ra cùng một bề mặt
+};
+
+Corner read_corner(vec4 texel) {
+    Corner c;
+    c.tile = clamp(int(round(texel.r * 255.0)), 0, 15);
+    c.variation = clamp(int(round(texel.g * 255.0)), 0, 17);
+    vec2 lut = texelFetch(tile_lut, ivec2(c.variation, c.tile), 0).rg;
+    c.layer = int(round(lut.r * 255.0)) - 1;
+    c.flags = int(round(lut.g * 255.0));
+    c.key = c.layer >= 0 ? c.layer * 4 + c.flags : -1 - (c.tile * 18 + c.variation);
+    return c;
+}
+
+// ---------- atlas WC3 (ô đặc theo biến thể, cùng quy tắc với terrain_pbr.gdshader) ----------
+const vec2 SLOT_SIZE = vec2(0.125, 0.25);
+const vec2 HALF_TEXEL = vec2(0.5 / 512.0, 0.5 / 256.0);
+
+vec4 sample_wc3_solid(int tile_idx, int variation, vec2 world_uv) {
+    int col;
+    int row;
+    if (variation == 16) {
+        col = 3;
+        row = 3;
+    } else if (variation >= 17) {
+        col = 0;
+        row = 0;
+    } else {
+        col = 4 + (variation & 3);
+        row = variation >> 2;
+    }
+    vec2 local = fract(world_uv);
+    vec2 uv = vec2(float(col), float(row)) * SLOT_SIZE + HALF_TEXEL
+        + clamp(local, vec2(0.008), vec2(0.992)) * (SLOT_SIZE - HALF_TEXEL * 2.0);
+    return textureGrad(tile_atlas, vec3(uv, float(tile_idx)), dFdx(world_uv) * SLOT_SIZE, dFdy(world_uv) * SLOT_SIZE);
+}
+
+// ---------- một vật liệu ----------
+struct Surface {
+    vec3 albedo;
+    float height;
+    vec3 normal_ts;
+    float roughness;
+};
+
+Surface sample_material(Corner c, vec2 uv, vec2 uv_detail, vec2 cell_uv) {
+    Surface s;
+    if (c.layer < 0) {
+        s.albedo = has_atlas ? sample_wc3_solid(c.tile, c.variation, cell_uv).rgb : vec3(0.45, 0.42, 0.36);
+        s.height = 0.5;
+        s.normal_ts = vec3(0.0, 0.0, 1.0);
+        s.roughness = 0.9;
+        return s;
+    }
+    bool rotate = (c.flags & FLAG_ROTATE_90) != 0;
+    vec2 uv_main = rotate ? uv.yx : uv;
+    float layer = float(c.layer);
+    vec4 a = texture(albedo_layers, vec3(uv_main, layer));
+    vec4 n = texture(normal_layers, vec3(uv_main, layer));
+    if ((c.flags & FLAG_MAN_MADE) == 0) {
+        vec4 a2 = texture(albedo_layers, vec3(uv_detail, layer));
+        a = mix(a, a2, detail_mix);
+    }
+    vec2 nxy = (n.rg * 2.0 - 1.0) * normal_strength;
+    s.albedo = a.rgb;
+    s.height = a.a;
+    s.normal_ts = vec3(rotate ? nxy.yx : nxy, n.b * 2.0 - 1.0);
+    s.roughness = n.a;
+    return s;
+}
+
+// Dải viền trang trí ở mép vùng tile có cờ viền (Zsan), mô phỏng hình chuyển tiếp WC3:
+// WC3 phủ tile có chỉ số cao lên tile chỉ số thấp, và nửa chuyển tiếp của Zsan là một dải đá hoa văn.
+// Mỗi đỉnh lưới sở hữu một phần tư ô quanh nó, nên ranh giới vùng là các đoạn ngang/dọc qua giữa ô (x = 0.5, y = 0.5).
+// Dải viền nằm phía trong vùng, rộng border_width_cells, đo theo khoảng cách thẳng góc tới ranh giới gần nhất:
+// góc lồi thành chữ L vuông, góc lõm (chỉ ô chéo nằm ngoài) thành góc vuông lõm.
+void apply_border(Corner k00, Corner k10, Corner k01, Corner k11, vec2 local, vec2 world_xz,
+                  inout vec3 albedo, inout vec3 n_ts, inout float rough) {
+    int border_tile = -1;
+    if ((k00.flags & FLAG_BORDER) != 0) border_tile = max(border_tile, k00.tile);
+    if ((k10.flags & FLAG_BORDER) != 0) border_tile = max(border_tile, k10.tile);
+    if ((k01.flags & FLAG_BORDER) != 0) border_tile = max(border_tile, k01.tile);
+    if ((k11.flags & FLAG_BORDER) != 0) border_tile = max(border_tile, k11.tile);
+    if (border_tile < 0) return;
+    // Viền chỉ xuất hiện khi vùng giáp tile có chỉ số thấp hơn (khi đó WC3 vẽ hình chuyển tiếp của tile có viền).
+    vec4 in_region = vec4(k00.tile >= border_tile ? 1.0 : 0.0, k10.tile >= border_tile ? 1.0 : 0.0,
+                          k01.tile >= border_tile ? 1.0 : 0.0, k11.tile >= border_tile ? 1.0 : 0.0);
+    float inside_count = in_region.x + in_region.y + in_region.z + in_region.w;
+    if (inside_count < 0.5 || inside_count > 3.5) return;
+
+    // Góc phần tư chứa điểm và ba phần tư lân cận (thứ tự in_region: 00, 10, 01, 11).
+    int qx = local.x >= 0.5 ? 1 : 0;
+    int qy = local.y >= 0.5 ? 1 : 0;
+    float self_in = in_region[qx + 2 * qy];
+    if (self_in < 0.5) return;
+    bool side_x_in = in_region[(1 - qx) + 2 * qy] > 0.5;   // phần tư bên cạnh theo trục X
+    bool side_y_in = in_region[qx + 2 * (1 - qy)] > 0.5;   // phần tư bên cạnh theo trục Y
+    bool diag_in = in_region[(1 - qx) + 2 * (1 - qy)] > 0.5;
+    float dx = abs(local.x - 0.5);
+    float dy = abs(local.y - 0.5);
+
+    float dist = 1e3;
+    bool along_x = true; // true: mép chạy theo X, hoa văn chạy theo X
+    if (!side_x_in) {
+        dist = dx;
+        along_x = false;
+    }
+    if (!side_y_in && dy < dist) {
+        dist = dy;
+        along_x = true;
+    }
+    if (side_x_in && side_y_in && !diag_in) {
+        dist = max(dx, dy);
+        along_x = dy >= dx;
+    }
+    if (dist > border_width_cells) return;
+
+    float along = (along_x ? world_xz.x : world_xz.y) / border_repeat_meters;
+    vec2 buv = vec2(along, clamp(dist / border_width_cells, 0.0, 1.0));
+    vec4 a = texture(border_albedo, buv);
+    vec4 n = texture(border_normal, buv);
+    vec2 nxy = (n.rg * 2.0 - 1.0) * normal_strength;
+    float mask = 1.0 - smoothstep(border_width_cells - 0.015, border_width_cells, dist);
+    albedo = mix(albedo, a.rgb, mask);
+    n_ts = mix(n_ts, vec3(along_x ? nxy : nxy.yx, n.b * 2.0 - 1.0), mask);
+    rough = mix(rough, n.a, mask);
+}
+
+void vertex() {
+    v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+    v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+    float fx = (v_world_pos.x - offset_x) / cell_size;
+    float fy = (-v_world_pos.z - offset_y) / cell_size;
+    int cx = clamp(int(floor(fx)), 0, cells_x - 1);
+    int cy = clamp(int(floor(fy)), 0, cells_y - 1);
+
+    vec4 c00 = texelFetch(tile_map, ivec2(cx,     cy),     0); // Tây Nam
+    vec4 c10 = texelFetch(tile_map, ivec2(cx + 1, cy),     0); // Đông Nam
+    vec4 c01 = texelFetch(tile_map, ivec2(cx,     cy + 1), 0); // Tây Bắc
+    vec4 c11 = texelFetch(tile_map, ivec2(cx + 1, cy + 1), 0); // Đông Bắc
+
+    Corner k00 = read_corner(c00);
+    Corner k10 = read_corner(c10);
+    Corner k01 = read_corner(c01);
+    Corner k11 = read_corner(c11);
+
+    vec2 world_xz = v_world_pos.xz;
+    vec2 uv = world_xz / texture_meters;
+    const mat2 ROT = mat2(vec2(0.7986, 0.6018), vec2(-0.6018, 0.7986)); // xoay ~37 độ
+    vec2 uv_detail = ROT * uv * 0.43 + vec2(0.31, 0.77);
+    vec2 cell_uv = vec2(fx, -fy);
+
+    vec3 albedo;
+    vec3 n_ts;
+    float rough;
+    Surface s00 = sample_material(k00, uv, uv_detail, cell_uv);
+    if (k00.key == k10.key && k00.key == k01.key && k00.key == k11.key) {
+        albedo = s00.albedo;
+        n_ts = s00.normal_ts;
+        rough = s00.roughness;
+    } else {
+        Surface s10 = (k10.key == k00.key) ? s00 : sample_material(k10, uv, uv_detail, cell_uv);
+        Surface s01 = (k01.key == k00.key) ? s00 : (k01.key == k10.key ? s10 : sample_material(k01, uv, uv_detail, cell_uv));
+        Surface s11 = (k11.key == k00.key) ? s00
+            : (k11.key == k10.key ? s10 : (k11.key == k01.key ? s01 : sample_material(k11, uv, uv_detail, cell_uv)));
+
+        // Ô có nền nhân tạo (hoặc tile có viền): ranh giới vuông vức như thiết kế gốc.
+        bool man_made = ((k00.flags | k10.flags | k01.flags | k11.flags) & (FLAG_MAN_MADE | FLAG_BORDER)) != 0;
+
+        vec2 local_raw = vec2(fx - float(cx), fy - float(cy));
+        vec4 bw;
+        if (man_made) {
+            // Như WC3: mỗi đỉnh lưới sở hữu trọn ô vuông 1×1 quanh nó, nên ranh giới là đường ngang/dọc qua giữa ô,
+            // góc vuông. Chỉ làm mềm 2% ô để khử răng cưa.
+            vec2 q = smoothstep(vec2(0.49), vec2(0.51), local_raw);
+            bw = vec4((1.0 - q.x) * (1.0 - q.y), q.x * (1.0 - q.y), (1.0 - q.x) * q.y, q.x * q.y);
+        } else {
+            // Đất cỏ: trọng số song tuyến của 4 góc, toạ độ trong ô được làm lệch bằng nhiễu để ranh giới không thẳng theo lưới.
+            vec2 jitter = vec2(fbm(world_xz * 0.9), fbm(world_xz * 0.9 + 23.7)) - 0.5;
+            vec2 local = clamp(local_raw + jitter * blend_jitter, 0.0, 1.0);
+            vec4 w = vec4((1.0 - local.x) * (1.0 - local.y), local.x * (1.0 - local.y),
+                          (1.0 - local.x) * local.y,         local.x * local.y);
+            // Trộn theo độ cao: góc nào vừa gần vừa "cao" hơn thì thắng, ranh giới đi theo khe đá, gốc cỏ.
+            vec4 h = vec4(s00.height, s10.height, s01.height, s11.height);
+            vec4 score = w + (h - 0.5) * blend_height_contrast * step(0.001, w);
+            float top = max(max(score.x, score.y), max(score.z, score.w)) - blend_sharpness;
+            bw = max(score - top, vec4(0.0));
+            bw /= max(bw.x + bw.y + bw.z + bw.w, 1e-4);
+        }
+        albedo = s00.albedo * bw.x + s10.albedo * bw.y + s01.albedo * bw.z + s11.albedo * bw.w;
+        n_ts = s00.normal_ts * bw.x + s10.normal_ts * bw.y + s01.normal_ts * bw.z + s11.normal_ts * bw.w;
+        rough = s00.roughness * bw.x + s10.roughness * bw.y + s01.roughness * bw.z + s11.roughness * bw.w;
+
+        if (has_border) {
+            apply_border(k00, k10, k01, k11, local_raw, world_xz, albedo, n_ts, rough);
+        }
+    }
+
+    // Biến thiên sáng tối tầm rộng (vài chục mét) để mắt không bắt được chu kỳ lặp.
+    float macro = fbm(world_xz * 0.035) - 0.5;
+    albedo *= 1.0 + macro * 2.0 * macro_variation;
+
+    // Vách đá: chiếu 3 hướng (triplanar) bằng layer đá vách, giữ cách nhận diện ô vách như shader WC3.
+    int f00 = int(round(c00.a * 255.0));
+    int f10 = int(round(c10.a * 255.0));
+    int f01 = int(round(c01.a * 255.0));
+    int f11 = int(round(c11.a * 255.0));
+    int l00 = int(round(c00.b * 255.0));
+    int l10 = int(round(c10.b * 255.0));
+    int l01 = int(round(c01.b * 255.0));
+    int l11 = int(round(c11.b * 255.0));
+    bool is_ramp = ((f00 | f10 | f01 | f11) & 1) != 0;
+    bool is_cliff_cell = !is_ramp && (l00 != l10 || l00 != l01 || l00 != l11);
+    float slope = clamp(v_world_normal.y, 0.0, 1.0);
+    float cliff_mask = is_cliff_cell
+        ? (1.0 - smoothstep(cliff_slope_threshold - 0.10, cliff_slope_threshold + 0.14, slope))
+        : 0.0;
+    if (cliff_mask > 0.01) {
+        vec3 an = abs(v_world_normal);
+        vec3 tw = pow(an, vec3(4.0));
+        tw /= (tw.x + tw.y + tw.z);
+        float cl = float(cliff_layer);
+        vec3 px = texture(albedo_layers, vec3(v_world_pos.zy / cliff_texture_meters, cl)).rgb;
+        vec3 py = texture(albedo_layers, vec3(v_world_pos.xz / cliff_texture_meters, cl)).rgb;
+        vec3 pz = texture(albedo_layers, vec3(v_world_pos.xy / cliff_texture_meters, cl)).rgb;
+        vec3 cliff_col = px * tw.x + py * tw.y + pz * tw.z;
+        albedo = mix(albedo, cliff_col, cliff_mask);
+        n_ts = mix(n_ts, vec3(0.0, 0.0, 1.0), cliff_mask);
+        rough = mix(rough, 0.82, cliff_mask);
+    }
+
+    // Bóng nướng sẵn của WC3 (nhà, cây, tường).
+    if (has_shadow_map) {
+        vec2 shd_uv = clamp(vec2(fx / float(cells_x), fy / float(cells_y)), vec2(0.0), vec2(1.0));
+        albedo *= mix(1.0, 0.56, texture(shadow_map, shd_uv).r);
+    }
+
+    // Biên bản đồ WC3 (cờ bit 3 và 4 ở cả 4 góc).
+    if (((f00 & f10 & f01 & f11) & 24) != 0) {
+        albedo *= 0.12;
+    }
+
+    // Normal theo trục thế giới: u = +X, v = +Z.
+    vec3 N = normalize(v_world_normal);
+    vec3 T = normalize(vec3(1.0, 0.0, 0.0) - N * N.x);
+    vec3 B = cross(T, N);
+    vec3 n_world = normalize(T * n_ts.x + B * n_ts.y + N * max(n_ts.z, 0.05));
+
+    ALBEDO = albedo;
+    NORMAL = normalize((VIEW_MATRIX * vec4(n_world, 0.0)).xyz);
+    ROUGHNESS = rough;
+    METALLIC = 0.0;
+    SPECULAR = 0.25;
+}

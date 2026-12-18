@@ -133,6 +133,8 @@ public partial class WorldManager : Node3D
     private Node3D _doodadsRoot = null!;
     private Node3D _spawnsRoot = null!;
     private ShaderMaterial? _terrainMat;
+    private ShaderMaterial? _terrainMatSemi;
+    private ShaderMaterial? _waterMatSemi;
     private ShaderMaterial? _waterMat;
     private readonly Dictionary<(int, int), Node3D> _loadedChunks = new();
     private readonly Dictionary<(int, int), int> _chunkDoodadCounts = new();
@@ -269,6 +271,7 @@ public partial class WorldManager : Node3D
                 }
             }
         }
+        InitSemiRealisticTerrainMaterial();
         var waterShader = ResourceLoader.Load<Shader>("res://Presentation/Shaders/water.gdshader");
         if (waterShader != null)
         {
@@ -284,6 +287,67 @@ public partial class WorldManager : Node3D
                     _waterMat.SetShaderParameter("has_water_tex", true);
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Tạo vật liệu terrain semi-realistic, dùng chung tile_map, bóng nướng và atlas WC3 với vật liệu WC3.
+    /// Bật mặc định khi đủ texture; chạy với tham số người dùng "wc3-terrain" để giữ terrain WC3.
+    /// </summary>
+    private void InitSemiRealisticTerrainMaterial()
+    {
+        if (_terrainMat == null || Terrain == null)
+            return;
+        var shader = ResourceLoader.Load<Shader>("res://Presentation/Shaders/terrain_semi.gdshader");
+        var set = SemiRealisticTerrainMaterials.TryLoad(Path.Combine(RawDataDir, "textures", "semi"));
+        if (shader == null || set == null)
+            return;
+
+        _terrainMatSemi = new ShaderMaterial { Shader = shader };
+        foreach (string p in new[] { "offset_x", "offset_y", "cell_size", "cells_x", "cells_y",
+                                     "tile_atlas", "has_atlas", "tile_map", "shadow_map", "has_shadow_map" })
+        {
+            _terrainMatSemi.SetShaderParameter(p, _terrainMat.GetShaderParameter(p));
+        }
+        _terrainMatSemi.SetShaderParameter("albedo_layers", set.Albedo);
+        _terrainMatSemi.SetShaderParameter("normal_layers", set.Normal);
+        _terrainMatSemi.SetShaderParameter("cliff_layer", set.CliffLayer);
+        if (set.BorderAlbedo != null && set.BorderNormal != null)
+        {
+            _terrainMatSemi.SetShaderParameter("border_albedo", set.BorderAlbedo);
+            _terrainMatSemi.SetShaderParameter("border_normal", set.BorderNormal);
+            _terrainMatSemi.SetShaderParameter("has_border", true);
+        }
+        var lookup = SemiRealisticTerrainMaterials.BuildTileLookup(Terrain.Meta.GroundTiles, set.LayerNames);
+        _terrainMatSemi.SetShaderParameter("tile_lut", ImageTexture.CreateFromImage(lookup));
+        if (ResourceLoader.Load<Shader>("res://Presentation/Shaders/water_semi.gdshader") is { } waterShader)
+            _waterMatSemi = new ShaderMaterial { Shader = waterShader };
+        UseSemiRealisticTerrain = Array.IndexOf(OS.GetCmdlineUserArgs(), "wc3-terrain") < 0;
+    }
+
+    private Material ActiveWaterMaterial =>
+        (UseSemiRealisticTerrain ? _waterMatSemi : null) ?? (Material?)_waterMat ?? CreateFallbackWaterMat();
+
+    /// <summary>True khi đang vẽ terrain semi-realistic (chỉ bật được nếu đã nạp đủ texture).</summary>
+    public bool UseSemiRealisticTerrain { get; private set; }
+
+    private Material? ActiveTerrainMaterial =>
+        UseSemiRealisticTerrain && _terrainMatSemi != null ? _terrainMatSemi : _terrainMat;
+
+    /// <summary>Chuyển qua lại giữa terrain WC3 và semi-realistic, áp ngay cho các chunk đang tải.</summary>
+    public void SetSemiRealisticTerrain(bool enabled)
+    {
+        UseSemiRealisticTerrain = enabled && _terrainMatSemi != null;
+        var mat = ActiveTerrainMaterial;
+        if (mat == null)
+            return;
+        var waterMat = ActiveWaterMaterial;
+        foreach (var chunk in _loadedChunks.Values)
+        {
+            if (chunk.GetNodeOrNull<MeshInstance3D>("Ground") is { } ground)
+                ground.MaterialOverride = mat;
+            if (chunk.GetNodeOrNull<MeshInstance3D>("Water") is { } water)
+                water.MaterialOverride = waterMat;
         }
     }
 
@@ -597,7 +661,7 @@ public partial class WorldManager : Node3D
         {
             Name = "Ground",
             Mesh = terrainMesh,
-            MaterialOverride = (Material?)_terrainMat ?? CreateFallbackTerrainMat()
+            MaterialOverride = ActiveTerrainMaterial ?? CreateFallbackTerrainMat()
         };
         meshInst.CreateTrimeshCollision();
         root.AddChild(meshInst);
@@ -608,7 +672,7 @@ public partial class WorldManager : Node3D
             {
                 Name = "Water",
                 Mesh = waterMesh,
-                MaterialOverride = (Material?)_waterMat ?? CreateFallbackWaterMat(),
+                MaterialOverride = ActiveWaterMaterial,
                 CastShadow = GeometryInstance3D.ShadowCastingSetting.Off
             };
             root.AddChild(waterInst);
