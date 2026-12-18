@@ -126,6 +126,9 @@ public partial class MainController : Node3D
 
         Graphics = new GraphicsUpgrade { Name = "GraphicsUpgrade" };
         AddChild(Graphics);
+        var startZone = World.CurrentZone;
+        Graphics.ApplyRegion(startZone.Id, World.SampleActorHeight(startZone.DefaultSpawnGodot.X, startZone.DefaultSpawnGodot.Z), instant: true);
+        World.ZoneEntered += (zone, x, z) => Graphics.ApplyRegion(zone.Id, World.SampleActorHeight(x, z));
 
         Audio = new AudioManager { Name = "AudioManager" };
         AddChild(Audio);
@@ -255,7 +258,8 @@ public partial class MainController : Node3D
         {
             var cap = new UiCapture { Name = "UiCapture" };
             AddChild(cap);
-            string mode = cmdArgs.Contains("hpbars") ? "hpbars"
+            string mode = cmdArgs.Contains("atmosphere") ? "atmosphere"
+                : cmdArgs.Contains("hpbars") ? "hpbars"
                 : cmdArgs.Contains("render-check") ? "render-check"
                 : cmdArgs.Contains("baseline") ? "baseline" : "after";
             cap.Begin(this, mode);

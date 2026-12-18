@@ -96,6 +96,9 @@ public partial class WorldManager : Node3D
     public TerrainData? Terrain { get; private set; }
     public ZoneDefinition CurrentZone { get; private set; } = Zones[0];
 
+    /// <summary>Phát khi người chơi sang khu khác (zone, focusX, focusZ) — dùng để đổi không khí/âm nền theo khu.</summary>
+    public event Action<ZoneDefinition, float, float>? ZoneEntered;
+
     public static readonly ZoneDefinition[] Zones =
     {
         new("bien_kinh", "Biện Kinh (Thành Chính)", 0, 0, 14, 14, new Vector3(-316f, 0f, 328f), true),
@@ -123,8 +126,9 @@ public partial class WorldManager : Node3D
     /// <summary>
     /// Doodad không vẽ: D069 = hiệu ứng cổng dịch chuyển (EFF_dichchuyen). Vật liệu cộng sáng (additive) của WC3
     /// bị vẽ thành alpha thường nên nền đen của texture glow hiện thành cột đen ở các cổng thành.
+    /// D018 = khói (DD_khoi2): cùng lỗi additive, hiện thành mảng xám đen lớn phủ mặt đất (vd cạnh cổng Hoa Dung Đạo).
     /// </summary>
-    private static readonly HashSet<string> HiddenDoodadIds = new() { "D069" };
+    private static readonly HashSet<string> HiddenDoodadIds = new() { "D069", "D018" };
 
     private Node3D _doodadsRoot = null!;
     private Node3D _spawnsRoot = null!;
@@ -487,6 +491,7 @@ public partial class WorldManager : Node3D
             _lastStreamCenter = (-999, -999);
             UpdateStreamingAround(focusX, focusZ);
         }
+        if (prevZone.Id != zone.Id) ZoneEntered?.Invoke(zone, focusX, focusZ);
         return zone;
     }
 

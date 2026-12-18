@@ -35,7 +35,9 @@ public partial class UiCapture : Node
         }
         var size = DisplayServer.WindowGetSize();
         string root = ProjectSettings.GlobalizePath("res://").Replace('\\', '/');
-        _outDir = mode == "hpbars"
+        _outDir = mode == "atmosphere"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1706-thieu-lam-atmosphere", "captures"))
+            : mode == "hpbars"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1647-hp-bar-polish", "captures"))
             : Path.GetFullPath(Path.Combine(root, "..", "plans", "261217-1550-ui-ux-overhaul", mode));
         Directory.CreateDirectory(_outDir);
@@ -80,6 +82,11 @@ public partial class UiCapture : Node
         if (_mode == "hpbars")
         {
             HpBarCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "atmosphere")
+        {
+            AtmosphereCaptureSteps.Append(_steps, _main);
             return;
         }
         if (_mode == "render-check")
