@@ -196,7 +196,7 @@ public class CoreTests
     [Fact]
     public void MapSpawns_And_Models_MatchOriginalMapAndExistOnDisk()
     {
-        string rawDir = @"E:\VoLamKyTruyen\data\raw";
+        string rawDir = TestPaths.RawDir;
         string wsPath = Path.Combine(rawDir, "world-spawns.json");
         string catPath = Path.Combine(rawDir, "mob-catalog.json");
         string umPath = Path.Combine(rawDir, "unit-models.json");
@@ -274,7 +274,7 @@ public class CoreTests
     [Fact]
     public void DebugLoadout_Level100_AllSectsAndBranches_MaxSkillsAndFullItems()
     {
-        string contentDir = @"E:\VoLamKyTruyen\game\Content";
+        string contentDir = TestPaths.ContentDir;
         var content = ContentDatabase.LoadFromDirectory(contentDir);
         Assert.Equal(10, content.Sects.Count);
 
@@ -341,7 +341,7 @@ public class CoreTests
 
 public class UiTextTests
 {
-    private static ContentDatabase Load() => ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+    private static ContentDatabase Load() => ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
 
     [Fact]
     public void Number_UsesDotThousandsSeparator()
@@ -491,7 +491,7 @@ public class HotbarLayoutTests
 
 public class DungeonMechanicsTests
 {
-    private static ContentDatabase Load() => ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+    private static ContentDatabase Load() => ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
 
     [Fact]
     public void EveryDungeon_HasValidZoneCoordinatesAndStages()

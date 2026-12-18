@@ -8,7 +8,7 @@ namespace VLKT.Core.Tests;
 
 public class MapPortalsTests
 {
-    private const string RawDir = "E:/VoLamKyTruyen/data/raw";
+    private static readonly string RawDir = TestPaths.RawDir;
 
     [Fact]
     public void FindEntered_TriggersOnlyWhenSteppingIntoPortal()

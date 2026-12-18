@@ -48,7 +48,7 @@ public sealed class BossRageAndMobAiTests
     [Fact]
     public void AttackedBossCastsThroughCombatWorldEvenWhenRooted()
     {
-        ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         var kit = MobSkillCatalog.For("n050")!;
         var boss = Boss(1.0);
         boss.Buffs.Apply(new BuffDefinition { Id = "root", IsDebuff = true, Duration = 10, Control = ControlStatus.Root }, "x");

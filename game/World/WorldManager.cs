@@ -89,7 +89,7 @@ public sealed record ZoneDefinition(
 /// </summary>
 public partial class WorldManager : Node3D
 {
-    [Export] public string RawDataDir { get; set; } = "E:/VoLamKyTruyen/data/raw";
+    [Export] public string RawDataDir { get; set; } = ProjectPaths.RawDataDir;
     [Export] public bool LoadFullMap { get; set; } = false;
     [Export] public int StreamingRadiusChunks { get; set; } = 3; // 7x7 = 49 chunks (~448m x 448m) around camera/player
 

@@ -9,7 +9,7 @@ namespace VLKT.Core.Tests;
 /// <summary>Kiểm tra dữ liệu thật trong game/Content và mô phỏng từng chiêu của các phái đã chuyển sang dữ liệu truy vết JASS.</summary>
 public class SkillDataAndSimulationTests
 {
-    private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+    private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
     public static readonly string[] TracedSects = { "con_lon", "duong_mon", "ngu_doc", "thieu_lam", "nga_my", "thuy_yen", "vo_dang", "minh_giao", "cai_bang", "duong_gia" };
 
     [Theory]
@@ -273,7 +273,7 @@ public class SkillDataAndSimulationTests
 
 public class SkillIdMigrationTests
 {
-    private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+    private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
 
     [Fact]
     public void OldConLonIds_MapToSlotIds_KeepingHighestLevel()
@@ -291,7 +291,7 @@ public class SkillIdMigrationTests
     [Fact]
     public void RealSaves_AreNotCorruptedByMigration()
     {
-        foreach (var dir in System.IO.Directory.GetDirectories(@"E:\VoLamKyTruyen\saves"))
+        foreach (var dir in System.IO.Directory.GetDirectories(TestPaths.SavesDir))
         {
             var path = System.IO.Path.Combine(dir, "character.json");
             if (!System.IO.File.Exists(path)) continue;

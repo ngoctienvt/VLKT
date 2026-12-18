@@ -142,7 +142,7 @@ public class JassCombatCoreTests
     [InlineData("con_lon", StatKey.NoiCong, StatKey.NoiKich, 2)]
     public void SectPotential_PerPointTotalsMatchJass(string sect, StatKey potential, StatKey stat, double perPoint)
     {
-        ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         var rules = SectPotentialRules.For(sect);
         double At(int pts)
         {

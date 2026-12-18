@@ -62,8 +62,8 @@ public partial class CoopNetworkManager : Node
     public const int DefaultPort = 7777;
     public const int MaxPlayers = 4;
 
-    [Export] public string SaveRootDir { get; set; } = "E:/VoLamKyTruyen/saves";
-    [Export] public string RawDataDir { get; set; } = "E:/VoLamKyTruyen/data/raw";
+    [Export] public string SaveRootDir { get; set; } = ProjectPaths.SaveRootDir;
+    [Export] public string RawDataDir { get; set; } = ProjectPaths.RawDataDir;
     [Export] public float SnapshotRateHz { get; set; } = 20f;
     [Export] public float AutoSaveIntervalSeconds { get; set; } = 60f;
     [Export] public double SnapshotRadiusMeters { get; set; } = 135.0;

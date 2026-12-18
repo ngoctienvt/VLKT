@@ -11,7 +11,7 @@ public sealed class MobAttackSkillTests
 {
     private static MobSkillKitDef Kit(string unitId)
     {
-        ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         return MobSkillCatalog.For(unitId)!;
     }
 
@@ -468,7 +468,7 @@ public sealed class MobAttackSkillTests
     {
         var atk = Kit("n0BG").Attack!;
         var e = atk.Effects[0];
-        var sect = ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content").Skills["con_lon_03"].Effects[0];
+        var sect = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["con_lon_03"].Effects[0];
         Assert.Equal((sect.Radius, sect.Waves, sect.WaveInterval, sect.Quang), (e.Radius, e.Waves, e.WaveInterval, e.Quang));
         Assert.Equal(0.051 * 5, e.ScaleAt(1), 9);
         Assert.Empty(e.Procs);
