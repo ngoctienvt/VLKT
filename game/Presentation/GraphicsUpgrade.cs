@@ -6,8 +6,9 @@ public enum WeatherMode { Clear, Rain, Snow }
 
 /// <summary>
 /// Forward+ graphics stack:
-/// - Directional sun/moon light with soft cascaded shadows
-/// - WorldEnvironment (tonemap, SSAO, glow, fog, volumetric fog) driven by a per-zone <see cref="RegionAtmosphereProfile"/>
+/// - Directional sun/moon light with soft cascaded shadows tuned to the WC3 camera range
+/// - WorldEnvironment (tonemap, SSAO, sky-based ambient, color grading LUT, glow, fog, volumetric fog)
+///   driven by a per-zone <see cref="RegionAtmosphereProfile"/>
 /// - Smooth blend between zone profiles on zone change (<see cref="ApplyRegion"/>)
 /// - Ambient particles per zone, optional day–night cycle and weather overlay
 /// </summary>
@@ -26,6 +27,7 @@ public partial class GraphicsUpgrade : Node3D
     private GpuParticles3D? _weatherParticles;
     private ProceduralSkyMaterial _skyMaterial = null!;
     private AmbientParticleField _ambientParticles = null!;
+    private readonly RegionColorGradingLut _gradingLut = new();
     private RegionAtmosphereProfile _blendFrom = RegionAtmosphereCatalog.Default;
     private RegionAtmosphereProfile _blendTo = RegionAtmosphereCatalog.Default;
     private float _blendElapsed;
@@ -42,14 +44,32 @@ public partial class GraphicsUpgrade : Node3D
         if (EnableDayNightCycle) ApplyTimeOfDay();
     }
 
+    public override void _ExitTree()
+    {
+        // Gỡ LUT khỏi Environment trước khi thoát để RenderingServer giải phóng texture 3D (tránh cảnh báo rò RID).
+        if (WorldEnv?.Environment != null)
+            WorldEnv.Environment.AdjustmentColorCorrection = null;
+        _gradingLut.Dispose();
+    }
+
     private void SetupLighting()
     {
+        // Camera WC3 cách đất 18–85 m (mặc định 36 m), góc 56°: vùng nhìn thấy ở mặc định nằm khoảng 25–55 m.
+        // Dồn 4 split vào 0–120 m (30 / 48 / 78 / 120 m) để hai split giữa phủ đúng vùng chơi với độ phân giải cao;
+        // split gần dư ra nên bias thấp hơn mặc định mà không bị sọc bóng.
         SunLight = new DirectionalLight3D
         {
             Name = "SunLight",
             ShadowEnabled = true,
             DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits,
-            DirectionalShadowMaxDistance = 240f,
+            DirectionalShadowMaxDistance = 120f,
+            DirectionalShadowSplit1 = 0.25f,
+            DirectionalShadowSplit2 = 0.40f,
+            DirectionalShadowSplit3 = 0.65f,
+            DirectionalShadowBlendSplits = true,
+            DirectionalShadowFadeStart = 0.85f,
+            ShadowBias = 0.04f,
+            ShadowNormalBias = 0.9f,
             ShadowBlur = 1.4f
         };
         AddChild(SunLight);
@@ -61,17 +81,22 @@ public partial class GraphicsUpgrade : Node3D
         var env = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.Sky,
-            Sky = new Sky { SkyMaterial = _skyMaterial },
+            // Radiance nhỏ: bầu trời thủ tục đổi màu liên tục khi chuyển khu, và ánh sáng nền chỉ cần tần số thấp.
+            Sky = new Sky { SkyMaterial = _skyMaterial, RadianceSize = Sky.RadianceSizeEnum.Size64 },
             TonemapMode = Godot.Environment.ToneMapper.Filmic,
-            AmbientLightSource = Godot.Environment.AmbientSource.Color,
+            AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             AdjustmentEnabled = true,
             AdjustmentBrightness = 1.0f,
             GlowEnabled = true,
             GlowHdrThreshold = 1.25f,
             GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight,
-            SsaoEnabled = ultraQuality,
-            SsaoRadius = 1.0f,
-            SsaoIntensity = 0.55f,
+            // SSAO bật ở mọi mức: mức vừa đủ làm chân tường, gốc cây, khe mái bám đất; ultra đậm và rộng hơn.
+            SsaoEnabled = true,
+            SsaoRadius = ultraQuality ? 1.2f : 0.9f,
+            SsaoIntensity = ultraQuality ? 1.1f : 0.8f,
+            SsaoPower = 1.4f,
+            SsaoDetail = 0.5f,
+            SsaoLightAffect = 0.08f,
             SsilEnabled = false,
             SdfgiEnabled = false,
             FogMode = Godot.Environment.FogModeEnum.Depth,
@@ -183,11 +208,13 @@ public partial class GraphicsUpgrade : Node3D
         var env = WorldEnv.Environment;
         env.AmbientLightColor = p.AmbientColor;
         env.AmbientLightEnergy = p.AmbientEnergy;
+        env.AmbientLightSkyContribution = p.AmbientSkyContribution;
         env.TonemapExposure = p.Exposure;
         env.AdjustmentContrast = p.Contrast;
         env.AdjustmentSaturation = p.Saturation;
         env.GlowIntensity = p.GlowIntensity;
         env.GlowBloom = p.GlowBloom;
+        env.AdjustmentColorCorrection = _gradingLut.For(p.GradeShadowTint, p.GradeHighlightTint);
 
         env.FogEnabled = p.UsesFog;
         env.FogDensity = p.FogDensity;

@@ -27,9 +27,13 @@ public sealed record RegionAtmosphereProfile
     public Color GroundHorizon { get; init; } = new(0.6463f, 0.6558f, 0.6708f);
     public Color GroundBottom { get; init; } = new(0.2f, 0.169f, 0.133f);
 
-    // Ánh sáng nền
+    // Ánh sáng nền: trộn giữa ánh sáng lấy từ bầu trời (mặt hướng lên nhận màu trời, mặt hướng xuống nhận màu đất)
+    // và màu phẳng AmbientColor. AmbientSkyContribution = 1 là chỉ lấy từ trời.
     public Color AmbientColor { get; init; } = new(0.76f, 0.80f, 0.84f);
-    public float AmbientEnergy { get; init; } = 0.62f;
+    // Năng lượng chỉ nhân phần màu phẳng; 0.74 bù cho trời xanh nhạt hơn màu phẳng cũ (0.62, không lấy từ trời)
+    // để mặt đất ở các khu dùng hồ sơ mặc định giữ độ sáng như trước.
+    public float AmbientEnergy { get; init; } = 0.74f;
+    public float AmbientSkyContribution { get; init; } = 0.6f;
 
     // Sương theo độ sâu: trong vùng chơi (gần camera) giữ trong, chỉ phủ dần phần xa như mực loãng.
     // FogDensity = độ đậm tối đa ở xa (0..1). Camera WC3 cách đất 30–60m nên không dùng sương hàm mũ (làm đục cả mặt đất).
@@ -55,6 +59,11 @@ public sealed record RegionAtmosphereProfile
     public float GlowIntensity { get; init; } = 0.25f;
     public float GlowBloom { get; init; } = 0.06f;
 
+    // Chỉnh màu (split-toning): nhân sắc vào vùng tối và vùng sáng; tông được chuẩn hoá độ sáng nên chỉ đổi sắc.
+    // Cả hai màu xám/trắng = không chỉnh (xem RegionColorGradingLut).
+    public Color GradeShadowTint { get; init; } = Colors.White;
+    public Color GradeHighlightTint { get; init; } = Colors.White;
+
     /// <summary>Hạt môi trường của khu; mảng rỗng = không có.</summary>
     public AmbientParticleKind[] Particles { get; init; } = System.Array.Empty<AmbientParticleKind>();
 
@@ -79,6 +88,7 @@ public sealed record RegionAtmosphereProfile
             GroundBottom = a.GroundBottom.Lerp(b.GroundBottom, t),
             AmbientColor = a.AmbientColor.Lerp(b.AmbientColor, t),
             AmbientEnergy = Mathf.Lerp(a.AmbientEnergy, b.AmbientEnergy, t),
+            AmbientSkyContribution = Mathf.Lerp(a.AmbientSkyContribution, b.AmbientSkyContribution, t),
             FogDensity = Mathf.Lerp(a.FogDensity, b.FogDensity, t),
             FogDepthBegin = Mathf.Lerp(a.FogDepthBegin, b.FogDepthBegin, t),
             FogDepthEnd = Mathf.Lerp(a.FogDepthEnd, b.FogDepthEnd, t),
@@ -96,6 +106,8 @@ public sealed record RegionAtmosphereProfile
             Saturation = Mathf.Lerp(a.Saturation, b.Saturation, t),
             GlowIntensity = Mathf.Lerp(a.GlowIntensity, b.GlowIntensity, t),
             GlowBloom = Mathf.Lerp(a.GlowBloom, b.GlowBloom, t),
+            GradeShadowTint = a.GradeShadowTint.Lerp(b.GradeShadowTint, t),
+            GradeHighlightTint = a.GradeHighlightTint.Lerp(b.GradeHighlightTint, t),
             Particles = b.Particles,
         };
     }

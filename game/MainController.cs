@@ -260,6 +260,7 @@ public partial class MainController : Node3D
             AddChild(cap);
             string mode = cmdArgs.Contains("atmosphere") ? "atmosphere"
                 : cmdArgs.Contains("terrain") ? "terrain"
+                : cmdArgs.Contains("lighting") ? "lighting"
                 : cmdArgs.Contains("hpbars") ? "hpbars"
                 : cmdArgs.Contains("render-check") ? "render-check"
                 : cmdArgs.Contains("baseline") ? "baseline" : "after";

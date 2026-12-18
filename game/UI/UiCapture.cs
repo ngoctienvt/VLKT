@@ -41,6 +41,8 @@ public partial class UiCapture : Node
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2013-semi-realistic-terrain", "captures"))
             : mode == "hpbars"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1647-hp-bar-polish", "captures"))
+            : mode == "lighting"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2145-graphics-lighting-materials", "captures"))
             : Path.GetFullPath(Path.Combine(root, "..", "plans", "261217-1550-ui-ux-overhaul", mode));
         Directory.CreateDirectory(_outDir);
         GD.Print($"[UI_CAPTURE] mode={mode} window={size.X}x{size.Y} out={_outDir}");
@@ -89,6 +91,11 @@ public partial class UiCapture : Node
         if (_mode == "atmosphere")
         {
             AtmosphereCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "lighting")
+        {
+            LightingMaterialsCaptureSteps.Append(_steps, _main);
             return;
         }
         if (_mode == "terrain")

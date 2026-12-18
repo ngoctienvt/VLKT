@@ -53,6 +53,10 @@ public static class RegionAtmosphereCatalog
         GlowIntensity = 0.34f,
         GlowBloom = 0.08f,
 
+        // Bóng ngả xanh lạnh của núi, chỗ sáng ấm màu mật ong như nắng sớm; nhẹ để không lộ.
+        GradeShadowTint = new Color(0.94f, 0.98f, 1.04f),
+        GradeHighlightTint = new Color(1.04f, 1.0f, 0.93f),
+
         Particles = new[] { AmbientParticleKind.FallingLeaves, AmbientParticleKind.DustMotes },
     };
 
