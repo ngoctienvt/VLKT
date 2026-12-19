@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 using Godot;
 
 namespace VLKT.World;
@@ -13,18 +16,26 @@ namespace VLKT.World;
 /// Texture model WC3 đã nâng cấp cho chế độ semi-realistic (albedo phóng to + normal/roughness), sinh offline bởi
 /// tools/terrain/prepare-semi-realistic-model-textures.py vào data/raw/textures/models-semi.
 /// Texture gốc nằm nhúng trong GLB và được nhận diện theo tên ảnh (đường dẫn BLP gốc), nên tra theo cùng một khoá.
-/// File DDS đã nén BC1/BC3 sẵn kèm mipmap: nạp thẳng, không nén lại lúc chạy.
+/// File DDS đã nén BC1/BC3 sẵn kèm mipmap: luồng nền đọc và giải, luồng chính chỉ đẩy lên GPU vài texture mỗi khung hình.
 /// Texture normal (nửa độ phân giải) chứa normal xy ở RG và roughness ở B; Godot tự dựng z của normal.
 /// </summary>
 public sealed class ModelTextureUpgrades
 {
     private static readonly Regex KeyUnsafeChars = new(@"[^a-z0-9._-]", RegexOptions.Compiled);
 
+    /// <summary>Số cặp texture tối đa đẩy lên GPU mỗi khung hình, để khung hình không bị kéo dài khi vào vùng mới.</summary>
+    private const int MaxUploadsPerFrame = 6;
+
     private readonly string _dir;
     private readonly HashSet<string> _available;
+    // Chỉ truy cập trên luồng chính:
     private readonly Dictionary<string, (Texture2D albedo, Texture2D normal)?> _textures = new();
+    private readonly Dictionary<string, List<StandardMaterial3D>> _waiting = new();
     private readonly Dictionary<(ulong, string), StandardMaterial3D> _materials = new();
-    private readonly Stopwatch _loadTimer = new();
+    private readonly Stopwatch _uploadTimer = new();
+    // Luồng nền đọc file + giải DDS rồi đẩy kết quả vào hàng đợi; luồng chính lấy ra trong ApplyLoaded().
+    private readonly ConcurrentQueue<(string key, Image? albedo, Image? normal)> _decoded = new();
+    private long _decodeTicks;
 
     private ModelTextureUpgrades(string dir, HashSet<string> available)
     {
@@ -34,10 +45,16 @@ public sealed class ModelTextureUpgrades
 
     /// <summary>Số ảnh có bản nâng cấp trong manifest.</summary>
     public int AvailableCount => _available.Count;
-    /// <summary>Số cặp texture đã nạp (mỗi ảnh nạp một lần, dùng chung giữa các model).</summary>
+    /// <summary>Số cặp texture đã nạp xong (mỗi ảnh nạp một lần, dùng chung giữa các model).</summary>
     public int LoadedCount { get; private set; }
-    /// <summary>Tổng thời gian đọc và tạo texture từ DDS.</summary>
-    public double LoadMilliseconds => _loadTimer.Elapsed.TotalMilliseconds;
+    /// <summary>Số ảnh đang chờ luồng nền đọc hoặc chờ đẩy lên GPU.</summary>
+    public int PendingCount => _waiting.Count;
+    /// <summary>Tổng thời gian luồng nền đọc file và giải DDS (không chặn khung hình).</summary>
+    public double DecodeMilliseconds => TimeSpan.FromTicks(Interlocked.Read(ref _decodeTicks)).TotalMilliseconds;
+    /// <summary>Tổng thời gian luồng chính tạo texture GPU từ ảnh đã giải.</summary>
+    public double UploadMilliseconds => _uploadTimer.Elapsed.TotalMilliseconds;
+    /// <summary>Thời gian luồng chính dành cho texture nâng cấp trong khung hình tốn nhất.</summary>
+    public double MaxUploadMillisecondsPerFrame { get; private set; }
 
     /// <summary>Đọc manifest; null nếu chưa chạy script nâng texture.</summary>
     public static ModelTextureUpgrades? TryLoad(string dir)
@@ -68,8 +85,9 @@ public sealed class ModelTextureUpgrades
     }
 
     /// <summary>
-    /// Bản semi của vật liệu GLB: giữ mọi thiết lập (alpha, cull...) và thay albedo, thêm normal và roughness.
+    /// Bản semi của vật liệu GLB: giữ mọi thiết lập (alpha, cull...), thay albedo, thêm normal và roughness.
     /// Null nếu ảnh không có bản nâng cấp. Vật liệu được dùng lại khi cùng vật liệu gốc và cùng ảnh.
+    /// Texture nạp ở luồng nền: trong lúc chờ, vật liệu semi trông y như bản gốc, rồi được gắn texture khi xong.
     /// </summary>
     public StandardMaterial3D? CreateUpgraded(StandardMaterial3D wc3, string imageName)
     {
@@ -79,10 +97,55 @@ public sealed class ModelTextureUpgrades
         var cacheKey = (wc3.GetInstanceId(), key);
         if (_materials.TryGetValue(cacheKey, out var cached))
             return cached;
-        if (LoadTextures(key) is not { } tex)
-            return null;
+        if (_textures.TryGetValue(key, out var done) && done == null)
+            return null; // đã thử nạp và hỏng
 
         var semi = (StandardMaterial3D)wc3.Duplicate();
+        _materials[cacheKey] = semi;
+        if (done is { } tex)
+        {
+            ApplyTextures(semi, tex);
+        }
+        else if (_waiting.TryGetValue(key, out var list))
+        {
+            list.Add(semi);
+        }
+        else
+        {
+            _waiting[key] = new List<StandardMaterial3D> { semi };
+            string dir = _dir;
+            Task.Run(() => Decode(dir, key));
+        }
+        return semi;
+    }
+
+    /// <summary>Gọi mỗi khung hình trên luồng chính: đẩy một ít texture đã giải lên GPU và gắn vào vật liệu đang chờ.</summary>
+    public void ApplyLoaded()
+    {
+        if (_decoded.IsEmpty)
+            return;
+        var frameTimer = Stopwatch.StartNew();
+        _uploadTimer.Start();
+        for (int i = 0; i < MaxUploadsPerFrame && _decoded.TryDequeue(out var item); i++)
+        {
+            (Texture2D, Texture2D)? tex = item.albedo != null && item.normal != null
+                ? (ImageTexture.CreateFromImage(item.albedo), ImageTexture.CreateFromImage(item.normal))
+                : null;
+            _textures[item.key] = tex;
+            if (tex != null)
+                LoadedCount++;
+            if (_waiting.Remove(item.key, out var mats) && tex is { } t)
+            {
+                foreach (var m in mats)
+                    ApplyTextures(m, t);
+            }
+        }
+        _uploadTimer.Stop();
+        MaxUploadMillisecondsPerFrame = Math.Max(MaxUploadMillisecondsPerFrame, frameTimer.Elapsed.TotalMilliseconds);
+    }
+
+    private static void ApplyTextures(StandardMaterial3D semi, (Texture2D albedo, Texture2D normal) tex)
+    {
         semi.AlbedoTexture = tex.albedo;
         semi.NormalEnabled = true;
         semi.NormalTexture = tex.normal;
@@ -90,36 +153,33 @@ public sealed class ModelTextureUpgrades
         semi.RoughnessTexture = tex.normal;
         semi.RoughnessTextureChannel = BaseMaterial3D.TextureChannel.Blue;
         semi.Roughness = 1f; // roughness cuối = hệ số × kênh B của texture normal
-        _materials[cacheKey] = semi;
-        return semi;
     }
 
-    private (Texture2D albedo, Texture2D normal)? LoadTextures(string key)
+    /// <summary>Chạy trên luồng nền: đọc file và giải DDS thành Image (chưa đụng tới GPU).</summary>
+    private void Decode(string dir, string key)
     {
-        if (_textures.TryGetValue(key, out var cached))
-            return cached;
-        _loadTimer.Start();
-        var albedo = LoadDds(Path.Combine(_dir, key + "_albedo.dds"));
-        var normal = albedo != null ? LoadDds(Path.Combine(_dir, key + "_nrm.dds")) : null;
-        _loadTimer.Stop();
-        (Texture2D, Texture2D)? result = albedo != null && normal != null ? (albedo, normal) : null;
-        _textures[key] = result;
-        if (result != null)
-            LoadedCount++;
-        return result;
+        var timer = Stopwatch.StartNew();
+        var albedo = ReadDds(Path.Combine(dir, key + "_albedo.dds"));
+        var normal = albedo != null ? ReadDds(Path.Combine(dir, key + "_nrm.dds")) : null;
+        Interlocked.Add(ref _decodeTicks, timer.Elapsed.Ticks);
+        _decoded.Enqueue((key, albedo, normal));
     }
 
-    private static Texture2D? LoadDds(string path)
+    private static Image? ReadDds(string path)
     {
-        if (!File.Exists(path))
-            return null;
-        var img = new Image();
-        if (img.LoadDdsFromBuffer(File.ReadAllBytes(path)) != Error.Ok)
+        try
         {
-            GD.PushWarning($"[Models] Không đọc được {path}");
+            var img = new Image();
+            if (img.LoadDdsFromBuffer(File.ReadAllBytes(path)) == Error.Ok)
+                return img;
+        }
+        catch (IOException ex)
+        {
+            GD.PushWarning($"[Models] Không đọc được {path}: {ex.Message}");
             return null;
         }
-        return ImageTexture.CreateFromImage(img);
+        GD.PushWarning($"[Models] DDS hỏng: {path}");
+        return null;
     }
 
     /// <summary>

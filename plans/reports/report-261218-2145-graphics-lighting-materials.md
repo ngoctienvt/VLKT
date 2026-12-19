@@ -64,6 +64,23 @@ Thay đổi được giữ ở mức kín đáo, đúng ý ưu tiên hoà vào n
 
 Nếu nạp toàn bộ 765 ảnh thì tốn tối đa khoảng 914 MB VRAM. Thực tế chỉ phần đang stream được nạp.
 
+## Cập nhật 19/12: giảm bộ nhớ và tránh khựng
+
+Theo yêu cầu, đã làm hai việc. Ảnh chụp nằm ở `captures/after-c/`.
+
+1. **Hạ cạnh tối đa xuống 512 px.** Tổng dung lượng còn 193 Mpx, trên đĩa 221 MB (trước là 731 MB). Ở tầm camera thường, ảnh 512 và 1024 nhìn gần như y hệt.
+2. **Nạp texture ở luồng nền.**
+   - Việc đọc file và giải DDS chạy trên thread pool.
+   - Luồng chính chỉ đẩy lên GPU tối đa 6 cặp texture mỗi khung hình.
+   - Trong lúc chờ, vật liệu semi trông y như bản gốc, khi xong mới gắn texture vào.
+
+| | Không nâng cấp | Bản 1024, nạp đồng bộ | Bản 512, nạp nền |
+|---|---|---|---|
+| Bộ nhớ texture (cả lượt chụp) | 756 MB | 1205 MB | 888 MB (+132) |
+| Thời gian luồng chính tốn cho texture nâng cấp | 0 | 0,6–5,5 s, chặn khung hình | Tổng 41 ms, khung hình tốn nhất 2,1 ms |
+| Thời gian giải DDS ở luồng nền | — | — | 216 ms |
+| FPS Biện Kinh | 107 | 98–107 | 102,5 |
+
 ## Ghi chú
 
 - `UiCapture.cs` và `MainController.cs` đang có thay đổi chưa commit của phiên vũ khí hero. Hai commit này chỉ lấy dòng `lighting` của tôi; phần của phiên kia vẫn nằm nguyên trong working tree.
@@ -73,6 +90,6 @@ Nếu nạp toàn bộ 765 ảnh thì tốn tối đa khoảng 914 MB VRAM. Th�
 ## Câu hỏi còn mở
 
 1. Có muốn tải model Real-ESRGAN (ONNX khoảng 67 MB, chạy bằng `onnxruntime` đã có sẵn) để thay Lanczos không? Việc này cần bạn đồng ý tải file. Script đã có chỗ cắm `ai_upscale`.
-2. Bộ nhớ texture tăng khoảng 340–450 MB. Nếu cần nhẹ hơn, có thể hạ cạnh tối đa xuống 512 px (giảm khoảng 3/4), hoặc giải phóng texture WC3 gốc khi đang ở chế độ semi (khi đó bật/tắt lúc chạy sẽ phải nạp lại).
+2. Đã hạ cạnh tối đa xuống 512 px (xem phần cập nhật). Nếu cần nhẹ hơn nữa, có thể giải phóng texture WC3 gốc khi đang ở chế độ semi (khi đó bật/tắt lúc chạy sẽ phải nạp lại).
 3. Cổng dịch chuyển và khói chỉ ở tư thế tĩnh vì doodad vẽ bằng MultiMesh, không có animation. Có muốn chạy animation cho các doodad hiệu ứng không?
 4. Hồ sơ vùng mặc định để chỉnh màu trung tính. Có muốn đặt tông riêng cho Biện Kinh và các vùng khác không?

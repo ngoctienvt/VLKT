@@ -434,10 +434,18 @@ public partial class WorldManager : Node3D
     /// <summary>Thống kê vật liệu model để log khi đo hiệu năng.</summary>
     public string DoodadMaterialStats =>
         $"upgradesAvailable={_doodadMaterials.Upgrades?.AvailableCount ?? 0} texturesLoaded={_doodadMaterials.Upgrades?.LoadedCount ?? 0} " +
-        $"textureLoadMs={_doodadMaterials.Upgrades?.LoadMilliseconds ?? 0:F0} semiSurfaces={_doodadMaterials.SwitchableSurfaceCount} " +
+        $"pending={_doodadMaterials.Upgrades?.PendingCount ?? 0} decodeMsBackground={_doodadMaterials.Upgrades?.DecodeMilliseconds ?? 0:F0} " +
+        $"uploadMsMain={_doodadMaterials.Upgrades?.UploadMilliseconds ?? 0:F0} maxUploadMsPerFrame={_doodadMaterials.Upgrades?.MaxUploadMillisecondsPerFrame ?? 0:F1} " +
+        $"semiSurfaces={_doodadMaterials.SwitchableSurfaceCount} " +
         $"additiveSurfaces={_doodadMaterials.AdditiveSurfaceCount} glbLoadMs={_doodadGlbLoadTimer.Elapsed.TotalMilliseconds:F0}";
 
     private readonly System.Diagnostics.Stopwatch _doodadGlbLoadTimer = new();
+
+    public override void _Process(double delta)
+    {
+        // Texture model nâng cấp được luồng nền giải xong thì đẩy lên GPU dần, vài cái mỗi khung hình.
+        _doodadMaterials.Upgrades?.ApplyLoaded();
+    }
 
     /// <summary>Mặt cầu đi được (doodad cầu) để nhân vật đứng trên ván cầu chứ không chìm xuống đáy sông.</summary>
     public WalkableSurfaceMap WalkableSurfaces { get; } = new();

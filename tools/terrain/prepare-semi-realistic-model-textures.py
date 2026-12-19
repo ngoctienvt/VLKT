@@ -40,7 +40,7 @@ OUT_DIR = RAW / "textures" / "models-semi"
 TERRAIN_SEMI_DIR = RAW / "textures" / "semi"
 
 MAX_SCALE = 4
-MAX_SIDE = 1024
+MAX_SIDE = 512                # cạnh dài tối đa: ở tầm camera WC3 mức 1024 gần như không thấy khác mà tốn gấp 4 bộ nhớ
 MIN_SIDE = 16                # ảnh nhỏ hơn (đốm, gradient) không đáng nâng
 NORMAL_STRENGTH = 1.6        # thấp: texture WC3 đã vẽ sẵn sáng tối, normal mạnh sẽ thành hai lần bóng
 BASE_ROUGHNESS = 0.82        # khớp roughnessFactor 0.85 mà mdx2glb ghi vào GLB
