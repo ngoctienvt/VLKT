@@ -26,6 +26,8 @@ public sealed class ProgressionState
     public int MilitaryRank { get; set; }
     public int MilitaryExchanges { get; set; }
     public RepeatableQuestState Repeatable { get; set; } = new();
+    /// <summary>Cổ Mẫu (Ngũ Độc Cổ Sư): hệ, độ đói khát, số Cổ.</summary>
+    public CoMauState CoMau { get; set; } = new();
     public Dictionary<string,int> GatherLevels { get; set; } = new();
     public Dictionary<string,int> GatherExperience { get; set; } = new();
     public Dictionary<int, int> MilitarySupplies { get; set; } = new();

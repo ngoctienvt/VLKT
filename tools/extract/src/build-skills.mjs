@@ -76,6 +76,8 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       ...(o.endsDance ? { endsDance: true } : {}),
       ...(o.toggleBuff ? { toggleBuff: true } : {}),
       ...(o.itemCost ? { itemCost: o.itemCost } : {}),
+      ...(o.coCost ? { coCost: o.coCost } : {}),
+      ...(o.coMauBreeder ? { coMauBreeder: o.coMauBreeder } : {}),
       ...(o.targetRequirements ? { targetRequirements: o.targetRequirements } : {}),
       ...(o.danceHitHeal ? { danceHitHeal: o.danceHitHeal } : {}),
       effects: o.effects ?? [],

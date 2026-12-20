@@ -618,6 +618,10 @@ public sealed class SkillDefinition
     public bool ToggleBuff { get; set; }
     /// <summary>Vật phẩm tiêu hao mỗi lần thi triển (map gốc đếm br/bv/bP/bM).</summary>
     public ItemCostDef? ItemCost { get; set; }
+    /// <summary>Cổ tiêu hao mỗi lần thi triển (Cổ Sư: DIZ, số lượng theo cấp chiêu).</summary>
+    public CoCostDef? CoCost { get; set; }
+    /// <summary>Bị động nuôi Cổ Mẫu: học rồi thì Cổ Mẫu sinh sản theo chu kỳ.</summary>
+    public CoMauBreederDef? CoMauBreeder { get; set; }
     /// <summary>Điều kiện mục tiêu (ngũ hành, không mang buff) kèm thông báo khi không đạt.</summary>
     public List<TargetRequirementDef> TargetRequirements { get; set; } = new();
     /// <summary>Bị động VDB Cao Cấp (rl > 0): cộng (0.10 + 0.05×rl) × Thân pháp vào Ngoại công.</summary>
@@ -720,10 +724,13 @@ public sealed class TargetRequirementDef
     public ElementType? ElementIs { get; set; }
     public ElementType? ElementNot { get; set; }
     public string LacksBuffId { get; set; } = "";
+    /// <summary>Mục tiêu cao hơn người thi triển từ chừng này cấp chuyển sinh trở lên thì không được (Thi Cổ: 2).</summary>
+    public int ChuyenSinhAboveCasterBlocks { get; set; }
     public string Message { get; set; } = "";
 
-    public bool IsMet(CombatEntity target)
+    public bool IsMet(CombatEntity target, CombatEntity? caster = null)
     {
+        if (ChuyenSinhAboveCasterBlocks > 0 && caster != null && target.ChuyenSinh - caster.ChuyenSinh >= ChuyenSinhAboveCasterBlocks) return false;
         var el = target.GetEffectiveStats().Element;
         if (ElementIs is { } must && el != must) return false;
         if (ElementNot is { } not && el == not) return false;

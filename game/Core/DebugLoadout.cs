@@ -177,6 +177,10 @@ public static class DebugLoadout
             if (content.Items.ContainsKey(id))
                 inventory.AddItem(id, qty, stackable: true);
         }
+        // Cổ Mẫu: 99 mỗi loại Cổ để thử chiêu Cổ Sư; vài nguyên liệu cho ăn (Đuôi Thỏ, Thiên Tửu).
+        foreach (var k in CoMauRules.DisplayOrder) progression.CoMau.Add(k, Math.Max(0, 99 - progression.CoMau.Count(k)));
+        foreach (var feed in new[] { "map_item_12", "map_item_13" })
+            if (content.Items.ContainsKey(feed)) inventory.AddItem(feed, 20, stackable: true);
         // Thú cưỡi để trong túi, không trang bị sẵn: cưỡi sẵn (+320) đẩy tốc chạy lên trần 840, gấp 3 tốc đi bộ gốc 280.
         if (content.Items.ContainsKey("mount_tuyet_anh"))
             inventory.AddItem("mount_tuyet_anh", 1, stackable: false);

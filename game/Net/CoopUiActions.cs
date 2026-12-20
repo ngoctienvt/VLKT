@@ -196,6 +196,7 @@ public partial class CoopNetworkManager
             case "dungeon_next_stage": msg = ActionDungeonNpcAdvance(peerId); break;
             case "direct_upgrade": msg = ActionDirectNpcUpgrade(peerId, n); break;
             case "npc_talk": msg = ActionNpcTalk(peerId, a); break;
+            case "comau_feed": msg = ActionCoMauFeed(s, a); break;
             case "save": SavePlayer(s); return new UiActionResult(true, "save.ok", "Đã lưu nhân vật.");
             default: return new UiActionResult(false, kind + ".unknown", "Thao tác không được hỗ trợ.");
         }

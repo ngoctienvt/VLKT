@@ -34,14 +34,17 @@ public sealed class PlayerSession
     public string ZoneId { get; set; } = "bien_kinh";
     private CombatEntity _entity = new();
     private Inventory _inventory = new();
-    public CombatEntity Entity { get => _entity; set { _entity = value; _entity.Inventory = _inventory; } }
+    public CombatEntity Entity { get => _entity; set { _entity = value; _entity.Inventory = _inventory; _entity.CoMau = _progression.CoMau; } }
     public Inventory Inventory { get => _inventory; set { _inventory = value; _entity.Inventory = value; } }
-    public ProgressionState Progression { get; set; } = new();
+    private ProgressionState _progression = new();
+    public ProgressionState Progression { get => _progression; set { _progression = value; _entity.CoMau = value.CoMau; } }
     public List<QuestProgress> Quests { get; set; } = new();
     public Vector3 TargetMovePos { get; set; }
     public bool HasMoveOrder { get; set; }
     public Queue<(double x, double z)> MoveWaypoints { get; } = new();
     public double RepathCooldown { get; set; }
+    /// <summary>Đồng hồ 1 giây của Cổ Mẫu (rFmo/iIu9).</summary>
+    public double CoMauClock { get; set; }
     public Vector2 LastPathGoal { get; set; }
     /// <summary>Thời gian liên tục gần như không tiến được (cọ vào tường); quá ngưỡng thì tìm đường lại / dừng.</summary>
     public double StuckTimer { get; set; }
@@ -461,6 +464,7 @@ public partial class CoopNetworkManager : Node
         foreach (var s in Sessions.Values)
         {
             s.Entity.Tick(delta);
+            TickCoMau(s, delta);
             if (s.RepathCooldown > 0) s.RepathCooldown = Math.Max(0, s.RepathCooldown - delta);
             if (TickPlayerDeath(s, delta))
             {
@@ -2158,6 +2162,20 @@ public partial class CoopNetworkManager : Node
         OnChatMessage?.Invoke(sender, msg);
         if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
             Rpc(MethodName.RpcChatBroadcast, sender, msg);
+    }
+
+    /// <summary>Cổ Mẫu sinh sản mỗi giây theo bộ đếm khi đã học bị động nuôi Cổ (NDCS ô 2).</summary>
+    private void TickCoMau(PlayerSession s, double delta)
+    {
+        if (CoMauRules.IntervalFor(s.Entity, Content.Skills) is not { } interval) { s.CoMauClock = 0; return; }
+        s.CoMauClock += delta;
+        if (s.CoMauClock < 1.0) return;
+        s.CoMauClock -= 1.0;
+        var say = new List<string>();
+        CoMauRules.Second(s.Progression.CoMau, interval, _rng, say);
+        if (say.Count == 0) return;
+        foreach (var line in say) SendSystemMsgToPeer(s.PeerId, line);
+        PushPlayerState(s.PeerId);
     }
 
     private void SendSystemMsgToPeer(long peerId, string msg)

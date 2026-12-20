@@ -35,11 +35,13 @@ public sealed partial class CombatWorld
             if (skill.NoKhiCost > 0 && caster.NoKhi < skill.NoKhiCost) { error = $"Cần {skill.NoKhiCost} ô Nộ Khí để thi triển kỹ năng."; return false; }
             if (skill.ItemCost is { } ic && caster.Inventory != null && caster.Inventory.CountOf(ic.ItemId) < ic.CountFor(target))
             { error = ic.Message.Length > 0 ? ic.Message : "Không đủ vật phẩm để thi triển kỹ năng."; return false; }
+            if (skill.CoCost is { } cc && caster.CoMau != null && caster.CoMau.Count(cc.Kind) < cc.CountAt(lv))
+            { error = CoMauRules.NotEnoughMessage(cc.Kind); return false; }
         }
         Register(caster);
         var spec = skill.Cast;
         if (spec?.Targeting == SkillTargeting.Unit && target == null) { error = "Cần chọn mục tiêu."; return false; }
-        if (target != null && skill.TargetRequirements.FirstOrDefault(r => !r.IsMet(target)) is { } failed)
+        if (target != null && skill.TargetRequirements.FirstOrDefault(r => !r.IsMet(target, caster)) is { } failed)
         { error = failed.Message.Length > 0 ? failed.Message : "Mục tiêu không hợp lệ."; return false; }
         // Lệnh mới thay lệnh cũ: đang gồng chiêu khác thì huỷ chiêu đó (như WC3 đổi order).
         InterruptChannel(caster);
@@ -64,6 +66,7 @@ public sealed partial class CombatWorld
             if (skill.NoKhiCost > 0) caster.AddNoKhi(-skill.NoKhiCost);
             if (skill.ItemCost is { } ic2 && caster.Inventory != null && !(ic2.ConsumeOnRelease && spec?.Gated == true))
                 caster.Inventory.TryConsume(ic2.ItemId, ic2.CountFor(target));
+            if (skill.CoCost is { } cc2 && caster.CoMau != null) caster.CoMau.Add(cc2.Kind, -cc2.CountAt(lv));
         }
         if (skill.NoKhiGain != 0) caster.AddNoKhi(skill.NoKhiGain);
         if (skill.EndsDance) EndDance(caster);

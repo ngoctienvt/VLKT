@@ -61,6 +61,7 @@ public partial class GameHud : CanvasLayer
         w.Register("character", () => new CharacterWindow(_main));
         w.Register("skills", () => new SkillsWindow(_main));
         w.Register("mattich", () => new MatTichWindow(_main));
+        w.Register("comau", () => new CoMauWindow(_main));
         w.Register("lifeskill", () => new LifeSkillWindow(_main));
         w.Register("activity", () => new ActivityTimerWindow(_main));
         w.Register("guild", () => new GuildWindow(_main));

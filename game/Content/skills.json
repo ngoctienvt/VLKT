@@ -11213,6 +11213,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coMauBreeder": {
+      "baseSeconds": 70,
+      "perLevelSeconds": -3
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -11224,7 +11228,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zwd/zFM/zFP",
-      "unmodeled": "Hệ thống nuôi dưỡng Cổ Mẫu sinh sản mỗi (70-3L)s (67..40s) tạo các loại Cổ."
+      "coMauBreeder": "jass:zwd A1==2 DIM=70-3L; rFmo/iIu9 sinh sản (Cổ Mẫu ăn ở zNJ/zF4). Chưa có mật tịch uO ô 2 (Kim Cổ Vương/Cổ Thần)."
     }
   },
   {
@@ -11284,6 +11288,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Doc",
+      "count": 1,
+      "tiers": [
+        {
+          "minLevel": 5,
+          "count": 2
+        },
+        {
+          "minLevel": 9,
+          "count": 3
+        }
+      ]
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -11311,7 +11329,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:P2ZE"
+      "vfx": "jass:P2ZE",
+      "coCost": "jass:bqtf DIZ[1] 1/2/3 theo cấp <5/5-8/>=9"
     }
   },
   {
@@ -11374,6 +11393,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Co",
+      "count": 1
+    },
     "effects": [
       {
         "kind": "Projectile",
@@ -11399,7 +11422,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl"
+      "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl",
+      "coCost": "jass:ed36 DIZ[7] 1"
     }
   },
   {
@@ -11455,6 +11479,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Huong",
+      "count": 1,
+      "tiers": [
+        {
+          "minLevel": 5,
+          "count": 2
+        },
+        {
+          "minLevel": 9,
+          "count": 3
+        }
+      ]
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -11493,7 +11531,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:EpUc"
+      "vfx": "jass:EpUc",
+      "coCost": "jass:gXj0 DIZ[2] 1/2/3"
     }
   },
   {
@@ -11656,6 +11695,26 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Thi",
+      "count": 1,
+      "tiers": [
+        {
+          "minLevel": 5,
+          "count": 2
+        },
+        {
+          "minLevel": 9,
+          "count": 3
+        }
+      ]
+    },
+    "targetRequirements": [
+      {
+        "chuyenSinhAboveCasterBlocks": 2,
+        "message": "Thi Cổ không thể thi triển lên mục tiêu cao hơn bản thân 2 cấp chuyển sinh!"
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -11687,7 +11746,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:O2wd"
+      "vfx": "jass:O2wd",
+      "coCost": "jass:rD2av DIZ[3] 1/2/3",
+      "unmodeled": "rD2av: mục tiêu cao hơn đúng 1 cấp chuyển sinh thì zoC nhận lu=.5 (chưa làm)."
     }
   },
   {
@@ -11743,6 +11804,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Yeu",
+      "count": 1,
+      "tiers": [
+        {
+          "minLevel": 5,
+          "count": 2
+        },
+        {
+          "minLevel": 9,
+          "count": 3
+        }
+      ]
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -11776,7 +11851,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:BMBL"
+      "vfx": "jass:BMBL",
+      "coCost": "jass:aWv8g DIZ[4] 1/2/3"
     }
   },
   {
@@ -11834,6 +11910,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Co",
+      "count": 5
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -11861,7 +11941,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zOj kP=NDCS_vanco2.mdl"
+      "vfx": "jass:zOj kP=NDCS_vanco2.mdl",
+      "coCost": "jass:dWwgf DIZ[7] 5"
     }
   },
   {
@@ -11917,6 +11998,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Huyen",
+      "count": 1,
+      "tiers": [
+        {
+          "minLevel": 5,
+          "count": 2
+        },
+        {
+          "minLevel": 9,
+          "count": 3
+        }
+      ]
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -11956,7 +12051,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:X4PH"
+      "vfx": "jass:X4PH",
+      "coCost": "jass:wnnvi DIZ[6] 1/2/3"
     }
   },
   {
@@ -12016,6 +12112,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Tam",
+      "count": 1,
+      "tiers": [
+        {
+          "minLevel": 5,
+          "count": 2
+        },
+        {
+          "minLevel": 9,
+          "count": 3
+        }
+      ]
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -12055,7 +12165,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:RWA7"
+      "vfx": "jass:RWA7",
+      "coCost": "jass:vRo8g DIZ[5] 1/2/3"
     }
   },
   {
@@ -12194,6 +12305,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "VoAnh",
+      "count": 30
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -12224,7 +12339,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:znc/znF/nGvz V2D=NDCS_voanhco2.mdl, VH4=NDCS_voanhco3.mdl"
+      "vfx": "jass:znc/znF/nGvz V2D=NDCS_voanhco2.mdl, VH4=NDCS_voanhco3.mdl",
+      "coCost": "jass:lmq7 DIZ[9] 30"
     }
   },
   {
@@ -12272,6 +12388,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "coCost": {
+      "kind": "Linh",
+      "count": 1
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -12327,7 +12447,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "handler": "jass:EnNq/zdJ/zdI + oJ0mi B2==13",
-      "unmodeled": "Tiêu hao 1 Linh Cổ (DIZ)"
+      "coCost": "jass:mw38y DIZ[8] 1"
     }
   },
   {

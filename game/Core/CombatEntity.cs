@@ -268,6 +268,9 @@ public sealed class CombatEntity
     /// <summary>Túi đồ của người chơi (phía host gắn vào), để chiêu tiêu hao vật phẩm như Bao Tên, Thiên Phật Châu.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public Inventory? Inventory { get; set; }
+    /// <summary>Cổ Mẫu của người chơi (host gắn từ tiến trình), để chiêu Cổ Sư trừ Cổ.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public CoMauState? CoMau { get; set; }
 
     /// <summary>Bị động có chu kỳ (vd. VDB Quân Tử Công: bật 9s trong mỗi 10s) chỉ cộng chỉ số trong phần bật.</summary>
     public bool IsPassiveCycleOn(string id, SkillDefinition sk)
