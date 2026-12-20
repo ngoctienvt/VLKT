@@ -76,7 +76,8 @@
           ],
           "sources": {
             "damage": "jass:zcu/zcW/ruq8f channel 1.5s (haste), r=250wc3 (3.91m), 10 đợt 1.0s độc sát (30+5L)*Nội công + Ot + VWL(lk); proc *1.3",
-            "unmodeled": "Cộng thêm điểm độc sát VWL(lk) từ cấp độ Linh Điêu."
+            "unmodeled": "Cộng thêm điểm độc sát VWL(lk) từ cấp độ Linh Điêu.",
+            "linhDieu": "jass:zcu (30+5L)×GetHeroInt+Ot+VWL(lk): VWL cộng qua ActiveLinhDieu trong Strike"
           },
           "dotPotentialKind": "NoiCong"
         }
@@ -124,8 +125,8 @@
           "shape": "Single",
           "statScale": 1.4,
           "statScalePerLevel": 0.6,
-          "waves": 3,
-          "waveInterval": 0.25,
+          "waves": 4,
+          "waveInterval": 0.2,
           "procs": [
             {
               "name": "Lưu Thủy Vô Tình",
@@ -136,9 +137,13 @@
             }
           ],
           "sources": {
-            "damage": "jass:xmn7 3 đòn z8y(1.4+0.6L) (L1=200%); đòn cuối proc *2.0",
-            "unmodeled": "Ngũ hành sát thương thay đổi theo loại Linh Điêu đang triệu hồi (VWH)."
-          }
+            "damage": "jass:zd0/xmn7 De4=4 đòn, mỗi .2s (đòn đầu sau .2s), z8y(1.4+.6L) (z8y cộng VWL Linh Điêu); phụ hiệu Lưu Thủy Vô Tình ×2 chỉ tung ở đòn cuối (De4==1)",
+            "element": "jass:Det=VWH(lk) theo ngũ hành Linh Điêu",
+            "unmodeled": "Mật tịch W9/qd (độc), uO/qo ô 3; VWz ×(1.1+.02L14) với B043 đang xấp xỉ bằng TakeExtraNoiPct."
+          },
+          "delay": 0.2,
+          "procFinalWaveOnly": true,
+          "elementFromLinhDieu": true
         }
       ],
       "cast": {
@@ -157,7 +162,7 @@
       "passiveMods": [],
       "sources": {
         "passiveMods": "jass:W3bi",
-        "unmodeled": "Hệ số và ngũ hành theo Linh Điêu đang triệu hồi (VWz/VWH, Tử Kim Điêu ×1.5) và mật tịch W9/qd (hồi 2%) chưa port.",
+        "unmodeled": "Mật tịch W9/qd (hồi 2%) chưa port.",
         "basicAttackProc": "jass:eDua/cE69v EVENT_PLAYER_UNIT_ATTACKED khi anh hùng có IjSP bị đánh: GetRandomReal(0,100)<=8+2L phản kích kẻ đánh"
       },
       "basicAttackProc": {
@@ -173,8 +178,11 @@
           "statScale": 3.5,
           "statScalePerLevel": 1.5,
           "sources": {
-            "damage": "jass:lQ56o FE=z8y(3.5+1.5L), VrK(lA, kẻ đánh, WV=true, FE×VWz, VWH)"
-          }
+            "damage": "jass:lQ56o FE=z8y(3.5+1.5L), VrK(lA, kẻ đánh, WV, FE×VWz, VWH); Smd==fa (Tử Kim Điêu) ×1.5"
+          },
+          "elementFromLinhDieu": true,
+          "linhDieuBonusElement": "Kim",
+          "linhDieuBonusMult": 1.5
         }
       ]
     },
@@ -324,9 +332,31 @@
             }
           ],
           "sources": {
-            "damage": "jass:zOb r=250wc3 (3.91m), z8y(7+3L) (L1=1000%); proc giảm 30% chính xác & né tránh 10s",
-            "unmodeled": "Kèm độc sát 10s (35+5L)*Nội công + Ot + VWL(lk) (zO0). Thanh Mộc Điêu tăng 30% sát thương và độc sát."
-          }
+            "damage": "jass:zOb r=250wc3 (3.91m), z8y(7+3L) (L1=1000%), ngũ hành VWH, Thanh Mộc Điêu ×1.3 cả sát thương lẫn độc; proc giảm 30% chính xác & né tránh 10s",
+            "unmodeled": "Mật tịch W9/qd, uO/qo ô 7; hệ số Xg (+30%) chưa port."
+          },
+          "elementFromLinhDieu": true,
+          "linhDieuBonusElement": "Moc",
+          "linhDieuBonusMult": 1.3,
+          "onHit": [
+            {
+              "kind": "Damage",
+              "damageKind": "Poison",
+              "shape": "Single",
+              "statScale": 35,
+              "statScalePerLevel": 5,
+              "dotPotentialKind": "NoiCong",
+              "waves": 10,
+              "waveInterval": 1,
+              "delay": 1,
+              "ignoreDodge": true,
+              "linhDieuBonusElement": "Moc",
+              "linhDieuBonusMult": 1.3,
+              "sources": {
+                "damage": "jass:zOb uP=(35+5L)×GetHeroInt+Ot+VWL, ×mH (1.3 nếu Thanh Mộc Điêu); zO0 10 nhịp, mỗi 32×flaj=1s VrK(…, ur)"
+              }
+            }
+          ]
         }
       ],
       "cast": {
@@ -463,10 +493,13 @@
             }
           ],
           "sources": {
-            "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5",
-            "unmodeled": "Thiểm Điện Điêu tăng thêm 30% sát thương."
+            "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5; DXr=VWH, Thiểm Điện Điêu (ft) ×1.3",
+            "unmodeled": "Mật tịch W9/qd, uO/qo ô 10."
           },
-          "firstTargetDamageMult": 1.5
+          "firstTargetDamageMult": 1.5,
+          "elementFromLinhDieu": true,
+          "linhDieuBonusElement": "Tho",
+          "linhDieuBonusMult": 1.3
         }
       ],
       "cast": {
@@ -524,9 +557,12 @@
             }
           ],
           "sources": {
-            "damage": "jass:zFD/zF6/hR1f5 channel 0.6s (haste), 6 đợt 0.1667s, r=210wc3 (3.28m), z8y(2.8+1.2L) (L1=400%); proc *2.0",
-            "unmodeled": "Hỏa Diễm Điêu tăng thêm 30% sát thương."
-          }
+            "damage": "jass:zFD/zF6/hR1f5 channel 0.6s (haste), 6 đợt 0.1667s, r=210wc3 (3.28m), z8y(2.8+1.2L) (L1=400%); proc *2.0; Qk=VWH, Hỏa Diễm Điêu (f4) ×1.3",
+            "unmodeled": "Mật tịch W9/qd (bán kính), uO/qo ô 11."
+          },
+          "elementFromLinhDieu": true,
+          "linhDieuBonusElement": "Hoa",
+          "linhDieuBonusMult": 1.3
         }
       ],
       "cast": {
@@ -546,13 +582,15 @@
       ],
       "passiveMods": [],
       "sources": {
-        "periodicSelfHeal": "jass:zwf A1==12 VWB → aPwyf/uQwhi: mỗi .5s DIE−1, về 0 thì đặt lại 22−L và z8w(.03) (tức mỗi (22−L)×0,5 giây hồi 3%)",
-        "unmodeled": "Huyền Sương Điêu (QY==3) hồi 5% và mật tịch uO/qo chưa port."
+        "periodicSelfHeal": "jass:zwf A1==12 VWB → aPwyf/uQwhi: mỗi .5s DIE−1, về 0 thì đặt lại 22−L và z8w(.03) (tức mỗi (22−L)×0,5 giây hồi 3%); QY==3 (Huyền Sương Điêu) hồi 5%",
+        "unmodeled": "Mật tịch uO/qo ô 12 chưa port."
       },
       "periodicSelfHeal": {
         "intervalBase": 11,
         "intervalPerLevel": -0.5,
-        "healPctMaxHp": 0.03
+        "healPctMaxHp": 0.03,
+        "linhDieuElement": "Thuy",
+        "linhDieuHealPctMaxHp": 0.05
       }
     },
     "13": {

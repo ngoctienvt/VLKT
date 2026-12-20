@@ -203,11 +203,16 @@ public sealed partial class CombatWorld
         double scale = eff.ScaleAt(p.Level);
         double flat = eff.FlatBase + eff.FlatPerLevel * (p.Level - 1);
         // SyU6/P2ZE/zcu: độc sát mỗi nhịp = (hệ số) × Nội công (GetHeroInt) + Độc sát; DamageCalculator cộng Độc sát.
+        // VWL: Linh Điêu cộng công kích nội công (z8y) và độc sát (zcu/zO0) cho chiêu Thúy Yên Linh Nữ.
+        var linhDieu = p.EffectIndex == -1 ? null : p.Caster.ActiveLinhDieu;
+        double linhDieuBonus = linhDieu != null ? LinhDieuRules.Bonus(linhDieu) : 0;
         if (eff.DamageKind == DamageKind.Poison && eff.DotPotentialKind == "NoiCong")
         {
-            flat += scale * (p.Caster.Potentials.NoiCong + (p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0));
+            flat += scale * (p.Caster.Potentials.NoiCong + (p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0)) + linhDieuBonus;
             scale = 0;
         }
+        else if (eff.DamageKind == DamageKind.Internal && !eff.ScaleOnBaseAttack && linhDieuBonus > 0)
+            flat += scale * linhDieuBonus;
         if (eff.BonusInternalScale > 0)
             flat += scale * eff.BonusInternalScale * p.Caster.GetEffectiveStats().NoiKich;
         if (eff.ScaleOnBaseAttack)
@@ -233,6 +238,8 @@ public sealed partial class CombatWorld
         }
         double tagMult = p.EffectIndex == -1 ? 1 : p.Caster.GetTagDamageMultiplier(p.Skill.Tags);
         double mult = tagMult * p.DamageMult;
+        if (eff.LinhDieuBonusElement is { } ldEl && linhDieu?.ElementType == ldEl) mult *= eff.LinhDieuBonusMult;
+        ElementType? strikeElement = eff.ElementFromLinhDieu ? (linhDieu?.ElementType ?? ElementType.VoHe) : eff.Element;
         if (eff.AllPotentialBonusDivisor > 0)
         {
             int basePot = p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
@@ -271,7 +278,7 @@ public sealed partial class CombatWorld
                 var atk = p.Caster.GetEffectiveStats();
                 // Coating already captured Ot at application; OO and oQ remain live per tick.
                 if (p.EffectIndex == -1) { atk = atk.Clone(); atk.DocSat = 0; }
-                if (eff.Element is { } el && atk.Element != el) { atk = atk.Clone(); atk.Element = el; }
+                if (strikeElement is { } el && atk.Element != el) { atk = atk.Clone(); atk.Element = el; }
                 var def = v.GetEffectiveStats();
                 if (eff.IgnoreDefensePct > 0)
                 {

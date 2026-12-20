@@ -316,6 +316,9 @@ public sealed class PeriodicSelfHealDef
     public double IntervalBase { get; set; }
     public double IntervalPerLevel { get; set; }
     public double HealPctMaxHp { get; set; }
+    /// <summary>Khi Linh Điêu của người thi triển mang ngũ hành này thì hồi LinhDieuHealPctMaxHp thay cho HealPctMaxHp (uQwhi: Thủy 5%).</summary>
+    public ElementType? LinhDieuElement { get; set; }
+    public double LinhDieuHealPctMaxHp { get; set; }
     public double IntervalAt(int level) => IntervalBase + IntervalPerLevel * level;
 }
 

@@ -25,6 +25,7 @@ public partial class InventoryWindow : GameWindow
     private Label _silver = null!, _gold = null!, _count = null!;
     private ItemSlot[] _slots = null!;
     private Button _coMauBtn = null!;
+    private Button _linhDieuBtn = null!;
     private BagFilter _filter = BagFilter.All;
     private readonly Dictionary<BagFilter, Button> _filterButtons = new();
 
@@ -111,6 +112,10 @@ public partial class InventoryWindow : GameWindow
         TooltipService.Attach(_coMauBtn, "Xem Cổ Mẫu và cho Cổ Mẫu ăn (Ngũ Độc Cổ Sư).");
         _coMauBtn.Visible = false;
         tools.AddChild(_coMauBtn);
+        _linhDieuBtn = ScreenKit.Small("Linh Điêu", () => _main.Ui.Windows.Open("linhdieu"), 102);
+        TooltipService.Attach(_linhDieuBtn, "Xem Linh Điêu và cho Linh Điêu dùng Mật Quả (Thúy Yên Linh Nữ).");
+        _linhDieuBtn.Visible = false;
+        tools.AddChild(_linhDieuBtn);
         v.AddChild(tools);
         UpdateFilterButtons();
     }
@@ -144,6 +149,7 @@ public partial class InventoryWindow : GameWindow
         if (s == null || _slots == null) return;
         var inv = s.Inventory;
         _coMauBtn.Visible = CoMauRules.HasCoMau(s.Entity, _main.Content.Skills);
+        _linhDieuBtn.Visible = LinhDieuRules.HasLinhDieu(s.Entity, _main.Content.Skills);
         _silver.Text = $"Bạc {UiTextFormatter.Number(inv.Silver)}";
         _gold.Text = $"Vàng {UiTextFormatter.Number(inv.Gold)}";
         _count.Text = $"{inv.Bag.Count}/{inv.MaxBagSlots} ô";

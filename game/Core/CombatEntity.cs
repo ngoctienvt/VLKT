@@ -275,6 +275,23 @@ public sealed class CombatEntity
     /// <summary>Cổ Mẫu của người chơi (host gắn từ tiến trình), để chiêu Cổ Sư trừ Cổ.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public CoMauState? CoMau { get; set; }
+    /// <summary>Linh Điêu của người chơi (host gắn từ tiến trình). Chỉ có hiệu lực ở nhánh có Linh Điêu (xem ActiveLinhDieu).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public LinhDieuState? LinhDieu { get; set; }
+    private string? _linhDieuKey;
+    private bool _linhDieuBranch;
+    /// <summary>Linh Điêu đang có hiệu lực: đã gắn và nhánh hiện tại có Linh Điêu (JASS GetUnitAbilityLevel(HZyi) &gt; 0).</summary>
+    public LinhDieuState? ActiveLinhDieu
+    {
+        get
+        {
+            if (LinhDieu == null) return null;
+            if (SkillCatalog == null) return LinhDieu;
+            string key = SectId + "|" + Branch;
+            if (key != _linhDieuKey) { _linhDieuKey = key; _linhDieuBranch = LinhDieuRules.HasLinhDieu(this, SkillCatalog); }
+            return _linhDieuBranch ? LinhDieu : null;
+        }
+    }
 
     /// <summary>Bị động có chu kỳ (vd. VDB Quân Tử Công: bật 9s trong mỗi 10s) chỉ cộng chỉ số trong phần bật.</summary>
     public bool IsPassiveCycleOn(string id, SkillDefinition sk)
@@ -366,7 +383,8 @@ public sealed class CombatEntity
                 if (IsAlive)
                 {
                     double max = GetEffectiveStats().MaxHp;
-                    CurrentHp = Math.Min(max, CurrentHp + ph.HealPctMaxHp * max);
+                    double pct = ph.LinhDieuElement is { } le && ActiveLinhDieu?.ElementType == le ? ph.LinhDieuHealPctMaxHp : ph.HealPctMaxHp;
+                    CurrentHp = Math.Min(max, CurrentHp + pct * max);
                 }
             }
             PeriodicHealTimers[id] = t;

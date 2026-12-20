@@ -200,11 +200,13 @@ public sealed partial class CombatWorld
         }
         if (eff.CaoCap is { } ccDmg && caster.MatTichCaoCapLevel > 0 && ccDmg.DamageMultBase > 0)
             dmgMult *= ccDmg.DamageMultBase + ccDmg.DamageMultPerRl * caster.MatTichCaoCapLevel;
+        double procMult = 1.0;
         if (!eff.ProcPerWave)
         {
             foreach (var proc in RollProcs(caster, eff, lv, res))
             {
                 dmgMult *= proc.DamageMultFor(caster);
+                procMult *= proc.DamageMultFor(caster);
                 stun += proc.StunSeconds;
                 extraWaves += proc.ExtraWaves;
                 extraBuffDur += proc.ExtraDuration;
@@ -338,7 +340,7 @@ public sealed partial class CombatWorld
                 DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + eff.Delay + w * eff.WaveInterval, Caster = caster, Skill = skill,
                 OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
                 CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
-                Target = target, DamageMult = w == 1 ? dmgMult * secondScale : dmgMult, ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,
+                Target = target, DamageMult = (w == 1 ? dmgMult * secondScale : dmgMult) / (eff.ProcFinalWaveOnly && w < waves - 1 ? procMult : 1.0), ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,
                 KnockbackGuaranteed = kbGuaranteed, ZoneGroup = eff.ZoneGroup, ZoneInstanceId = zoneId
             };
             if (eff.UsePreviousFacing)

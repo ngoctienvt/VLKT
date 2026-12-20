@@ -34,10 +34,10 @@ public sealed class PlayerSession
     public string ZoneId { get; set; } = "bien_kinh";
     private CombatEntity _entity = new();
     private Inventory _inventory = new();
-    public CombatEntity Entity { get => _entity; set { _entity = value; _entity.Inventory = _inventory; _entity.CoMau = _progression.CoMau; } }
+    public CombatEntity Entity { get => _entity; set { _entity = value; _entity.Inventory = _inventory; _entity.CoMau = _progression.CoMau; _entity.LinhDieu = _progression.LinhDieu; } }
     public Inventory Inventory { get => _inventory; set { _inventory = value; _entity.Inventory = value; } }
     private ProgressionState _progression = new();
-    public ProgressionState Progression { get => _progression; set { _progression = value; _entity.CoMau = value.CoMau; } }
+    public ProgressionState Progression { get => _progression; set { _progression = value; _entity.CoMau = value.CoMau; _entity.LinhDieu = value.LinhDieu; } }
     public List<QuestProgress> Quests { get; set; } = new();
     public Vector3 TargetMovePos { get; set; }
     public bool HasMoveOrder { get; set; }
@@ -45,6 +45,8 @@ public sealed class PlayerSession
     public double RepathCooldown { get; set; }
     /// <summary>Đồng hồ 1 giây của Cổ Mẫu (rFmo/iIu9).</summary>
     public double CoMauClock { get; set; }
+    /// <summary>Đồng hồ 1 giây của Linh Điêu (mquh).</summary>
+    public double LinhDieuClock { get; set; }
     public Vector2 LastPathGoal { get; set; }
     /// <summary>Thời gian liên tục gần như không tiến được (cọ vào tường); quá ngưỡng thì tìm đường lại / dừng.</summary>
     public double StuckTimer { get; set; }
@@ -469,6 +471,7 @@ public partial class CoopNetworkManager : Node
         {
             s.Entity.Tick(delta);
             TickCoMau(s, delta);
+            TickLinhDieu(s, delta);
             if (s.RepathCooldown > 0) s.RepathCooldown = Math.Max(0, s.RepathCooldown - delta);
             if (TickPlayerDeath(s, delta))
             {
@@ -811,6 +814,7 @@ public partial class CoopNetworkManager : Node
                 }
             }
             AppendPetSnapshot(parts, session.ZoneId);
+            AppendLinhDieuSnapshot(parts, session.ZoneId);
             if (session.ZoneId == ActiveDungeonZoneId && _dgEscortEntity != null && _dgEscortEntity.IsAlive)
             {
                 parts.Add(FormattableString.Invariant($"C|{_dgEscortEntity.Id}|{_dgEscortEntity.Name}|{_dgEscortEntity.Level}|{_dgEscortEntity.X:F2}|{_dgEscortEntity.Z:F2}|{_dgEscortEntity.CurrentHp:F0}|{_dgEscortEntity.GetEffectiveStats().MaxHp:F0}|{_dgEscortEntity.FacingDeg:F0}|{_dgEscortEntity.AnimState}|{_dgEscortEntity.ActionSeq}|{_dgEscortEntity.UnitTypeId}"));
@@ -1539,6 +1543,7 @@ public partial class CoopNetworkManager : Node
         var inst = s.Inventory.Bag.FirstOrDefault(i => i.InstanceId == instanceId);
         if (inst == null || !Content.Items.TryGetValue(inst.ItemId, out var def)) return "Không tìm thấy vật phẩm.";
         if (TryUseThiPhu(s, def) is { } thiPhu) return thiPhu;
+        if (TryUseLinhDieuItem(s, def) is { } linhDieu) return linhDieu;
 
         if (def.Potion is { } potion)
             return s.Entity.Potions.Use(s.Entity, s.Inventory, inst, potion);

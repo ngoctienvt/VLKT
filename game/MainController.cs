@@ -1030,6 +1030,11 @@ public partial class MainController : Node3D
                 glbRel = petMeta.Glb;
             else if (CuongThiData.ByUnit(unitTypeId) is { } petType)
                 glbRel = petType.Glb;
+            else if (LinhDieuRules.GlbFor(unitTypeId) is { } linhDieuGlb)
+            {
+                glbRel = linhDieuGlb;
+                modelScale = (float)LinhDieuRules.ModelScale;
+            }
             else
                 glbRel = "war3mapImported/pet_linhnhi.glb";
         }
