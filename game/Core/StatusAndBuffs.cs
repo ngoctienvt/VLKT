@@ -117,6 +117,8 @@ public sealed class BuffDefinition
     /// <summary>Mỗi nhịp: rút DrainPetPct × máu tối đa của thú cưng loại DrainPetKind sang người mang (zlj/mhwjl Âm Tà Hấp Hồn Khí), chỉ khi % máu thú &gt; DrainPetPct.</summary>
     public double DrainPetPct { get; set; }
     public string DrainPetKind { get; set; } = "";
+    /// <summary>mhwjl uO ô 8: mỗi nhịp người mang còn hồi DrainPetPct × nội lực tối đa của chính mình.</summary>
+    public bool DrainPetRestoresMp { get; set; }
     /// <summary>Mỗi nhịp: độc sát AuraPoisonFlat lên tối đa AuraMaxTargets kẻ địch trong AuraRadius quanh người mang, tính cho người thi triển (zme/gt8ib Tà Độc Công).</summary>
     public double AuraPoisonFlat { get; set; }
     public double AuraRadius { get; set; }
@@ -179,7 +181,7 @@ public sealed class BuffDefinition
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
         ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
-        DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
+        DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
         VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods), SkipWhenZero = SkipWhenZero, NoRefresh = NoRefresh,

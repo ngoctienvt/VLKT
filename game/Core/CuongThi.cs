@@ -59,6 +59,10 @@ public sealed class RaiseCorpseDef
     public double StatBase { get; set; } = 0.9;
     public double StatPerLevel { get; set; } = 0.1;
     public string PetKind { get; set; } = "cuong_thi";
+    /// <summary>Mật tịch (zmB): máu ×(1+qd ô 2), công kích gốc ×(1+qo ô 2), phòng ngoại/nội ×(1+qd ô 6).</summary>
+    public double HpMult { get; set; } = 1;
+    public double DamageMult { get; set; } = 1;
+    public double DefenseMult { get; set; } = 1;
 }
 
 /// <summary>Thi Bộc Thuật (tl467): thú của mình có máu ≤ MaxHpPct% thì nổ tại chỗ, gây (ScaleBase + ScalePerLevel × L) × công kích gốc
@@ -92,6 +96,15 @@ public sealed class SummonPetDef
     public bool ControlImmune { get; set; }
     /// <summary>Chủ chết thì thú biến mất ngay (ihs3 của Địa Ngục Thi Vương: VjQ(V2J)).</summary>
     public bool DiesWithOwner { get; set; }
+    /// <summary>Mật tịch: máu ×HpMult (zBS qd ô 10), sát thương đòn ×AttackMult (zcg qd ô 10, tB0c qo ô 13).
+    /// tB0c W9 ô 13 tính bán kính To nhưng GroupEnumUnitsInRange vẫn dùng 150 nên không có tác dụng.</summary>
+    public double HpMult { get; set; } = 1;
+    public double AttackMult { get; set; } = 1;
+    /// <summary>zcg/qG7sb uO ô 10: đợt đầu của một đòn gây độc (AttackPoisonScale × Nội công + Độc sát) mỗi 1s trong AttackPoisonTicks giây
+    /// lên mọi kẻ trúng, rồi chờ AttackPoisonCooldown giây.</summary>
+    public double AttackPoisonScale { get; set; }
+    public int AttackPoisonTicks { get; set; } = 5;
+    public double AttackPoisonCooldown { get; set; } = 5;
 }
 
 /// <summary>Phong Ma Tà Chú (qCemb/z1d): phong ấn xác trong bán kính thành Thi Phù.</summary>
@@ -131,16 +144,17 @@ public static class CuongThiRules
         return Math.Floor(factor * e.GetEffectiveStats().ThanPhapTotal);
     }
 
-    /// <summary>Dựng thực thể Cương Thi theo zmB (chưa có mật tịch qo/qd ô 2, ô 6).</summary>
-    public static CombatEntity Build(CuongThiType t, CombatEntity owner, int level, string id)
+    /// <summary>Dựng thực thể Cương Thi theo zmB (mật tịch qua def.HpMult/DamageMult/DefenseMult).</summary>
+    public static CombatEntity Build(CuongThiType t, CombatEntity owner, int level, string id, RaiseCorpseDef? def = null)
     {
         double k = 0.9 + 0.1 * level;
+        def ??= new RaiseCorpseDef();
         var stats = new CombatStats
         {
-            MaxHp = Math.Floor(t.HpUnits * HpUnit * k),
-            NgoaiCong = Math.Floor(t.Damage * k),
-            NgoaiPhong = t.NgoaiPhong * k,
-            NoiPhong = t.NoiPhong * k,
+            MaxHp = Math.Floor(t.HpUnits * HpUnit * k * def.HpMult),
+            NgoaiCong = Math.Floor(t.Damage * k * def.DamageMult),
+            NgoaiPhong = t.NgoaiPhong * k * def.DefenseMult,
+            NoiPhong = t.NoiPhong * k * def.DefenseMult,
             BaseAttackCooldown = t.AttackCooldown,
             TocChay = t.MoveSpeed,
         };

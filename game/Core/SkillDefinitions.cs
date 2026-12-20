@@ -657,6 +657,11 @@ public sealed partial class SkillEffectDef
     public double SourcePetHealPctOfFlat { get; set; }
     /// <summary>Chỉ số của buff lên thú = floor(ValueFor(L, chỉ số người thi triển) × chỉ số Stat của thú), vd. zBe Thôi Thi (.13+.02L+1%/65 Thân pháp) × công kích gốc.</summary>
     public List<PassiveModDef> PetBuffPctMods { get; set; } = new();
+    /// <summary>zO6 (W9 Thôi Thi ô 9): thú nhận buff hồi ngay tỉ lệ này của máu tối đa của nó.</summary>
+    public double PetHealPctMaxHpOnApply { get; set; }
+    /// <summary>zB5 (uO Thi Liệt ô 12): buff lên thú cộng R2I(tỉ lệ × ngoại công của chủ) vào công kích gốc của thú, trừ các loại thú trong danh sách loại trừ.</summary>
+    public double PetBuffOwnerAttackPct { get; set; }
+    public List<string> PetBuffOwnerAttackExcludeUnits { get; set; } = new();
     /// <summary>Thi Bộc Thuật (tl467): chỉ định thú của mình còn ít máu thì nổ, rồi nhân sát thương các effect khác.</summary>
     public PetDetonateDef? PetDetonate { get; set; }
     /// <summary>Buff.DrainPetPct = Base + PerLevel × L.</summary>

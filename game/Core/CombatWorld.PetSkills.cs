@@ -47,8 +47,11 @@ public sealed partial class CombatWorld
     /// <summary>Chỉ số buff lên thú tính theo chỉ số của chính con thú (zBe: R2I(V6E × công kích gốc)).</summary>
     private static BuffDefinition WithPetPctMods(CombatEntity caster, CombatEntity pet, SkillEffectDef eff, int lv, BuffDefinition def)
     {
-        if (eff.PetBuffPctMods.Count == 0) return def;
+        bool ownerAtk = eff.PetBuffOwnerAttackPct > 0 && !eff.PetBuffOwnerAttackExcludeUnits.Contains(pet.UnitTypeId);
+        if (eff.PetBuffPctMods.Count == 0 && !ownerAtk) return def;
         var c = CloneBuff(def);
+        if (ownerAtk)
+            c.Modifiers.Add(new StatModifier(def.Id + ":owner", StatKey.NgoaiCong, Math.Floor(eff.PetBuffOwnerAttackPct * caster.GetEffectiveStats().NgoaiCong)));
         var cs = caster.GetEffectiveStats();
         var ps = pet.GetEffectiveStats();
         foreach (var m in eff.PetBuffPctMods)
@@ -76,6 +79,11 @@ public sealed partial class CombatWorld
                 if (d.TickSourceHealPctMaxHp > 0) src.CurrentHp = Math.Min(ss.MaxHp, src.CurrentHp + d.TickSourceHealPctMaxHp * ss.MaxHp);
             }
             return;
+        }
+        if (d.DrainPetPct > 0 && d.DrainPetRestoresMp)
+        {
+            var bs = bearer.GetEffectiveStats();
+            bearer.CurrentMp = Math.Min(bs.MaxMp, bearer.CurrentMp + d.DrainPetPct * bs.MaxMp);
         }
         if (d.DrainPetPct > 0 && PetOf(bearer, d.DrainPetKind) is { } pet)
         {
@@ -126,12 +134,14 @@ public sealed partial class CombatWorld
         if (eff.SummonPet is not { } def || CuongThiData.ByUnit(def.UnitId) is not { } type) return;
         if (def.Unique && PetOf(caster, def.PetKind) != null) { Notify(caster, "Cương thi đang được triệu hồi!"); return; }
         double fr = caster.FacingDeg * Math.PI / 180.0, d = def.ForwardWc3 / 64.0;
-        double hp = def.HpFlat + def.HpPerLevel * lv, armor = def.DefBase + def.DefPerLevel * lv;
+        double hp = Math.Floor((def.HpFlat + def.HpPerLevel * lv) * def.HpMult), armor = def.DefBase + def.DefPerLevel * lv;
         var pet = new CombatEntity
         {
             Id = NewSpawnId("pet"), Name = type.Name, UnitTypeId = type.UnitId, Team = caster.Team, OwnerId = caster.Id, IsSummon = true,
             PetKind = def.PetKind, LifetimeRemaining = def.Lifetime > 0 ? def.Lifetime : double.PositiveInfinity, Level = caster.Level,
             CollisionRadius = type.CollisionRadius, Invulnerable = def.Invulnerable, DiesWithOwner = def.DiesWithOwner,
+            PetAttackMult = def.AttackMult,
+            PetAttackPoisonScale = def.AttackPoisonScale, PetAttackPoisonTicks = def.AttackPoisonTicks, PetAttackPoisonCooldown = def.AttackPoisonCooldown,
             X = caster.X + Math.Cos(fr) * d, Z = caster.Z - Math.Sin(fr) * d, FacingDeg = caster.FacingDeg,
             BaseStats = new CombatStats
             {

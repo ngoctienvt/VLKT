@@ -18,9 +18,32 @@ public sealed partial class CombatWorld
         double dx = victim.X - pet.X, dz = victim.Z - pet.Z, len = Math.Max(1e-6, double.Hypot(dx, dz));
         dx /= len; dz /= len;
         int castId = _nextCastId++;
-        foreach (var v in volleys)
+        // qG7sb uO ô 10: đợt đầu của đòn gây độc lên mọi kẻ trúng, rồi khóa AttackPoisonCooldown giây (zci).
+        SkillEffectDef? poisonOnHit = null;
+        if (pet.PetAttackPoisonScale > 0 && Time >= pet.PetAttackPoisonReadyAt)
         {
+            pet.PetAttackPoisonReadyAt = Time + pet.PetAttackPoisonCooldown;
+            int bp = owner.IsPlayer ? JassCombatCurves.StartingPotential : 0;
+            poisonOnHit = new SkillEffectDef
+            {
+                Kind = SkillEffectKind.Damage, Shape = SkillShape.Single, TargetTeam = TargetTeam.Enemy, StatScale = 0, FlatBase = 0, IgnoreDodge = true,
+                Buff = new BuffDefinition
+                {
+                    Id = "dot_pet_attack_" + pet.UnitTypeId, Name = "Trúng độc", IsDebuff = true, Duration = pet.PetAttackPoisonTicks, TickInterval = 1,
+                    TickDamageKind = DamageKind.Poison, IndependentInstances = true,
+                    TickDamage = pet.PetAttackPoisonScale * (owner.Potentials.NoiCong + bp) + owner.GetEffectiveStats().DocSat,
+                },
+            };
+        }
+        for (int vi = 0; vi < volleys.Length; vi++)
+        {
+            var v = volleys[vi];
             var eff = BuildPetVolley(v, pet, owner, baseDmg, thiLiet);
+            if (vi == 0 && poisonOnHit != null)
+            {
+                eff.OnHitOnDodge = true;
+                eff.OnHit.Add(poisonOnHit);
+            }
             var angles = v.MissileAngles.Count > 0 ? v.MissileAngles : new List<double> { 0 };
             for (int w = 0; w < Math.Max(1, v.Waves); w++)
                 foreach (var a in angles)
@@ -62,6 +85,8 @@ public sealed partial class CombatWorld
         else if (v.UsesOwnerInternal) { eff.StatScale = CuongThiAttacks.OanHonScale(pet, owner) * thiLiet; eff.FlatBase = 0; }
         else { eff.StatScale = 0; eff.FlatBase = baseDmg * v.Scale * thiLiet; }
         eff.SourcePetHealPctOfFlat = v.PetHealPctOfHit;
+        eff.FlatBase *= pet.PetAttackMult;
+        eff.StatScale *= pet.PetAttackMult;
         if (v.MissileAngles.Count > 0)
         {
             eff.Shape = SkillShape.Line; eff.Length = (50 + 900) / 64.0; eff.LineWidth = 200 / 64.0;

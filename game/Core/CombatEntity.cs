@@ -99,6 +99,12 @@ public sealed class CombatEntity
     public bool Invulnerable { get; set; }
     /// <summary>Thú triệu hồi biến mất khi chủ chết (SummonPetDef.DiesWithOwner).</summary>
     public bool DiesWithOwner { get; set; }
+    /// <summary>Mật tịch của chủ lúc triệu hồi (SummonPetDef): hệ số sát thương đòn, độc theo đòn và thời điểm độc sẵn sàng lại.</summary>
+    public double PetAttackMult { get; set; } = 1;
+    public double PetAttackPoisonScale { get; set; }
+    public int PetAttackPoisonTicks { get; set; }
+    public double PetAttackPoisonCooldown { get; set; }
+    public double PetAttackPoisonReadyAt { get; set; }
     /// <summary>Xác đã bị Phong Ma Tà Chú phong ấn (RemoveUnit): không phong ấn lại cho tới khi hồi sinh.</summary>
     public bool CorpseSealed { get; set; }
     /// <summary>Khung bất tử khi né bằng Khinh Công (giây còn lại): đòn của quái/boss không trúng trong lúc đang nhảy.</summary>

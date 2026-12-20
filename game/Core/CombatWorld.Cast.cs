@@ -481,6 +481,11 @@ public sealed partial class CombatWorld
                 if (eff.Procs.Count > 0) pd = WithBuffProcs(caster, eff, lvB, pd);
                 pd = WithPetPctMods(caster, pet, eff, lvB, pd);
                 pet.Buffs.Replace(pd, caster.Id);
+                if (eff.PetHealPctMaxHpOnApply > 0)
+                {
+                    double mx = pet.GetEffectiveStats().MaxHp;
+                    pet.CurrentHp = Math.Min(mx, pet.CurrentHp + eff.PetHealPctMaxHpOnApply * mx);
+                }
                 RaiseBuffGiven(pet, pd, res);
             }
             return;
@@ -705,7 +710,7 @@ public sealed partial class CombatWorld
     {
         if (def.VictimStatPctMods.Count == 0) return def;
         if (def.VictimStatPctMods.TrueForAll(m => m.Pct == 0))
-            return def.Modifiers.Count == 0 && def.Control == ControlStatus.None && def.TickDamage == 0 ? null : def;
+            return def.Modifiers.Count == 0 && def.Control == ControlStatus.None && def.TickDamage == 0 && def.TickInterval <= 0 ? null : def;
         var vs = victim.GetEffectiveStats();
         var c = def.CloneDefinition();
         foreach (var m in c.VictimStatPctMods)

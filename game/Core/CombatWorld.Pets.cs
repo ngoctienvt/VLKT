@@ -45,7 +45,7 @@ public sealed partial class CombatWorld
         if (corpse == null || CuongThiData.ByUnit(corpse.UnitId) is not { } type) return;
         if (PetOf(caster, def.PetKind) != null) { Notify(caster, "Cương thi đang được triệu hồi!"); return; }
         if (CuongThiRules.TaLinh(caster) < type.TaLinhRequired) return;
-        var pet = CuongThiRules.Build(type, caster, lv, NewSpawnId("pet"));
+        var pet = CuongThiRules.Build(type, caster, lv, NewSpawnId("pet"), def);
         pet.X = corpse.X; pet.Z = corpse.Z;
         Corpses.Remove(corpse);
         Register(pet);
