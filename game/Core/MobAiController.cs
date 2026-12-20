@@ -239,7 +239,8 @@ public sealed class MobAiController
             blockRoll: tst.BlockChancePct > 0 ? rng.NextDouble() : 1.0);
         if (!res.IsDodged && !target.Invulnerable)
         {
-            target.CurrentHp = Math.Max(0, target.CurrentHp - Math.Max(0, ManaShieldRules.Apply(target, res.FinalDamage)));
+            double dealt = DamageNegateRules.Apply(target, res.FinalDamage, rng);
+            target.CurrentHp = Math.Max(0, target.CurrentHp - Math.Max(0, ManaShieldRules.Apply(target, dealt)));
             target.LastAttackerName = mob.Name;
         }
         if (!target.IsAlive) BossRageRules.OnKilledHero(mob);

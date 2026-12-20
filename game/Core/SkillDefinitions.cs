@@ -248,7 +248,17 @@ public sealed class TagDamageBonusDef
 public sealed class ReactiveBuffDef
 {
     public bool OnAttacked { get; set; }
+    /// <summary>Bật khi anh hùng nhận sát thương (bộ xử lý sát thương của map gốc), trước khi trừ máu.</summary>
+    public bool OnDamaged { get; set; }
     public List<string> OnCastSkillIds { get; set; } = new();
+    /// <summary>Chỉ bật khi sinh lực hiện tại ≤ HpPctAtMost% sinh lực tối đa (0 = không điều kiện).</summary>
+    public double HpPctAtMost { get; set; }
+    /// <summary>Thời gian chờ sau khi bật: CooldownBase + CooldownPerLevel × cấp (giây), ghi vào SkillCooldowns của kỹ năng.</summary>
+    public double CooldownBase { get; set; }
+    public double CooldownPerLevel { get; set; }
+    /// <summary>Thời lượng buff theo cấp: DurationBase + DurationPerLevel × cấp (giây); cả hai bằng 0 thì giữ Buff.Duration.</summary>
+    public double DurationBase { get; set; }
+    public double DurationPerLevel { get; set; }
     public BuffDefinition Buff { get; set; } = new();
     /// <summary>Chỉ số theo cấp kỹ năng chứa ReactiveBuff.</summary>
     public List<PassiveModDef> BuffMods { get; set; } = new();

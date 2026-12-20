@@ -4520,6 +4520,24 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "reactiveBuff": {
+      "onAttacked": true,
+      "hpPctAtMost": 50,
+      "cooldownBase": 190,
+      "cooldownPerLevel": -10,
+      "durationBase": 0,
+      "durationPerLevel": 1,
+      "buff": {
+        "id": "tran_lieu_thuat",
+        "name": "Trận Liệu Thuật",
+        "isDebuff": false,
+        "dispellable": false,
+        "duration": 1,
+        "tickInterval": 1,
+        "tickHealPctMaxHp": 0.1
+      },
+      "buffMods": []
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -4530,7 +4548,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "unmodeled": "jass:zxp A1==5 A033 Trận Liệu Thuật: khi máu <50% bị đánh hồi 10%/s trong L giây, CD 190-10L giây"
+      "reactiveBuff": "jass:pcmo/mCln EVENT_PLAYER_UNIT_ATTACKED khi z8q<=50 và chưa khóa V8N: zOr mỗi 1s (32×flaj) hồi 10% sinh lực tối đa trong L lần, khóa $BE-10L giây.",
+      "unmodeled": "Mật tịch uO/qo (hồi ngay %) và W9/qd (+BJ) chưa port."
     }
   },
   {
@@ -5179,6 +5198,23 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "reactiveBuff": {
+      "onDamaged": true,
+      "hpPctAtMost": 20,
+      "cooldownBase": 185,
+      "cooldownPerLevel": -5,
+      "durationBase": 1,
+      "durationPerLevel": 1,
+      "buff": {
+        "id": "tuc_menh_quyet",
+        "name": "Tục Mệnh Quyết",
+        "isDebuff": false,
+        "dispellable": false,
+        "duration": 1,
+        "damageNegateChancePct": 100
+      },
+      "buffMods": []
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -5189,7 +5225,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "unmodeled": "jass:zxp A1==12 F21o Tục Mệnh Quyết: khi còn <=20% máu bị đánh, miễn sát thương L giây & giải hiệu ứng xấu, CD 185-5L giây"
+      "reactiveBuff": "jass:L105911 bộ xử lý sát thương: anh hùng có F21o và máu/máu tối đa <=.2 thì zOJ: gắn XfsF (sát thương = 0) tới khi DsT (=L, trừ 1 mỗi giây) về 0, tức L+1 giây; F21o trở lại sau $B9-5L giây.",
+      "unmodeled": "Mô tả ghi giải hiệu ứng xấu nhưng zOJ không giải. Mật tịch W9/qd (giảm hồi) chưa port. Sát thương độc theo nhịp chưa đi qua bước này."
     }
   },
   {

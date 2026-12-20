@@ -324,3 +324,45 @@ public class TuyDiepTests
         Assert.Equal(1.0, hero.GetTagDamageMultiplier(new[] { "quyen" }), 6);
     }
 }
+
+public class LowHpReactionTests
+{
+    [Fact]
+    public void TranLieuThuat_AttackedAtHalfHp_HealsTenPctPerSecondForLevelSeconds_ThenCooldown()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = db.Skills };
+        hero.SkillLevels["duong_gia_ck_05"] = 3;
+        double max = hero.GetEffectiveStats().MaxHp;
+        var mob = new CombatEntity { Id = "m", Team = 1 };
+        hero.CurrentHp = max * 0.51;
+        AttackedReactionRules.OnAttacked(mob, hero, new System.Random(1));
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "tran_lieu_thuat");
+        hero.CurrentHp = max * 0.2;
+        AttackedReactionRules.OnAttacked(mob, hero, new System.Random(1));
+        Assert.Equal(190 - 30, hero.SkillCooldowns["duong_gia_ck_05"], 6);
+        for (int i = 0; i < 40; i++) hero.Tick(0.125); // 5 giây
+        Assert.Equal(max * (0.2 + 3 * 0.1), hero.CurrentHp, 3);
+        hero.CurrentHp = max * 0.2;
+        AttackedReactionRules.OnAttacked(mob, hero, new System.Random(1));
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "tran_lieu_thuat");
+    }
+
+    [Fact]
+    public void TucMenhQuyet_DamagedAtTwentyPct_NegatesAllDamageForLevelPlusOneSeconds()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = db.Skills };
+        hero.SkillLevels["duong_gia_ck_12"] = 2;
+        double max = hero.GetEffectiveStats().MaxHp;
+        var rng = new System.Random(1);
+        hero.CurrentHp = max * 0.21;
+        Assert.Equal(100, DamageNegateRules.Apply(hero, 100, rng), 6);
+        hero.CurrentHp = max * 0.2;
+        Assert.Equal(0, DamageNegateRules.Apply(hero, 100, rng), 6);
+        Assert.Equal(185 - 10, hero.SkillCooldowns["duong_gia_ck_12"], 6);
+        Assert.Equal(3, hero.Buffs.ActiveBuffs.Single(b => b.Def.Id == "tuc_menh_quyet").Def.Duration, 6);
+        hero.Buffs.Tick(3.01);
+        Assert.Equal(100, DamageNegateRules.Apply(hero, 100, rng), 6);
+    }
+}

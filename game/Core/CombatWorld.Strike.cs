@@ -239,19 +239,7 @@ public sealed partial class CombatWorld
                 }
                 double dealt = dr.IsDodged ? 0 : (oneHit ? Math.Max(dr.FinalDamage * vMult, v.CurrentHp) : dr.FinalDamage * vMult);
                 // Xác suất hóa giải 100% hoặc giảm 50% (S6V Linh Cổ) sát thương nhận vào.
-                if (dealt > 0 && !oneHit)
-                {
-                    foreach (var b in v.Buffs.ActiveBuffs)
-                    {
-                        if (b.Def.DamageNegateChancePct > 0 && Rng.NextDouble() * 100.0 <= b.Def.DamageNegateChancePct)
-                        {
-                            dealt = 0;
-                            break;
-                        }
-                        if (b.Def.DamageHalveChancePct > 0 && Rng.NextDouble() * 100.0 <= b.Def.DamageHalveChancePct)
-                            dealt *= 0.5;
-                    }
-                }
+                if (dealt > 0 && !oneHit) dealt = DamageNegateRules.Apply(v, dealt, Rng);
                 if (dealt > 0 && !oneHit) dealt = Math.Max(0, ManaShieldRules.Apply(v, dealt));
                 // Đòn không có hệ số (map gốc không gọi VrK, chỉ khống chế / trừ % sinh lực) thì không gây sát thương.
                 bool noDamage = flat == 0 && scale == 0;
