@@ -829,3 +829,29 @@ public class StealthTests
         Assert.True(hero.CurrentHp < 100000);                  // hiện hình: bị đánh
     }
 }
+
+public class PhongBinhLenhTests
+{
+    [Fact]
+    public void SealsNormalMobsThreePlusPointTwoL_LocksBossSkillsTwoPlusL()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = db.Skills["minh_giao_tb_06"];
+        var (world, hero, d) = CombatTestKit.Setup(skill, level: 5);
+        var mob = d.First(x => x.Id == "front");
+        var boss = d.First(x => x.Id == "diag"); boss.X = 4; boss.Z = 1; boss.IsBoss = true;
+        Assert.True(world.TryCast(hero, skill, null, 4, 0, out _, out var err), err);
+        CombatTestKit.Run(world, hero, d, 0.1, 1d / 32);
+        var seal = mob.Buffs.ActiveBuffs.Single(b => b.Def.Control == ControlStatus.Seal);
+        Assert.Equal(4.0, seal.Def.Duration, 6);                      // 3 + .2×5
+        Assert.DoesNotContain(boss.Buffs.ActiveBuffs, b => b.Def.Control == ControlStatus.Seal);
+        var lk = boss.Buffs.ActiveBuffs.Single(b => b.Def.LocksBossSkills);
+        Assert.Equal(7.0, lk.Def.Duration, 6);                        // 2 + 5
+        var bossSkill = CombatTestKit.Skill("boss_instant", CombatTestKit.Dmg(SkillShape.SelfCircle));
+        ((Dictionary<string, SkillDefinition>)world.Catalog)[bossSkill.Id] = bossSkill;
+        boss.FreeCasting = true;
+        Assert.False(world.TryMobCast(boss, bossSkill, hero));
+        boss.Buffs.Remove(lk.Def.Id);
+        Assert.True(world.TryMobCast(boss, bossSkill, hero));
+    }
+}

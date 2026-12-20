@@ -345,6 +345,7 @@ public sealed partial class CombatWorld
     public bool TryMobCast(CombatEntity mob, SkillDefinition skill, CombatEntity target)
     {
         if (!Catalog.ContainsKey(skill.Id)) return false;
+        if (mob.IsBoss && mob.Buffs.ActiveBuffs.Any(b => b.Def.LocksBossSkills)) return false;
         mob.SkillLevels[skill.Id] = 1;
         Register(mob);
         return TryCast(mob, skill, target, target.X, target.Z, out _, out _);

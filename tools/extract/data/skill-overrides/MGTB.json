@@ -405,15 +405,24 @@
               "id": "seal_mgtb_phong_binh_lenh",
               "name": "Phong Binh Lệnh",
               "isDebuff": true,
-              "duration": 3.2,
+              "duration": 3,
               "control": "Seal",
-              "controlRatePct": 100
+              "controlRatePct": 100,
+              "durationPerLevel": 0.2
+            },
+            {
+              "id": "lock_mgtb_phong_binh_lenh",
+              "name": "Phong Binh Lệnh (khóa chiêu)",
+              "isDebuff": true,
+              "duration": 2,
+              "durationPerLevel": 1,
+              "locksBossSkills": true
             }
           ],
           "sources": {
             "radius": "jass:zma $C8=200wc3/64=3.125m, không gọi VrK (chỉ khống chế)",
-            "seal": "jass:zma zzj(100%, 3+0.2L) với địch thường (L1=3.2s, L10=5.0s); zmu khóa 3 chiêu boss (2+L)s",
-            "unmodeled": "Khóa chiêu riêng cho Thủ Lĩnh (2+L giây) và thời gian phong bế tăng theo cấp (+0.2s/cấp)"
+            "seal": "jass:zma Sce=3+.2L: địch thường zzj(100%, Sce) (L1=3.2s, L10=5.0s); Thủ Lĩnh (TAUREN) không bị phong bế",
+            "lock": "jass:zma Scj=2+L → zmu: Thủ Lĩnh ẩn Boss_Instant/Line/Point (EMDl, Wk3J, Ofcs) trong Scj giây; mật tịch uO/qo (giảm E6) chưa port"
           }
         }
       ],

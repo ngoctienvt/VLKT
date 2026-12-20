@@ -67,6 +67,10 @@ public sealed class BuffDefinition
     public double TickMpCost { get; set; }
     /// <summary>Ẩn thân kiểu Wind Walk: sau StealthFadeSeconds thì quái không chọn làm mục tiêu; đánh thường hoặc ra chiêu thì mất buff.</summary>
     public bool Stealth { get; set; }
+    /// <summary>Thủ Lĩnh mang buff này không dùng được chiêu Boss Instant/Line/Point (MGTB Phong Binh Lệnh zmu ẩn 3 chiêu).</summary>
+    public bool LocksBossSkills { get; set; }
+    /// <summary>Gắn qua HitBuffs của kỹ năng: thời lượng cộng thêm DurationPerLevel × cấp kỹ năng.</summary>
+    public double DurationPerLevel { get; set; }
     public double StealthFadeSeconds { get; set; }
     /// <summary>Bị đánh thường trong AttackedReflectRange (m): phản lại kẻ đánh hệ số × Gân cốt (TLTG Kim Chung Tráo mdsy).</summary>
     public double AttackedReflectGanCotScale { get; set; }
@@ -105,7 +109,7 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
-        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, DurationPerLevel = DurationPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,

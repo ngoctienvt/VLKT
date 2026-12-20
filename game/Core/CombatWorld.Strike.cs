@@ -44,6 +44,13 @@ public sealed partial class CombatWorld
     }
 
     /// <summary>Kết thúc điệu múa (hết nhịp hoặc bị ngắt): gỡ trạng thái múa và hồi EndHealPctMaxHp.</summary>
+    private static BuffDefinition WithLevelDuration(BuffDefinition hb, int level)
+    {
+        var c = hb.CloneDefinition();
+        c.Duration += hb.DurationPerLevel * level;
+        return c;
+    }
+
     public void EndDance(CombatEntity e)
     {
         if (!e.IsDancing) return;
@@ -336,7 +343,8 @@ public sealed partial class CombatWorld
                     v.CurrentHp *= 1.0 - eff.NonBossTargetHpLossPct;
                 if (h == 0)
                     foreach (var hb in eff.HitBuffs)
-                        if (!(eff.ProcReplacesStun && p.ExtraStun > 0 && hb.Control == ControlStatus.Stun)) Give(hb);
+                        if (!(eff.ProcReplacesStun && p.ExtraStun > 0 && hb.Control == ControlStatus.Stun))
+                            Give(hb.DurationPerLevel == 0 ? hb : WithLevelDuration(hb, p.Level));
                 if (stun > 0 && h == 0) Give(StunBuff(stun));
                 if (h == 0)
                 {
