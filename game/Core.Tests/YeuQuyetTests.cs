@@ -80,4 +80,35 @@ public class YeuQuyetTests
         Assert.Equal(10 + 5 * 5, m.Qd(3));
         Assert.Equal(10 + 5 * 2, m.Qo(3));
     }
+
+    [Fact]
+    public void Equip_LaHanTranQuyet_AddsBothDefenses_ByQd()
+    {
+        // sXt8 qG==9: z8C(qd) + z8A(qd); La Hán Trận Quyết qd = 5 + c2 × 5.
+        var p = Prog(2, 1, 8);
+        p.YeuQuyetCaoCap.Add(8);
+        Assert.Equal("", YeuQuyetRules.Equip(p, 8));
+        var m = YeuQuyetRules.Compute(p, 1);
+        Assert.Contains(m.Stats, s => s.Stat == StatKey.NgoaiPhong && s.Value == 30);
+        Assert.Contains(m.Stats, s => s.Stat == StatKey.NoiPhong && s.Value == 30);
+        // tQrh2 qG==9 (cao cấp): Xz += .01 × qo, qo = 12 + 5 × 4 = 32.
+        Assert.Contains(m.Stats, s => s.Stat == StatKey.ControlRateReducePct && Math.Abs(s.Value - 0.32) < 1e-9);
+        var e = new CombatEntity { MatTich = m };
+        var stats = e.GetEffectiveStats();
+        var bare = new CombatEntity().GetEffectiveStats();
+        Assert.Equal(bare.NgoaiPhong + 30, stats.NgoaiPhong, 6);
+    }
+
+    [Fact]
+    public void Equip_VoTuongQuyet_ShortensThieuLamThienTongSlot9Cooldown()
+    {
+        // ailm2 qG==9: BlzSetUnitAbilityCooldown(ô 9, 120 − qd); Vô Tướng Quyết qd = 18 + 4 × c2.
+        var p = Prog(1, 60, 8);
+        Assert.Equal("", YeuQuyetRules.Equip(p, 8));
+        var m = YeuQuyetRules.Compute(p, 2);
+        Assert.Equal(120 - (18 + 4 * 3), m.CooldownOf(9));
+        var sk = new SkillDefinition { Id = "thieu_lam_tt_09", Slot = 9, Cooldown = 120 };
+        Assert.Equal(90, sk.CooldownFor(new CombatEntity { MatTich = m }));
+        Assert.Equal(120, sk.CooldownFor(new CombatEntity()));
+    }
 }

@@ -14,6 +14,15 @@ public sealed record YeuQuyetRow(int Index, string Name, string Desc, string Cao
 /// Hiệu lực yếu quyết đang khảm theo ô kỹ năng (map gốc: W9 / uO là cờ, qd / qo là giá trị, khóa theo ô 1..14).
 /// W9 bật khi yếu quyết của ô đó được khảm vào mật tịch; uO thêm khi yếu quyết đó là Cao Cấp.
 /// </summary>
+/// <summary>Hiệu lực lúc khảm một yếu quyết: Stat += giá trị × Scale, hoặc (CooldownSkillSlot > 0) giãn cách ô đó = CooldownBase − giá trị.</summary>
+public sealed record YeuQuyetEquip(int Slot, bool CaoCap, StatKey Stat, double Scale)
+{
+    public int CooldownSkillSlot { get; init; }
+    public double CooldownBase { get; init; }
+    public static YeuQuyetEquip Cooldown(int slot, bool caoCap, int skillSlot, double baseSeconds) =>
+        new(slot, caoCap, default, 0) { CooldownSkillSlot = skillSlot, CooldownBase = baseSeconds };
+}
+
 public sealed class MatTichMods
 {
     public static readonly MatTichMods None = new();
@@ -26,6 +35,22 @@ public sealed class MatTichMods
     public int Qd(int slot) => slot is > 0 and < 16 ? _qd[slot] : 0;
     /// <summary>qo của ô (chỉ có khi yếu quyết Cao Cấp).</summary>
     public int Qo(int slot) => slot is > 0 and < 16 ? _qo[slot] : 0;
+
+    private readonly List<StatModifier> _stats = new();
+    private readonly Dictionary<int, double> _cooldowns = new();
+    /// <summary>Chỉ số cộng thêm từ các yếu quyết đang khảm.</summary>
+    public IReadOnlyList<StatModifier> Stats => _stats;
+    /// <summary>Giãn cách mới của ô kỹ năng (BlzSetUnitAbilityCooldown lúc khảm), null nếu không đổi.</summary>
+    public double? CooldownOf(int skillSlot) => _cooldowns.TryGetValue(skillSlot, out var c) ? c : null;
+    public bool Any => _w9.Any(b => b);
+
+    internal void AddEquip(YeuQuyetEquip e)
+    {
+        if (e.CaoCap ? !UO(e.Slot) : !W9(e.Slot)) return;
+        int v = e.CaoCap ? Qo(e.Slot) : Qd(e.Slot);
+        if (e.CooldownSkillSlot > 0) _cooldowns[e.CooldownSkillSlot] = e.CooldownBase - v;
+        else _stats.Add(new StatModifier($"yeu_quyet:{e.Slot}{(e.CaoCap ? "cc" : "")}", e.Stat, v * e.Scale));
+    }
 
     internal void Set(int slot, bool caoCap, int qd, int qo)
     {
@@ -114,6 +139,8 @@ public static class YeuQuyetRules
             if (s[i] == 0 || !Owns(p, s[i]) || Row(b2, s[i]) is not { } r) continue;
             m.Set(r.SkillSlot, IsCaoCap(p, s[i]), r.QdBase + c2 * r.QdPer, r.QoBase + c2 * r.QoPer);
         }
+        if (YeuQuyetData.EquipByB2.TryGetValue(b2, out var eq))
+            foreach (var e in eq) m.AddEquip(e);
         return m;
     }
 }

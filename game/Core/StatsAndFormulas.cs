@@ -60,7 +60,9 @@ public enum StatKey
     // zqd L105876 DIB/DIO: xác suất (0–100) giảm một phần sát thương nhận vào; L105919 chia sát thương nhận vào (Kim Cang Bất Hoại).
     BlockChancePct, BlockPct, DamageTakenDivPct,
     // zqi L105740 DsW: giảm sát thương độc nhận vào, ×(1 − DsW), trần 0,99.
-    PoisonTakenReducePct
+    PoisonTakenReducePct,
+    // DI9 (yếu quyết TYVT ô 6): rút ngắn thời gian gây sát thương của vũ đạo, F9 × (1 − giá trị).
+    DanceTimeReducePct
 }
 
 public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
@@ -115,6 +117,8 @@ public sealed class CombatStats
     public double BlockPct { get; set; }
     public double DamageTakenDivPct { get; set; }
     public double PoisonTakenReducePct { get; set; }
+    /// <summary>DI9: thời gian gây sát thương của vũ đạo × (1 − giá trị).</summary>
+    public double DanceTimeReducePct { get; set; }
     public double PhaDichPct { get; set; }
     public double VoCuPct { get; set; }
     public double GiamStPhaiChiuPct { get; set; }
@@ -298,6 +302,7 @@ public sealed class CombatStats
             DamageAmplificationPct = baseStats.DamageAmplificationPct,
             BlockChancePct = baseStats.BlockChancePct, BlockPct = baseStats.BlockPct, DamageTakenDivPct = baseStats.DamageTakenDivPct,
             PoisonTakenReducePct = baseStats.PoisonTakenReducePct,
+            DanceTimeReducePct = baseStats.DanceTimeReducePct,
             PhaDichPct = baseStats.PhaDichPct,
             VoCuPct = baseStats.VoCuPct,
             GiamStPhaiChiuPct = baseStats.GiamStPhaiChiuPct + 0.01 * Math.Floor(effGc / 24),
@@ -402,6 +407,7 @@ public sealed class CombatStats
                 case StatKey.BlockPct: s.BlockPct += m.Value; break;
                 case StatKey.DamageTakenDivPct: s.DamageTakenDivPct += m.Value; break;
                 case StatKey.PoisonTakenReducePct: s.PoisonTakenReducePct += m.Value; break;
+                case StatKey.DanceTimeReducePct: s.DanceTimeReducePct += m.Value; break;
                 case StatKey.PhaDichPct: s.PhaDichPct += m.Value; break;
                 case StatKey.VoCuPct: s.VoCuPct += m.Value; break;
                 case StatKey.GiamStPhaiChiuPct: s.GiamStPhaiChiuPct += m.Value; break;

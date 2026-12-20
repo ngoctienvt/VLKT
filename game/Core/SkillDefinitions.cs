@@ -736,7 +736,8 @@ public sealed class SkillDefinition
     public Dictionary<string, string> Sources { get; set; } = new();
 
     public double ManaAtLevel(int level) => ManaCost + ManaCostPerLevel * Math.Max(0, level - 1);
-    public double CooldownFor(CombatEntity e) => (CaoCapCooldown > 0 && e.MatTichTier >= 2) ? CaoCapCooldown : Cooldown;
+    public double CooldownFor(CombatEntity e) =>
+        e.MatTich.CooldownOf(Slot) ?? ((CaoCapCooldown > 0 && e.MatTichTier >= 2) ? CaoCapCooldown : Cooldown);
 }
 
 public interface ISkillHook

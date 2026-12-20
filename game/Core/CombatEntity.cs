@@ -171,6 +171,7 @@ public sealed class CombatEntity
     /// <summary>Chỉ số cộng vĩnh viễn từ các kỹ năng bị động đã học, theo cấp.</summary>
     public IEnumerable<StatModifier> GetPassiveModifiers()
     {
+        foreach (var m in MatTich.Stats) yield return m;
         if (SkillCatalog == null) yield break;
         int basePot = IsPlayer ? JassCombatCurves.StartingPotential : 0;
         double effTp = Potentials.ThanPhap + basePot;

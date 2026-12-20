@@ -15,7 +15,7 @@ public static class StatLabels
         StatKey.TangStNgoaiPct => "Tăng sát thương ngoại", StatKey.TangStNoiPct => "Tăng sát thương nội",
         StatKey.GiamStNgoaiPct => "Giảm sát thương ngoại", StatKey.GiamStNoiPct => "Giảm sát thương nội",
         StatKey.DamageAmplificationPct => "Khuếch đại sát thương gây ra",
-        StatKey.BlockChancePct => "Tỉ lệ hóa giải sát thương", StatKey.BlockPct => "Hóa giải sát thương", StatKey.DamageTakenDivPct => "Giảm sát thương nhận vào", StatKey.PoisonTakenReducePct => "Hóa giải sát thương độc",
+        StatKey.BlockChancePct => "Tỉ lệ hóa giải sát thương", StatKey.BlockPct => "Hóa giải sát thương", StatKey.DamageTakenDivPct => "Giảm sát thương nhận vào", StatKey.PoisonTakenReducePct => "Hóa giải sát thương độc", StatKey.DanceTimeReducePct => "Rút ngắn vũ đạo",
         StatKey.PhaDichPct => "Phá địch", StatKey.VoCuPct => "Vô cụ", StatKey.GiamStPhaiChiuPct => "Giảm sát thương phải chịu", StatKey.MienDichPct => "Miễn dịch sát thương",
         StatKey.HoaGiaiNguHanhPct => "Hóa giải sát thương ngũ hành",
         StatKey.MpRegenPct => "Tỉ lệ nội lực hồi phục",
