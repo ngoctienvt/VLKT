@@ -305,6 +305,15 @@ public sealed class AttackedNoKhiDef
     public bool RequireNonZero { get; set; }
 }
 
+/// <summary>Cứ mỗi IntervalBase + IntervalPerLevel × cấp giây, hồi HealPctMaxHp × sinh lực tối đa (khi còn sống).</summary>
+public sealed class PeriodicSelfHealDef
+{
+    public double IntervalBase { get; set; }
+    public double IntervalPerLevel { get; set; }
+    public double HealPctMaxHp { get; set; }
+    public double IntervalAt(int level) => IntervalBase + IntervalPerLevel * level;
+}
+
 /// <summary>Hào quang gắn Buff lên đồng minh trong Radius mét quanh người đã học kỹ năng (kể cả bản thân).</summary>
 public sealed class SkillAuraDef
 {
@@ -604,6 +613,8 @@ public sealed class SkillDefinition
     public bool IsProcOnlyEffect(int index) => BasicAttackProc is { EffectIndices.Count: > 0 } bp && bp.EffectIndices.Contains(index);
     /// <summary>Bị động hồi Nộ Khí (Tụ Khí) khi anh hùng bị đánh thường (vd. TLVT ofq32).</summary>
     public AttackedNoKhiDef? AttackedNoKhi { get; set; }
+    /// <summary>Bị động tự hồi sinh lực theo chu kỳ (vd. TYLN ô 12 uQwhi: mỗi (22−L)×0,5 giây hồi 3%).</summary>
+    public PeriodicSelfHealDef? PeriodicSelfHeal { get; set; }
     public List<SkillEffectDef> Effects { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
 

@@ -255,9 +255,13 @@ public sealed class CombatEntity
 
     public PotionState Potions { get; } = new();
 
+    /// <summary>Bộ đếm của các bị động hồi sinh lực theo chu kỳ, theo id kỹ năng.</summary>
+    public Dictionary<string, double> PeriodicHealTimers { get; } = new();
+
     public void Tick(double dt)
     {
         Potions.Tick(this, dt);
+        TickPeriodicSelfHeal(dt);
         if (AttackCooldownTimer > 0) AttackCooldownTimer = Math.Max(0, AttackCooldownTimer - dt);
         if (EvadeTimer > 0) EvadeTimer = Math.Max(0, EvadeTimer - dt);
         if (ActionLockTimer > 0)
@@ -295,5 +299,27 @@ public sealed class CombatEntity
                 else CurrentHp = Math.Max(0, CurrentHp - buff.Def.TickDamage);
             }
         });
+    }
+
+    private void TickPeriodicSelfHeal(double dt)
+    {
+        if (SkillCatalog == null) return;
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.PeriodicSelfHeal is not { } ph) continue;
+            double interval = ph.IntervalAt(lv);
+            if (interval <= 0) continue;
+            double t = PeriodicHealTimers.GetValueOrDefault(id, 0) + dt;
+            if (t >= interval - 1e-9)
+            {
+                t -= interval;
+                if (IsAlive)
+                {
+                    double max = GetEffectiveStats().MaxHp;
+                    CurrentHp = Math.Min(max, CurrentHp + ph.HealPctMaxHp * max);
+                }
+            }
+            PeriodicHealTimers[id] = t;
+        }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using VLKT.Core;
@@ -494,5 +495,25 @@ public class PoisonProcTests
             procCasts += withDot;
         }
         Assert.InRange(procCasts, 1, 29);
+    }
+}
+
+public class PeriodicSelfHealTests
+{
+    [Theory]
+    [InlineData(1, 10.5)]
+    [InlineData(10, 6.0)]
+    public void TylnSlot12_HealsThreePctEveryTwentyTwoMinusLHalfSeconds(int level, double interval)
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = db.Skills };
+        hero.SkillLevels["thuy_yen_ln_12"] = level;
+        double max = hero.GetEffectiveStats().MaxHp;
+        hero.CurrentHp = max * 0.5;
+        int steps = (int)Math.Round((interval - 0.25) / 0.25);
+        for (int i = 0; i < steps; i++) hero.Tick(0.25);
+        Assert.Equal(max * 0.5, hero.CurrentHp, 3);
+        hero.Tick(0.25);
+        Assert.Equal(max * 0.53, hero.CurrentHp, 3);
     }
 }

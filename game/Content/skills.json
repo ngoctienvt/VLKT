@@ -21289,6 +21289,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "periodicSelfHeal": {
+      "intervalBase": 11,
+      "intervalPerLevel": -0.5,
+      "healPctMaxHp": 0.03
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -21299,8 +21304,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "passiveMods": "jass:zwf A1==12 VWB",
-      "unmodeled": "Mỗi !.@ giây hồi phục 3% sinh lực bản thân (Huyền Sương Điêu +2%)."
+      "periodicSelfHeal": "jass:zwf A1==12 VWB → aPwyf/uQwhi: mỗi .5s DIE−1, về 0 thì đặt lại 22−L và z8w(.03) (tức mỗi (22−L)×0,5 giây hồi 3%)",
+      "unmodeled": "Huyền Sương Điêu (QY==3) hồi 5% và mật tịch uO/qo chưa port."
     }
   },
   {
