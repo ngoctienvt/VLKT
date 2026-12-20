@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen'),DIR=path.join(ROOT,'data/raw/sandbox-dump');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''),DIR=path.join(ROOT,'data/raw/sandbox-dump');
 const triggers=JSON.parse(fs.readFileSync(path.join(DIR,'triggers.json'),'utf8'));
 const functions=JSON.parse(fs.readFileSync(path.join(DIR,'jass-function-source.json'),'utf8')).functions;
 const byName=new Map(functions.map(f=>{const code=f.source.replace(/"(?:\\.|[^"\\])*"/g,'""').replace(/\/\*[\s\S]*?\*\//g,'');const calls=[...new Set([...code.matchAll(/\b([A-Za-z_]\w*)\s*\(/g)].map(m=>m[1]))];const callbackCode=code.replace(/^function\s+\w+\s+takes[^\n]*$/gm,'');const callbackFunctions=[...new Set([...callbackCode.matchAll(/\bfunction\s+([A-Za-z_]\w*)/g)].map(m=>m[1]))];return[f.name,{...f,calls,callbackFunctions}]}));

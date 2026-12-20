@@ -7,7 +7,7 @@ import path from 'path';
 import { AssetResolver } from './archive.mjs';
 import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
 
-const RAW = 'E:/VoLamKyTruyen/data/raw';
+const RAW = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const VFX = path.join(RAW, 'vfx');
 const src = JSON.parse(fs.readFileSync(path.join(RAW, 'skill-sources.json'), 'utf8'));
 const force = process.argv.includes('--force');

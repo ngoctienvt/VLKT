@@ -18,7 +18,7 @@ public partial class Wc3Camera : Node3D
     [Export] public float PitchDegrees { get; set; } = 56f;
     [Export] public float PanSpeed { get; set; } = 32f;
     [Export] public float EdgeMarginPx { get; set; } = 14f;
-    [Export] public bool EnableEdgeScroll { get; set; } = true;
+    [Export] public bool EnableEdgeScroll { get; set; } = false; // WASD + chuột ngắm: chuột chạm mép không được kéo camera khỏi nhân vật
 
     public Node3D? FollowTarget { get; set; }
     public bool FreeCam { get; private set; }
@@ -45,6 +45,9 @@ public partial class Wc3Camera : Node3D
     }
 
     /// <summary>Kéo camera tới vị trí thế giới (bấm minimap). Nhấn Space/F1 để quay lại nhân vật.</summary>
+    /// <summary>Khoá camera theo nhân vật trở lại (gọi khi người chơi đi bằng WASD).</summary>
+    public void LockFollow() => _followLocked = true;
+
     public void PanTo(float x, float z)
     {
         _followLocked = false;
@@ -78,7 +81,7 @@ public partial class Wc3Camera : Node3D
         }
         else if (@event is InputEventKey key && key.Pressed && !key.Echo)
         {
-            if (key.Keycode == Key.Space || key.Keycode == Key.F1)
+            if (key.Keycode == Key.F1)
             {
                 _followLocked = true;
                 SnapToTarget();

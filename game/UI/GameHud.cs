@@ -125,7 +125,7 @@ public partial class GameHud : CanvasLayer
     {
         _currentSession = session;
         NewHud?.OnEnteredGame(session);
-        PushLog("[color=#9fe8a0]Chào mừng tới Biện Kinh! Chuột phải: di chuyển hoặc tấn công. Click NPC để nói chuyện. Q W E R D F Z X C T: dùng chiêu. Gõ /help để xem lệnh.[/color]");
+        PushLog("[color=#9fe8a0]Chào mừng tới Biện Kinh! W A S D: di chuyển, chuột để ngắm, Space: né. Chuột trái vào quái: đánh thường. Click NPC để nói chuyện. Q 3 E R 4 F Z X C T: dùng chiêu. Gõ /help để xem lệnh.[/color]");
     }
 
     public void RefreshStats(PlayerSession session, bool forceWindows = false)

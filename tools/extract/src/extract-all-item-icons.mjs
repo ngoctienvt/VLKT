@@ -4,7 +4,7 @@ import { AssetResolver } from './archive.mjs';
 import { textureToPngBuffer } from './parsers/blp.mjs';
 import { parseIniTxt } from './parsers/objects.mjs';
 
-const ROOT = 'E:/VoLamKyTruyen';
+const ROOT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '';
 const JASS_PATH = path.join(ROOT, 'data/raw/war3map.readable.j');
 const ITEMS_PATH = path.join(ROOT, 'game/Content/items.json');
 const OUT_DIR = path.join(ROOT, 'data/raw/icons/shop');

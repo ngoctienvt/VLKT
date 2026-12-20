@@ -111,6 +111,8 @@ public partial class MainController : Node3D
         World = new WorldManager { Name = "WorldManager" };
         AddChild(World);
 
+        if (Content.Arenas.Count > 0) World.AddChild(VLKT.World.ArenaVisuals.Build(Content.Arenas, World));
+
         var jsonOpts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         string sectModelsFile = Path.Combine(World.RawDataDir, "sect-models.json");
         if (File.Exists(sectModelsFile))
@@ -300,6 +302,15 @@ public partial class MainController : Node3D
         {
             if (step < 8 || !Net.Sessions.TryGetValue(1, out var s)) { step++; return; }
             timer.Stop();
+            // dg=<mã phụ bản>: vào thẳng phụ bản (bỏ điều kiện) trước khi chụp, để kiểm tra đấu trường riêng.
+            string dgArg = Arg("dg", "");
+            if (dgArg.Length > 0)
+            {
+                s.IsDebugTestMode = true;
+                GD.Print("[FXTEST] dg: " + Net.ActionStartDungeon(1, dgArg, DungeonDifficulty.Normal));
+                await ToSignal(GetTree().CreateTimer(1.5), SceneTreeTimer.SignalName.Timeout);
+                GD.Print($"[FXTEST] hero at {s.Entity.X:F1},{s.Entity.Z:F1} zone={s.ZoneId}");
+            }
             foreach (var m in models)
             {
                 var fx = _vfxDirector.DebugSpawn(m, s.Entity.X, s.Entity.Z + 0.01 * 0, hold);
@@ -479,6 +490,11 @@ public partial class MainController : Node3D
 
     /// <summary>Cú nhấn chuột phải hiện tại bắt đầu trong thế giới (không bị HUD nuốt), mới cho giữ chuột để chạy.</summary>
     private bool _rightPressStartedInWorld;
+    private bool _leftPressStartedInWorld;
+    private float _aimAttackTimer;
+    private bool _wasdMoving;
+    private float _wasdSendTimer;
+    private Vector2 _wasdDir;
 
     public override void _Process(double delta)
     {
@@ -541,6 +557,73 @@ public partial class MainController : Node3D
         if (!Net.IsHost && !Net.IsNetworkConnected) return;
 
         UpdateHover(delta);
+
+        // WASD: đi theo hướng phím (trục màn hình = trục thế giới vì camera không xoay), chuột chỉ để ngắm.
+        Vector2 wasd = Vector2.Zero;
+        if (Input.IsKeyPressed(VLKT.UI.Keybinds.KeyFor("move_up"))) wasd.Y -= 1;
+        if (Input.IsKeyPressed(VLKT.UI.Keybinds.KeyFor("move_down"))) wasd.Y += 1;
+        if (Input.IsKeyPressed(VLKT.UI.Keybinds.KeyFor("move_left"))) wasd.X -= 1;
+        if (Input.IsKeyPressed(VLKT.UI.Keybinds.KeyFor("move_right"))) wasd.X += 1;
+        if (Input.IsKeyPressed(Key.Ctrl) || Input.IsKeyPressed(Key.Alt)) wasd = Vector2.Zero;
+        _wasdDir = wasd == Vector2.Zero ? Vector2.Zero : wasd.Normalized();
+        if (_actorNodes.TryGetValue(_localPeerKey, out var wasdHero))
+        {
+            Vector3 hp = wasdHero.GlobalPosition;
+            if (_wasdDir != Vector2.Zero)
+            {
+                _wasdSendTimer -= dt;
+                if (_wasdSendTimer <= 0f || !_wasdMoving)
+                {
+                    _wasdSendTimer = 0.07f;
+                    Net.SendSteer(hp.X + _wasdDir.X * 3.5f, hp.Z + _wasdDir.Y * 3.5f);
+                }
+                _wasdMoving = true;
+                Wc3Cam.LockFollow();
+            }
+            else if (_wasdMoving)
+            {
+                _wasdMoving = false;
+                Net.SendSteer(hp.X, hp.Z);
+            }
+        }
+
+        // Giữ chuột trái: đánh thường quái gần con trỏ nhất; không có thì quái gần nhất về phía đang ngắm.
+        if (!Input.IsMouseButtonPressed(MouseButton.Left)) _leftPressStartedInWorld = false;
+        _aimAttackTimer -= dt;
+        if (_leftPressStartedInWorld && _wasdDir == Vector2.Zero && _aimAttackTimer <= 0f && _actorNodes.TryGetValue(_localPeerKey, out var aimHero))
+        {
+            _aimAttackTimer = 0.2f;
+            var aim = MouseGround();
+            if (aim.HasValue)
+            {
+                string best = FindNearestActorKey(aim.Value, 3.0f, includePlayer: false);
+                if (!best.StartsWith("M_"))
+                {
+                    best = "";
+                    Vector3 hp0 = aimHero.GlobalPosition;
+                    Vector2 aimDir = new(aim.Value.X - hp0.X, aim.Value.Z - hp0.Z);
+                    if (aimDir.LengthSquared() > 0.01f)
+                    {
+                        aimDir = aimDir.Normalized();
+                        float bestD = 9f;
+                        foreach (var (k, n) in _actorNodes)
+                        {
+                            if (!k.StartsWith("M_")) continue;
+                            Vector2 to = new(n.GlobalPosition.X - hp0.X, n.GlobalPosition.Z - hp0.Z);
+                            float d = to.Length();
+                            if (d < bestD && d > 0.01f && to.Dot(aimDir) / d > 0.6f) { bestD = d; best = k; }
+                        }
+                    }
+                }
+                if (best.StartsWith("M_") && best != _selectedEntityId)
+                {
+                    _selectedEntityId = best;
+                    Hud.SetSelectedTarget(best);
+                    Net.SendAttackMob(best[2..]);
+                }
+                else if (best.StartsWith("M_") && Net.LocalSession is { } ls && ls.AutoAttackTargetMobId == "") Net.SendAttackMob(best[2..]);
+            }
+        }
 
         // WC3 hold right-mouse button for smooth movement (when not targeting NPC/Mob/Loot).
         // Chỉ khi cú nhấn bắt đầu trong thế giới: chuột phải lên HUD (vd. bật tự động kỹ năng ở thanh hành động) không làm nhân vật chạy.
@@ -605,6 +688,7 @@ public partial class MainController : Node3D
             }
             else if (mb.ButtonIndex == MouseButton.Left)
             {
+                _leftPressStartedInWorld = true;
                 var npc = World.FindNearestNpc(hitPos.Value, 3.0f);
                 if (npc.HasValue)
                 {
@@ -622,6 +706,12 @@ public partial class MainController : Node3D
                     Net.SendPickupLoot(actorKey[2..]);
                     return;
                 }
+                // WASD + chuột ngắm: chuột trái vào quái là đánh thường luôn (không cần chuột phải).
+                if (actorKey.StartsWith("M_") && !_attackMoveArmed)
+                {
+                    Net.SendAttackMob(actorKey[2..]);
+                    return;
+                }
                 if (_attackMoveArmed)
                 {
                     _attackMoveArmed = false;
@@ -634,6 +724,13 @@ public partial class MainController : Node3D
         {
             string action = VLKT.UI.Keybinds.ActionFor(key.Keycode);
             if (action == "attack_move") { _attackMoveArmed = true; Hud.PushLog("[color=orange]A-Click: Chọn mục tiêu để tấn công.[/color]"); }
+            else if (action == "dodge")
+            {
+                // Né: Khinh Công theo hướng đang đi (WASD); đứng yên thì nhảy về phía con trỏ chuột như cũ.
+                if (_wasdDir != Vector2.Zero && _actorNodes.TryGetValue(_localPeerKey, out var dodgeHero))
+                    CastHotkeySkill("C", dodgeHero.GlobalPosition + new Vector3(_wasdDir.X, 0, _wasdDir.Y) * 9.4f);
+                else CastHotkeySkill("C");
+            }
             else if (action.StartsWith("slot_")) CastHotkeySkill(action[5..]);
         }
     }
@@ -1081,6 +1178,7 @@ public partial class MainController : Node3D
                 modelScale = Mathf.Clamp(clampedH / rawH, 0.08f, isBoss ? 6.0f : 5.0f);
             }
             visualHeight = rawH > 0.1f ? rawH * modelScale : 1.75f;
+            if (displayName.StartsWith("★")) modelScale *= 1.35f; // quái Tinh Anh: to hơn bản thường
             realModel.Scale = new Vector3(modelScale, modelScale, modelScale);
             if (rawH > 0.1f && rawMinY * modelScale < -0.22f)
             {

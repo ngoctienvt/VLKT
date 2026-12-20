@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '');
 const DIR=path.join(ROOT,'data/raw/sandbox-dump');
 const read=(name,base=DIR)=>JSON.parse(fs.readFileSync(path.join(base,name),'utf8'));
 const catalog=read('npc-catalog-decoded.json');

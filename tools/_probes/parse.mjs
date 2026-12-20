@@ -1,5 +1,5 @@
 import { FS, MPQ } from '@wowserhq/stormjs';
-FS.mkdir('/m'); FS.mount(FS.filesystems.NODEFS,{root:'E:/VoLamKyTruyen'},'/m');
+FS.mkdir('/m'); FS.mount(FS.filesystems.NODEFS,{root:(process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''},'/m');
 const mpq = await MPQ.open('/m/VLKT v2.396.w3x','r');
 const rd=n=>{const f=mpq.openFile(n);const d=f.read();f.close();return Buffer.from(d)};
 // w3e

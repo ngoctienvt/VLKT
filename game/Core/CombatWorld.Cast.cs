@@ -265,6 +265,8 @@ public sealed partial class CombatWorld
             : eff.DashSpeed > 0 ? Math.Max(0.06, actualDist / eff.DashSpeed) : eff.DashSeconds;
         res.DashSeconds = dashDur;
         res.DashJumpHeight = eff.DashJumpHeight;
+        // Né (không có trong map gốc): cú nhảy Khinh Công của người chơi (nhảy vồng, không gây sát thương) bất tử suốt thời gian bay.
+        if (caster.IsPlayer && eff.DashJumpHeight > 0 && !eff.DashDamages) caster.EvadeTimer = Math.Max(caster.EvadeTimer, dashDur);
         double dmgMult = 1.0;
         if (!eff.ProcPerWave) foreach (var proc in RollProcs(caster, eff, lv))
         {

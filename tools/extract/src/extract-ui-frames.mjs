@@ -7,8 +7,8 @@ import fs from 'fs';
 import path from 'path';
 import { textureToPngBuffer } from './parsers/blp.mjs';
 
-const SRC = 'E:/VoLamKyTruyen/VLKT23_Data_Pack/VLKT_Data';
-const OUT = 'E:/VoLamKyTruyen/data/raw/ui';
+const SRC = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/VLKT23_Data_Pack/VLKT_Data';
+const OUT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/ui';
 
 // Mẫu tên file -> nhóm thư mục
 const GROUPS = [

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "dau_truong_trieu_hoi",
+    "name": "Đấu Trường Triệu Hồi",
+    "dungeonId": "trieu_hoi_boss",
+    "centerX": -215.0,
+    "centerZ": -412.0,
+    "radius": 30.0,
+    "playerOffsetX": -20.0,
+    "playerOffsetZ": 0.0,
+    "bossOffsetX": 8.0,
+    "bossOffsetZ": 0.0,
+    "pillars": [
+      { "x": -9.0, "z": -13.0, "radius": 1.6 },
+      { "x": -9.0, "z": 13.0, "radius": 1.6 },
+      { "x": 14.0, "z": -16.0, "radius": 1.6 },
+      { "x": 14.0, "z": 16.0, "radius": 1.6 },
+      { "x": 22.0, "z": 0.0, "radius": 1.6 }
+    ]
+  }
+]

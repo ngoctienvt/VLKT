@@ -11,14 +11,14 @@ public sealed class MobBossAreaSkillTests
 {
     private static MobSkillKitDef Kit(string unitId)
     {
-        ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+        ContentDatabase.LoadFromDirectory(TestPaths.Content);
         return MobSkillCatalog.For(unitId)!;
     }
 
     private static string FirstUnitWith(string fn)
     {
         Kit("n050");
-        var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(@"E:\VoLamKyTruyen\game\Content\mob-skills.json"));
+        var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText((TestPaths.Content + "/mob-skills.json")));
         foreach (var kit in doc.RootElement.EnumerateArray())
             foreach (var slot in new[] { "instant", "line", "point", "attack" })
                 if (kit.GetProperty(slot).ValueKind == System.Text.Json.JsonValueKind.Object

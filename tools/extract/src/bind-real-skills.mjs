@@ -1,8 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 
-const RAW = 'E:/VoLamKyTruyen/data/raw';
-const CONTENT = 'E:/VoLamKyTruyen/game/Content';
+const RAW = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
+const CONTENT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/game/Content';
 const realSkills = JSON.parse(fs.readFileSync(path.join(RAW, 'real-sect-skills.json'), 'utf8'));
 const realVfx = JSON.parse(fs.readFileSync(path.join(RAW, 'real-vfx-models.json'), 'utf8'));
 const skills = JSON.parse(fs.readFileSync(path.join(CONTENT, 'skills.json'), 'utf8'));

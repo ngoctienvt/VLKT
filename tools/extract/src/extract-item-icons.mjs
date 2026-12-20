@@ -8,7 +8,7 @@ import path from 'path';
 import { AssetResolver } from './archive.mjs';
 import { textureToPngBuffer } from './parsers/blp.mjs';
 
-const OUT = 'E:/VoLamKyTruyen/data/raw/icons/items';
+const OUT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/icons/items';
 
 const EXACT_ICONS = {
   // Dược phẩm chuẩn VLKT (zzK #1 Kim Sáng Tán, #6 Tiểu Hoàn Đơn)

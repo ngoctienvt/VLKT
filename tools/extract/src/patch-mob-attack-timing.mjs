@@ -9,7 +9,7 @@ import path from 'path';
 import { AssetResolver } from './archive.mjs';
 import { parseSLK } from './parsers/objects.mjs';
 
-const CATALOG = path.join('E:/VoLamKyTruyen/data/raw', 'mob-catalog.json');
+const CATALOG = path.join((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw', 'mob-catalog.json');
 const DEFAULTS = { damagePoint: 0.3, backswing: 0.3, rangeBuffer: 250 / 64 };
 
 const resolver = new AssetResolver();

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const ROOT = 'E:/VoLamKyTruyen';
+const ROOT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '';
 const SKILLS_PATH = path.join(ROOT, 'game/Content/skills.json');
 const AUDIO_ROOT = path.join(ROOT, 'data/raw/audio');
 

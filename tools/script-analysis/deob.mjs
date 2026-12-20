@@ -1,7 +1,7 @@
 // Spike 3: giải mã rawcode ($6E303553 -> 'n05S' /*Tên*/) trong war3map.j
 // usage: node deob.mjs <mapdir> <out.j>
 import fs from 'fs'; import path from 'path'; import {loadTips} from './tips.mjs';
-const [,, mapDir='E:/VoLamKyTruyen/data/_spike/map', outFile='E:/VoLamKyTruyen/data/_spike/war3map.deob.j'] = process.argv;
+const [,, mapDir=(process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/map', outFile=(process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/war3map.deob.j'] = process.argv;
 const strip = s => s.replace(/\|c[0-9a-fA-F]{8}/g,'').replace(/\|r/g,'').replace(/\|n/g,' ');
 // ---- name table from [ID] sections of .txt (unit/ability/item strings)
 const names = new Map();

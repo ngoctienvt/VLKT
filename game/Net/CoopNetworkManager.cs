@@ -62,8 +62,8 @@ public partial class CoopNetworkManager : Node
     public const int DefaultPort = 7777;
     public const int MaxPlayers = 4;
 
-    [Export] public string SaveRootDir { get; set; } = "E:/VoLamKyTruyen/saves";
-    [Export] public string RawDataDir { get; set; } = "E:/VoLamKyTruyen/data/raw";
+    [Export] public string SaveRootDir { get; set; } = ProjectPaths.Saves;
+    [Export] public string RawDataDir { get; set; } = ProjectPaths.RawData;
     [Export] public float SnapshotRateHz { get; set; } = 20f;
     [Export] public float AutoSaveIntervalSeconds { get; set; } = 60f;
     [Export] public double SnapshotRadiusMeters { get; set; } = 135.0;
@@ -108,6 +108,9 @@ public partial class CoopNetworkManager : Node
         if (Pathing != null)
         {
             GD.Print($"[VLKT] PathingMap loaded: {Pathing.Width}x{Pathing.Height} ({Pathing.CellMeters:F2}m/cell)");
+            var arenas = ArenaCatalog.Load(ProjectSettings.GlobalizePath("res://Content"));
+            foreach (var arena in arenas) ArenaCatalog.Carve(Pathing, arena);
+            if (arenas.Count > 0) GD.Print($"[VLKT] Đấu trường riêng: {arenas.Count} sân đã khoét vào bản đồ đường đi");
             Pathing.RegionSize(0); // dựng vùng liên thông ngay lúc nạp, tránh khựng ở lần sinh quái phụ bản đầu tiên
         }
         else
@@ -632,6 +635,8 @@ public partial class CoopNetworkManager : Node
             }
         }
 
+        TickEliteEvents(delta);
+
         // 2. Mobs AI & Respawn (spatially culled for 60 FPS with 1,192+ world mobs)
         var allPlayers = Sessions.Values.Select(p => p.Entity).ToList();
         double aiRadiusSq = AiActiveRadiusMeters * AiActiveRadiusMeters;
@@ -1020,6 +1025,28 @@ public partial class CoopNetworkManager : Node
         IssueMoveOrder(s, x, z, forceRecompute: false);
     }
 
+    /// <summary>Đi theo hướng (WASD): đích là một điểm ngay trước mặt, chỉ tìm đường tại chỗ, không dẫn qua cổng dịch chuyển.</summary>
+    public void SendSteer(float x, float z)
+    {
+        if (IsHost) HandleSteer(1, x, z);
+        else RpcId(1, MethodName.RpcRequestSteer, x, z);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
+    private void RpcRequestSteer(float x, float z) { if (IsHost) HandleSteer(Multiplayer.GetRemoteSenderId(), x, z); }
+
+    private void HandleSteer(long peerId, float x, float z)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return;
+        if (s.Death.IsDead) return;
+        // Chống gửi đích xa: lệnh lái chỉ được cách nhân vật vài mét.
+        if (double.Hypot(x - s.Entity.X, z - s.Entity.Z) > 8.0) return;
+        Combat?.InterruptChannel(s.Entity);
+        s.AutoAttackTargetMobId = "";
+        _portalPendingGoal.Remove(s.PeerId);
+        AssignMovePath(s, x, z, forceRecompute: false);
+    }
+
     public void SendAttackMob(string mobId)
     {
         if (IsHost) HandleAttackMob(1, mobId);
@@ -1123,6 +1150,7 @@ public partial class CoopNetworkManager : Node
     {
         mob.AnimState = "Death";
         mob.DeathCorpseTimer = 1.6;
+        GrantEliteKillBonus(killer, mob);
         Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
         var source = Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId);
         long expGain = mob.IsStaticDummy ? 0 : source != null

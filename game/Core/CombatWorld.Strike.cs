@@ -112,6 +112,12 @@ public sealed partial class CombatWorld
             foreach (var v in victims)
             {
                 if (!v.IsAlive) { continue; }
+                // Người chơi đang né (Khinh Công): đòn của quái/boss trượt hẳn, không sát thương, không dính hiệu ứng.
+                if (v.IsPlayer && v.IsEvading && !p.Caster.IsPlayer)
+                {
+                    rec.Hits.Add(new HitEntry(v.Id, 0, false, true, false));
+                    continue;
+                }
                 var atk = p.Caster.GetEffectiveStats();
                 // Coating already captured Ot at application; OO and oQ remain live per tick.
                 if (p.EffectIndex == -1) { atk = atk.Clone(); atk.DocSat = 0; }

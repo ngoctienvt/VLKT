@@ -4,7 +4,7 @@ import { AssetResolver } from './archive.mjs';
 import { parseDOO } from './parsers/doo.mjs';
 import { tgaToRgba } from './parsers/blp.mjs';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const MODELS_DIR = path.join(RAW_DIR, 'models');
 const NO_WALK_BIT = 0x02;
 
@@ -432,7 +432,7 @@ async function main() {
   for (const sp of worldSpawns.npcs || []) carveCircleGodot(sp.x / 64, -sp.y / 64, 1.5);
   for (const sp of worldSpawns.worldCreeps || []) carveCircleGodot(sp.x / 64, -sp.y / 64, 1.4);
   for (const sp of worldSpawns.worldBosses || []) carveCircleGodot(sp.x / 64, -sp.y / 64, 2.0);
-  const dungeonsPath = 'E:/VoLamKyTruyen/game/Content/dungeons.json';
+  const dungeonsPath = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/game/Content/dungeons.json';
   if (fs.existsSync(dungeonsPath)) {
     const dungeons = JSON.parse(fs.readFileSync(dungeonsPath, 'utf8'));
     for (const dg of dungeons) {

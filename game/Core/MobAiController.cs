@@ -211,6 +211,7 @@ public sealed class MobAiController
     private static void LandBasicAttack(CombatEntity mob, CombatEntity target, Random rng,
         Action<CombatEntity, DamageResult>? onHit)
     {
+        if (target.IsEvading) return; // đang né bằng Khinh Công: đòn đánh thường của quái trượt
         var st = mob.GetEffectiveStats();
         var dmgKind = mob.IsInternalAttack ? DamageKind.Internal : DamageKind.Physical;
         var tst = target.GetEffectiveStats();

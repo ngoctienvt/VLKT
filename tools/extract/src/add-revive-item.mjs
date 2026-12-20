@@ -7,7 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import { iconPathFor } from './item-icon-map.mjs';
 
-const CONTENT_DIR = 'E:/VoLamKyTruyen/game/Content';
+const CONTENT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/game/Content';
 const read = f => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8'));
 const write = (f, d) => fs.writeFileSync(path.join(CONTENT_DIR, f), JSON.stringify(d, null, 2), 'utf8');
 

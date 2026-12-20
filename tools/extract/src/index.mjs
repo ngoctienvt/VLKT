@@ -8,7 +8,7 @@ import { extractObjects } from './parsers/objects.mjs';
 import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
 import { textureToPngBuffer } from './parsers/blp.mjs';
 
-const OUT_DIR = 'E:/VoLamKyTruyen/data/raw';
+const OUT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const args = new Set(process.argv.slice(2));
 const skipModels = args.has('--no-models');
 const skipTextures = args.has('--no-textures');

@@ -7,7 +7,7 @@ namespace VLKT.Core.Tests;
 /// <summary>Kỹ năng chính bật tự động khi đánh thường (Cold Arrows của map gốc) và tầm vũ khí anh hùng.</summary>
 public class HeroBasicAttackRulesTests
 {
-    private static readonly ContentDatabase Content = ContentDatabase.LoadFromDirectory(@"E:\VoLamKyTruyen\game\Content");
+    private static readonly ContentDatabase Content = ContentDatabase.LoadFromDirectory(TestPaths.Content);
 
     private static CombatEntity HeroWith(SkillDefinition skill, int level = 1) => new()
     {

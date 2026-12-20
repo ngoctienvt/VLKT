@@ -8,7 +8,7 @@ import path from 'path';
 import { AssetResolver } from './archive.mjs';
 import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const MODELS_DIR = path.join(RAW_DIR, 'models');
 
 function sanitizePath(p) {

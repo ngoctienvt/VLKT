@@ -11,7 +11,7 @@ import { AssetResolver } from './archive.mjs';
 import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
 import { textureToPngBuffer } from './parsers/blp.mjs';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const MODELS_DIR = path.join(RAW_DIR, 'models');
 const ICONS_DIR = path.join(RAW_DIR, 'icons');
 

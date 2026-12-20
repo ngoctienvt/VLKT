@@ -89,7 +89,7 @@ public sealed record ZoneDefinition(
 /// </summary>
 public partial class WorldManager : Node3D
 {
-    [Export] public string RawDataDir { get; set; } = "E:/VoLamKyTruyen/data/raw";
+    [Export] public string RawDataDir { get; set; } = ProjectPaths.RawData;
     [Export] public bool LoadFullMap { get; set; } = false;
     [Export] public int StreamingRadiusChunks { get; set; } = 3; // 7x7 = 49 chunks (~448m x 448m) around camera/player
 
@@ -357,6 +357,8 @@ public partial class WorldManager : Node3D
 
     /// <summary>Mặt cầu đi được (doodad cầu) để nhân vật đứng trên ván cầu chứ không chìm xuống đáy sông.</summary>
     public WalkableSurfaceMap WalkableSurfaces { get; } = new();
+    /// <summary>Sàn các đấu trường riêng (tâm x, z, bán kính, độ cao): trong vùng này nhân vật đứng trên sàn thay vì địa hình.</summary>
+    public List<(float x, float z, float r, float y)> ArenaDecks { get; } = new();
 
     private static readonly System.Text.RegularExpressions.Regex BridgeFileRe =
         new(@"DD_cau|bridge|brigde", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
@@ -396,6 +398,8 @@ public partial class WorldManager : Node3D
     public float SampleActorHeight(float x, float z)
     {
         if (Terrain == null) return 0f;
+        foreach (var (ax, az, ar, ay) in ArenaDecks)
+            if ((x - ax) * (x - ax) + (z - az) * (z - az) <= ar * ar) return ay;
         float ground = Terrain.SampleHeightAtWorld(x, z);
         float? deck = WalkableSurfaces.SampleDeck(x, z);
         return deck.HasValue ? MathF.Max(ground, deck.Value) : ground;

@@ -11,10 +11,10 @@ import { pathToFileURL } from 'url';
 import { transpileJass } from './jass-transpile.mjs';
 import { loadTips } from './tips.mjs';
 
-const MAP_DIR = 'E:/VoLamKyTruyen/data/_spike/map';
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
-const TRANSPILED_FILE = 'E:/VoLamKyTruyen/data/_spike/war3map.transpiled.mjs';
-const OUT_DIR = 'E:/VoLamKyTruyen/data/raw/sandbox-dump';
+const MAP_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/map';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
+const TRANSPILED_FILE = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/war3map.transpiled.mjs';
+const OUT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/sandbox-dump';
 
 // ---- Exact WC3 StringHash (Jenkins lookup3 hashlittle on uppercase, '/' -> '\') ----
 function wc3StringHash(str) {

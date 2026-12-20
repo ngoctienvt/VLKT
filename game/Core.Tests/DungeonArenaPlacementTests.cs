@@ -9,8 +9,8 @@ namespace VLKT.Core.Tests;
 
 public class DungeonArenaPlacementTests
 {
-    private const string RawDir = "E:/VoLamKyTruyen/data/raw";
-    private const string DungeonsJson = "E:/VoLamKyTruyen/game/Content/dungeons.json";
+    private static readonly string RawDir = TestPaths.Raw;
+    private static readonly string DungeonsJson = TestPaths.Content + "/dungeons.json";
 
     private static PathingMap Grid()
     {

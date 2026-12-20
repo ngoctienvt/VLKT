@@ -1,5 +1,5 @@
 import fs from 'fs';
-const base='https://sites.google.com/view/vlktwiki/';const out='E:/VoLamKyTruyen/reference/wiki/';
+const base='https://sites.google.com/view/vlktwiki/';const out=(process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/reference/wiki/';
 const home=await (await fetch(base+'trangchu')).text();
 const pages=[...new Set([...home.matchAll(/href="\/view\/vlktwiki\/([a-z\/]+)"/g)].map(m=>m[1]))];
 const dec=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n));

@@ -85,6 +85,9 @@ public sealed class CombatEntity
     public double DeathCorpseTimer { get; set; }
     /// <summary>Bất tử (công cụ test /god): không nhận sát thương từ quái.</summary>
     public bool Invulnerable { get; set; }
+    /// <summary>Khung bất tử khi né bằng Khinh Công (giây còn lại): đòn của quái/boss không trúng trong lúc đang nhảy.</summary>
+    public double EvadeTimer { get; set; }
+    public bool IsEvading => EvadeTimer > 0;
     /// <summary>1 hit hạ quái (công cụ test /god): mọi đòn đánh/kỹ năng trúng quái đều hạ gục ngay.</summary>
     public bool OneHitKill { get; set; }
     /// <summary>Tên kẻ đánh cuối cùng gây sát thương lên thực thể này (hiện ở màn trọng thương).</summary>
@@ -215,6 +218,7 @@ public sealed class CombatEntity
     {
         Potions.Tick(this, dt);
         if (AttackCooldownTimer > 0) AttackCooldownTimer = Math.Max(0, AttackCooldownTimer - dt);
+        if (EvadeTimer > 0) EvadeTimer = Math.Max(0, EvadeTimer - dt);
         if (ActionLockTimer > 0)
         {
             ActionLockTimer = Math.Max(0, ActionLockTimer - dt);
