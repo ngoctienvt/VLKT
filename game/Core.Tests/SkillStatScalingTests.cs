@@ -913,3 +913,61 @@ public class CastHpLossTests
         Assert.Equal(1, mob.CurrentHp, 6);                     // không xuống dưới 1
     }
 }
+
+public class SkillItemCostTests
+{
+    [Fact]
+    public void ArrowSkill_NeedsAndConsumesBaoTen()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = db.Skills["duong_gia_ck_10"];
+        var (world, hero, d) = CombatTestKit.Setup(skill);
+        hero.Inventory = new Inventory();
+        hero.Inventory.AddItem("orig_12_bao_ten", 5);
+        Assert.False(world.TryCast(hero, skill, null, 4, 0, out _, out var err));
+        Assert.Equal("Số lượng mũi tên không đủ!", err);
+        hero.Inventory.AddItem("orig_12_bao_ten", 2);
+        Assert.True(world.TryCast(hero, skill, null, 4, 0, out _, out err), err);
+        Assert.Equal(1, hero.Inventory.CountOf("orig_12_bao_ten"));
+    }
+
+    [Fact]
+    public void CoQuanTrap_ConsumedOnlyWhenChannelCompletes()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = db.Skills["duong_mon_05"];
+        var (world, hero, d) = CombatTestKit.Setup(skill);
+        hero.Inventory = new Inventory();
+        hero.Inventory.AddItem("orig_13_co_quan", 2);
+        Assert.True(world.TryCast(hero, skill, null, 3, 0, out _, out var err), err);
+        world.InterruptChannel(hero);
+        Assert.Equal(2, hero.Inventory.CountOf("orig_13_co_quan"));
+        hero.SkillCooldowns.Clear();
+        Assert.True(world.TryCast(hero, skill, null, 3, 0, out _, out err), err);
+        CombatTestKit.Run(world, hero, d, 3.0);
+        Assert.Equal(1, hero.Inventory.CountOf("orig_13_co_quan"));
+    }
+
+    [Fact]
+    public void NguChuyenChi_SetsElementByLevel_RecastCycles_ForbidsAm()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = db.Skills["thieu_lam_tt_04"];
+        var (world, hero, d) = CombatTestKit.Setup(skill, level: 7);   // 7 − 5 = 2 → Mộc, 60s
+        var mob = d.First(x => x.Id == "front");
+        Assert.True(world.TryCast(hero, skill, mob, 0, 0, out _, out var err), err);
+        Assert.Equal(ElementType.Moc, mob.GetEffectiveStats().Element);
+        var inst = mob.Buffs.ActiveBuffs.Single(b => b.Def.Id == "debuff_tltt_ngu_chuyen_chi");
+        Assert.Equal(60, inst.Def.Duration, 6);
+        CombatTestKit.Run(world, hero, d, 1.0);
+        hero.SkillCooldowns.Clear();
+        Assert.True(world.TryCast(hero, skill, mob, 0, 0, out _, out err), err);
+        Assert.Equal(ElementType.Kim, mob.GetEffectiveStats().Element);   // zmi: Mộc → Kim
+        Assert.True(mob.Buffs.ActiveBuffs.Single(b => b.Def.Id == "debuff_tltt_ngu_chuyen_chi").Remaining < 59.5);
+
+        var am = d.First(x => x.Id == "back"); am.BaseStats.Element = ElementType.AmHe;
+        hero.SkillCooldowns.Clear();
+        Assert.False(world.TryCast(hero, skill, am, 0, 0, out _, out err));
+        Assert.Equal("Ngũ Chuyển Chỉ không tác dụng lên thuộc tính Âm!", err);
+    }
+}

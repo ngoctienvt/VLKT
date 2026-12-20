@@ -75,6 +75,8 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       ...(o.castBlockedWhileDancing ? { castBlockedWhileDancing: true } : {}),
       ...(o.endsDance ? { endsDance: true } : {}),
       ...(o.toggleBuff ? { toggleBuff: true } : {}),
+      ...(o.itemCost ? { itemCost: o.itemCost } : {}),
+      ...(o.targetRequirements ? { targetRequirements: o.targetRequirements } : {}),
       ...(o.danceHitHeal ? { danceHitHeal: o.danceHitHeal } : {}),
       effects: o.effects ?? [],
       ...(o.audio ? { audio: o.audio } : prevAudio[idOf(slot.slot)] ? { audio: prevAudio[idOf(slot.slot)] } : {}),

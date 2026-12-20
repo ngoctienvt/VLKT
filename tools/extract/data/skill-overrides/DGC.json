@@ -192,7 +192,13 @@
         "animSpeed": 2
       },
       "sources": {
-        "vfx": "jass:zEA S0F=DGC_hoilongtien.mdl"
+        "vfx": "jass:zEA S0F=DGC_hoilongtien.mdl",
+        "itemCost": "jass:aOyty cần br>=2 (mỗi Bao Tên = 2), trừ 2, thiếu thì \"Số lượng mũi tên không đủ!\""
+      },
+      "itemCost": {
+        "itemId": "orig_12_bao_ten",
+        "count": 1,
+        "message": "Số lượng mũi tên không đủ!"
       }
     },
     "5": {
@@ -351,7 +357,13 @@
         "animSpeed": 3
       },
       "sources": {
-        "vfx": "jass:zEo/zEn DGC_hoilongtien.mdl + DGC_chinhkhitien.mdl"
+        "vfx": "jass:zEo/zEn DGC_hoilongtien.mdl + DGC_chinhkhitien.mdl",
+        "itemCost": "jass:pHef cần br>=2 (mỗi Bao Tên = 2), trừ 2, thiếu thì \"Số lượng mũi tên không đủ!\""
+      },
+      "itemCost": {
+        "itemId": "orig_12_bao_ten",
+        "count": 1,
+        "message": "Số lượng mũi tên không đủ!"
       }
     },
     "8": {
@@ -548,7 +560,13 @@
         "anim": "Spell Four"
       },
       "sources": {
-        "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl"
+        "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl",
+        "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\""
+      },
+      "itemCost": {
+        "itemId": "orig_12_bao_ten",
+        "count": 6,
+        "message": "Số lượng mũi tên không đủ!"
       }
     },
     "11": {

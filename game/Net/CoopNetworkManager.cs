@@ -32,8 +32,10 @@ public sealed class PlayerSession
     public long PeerId { get; set; }
     public string PlayerId { get; set; } = "";
     public string ZoneId { get; set; } = "bien_kinh";
-    public CombatEntity Entity { get; set; } = new();
-    public Inventory Inventory { get; set; } = new();
+    private CombatEntity _entity = new();
+    private Inventory _inventory = new();
+    public CombatEntity Entity { get => _entity; set { _entity = value; _entity.Inventory = _inventory; } }
+    public Inventory Inventory { get => _inventory; set { _inventory = value; _entity.Inventory = value; } }
     public ProgressionState Progression { get; set; } = new();
     public List<QuestProgress> Quests { get; set; } = new();
     public Vector3 TargetMovePos { get; set; }

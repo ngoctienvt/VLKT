@@ -110,6 +110,24 @@ public sealed class Inventory
         return true;
     }
 
+    public int CountOf(string itemId) => Bag.Where(i => i.ItemId == itemId).Sum(i => i.Quantity);
+
+    /// <summary>Trừ qty vật phẩm gộp qua nhiều chồng; không đủ thì không trừ gì.</summary>
+    public bool TryConsume(string itemId, int qty)
+    {
+        if (qty <= 0) return true;
+        if (CountOf(itemId) < qty) return false;
+        foreach (var item in Bag.Where(i => i.ItemId == itemId).ToList())
+        {
+            int take = Math.Min(qty, item.Quantity);
+            item.Quantity -= take;
+            qty -= take;
+            if (item.Quantity <= 0) Bag.Remove(item);
+            if (qty == 0) break;
+        }
+        return true;
+    }
+
     public bool RemoveItem(string itemId, int qty = 1)
     {
         var item = Bag.FirstOrDefault(i => i.ItemId == itemId && i.Quantity >= qty);

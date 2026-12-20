@@ -275,7 +275,14 @@
         "barLabel": "Câu Hồn Tĩnh"
       },
       "sources": {
-        "vfx": "jass:zFr bẫy Đường Môn"
+        "vfx": "jass:zFr bẫy Đường Môn",
+        "itemCost": "jass:pq5a cần bM>=3 (1 Cơ Quan = 3), tchi trừ 3 khi gồng xong"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 1,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 1 Cơ Quan để đặt cạm bẫy!"
       }
     },
     "6": {
@@ -786,7 +793,14 @@
       ],
       "sources": {
         "handler": "jass:FEqJ/zBZ/zBY + oJ0mi B2==9",
-        "unmodeled": "Tiêu hao 3 Cơ Quan (bM) và dựng vòng 18 trụ vật lý (zBt)"
+        "unmodeled": "Vòng 18 trụ vật lý (zBt) chưa port.",
+        "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 3,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 3 Cơ Quan để đặt cạm bẫy!"
       }
     }
   }

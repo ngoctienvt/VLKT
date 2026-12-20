@@ -91,6 +91,8 @@ public sealed partial class CombatWorld
     private void Release(ActiveChannel ch)
     {
         ch.Released = true;
+        if (ch.Skill.ItemCost is { ConsumeOnRelease: true } ic && ch.Caster.Inventory != null && !ch.Caster.FreeCasting)
+            ch.Caster.Inventory.TryConsume(ic.ItemId, ic.CountFor(ch.Target));
         var immediate = new List<PendingStrike>();
         for (int i = 0; i < ch.Skill.Effects.Count; i++)
             if (!ch.Skill.IsProcOnlyEffect(i))

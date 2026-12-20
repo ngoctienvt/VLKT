@@ -4453,6 +4453,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_12_bao_ten",
+      "count": 1,
+      "message": "Số lượng mũi tên không đủ!"
+    },
     "effects": [
       {
         "kind": "Projectile",
@@ -4496,7 +4501,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zEA S0F=DGC_hoilongtien.mdl"
+      "vfx": "jass:zEA S0F=DGC_hoilongtien.mdl",
+      "itemCost": "jass:aOyty cần br>=2 (mỗi Bao Tên = 2), trừ 2, thiếu thì \"Số lượng mũi tên không đủ!\""
     }
   },
   {
@@ -4729,6 +4735,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_12_bao_ten",
+      "count": 1,
+      "message": "Số lượng mũi tên không đủ!"
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -4762,7 +4773,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zEo/zEn DGC_hoilongtien.mdl + DGC_chinhkhitien.mdl"
+      "vfx": "jass:zEo/zEn DGC_hoilongtien.mdl + DGC_chinhkhitien.mdl",
+      "itemCost": "jass:pHef cần br>=2 (mỗi Bao Tên = 2), trừ 2, thiếu thì \"Số lượng mũi tên không đủ!\""
     }
   },
   {
@@ -5004,6 +5016,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_12_bao_ten",
+      "count": 6,
+      "message": "Số lượng mũi tên không đủ!"
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -5061,7 +5078,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl"
+      "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl",
+      "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\""
     }
   },
   {
@@ -7299,6 +7317,12 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_13_co_quan",
+      "count": 1,
+      "consumeOnRelease": true,
+      "message": "Yêu cầu 1 Cơ Quan để đặt cạm bẫy!"
+    },
     "effects": [
       {
         "kind": "Trap",
@@ -7339,7 +7363,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zFr bẫy Đường Môn"
+      "vfx": "jass:zFr bẫy Đường Môn",
+      "itemCost": "jass:pq5a cần bM>=3 (1 Cơ Quan = 3), tchi trừ 3 khi gồng xong"
     }
   },
   {
@@ -8106,6 +8131,12 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_13_co_quan",
+      "count": 3,
+      "consumeOnRelease": true,
+      "message": "Yêu cầu 3 Cơ Quan để đặt cạm bẫy!"
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -8160,7 +8191,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "handler": "jass:FEqJ/zBZ/zBY + oJ0mi B2==9",
-      "unmodeled": "Tiêu hao 3 Cơ Quan (bM) và dựng vòng 18 trụ vật lý (zBt)"
+      "unmodeled": "Vòng 18 trụ vật lý (zBt) chưa port.",
+      "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong"
     }
   },
   {
@@ -18074,6 +18106,21 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_10_thien_phat_chau",
+      "count": 1,
+      "message": "Cần 1 Thiên Phật Châu để thi triển kỹ năng!"
+    },
+    "targetRequirements": [
+      {
+        "lacksBuffId": "debuff_tltt_pha_ma_chu",
+        "message": "Mục tiêu đang trúng Phá Ma chú!"
+      },
+      {
+        "elementNot": "AmHe",
+        "message": "Ngũ Chuyển Chỉ không tác dụng lên thuộc tính Âm!"
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -18088,8 +18135,29 @@
         },
         "sources": {
           "debuff": "jass:eCvm/zmg duy trì 60s (L1-5: 30s, L6-10: 60s)",
-          "unmodeled": "Chuyển đổi ngũ hành mục tiêu và tiêu hao 1 Thiên Phật Châu"
-        }
+          "element": "jass:eCvm/zmg: đổi thuộc tính mục tiêu sang GH[L] (L≤5) hoặc GH[L−5] (Kim, Mộc, Thủy, Hỏa, Thổ), 30s (L1-5) hoặc 60s (L6-10); mục tiêu đã có Std thì zmi đổi Kim→Hỏa→Thủy→Thổ→Mộc→Kim, giữ thời gian; hết thì trả thuộc tính cũ",
+          "cost": "jass:eCvm bv>=2 (1 Thiên Phật Châu), cấm mục tiêu Âm hoặc đang có A027 Phá Ma Chú; mật tịch W9/qd (+thời gian) chưa port"
+        },
+        "buffElementByLevel": true,
+        "buffDurationByLevel": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "buffElementCycle": [
+          "Kim",
+          "Hoa",
+          "Thuy",
+          "Tho",
+          "Moc"
+        ]
       }
     ],
     "audio": {
@@ -18261,6 +18329,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_11_pha_ma_chu",
+      "count": 1,
+      "bossTargetCount": 10,
+      "message": "Yêu cầu Phá Ma Chú để thi triển kỹ năng !"
+    },
+    "targetRequirements": [
+      {
+        "elementIs": "AmHe",
+        "message": "Kỹ năng chỉ có thể thi triển lên quái vật thuộc tính Âm!"
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -18277,7 +18357,8 @@
               "stat": "TocChayPct",
               "value": -0.2
             }
-          ]
+          ],
+          "overrideElement": "VoHe"
         },
         "buffDurationBase": 18,
         "buffDurationPerLevel": 2,
@@ -18299,7 +18380,8 @@
         ],
         "sources": {
           "debuff": "jass:tnidv/zmx 18+2L giây giảm 20% tốc chạy; proc Kim Chử Trấn Ma zzj(100%,5s) + duy trì 60s",
-          "unmodeled": "Chuyển mục tiêu thuộc tính Âm thành Vô thuộc tính và tiêu hao vật phẩm Phá Ma Chú"
+          "unmodeled": "Thời gian (18+2L) và xác suất Kim Chử Trấn Ma trong JASS lấy cấp ô 4 (Ngũ Chuyển Chỉ) chứ không phải ô 6; ở đây dùng cấp ô 6. Mục tiêu đã có Phá Ma Chú thì JASS báo Trượt. Mật tịch W9/qd chưa port.",
+          "element": "jass:tnidv chỉ lên mục tiêu Âm (z8c==fY); zmx gỡ GH[6] (Âm thành Vô thuộc tính) trong thời gian hiệu lực; bP>=2 (1 Phá Ma Chú), Thủ Lĩnh cần 20 (10 Phá Ma Chú)"
         }
       }
     ],
@@ -18740,6 +18822,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "itemCost": {
+      "itemId": "orig_10_thien_phat_chau",
+      "count": 1,
+      "message": "Cần 1 Thiên Phật Châu để thi triển kỹ năng!"
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -18785,7 +18872,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zFm Dau=TLTT_batdongminhvuong.mdl; âm thanh batdongsound.mp3"
+      "vfx": "jass:zFm Dau=TLTT_batdongminhvuong.mdl; âm thanh batdongsound.mp3",
+      "itemCost": "jass:fcvlx bv>=2 (1 Thiên Phật Châu) trừ lúc thi triển"
     }
   },
   {

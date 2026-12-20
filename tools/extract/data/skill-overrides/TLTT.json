@@ -171,8 +171,29 @@
           },
           "sources": {
             "debuff": "jass:eCvm/zmg duy trì 60s (L1-5: 30s, L6-10: 60s)",
-            "unmodeled": "Chuyển đổi ngũ hành mục tiêu và tiêu hao 1 Thiên Phật Châu"
-          }
+            "element": "jass:eCvm/zmg: đổi thuộc tính mục tiêu sang GH[L] (L≤5) hoặc GH[L−5] (Kim, Mộc, Thủy, Hỏa, Thổ), 30s (L1-5) hoặc 60s (L6-10); mục tiêu đã có Std thì zmi đổi Kim→Hỏa→Thủy→Thổ→Mộc→Kim, giữ thời gian; hết thì trả thuộc tính cũ",
+            "cost": "jass:eCvm bv>=2 (1 Thiên Phật Châu), cấm mục tiêu Âm hoặc đang có A027 Phá Ma Chú; mật tịch W9/qd (+thời gian) chưa port"
+          },
+          "buffElementByLevel": true,
+          "buffDurationByLevel": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "buffElementCycle": [
+            "Kim",
+            "Hoa",
+            "Thuy",
+            "Tho",
+            "Moc"
+          ]
         }
       ],
       "cast": {
@@ -181,7 +202,22 @@
       },
       "sources": {
         "vfx": "jass:eCvm StE=TLTT_nguchuyenchi.mdl tại ngực mục tiêu"
-      }
+      },
+      "itemCost": {
+        "itemId": "orig_10_thien_phat_chau",
+        "count": 1,
+        "message": "Cần 1 Thiên Phật Châu để thi triển kỹ năng!"
+      },
+      "targetRequirements": [
+        {
+          "lacksBuffId": "debuff_tltt_pha_ma_chu",
+          "message": "Mục tiêu đang trúng Phá Ma chú!"
+        },
+        {
+          "elementNot": "AmHe",
+          "message": "Ngũ Chuyển Chỉ không tác dụng lên thuộc tính Âm!"
+        }
+      ]
     },
     "5": {
       "tags": [
@@ -292,7 +328,8 @@
                 "stat": "TocChayPct",
                 "value": -0.2
               }
-            ]
+            ],
+            "overrideElement": "VoHe"
           },
           "buffDurationBase": 18,
           "buffDurationPerLevel": 2,
@@ -314,7 +351,8 @@
           ],
           "sources": {
             "debuff": "jass:tnidv/zmx 18+2L giây giảm 20% tốc chạy; proc Kim Chử Trấn Ma zzj(100%,5s) + duy trì 60s",
-            "unmodeled": "Chuyển mục tiêu thuộc tính Âm thành Vô thuộc tính và tiêu hao vật phẩm Phá Ma Chú"
+            "unmodeled": "Thời gian (18+2L) và xác suất Kim Chử Trấn Ma trong JASS lấy cấp ô 4 (Ngũ Chuyển Chỉ) chứ không phải ô 6; ở đây dùng cấp ô 6. Mục tiêu đã có Phá Ma Chú thì JASS báo Trượt. Mật tịch W9/qd chưa port.",
+            "element": "jass:tnidv chỉ lên mục tiêu Âm (z8c==fY); zmx gỡ GH[6] (Âm thành Vô thuộc tính) trong thời gian hiệu lực; bP>=2 (1 Phá Ma Chú), Thủ Lĩnh cần 20 (10 Phá Ma Chú)"
           }
         }
       ],
@@ -324,7 +362,19 @@
       },
       "sources": {
         "vfx": "jass:tnidv SZs=TLTT_phamachu.mdl"
-      }
+      },
+      "itemCost": {
+        "itemId": "orig_11_pha_ma_chu",
+        "count": 1,
+        "bossTargetCount": 10,
+        "message": "Yêu cầu Phá Ma Chú để thi triển kỹ năng !"
+      },
+      "targetRequirements": [
+        {
+          "elementIs": "AmHe",
+          "message": "Kỹ năng chỉ có thể thi triển lên quái vật thuộc tính Âm!"
+        }
+      ]
     },
     "7": {
       "passive": true,
@@ -622,7 +672,13 @@
         "barLabel": "Bất Động Minh Vương"
       },
       "sources": {
-        "vfx": "jass:zFm Dau=TLTT_batdongminhvuong.mdl; âm thanh batdongsound.mp3"
+        "vfx": "jass:zFm Dau=TLTT_batdongminhvuong.mdl; âm thanh batdongsound.mp3",
+        "itemCost": "jass:fcvlx bv>=2 (1 Thiên Phật Châu) trừ lúc thi triển"
+      },
+      "itemCost": {
+        "itemId": "orig_10_thien_phat_chau",
+        "count": 1,
+        "message": "Cần 1 Thiên Phật Châu để thi triển kỹ năng!"
       }
     },
     "12": {

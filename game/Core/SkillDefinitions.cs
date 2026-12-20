@@ -528,6 +528,12 @@ public sealed partial class SkillEffectDef
     /// <summary>Xác suất (%) gỡ khống chế mỗi nhịp của buff theo cấp: Base + PerLevel × cấp (CBB Nê Thu Công 25+5L).</summary>
     public double BuffCleanseChanceBase { get; set; }
     public double BuffCleanseChancePerLevel { get; set; }
+    /// <summary>Buff đổi ngũ hành người mang theo cấp: Kim, Mộc, Thủy, Hỏa, Thổ lặp lại mỗi 5 cấp (TLTT Ngũ Chuyển Chỉ GH[L hoặc L−5]).</summary>
+    public bool BuffElementByLevel { get; set; }
+    /// <summary>Thời lượng buff theo bảng cấp (phần tử cấp−1, quá bảng lấy phần tử cuối).</summary>
+    public List<double> BuffDurationByLevel { get; set; } = new();
+    /// <summary>Thi triển lên mục tiêu đã mang buff đổi ngũ hành: đổi sang hệ kế tiếp trong vòng này, giữ thời gian còn lại (zmi).</summary>
+    public List<ElementType> BuffElementCycle { get; set; } = new();
     /// <summary>Nội lực trừ mỗi nhịp buff theo cấp: Base + PerLevel × cấp (TLTG Kim Chung Tráo 4L).</summary>
     public double BuffTickMpCostBase { get; set; }
     public double BuffTickMpCostPerLevel { get; set; }
@@ -610,6 +616,10 @@ public sealed class SkillDefinition
     public PassiveCycleDef? PassiveCycle { get; set; }
     /// <summary>Thi triển lại khi đang có buff của hiệu ứng ApplyBuff đầu tiên thì tắt buff đó (vd. Kim Chung Tráo).</summary>
     public bool ToggleBuff { get; set; }
+    /// <summary>Vật phẩm tiêu hao mỗi lần thi triển (map gốc đếm br/bv/bP/bM).</summary>
+    public ItemCostDef? ItemCost { get; set; }
+    /// <summary>Điều kiện mục tiêu (ngũ hành, không mang buff) kèm thông báo khi không đạt.</summary>
+    public List<TargetRequirementDef> TargetRequirements { get; set; } = new();
     /// <summary>Bị động VDB Cao Cấp (rl > 0): cộng (0.10 + 0.05×rl) × Thân pháp vào Ngoại công.</summary>
     public bool PassiveCaoCapThanPhapToNgoaiCong { get; set; }
     public bool IsPassive { get; set; }
@@ -691,4 +701,33 @@ public sealed class PassiveCycleDef
 {
     public double OnSeconds { get; set; }
     public double PeriodSeconds { get; set; }
+}
+
+public sealed class ItemCostDef
+{
+    public string ItemId { get; set; } = "";
+    public int Count { get; set; } = 1;
+    /// <summary>Số lượng khi mục tiêu là Thủ Lĩnh; 0 = như Count (TLTT Phá Ma Chú: 10).</summary>
+    public int BossTargetCount { get; set; }
+    public string Message { get; set; } = "";
+    /// <summary>Chiêu gồng có cổng: chỉ trừ khi gồng xong (bị ngắt thì không mất), như DMAK tchi/mgje.</summary>
+    public bool ConsumeOnRelease { get; set; }
+    public int CountFor(CombatEntity? target) => target is { IsBoss: true } && BossTargetCount > 0 ? BossTargetCount : Count;
+}
+
+public sealed class TargetRequirementDef
+{
+    public ElementType? ElementIs { get; set; }
+    public ElementType? ElementNot { get; set; }
+    public string LacksBuffId { get; set; } = "";
+    public string Message { get; set; } = "";
+
+    public bool IsMet(CombatEntity target)
+    {
+        var el = target.GetEffectiveStats().Element;
+        if (ElementIs is { } must && el != must) return false;
+        if (ElementNot is { } not && el == not) return false;
+        if (LacksBuffId.Length > 0 && target.Buffs.ActiveBuffs.Any(b => b.Def.Id == LacksBuffId)) return false;
+        return true;
+    }
 }

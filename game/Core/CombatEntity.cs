@@ -265,6 +265,9 @@ public sealed class CombatEntity
     public Dictionary<string, double> PeriodicHealTimers { get; } = new();
     /// <summary>Đồng hồ chu kỳ bị động bật/tắt theo kỹ năng (giây kể từ khi bắt đầu chu kỳ).</summary>
     public Dictionary<string, double> PassiveCycleTimers { get; } = new();
+    /// <summary>Túi đồ của người chơi (phía host gắn vào), để chiêu tiêu hao vật phẩm như Bao Tên, Thiên Phật Châu.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public Inventory? Inventory { get; set; }
 
     /// <summary>Bị động có chu kỳ (vd. VDB Quân Tử Công: bật 9s trong mỗi 10s) chỉ cộng chỉ số trong phần bật.</summary>
     public bool IsPassiveCycleOn(string id, SkillDefinition sk)

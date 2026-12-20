@@ -165,7 +165,12 @@ public static class DebugLoadout
             ("km_dong_nhan", 10),
             ("km_ngan_nhan", 10),
             ("km_kim_nhan", 10),
-            ("km_huyen_hoang_dan", 5)
+            ("km_huyen_hoang_dan", 5),
+            // Vật phẩm chiêu tiêu hao (Bao Tên, Thiên Phật Châu, Phá Ma Chú, Cơ Quan).
+            ("orig_12_bao_ten", 99),
+            ("orig_10_thien_phat_chau", 99),
+            ("orig_11_pha_ma_chu", 99),
+            ("orig_13_co_quan", 99)
         };
         foreach (var (id, qty) in bagItems)
         {

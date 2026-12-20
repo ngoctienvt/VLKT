@@ -33,10 +33,14 @@ public sealed partial class CombatWorld
             if (caster.CurrentMp < skill.ManaAtLevel(lv)) { error = "Không đủ nội lực."; return false; }
             if (skill.StaminaCost > 0 && StaminaOf(caster) < skill.StaminaCost) { error = "Không đủ thể lực."; return false; }
             if (skill.NoKhiCost > 0 && caster.NoKhi < skill.NoKhiCost) { error = $"Cần {skill.NoKhiCost} ô Nộ Khí để thi triển kỹ năng."; return false; }
+            if (skill.ItemCost is { } ic && caster.Inventory != null && caster.Inventory.CountOf(ic.ItemId) < ic.CountFor(target))
+            { error = ic.Message.Length > 0 ? ic.Message : "Không đủ vật phẩm để thi triển kỹ năng."; return false; }
         }
         Register(caster);
         var spec = skill.Cast;
         if (spec?.Targeting == SkillTargeting.Unit && target == null) { error = "Cần chọn mục tiêu."; return false; }
+        if (target != null && skill.TargetRequirements.FirstOrDefault(r => !r.IsMet(target)) is { } failed)
+        { error = failed.Message.Length > 0 ? failed.Message : "Mục tiêu không hợp lệ."; return false; }
         // Lệnh mới thay lệnh cũ: đang gồng chiêu khác thì huỷ chiêu đó (như WC3 đổi order).
         InterruptChannel(caster);
         if (spec?.Targeting == SkillTargeting.Self) { target = null; tx = caster.X; tz = caster.Z; }
@@ -58,6 +62,8 @@ public sealed partial class CombatWorld
             if (cd > 0) caster.SkillCooldowns[skill.Id] = cd;
             if (skill.StaminaCost > 0) SpendStamina(caster, skill.StaminaCost);
             if (skill.NoKhiCost > 0) caster.AddNoKhi(-skill.NoKhiCost);
+            if (skill.ItemCost is { } ic2 && caster.Inventory != null && !(ic2.ConsumeOnRelease && spec?.Gated == true))
+                caster.Inventory.TryConsume(ic2.ItemId, ic2.CountFor(target));
         }
         if (skill.NoKhiGain != 0) caster.AddNoKhi(skill.NoKhiGain);
         if (skill.EndsDance) EndDance(caster);
@@ -472,6 +478,18 @@ public sealed partial class CombatWorld
         }
         foreach (var r in recipients)
         {
+            if (eff.BuffElementCycle.Count > 0 && r.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == def.Id) is { Def.OverrideElement: { } cur } held)
+            {
+                int i = eff.BuffElementCycle.IndexOf(cur);
+                if (i < 0) continue;
+                var next = CloneBuff(held.Def);
+                next.OverrideElement = eff.BuffElementCycle[(i + 1) % eff.BuffElementCycle.Count];
+                double remaining = held.Remaining;
+                r.Buffs.Replace(next, caster.Id);
+                r.Buffs.ActiveBuffs.First(b => b.Def.Id == def.Id).Remaining = remaining;
+                RaiseBuffGiven(r, next, res);
+                continue;
+            }
             if (eff.PullToCenter && eff.Buff.IsDebuff && !r.IsBoss)
                 Displace(r, res.TargetX - r.X, res.TargetZ - r.Z, 0.1);
             GiveBuff(caster, r, def, res);
@@ -489,6 +507,7 @@ public sealed partial class CombatWorld
             && eff.BuffDurationBase == 0 && eff.BuffDurationPerLevel == 0
             && eff.BuffTickHealPctBase == 0 && eff.BuffTickHealPctPerLevel == 0
             && eff.BuffCleanseChanceBase == 0 && eff.BuffCleanseChancePerLevel == 0
+            && !eff.BuffElementByLevel && eff.BuffDurationByLevel.Count == 0
             && eff.BuffTickMpCostBase == 0 && eff.BuffTickMpCostPerLevel == 0
             && eff.BuffAttackedReflectBase == 0 && eff.BuffAttackedReflectPerLevel == 0
             && eff.DotScaleBase == 0 && eff.DotScalePerLevel == 0
@@ -502,6 +521,10 @@ public sealed partial class CombatWorld
         {
             c.Duration = eff.BuffDurationBase + eff.BuffDurationPerLevel * lv;
         }
+        if (eff.BuffDurationByLevel.Count > 0)
+            c.Duration = eff.BuffDurationByLevel[Math.Clamp(lv - 1, 0, eff.BuffDurationByLevel.Count - 1)];
+        if (eff.BuffElementByLevel && lv > 0)
+            c.OverrideElement = (ElementType)((lv - 1) % 5 + 1);
         if (eff.DamageNegateBase != 0 || eff.DamageNegatePerLevel != 0)
             c.DamageNegateChancePct = eff.DamageNegateBase + eff.DamageNegatePerLevel * lv;
         if (eff.DamageHalveBase != 0 || eff.DamageHalvePerLevel != 0)
