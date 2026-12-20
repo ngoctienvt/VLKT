@@ -62,6 +62,10 @@ public partial class MatTichWindow : GameWindow
         _trainBtn.AddThemeFontSizeOverride("font_size", VlktTheme.FontTiny);
         _trainBtn.Pressed += OnMatTichAction;
         leftV.AddChild(_trainBtn);
+        var jh = new Button { Text = "Mật Tịch Giang Hồ", CustomMinimumSize = new Vector2(0, 26), FocusMode = Control.FocusModeEnum.None };
+        jh.AddThemeFontSizeOverride("font_size", VlktTheme.FontTiny);
+        jh.Pressed += () => _main.Ui.Windows.Open("jianghu");
+        leftV.AddChild(jh);
 
         leftV.AddChild(new ColorRect { Color = new Color(UiColors.Jade, 0.4f), CustomMinimumSize = new Vector2(0, 1) });
         _yqHeader = ScreenKit.Text("Yếu Quyết (0/0 ô khảm)", VlktTheme.FontTiny, UiColors.Accent, true, HorizontalAlignment.Center);

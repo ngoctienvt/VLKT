@@ -176,6 +176,10 @@ public sealed class ProgressionState
     public int TranPhaiBookLevel { get; set; } = 0; // CS4+
     /// <summary>Bậc Mật Tịch môn phái (map gốc qL: 0 = chưa có, 1 = Sơ Cấp, 2 = Cao Cấp).</summary>
     public HashSet<int> JianghuTomes { get; set; } = new();
+    /// <summary>Mật Tịch Giang Hồ: cấp từng cuốn (map gốc Ni[c8], 1..10). Cuốn có trong JianghuTomes mà thiếu ở đây coi là cấp 1.</summary>
+    public Dictionary<int, int> JianghuTomeLevels { get; set; } = new();
+    /// <summary>Cuốn Mật Tịch Giang Hồ đang dùng (map gốc DPI, 0 = không).</summary>
+    public int JianghuEquipped { get; set; }
     public int MatTichTier { get; set; } = 0;
     /// <summary>Cấp tu luyện Mật Tịch môn phái (map gốc qV: 0..100). Mỗi 10 cấp mở 1 tầng kỹ năng ô 14.</summary>
     public int MatTichLevel { get; set; } = 0;
@@ -419,6 +423,7 @@ public sealed class ProgressionState
     public List<StatModifier> GetProgressionModifiers(string? sectId = null, string? branchId = null)
     {
         var mods = new List<StatModifier>();
+        mods.AddRange(JianghuTomeRules.Modifiers(this));
         if (ChuyenSinh > 0)
         {
             // Theo bản gốc z1K (war3map.deob.j:91097): mọi hướng +35*CS cả 4 tiềm năng + hiệu ứng theo nhánh

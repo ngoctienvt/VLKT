@@ -53,6 +53,8 @@ public partial class CoopNetworkManager
         // Sự kiện "bị công kích" bắn lúc bắt đầu vung (boss hẹn chiêu, quái rảnh quay sang đánh trả).
         ai.OnAttackedBy(hero);
         Combat?.OnHeroBasicAttackSwing(hero, mob);
+        ApplyJianghuBasicAttack(s, mob);
+        if (!mob.IsAlive) return;
         var instant = swing.Advance(hero, delta, reach);
         if (instant != null) LandHeroBasicAttack(s, instant);
     }

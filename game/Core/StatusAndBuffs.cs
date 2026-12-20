@@ -82,6 +82,9 @@ public sealed class BuffDefinition
     public double CleanseChancePct { get; set; }
     /// <summary>Mỗi nhịp trừ nội lực này; không đủ (≤ chi phí) thì buff tự tắt (TLTG Kim Chung Tráo yid0p: 4L/s).</summary>
     public double TickMpCost { get; set; }
+    /// <summary>Mỗi nhịp trả được TickMpCost thì cộng thêm TickPaidStatGain vào modifier TickPaidStat của buff (Lăng Ba Vi Bộ bibgn: +10 tốc chạy). Def phải là bản riêng của lần gắn.</summary>
+    public StatKey? TickPaidStat { get; set; }
+    public double TickPaidStatGain { get; set; }
     /// <summary>Ẩn thân kiểu Wind Walk: sau StealthFadeSeconds thì quái không chọn làm mục tiêu; đánh thường hoặc ra chiêu thì mất buff.</summary>
     public bool Stealth { get; set; }
     /// <summary>Thủ Lĩnh mang buff này không dùng được chiêu Boss Instant/Line/Point (MGTB Phong Binh Lệnh zmu ẩn 3 chiêu).</summary>
@@ -201,7 +204,7 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
-        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, TickPaidStat = TickPaidStat, TickPaidStatGain = TickPaidStatGain, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AttackedHealChancePct = AttackedHealChancePct, AttackedHealPctMaxHp = AttackedHealPctMaxHp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,

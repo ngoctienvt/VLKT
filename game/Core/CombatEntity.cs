@@ -353,7 +353,16 @@ public sealed class CombatEntity
             if (buff.Def.DrainPetPct > 0 || buff.Def.AuraPoisonFlat > 0) DamageSink?.OnBuffTick?.Invoke(this, buff);
             if (buff.Def.TickMpCost > 0)
             {
-                if (CurrentMp > buff.Def.TickMpCost) CurrentMp -= buff.Def.TickMpCost;
+                if (CurrentMp > buff.Def.TickMpCost)
+                {
+                    CurrentMp -= buff.Def.TickMpCost;
+                    if (buff.Def.TickPaidStat is { } ps)
+                    {
+                        int i = buff.Def.Modifiers.FindIndex(m => m.Stat == ps);
+                        if (i >= 0) buff.Def.Modifiers[i] = buff.Def.Modifiers[i] with { Value = buff.Def.Modifiers[i].Value + buff.Def.TickPaidStatGain };
+                        else buff.Def.Modifiers.Add(new StatModifier(buff.Def.Id, ps, buff.Def.TickPaidStatGain));
+                    }
+                }
                 else (expired ??= new()).Add(buff.Def.Id);
             }
             if (buff.Def.CleanseControls != ControlStatus.None

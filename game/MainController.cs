@@ -663,6 +663,7 @@ public partial class MainController : Node3D
             string action = VLKT.UI.Keybinds.ActionFor(key.Keycode);
             if (action == "attack_move") { _attackMoveArmed = true; Hud.PushLog("[color=orange]A-Click: Chọn mục tiêu để tấn công.[/color]"); }
             else if (action.StartsWith("slot_")) CastHotkeySkill(action[5..]);
+            else if (action == "jianghu_cast") Net.DoUiAction("jianghu", "cast");
         }
     }
 

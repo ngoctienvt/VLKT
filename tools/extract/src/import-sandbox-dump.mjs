@@ -226,6 +226,14 @@ function build(){
       slot.outputItemId='';
       continue;
     }
+    if((slot.id>=545 && slot.id<=554) || (slot.id>=694 && slot.id<=698)){
+      // z1k (VfZ 6..15) / z14 (VfZ 15+Fg) / Kinh Vu Lan (VfZ 20): mở khóa Mật Tịch Giang Hồ, trùng thì z0V mảnh.
+      const tome=slot.id<=554 ? slot.id-539 : slot.id-678;
+      assert.equal(slot.iconPath,`icons/shop/mattichgh_${tome}.png`);
+      slot.tomeId=tome;
+      slot.duplicateFragmentId=byMap.get(242).runtimeId;
+      slot.outputItemId='';
+    }
     for(const req of recipe.requirements){
       const mat=slot.reqMaterials.find(m=>m.name===req.name && m.qty===req.qty);
       if(bind(slot,req,mat))continue;

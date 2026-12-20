@@ -23,6 +23,7 @@ public static class Keybinds
         ("activity", "Thời Gian Hoạt Động", Key.Tab), ("guild", "Bang Hội", Key.H),
         ("kinhmach", "Kinh Mạch", Key.L), ("progression", "Tiến Cấp", Key.U), ("map", "Bản Đồ & Phụ Bản", Key.M),
         ("settings", "Cài Đặt", Key.P),
+        ("jianghu_cast", "Mật Tịch Giang Hồ: thi triển", Key.V),
         ("test_sect", "Đổi Phái (test)", Key.F8),
     };
 

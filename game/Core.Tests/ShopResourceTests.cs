@@ -742,6 +742,19 @@ public class ShopResourceTests
         Assert.Equal(2,Assert.Single(inv.Bag).Quantity);
     }
 
+    [Theory]
+    [InlineData(548,9,2)] [InlineData(554,15,3)]
+    public void EventShopTomesUnlockOnceThenGiveTierFragments(int slot,int tome,int tier)
+    {
+        state.EventPoints=200;
+        Assert.True(Buy(slot));
+        Assert.Equal(1,JianghuTomeRules.Level(state,tome));
+        Assert.Empty(inv.Bag);
+        Assert.True(Buy(slot));
+        Assert.Equal(tier,Assert.Single(inv.Bag,i=>i.ItemId=="map_item_242").Quantity);
+        Assert.Equal(1,JianghuTomeRules.Level(state,tome));
+    }
+
     [Fact]
     public void HerbsUseMilitaryStockAndNotBagSpace()
     {
@@ -784,14 +797,18 @@ public class ShopResourceTests
     [Fact]
     public void FiveColorPointsChargedOnceOnlyAfterSpaceCheck()
     {
-        state.NguSacChiTinh=6;
+        // z14 → VfZ(16): lần đầu mở khóa Mật Tịch Giang Hồ (không cần ô trống), trùng thì 4 Mảnh Mật Tịch cần ô trống.
+        state.NguSacChiTinh=12;
         inv.MaxBagSlots=0;
+        Assert.True(Buy(694));
+        Assert.Equal(6,state.NguSacChiTinh);
+        Assert.Equal(1,JianghuTomeRules.Level(state,16));
         Assert.False(Buy(694));
         Assert.Equal(6,state.NguSacChiTinh);
         inv.MaxBagSlots=1;
         Assert.True(Buy(694));
         Assert.Equal(0,state.NguSacChiTinh);
-        Assert.Single(inv.Bag);
+        Assert.Equal(4,Assert.Single(inv.Bag).Quantity);
     }
     [Fact]
     public void DragonPearlNeedsSixDistinctFragments()

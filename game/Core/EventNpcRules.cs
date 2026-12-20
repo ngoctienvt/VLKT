@@ -123,10 +123,9 @@ public static class EventItemRules
     /// <summary>VfZ → sXgtv: mật tịch giang hồ c8; đã có thì nhận z0V(c8) Mảnh Mật Tịch.</summary>
     public static void GiveTome(RepeatableQuestEnv env, int c8)
     {
-        if (env.Prog.JianghuTomes.Add(c8)) { env.Say($"Kích hoạt mật tịch giang hồ {c8}!"); return; }
-        int lu = c8 >= 16 ? 4 : c8 >= 11 ? 3 : c8 >= 6 ? 2 : 1;
-        env.GiveItem(MatTichFragment, lu);
-        env.Say($"Bạn đã sở hữu mật tịch này, nhận được {lu} Mảnh Mật Tịch!");
+        int lu = JianghuTomeRules.Learn(env.Prog, c8, out string msg);
+        if (lu > 0) env.GiveItem(MatTichFragment, lu);
+        env.Say(msg);
     }
 
     /// <summary>Thực hiện một dòng bảng thưởng.</summary>
