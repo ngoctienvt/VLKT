@@ -129,6 +129,10 @@ public partial class NpcDialogWindow : GameWindow
             }
         }
 
+        // Cây Tứ Linh (n08W): kỹ năng YndM Nuôi Dưỡng
+        if (options.Count == 0 && _rawUnitId == "n08W" && _main.Content.NpcCatalog.GetMenuOption(90) is { } nuoi)
+            options.Add((nuoi.Id, nuoi.Title, nuoi.Description));
+
         // Fallback cho các NPC không có trong bảng VeJ gốc
         if (options.Count == 0 && _npc != null)
         {
@@ -296,6 +300,26 @@ public partial class NpcDialogWindow : GameWindow
             case 51: // Mật Thất Sư Môn
                 _main.Net.DoUiAction("dungeon", "mat_that_su_mon", "normal");
                 Manager?.Close(WindowId);
+                break;
+            case 74: // Thiết Lập Yến Tiệc Bang Hội (z1O)
+                _main.Net.DoUiAction("yen_tiec", "setup");
+                break;
+            case 75: // Đổi Sách Kỹ Năng Đồng Hành - Sơ (z1o 1)
+            case 76: // Đổi Sách Kỹ Năng Đồng Hành - Cao (z1o 2)
+            case 77: // Đổi Tu Chân Yếu Quyết (z1o 3)
+                _main.Net.DoUiAction("yen_tiec", "exchange", "", optId - 74);
+                break;
+            case 78: // Dâng Món Ăn (z1n)
+                _main.Net.DoUiAction("yen_tiec", "offer");
+                break;
+            case 146: // Ngọn Lửa Ngũ Sắc (z1J)
+                _main.Net.DoUiAction("thanh_hoa");
+                break;
+            case 90: // Nuôi Dưỡng Cây Tứ Linh (cnbo)
+                _main.Net.DoUiAction("tu_linh", "nourish");
+                break;
+            case 21: // Đổi Tiên Linh Quả (z1z)
+                _main.Net.DoUiAction("tu_linh", "exchange");
                 break;
             case 70: // Khiêu Chiến Cao Thủ Môn Phái (zXz)
                 _main.Net.DoUiAction("cao_thu", _binding?.UnitId ?? _rawUnitId ?? "", "challenge");

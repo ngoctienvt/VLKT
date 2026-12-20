@@ -1554,6 +1554,9 @@ public partial class CoopNetworkManager : Node
         if (inst == null || !Content.Items.TryGetValue(inst.ItemId, out var def)) return "Không tìm thấy vật phẩm.";
         if (TryUseThiPhu(s, def) is { } thiPhu) return thiPhu;
         if (TryUseLinhDieuItem(s, def) is { } linhDieu) return linhDieu;
+        if (TryUseTuLinhItem(s, def) is { } tuLinh) return tuLinh;
+        if (TryUseThanhHoaFlame(s, def) is { } flame) return flame;
+        if (TryUseToolBagItem(s, def) is { } tool) return tool;
 
         if (def.Potion is { } potion)
             return s.Entity.Potions.Use(s.Entity, s.Inventory, inst, potion);

@@ -29,6 +29,8 @@ public partial class CoopNetworkManager
     {
         if (Content?.WorldBosses == null) return;
         TickCaoThu(delta);
+        TickTuLinh(delta);
+        TickYenTiec(delta);
         _wbSched ??= new WorldBossScheduler(Content.WorldBosses, _rng);
 
         foreach (var id in _wbMobs.ToList())

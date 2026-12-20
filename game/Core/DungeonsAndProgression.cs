@@ -69,6 +69,12 @@ public sealed class ProgressionState
     public long TotalHoatBat { get; set; }
     public int HoatBat { get; set; } = 0;        // Điểm Hoạt Bát
     public int NguSacChiTinh { get; set; } = 0;  // Ngũ Sắc Chi Tinh
+    /// <summary>Gk: Ngọn Lửa đã tích theo màu 1..5 (Thánh Hỏa Đàn).</summary>
+    public Dictionary<int, int> ThanhHoaFlames { get; set; } = new();
+    /// <summary>cD: Túi Dụng Cụ 1..8 (Yến Tiệc Bang Hội).</summary>
+    public Dictionary<int, int> ToolBag { get; set; } = new();
+    /// <summary>cu: Lệnh Bài Bang Hội.</summary>
+    public int GuildTokens { get; set; }
     public long ChanKhi { get; set; } = 0;
 
     public int GetPoint(string key) => key switch

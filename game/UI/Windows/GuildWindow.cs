@@ -129,7 +129,7 @@ public partial class GuildWindow : GameWindow
         string gName = string.IsNullOrWhiteSpace(p.GuildName) ? "Chưa Gia Nhập Bang Hội" : p.GuildName;
         int gLevel = string.IsNullOrWhiteSpace(p.GuildName) ? 0 : p.GuildLevel;
         long nextCap = (long)(gLevel + 1) * 1000;
-        _badgeFooter.Text = $"Lệnh Bài Bang Hội: {p.HiepNghia}";
+        _badgeFooter.Text = $"Lệnh Bài Bang Hội: {p.GuildTokens}";
 
         if (_activeTab == 0)
         {
