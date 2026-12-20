@@ -383,7 +383,7 @@ public sealed partial class CombatWorld
                     ? Math.Min(eff.ArmorCompensationCap, 1 + eff.ArmorCompensationFactor * Math.Max(0, def.NgoaiPhong) * .01) : 1;
                 var dr = DamageCalculator.Calculate(atk, def, eff.DamageKind, flat * compensation, scale * compensation, v.Buffs.IsWounded,
                     (eff.IgnoreDodge || oneHit) ? 1.0 : Rng.NextDouble(), Rng.NextDouble(), eff.Quang,
-                    critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : 0,
+                    critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : eff.CritChanceBonusPct,
                     ignoreDodgeRoll: def.BoQuaNeTranhPct > 0 ? Rng.NextDouble() : 1.0,
                     blockRoll: def.BlockChancePct > 0 ? Rng.NextDouble() : 1.0);
                 double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets;
@@ -392,6 +392,7 @@ public sealed partial class CombatWorld
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
                 if (eff.BonusVsElement is { } bve && def.Element == bve) vMult *= eff.BonusVsElementMult;
                 if (eff.HitMultChancePct > 0 && Rng.NextDouble() * 100 <= eff.HitMultChancePct) vMult *= eff.HitMult;
+                if (eff.MissingHpBonusMult > 0) vMult *= 1.0 + eff.MissingHpBonusMult * (1.0 - Math.Clamp(v.CurrentHp / Math.Max(1.0, def.MaxHp), 0.0, 1.0));
                 if (eff.BonusVsTargetBuff.Length > 0
                     && ((eff.BonusVsTargetBuffFromAnchor ? p.Target ?? v : v).Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.BonusVsTargetBuff)))
                     vMult *= eff.BonusVsTargetBuffMult;

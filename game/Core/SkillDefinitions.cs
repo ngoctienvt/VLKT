@@ -439,6 +439,10 @@ public sealed partial class SkillEffectDef
     public bool ForceCrit { get; set; }
     /// <summary>Mỗi nạn nhân lăn (0–100) &lt; tỉ lệ này thì chắc chắn bạo kích (Vô Thượng Kiếm Quyết W9: ac theo qd).</summary>
     public double ForceCritChancePct { get; set; }
+    /// <summary>Bạo kích cộng thêm (0–100) vào tỉ lệ bạo của đòn (map gốc vw05 → Dhp: GetRandomReal(0,100) &lt; Dsu + Dhp).</summary>
+    public double CritChanceBonusPct { get; set; }
+    /// <summary>Mỗi nạn nhân ×(1 + giá trị × (1 − máu hiện tại / máu tối đa)) (MGTC zEr W9: .5).</summary>
+    public double MissingHpBonusMult { get; set; }
     /// <summary>Người thi triển hồi tỉ lệ này của sát thương thực gây ra (map gốc yNpl → Dhf, z89(DhM, Dhf × Dh9)).</summary>
     public double LifeStealPct { get; set; }
     /// <summary>Các đợt sau đợt đầu (Wave ≥ 1) nhân LaterWavesMult × (1 + WaveGrowthPct)^Wave (Võ Đang Kiếm Pháp: uO sau nhát đầu, W9 dồn mỗi nhát).</summary>

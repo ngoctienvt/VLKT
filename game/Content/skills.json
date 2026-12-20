@@ -12447,6 +12447,32 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].ArmorCompensationFactor",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].ArmorCompensationCap",
+        "op": "const",
+        "caoCap": true,
+        "base": 2
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -12491,7 +12517,8 @@
           "waves": "jass:zdM DsC=2, Dsx=0.25s",
           "slow": "objectData:AdtD (AHca Frost Arrows -30%) + mô tả 30% làm chậm 3s",
           "proc": "jass:zdM ysdc=L+7 cap80 → *1.7 + VJ9(lk,1)",
-          "timing": "jass:bLs8r Dsx=.25, flaj=1/32s"
+          "timing": "jass:bLs8r Dsx=.25, flaj=1/32s",
+          "matTich": "jass:zdM DsG×(1+qd%); bLs8r qo>0 → VrA(lu, .01qo, 2)"
         },
         "delay": 0.25
       }
@@ -12548,6 +12575,31 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "reactiveBuff": {
+      "onAttacked": true,
+      "yeuQuyetSlot": 4,
+      "requireBuffId": "buff_mg_kim_lo_ho_the",
+      "buff": {
+        "id": "buff_mg_kim_lo_ngoai_cong",
+        "name": "Kim Lô: tăng sát thương ngoại công",
+        "duration": 10,
+        "modifiers": [
+          {
+            "source": "buff_mg_kim_lo_ngoai_cong",
+            "stat": "TangStNgoaiPct",
+            "value": 0.3
+          }
+        ]
+      }
+    },
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.AttackedNoKhiChance",
+        "op": "add",
+        "caoCap": true,
+        "scale": 0.1
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -12585,7 +12637,8 @@
           "buffMods": "jass:kTcs8 mH=24+3L → z8C (L1=27, L10=54)",
           "duration": "jass:kTcs8 zV8($B4=180s)",
           "reaction": "jass:yIqu Srz bị công kích 30% → VJ9(lk,1)",
-          "proc": "jass:kTcs8 ysdc=L+7 cap80 → mH+30"
+          "proc": "jass:kTcs8 ysdc=L+7 cap80 → mH+30",
+          "matTich": "jass:yIqu 30+qo×10% nộ khí (không kiểm uO, port theo uO); GetRandomInt(0,100)<qd → zdO(Bc .3, 10s) nếu chưa có SrL"
         }
       }
     ],
@@ -12652,6 +12705,25 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Waves",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "Damage",
@@ -12677,7 +12749,8 @@
         "sources": {
           "damage": "jass:ms7n z8U(4.2+1.8L) (L1=600%, L10=2220%), pX908 VrK(...,fW,DD0,f4=FIRE) mỗi 32 tick (1s), 5 nhịp; bỏ qua né theo mô tả",
           "noKhi": "jass:ms7n zBA(lk,1) +1 Nộ Khí",
-          "proc": "jass:ms7n ysdc=L+7 cap80 → FE*1.5, F9+2 nhịp"
+          "proc": "jass:ms7n ysdc=L+7 cap80 → FE*1.5, F9+2 nhịp",
+          "matTich": "jass:ms7n FE×(1+qd%), F9=5+qo"
         }
       }
     ],
@@ -12734,6 +12807,13 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -12745,7 +12825,13 @@
           "name": "Ngưng Bích Hỏa",
           "isDebuff": false,
           "duration": 15,
-          "modifiers": []
+          "modifiers": [
+            {
+              "source": "buff_mg_ngung_bich_hoa",
+              "stat": "SlowImmunePct",
+              "value": 0
+            }
+          ]
         },
         "buffDurationBase": 15,
         "buffDurationCap": 30,
@@ -12764,7 +12850,8 @@
         "sources": {
           "negate": "jass:L105937 WKQ7 xác suất 2+2L% (L1=4%, L10=22%) đặt Dh9=0",
           "duration": "jass:yBu3e zV8(15) kẹp tối đa 30s",
-          "proc": "jass:zmc StT → z8m(Wp,100) miễn đẩy lùi"
+          "proc": "jass:zmc StT → z8m(Wp,100) miễn đẩy lùi",
+          "matTich": "jass:zmc uO z8m(MW, qo), z8m(Stj, qo) (Stj không có tác dụng)"
         }
       }
     ],
@@ -12840,6 +12927,25 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Radius",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -12872,7 +12978,8 @@
           "radius": "jass:zFv Drd=$118=280wc3/64",
           "waves": "jass:zFv/hM1ig DrE=5, mỗi 4*flaj=0.125s",
           "knockback": "jass:hM1ig DrE==1 80% (100% khi proc) zzy($C8=200wc3=3.125m, 0.3s)",
-          "proc": "jass:zFv ysdc=L+7 cap80 → *2.0, DrB=100"
+          "proc": "jass:zFv ysdc=L+7 cap80 → *2.0, DrB=100",
+          "matTich": "jass:zFv Drd×(1+qd%), Drm×(1+qo%)"
         }
       }
     ],
@@ -12956,6 +13063,24 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -12981,7 +13106,8 @@
           "cost": "jass:um3g DyD>=2 → VJ9(lk,-2)",
           "damage": "jass:um3g z8U(8.4+3.6L) (L1=1200%, L10=4440%), VrK(...,fW,Sm9,fZ)",
           "missile": "jass:zFS/sEbzf start +50wc3, qatx3=$384=900wc3, xHit=32wc3/flaj=16m/s, bán kính $96=150wc3 (rộng 4.6875m)",
-          "proc": "jass:zFS ysdc=L+7 cap80 → *1.75 + zzQ(100%,2s)"
+          "proc": "jass:zFS ysdc=L+7 cap80 → *1.75 + zzQ(100%,2s)",
+          "matTich": "jass:zFS Sm9×(1+qo%), ysdc+qd"
         }
       }
     ],
@@ -13049,6 +13175,22 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].LifeStealPct",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[1].Buff.Modifiers[0].Value",
+        "op": "set"
+      }
+    ],
     "effects": [
       {
         "kind": "Dash",
@@ -13085,7 +13227,30 @@
           "damage": "jass:vVnu z8U(7+3L) (L1=1000%, L10=3700%), lavn bán kính $12C=300wc3=4.6875m, VrK(...,fW,DDE,fZ)",
           "root": "jass:lavn zz5(100%,3s)",
           "noKhi": "jass:lavn VJ9(lk,1) (+2 khi proc Khoa Phụ Trục Nhật)",
-          "proc": "jass:lavn ysdc=L+7 cap80 → *2.0 + thêm 1 Nộ Khí"
+          "proc": "jass:lavn ysdc=L+7 cap80 → *2.0 + thêm 1 Nộ Khí",
+          "matTich": "jass:lavn uO yNpl=qo% → Dhf; W9 zFJ fT+qd 4s"
+        }
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "enabled": false,
+        "buff": {
+          "id": "buff_mg_cuong_diem_bon_mien",
+          "name": "Cuồng Diễm Bôn: hóa giải trạng thái xấu",
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "buff_mg_cuong_diem_bon_mien",
+              "stat": "ControlImmunePct",
+              "value": 0
+            }
+          ]
+        },
+        "sources": {
+          "buff": "jass:lavn W9 zFJ: z8m(fT, qd9) 4s"
         }
       }
     ],
@@ -13153,6 +13318,41 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].CritChanceBonusPct",
+        "op": "set"
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+        "op": "add",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].Modifiers[1].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].Enabled",
+        "op": "enable",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].Buff.Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].Buff.Modifiers[1].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -13172,6 +13372,11 @@
                 "source": "debuff_mg_bao_sat_kinh",
                 "stat": "TakeExtraNgoaiPct",
                 "value": 0.18
+              },
+              {
+                "source": "debuff_mg_bao_sat_kinh",
+                "stat": "TakeExtraNoiPct",
+                "value": 0
               }
             ]
           }
@@ -13200,7 +13405,37 @@
         "sources": {
           "cost": "jass:bome9 DyD>=3 → VJ9(lk,-3)",
           "damage": "jass:bome9 z8U(21+9L) (L1=3000%, L10=11100%), zFg bán kính $FA=250wc3=3.90625m, VrK(...,fW,FE,fZ)",
-          "debuff": "jass:zFi z8m(Og,0.18) 5s; proc Toái Ngọc Băng Thiên +0.12 Og"
+          "debuff": "jass:zFi z8m(Og,0.18) 5s; proc Toái Ngọc Băng Thiên +0.12 Og",
+          "matTich": "jass:zFg W9 vw05=qd → Dhp; uO zFi Og/OF +qo% 5s cho bản thân và kẻ trúng"
+        }
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "enabled": false,
+        "buff": {
+          "id": "buff_mg_bao_sat_ban_than",
+          "name": "Bạo Sát Kình: giảm phòng bản thân",
+          "isDebuff": false,
+          "duration": 5,
+          "noRefresh": true,
+          "modifiers": [
+            {
+              "source": "buff_mg_bao_sat_ban_than",
+              "stat": "TakeExtraNgoaiPct",
+              "value": 0
+            },
+            {
+              "source": "buff_mg_bao_sat_ban_than",
+              "stat": "TakeExtraNoiPct",
+              "value": 0
+            }
+          ]
+        },
+        "sources": {
+          "buff": "jass:zFg uO zFi(lA, qo%, qo%) 5s nếu chưa có Qg"
         }
       }
     ],
@@ -13275,6 +13510,34 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].MissingHpBonusMult",
+        "op": "set",
+        "base": 0.5,
+        "scale": 0
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -13309,7 +13572,8 @@
           "cost": "jass:qnx6 DyD>=3 → VJ9(lk,-3)",
           "damage": "jass:qnx6 z8U(28+12L) + z8y(28+12L)*0.8 (L1=4000% ngoại + 80% nội), zEv bán kính $118=280wc3=4.375m, VrK(...,fW,FE,f4=FIRE)",
           "confuse": "jass:zEv zzs(100%,3s)",
-          "proc": "jass:zEv ysdc=L+7 cap80 → *1.7 + VJ9(lk,3)"
+          "proc": "jass:zEv ysdc=L+7 cap80 → *1.7 + VJ9(lk,3)",
+          "matTich": "jass:zEv FE×(1+qo%); ysdc+qd, W9 không trần; W9 zEr ×(1+.5×(1−máu/máu tối đa))"
         }
       }
     ],
@@ -13441,6 +13705,17 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].BuffDurationBase",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].Buff.Modifiers[0].Value",
+        "op": "set"
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -13454,7 +13729,13 @@
           "duration": 11,
           "tickInterval": 0.5,
           "fullHealOnTick": true,
-          "modifiers": []
+          "modifiers": [
+            {
+              "source": "buff_mg_can_khon_dai_na_di",
+              "stat": "ControlImmunePct",
+              "value": 0
+            }
+          ]
         },
         "buffMods": [
           {
@@ -13469,7 +13750,8 @@
           "cost": "jass:kAk81 DyD>=10 → VJ9(lk,-10)",
           "reflect": "jass:kAk81/zFw z8m(DtJ, 2+3L) (L1=x5, L10=x32)",
           "heal": "jass:gcgr4 mỗi 16*flaj=0.5s hồi 100% sinh lực",
-          "duration": "jass:kAk81 F9=10+L (L1=11s, L10=20s)"
+          "duration": "jass:kAk81 F9=10+L (L1=11s, L10=20s)",
+          "matTich": "jass:kAk81 F9=10+L+qo; zFw W9 z8m(fT, qd)"
         }
       }
     ],
