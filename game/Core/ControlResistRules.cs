@@ -63,6 +63,13 @@ public static class ControlResistRules
 
         double rate = def.ControlRatePct / (1 + st.ControlRateReducePct + RateReduce(st, kind));
         if (rng.NextDouble() * 100 >= rate) return WithoutControl(def);
+        // Yêu Cổ (zzU): khống chế đã qua lần lăn thì bị cổ cắn mất, trừ một lần; hết lần thì gỡ buff.
+        if (victim.Buffs.ActiveBuffs.FirstOrDefault(b => b.Charges > 0) is { } guard)
+        {
+            guard.Charges--;
+            if (guard.Charges == 0) victim.Buffs.Remove(guard.Def.Id);
+            return WithoutControl(def);
+        }
 
         double seconds = Duration(def.Duration, kind, st);
         if (Math.Abs(seconds - def.Duration) < 1e-9) return def;

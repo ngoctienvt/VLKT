@@ -102,6 +102,7 @@ public sealed partial class CombatWorld
                 if (p.DueAt > Time + 1e-9) { _pending.Add(p); return null; }
             }
         }
+        if (!CheckBoundStrike(p, eff)) return null;
         if (eff.StopWhenTargetDies)
         {
             if (p.Target is not { IsAlive: true } victim)
@@ -368,9 +369,16 @@ public sealed partial class CombatWorld
                     && v.CurrentHp / Math.Max(1.0, def.MaxHp) > eff.NonBossTargetHpLossPct)
                     v.CurrentHp *= 1.0 - eff.NonBossTargetHpLossPct;
                 if (h == 0)
+                {
                     foreach (var hb in eff.HitBuffs)
                         if (!(eff.ProcReplacesStun && p.ExtraStun > 0 && hb.Control == ControlStatus.Stun))
-                            Give(hb.DurationPerLevel == 0 ? hb : WithLevelDuration(hb, p.Level));
+                        {
+                            var gb = WithDealtReflect(p, eff, v, hb.DurationPerLevel == 0 ? hb : WithLevelDuration(hb, p.Level));
+                            Give(gb);
+                            RegisterBoundBuff(p, v, gb);
+                        }
+                    if (eff.ConditionalHitBuffs.Count > 0) ApplyConditionalHitBuffs(p, eff, v);
+                }
                 if (stun > 0 && h == 0) Give(StunBuff(stun));
                 if (h == 0)
                 {

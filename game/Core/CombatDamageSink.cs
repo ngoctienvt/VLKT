@@ -30,10 +30,28 @@ public sealed class CombatDamageSink
             amount = Math.Max(amount, victim.CurrentHp);
         victim.CurrentHp = Math.Max(0, victim.CurrentHp - amount);
         OnDamaged?.Invoke(credited, victim, amount, skillId);
+        ReflectDealtDamage(source, victim, skillId);
         if (victim.IsAlive) return false;
         OnKilled?.Invoke(credited, victim, skillId);
         return true;
     }
+
+    /// <summary>
+    /// Thi Cổ (S6H trong hàm sát thương chung): người mang buff DealtDamageReflectFlat gây sát thương thì tự nhận lại
+    /// tổng giá trị đó, nhân eKg3 = 0,6 khi bên bị đánh là nhân vật. Bản thân đòn phản không phản tiếp (Dsw).
+    /// </summary>
+    private void ReflectDealtDamage(CombatEntity? source, CombatEntity victim, string skillId)
+    {
+        if (source == null || skillId == "reflect" || !source.IsAlive || ReferenceEquals(source, victim)) return;
+        double flat = 0;
+        foreach (var b in source.Buffs.ActiveBuffs) flat += b.Def.DealtDamageReflectFlat;
+        if (flat <= 0 || source.Invulnerable) return;
+        if (victim.IsPlayer) flat *= ReflectHeroFactor;
+        Apply(victim, source, flat, "reflect");
+    }
+
+    /// <summary>eKg3 của map gốc.</summary>
+    public const double ReflectHeroFactor = 0.6;
 
     public bool ApplyDotTick(string sourceId, CombatEntity victim, double amount, string buffId)
         => Apply(string.IsNullOrEmpty(sourceId) ? null : ResolveEntity?.Invoke(sourceId), victim, amount, buffId);

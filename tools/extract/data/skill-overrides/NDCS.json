@@ -83,20 +83,39 @@
       "effects": [
         {
           "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "Single",
+          "statScale": 0,
+          "statScalePerLevel": 0,
+          "hitBuffs": [
+            {
+              "id": "doc_co",
+              "name": "Độc Cổ",
+              "isDebuff": true,
+              "duration": 15,
+              "modifiers": []
+            }
+          ],
+          "sources": {
+            "buff": "jass:zns VeU(BL,VcK=PJpR) 15s; zo6: mục tiêu đã có thì gỡ rồi gắn lại sau 10 nhịp."
+          }
+        },
+        {
+          "kind": "AoE",
           "damageKind": "Poison",
           "element": "Moc",
-          "shape": "TargetCircle",
+          "shape": "Single",
           "statScale": 10,
           "statScalePerLevel": 5,
-          "radius": 2,
-          "duration": 15,
-          "sources": {
-            "damage": "jass:P2ZE 15s độc sát (10+5L)*Nội công mỗi giây (15..60*Nội công).",
-            "unmodeled": "Tiêu hao Độc Cổ và không cộng dồn lên 1 đối tượng."
-          },
+          "dotPotentialKind": "NoiCong",
           "waves": 15,
           "waveInterval": 1,
-          "dotPotentialKind": "NoiCong"
+          "delay": 1,
+          "boundToTargetBuff": "doc_co",
+          "sources": {
+            "damage": "jass:zns/ych1 mỗi 32 nhịp (1s) VrK(WV, ((10+5L)*GetHeroInt+Ot)*zVS, ur), 15 lần; dừng khi mất PJpR.",
+            "unmodeledMatTich": "Mật tịch qo ô 3 (+giây), qd ô 3 (xác suất ×2)."
+          }
         }
       ],
       "cast": {
@@ -227,25 +246,33 @@
           "buff": {
             "id": "huong_co",
             "name": "Hương Cổ",
-            "duration": 180
+            "duration": 180,
+            "attackerStunChance": 0.15,
+            "attackerStunSeconds": 2,
+            "attackerControlKind": "Root",
+            "attackerControlRatePct": 15
           },
           "sources": {
-            "buff": "jass:EpUc channel 1.5s (haste), 180s: tăng nội ngoại phòng (10+2L)% (12..30%), bị đánh có 15% gây tê liệt 2s.",
-            "unmodeled": "Tiêu hao Hương Cổ; phản đòn 15% tê liệt 2s khi bị tấn công; mất hiệu quả cổ phòng ngự khác."
+            "buff": "jass:zEQ 180s×(1+X6): giáp +int((.1+.02L)×giáp), E2 +int((.1+.02L)×E2); xknd/zXwa8 bị đánh random<=15 → zz5(15, 2s); gỡ HOJe (Huyễn Cổ), KzCc (Yêu Cổ).",
+            "unmodeledMatTich": "Mật tịch qd ô 5 (20% ×1.2), uO/qo ô 5 (DsN)."
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "buffMods": [
+          "buffOwnStatMods": [
             {
-              "stat": "GiamStNgoaiPct",
+              "stat": "NgoaiPhong",
               "base": 0.1,
               "perLevel": 0.02
             },
             {
-              "stat": "GiamStNoiPct",
+              "stat": "NoiPhong",
               "base": 0.1,
               "perLevel": 0.02
             }
+          ],
+          "removeTargetBuffIds": [
+            "huyen_co",
+            "yeu_co"
           ]
         }
       ],
@@ -385,9 +412,12 @@
             }
           ],
           "sources": {
-            "buff": "jass:O2wd channel 1.5s (haste), 30s: phản kích (18+2L)*Nội công khi đối phương thi triển võ công.",
-            "unmodeled": "Tiêu hao Thi Cổ; kích hoạt sát thương mỗi khi mục tiêu tung chiêu; kiểm tra chênh lệch chuyển sinh."
-          }
+            "buff": "jass:zoX 30s: S6H += (18+2L)*GetHeroInt*zVS*mH (mH=.5 khi mục tiêu hơn 1 cấp chuyển sinh); hàm sát thương chung: người mang S6H gây sát thương thì nhận lại S6H (×eKg3 .6 nếu bên bị đánh là anh hùng).",
+            "unmodeledMatTich": "Mật tịch qd ô 7 (+% thời gian, giảm E6), uO/qo ô 7 (khống chế ngẫu nhiên mỗi 2s), Nx ô 30 (zB8)."
+          },
+          "hitBuffDealtReflectNoiCongBase": 18,
+          "hitBuffDealtReflectNoiCongPerLevel": 2,
+          "hitBuffHalfAtChuyenSinhDiff": 1
         }
       ],
       "cast": {
@@ -398,8 +428,7 @@
       },
       "sources": {
         "vfx": "jass:O2wd",
-        "coCost": "jass:rD2av DIZ[3] 1/2/3",
-        "unmodeled": "rD2av: mục tiêu cao hơn đúng 1 cấp chuyển sinh thì zoC nhận lu=.5 (chưa làm)."
+        "coCost": "jass:rD2av DIZ[3] 1/2/3"
       },
       "coCost": {
         "kind": "Thi",
@@ -451,20 +480,20 @@
             "id": "yeu_co",
             "name": "Yêu Cổ",
             "duration": 180,
-            "modifiers": [
-              {
-                "source": "yeu_co",
-                "stat": "ControlImmunePct",
-                "value": 100
-              }
-            ]
+            "modifiers": []
           },
           "sources": {
-            "buff": "jass:BMBL channel 1.5s (haste), 180s: triệt tiêu (13+2L) lần trạng thái tiêu cực (15..33 lần).",
-            "unmodeled": "Tiêu hao Yêu Cổ; số lần cộng dồn triệt tiêu trạng thái (15..33 lần, hàm zzU)."
+            "buff": "jass:zn0 180s×(1+X6): fj = 13+2L; các zz? khống chế qua lần lăn thì zzU trừ 1 thay vì dính, về 0 gỡ KzCc; gỡ HOJe, PjDK.",
+            "unmodeledMatTich": "Mật tịch qo ô 8 (+lần), qd ô 8 (hồi % máu mỗi 5s)."
           },
           "targetTeam": "Self",
-          "radius": 0.1
+          "radius": 0.1,
+          "buffControlChargesBase": 13,
+          "buffControlChargesPerLevel": 2,
+          "removeTargetBuffIds": [
+            "huyen_co",
+            "huong_co"
+          ]
         }
       ],
       "cast": {
@@ -595,23 +624,38 @@
             "duration": 8
           },
           "sources": {
-            "buff": "jass:X4PH channel 1.5s (haste), 8s: hóa giải 99% sát thương, công kích nội công +(13+2L)% (15..33%), tốc chạy +30%.",
-            "unmodeled": "Tiêu hao Huyễn Cổ; mất hiệu quả cổ phòng ngự khác."
+            "buff": "jass:zEs 8s: z8m Ab +.99, DsW +.99, z8I +int((.13+.02L)×EF); HOJe→BpFA AOae +30% tốc chạy; gỡ PjDK, KzCc.",
+            "unmodeledMatTich": "Mật tịch qo ô 10 (+giây)."
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "damageNegateBase": 99,
           "buffMods": [
             {
-              "stat": "TangStNoiPct",
-              "base": 0.13,
-              "perLevel": 0.02
+              "stat": "MienDichPct",
+              "base": 0.99,
+              "perLevel": 0
+            },
+            {
+              "stat": "PoisonTakenReducePct",
+              "base": 0.99,
+              "perLevel": 0
             },
             {
               "stat": "TocChayPct",
               "base": 0.3,
               "perLevel": 0
             }
+          ],
+          "buffOwnStatMods": [
+            {
+              "stat": "NoiKich",
+              "base": 0.13,
+              "perLevel": 0.02
+            }
+          ],
+          "removeTargetBuffIds": [
+            "huong_co",
+            "yeu_co"
           ]
         }
       ],
@@ -669,29 +713,127 @@
         {
           "kind": "AoE",
           "damageKind": "Internal",
-          "shape": "TargetCircle",
-          "statScale": 10.5,
-          "statScalePerLevel": 4.5,
-          "radius": 4,
-          "delay": 12,
+          "shape": "Single",
+          "statScale": 0,
+          "statScalePerLevel": 0,
           "hitBuffs": [
             {
               "id": "tam_co",
               "name": "Tàm Cổ",
               "isDebuff": true,
               "duration": 12,
-              "modifiers": [
-                {
-                  "source": "tam_co",
-                  "stat": "TocChayPct",
-                  "value": -0.25
-                }
-              ]
+              "modifiers": []
+            }
+          ],
+          "conditionalHitBuffs": [
+            {
+              "requireTargetBuffs": [
+                "doc_co",
+                "thi_co"
+              ],
+              "targetBuff": {
+                "id": "tam_co_dt",
+                "name": "Tàm Cổ (Độc + Thi)",
+                "isDebuff": true,
+                "duration": 12,
+                "modifiers": [
+                  {
+                    "source": "tam_co",
+                    "stat": "ReduceNgoaiDmgOutPct",
+                    "value": 0.2
+                  },
+                  {
+                    "source": "tam_co",
+                    "stat": "ReduceNoiDmgOutPct",
+                    "value": 0.2
+                  }
+                ]
+              }
+            },
+            {
+              "requireTargetBuffs": [
+                "thi_co"
+              ],
+              "targetBuff": {
+                "id": "tam_co_t",
+                "name": "Tàm Cổ (Thi Cổ)",
+                "isDebuff": true,
+                "duration": 12,
+                "modifiers": [
+                  {
+                    "source": "tam_co",
+                    "stat": "TocDanhPct",
+                    "value": -0.25
+                  }
+                ]
+              },
+              "casterBuff": {
+                "id": "tam_co_caster",
+                "name": "Tàm Cổ (Thi Cổ)",
+                "isDebuff": true,
+                "duration": 12,
+                "dispellable": false,
+                "modifiers": [
+                  {
+                    "source": "tam_co",
+                    "stat": "TocDoXuatChieuPct",
+                    "value": -0.25
+                  }
+                ]
+              }
+            },
+            {
+              "requireTargetBuffs": [
+                "doc_co"
+              ],
+              "targetBuff": {
+                "id": "tam_co_d",
+                "name": "Tàm Cổ (Độc Cổ)",
+                "isDebuff": true,
+                "duration": 12,
+                "modifiers": [
+                  {
+                    "source": "tam_co",
+                    "stat": "TocChayPct",
+                    "value": -0.25
+                  }
+                ]
+              }
             }
           ],
           "sources": {
-            "damage": "jass:RWA7 channel 1.5s (haste), 12s: mỗi 3s độc sát (35+5L)*Nội công; khi kết thúc nổ 1500..5550% nội công.",
-            "unmodeled": "Tiêu hao Tàm Cổ; hiệu ứng cộng hưởng theo Độc Cổ (-25% chạy), Thi Cổ (-25% tốc đánh/xuất chiêu), cả hai (-25% sát thương gây ra)."
+            "buff": "jass:zBV VeU(KvUW) 12s. PJpR+OKnP: rX,TO +.2 (lúc hết gỡ .25), C6zt/TloD không chỉ số; chỉ OKnP: z8m(người thi triển, Bu, −.25) và MP4s/RnG7 AOae −25% tốc đánh; chỉ PJpR: L5an/KfUj AOae −25% tốc chạy.",
+            "unmodeled": "AOae 900wc3 cũng áp cho đồng minh quanh mục tiêu; JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn (không chép lỗi này)."
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Poison",
+          "shape": "Single",
+          "statScale": 35,
+          "statScalePerLevel": 5,
+          "dotPotentialKind": "NoiCong",
+          "waves": 6,
+          "waveInterval": 2,
+          "delay": 2,
+          "boundToTargetBuff": "tam_co",
+          "sources": {
+            "damage": "jass:nX34 mỗi 2s VrK(WV, ((35+5L)*GetHeroInt+Ot)*zVS, ur) khi còn KvUW."
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 10.5,
+          "statScalePerLevel": 4.5,
+          "radius": 4.6875,
+          "delay": 12,
+          "boundToTargetBuff": "tam_co",
+          "boundDetonate": true,
+          "sources": {
+            "damage": "jass:nX34 hết 12s / mất KvUW / mục tiêu chết: nổ r=300wc3 quanh mục tiêu z8y(10.5+4.5L)*zVS.",
+            "unmodeledMatTich": "Mật tịch qd ô 11 (+giây), uO/qo ô 11 (Dsf)."
           }
         }
       ],
@@ -718,7 +860,12 @@
             "count": 3
           }
         ]
-      }
+      },
+      "targetRequirements": [
+        {
+          "lacksBuffId": "tam_co"
+        }
+      ]
     },
     "12": {
       "passive": true,

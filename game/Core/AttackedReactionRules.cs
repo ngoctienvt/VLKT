@@ -39,12 +39,13 @@ public static class AttackedReactionRules
             var d = b.Def;
             if (d.AttackerStunChance <= 0 || d.AttackerStunSeconds <= 0) continue;
             if (rng.NextDouble() >= d.AttackerStunChance) continue;
+            bool root = d.AttackerControlKind == ControlStatus.Root;
             var stun = new BuffDefinition
             {
-                Id = "stun_" + d.Id, Name = "Choáng", IsDebuff = true,
-                Duration = d.AttackerStunSeconds, Control = ControlStatus.Stun
+                Id = (root ? "root_" : "stun_") + d.Id, Name = root ? "Tê liệt" : "Choáng", IsDebuff = true,
+                Duration = d.AttackerStunSeconds, Control = d.AttackerControlKind, ControlRatePct = d.AttackerControlRatePct
             };
-            // Choáng đi qua kháng khống chế như zzQ của map gốc.
+            // Đi qua kháng khống chế như zzQ / zz5 của map gốc.
             var resolved = ControlResistRules.Resolve(attacker, stun, rng);
             if (resolved == null) return null;
             attacker.Buffs.Apply(resolved, victim.Id);

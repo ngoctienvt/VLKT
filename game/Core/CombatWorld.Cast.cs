@@ -478,6 +478,13 @@ public sealed partial class CombatWorld
                 res.TargetX, res.TargetZ, target, AllEntities());
         else
             recipients = HealTargets(caster, eff, res);
+        if (eff.RemoveTargetBuffIds.Count > 0)
+        {
+            // Cổ phòng ngự loại trừ nhau (zEQ / zEs / zn0 gỡ ability của hai cổ còn lại).
+            recipients = recipients.ToList();
+            foreach (var r in recipients)
+                foreach (var id in eff.RemoveTargetBuffIds) r.Buffs.Remove(id);
+        }
         var def = LeveledBuff(caster, eff, res.Level);
         if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el)
         {
@@ -543,6 +550,7 @@ public sealed partial class CombatWorld
             && eff.DamageHalveBase == 0 && eff.DamageHalvePerLevel == 0
             && eff.BuffDrainPetPctBase == 0 && eff.BuffDrainPetPctPerLevel == 0
             && eff.BuffAuraPoisonNoiCongBase == 0 && eff.BuffAuraPoisonNoiCongPerLevel == 0
+            && eff.BuffControlChargesBase == 0 && eff.BuffControlChargesPerLevel == 0
             && !hasRl && durationStat == null && eff.BuffDurationCap <= 0 && b.ScaledMods.Count == 0 && b.TagDamageBonus == null)
             return b;
         var c = CloneBuff(b);
@@ -569,6 +577,8 @@ public sealed partial class CombatWorld
             c.TickMpCost = eff.BuffTickMpCostBase + eff.BuffTickMpCostPerLevel * lv;
         if (eff.BuffAttackedReflectBase != 0 || eff.BuffAttackedReflectPerLevel != 0)
             c.AttackedReflectGanCotScale = (eff.BuffAttackedReflectBase + eff.BuffAttackedReflectPerLevel * lv) * eff.BuffAttackedReflectFactor;
+        if (eff.BuffControlChargesBase != 0 || eff.BuffControlChargesPerLevel != 0)
+            c.ControlCharges = eff.BuffControlChargesBase + eff.BuffControlChargesPerLevel * lv;
         CombatStats? casterStats = eff.BuffMods.Any(m => m.PerStat != null) ? caster.GetEffectiveStats() : null;
         foreach (var m in eff.BuffMods) c.Modifiers.Add(new StatModifier(b.Id, m.Stat, m.ValueFor(lv, casterStats)));
         int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;

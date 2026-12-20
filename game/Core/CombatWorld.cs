@@ -103,6 +103,7 @@ public sealed partial class CombatWorld
     public void ResetTransient()
     {
         _pending.Clear();
+        _boundBuffs.Clear();
         foreach (var d in _displacements) d.Entity.IsDisplaced = false;
         _displacements.Clear();
         foreach (var c in _channels.ToArray()) InterruptChannel(c.Caster);
@@ -119,6 +120,7 @@ public sealed partial class CombatWorld
         Time += dt;
         foreach (var e in EntitySource()) if (e.DamageSink == null) Register(e);
         TickRingWalls();
+        TickBoundDetonations();
 
         // Đòn trễ đến hạn (theo thứ tự thời gian)
         // Cộng dồn dt và tính delay + wave * interval có thể lệch vài ulp ở cùng nhịp.

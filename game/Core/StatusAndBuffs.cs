@@ -107,6 +107,14 @@ public sealed class BuffDefinition
     public int AuraMaxTargets { get; set; }
     /// <summary>Hệ số cộng thêm cho đòn của thú không dùng công kích gốc (zBe SKX của Oán Hồn).</summary>
     public double PetAttackBonusPct { get; set; }
+    /// <summary>Loại khống chế gắn lên kẻ đánh khi AttackerStunChance trúng (mặc định choáng; Hương Cổ zz5 tê liệt).</summary>
+    public ControlStatus AttackerControlKind { get; set; } = ControlStatus.Stun;
+    /// <summary>Tỉ lệ của lệnh khống chế ngược đó (tham số m6 của zz?, mặc định 100; Hương Cổ zz5(…, 15, 2)).</summary>
+    public double AttackerControlRatePct { get; set; } = 100;
+    /// <summary>Số lần triệt tiêu khống chế (Yêu Cổ fj/zzU): mỗi lần khống chế sắp vào thì trừ một lần thay vì dính; hết thì gỡ buff.</summary>
+    public int ControlCharges { get; set; }
+    /// <summary>Mỗi lần người mang gây sát thương lên ai thì tự nhận chừng này sát thương phản (S6H của Thi Cổ, ×eKg3 khi bên bị đánh là nhân vật).</summary>
+    public double DealtDamageReflectFlat { get; set; }
 
     public BuffDefinition CloneDefinition() => new()
     {
@@ -123,6 +131,7 @@ public sealed class BuffDefinition
         ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
+        AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,
@@ -137,10 +146,13 @@ public sealed class BuffInstance
     public double Remaining { get; set; }
     public int Stacks { get; set; } = 1;
     public double TickTimer { get; set; }
+    /// <summary>Số lần triệt tiêu khống chế còn lại (BuffDefinition.ControlCharges).</summary>
+    public int Charges { get; set; }
 
     public BuffInstance(BuffDefinition def, string sourceEntityId)
     {
         Def = def;
+        Charges = def.ControlCharges;
         SourceEntityId = sourceEntityId;
         Remaining = def.Duration;
         TickTimer = def.TickInterval;
@@ -159,6 +171,7 @@ public sealed class BuffManager
         {
             existing.Remaining = Math.Max(existing.Remaining, def.Duration);
             existing.Stacks = Math.Min(def.MaxStacks, existing.Stacks + 1);
+            if (def.ControlCharges > 0) existing.Charges = def.ControlCharges;
             return;
         }
         _buffs.Add(new BuffInstance(def, sourceEntityId));
