@@ -16,7 +16,8 @@ public sealed class ActiveChannel
     /// <summary>Hệ số thời gian gồng: 1 / (1 + tốc độ xuất chiêu) khi chiêu chịu ảnh hưởng tốc độ xuất chiêu.</summary>
     public double TimeScale = 1.0;
     public double Gate => Skill.Cast!.EffectiveGate * TimeScale;
-    public double Hold => Skill.Cast!.HoldSeconds * TimeScale;
+    public double HoldOverride;
+    public double Hold => HoldOverride > 0 ? HoldOverride : Skill.Cast!.HoldSeconds * TimeScale;
 }
 
 /// <summary>Sự kiện gồng gửi cho client: "start" | "release" (bùng phát) | "end" (gồng xong) | "interrupt" (bị huỷ).</summary>
@@ -47,6 +48,9 @@ public sealed partial class CombatWorld
         EndChannelBuffs(ch);
         RaiseChannel(ch, "interrupt");
         CancelCastOnInterrupt(ch);
+        if (ch.Skill.Cast is { InterruptHealChancePct: > 0 } ih && Rng.NextDouble() * 100 <= ih.InterruptHealChancePct)
+            HealPct(e, ih.InterruptHealPctMaxHp);
+        if (ch.Skill.Cast is { EndHealPctMaxHp: > 0 } eh) HealPct(e, eh.EndHealPctMaxHp);
         return true;
     }
 
@@ -86,6 +90,11 @@ public sealed partial class CombatWorld
                 ch.TimeScale = 1.0 / (1.0 + Math.Max(0.0, haste));
             }
         }
+        if (spec.HoldFromPulses && spec.PulseEffectIndex >= 0 && spec.PulseEffectIndex < skill.Effects.Count)
+        {
+            var pe = skill.Effects[spec.PulseEffectIndex];
+            ch.HoldOverride = pe.Delay + (Math.Max(1, pe.BaseWavesFor(caster, lv)) - 1) * pe.WaveInterval + 1e-6;
+        }
         _channels.Add(ch);
         caster.IsChanneling = true;
         RaiseChannel(ch, "start");
@@ -106,6 +115,7 @@ public sealed partial class CombatWorld
             FinishPose(e, spec);
             EndChannelBuffs(ch);
             RaiseChannel(ch, "end");
+            if (spec.EndHealPctMaxHp > 0) HealPct(e, spec.EndHealPctMaxHp);
         }
     }
 

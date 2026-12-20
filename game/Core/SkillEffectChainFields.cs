@@ -18,6 +18,8 @@ public sealed partial class SkillEffectDef
     public double KnockbackChancePct { get; set; } = 100;
     /// <summary>Chỉ đẩy lùi ở đợt cuối cùng (vd. Chích Phong Tuyền đợt 5/5).</summary>
     public bool KnockbackFinalWaveOnly { get; set; }
+    /// <summary>Chỉ đẩy / kéo nạn nhân cách tâm đòn ít nhất chừng này mét (Thiên Âm W9: kéo kẻ ở xa ≥ 200wc3).</summary>
+    public double KnockbackMinDistance { get; set; }
 
     /// <summary>Dash: thời gian lướt/nhảy tới điểm đích (0 = dịch ngay). Map gốc Ven(lA, x, y, cao, giây).</summary>
     public double DashSeconds { get; set; }

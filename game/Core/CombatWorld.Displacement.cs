@@ -95,6 +95,7 @@ public sealed partial class CombatWorld
             ? stop - double.Hypot(v.X - p.OriginX, v.Z - p.OriginZ) : eff.KnockbackDistance;
         if (distance == 0 || v.IsBoss) return;
         if (eff.KnockbackFinalWaveOnly && p.Wave < p.TotalWaves - 1) return;
+        if (eff.KnockbackMinDistance > 0 && double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) < eff.KnockbackMinDistance) return;
         double chance = p.KnockbackGuaranteed ? 100.0 : eff.KnockbackChancePct;
         if (chance <= 0 || chance < 100.0 && Rng.NextDouble() * 100.0 > chance) return;
         var st = v.GetEffectiveStats();
@@ -127,7 +128,7 @@ public sealed partial class CombatWorld
             {
                 var c = new PendingStrike
                 {
-                    CastId = parent.CastId, StrikeIndex = NextStrikeIndex(parent.CastId), EffectIndex = parent.EffectIndex, Wave = w,
+                    CastId = parent.CastId, StrikeIndex = NextStrikeIndex(parent.CastId), EffectIndex = parent.EffectIndex, Wave = w, PulseCharged = true,
                     Level = parent.Level, DueAt = Time + kid.Delay + w * kid.WaveInterval, Caster = parent.Caster, Skill = parent.Skill,
                     Effect = kid, OriginX = cx, OriginZ = cz, DirX = parent.DirX, DirZ = parent.DirZ, CenterX = cx, CenterZ = cz,
                     PoisonSourceStrike = parent.StrikeIndex,

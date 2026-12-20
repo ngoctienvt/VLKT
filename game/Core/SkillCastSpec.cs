@@ -27,6 +27,18 @@ public sealed class SkillCastSpec
     public List<string> BlockedByCasterBuffs { get; set; } = new();
     /// <summary>Ngắt gồng thì huỷ mọi đòn chưa tới của lần thi triển (map gốc: vòng lặp kiểm tra GetUnitCurrentOrder rồi dừng).</summary>
     public bool CancelStrikesOnInterrupt { get; set; }
+    /// <summary>Cầm khúc (map gốc: vòng lặp đếm nhịp, mỗi nhịp kiểm tra GetUnitCurrentOrder): các đợt của Effects[PulseEffectIndex]
+    /// chỉ ra khi còn đang gồng chính lần thi triển đó; -1 = không phải cầm khúc.</summary>
+    public int PulseEffectIndex { get; set; } = -1;
+    /// <summary>Mỗi nhịp trừ chừng này nội lực; không đủ thì map gốc ra lệnh "stop" và khúc bị ngắt ngay nhịp đó.</summary>
+    public double PulseManaCost { get; set; }
+    /// <summary>Thời gian gồng = Delay + (số nhịp − 1) × WaveInterval của Effects[PulseEffectIndex] (đổi theo cấp ô kéo dài khúc).</summary>
+    public bool HoldFromPulses { get; set; }
+    /// <summary>Bị ngắt giữa chừng: lăn (0–100) ≤ tỉ lệ này thì hồi InterruptHealPctMaxHp sinh lực tối đa (NMD zcM).</summary>
+    public double InterruptHealChancePct { get; set; }
+    public double InterruptHealPctMaxHp { get; set; }
+    /// <summary>Hết khúc hoặc bị ngắt: hồi tỉ lệ sinh lực tối đa này (NMD Thiên Âm 100%, Ô Dạ Đề uO qo%).</summary>
+    public double EndHealPctMaxHp { get; set; }
     public string Targeting { get; set; } = SkillTargeting.Point;
     /// <summary>Bán kính tối đa của điểm chuột (m); 0 = không giới hạn.</summary>
     public double PointRange { get; set; }

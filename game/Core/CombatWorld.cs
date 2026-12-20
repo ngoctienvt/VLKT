@@ -21,6 +21,9 @@ public sealed class PendingStrike
     /// <summary>Đòn của thú tính cho chủ (Caster = chủ): thú để hồi máu theo đòn.</summary>
     public CombatEntity? SourcePet;
     public bool WaveProcResolved;
+    /// <summary>Nhịp cầm khúc đã qua kiểm tra gồng / trừ nội lực (đạn bay tiếp không bị tính lại).</summary>
+    public bool PulseCharged;
+    public PendingStrike CopyStrike() => (PendingStrike)MemberwiseClone();
     public double DamageMult = 1.0;
     public double ExtraStun;
     public double ExtraBuffDuration;

@@ -6856,18 +6856,17 @@
               "name": "Mã Diệu Đàn Khê",
               "isDebuff": false,
               "duration": 3,
-              "modifiers": [
+              "modifiers": [],
+              "victimStatPctMods": [
                 {
-                  "source": "buff_dgt_ma_dieu",
                   "stat": "NgoaiPhong",
-                  "value": 1,
-                  "isPercent": true
+                  "pct": 1,
+                  "add": true
                 },
                 {
-                  "source": "buff_dgt_ma_dieu",
                   "stat": "NoiPhong",
-                  "value": 1,
-                  "isPercent": true
+                  "pct": 1,
+                  "add": true
                 }
               ]
             }
@@ -10606,18 +10605,17 @@
               "name": "Đẩu Chuyển Tinh Di",
               "isDebuff": false,
               "duration": 5,
-              "modifiers": [
+              "modifiers": [],
+              "victimStatPctMods": [
                 {
-                  "source": "buff_mgtb_dau_chuyen_tinh_di",
                   "stat": "NgoaiPhong",
-                  "value": 0.3,
-                  "isPercent": true
+                  "pct": 0.3,
+                  "add": true
                 },
                 {
-                  "source": "buff_mgtb_dau_chuyen_tinh_di",
                   "stat": "NoiPhong",
-                  "value": 0.3,
-                  "isPercent": true
+                  "pct": 0.3,
+                  "add": true
                 }
               ]
             }
@@ -15223,13 +15221,56 @@
     "cast": {
       "targeting": "facing",
       "anim": "Spell One",
-      "animSpeed": 2
+      "animSpeed": 2,
+      "channelSeconds": 10,
+      "holdFromPulses": true,
+      "pulseEffectIndex": 0,
+      "pulseManaCost": 10,
+      "interruptHealPctMaxHp": 0.1
     },
     "tags": [
       "cam"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 5
+      },
+      {
+        "path": "Cast.InterruptHealChancePct",
+        "op": "set",
+        "slot": 5,
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable",
+        "caoCap": true
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Root, Seal, Stun, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "Projectile",
@@ -15248,7 +15289,14 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "extraWaves": 5
+            "fanAnglesDeg": [
+              10,
+              30,
+              50,
+              -10,
+              -30,
+              -50
+            ]
           }
         ],
         "sources": {
@@ -15257,7 +15305,11 @@
         },
         "durationWavesSeconds": 10,
         "durationBonusSkillId": "nga_my_tg_07",
-        "durationBonusPerLevel": 0.5
+        "durationBonusPerLevel": 0.5,
+        "delay": 0.7,
+        "procPerWave": true,
+        "launchFacingJitterDeg": 45,
+        "launchFacingJitterStepDeg": 15
       }
     ],
     "audio": {
@@ -15269,7 +15321,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl"
+      "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl",
+      "song": "jass: mỗi nhịp F9 trừ 10 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
     }
   },
   {
@@ -15378,13 +15431,46 @@
     "cast": {
       "targeting": "self",
       "anim": "Spell Two",
-      "animSpeed": 2
+      "animSpeed": 2,
+      "channelSeconds": 10,
+      "holdFromPulses": true,
+      "pulseEffectIndex": 0,
+      "pulseManaCost": 15,
+      "interruptHealPctMaxHp": 0.1
     },
     "tags": [
       "cam"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 5
+      },
+      {
+        "path": "Cast.InterruptHealChancePct",
+        "op": "set",
+        "slot": 5,
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].Radius",
+        "op": "add",
+        "scale": 0.46875
+      },
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Root, Seal, Stun, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -15392,10 +15478,10 @@
         "shape": "SelfCircle",
         "statScale": 1.4,
         "statScalePerLevel": 0.6,
-        "radius": 7.8125,
+        "radius": 4.6875,
         "waves": 8,
         "waveInterval": 1.2,
-        "nonBossTargetHpLossPct": 0.04,
+        "nonBossTargetHpLossPct": 0.035,
         "procs": [
           {
             "name": "Thiên Cẩu Thực Nguyệt",
@@ -15411,7 +15497,10 @@
         },
         "durationWavesSeconds": 10,
         "durationBonusSkillId": "nga_my_tg_07",
-        "durationBonusPerLevel": 0.5
+        "durationBonusPerLevel": 0.5,
+        "delay": 1.2,
+        "procPerWave": true,
+        "nonBossTargetHpLossPerLevel": 0.005
       }
     ],
     "audio": {
@@ -15423,7 +15512,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl"
+      "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl",
+      "song": "jass: mỗi nhịp F9 trừ 15 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
     }
   },
   {
@@ -15477,6 +15567,7 @@
       }
     ],
     "tagDamageBonus": null,
+    "passiveOnlyWhileChanneling": true,
     "effects": [],
     "audio": {
       "castSound": "",
@@ -15487,7 +15578,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "passiveMods": "jass:zxM A1==5 + zcI: khi diễn tấu cầm khúc +450+50L né, +13+2L% giảm ST bạo kích, +8+2L% giảm tỉ lệ trạng thái xấu"
+      "passiveMods": "jass:zxM A1==5 + zcI: khi diễn tấu cầm khúc +450+50L né, +13+2L% giảm ST bạo kích, +8+2L% giảm tỉ lệ trạng thái xấu",
+      "channel": "jass:zcI(lA,lk,true) lúc bắt đầu mọi cầm khúc, zcI(false) khi dứt"
     }
   },
   {
@@ -15536,20 +15628,43 @@
     "cast": {
       "targeting": "self",
       "anim": "Spell Two",
-      "animSpeed": 2
+      "animSpeed": 2,
+      "channelSeconds": 10,
+      "holdFromPulses": true,
+      "pulseEffectIndex": 0,
+      "pulseManaCost": 20,
+      "interruptHealPctMaxHp": 0.1
     },
     "tags": [
       "cam"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 5
+      },
+      {
+        "path": "Cast.InterruptHealChancePct",
+        "op": "set",
+        "slot": 5,
+        "caoCap": true
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Root, Seal, Stun, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "AoE",
         "damageKind": "Internal",
         "shape": "SelfCircle",
         "statScale": 0,
-        "radius": 7.8125,
+        "radius": 7.5,
         "waves": 6,
         "waveInterval": 1.5,
         "hitBuffs": [
@@ -15559,7 +15674,8 @@
             "isDebuff": true,
             "duration": 2,
             "control": "Seal",
-            "controlRatePct": 50
+            "controlRatePct": 46,
+            "controlRatePctPerLevel": 4
           },
           {
             "id": "debuff_nmd_tinh_da_tu",
@@ -15570,14 +15686,15 @@
               {
                 "source": "debuff_nmd_tinh_da_tu",
                 "stat": "ReduceNgoaiDmgOutPct",
-                "value": 0.2
+                "value": 0.18
               },
               {
                 "source": "debuff_nmd_tinh_da_tu",
                 "stat": "ReduceNoiDmgOutPct",
-                "value": 0.2
+                "value": 0.18
               }
-            ]
+            ],
+            "modifierPerLevel": 0.02
           }
         ],
         "procs": [
@@ -15602,7 +15719,10 @@
         },
         "durationWavesSeconds": 10,
         "durationBonusSkillId": "nga_my_tg_07",
-        "durationBonusPerLevel": 0.5
+        "durationBonusPerLevel": 0.5,
+        "delay": 1.5,
+        "procPerWave": true,
+        "procReplacesStun": false
       }
     ],
     "audio": {
@@ -15614,7 +15734,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl"
+      "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl",
+      "song": "jass: mỗi nhịp F9 trừ 20 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
     }
   },
   {
@@ -15764,20 +15885,54 @@
     "cast": {
       "targeting": "self",
       "anim": "Spell Three",
-      "animSpeed": 2
+      "animSpeed": 2,
+      "channelSeconds": 10,
+      "holdFromPulses": true,
+      "pulseEffectIndex": 0,
+      "pulseManaCost": 25,
+      "interruptHealPctMaxHp": 0.1
     },
     "tags": [
       "cam"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 5
+      },
+      {
+        "path": "Cast.InterruptHealChancePct",
+        "op": "set",
+        "slot": 5,
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].Radius",
+        "op": "add",
+        "scale": 0.46875
+      },
+      {
+        "path": "Effects[0].HitBuffs[1].VictimStatPctMods[2].Pct",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Root, Seal, Stun, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "AoE",
         "damageKind": "Internal",
         "shape": "SelfCircle",
         "statScale": 0,
-        "radius": 7.8125,
+        "radius": 5.15625,
         "waves": 6,
         "waveInterval": 1.5,
         "hitBuffs": [
@@ -15794,18 +15949,22 @@
             "name": "Dương Quan Tam Điệp",
             "isDebuff": true,
             "duration": 7.5,
-            "modifiers": [
+            "modifiers": [],
+            "noRefresh": true,
+            "victimStatPctMods": [
               {
-                "source": "debuff_nmd_duong_quan",
                 "stat": "NgoaiPhong",
-                "value": -0.09,
-                "isPercent": true
+                "pct": 0.06,
+                "pctPerLevel": 0.03
               },
               {
-                "source": "debuff_nmd_duong_quan",
                 "stat": "NoiPhong",
-                "value": -0.09,
-                "isPercent": true
+                "pct": 0.06,
+                "pctPerLevel": 0.03
+              },
+              {
+                "stat": "PhongThuBaoKich",
+                "pct": 0
               }
             ]
           }
@@ -15832,7 +15991,9 @@
         },
         "durationWavesSeconds": 10,
         "durationBonusSkillId": "nga_my_tg_07",
-        "durationBonusPerLevel": 0.5
+        "durationBonusPerLevel": 0.5,
+        "delay": 1.5,
+        "procPerWave": true
       }
     ],
     "audio": {
@@ -15844,7 +16005,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl"
+      "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl",
+      "song": "jass: mỗi nhịp F9 trừ 25 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
     }
   },
   {
@@ -15903,6 +16065,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].LineWidth",
+        "op": "add",
+        "caoCap": true,
+        "scale": 0.9375
+      },
+      {
+        "path": "Effects[0].FirstTargetDamageMult",
+        "op": "set",
+        "base": 1,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -15910,7 +16086,7 @@
         "shape": "Line",
         "statScale": 7,
         "statScalePerLevel": 3,
-        "lineWidth": 4.6875,
+        "lineWidth": 5.625,
         "length": 12.5,
         "travelSpeed": 15,
         "knockbackDistance": 3.125,
@@ -15938,7 +16114,8 @@
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 2,
-            "stunSeconds": 2
+            "stunSeconds": 2,
+            "chanceLevelSkillId": "nga_my_tg_08"
           }
         ],
         "sources": {
@@ -15955,7 +16132,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zm0/fp198 NMD_dancam1.mdl + NMD_targeteffect1.mdl"
+      "vfx": "jass:zm0/fp198 NMD_dancam1.mdl + NMD_targeteffect1.mdl",
+      "matTich": "jass:zm0 S3G=$B4+30·qo (uO), S39=.01·qd cộng vào mục tiêu đầu (W9); ysdc theo WG ô 8"
     }
   },
   {
@@ -16003,13 +16181,47 @@
     "cast": {
       "targeting": "self",
       "anim": "Spell Four",
-      "animSpeed": 2
+      "animSpeed": 2,
+      "channelSeconds": 10,
+      "holdFromPulses": true,
+      "pulseEffectIndex": 1,
+      "pulseManaCost": 30,
+      "interruptHealPctMaxHp": 0.1,
+      "buffEndsWithChannel": true
     },
     "tags": [
       "cam"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 5
+      },
+      {
+        "path": "Cast.InterruptHealChancePct",
+        "op": "set",
+        "slot": 5,
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].KnockbackChancePct",
+        "op": "set"
+      },
+      {
+        "path": "Cast.EndHealPctMaxHp",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Root, Seal, Stun, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -16020,7 +16232,7 @@
           "id": "buff_nmd_o_da_de",
           "name": "Ô Dạ Đề",
           "isDebuff": false,
-          "duration": 10,
+          "duration": 60,
           "modifiers": []
         },
         "buffMods": [
@@ -16030,7 +16242,7 @@
             "perLevel": 0.03
           }
         ],
-        "buffDurationBase": 10,
+        "buffDurationBase": 60,
         "sources": {
           "buff": "jass:xU15 10s z8m(Ab,.17+.03L)"
         }
@@ -16053,14 +16265,15 @@
               {
                 "source": "debuff_nmd_o_da_de",
                 "stat": "TocChayPct",
-                "value": -0.09
+                "value": -0.06
               },
               {
                 "source": "debuff_nmd_o_da_de",
                 "stat": "TocDanhPct",
-                "value": -0.09
+                "value": -0.06
               }
-            ]
+            ],
+            "modifierPerLevel": 0.03
           }
         ],
         "procs": [
@@ -16085,7 +16298,13 @@
         },
         "durationWavesSeconds": 10,
         "durationBonusSkillId": "nga_my_tg_07",
-        "durationBonusPerLevel": 0.5
+        "durationBonusPerLevel": 0.5,
+        "delay": 1.5,
+        "procPerWave": true,
+        "knockbackDistance": 3.125,
+        "knockbackSeconds": 0.5,
+        "knockbackDirection": "away",
+        "knockbackChancePct": 0
       }
     ],
     "audio": {
@@ -16097,7 +16316,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:dsz6 NMD_odade.mdl"
+      "vfx": "jass:dsz6 NMD_odade.mdl",
+      "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
     }
   },
   {
@@ -16146,13 +16366,52 @@
     "cast": {
       "targeting": "self",
       "anim": "Spell Five",
-      "animSpeed": 2
+      "animSpeed": 2,
+      "channelSeconds": 10,
+      "holdFromPulses": true,
+      "pulseEffectIndex": 0,
+      "pulseManaCost": 35,
+      "interruptHealPctMaxHp": 0.1
     },
     "tags": [
       "cam"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 5
+      },
+      {
+        "path": "Cast.InterruptHealChancePct",
+        "op": "set",
+        "slot": 5,
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].CasterHealPerHitChancePct",
+        "op": "set"
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Root, Seal, Stun, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -16171,7 +16430,8 @@
             "isDebuff": true,
             "duration": 2,
             "control": "Stun",
-            "controlRatePct": 20
+            "controlRatePct": 17,
+            "controlRatePctPerLevel": 3
           }
         ],
         "procs": [
@@ -16190,7 +16450,11 @@
         },
         "durationWavesSeconds": 10,
         "durationBonusSkillId": "nga_my_tg_07",
-        "durationBonusPerLevel": 0.5
+        "durationBonusPerLevel": 0.5,
+        "delay": 1,
+        "procPerWave": true,
+        "procReplacesStun": true,
+        "casterHealPerHitPctMaxHp": 0.03
       }
     ],
     "audio": {
@@ -16202,7 +16466,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl"
+      "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl",
+      "song": "jass: mỗi nhịp F9 trừ 35 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
     }
   },
   {
@@ -16259,7 +16524,13 @@
       "channelSeconds": 12,
       "anim": "Spell Five",
       "animSpeed": 1.5,
-      "barLabel": "Thiên Âm Trấn Hồn"
+      "barLabel": "Thiên Âm Trấn Hồn",
+      "holdFromPulses": true,
+      "pulseEffectIndex": 1,
+      "pulseManaCost": 105,
+      "interruptHealPctMaxHp": 0.1,
+      "buffEndsWithChannel": true,
+      "endHealPctMaxHp": 1
     },
     "tags": [
       "thuy",
@@ -16268,6 +16539,53 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 5
+      },
+      {
+        "path": "Cast.InterruptHealChancePct",
+        "op": "set",
+        "slot": 5,
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].Radius",
+        "op": "add",
+        "scale": 0.46875
+      },
+      {
+        "path": "Effects[1].HitBuffs[0].ControlRatePct",
+        "op": "set",
+        "base": 100,
+        "scale": 0
+      },
+      {
+        "path": "Effects[1].KnockbackDistance",
+        "op": "set",
+        "base": -1.5625,
+        "scale": 0
+      },
+      {
+        "path": "Effects[1].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Root, Seal, Stun, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -16313,12 +16631,36 @@
         "maxTargets": 15,
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
-        "knockbackDistance": -1.5625,
+        "knockbackDistance": 0,
         "knockbackSeconds": 0.2,
         "knockbackDirection": "away",
         "sources": {
           "damage": "jass:yLa3/cb0p7 20 nhịp mỗi 0.6s z8y(7+3L) (L1=1000%), r=$258=600wc3=9.375m, tối đa 15 mục tiêu, zz3(...,WV,Sjb,fM=THUY), bỏ qua né, ×1.5 quái thường"
-        }
+        },
+        "procPerWave": true,
+        "knockbackMinDistance": 3.125,
+        "hitBuffs": [
+          {
+            "id": "slow_nmd_thien_am",
+            "name": "Làm chậm",
+            "isDebuff": true,
+            "duration": 1,
+            "control": "Slow",
+            "controlRatePct": 0,
+            "modifiers": [
+              {
+                "source": "slow_nmd_thien_am",
+                "stat": "TocChayPct",
+                "value": -0.9
+              },
+              {
+                "source": "slow_nmd_thien_am",
+                "stat": "TocDanhPct",
+                "value": -0.75
+              }
+            ]
+          }
+        ]
       }
     ],
     "audio": {
@@ -16330,7 +16672,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl"
+      "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl",
+      "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
     }
   },
   {

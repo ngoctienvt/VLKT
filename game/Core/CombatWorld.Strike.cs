@@ -9,6 +9,8 @@ public sealed partial class CombatWorld
     /// <summary>Thực thi một đòn: chọn nạn nhân theo shape, tính sát thương qua cổng duy nhất, phát sự kiện.</summary>
     private StrikeRecord? ExecuteStrike(PendingStrike p)
     {
+        if (p.Skill.Cast is { PulseEffectIndex: >= 0 } song && p.EffectIndex == song.PulseEffectIndex && p.CastId != 0
+            && !p.PulseCharged && !SongPulse(p, song)) return null;
         if (p.Skill.Dance is not { } dance || p.CastId == 0) return ExecuteStrikeCore(p);
         // Điệu múa đã ngưng (bị choáng, Đoạn Vân Quyết, hết nhịp): các nhịp còn lại không ra.
         if (p.Caster.DanceCastId != p.CastId) return null;
@@ -22,6 +24,59 @@ public sealed partial class CombatWorld
         if (pulse && rec != null) ApplyDanceHitHeal(p.Caster, rec.Hits.Count);
         if (pulse && p.Wave >= p.TotalWaves - 1) EndDance(p.Caster);
         return rec;
+    }
+
+    /// <summary>Nhịp cầm khúc: chỉ ra khi còn gồng đúng lần thi triển; trừ nội lực, thiếu thì ngắt khúc (lệnh "stop").</summary>
+    private bool SongPulse(PendingStrike p, SkillCastSpec song)
+    {
+        if (ChannelOf(p.Caster) is not { } ch || ch.Result.CastId != p.CastId) return false;
+        if (song.PulseManaCost > 0 && !p.Caster.FreeCasting)
+        {
+            if (p.Caster.CurrentMp < song.PulseManaCost) { InterruptChannel(p.Caster); return false; }
+            p.Caster.CurrentMp -= song.PulseManaCost;
+        }
+        p.PulseCharged = true;
+        return true;
+    }
+
+    private List<ProcDef> ResolveWaveProcs(PendingStrike p, SkillEffectDef eff)
+    {
+        p.WaveProcResolved = true;
+        var procs = RollProcs(p.Caster, eff, p.Level);
+        foreach (var proc in procs)
+        {
+            p.DamageMult *= proc.DamageMultFor(p.Caster);
+            p.KnockbackGuaranteed |= proc.KnockbackGuaranteed;
+            p.ExtraStun += proc.StunSeconds;
+            if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);
+            if (proc.SelfBuff != null) GiveBuff(p.Caster, p.Caster, proc.SelfBuff, null);
+            p.ExtraBuff ??= ProcTargetBuff(p.Caster, p.Skill, proc);
+        }
+        return procs;
+    }
+
+    private double JitterDeg(SkillEffectDef eff)
+    {
+        if (eff.LaunchFacingJitterStepDeg <= 0) return (2 * Rng.NextDouble() - 1) * eff.LaunchFacingJitterDeg;
+        int n = (int)Math.Round(eff.LaunchFacingJitterDeg / eff.LaunchFacingJitterStepDeg);
+        return Rng.Next(-n, n + 1) * eff.LaunchFacingJitterStepDeg;
+    }
+
+    private void LaunchMissile(PendingStrike p, SkillEffectDef eff, double heading)
+    {
+        double rad = heading * Math.PI / 180;
+        (p.DirX, p.DirZ) = (Math.Cos(rad), -Math.Sin(rad));
+        p.OriginX = p.Caster.X + p.DirX * eff.MissileStartOffset;
+        p.OriginZ = p.Caster.Z + p.DirZ * eff.MissileStartOffset;
+        if (eff.TurnPerStepDeg > 0)
+            p.Flight = new WanderingMissile(eff, p.MissileSeed, p.Caster.X, p.Caster.Z, rad);
+        p.ScatterLocked = true;
+        OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave,
+            p.OriginX, p.OriginZ, heading));
+        // Disc sampling adds the launch offset to the locked caster position itself.
+        if (eff.SampleMissileDisc && eff.BurstRadius <= 0 && p.Flight == null)
+            (p.OriginX, p.OriginZ) = (p.Caster.X, p.Caster.Z);
+        p.DueAt += MissileStep;
     }
 
     private static void HealPct(CombatEntity e, double pct)
@@ -48,6 +103,11 @@ public sealed partial class CombatWorld
     {
         var c = hb.CloneDefinition();
         c.Duration += hb.DurationPerLevel * level;
+        c.ControlRatePct += hb.ControlRatePctPerLevel * level;
+        if (hb.ModifierPerLevel != 0)
+            c.Modifiers = c.Modifiers.Select(m => m with { Value = m.Value + Math.Sign(m.Value) * hb.ModifierPerLevel * level }).ToList();
+        c.VictimStatPctMods = c.VictimStatPctMods.Select(m => new VictimStatPctDef
+            { Stat = m.Stat, Pct = m.Pct + m.PctPerLevel * level, Add = m.Add }).ToList();
         return c;
     }
 
@@ -67,22 +127,23 @@ public sealed partial class CombatWorld
 
         if ((eff.LaunchFacingJitterDeg > 0 || eff.LiveFacingVolley) && !p.ScatterLocked)
         {
-            double heading = (eff.LiveFacingAbsolute || eff.LockCastDirection ? 0 : p.Caster.FacingDeg) + (eff.LiveFacingVolley
-                ? p.WaveAngleDeg
-                : (2 * Rng.NextDouble() - 1) * eff.LaunchFacingJitterDeg);
-            double rad = heading * Math.PI / 180;
-            (p.DirX, p.DirZ) = (Math.Cos(rad), -Math.Sin(rad));
-            p.OriginX = p.Caster.X + p.DirX * eff.MissileStartOffset;
-            p.OriginZ = p.Caster.Z + p.DirZ * eff.MissileStartOffset;
-            if (eff.TurnPerStepDeg > 0)
-                p.Flight = new WanderingMissile(eff, p.MissileSeed, p.Caster.X, p.Caster.Z, rad);
-            p.ScatterLocked = true;
-            OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave,
-                p.OriginX, p.OriginZ, heading));
-            // Disc sampling adds the launch offset to the locked caster position itself.
-            if (eff.SampleMissileDisc && eff.BurstRadius <= 0 && p.Flight == null)
-                (p.OriginX, p.OriginZ) = (p.Caster.X, p.Caster.Z);
-            p.DueAt += MissileStep;
+            List<double>? fan = null;
+            if (!eff.LiveFacingVolley && eff.ProcPerWave && !p.WaveProcResolved)
+                fan = ResolveWaveProcs(p, eff).Select(pr => pr.FanAnglesDeg).FirstOrDefault(f => f.Count > 0);
+            double face = eff.LiveFacingAbsolute || eff.LockCastDirection ? 0 : p.Caster.FacingDeg;
+            if (fan != null)
+            {
+                // Phụ hiệu quạt: các đạn lệch cố định thay cho một đạn lệch ngẫu nhiên.
+                for (int k = 1; k < fan.Count; k++)
+                {
+                    var q = p.CopyStrike();
+                    q.StrikeIndex = NextStrikeIndex(p.CastId);
+                    LaunchMissile(q, eff, face + fan[k]);
+                    _pending.Add(q);
+                }
+                LaunchMissile(p, eff, face + fan[0]);
+            }
+            else LaunchMissile(p, eff, face + (eff.LiveFacingVolley ? p.WaveAngleDeg : JitterDeg(eff)));
             if (p.DueAt > Time + 1e-9) { _pending.Add(p); return null; }
         }
         if (!eff.LiveFacingVolley && (eff.VolleyRotationMaxDeg > 0 || eff.VolleyRotationsDeg.Count > 0 || eff.UsePreviousFacing))
@@ -224,19 +285,7 @@ public sealed partial class CombatWorld
             scale = 0;
         }
         // zFC lăn phụ hiệu một lần khi tạo sóng, không lăn lại cho mỗi nạn nhân dọc đường.
-        if (eff.ProcPerWave && !p.WaveProcResolved)
-        {
-            p.WaveProcResolved = true;
-            foreach (var proc in RollProcs(p.Caster, eff, p.Level))
-            {
-                p.DamageMult *= proc.DamageMultFor(p.Caster);
-                p.KnockbackGuaranteed |= proc.KnockbackGuaranteed;
-                p.ExtraStun += proc.StunSeconds;
-                if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);
-                if (proc.SelfBuff != null) GiveBuff(p.Caster, p.Caster, proc.SelfBuff, null);
-                p.ExtraBuff ??= ProcTargetBuff(p.Caster, p.Skill, proc);
-            }
-        }
+        if (eff.ProcPerWave && !p.WaveProcResolved) ResolveWaveProcs(p, eff);
         double tagMult = p.EffectIndex == -1 ? 1 : p.Caster.GetTagDamageMultiplier(p.Skill.Tags);
         double mult = tagMult * p.DamageMult;
         if (eff.LinhDieuBonusElement is { } ldEl && linhDieu?.ElementType == ldEl) mult *= eff.LinhDieuBonusMult;
@@ -372,15 +421,18 @@ public sealed partial class CombatWorld
                     }
                 }
                 if (h == 0 && !dodged && eff.StealItemChancePct > 0) TrySteal(p.Caster, v, eff.StealItemChancePct);
-                if (h == 0 && !dodged && eff.NonBossTargetHpLossPct > 0 && !v.IsBoss && !v.Invulnerable
-                    && v.CurrentHp / Math.Max(1.0, def.MaxHp) > eff.NonBossTargetHpLossPct)
-                    v.CurrentHp *= 1.0 - eff.NonBossTargetHpLossPct;
+                double hpLoss = eff.NonBossTargetHpLossPct + eff.NonBossTargetHpLossPerLevel * p.Level;
+                if (h == 0 && !dodged && hpLoss > 0 && !v.IsBoss && !v.Invulnerable
+                    && v.CurrentHp / Math.Max(1.0, def.MaxHp) > hpLoss)
+                    v.CurrentHp *= 1.0 - hpLoss;
+                if (h == 0 && eff.CasterHealPerHitChancePct > 0 && Rng.NextDouble() * 100 < eff.CasterHealPerHitChancePct)
+                    HealPct(p.Caster, eff.CasterHealPerHitPctMaxHp);
                 if (h == 0)
                 {
                     foreach (var hb in eff.HitBuffs)
                         if (!(eff.ProcReplacesStun && p.ExtraStun > 0 && hb.Control == ControlStatus.Stun))
                         {
-                            var gb = WithDealtReflect(p, eff, v, hb.DurationPerLevel == 0 ? hb : WithLevelDuration(hb, p.Level));
+                            var gb = WithDealtReflect(p, eff, v, !hb.ScalesWithLevel ? hb : WithLevelDuration(hb, p.Level));
                             Give(gb);
                             RegisterBoundBuff(p, v, gb);
                         }

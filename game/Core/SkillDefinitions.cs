@@ -135,6 +135,8 @@ public sealed class ProcDef
     public double BonusHealPctMaxHp { get; set; }
     public double StunSeconds { get; set; }
     public int ExtraWaves { get; set; }
+    /// <summary>Đợt đạn phóng (ProcPerWave + LaunchFacingJitterDeg) phát động thì thay bằng các đạn lệch các góc này so với hướng nhân vật (Tùy Ý Khúc ±10/30/50).</summary>
+    public List<double> FanAnglesDeg { get; set; } = new();
     public double ExtraDuration { get; set; }
     /// <summary>Phụ hiệu của buff: chỉ số OwnStat của buff được cộng thêm OwnStatPct × chỉ số đó hiện có của người thi triển.</summary>
     public StatKey? OwnStat { get; set; }
@@ -485,6 +487,8 @@ public sealed partial class SkillEffectDef
     /// <summary>JASS GroupEnumUnitsInRange tại đầu đạn sau mỗi bước flaj, kể cả ngoài hai đầu đoạn.</summary>
     public bool SampleMissileDisc { get; set; }
     public double LaunchFacingJitterDeg { get; set; }
+    /// <summary>&gt;0: độ lệch ngẫu nhiên là bội số nguyên của bước này trong ±LaunchFacingJitterDeg (map gốc GetRandomInt(-3,3)×15).</summary>
+    public double LaunchFacingJitterStepDeg { get; set; }
     /// <summary>Mỗi đợt chốt lại hướng hiện tại của caster rồi phóng các nhánh theo WaveAngleDeg.</summary>
     public bool LiveFacingVolley { get; set; }
     public bool LiveFacingAbsolute { get; set; }
@@ -597,6 +601,10 @@ public sealed partial class SkillEffectDef
     public double BonusInternalScale { get; set; }
     /// <summary>Mục tiêu không phải Thủ Lĩnh mất tỉ lệ này của sinh lực hiện có nếu còn > tỉ lệ đó (vd. Nghiệp Hỏa Trận: 0.03).</summary>
     public double NonBossTargetHpLossPct { get; set; }
+    public double NonBossTargetHpLossPerLevel { get; set; }
+    /// <summary>Mỗi kẻ địch trong đòn: lăn (0–100) &lt; tỉ lệ này thì người thi triển hồi CasterHealPerHitPctMaxHp sinh lực tối đa (Mê Tâm W9).</summary>
+    public double CasterHealPerHitChancePct { get; set; }
+    public double CasterHealPerHitPctMaxHp { get; set; }
     /// <summary>Nhóm vùng trận pháp (vd. "tran_ky"): giới hạn tối đa ZoneMaxActive vùng đồng thời; đặt thêm sẽ huỷ vùng cũ nhất.</summary>
     public string? ZoneGroup { get; set; }
     public int ZoneMaxActive { get; set; }
@@ -723,6 +731,8 @@ public sealed class SkillDefinition
     public AudioSpec Audio { get; set; } = new();
     public List<string> Tags { get; set; } = new();
     public List<PassiveModDef> PassiveMods { get; set; } = new();
+    /// <summary>PassiveMods chỉ có hiệu lực khi đang gồng (NMD Đoạn Thủy Tâm Pháp: zcI cộng khi bắt đầu cầm khúc, trừ khi dứt).</summary>
+    public bool PassiveOnlyWhileChanneling { get; set; }
     public TagDamageBonusDef? TagDamageBonus { get; set; }
     /// <summary>Hào quang của kỹ năng đã học (vd. A020/A021 Kim Cang Bất Hoại, Endurance Aura 900wc3).</summary>
     public SkillAuraDef? Aura { get; set; }

@@ -156,7 +156,7 @@ public sealed class CombatEntity
         var list = new List<StatModifier>();
         foreach (var (id, lv) in SkillLevels)
         {
-            if (lv <= 0 || SkillCatalog == null || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk)) continue;
+            if (lv <= 0 || SkillCatalog == null || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk) || sk.PassiveOnlyWhileChanneling && !IsChanneling) continue;
             foreach (var pm in sk.PassiveMods)
                 if (pm.PerStat != null)
                     list.Add(new StatModifier("passive:" + id + ":per", pm.Stat, pm.ValueFor(lv, stats) - pm.At(lv)));
@@ -179,7 +179,7 @@ public sealed class CombatEntity
         double effTp = Potentials.ThanPhap + basePot;
         foreach (var (id, lv) in SkillLevels)
         {
-            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk)) continue;
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk) || sk.PassiveOnlyWhileChanneling && !IsChanneling) continue;
             foreach (var pm in sk.PassiveMods) yield return new StatModifier("passive:" + id, pm.Stat, pm.At(lv));
             if (sk.PassiveThanPhapCritDiv18MinusL)
             {

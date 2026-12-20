@@ -24,6 +24,8 @@ public sealed class VictimStatPctDef
     public double Pct { get; set; }
     /// <summary>true: cộng thêm floor(Pct × chỉ số) thay vì trừ (Lưu Thủy Quyết W9: né tránh +qd% của chính người nhận).</summary>
     public bool Add { get; set; }
+    /// <summary>Gắn qua HitBuffs: Pct cộng PctPerLevel × cấp kỹ năng (Dương Quan Tam Điệp .06 + .03L).</summary>
+    public double PctPerLevel { get; set; }
 }
 
 public sealed class BuffDefinition
@@ -81,6 +83,12 @@ public sealed class BuffDefinition
     public double CastHpLoss { get; set; }
     /// <summary>Gắn qua HitBuffs của kỹ năng: thời lượng cộng thêm DurationPerLevel × cấp kỹ năng.</summary>
     public double DurationPerLevel { get; set; }
+    /// <summary>Gắn qua HitBuffs: tỉ lệ khống chế cộng ControlRatePctPerLevel × cấp kỹ năng.</summary>
+    public double ControlRatePctPerLevel { get; set; }
+    /// <summary>Gắn qua HitBuffs: mỗi modifier tăng độ lớn thêm ModifierPerLevel × cấp kỹ năng (cùng dấu).</summary>
+    public double ModifierPerLevel { get; set; }
+    public bool ScalesWithLevel => DurationPerLevel != 0 || ControlRatePctPerLevel != 0 || ModifierPerLevel != 0
+        || VictimStatPctMods.Exists(m => m.PctPerLevel != 0);
     public double StealthFadeSeconds { get; set; }
     /// <summary>Bị đánh thường trong AttackedReflectRange (m): phản lại kẻ đánh hệ số × Gân cốt (TLTG Kim Chung Tráo mdsy).</summary>
     public double AttackedReflectGanCotScale { get; set; }
@@ -151,7 +159,7 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
-        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,

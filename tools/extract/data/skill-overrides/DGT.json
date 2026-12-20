@@ -485,18 +485,17 @@
                 "name": "Mã Diệu Đàn Khê",
                 "isDebuff": false,
                 "duration": 3,
-                "modifiers": [
+                "modifiers": [],
+                "victimStatPctMods": [
                   {
-                    "source": "buff_dgt_ma_dieu",
                     "stat": "NgoaiPhong",
-                    "value": 1,
-                    "isPercent": true
+                    "pct": 1,
+                    "add": true
                   },
                   {
-                    "source": "buff_dgt_ma_dieu",
                     "stat": "NoiPhong",
-                    "value": 1,
-                    "isPercent": true
+                    "pct": 1,
+                    "add": true
                   }
                 ]
               }

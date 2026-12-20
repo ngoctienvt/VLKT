@@ -873,18 +873,17 @@
                 "name": "Đẩu Chuyển Tinh Di",
                 "isDebuff": false,
                 "duration": 5,
-                "modifiers": [
+                "modifiers": [],
+                "victimStatPctMods": [
                   {
-                    "source": "buff_mgtb_dau_chuyen_tinh_di",
                     "stat": "NgoaiPhong",
-                    "value": 0.3,
-                    "isPercent": true
+                    "pct": 0.3,
+                    "add": true
                   },
                   {
-                    "source": "buff_mgtb_dau_chuyen_tinh_di",
                     "stat": "NoiPhong",
-                    "value": 0.3,
-                    "isPercent": true
+                    "pct": 0.3,
+                    "add": true
                   }
                 ]
               }
