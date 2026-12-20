@@ -52,7 +52,11 @@ public sealed partial class CombatWorld
         var cs = caster.GetEffectiveStats();
         var ps = pet.GetEffectiveStats();
         foreach (var m in eff.PetBuffPctMods)
-            c.Modifiers.Add(new StatModifier(def.Id + ":pet", m.Stat, Math.Floor(m.ValueFor(lv, cs) * ps.SourceValue(m.Stat))));
+        {
+            double coef = m.ValueFor(lv, cs);
+            c.PetAttackBonusPct += coef;
+            c.Modifiers.Add(new StatModifier(def.Id + ":pet", m.Stat, Math.Floor(coef * ps.SourceValue(m.Stat))));
+        }
         return c;
     }
 
@@ -83,5 +87,72 @@ public sealed partial class CombatWorld
                 OriginX = bearer.X, OriginZ = bearer.Z, CenterX = bearer.X, CenterZ = bearer.Z
             });
         }
+    }
+
+    /// <summary>Kiểm tra hành trang còn chỗ (dP &lt; 40) và trao Thi Phù bậc tier; Net gắn.</summary>
+    public Func<CombatEntity, bool>? HasBagSpace { get; set; }
+    public Action<CombatEntity, int>? GrantThiPhu { get; set; }
+    /// <summary>Mã đơn vị gốc của quái (n082…); mặc định UnitTypeId.</summary>
+    public Func<CombatEntity, string>? RawUnitIdOf { get; set; }
+
+    /// <summary>zB7/zBS (Oán Hồn), znB (Địa Ngục Thi Vương).</summary>
+    private void SummonPetAt(CombatEntity caster, SkillEffectDef eff, int lv, SkillCastResult res)
+    {
+        if (eff.SummonPet is not { } def || CuongThiData.ByUnit(def.UnitId) is not { } type) return;
+        if (def.Unique && PetOf(caster, def.PetKind) != null) { Notify(caster, "Cương thi đang được triệu hồi!"); return; }
+        double fr = caster.FacingDeg * Math.PI / 180.0, d = def.ForwardWc3 / 64.0;
+        double hp = def.HpFlat + def.HpPerLevel * lv, armor = def.DefBase + def.DefPerLevel * lv;
+        var pet = new CombatEntity
+        {
+            Id = NewSpawnId("pet"), Name = type.Name, UnitTypeId = type.UnitId, Team = caster.Team, OwnerId = caster.Id, IsSummon = true,
+            PetKind = def.PetKind, LifetimeRemaining = def.Lifetime > 0 ? def.Lifetime : double.PositiveInfinity, Level = caster.Level,
+            CollisionRadius = type.CollisionRadius, Invulnerable = def.Invulnerable,
+            X = caster.X + Math.Cos(fr) * d, Z = caster.Z - Math.Sin(fr) * d, FacingDeg = caster.FacingDeg,
+            BaseStats = new CombatStats
+            {
+                MaxHp = hp, NgoaiCong = type.Damage, NgoaiPhong = armor, NoiPhong = armor, BaseAttackCooldown = type.AttackCooldown,
+                TocChay = type.MoveSpeed, ControlImmunePct = def.ControlImmune ? 100 : 0,
+            },
+        };
+        Register(pet);
+        if (def.Unique) CuongThiRules.ApplyOwnerPetMods(pet, caster);
+        pet.CurrentHp = pet.GetEffectiveStats().MaxHp;
+        Summons.Add(pet);
+        var rec = new SummonRecord(pet.Id, caster.Id, res.SkillId, pet.UnitTypeId, pet.X, pet.Z, def.Lifetime);
+        res.Summons.Add(rec);
+        OnSummon?.Invoke(rec, "created");
+        OnPetCreated?.Invoke(pet);
+    }
+
+    /// <summary>qCemb/z1d: xác đầu tiên có Tạo Thi Phù (boss) hoặc Cương Thi trong bán kính → Thi Phù.</summary>
+    private void SealCorpseAt(CombatEntity caster, SkillEffectDef eff, SkillCastResult res)
+    {
+        var def = eff.SealCorpse ?? new SealCorpseDef();
+        int wg14 = caster.SkillLevels.GetValueOrDefault(res.SkillId);
+        int rl = caster.MatTichCaoCapLevel;
+        var petCorpse = Corpses.Where(c => c.FromPet && double.Hypot(c.X - res.TargetX, c.Z - res.TargetZ) <= def.Radius)
+            .OrderBy(c => double.Hypot(c.X - res.TargetX, c.Z - res.TargetZ)).FirstOrDefault();
+        (CombatEntity? e, string raw) mob = default;
+        if (petCorpse == null) mob = AllEntities()
+            .Where(e => !e.IsAlive && !e.IsPlayer && !e.CorpseSealed && double.Hypot(e.X - res.TargetX, e.Z - res.TargetZ) <= def.Radius)
+            .Select(e => ((CombatEntity?)e, RawUnitIdOf?.Invoke(e) ?? e.UnitTypeId))
+            .Where(t => CuongThiData.SealTiers.Any(s => s.Unit == t.Item2))
+            .OrderBy(t => double.Hypot(t.Item1!.X - res.TargetX, t.Item1.Z - res.TargetZ)).FirstOrDefault();
+        if (petCorpse == null && mob.e == null) return;
+        if (HasBagSpace != null && !HasBagSpace(caster)) { Notify(caster, "Hành trang không đủ chỗ trống."); return; }
+        int tier = 0;
+        if (petCorpse != null)
+        {
+            if (CuongThiData.ByUnit(petCorpse.UnitId) is { Tier: > 0 } t && Rng.NextDouble() * 100 < 10 * rl) tier = t.Tier;
+        }
+        else
+        {
+            var st = CuongThiData.SealTiers.First(s => s.Unit == mob.raw);
+            if ((st.MinLevel > 0 && wg14 >= st.MinLevel) || (st.MinRl > 0 && rl >= st.MinRl)) tier = st.Tier;
+        }
+        if (tier == 0) return;
+        GrantThiPhu?.Invoke(caster, tier);
+        if (petCorpse != null) Corpses.Remove(petCorpse); else mob.e!.CorpseSealed = true;
+        Notify(caster, "Nhận được 1 Thi Phù!");
     }
 }

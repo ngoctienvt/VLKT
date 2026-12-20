@@ -28,8 +28,8 @@ public partial class CoopNetworkManager
         var t = CuongThiData.ByUnit(pet.UnitTypeId);
         ai = new MobAiController
         {
-            AggroRange = 500.0 / 64, LeashRange = PetMoveRange, AttackRange = t?.AttackRange ?? 1.8,
-            ProvokedAggroRange = 500.0 / 64, HealOnReturnHome = false,
+            AggroRange = t?.AcquireRange ?? 500.0 / 64, LeashRange = Math.Max(PetMoveRange, t?.AcquireRange ?? 0), AttackRange = t?.AttackRange ?? 1.8,
+            ProvokedAggroRange = t?.AcquireRange ?? 500.0 / 64, HealOnReturnHome = false,
         };
         _petAi[pet.Id] = ai;
         return ai;
@@ -72,7 +72,7 @@ public partial class CoopNetworkManager
                     if (!victim.IsAlive && victim.Team != pet.Team && Mobs.ContainsKey(victim.Id)) HandleMobKilled(owner, victim);
                 },
                 pathing: Pathing,
-                onAttacked: (attacker, victim) => Combat?.ReactToBasicAttack(attacker, victim));
+                onAttacked: (attacker, victim) => { Combat?.ReactToBasicAttack(attacker, victim); Combat?.OnPetAttack(attacker, victim); });
         }
     }
 
@@ -97,6 +97,19 @@ public partial class CoopNetworkManager
             if (SessionOfEntity(c.OwnerId)?.ZoneId != zoneId) continue;
             parts.Add(FormattableString.Invariant($"M|{c.Id}|Thi thể {c.Name}|1|{c.X:F2}|{c.Z:F2}|0|1|0|{c.UnitId}|270|0|Death|0"));
         }
+    }
+
+    private Dictionary<int, string>? _jassToRuntimeItem;
+
+    /// <summary>z1d: trao 1 Thi Phù bậc tier (zoh) vào hành trang.</summary>
+    private void GrantThiPhu(CombatEntity e, int tier)
+    {
+        if (SessionOfEntity(e.Id) is not { } s || CuongThiData.ByTier(tier) is not { } t) return;
+        _jassToRuntimeItem ??= (Content.Sandbox?.Links ?? Array.Empty<MapItemLink>())
+            .Where(l => l.RuntimeId != null).GroupBy(l => l.ItemId).ToDictionary(g => g.Key, g => g.First().RuntimeId!);
+        if (!_jassToRuntimeItem.TryGetValue(t.ThiPhuItem, out var id)) return;
+        s.Inventory.AddItem(id, 1);
+        PushPlayerState(s.PeerId);
     }
 
     /// <summary>Dùng Thi Phù (zpD loại 3): gọi thi thể đã phong ấn ra tại chỗ.</summary>

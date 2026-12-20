@@ -291,6 +291,11 @@ public sealed partial class CombatWorld
                 if (eff.FirstTargetDamageMult > 0 && previousTargets == 0) vMult *= eff.FirstTargetDamageMult;
                 previousTargets++;
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
+                if (eff.ArmorRatioDamageStat is { } arStat)
+                {
+                    double os = (arStat == StatKey.NoiPhong ? def.NoiPhong : def.NgoaiPhong) * 0.5;
+                    if (os > 0) vMult *= Math.Min(2.0, os * 0.01 / (os * 0.01 + 1));
+                }
                 if (eff.ArmorBonusDamageCap > 0 && def.NgoaiPhong > 0)
                 {
                     double armorRatio = def.NgoaiPhong * 0.01 / (def.NgoaiPhong * 0.01 + 1.0);
@@ -305,6 +310,13 @@ public sealed partial class CombatWorld
                 if (noDamage) dealt = 0;
                 // zgW và zLC: SetUnitState trước VrK, vẫn tôn trọng luật né của game.
                 if (h == 0 && !dr.IsDodged && eff.TargetManaLossPct > 0) v.CurrentMp *= 1.0 - eff.TargetManaLossPct;
+                if (h == 0 && !dr.IsDodged && eff.TargetManaLossOfMaxPct > 0)
+                    v.CurrentMp = Math.Max(0, v.CurrentMp - eff.TargetManaLossOfMaxPct * def.MaxMp);
+                if (h == 0 && p.SourcePet is { IsAlive: true } sp && (eff.SourcePetHealPctMaxHp > 0 || eff.SourcePetHealPctOfFlat > 0))
+                {
+                    double spMax = sp.GetEffectiveStats().MaxHp;
+                    sp.CurrentHp = Math.Min(spMax, sp.CurrentHp + eff.SourcePetHealPctMaxHp * spMax + eff.SourcePetHealPctOfFlat * flat);
+                }
                 if (h == 0 && !dr.IsDodged && !eff.ApplyHpLossBeforeRoll && eff.TargetHpLossPct > 0 && !v.Invulnerable) v.CurrentHp *= 1.0 - eff.TargetHpLossPct;
                 bool killed = !dr.IsDodged && !noDamage && dealt > 0 && Sink.Apply(p.Caster, v, dealt, p.Skill.Id);
                 if (h == 0 && !dr.IsDodged && !killed && !v.Invulnerable && eff.PostDamageHpLossPct > 0)

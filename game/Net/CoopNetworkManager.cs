@@ -140,6 +140,9 @@ public partial class CoopNetworkManager : Node
         Combat.OnTrap += (t, phase) => BroadcastCombatEvent(CombatNetEvents.Trap, CombatNetEvents.Serialize(CombatNetEvents.ToDto(t, phase)));
         Combat.OnSummon += (t, phase) => BroadcastCombatEvent(CombatNetEvents.Summon, CombatNetEvents.Serialize(CombatNetEvents.ToDto(t, phase)));
         Combat.OnNotice += (e, msg) => { if (SessionOfEntity(e.Id) is { } ns) SendSystemMsgToPeer(ns.PeerId, msg); };
+        Combat.HasBagSpace = e => SessionOfEntity(e.Id) is not { } bs || bs.Inventory.Bag.Count < bs.Inventory.MaxBagSlots;
+        Combat.GrantThiPhu = GrantThiPhu;
+        Combat.RawUnitIdOf = e => Content.Mobs.TryGetValue(e.UnitTypeId, out var md) && !string.IsNullOrEmpty(md.RawUnitId) ? md.RawUnitId! : e.UnitTypeId;
         Combat.OnChannel += c => BroadcastCombatEvent(CombatNetEvents.Channel, CombatNetEvents.Serialize(CombatNetEvents.ToDto(c)));
         Combat.OnStopOrder += entity =>
         {
@@ -670,7 +673,7 @@ public partial class CoopNetworkManager : Node
 
         // 2. Mobs AI & Respawn (spatially culled for 60 FPS with 1,192+ world mobs)
         var allPlayers = Sessions.Values.Select(p => p.Entity).ToList();
-        allPlayers.AddRange(PlayerPets());
+        allPlayers.AddRange(PlayerPets().Where(p => !p.Invulnerable));
         double aiRadiusSq = AiActiveRadiusMeters * AiActiveRadiusMeters;
         _activeMobs.Clear();
         foreach (var mobId in Mobs.Keys.ToList())
@@ -689,6 +692,7 @@ public partial class CoopNetworkManager : Node
                         mob.Z = mob.HomeZ;
                         mob.AnimState = "Stand";
                         mob.DeathCorpseTimer = 0;
+                        mob.CorpseSealed = false;
                         respawnTimer = 0.0;
                     }
                     Mobs[mobId] = (mob, ai, zId, respawnTimer);

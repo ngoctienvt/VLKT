@@ -8,12 +8,31 @@ namespace VLKT.Core;
 public sealed record CuongThiType(
     int Tier, string UnitId, string Name, double HpUnits, double NgoaiPhong, double NoiPhong, double Damage,
     int TaLinhRequired, int ThiPhuItem, string Glb, double ModelScale, double AttackRange, double AttackCooldown,
-    double MoveSpeed, double CollisionRadius);
+    double MoveSpeed, double CollisionRadius)
+{
+    /// <summary>Tầm tự tìm mục tiêu (acquireRange, m). Cương Thi theo xey1: 500wc3.</summary>
+    public double AcquireRange { get; init; } = 500 / 64.0;
+}
 
 public static partial class CuongThiData
 {
     public static CuongThiType? ByTier(int tier) => Types.FirstOrDefault(t => t.Tier == tier);
-    public static CuongThiType? ByUnit(string unitId) => Types.FirstOrDefault(t => t.UnitId == unitId);
+    public static CuongThiType? ByUnit(string unitId) => Types.FirstOrDefault(t => t.UnitId == unitId) ?? Extras.FirstOrDefault(t => t.UnitId == unitId);
+
+    /// <summary>Thú không có Thi Phù (bậc 0): Oán Hồn (n003, Tà Linh Đại Pháp) và Địa Ngục Thi Vương (n08Y, Vô Thiên Ma Công). Số liệu từ unit-types.</summary>
+    public static readonly CuongThiType[] Extras =
+    {
+        new(0, "n003", "[ Thi ] Oán Hồn", 0, 0, 0, 2, 0, 0, "war3mapImported/cuongthi_oanhon.glb", 1, 300 / 64.0, 2, 320, 31 / 64.0),
+        new(0, "n08Y", "Địa Ngục Thi Vương", 0, 0, 0, 2, 0, 0, "war3mapImported/NDTH_quyvuongnew.glb", 1.2, 100 / 64.0, 0.5, 522, 31 / 64.0) { AcquireRange = 1500 / 64.0 },
+    };
+
+    /// <summary>z1d Phong Ma Tà Chú: xác (đơn vị gốc) → bậc Thi Phù, cần cấp chiêu ô 14 hoặc tầng Mật Tịch Cao Cấp (rl).</summary>
+    public static readonly (string Unit, int Tier, int MinLevel, int MinRl)[] SealTiers =
+    {
+        ("n082", 1, 1, 0), ("n083", 2, 1, 0), ("n03X", 3, 2, 0), ("n084", 5, 2, 0), ("n085", 6, 3, 0), ("n086", 7, 3, 0),
+        ("n087", 8, 4, 0), ("n089", 9, 5, 0), ("n03A", 10, 6, 0), ("n08B", 11, 7, 0), ("n054", 12, 8, 0), ("n08D", 13, 9, 0),
+        ("n08F", 14, 10, 0), ("n0C4", 15, 0, 2), ("n0B4", 16, 0, 4), ("n0B5", 17, 0, 6), ("n0C5", 18, 0, 8), ("n0C6", 19, 0, 10),
+    };
     public static CuongThiType? ByThiPhuItem(int jassItem) => Types.FirstOrDefault(t => t.ThiPhuItem == jassItem);
 }
 
@@ -27,6 +46,8 @@ public sealed class Corpse
     public double X { get; init; }
     public double Z { get; init; }
     public double Remaining { get; set; }
+    /// <summary>Xác của chính Cương Thi đã chết (có IG6y): Phong Ma Tà Chú cho Thi Phù cùng bậc với tỉ lệ 10 × rl.</summary>
+    public bool FromPet { get; init; }
 }
 
 /// <summary>Ngự Thi Thuật (zmO/zmm/zmB): hồi sinh thi thể của bản thân trong bán kính thành Cương Thi.</summary>
@@ -51,6 +72,30 @@ public sealed class PetDetonateDef
     public double ScalePerLevel { get; set; } = 3;
     public DamageKind DamageKind { get; set; } = DamageKind.Physical;
     public double ThenDamageMult { get; set; } = 2;
+}
+
+/// <summary>Triệu hồi thú riêng (zBS Oán Hồn, znB Địa Ngục Thi Vương) tại ForwardWc3 trước mặt người thi triển.</summary>
+public sealed class SummonPetDef
+{
+    public string UnitId { get; set; } = "";
+    public string PetKind { get; set; } = "cuong_thi";
+    /// <summary>Chỉ một thú loại PetKind: đã có thì báo "Cương thi đang được triệu hồi!" (zB7).</summary>
+    public bool Unique { get; set; } = true;
+    public double ForwardWc3 { get; set; } = 200;
+    public double HpFlat { get; set; } = 10000;
+    public double HpPerLevel { get; set; }
+    public double DefBase { get; set; }
+    public double DefPerLevel { get; set; }
+    /// <summary>0 = không hết hạn.</summary>
+    public double Lifetime { get; set; }
+    public bool Invulnerable { get; set; }
+    public bool ControlImmune { get; set; }
+}
+
+/// <summary>Phong Ma Tà Chú (qCemb/z1d): phong ấn xác trong bán kính thành Thi Phù.</summary>
+public sealed class SealCorpseDef
+{
+    public double Radius { get; set; } = 200 / 64.0;
 }
 
 /// <summary>Trị Tà Linh (Vạn Độc Tâm Pháp): (Base + PerLevel × cấp) × Thân pháp.</summary>

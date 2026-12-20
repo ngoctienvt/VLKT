@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace VLKT.Core;
 
-public enum SkillEffectKind { Damage, Heal, ApplyBuff, Projectile, AoE, Dash, Summon, Aura, Trap, ClearTraps, RaiseCorpse }
+public enum SkillEffectKind { Damage, Heal, ApplyBuff, Projectile, AoE, Dash, Summon, Aura, Trap, ClearTraps, RaiseCorpse, SummonPet, SealCorpse }
 
 /// <summary>Dạng vùng trúng của một effect.</summary>
 public enum SkillShape { TargetCircle, SelfCircle, Cone, Line, Single }
@@ -590,8 +590,17 @@ public sealed partial class SkillEffectDef
     public TrapDef? Trap { get; set; }
     public SummonDef? Summon { get; set; }
     public RaiseCorpseDef? RaiseCorpse { get; set; }
+    public SummonPetDef? SummonPet { get; set; }
+    public SealCorpseDef? SealCorpse { get; set; }
     /// <summary>Buff gắn lên thú cưng loại này của người thi triển thay cho người thi triển (Dkm[lk]); không có thú thì không gì xảy ra.</summary>
     public string ApplyToPet { get; set; } = "";
+    /// <summary>Mục tiêu trúng đòn mất tỉ lệ này của nội lực tối đa (bXh7a z8x(-.1 × max mana)).</summary>
+    public double TargetManaLossOfMaxPct { get; set; }
+    /// <summary>tsla/ybb9: sát thương × OS·.01/(OS·.01+1) với OS = chỉ số phòng này của mục tiêu × .5 (khi OS &gt; 0).</summary>
+    public StatKey? ArmorRatioDamageStat { get; set; }
+    /// <summary>Đòn của thú: thú hồi tỉ lệ máu tối đa của nó mỗi kẻ trúng (zcF), hoặc tỉ lệ của sát thương danh nghĩa FlatBase (shxo).</summary>
+    public double SourcePetHealPctMaxHp { get; set; }
+    public double SourcePetHealPctOfFlat { get; set; }
     /// <summary>Chỉ số của buff lên thú = floor(ValueFor(L, chỉ số người thi triển) × chỉ số Stat của thú), vd. zBe Thôi Thi (.13+.02L+1%/65 Thân pháp) × công kích gốc.</summary>
     public List<PassiveModDef> PetBuffPctMods { get; set; } = new();
     /// <summary>Thi Bộc Thuật (tl467): chỉ định thú của mình còn ít máu thì nổ, rồi nhân sát thương các effect khác.</summary>

@@ -18,6 +18,8 @@ public sealed class PendingStrike
     public double OriginX, OriginZ, DirX, DirZ, CenterX, CenterZ;
     public double DashStartX, DashStartZ;
     public CombatEntity? Target;
+    /// <summary>Đòn của thú tính cho chủ (Caster = chủ): thú để hồi máu theo đòn.</summary>
+    public CombatEntity? SourcePet;
     public bool WaveProcResolved;
     public double DamageMult = 1.0;
     public double ExtraStun;
@@ -188,6 +190,9 @@ public sealed partial class CombatWorld
             s.LifetimeRemaining -= dt;
             if (s.IsAlive && s.LifetimeRemaining > 0) continue;
             Summons.RemoveAt(i);
+            // Cương Thi chết để lại xác của chủ: Ngự Thi Thuật gọi lại được, Phong Ma Tà Chú phong ấn được.
+            if (!s.IsAlive && s.PetKind != "" && CuongThiData.ByUnit(s.UnitTypeId) is { Tier: > 0 } ct)
+                Corpses.Add(new Corpse { Id = NewSpawnId("corpse"), OwnerId = s.OwnerId, UnitId = ct.UnitId, Name = ct.Name, X = s.X, Z = s.Z, Remaining = CuongThiRules.CorpseSeconds, FromPet = true });
             OnSummon?.Invoke(new SummonRecord(s.Id, s.OwnerId, "", s.UnitTypeId, s.X, s.Z, 0), "expired");
         }
     }

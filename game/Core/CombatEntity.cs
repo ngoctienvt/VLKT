@@ -93,6 +93,8 @@ public sealed class CombatEntity
     public double DeathCorpseTimer { get; set; }
     /// <summary>Bất tử (công cụ test /god): không nhận sát thương từ quái.</summary>
     public bool Invulnerable { get; set; }
+    /// <summary>Xác đã bị Phong Ma Tà Chú phong ấn (RemoveUnit): không phong ấn lại cho tới khi hồi sinh.</summary>
+    public bool CorpseSealed { get; set; }
     /// <summary>Khung bất tử khi né bằng Khinh Công (giây còn lại): đòn của quái/boss không trúng trong lúc đang nhảy.</summary>
     public double EvadeTimer { get; set; }
     public bool IsEvading => EvadeTimer > 0;

@@ -548,26 +548,35 @@
       },
       "effects": [
         {
-          "kind": "ApplyBuff",
+          "kind": "SummonPet",
           "shape": "SelfCircle",
-          "buff": {
-            "id": "ta_linh_dai_phap",
-            "name": "Tà Linh Đại Pháp",
-            "duration": 180
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "summonPet": {
+            "unitId": "n003",
+            "petKind": "cuong_thi",
+            "unique": true,
+            "forwardWc3": 200,
+            "hpFlat": 500000,
+            "hpPerLevel": 40000,
+            "defBase": 40,
+            "defPerLevel": 10,
+            "controlImmune": true
           },
           "sources": {
-            "buff": "jass:vzyy/fi8re/zB7/zBS channel 1.5s (haste), triệu hồi Oán Hồn (n003): phòng ngự 40+10L, đánh 2 lần 300..1110% nội công Âm hệ, miễn trạng thái, 15% điểm huyệt 3s, 10% đẩy lui.",
-            "unmodeled": "AI và đơn vị triệu hồi [Thi] Oán Hồn (n003)."
-          },
-          "targetTeam": "Self",
-          "radius": 0.1
+            "summon": "jass:vzyy/fi8re gồng 1.5s/(1+Bu); zB7 đã có Cương Thi thì báo \"Cương thi đang được triệu hồi!\"; zBS tạo n003 cách 200wc3 trước mặt, chiếm chỗ Cương Thi (Dkm), phòng ngoại/nội 40+10L, máu 5×dF+4×FZ×L = 500000+40000L, Ab .08+.02L6 (Tạp Thi), miễn nhiễm trạng thái (LWnQ), hồi đầy máu",
+            "attack": "jass:zcg/qG7sb mỗi đòn: z8y(chủ, 2.1+.9L)×1.5 (×1+SKX khi có Thôi Thi) nội công Âm, r=250wc3 2 đợt .6s, zzj 15% 3s, đợt đầu 10% đẩy lùi 150wc3",
+            "unmodeled": "Mật tịch qd/qo/uO ô 10."
+          }
         }
       ],
       "cast": {
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Tà Linh Đại Pháp"
       },
       "sources": {
         "vfx": "jass:zBS STz=VDB_luckhihoangoc.mdl"
@@ -754,28 +763,33 @@
       },
       "effects": [
         {
-          "kind": "AoE",
-          "damageKind": "Internal",
-          "element": "AmHe",
-          "shape": "TargetCircle",
-          "statScale": 4,
-          "statScalePerLevel": 1,
-          "radius": 5,
-          "duration": 15,
-          "sources": {
-            "damage": "jass:hBhrt/sKc3/znB/ihs3 channel 3s (haste), triệu hồi Địa Ngục Quỷ Vương (n08Y) 15s, sát thương Âm hệ + độc sát (40+10L)*(SM+TP+NC+GC), +50% non-boss.",
-            "unmodeled": "AI đơn vị Địa Ngục Quỷ Vương bất tử di chuyển tự do và công thức độc sát theo tổng 4 tiềm năng."
+          "kind": "SummonPet",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "summonPet": {
+            "unitId": "n08Y",
+            "petKind": "quy_vuong",
+            "unique": false,
+            "forwardWc3": 150,
+            "lifetime": 15,
+            "invulnerable": true,
+            "hpFlat": 10000
           },
-          "nonBossDamageMult": 1.5,
-          "waves": 15,
-          "waveInterval": 1
+          "sources": {
+            "summon": "jass:hBhrt/sKc3 gồng 3s/(1+Bu); znB tạo Địa Ngục Thi Vương n08Y (Aloc, Avul) cách 150wc3 trước mặt, 15s rồi biến mất (ihs3)",
+            "attack": "jass:tB0c mỗi đòn (0.5s, tầm tìm 1500wc3): (40+10L)×(SM+TP+NC+Gân cốt)+Ot độc sát r=150wc3 quanh mục tiêu, zz3 ×1.5 với không phải boss/anh hùng",
+            "unmodeled": "Mật tịch W9/qd/qo/uO ô 13; chủ chết thì Thi Vương chưa biến mất sớm."
+          }
         }
       ],
       "cast": {
-        "targeting": "facing",
+        "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 3,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Vô Thiên Ma Công"
       },
       "sources": {
         "vfx": "jass:hBhrt/znB V2P=NDTH_vothieneffect.mdx"
@@ -817,23 +831,20 @@
       },
       "effects": [
         {
-          "kind": "Summon",
+          "kind": "SealCorpse",
           "shape": "TargetCircle",
           "targetTeam": "Self",
           "radius": 3.125,
-          "summon": {
-            "unitId": "cuong_thi",
-            "count": 1,
-            "lifetime": 30
+          "sealCorpse": {
+            "radius": 3.125
           },
           "sources": {
-            "all": "jass:urx6c/qCemb + oJ0mi B2==12 (mana 200+100L, cd 15s, channel 1.5s/(1+Bu), r=200wc3)"
+            "seal": "jass:urx6c/qCemb gồng 1.5s/(1+Bu); xác đầu tiên trong 200wc3 có T6aG (boss) hoặc IG6y (Cương Thi) → z1d: boss theo bảng (cấp ô 14 hoặc rl cho bậc 15–19), xác Cương Thi bậc i cho Thi Phù bậc i với tỉ lệ 10×rl; hành trang đầy (dP>=40) báo \"Hành trang không đủ chỗ trống.\"; được thì \"Nhận được 1 Thi Phù!\" và xoá xác"
           }
         }
       ],
       "sources": {
-        "handler": "jass:DHkD/urx6c + oJ0mi B2==12",
-        "unmodeled": "Phong ấn thi thể Boss thành vật phẩm Thi Phù trong hành trang (z1d)"
+        "handler": "jass:DHkD/urx6c/qCemb/z1d"
       }
     }
   }

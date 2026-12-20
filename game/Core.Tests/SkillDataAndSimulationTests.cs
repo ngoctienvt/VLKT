@@ -268,7 +268,7 @@ public class SkillDataAndSimulationTests
         {
             bool anyControlOrDebuff = dummies.Any(d => d.Buffs.ActiveBuffs.Count > 0) || s.Effects.Any(e => e.HitBuffs.Count > 0 || (e.Buff != null && e.Buff.IsDebuff));
             Assert.True(res!.Buffs.Count > 0 || res.Summons.Count > 0 || res.Traps.Count > 0 || res.Dashed || res.Heals.Count > 0 || anyControlOrDebuff
-                || s.Effects.Any(e => e.Kind == SkillEffectKind.RaiseCorpse), // hồi sinh thi thể: xem CuongThiTests
+                || s.Effects.Any(e => e.Kind is SkillEffectKind.RaiseCorpse or SkillEffectKind.SealCorpse), // hồi sinh thi thể: xem CuongThiTests
                 $"{id} không có hiệu lực");
         }
     }
