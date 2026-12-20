@@ -207,7 +207,14 @@
       ],
       "sources": {
         "passiveMods": "jass:zxO A1==6 z8m(E6,60+20L) (L1=80, L10=260)",
-        "unmodeled": "Khi Tụ Khí > 0, bị tấn công có xác suất 6+2L% hồi 1 ô Tụ Khí"
+        "unmodeled": "Mật tịch qo (+% xác suất) và qd ô 2 (+tối đa Tụ Khí) chưa port.",
+        "attackedNoKhi": "jass:orl2/ofq32 EVENT_PLAYER_UNIT_ATTACKED: Sne>0 và Sne<10 và GetRandomReal(0,100)<=6+2L thì Sne+1"
+      },
+      "attackedNoKhi": {
+        "chanceBase": 6,
+        "chancePerLevel": 2,
+        "gain": 1,
+        "requireNonZero": true
       }
     },
     "7": {
@@ -558,8 +565,32 @@
           ],
           "buffDurationBase": 30,
           "sources": {
-            "buff": "jass:zdY 30s z8X(80+20L), z8m(Bw,.1+.04L)",
-            "unmodeled": "Mỗi đòn đánh thường gây thêm 400%+ sát thương nội công (zdZ/fZsr)"
+            "buff": "jass:zdY 30s z8X(80+20L), z8m(Bw,.1+.04L)"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Kim",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "radius": 1.5625,
+          "delay": 0.375,
+          "procs": [
+            {
+              "name": "Phi Long Đằng Vân",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "chanceLevelSkillId": "thieu_lam_vt_03",
+              "damageMultiplier": 1.5,
+              "stunSeconds": 1
+            }
+          ],
+          "sources": {
+            "damage": "jass:yWt4a FE=z8y(2.8+1.2L); fZsr sau 12×flaj quét r=$64 (100wc3) quanh vị trí mục tiêu, VrK(WV=true, fZ)",
+            "proc": "jass:zdZ ysdc=cấp ô 3+7+KP+z8Q (tối đa 80): ×1.5 và zz5(100%,1s)"
           }
         }
       ],
@@ -568,7 +599,16 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl"
+        "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl",
+        "basicAttackProc": "jass:gyzeo/swkx0 EVENT_PLAYER_UNIT_ATTACKED khi có D4n (A01Q, gắn trong thời gian Long Trảo Thủ), kẻ địch: zdZ",
+        "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port."
+      },
+      "basicAttackProc": {
+        "chanceBase": 100,
+        "requireBuffId": "buff_tlvt_long_trao_thu",
+        "effectIndices": [
+          1
+        ]
       }
     },
     "13": {

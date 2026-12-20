@@ -21,6 +21,17 @@ public static class AttackedReactionRules
             if (d.AttackedNoKhiChance > 0 && d.AttackedNoKhiGain != 0 && rng.NextDouble() < d.AttackedNoKhiChance)
                 victim.AddNoKhi(d.AttackedNoKhiGain);
         }
+        // Bị động hồi Nộ Khí khi bị đánh (vd. TLVT ofq32: Sne > 0, 6+2L%).
+        if (victim.SkillCatalog != null)
+        {
+            foreach (var (sid, lv) in victim.SkillLevels)
+            {
+                if (lv <= 0 || !victim.SkillCatalog.TryGetValue(sid, out var sk) || sk.AttackedNoKhi is not { } an) continue;
+                if (an.RequireNonZero && victim.NoKhi <= 0) continue;
+                if (victim.NoKhi >= victim.MaxNoKhi) continue;
+                if (rng.NextDouble() * 100.0 <= an.ChanceBase + an.ChancePerLevel * lv) victim.AddNoKhi(an.Gain);
+            }
+        }
         if (attacker.IsBoss) return null;
         // 2. Phản ứng choáng ngược kẻ đánh thường (vd. Huyền Phong Triền Ý).
         foreach (var b in victim.Buffs.ActiveBuffs)

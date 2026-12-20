@@ -147,6 +147,8 @@ public sealed class ProcDef
     public BuffDefinition? SelfBuff { get; set; }
     /// <summary>Phụ hiệu buff tự thân cộng thêm hồi nội lực % theo nhịp (vd. TLTT Vô Niệm Vô Trần: 0.05).</summary>
     public double TickMpPctMaxMp { get; set; }
+    /// <summary>Xác suất tính theo cấp của kỹ năng khác (vd. TLVT Phi Long Đằng Vân dùng cấp ô 3), rỗng = cấp của kỹ năng đang phát.</summary>
+    public string ChanceLevelSkillId { get; set; } = "";
     public double Chance(int level) => Math.Min(ChanceCap, ChanceBase + ChancePerLevel * level);
 
     /// <summary>
@@ -272,10 +274,26 @@ public sealed class ReactiveBuffDef
 public sealed class BasicAttackProcDef
 {
     public bool OnHit { get; set; }
+    /// <summary>Bật khi chính anh hùng bị đánh thường (EVENT_PLAYER_UNIT_ATTACKED với anh hùng là GetTriggerUnit); Effects phát vào kẻ đánh.</summary>
+    public bool WhenAttacked { get; set; }
     public double ChanceBase { get; set; }
     public double ChancePerLevel { get; set; }
     public double ChanceCap { get; set; } = 100;
     public double Chance(int level) => Math.Min(ChanceCap, ChanceBase + ChancePerLevel * level);
+    /// <summary>Chỉ bật khi đang có buff này (vd. Long Trảo Thủ: ability D4n gắn trong thời gian buff).</summary>
+    public string RequireBuffId { get; set; } = "";
+    /// <summary>Chỉ phát các hiệu ứng có chỉ số trong danh sách (rỗng = mọi hiệu ứng).</summary>
+    public List<int> EffectIndices { get; set; } = new();
+}
+
+/// <summary>Khi bị đánh thường: GetRandomReal(0,100) ≤ ChanceBase + ChancePerLevel × cấp thì cộng Gain Nộ Khí (không vượt tối đa).</summary>
+public sealed class AttackedNoKhiDef
+{
+    public double ChanceBase { get; set; }
+    public double ChancePerLevel { get; set; }
+    public int Gain { get; set; } = 1;
+    /// <summary>Chỉ hồi khi đang có ít nhất 1 ô (map gốc Sne[lk] > 0).</summary>
+    public bool RequireNonZero { get; set; }
 }
 
 /// <summary>Hào quang gắn Buff lên đồng minh trong Radius mét quanh người đã học kỹ năng (kể cả bản thân).</summary>
@@ -571,6 +589,10 @@ public sealed class SkillDefinition
     public ReactiveBuffDef? ReactiveBuff { get; set; }
     /// <summary>Bị động phát Effects của chính kỹ năng này vào mục tiêu đánh thường theo xác suất (vd. Thái Ất Tiêu Diêu Công zBd).</summary>
     public BasicAttackProcDef? BasicAttackProc { get; set; }
+    /// <summary>Hiệu ứng chỉ phát qua BasicAttackProc.EffectIndices, không phát khi thi triển kỹ năng.</summary>
+    public bool IsProcOnlyEffect(int index) => BasicAttackProc is { EffectIndices.Count: > 0 } bp && bp.EffectIndices.Contains(index);
+    /// <summary>Bị động hồi Nộ Khí (Tụ Khí) khi anh hùng bị đánh thường (vd. TLVT ofq32).</summary>
+    public AttackedNoKhiDef? AttackedNoKhi { get; set; }
     public List<SkillEffectDef> Effects { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
 

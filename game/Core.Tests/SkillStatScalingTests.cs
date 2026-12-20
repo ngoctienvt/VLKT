@@ -386,4 +386,72 @@ public class BasicAttackProcTests
         world.OnHeroBasicAttackHit(hero, victim);
         Assert.InRange(casts, 250, 350);
     }
+
+    [Fact]
+    public void BachHoaTamKinh_CounterAttacksAttacker()
+    {
+        var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["thuy_yen_ln_04"];
+        Assert.True(skill.BasicAttackProc!.WhenAttacked);
+        Assert.Equal(28, skill.BasicAttackProc.Chance(10), 6);
+        var (world, hero, targets) = CombatTestKit.Setup(skill, level: 10);
+        hero.SkillCatalog ??= new Dictionary<string, SkillDefinition> { [skill.Id] = skill };
+        var mob = targets[0];
+        mob.X = 1; mob.Z = 0;
+        int casts = 0;
+        world.OnCast += r => { if (r.SkillId == skill.Id && r.TargetId == mob.Id) casts++; };
+        for (int i = 0; i < 1000; i++) { mob.CurrentHp = 1e12; world.ReactToBasicAttack(mob, hero); }
+        Assert.InRange(casts, 230, 330);
+        world.OnHeroBasicAttackSwing(hero, mob);
+        world.OnHeroBasicAttackHit(hero, mob);
+        Assert.InRange(casts, 230, 330);
+    }
+
+    [Fact]
+    public void LongTraoThu_EverySwingWhileBuffed_DelayedAoEOnly()
+    {
+        var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["thieu_lam_vt_12"];
+        Assert.True(skill.IsProcOnlyEffect(1));
+        Assert.False(skill.IsProcOnlyEffect(0));
+        var (world, hero, targets) = CombatTestKit.Setup(skill, level: 1);
+        hero.SkillCatalog ??= new Dictionary<string, SkillDefinition> { [skill.Id] = skill };
+        var mob = targets[0];
+        mob.X = 1; mob.Z = 0;
+        var strikes = new List<double>();
+        world.OnStrike += s => strikes.Add(world.Time);
+        world.OnHeroBasicAttackSwing(hero, mob);
+        for (int i = 0; i < 20; i++) world.Tick(1d / 32);
+        Assert.Empty(strikes);
+        hero.Buffs.Apply(skill.Effects[0].Buff!.CloneDefinition(), hero.Id);
+        world.OnHeroBasicAttackSwing(hero, mob);
+        for (int i = 0; i < 20; i++) world.Tick(1d / 32);
+        Assert.Single(strikes);
+        Assert.Equal(12d / 32 + 20d / 32, strikes[0], 6);
+    }
+}
+
+public class AttackedNoKhiTests
+{
+    [Fact]
+    public void TuKhi_AttackedRegainsOneOnlyWhenNonZero()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = db.Skills };
+        hero.SkillLevels["thieu_lam_vt_06"] = 10;
+        var mob = new CombatEntity { Id = "m", Team = 1 };
+        var rng = new System.Random(3);
+        hero.NoKhi = 0;
+        for (int i = 0; i < 200; i++) AttackedReactionRules.OnAttacked(mob, hero, rng);
+        Assert.Equal(0, hero.NoKhi);
+        int gains = 0;
+        for (int i = 0; i < 1000; i++)
+        {
+            hero.NoKhi = 1;
+            AttackedReactionRules.OnAttacked(mob, hero, rng);
+            gains += hero.NoKhi - 1;
+        }
+        Assert.InRange(gains, 210, 310); // 26%
+        hero.NoKhi = hero.MaxNoKhi;
+        for (int i = 0; i < 50; i++) AttackedReactionRules.OnAttacked(mob, hero, rng);
+        Assert.Equal(hero.MaxNoKhi, hero.NoKhi);
+    }
 }

@@ -156,8 +156,26 @@
       "passiveMods": [],
       "sources": {
         "passiveMods": "jass:W3bi",
-        "unmodeled": "Bị động phản kích: khi bị đánh có (8+2L)% (10..28%) phản kích (3.5+1.5L)*Nội kích (500..1850%), Tử Kim Điêu +30%."
-      }
+        "unmodeled": "Hệ số và ngũ hành theo Linh Điêu đang triệu hồi (VWz/VWH, Tử Kim Điêu ×1.5) và mật tịch W9/qd (hồi 2%) chưa port.",
+        "basicAttackProc": "jass:eDua/cE69v EVENT_PLAYER_UNIT_ATTACKED khi anh hùng có IjSP bị đánh: GetRandomReal(0,100)<=8+2L phản kích kẻ đánh"
+      },
+      "basicAttackProc": {
+        "whenAttacked": true,
+        "chanceBase": 8,
+        "chancePerLevel": 2
+      },
+      "effects": [
+        {
+          "kind": "Damage",
+          "damageKind": "Internal",
+          "shape": "Single",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "sources": {
+            "damage": "jass:lQ56o FE=z8y(3.5+1.5L), VrK(lA, kẻ đánh, WV=true, FE×VWz, VWH)"
+          }
+        }
+      ]
     },
     "5": {
       "tags": [

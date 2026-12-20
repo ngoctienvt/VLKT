@@ -91,7 +91,8 @@ public sealed partial class CombatWorld
         ch.Released = true;
         var immediate = new List<PendingStrike>();
         for (int i = 0; i < ch.Skill.Effects.Count; i++)
-            BuildEffect(ch.Caster, ch.Skill, ch.Skill.Effects[i], i, ch.Level, ch.Target, ch.Result, immediate);
+            if (!ch.Skill.IsProcOnlyEffect(i))
+                BuildEffect(ch.Caster, ch.Skill, ch.Skill.Effects[i], i, ch.Level, ch.Target, ch.Result, immediate);
         RaiseChannel(ch, "release");
         foreach (var p in immediate) ExecuteStrike(p);
         if (ch.Skill.Cast!.EndAnim != "") PlayClip(ch.Caster, ch.Skill.Cast.EndAnim, 1.0, 0.8);

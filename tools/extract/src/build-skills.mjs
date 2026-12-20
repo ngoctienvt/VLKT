@@ -66,6 +66,7 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       ...(o.aura ? { aura: o.aura } : {}),
       ...(o.reactiveBuff ? { reactiveBuff: o.reactiveBuff } : {}),
       ...(o.basicAttackProc ? { basicAttackProc: o.basicAttackProc } : {}),
+      ...(o.attackedNoKhi ? { attackedNoKhi: o.attackedNoKhi } : {}),
       effects: o.effects ?? [],
       ...(o.audio ? { audio: o.audio } : prevAudio[idOf(slot.slot)] ? { audio: prevAudio[idOf(slot.slot)] } : {}),
       sources: { requirements: 'jass:SKILL_RQ', manaCooldown: 'jass:level-up fn', ...(o.sources ?? {}) }

@@ -68,7 +68,8 @@ public sealed partial class CombatWorld
         bool gated = spec != null && spec.Gated;
         if (!gated)
             for (int i = 0; i < skill.Effects.Count; i++)
-                BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
+                if (!skill.IsProcOnlyEffect(i))
+                    BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
 
         OnCast?.Invoke(res);
         if (spec != null && spec.HoldSeconds > 0) StartChannel(caster, skill, res, target, lv);

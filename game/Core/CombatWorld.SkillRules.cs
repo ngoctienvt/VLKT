@@ -18,7 +18,8 @@ public sealed partial class CombatWorld
         var stats = caster.GetEffectiveStats();
         foreach (var proc in eff.Procs)
         {
-            double chance = Math.Clamp(proc.Chance(lv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 0.80);
+            int procLv = proc.ChanceLevelSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(proc.ChanceLevelSkillId, 0) : lv;
+            double chance = Math.Clamp(proc.Chance(procLv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 0.80);
             double roll;
             if (cast != null && eff.SharedProcKey.Length > 0)
             {
@@ -339,24 +340,25 @@ public sealed partial class CombatWorld
     }
 
     /// <summary>Anh hùng bắt đầu vung đòn đánh thường vào target (sự kiện "bị công kích" của map gốc).</summary>
-    public void OnHeroBasicAttackSwing(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, onHit: false);
+    public void OnHeroBasicAttackSwing(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, bp => !bp.OnHit && !bp.WhenAttacked);
 
     /// <summary>Đòn đánh thường của anh hùng trúng target.</summary>
-    public void OnHeroBasicAttackHit(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, onHit: true);
+    public void OnHeroBasicAttackHit(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, bp => bp.OnHit && !bp.WhenAttacked);
 
-    private void FireBasicAttackProcs(CombatEntity hero, CombatEntity target, bool onHit)
+    private void FireBasicAttackProcs(CombatEntity hero, CombatEntity target, Func<BasicAttackProcDef, bool> match)
     {
         if (!hero.IsAlive || !target.IsAlive || hero.SkillCatalog == null || hero.Team == target.Team) return;
         foreach (var (sid, lv) in hero.SkillLevels.ToList())
         {
-            if (lv <= 0 || !hero.SkillCatalog.TryGetValue(sid, out var sk) || sk.BasicAttackProc is not { } bp || bp.OnHit != onHit) continue;
+            if (lv <= 0 || !hero.SkillCatalog.TryGetValue(sid, out var sk) || sk.BasicAttackProc is not { } bp || !match(bp)) continue;
             if (sk.Effects.Count == 0 || !Catalog.ContainsKey(sid)) continue;
+            if (bp.RequireBuffId.Length > 0 && !hero.Buffs.ActiveBuffs.Any(b => b.Def.Id == bp.RequireBuffId)) continue;
             if (Rng.NextDouble() * 100.0 > bp.Chance(lv)) continue;
-            FireAttackProc(hero, sk, target, lv);
+            FireAttackProc(hero, sk, target, lv, bp.EffectIndices);
         }
     }
 
-    private void FireAttackProc(CombatEntity caster, SkillDefinition skill, CombatEntity target, int level)
+    private void FireAttackProc(CombatEntity caster, SkillDefinition skill, CombatEntity target, int level, List<int>? effectIndices = null)
     {
         Register(caster);
         double dx = target.X - caster.X, dz = target.Z - caster.Z, d = double.Hypot(dx, dz);
@@ -367,7 +369,9 @@ public sealed partial class CombatWorld
             TargetX = target.X, TargetZ = target.Z, TargetId = target.Id
         };
         var immediate = new List<PendingStrike>();
-        for (int i = 0; i < skill.Effects.Count; i++) BuildEffect(caster, skill, skill.Effects[i], i, level, target, res, immediate);
+        for (int i = 0; i < skill.Effects.Count; i++)
+            if (effectIndices is { Count: > 0 } ? effectIndices.Contains(i) : !skill.IsProcOnlyEffect(i))
+                BuildEffect(caster, skill, skill.Effects[i], i, level, target, res, immediate);
         OnCast?.Invoke(res);
         foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
     }
@@ -381,6 +385,7 @@ public sealed partial class CombatWorld
                 if (lv > 0 && attacker.SkillCatalog.TryGetValue(sid, out var sk) && sk.BasicAttackNoKhiGain != 0)
                     attacker.AddNoKhi(sk.BasicAttackNoKhiGain);
         }
+        if (victim.IsPlayer) FireBasicAttackProcs(victim, attacker, bp => bp.WhenAttacked);
         var stun = AttackedReactionRules.OnAttacked(attacker, victim, Rng);
         if (stun != null) RaiseBuffGiven(attacker, stun, null);
     }

@@ -251,7 +251,7 @@ public class SkillDataAndSimulationTests
         var ok = world.TryCast(hero, s, dummies[0], 4, 0, out var res, out var err);
         Assert.True(ok, err);
         CombatTestKit.Run(world, hero, dummies, 12);
-        bool producesDamage = s.Effects.Any(e =>
+        bool producesDamage = s.Effects.Where((_, i) => !s.IsProcOnlyEffect(i)).Any(e =>
             (e.Kind is SkillEffectKind.AoE or SkillEffectKind.Projectile or SkillEffectKind.Damage
                 && (e.StatScale > 0 || e.StatScalePerLevel > 0 || e.FlatBase > 0 || e.FlatPerLevel > 0))
             || e.OnEnd.Any(k => k.StatScale > 0 || k.FlatBase > 0)
