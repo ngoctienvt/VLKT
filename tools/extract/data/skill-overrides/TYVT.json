@@ -566,7 +566,15 @@
           "buff": {
             "id": "thien_hoa_diem_huong",
             "name": "Thiên Hỏa Diễm Hương",
-            "duration": 60
+            "duration": 60,
+            "scaledMods": [
+              {
+                "stat": "NgoaiCong",
+                "base": 0.1,
+                "perLevel": 0.01,
+                "pctOfStat": true
+              }
+            ]
           },
           "procs": [
             {
@@ -590,7 +598,7 @@
           ],
           "sources": {
             "buff": "jass:vG7r9/vqn1/zBa channel 2s, r=800wc3 (12.5m), 60s: công gốc +(10+1L)%, Bc +(15+5L)%; proc ES +20%.",
-            "unmodeled": "Tăng thêm (10+1L)% công kích ngoại công cơ bản (BlzGetUnitBaseDamage)."
+            "baseDamage": "jass:vqn1/zBa mỗi đồng minh anh hùng trong 800wc3: z8M(floor((.1+.01L) × BlzGetUnitBaseDamage của chính người nhận)) (+công kích gốc = Ngoại công)."
           },
           "buffMods": [
             {
@@ -635,7 +643,7 @@
           "kind": "Dash",
           "shape": "Line",
           "dashDistance": 11.72,
-          "dashSpeed": 25.0,
+          "dashSpeed": 25,
           "sources": {
             "dash": "jass:egrs/zcr/ox6q cự li tối đa 250+50L wc3 (3.9..11.72m), tốc xpxd=50/flaj (25m/s)"
           }

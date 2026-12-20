@@ -184,6 +184,7 @@ public sealed class CombatStats
         StatKey.SucManh => SucManhTotal, StatKey.NoiCong => NoiCongTotal,
         StatKey.ThanPhap => ThanPhapTotal, StatKey.GanCot => GanCotTotal,
         StatKey.MaxHp => MaxHp, StatKey.MaxMp => MaxMp,
+        StatKey.NgoaiCong => NgoaiCong, StatKey.NoiKich => NoiKich,
         _ => 0
     };
     /// <summary>Nâng trần né Dtc (thang 0–100).</summary>

@@ -184,9 +184,12 @@ public sealed class PassiveModDef
     public double PerStep { get; set; } = 1;
     public double CapBase { get; set; }
     public double CapPerLevel { get; set; }
+    /// <summary>Giá trị = floor(At(L) × chỉ số Stat hiện có), vd. zBa "+floor((.1+.01L) × công kích gốc)" Ngoại công.</summary>
+    public bool PctOfStat { get; set; }
 
     public double ValueFor(int level, CombatStats? stats)
     {
+        if (PctOfStat) return stats == null ? 0 : Math.Floor(At(level) * stats.SourceValue(Stat));
         double v = At(level);
         if (PerStat is not { } key || stats == null) return v;
         double step = StepBase + StepPerLevel * level;

@@ -64,6 +64,8 @@ public sealed class BuffDefinition
     /// với L là cấp kỹ năng ScaledModsLevelSkillId của người mang (0 nếu chưa học).</summary>
     public List<PassiveModDef> ScaledMods { get; set; } = new();
     public string ScaledModsLevelSkillId { get; set; } = "";
+    /// <summary>Cấp dùng cho ScaledMods khi không có ScaledModsLevelSkillId: cấp kỹ năng của người thi triển, gán lúc thi triển.</summary>
+    public int ScaledModsLevel { get; set; }
     /// <summary>Ghi đè hệ ngũ hành của người mang buff (vd. MGTB Phụ Kỳ Lệnh chuyển theo Trận Kỳ gần nhất).</summary>
     public ElementType? OverrideElement { get; set; }
 
@@ -80,7 +82,7 @@ public sealed class BuffDefinition
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
         ImmuneControls = ImmuneControls, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
-        ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId,
+        ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel,
         Modifiers = new List<StatModifier>(Modifiers)
     };
 }

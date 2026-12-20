@@ -148,7 +148,7 @@ public sealed class CombatEntity
         foreach (var b in Buffs.ActiveBuffs)
         {
             if (b.Def.ScaledMods.Count == 0) continue;
-            int lv = SkillLevels.GetValueOrDefault(b.Def.ScaledModsLevelSkillId, 0);
+            int lv = b.Def.ScaledModsLevelSkillId.Length > 0 ? SkillLevels.GetValueOrDefault(b.Def.ScaledModsLevelSkillId, 0) : b.Def.ScaledModsLevel;
             foreach (var pm in b.Def.ScaledMods) list.Add(new StatModifier(b.Def.Id, pm.Stat, pm.ValueFor(lv, stats)));
         }
         return list;

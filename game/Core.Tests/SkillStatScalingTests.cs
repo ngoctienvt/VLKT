@@ -205,3 +205,25 @@ public class PoisonTakenTests
         Assert.Contains(e.BuffMods, m => m.Stat == StatKey.PoisonTakenReducePct && m.Base == 0.3 && m.PerLevel == 0.03);
     }
 }
+
+public class PctOfStatBuffTests
+{
+    [Fact]
+    public void ThienHoaDiemHuong_AddsFloorPctOfWearerNgoaiCong()
+    {
+        var ally = new CombatEntity { Id = "a", IsPlayer = true };
+        double before = ally.GetEffectiveStats().NgoaiCong;
+        var buff = new BuffDefinition { Id = "thd", Duration = 60, ScaledModsLevel = 10,
+            ScaledMods = { new PassiveModDef { Stat = StatKey.NgoaiCong, Base = 0.1, PerLevel = 0.01, PctOfStat = true } } };
+        ally.Buffs.Apply(buff, "caster");
+        Assert.Equal(before + System.Math.Floor(0.2 * before), ally.GetEffectiveStats().NgoaiCong, 6);
+    }
+
+    [Fact]
+    public void Content_ThienHoaDiemHuong()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var m = db.Skills["thuy_yen_11"].Effects[0].Buff!.ScaledMods.Single();
+        Assert.True(m.PctOfStat); Assert.Equal(StatKey.NgoaiCong, m.Stat); Assert.Equal(0.1, m.Base, 6); Assert.Equal(0.01, m.PerLevel, 6);
+    }
+}
