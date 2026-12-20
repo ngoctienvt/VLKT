@@ -44,6 +44,7 @@
         "skillIds": [
           "thieu_lam_vt_01",
           "thieu_lam_vt_02",
+          "thieu_lam_vt_03",
           "thieu_lam_vt_04",
           "thieu_lam_vt_05",
           "thieu_lam_vt_06",
@@ -251,6 +252,7 @@
         "weaponType": "Cầm",
         "primaryDamageKind": "Internal",
         "skillIds": [
+          "nga_my_tg_01",
           "nga_my_tg_02",
           "nga_my_tg_03",
           "nga_my_tg_04",

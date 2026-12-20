@@ -542,6 +542,8 @@ public sealed partial class SkillEffectDef
     public double DotScalePerLevel { get; set; }
     /// <summary>Cộng thêm chỉ số Độc sát (Ot) của người thi triển vào sát thương mỗi nhịp (vd. NDTH zml: (4+L)×Nội công + Ot).</summary>
     public bool DotPlusDocSat { get; set; }
+    /// <summary>Tâm vùng đặt cố định CenterForward mét trước người thi triển theo hướng thi triển (vd. La Hán Quyền zdu: 80wc3).</summary>
+    public double CenterForward { get; set; }
     public TrapDef? Trap { get; set; }
     public SummonDef? Summon { get; set; }
     public string? SummonUnitId { get; set; }

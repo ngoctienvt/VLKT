@@ -13563,6 +13563,65 @@
     }
   },
   {
+    "id": "nga_my_tg_01",
+    "name": "Vọng Nguyệt Tâm Pháp",
+    "sectId": "nga_my",
+    "branch": "tuc_gia",
+    "hotkey": "",
+    "slot": 1,
+    "maxLevel": 10,
+    "isTranPhai": false,
+    "isMatTich": false,
+    "isPassive": true,
+    "prereqSkillId": null,
+    "prereqLevel": 3,
+    "requiredChuyenSinh": 0,
+    "requiredLevelBase": 1,
+    "requiredLevelStep": 1,
+    "skillPointCost": 1,
+    "castTime": 0,
+    "cooldown": 0,
+    "manaCost": 0,
+    "manaCostPerLevel": 0,
+    "range": 5,
+    "description": "Hỗ trợ bị động - Nga my tục gia nhập môn tâm pháp, giúp hồi phục nội khí và tăng tính linh hoạt\n- Nội lực tối đa tăng 300\n- Hiệu quả thương dược tăng 20%\n- Né tránh tăng 20\n- Mỗi điểm thân pháp tăng 1 công kích nội công",
+    "iconPath": "icons/skills/BTNSpell_NMD1.png",
+    "vfxModelPath": "",
+    "branchIndex": 0,
+    "vfx": {
+      "archetype": "",
+      "element": ""
+    },
+    "tags": [
+      "passive"
+    ],
+    "passiveMods": [
+      {
+        "stat": "MaxMp",
+        "base": 200,
+        "perLevel": 100
+      },
+      {
+        "stat": "HieuLucThuocPct",
+        "base": 0.16,
+        "perLevel": 0.04
+      },
+      {
+        "stat": "NeTranh",
+        "base": 16,
+        "perLevel": 4
+      }
+    ],
+    "tagDamageBonus": null,
+    "effects": [],
+    "sources": {
+      "requirements": "jass:SKILL_RQ",
+      "manaCooldown": "jass:level-up fn",
+      "passiveMods": "jass:zxu A1==1 z8v(200+100L), z8m(Bt,.16+.04L), z8m(ED,16+4L) (L1: 300, 20%, 20)",
+      "note": "Mỗi điểm Thân pháp +1 Nội kích đã có trong potentialRules của nhánh (z8Z)."
+    }
+  },
+  {
     "id": "nga_my_tg_02",
     "name": "Tùy ý Khúc",
     "sectId": "nga_my",
@@ -13573,7 +13632,7 @@
     "isTranPhai": false,
     "isMatTich": false,
     "isPassive": false,
-    "prereqSkillId": null,
+    "prereqSkillId": "nga_my_tg_01",
     "prereqLevel": 3,
     "requiredChuyenSinh": 0,
     "requiredLevelBase": 5,
@@ -13734,7 +13793,7 @@
     "isTranPhai": false,
     "isMatTich": false,
     "isPassive": false,
-    "prereqSkillId": null,
+    "prereqSkillId": "nga_my_tg_01",
     "prereqLevel": 3,
     "requiredChuyenSinh": 0,
     "requiredLevelBase": 20,
@@ -19215,6 +19274,93 @@
     }
   },
   {
+    "id": "thieu_lam_vt_03",
+    "name": "La Hán Quyền",
+    "sectId": "thieu_lam",
+    "branch": "vo_tong",
+    "hotkey": "W",
+    "slot": 3,
+    "maxLevel": 10,
+    "isTranPhai": false,
+    "isMatTich": false,
+    "isPassive": false,
+    "prereqSkillId": "thieu_lam_vt_02",
+    "prereqLevel": 3,
+    "requiredChuyenSinh": 0,
+    "requiredLevelBase": 10,
+    "requiredLevelStep": 1,
+    "skillPointCost": 2,
+    "castTime": 0,
+    "cooldown": 0.4099999964237213,
+    "noKhiCost": 1,
+    "manaCost": 30,
+    "manaCostPerLevel": 10,
+    "range": 3.125,
+    "description": "Chủ động tấn công - Thiếu Lâm quyền pháp căn bản, dùng nội khí tấn công liên tục đối phương\n- Tiêu hao 1 ô tụ khí\n- Tấn công 3 lần mục tiêu trong phạm vi 120, công kích nội công 200%\n- Trong 4 giây cho phép thi triển chiêu thức tiếp theo\n\nHiệp Sơn Siêu Hải: 8% phát động\n- Lực tấn công tăng 50%\n- Khiến mục tiêu bị tê liệt trong 2 giây",
+    "iconPath": "icons/skills/BTNSpell_TLVT3.png",
+    "vfxModelPath": "",
+    "branchIndex": 0,
+    "vfx": {
+      "archetype": "MultiWaveAoE",
+      "element": "Kim",
+      "impactModel": "TLVT_lahanquyen.mdl",
+      "attach": "chest"
+    },
+    "cast": {
+      "targeting": "facing",
+      "anim": "Attack",
+      "animSpeed": 3.5
+    },
+    "tags": [
+      "kim"
+    ],
+    "passiveMods": [],
+    "tagDamageBonus": null,
+    "effects": [
+      {
+        "kind": "AoE",
+        "damageKind": "Internal",
+        "shape": "TargetCircle",
+        "element": "Kim",
+        "statScale": 1.4,
+        "statScalePerLevel": 0.6,
+        "radius": 1.875,
+        "centerForward": 1.25,
+        "waves": 3,
+        "waveInterval": 0.15625,
+        "delay": 0.03125,
+        "procs": [
+          {
+            "name": "Hiệp Sơn Siêu Hải",
+            "chanceBase": 7,
+            "chancePerLevel": 1,
+            "chanceCap": 80,
+            "damageMultiplier": 1.5,
+            "targetBuff": {
+              "id": "root_tlvt_la_han_quyen",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Root",
+              "controlRatePct": 100
+            }
+          }
+        ],
+        "sources": {
+          "damage": "jass:rvet FE=z8y(1.4+.6L) (L1=200%); zdu tâm cách 80wc3 (1.25m) theo hướng chuột zL7, iTqd đánh khi SvE=11/6/1 (tick 1, 6, 11 × flaj), r=$78=120wc3=1.875m, VrK(WV, fZ)",
+          "proc": "jass:zdu ysdc=L+7+KP+z8Q (tối đa 80) → ×1.5 + zz5(100%,2s) tê liệt",
+          "cost": "jass:rvet/nBol cần Sne>=1, zdu Sne−1"
+        }
+      }
+    ],
+    "sources": {
+      "requirements": "jass:SKILL_RQ",
+      "manaCooldown": "jass:level-up fn",
+      "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3",
+      "unmodeled": "Chuỗi chiêu 4 giây (zdW/SvK) cho Vi Đà Quyền, mật tịch uO/qo (thọ thương) và W9/qd chưa port; Ea5F (+100 kháng khống chế khi đánh) chưa port."
+    }
+  },
+  {
     "id": "thieu_lam_vt_04",
     "name": "Thiếu Lâm Tu Tâm Pháp",
     "sectId": "thieu_lam",
@@ -19438,7 +19584,7 @@
     "isTranPhai": false,
     "isMatTich": false,
     "isPassive": false,
-    "prereqSkillId": null,
+    "prereqSkillId": "thieu_lam_vt_03",
     "prereqLevel": 3,
     "requiredChuyenSinh": 0,
     "requiredLevelBase": 50,
@@ -20006,12 +20152,19 @@
             "chanceCap": 80,
             "chanceLevelSkillId": "thieu_lam_vt_03",
             "damageMultiplier": 1.5,
-            "stunSeconds": 1
+            "targetBuff": {
+              "id": "root_tlvt_long_trao",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 1,
+              "control": "Root",
+              "controlRatePct": 100
+            }
           }
         ],
         "sources": {
           "damage": "jass:yWt4a FE=z8y(2.8+1.2L); fZsr sau 12×flaj quét r=$64 (100wc3) quanh vị trí mục tiêu, VrK(WV=true, fZ)",
-          "proc": "jass:zdZ ysdc=cấp ô 3+7+KP+z8Q (tối đa 80): ×1.5 và zz5(100%,1s)"
+          "proc": "jass:zdZ ysdc=cấp ô 3+7+KP+z8Q (tối đa 80): ×1.5 và zz5(100%,1s) tê liệt"
         }
       }
     ],

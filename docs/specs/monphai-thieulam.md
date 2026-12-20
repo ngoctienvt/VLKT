@@ -12,7 +12,7 @@
 | Thiếu Lâm Võ Tông | `TLVT` | 1 | Triền Thủ | +1 Bạo kích & +1% ST bạo kích / 20 Thân pháp (`z8Z`) | `hero_thieulamquyennew6.glb` |
 | Thiếu Lâm Thiền Tông | `TLTT` | 2 | Thiền Trượng | +1 Nội kích / Nội công (`z8Y`), +1% tốc xuất chiêu / 20 Thân pháp (`z8Z`) | `hero_thieulamtruong-ride2.glb` |
 
-> Mỗi nhánh dùng bộ kỹ năng riêng (`thieu_lam_NN`, `thieu_lam_vt_NN`, `thieu_lam_tt_NN`). Riêng `TLVT` ô 3 (La Hán Quyền `C4B3`) chưa có trong `skill-sources.json` nên nhánh Võ Tông hiện có 13 kỹ năng (gồm Khinh Công).
+> Mỗi nhánh dùng bộ kỹ năng riêng (`thieu_lam_NN`, `thieu_lam_vt_NN`, `thieu_lam_tt_NN`). `TLVT` ô 3 (La Hán Quyền `C4B3`) chỉ có trong `war3map.w3a` (không có trong AbilityData.slk); extractor đã đọc thêm các ability chỉ có trong w3a nên nhánh Võ Tông đủ 14 kỹ năng (gồm Khinh Công).
 > Các mục chưa mô hình hóa (ghi rõ trong `sources.unmodeled`): phản đòn cận chiến theo gân cốt & bật/tắt Kim Chung Tráo (`TLTG` ô 4), điều kiện chuỗi chiêu Tụ Khí (`TLVT` ô 7/8/10/11), công thức tăng sát thương theo ngoại phòng của Đại Tu Di Chưởng (`TLVT` ô 11), chuyển hệ Ngũ Chuyển Chỉ / Phá Ma Chú (`TLTT` ô 4/6), Kim Cang Bất Hoại (`TLTT` ô 7).
 
 ## 2. Bộ kỹ năng (ô 1–14 của map gốc)

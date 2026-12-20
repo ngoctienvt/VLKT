@@ -480,7 +480,7 @@ public class PoisonProcTests
     public void PhiSaTauThach_DotOnlyOnFirstVictimOfCast()
     {
         var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["ngu_doc_cs_06"];
-        Assert.True(skill.Tags.Contains("ndcs_huyet_dinh"));
+        Assert.Contains("ndcs_huyet_dinh", skill.Tags);
         int procCasts = 0;
         for (int seed = 1; seed <= 30; seed++)
         {
@@ -515,5 +515,44 @@ public class PeriodicSelfHealTests
         Assert.Equal(max * 0.5, hero.CurrentHp, 3);
         hero.Tick(0.25);
         Assert.Equal(max * 0.53, hero.CurrentHp, 3);
+    }
+}
+
+public class RecoveredSkillTests
+{
+    [Fact]
+    public void LaHanQuyen_ThreeHitsInCircleFixedAheadOfCaster_CostsOneTuKhi()
+    {
+        var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["thieu_lam_vt_03"];
+        Assert.Equal(1, skill.NoKhiCost);
+        var e = skill.Effects[0];
+        Assert.Equal(2.0, e.ScaleAt(1), 6);
+        Assert.Equal(1.25, e.CenterForward, 6);
+        var (world, hero, targets) = CombatTestKit.Setup(skill, level: 1);
+        hero.NoKhi = 1;
+        var near = targets[0]; near.X = 2.5; near.Z = 0;     // cách tâm (1.25, 0) đúng 1.25m: trúng
+        var far = targets[1]; far.X = 3.5; far.Z = 0;        // cách tâm 2.25m: trượt
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryCast(hero, skill, null, 10, 0, out _, out var err), err);
+        CombatTestKit.Run(world, hero, targets, 1.0, 1d / 32);
+        Assert.Equal(3, strikes.Count);
+        Assert.All(strikes, s => Assert.Contains(s.Hits, h => h.VictimId == near.Id));
+        Assert.All(strikes, s => Assert.DoesNotContain(s.Hits, h => h.VictimId == far.Id));
+        Assert.Equal(0, hero.NoKhi);
+    }
+
+    [Fact]
+    public void VongNguyetTamPhap_PassiveStats()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = db.Skills };
+        var before = hero.GetEffectiveStats();
+        hero.SkillLevels["nga_my_tg_01"] = 1;
+        var after = hero.GetEffectiveStats();
+        Assert.Equal(300, after.MaxMp - before.MaxMp, 6);
+        Assert.Equal(0.2, after.HieuLucThuocPct - before.HieuLucThuocPct, 6);
+        Assert.Equal(20, after.NeTranh - before.NeTranh, 6);
+        Assert.Contains("nga_my_tg_01", db.Sects.Values.SelectMany(s => s.Branches).SelectMany(b => b.SkillIds));
     }
 }

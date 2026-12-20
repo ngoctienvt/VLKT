@@ -231,6 +231,11 @@ public sealed partial class CombatWorld
                 ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(ox, oz));
             }
             double cx = res.TargetX, cz = res.TargetZ;
+            if (eff.CenterForward > 0)
+            {
+                cx = res.OriginX + res.DirX * eff.CenterForward;
+                cz = res.OriginZ + res.DirZ * eff.CenterForward;
+            }
             if (eff.RandomOriginFromCaster)
             {
                 cx = caster.X;

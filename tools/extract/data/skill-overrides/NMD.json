@@ -16,6 +16,33 @@
   ],
   "potentialRulesSource": "jass:z8Z nhánh B2[lk]==6 → z8I(lA, F6) (+1 Nội kích / điểm Thân pháp)",
   "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxMp",
+          "base": 200,
+          "perLevel": 100
+        },
+        {
+          "stat": "HieuLucThuocPct",
+          "base": 0.16,
+          "perLevel": 0.04
+        },
+        {
+          "stat": "NeTranh",
+          "base": 16,
+          "perLevel": 4
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxu A1==1 z8v(200+100L), z8m(Bt,.16+.04L), z8m(ED,16+4L) (L1: 300, 20%, 20)",
+        "note": "Mỗi điểm Thân pháp +1 Nội kích đã có trong potentialRules của nhánh (z8Z)."
+      }
+    },
     "2": {
       "tags": [
         "cam"
