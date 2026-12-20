@@ -61,6 +61,8 @@ public enum StatKey
     BlockChancePct, BlockPct, DamageTakenDivPct,
     // zqi L105740 DsW: giảm sát thương độc nhận vào, ×(1 − DsW), trần 0,99.
     PoisonTakenReducePct,
+    // Dsf (58): chịu thêm sát thương độc (phân số), zqi L105739.
+    TakeExtraPoisonPct,
     // DI9 (yếu quyết TYVT ô 6): rút ngắn thời gian gây sát thương của vũ đạo, F9 × (1 − giá trị).
     DanceTimeReducePct
 }
@@ -117,6 +119,8 @@ public sealed class CombatStats
     public double BlockPct { get; set; }
     public double DamageTakenDivPct { get; set; }
     public double PoisonTakenReducePct { get; set; }
+    /// <summary>Dsf (58): độc sát nhận vào ×(1 + giá trị).</summary>
+    public double TakeExtraPoisonPct { get; set; }
     /// <summary>DI9: thời gian gây sát thương của vũ đạo × (1 − giá trị).</summary>
     public double DanceTimeReducePct { get; set; }
     public double PhaDichPct { get; set; }
@@ -407,6 +411,7 @@ public sealed class CombatStats
                 case StatKey.BlockPct: s.BlockPct += m.Value; break;
                 case StatKey.DamageTakenDivPct: s.DamageTakenDivPct += m.Value; break;
                 case StatKey.PoisonTakenReducePct: s.PoisonTakenReducePct += m.Value; break;
+                case StatKey.TakeExtraPoisonPct: s.TakeExtraPoisonPct += m.Value; break;
                 case StatKey.DanceTimeReducePct: s.DanceTimeReducePct += m.Value; break;
                 case StatKey.PhaDichPct: s.PhaDichPct += m.Value; break;
                 case StatKey.VoCuPct: s.VoCuPct += m.Value; break;

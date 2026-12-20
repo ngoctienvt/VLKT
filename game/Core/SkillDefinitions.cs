@@ -113,6 +113,10 @@ public sealed class TrapDef
 {
     public double Lifetime { get; set; } = 30;
     public double TriggerRadius { get; set; } = 2.0;
+    /// <summary>&gt; 0: số bẫy cùng loại tối đa của một người (map gốc DHV: "Chỉ được đặt tối đa N Cạm Bẫy!"), đủ thì không thi triển được.</summary>
+    public int MaxActive { get; set; }
+    /// <summary>&gt; 0: bẫy đặt tại vị trí người thi triển lúc bắt đầu + chừng này mét theo hướng thi triển (map gốc +50wc3), thay vì điểm chọn.</summary>
+    public double ForwardOffset { get; set; }
 }
 
 public sealed class SummonDef
@@ -313,6 +317,8 @@ public sealed class BasicAttackProcDef
     public string RequireBuffId { get; set; } = "";
     /// <summary>Chỉ phát các hiệu ứng có chỉ số trong danh sách (rỗng = mọi hiệu ứng).</summary>
     public List<int> EffectIndices { get; set; } = new();
+    /// <summary>&gt; 0: chỉ bật khi yếu quyết Cao Cấp (uO) của ô này đang khảm (vd. Hàm Sa Xạ Ảnh nvyn).</summary>
+    public int RequireUoSlot { get; set; }
 }
 
 /// <summary>Khi bị đánh thường: GetRandomReal(0,100) ≤ ChanceBase + ChancePerLevel × cấp thì cộng Gain Nộ Khí (không vượt tối đa).</summary>
@@ -541,6 +547,10 @@ public sealed partial class SkillEffectDef
     public bool DashDamages { get; set; }
     public double IgnoreDefensePct { get; set; }
     public double ArmorCompensationCap { get; set; }
+    /// <summary>Hệ số TX của zqH: bù (1 + TX × ngoại phòng / 100), trần ArmorCompensationCap.</summary>
+    public double ArmorCompensationFactor { get; set; } = 1.0;
+    /// <summary>&gt; 0: chỉ bù ngoại phòng khi GetRandomReal(0,100) ≤ giá trị này, lăn riêng từng mục tiêu (DMAK Bạo Vũ uO).</summary>
+    public double ArmorCompensationChancePct { get; set; }
     public double SnapshotEnemyRadius { get; set; }
     public BuffDefinition? SnapshotDebuff { get; set; }
     public bool IgnoreDodge { get; set; }

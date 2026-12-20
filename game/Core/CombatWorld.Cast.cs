@@ -41,6 +41,9 @@ public sealed partial class CombatWorld
             if (skill.CoCost is { } cc && caster.CoMau != null && caster.CoMau.Count(cc.Kind) < cc.CountAt(lv))
             { error = CoMauRules.NotEnoughMessage(cc.Kind); return false; }
         }
+        if (skill.Effects.FirstOrDefault(e => e.Kind == SkillEffectKind.Trap && e.Trap is { MaxActive: > 0 }) is { } trapEff
+            && Traps.Count(t => t.Owner == caster && t.Skill.Id == skill.Id) >= trapEff.Trap!.MaxActive)
+        { error = $"Chỉ được đặt tối đa {trapEff.Trap.MaxActive} Cạm Bẫy!"; return false; }
         Register(caster);
         var spec = skill.Cast;
         if (spec?.Targeting == SkillTargeting.Unit && target == null) { error = "Cần chọn mục tiêu."; return false; }
@@ -643,6 +646,8 @@ public sealed partial class CombatWorld
             }
             if (eff.DotPlusDocSat) c.TickDamage += caster.GetEffectiveStats().DocSat;
         }
+        if (c.TickBonusIfBearerBuff.Length > 0)
+            c.TickBonusMult = c.TickBonusBase + c.TickBonusPerLevel * caster.SkillLevels.GetValueOrDefault(c.TickBonusLevelSkillId);
         if (hasRl)
         {
             var cc = eff.CaoCap!;
@@ -748,6 +753,11 @@ public sealed partial class CombatWorld
             Id = NewSpawnId("trap"), Owner = caster, Skill = skill, Level = lv, EffectIndex = idx,
             X = res.TargetX, Z = res.TargetZ, Radius = def.TriggerRadius, Remaining = def.Lifetime
         };
+        if (def.ForwardOffset > 0)
+        {
+            t.X = res.OriginX + res.DirX * def.ForwardOffset;
+            t.Z = res.OriginZ + res.DirZ * def.ForwardOffset;
+        }
         Traps.Add(t);
         var rec = ToRecord(t);
         res.Traps.Add(rec);

@@ -111,6 +111,8 @@ public static class DamageCalculator
         // zqi L105734-105735: Độc sát bỏ qua Ngoại/Nội phòng, chia theo (1 + oQ) kháng độc.
         double dmg = (skillFlatDamage + attacker.DocSat) * (1.0 + attacker.TiLeDocSatPct);
         dmg /= 1.0 + Math.Max(0.0, defender.KhangDocPct);
+        // zqi L105739: ×(1 + Dsf) chịu thêm độc sát.
+        dmg *= 1.0 + defender.TakeExtraPoisonPct;
         // zqi L105740: ×(1 − DsW), trần 0,99.
         return dmg * (1.0 - Math.Clamp(defender.PoisonTakenReducePct, 0.0, 0.99));
     }

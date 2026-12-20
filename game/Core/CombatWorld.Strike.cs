@@ -347,7 +347,8 @@ public sealed partial class CombatWorld
                 bool oneHit = p.Caster.OneHitKill && !v.IsPlayer && !v.IsStaticDummy;
                 // VrA → zqH: bù ngoại phòng trước VrK, không xuyên vô hạn khi giáp cao.
                 double compensation = eff.ArmorCompensationCap > 0
-                    ? Math.Min(eff.ArmorCompensationCap, 1 + Math.Max(0, def.NgoaiPhong) * .01) : 1;
+                    && (eff.ArmorCompensationChancePct <= 0 || Rng.NextDouble() * 100 <= eff.ArmorCompensationChancePct)
+                    ? Math.Min(eff.ArmorCompensationCap, 1 + eff.ArmorCompensationFactor * Math.Max(0, def.NgoaiPhong) * .01) : 1;
                 var dr = DamageCalculator.Calculate(atk, def, eff.DamageKind, flat * compensation, scale * compensation, v.Buffs.IsWounded,
                     (eff.IgnoreDodge || oneHit) ? 1.0 : Rng.NextDouble(), Rng.NextDouble(), eff.Quang,
                     critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : 0,

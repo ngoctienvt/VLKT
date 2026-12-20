@@ -64,6 +64,19 @@ public sealed partial class CombatWorld
     private void OnWorldBuffTick(CombatEntity bearer, BuffInstance buff)
     {
         var d = buff.Def;
+        if (d.TickBearerMpLossPctIfPlayer > 0 || d.TickSourceHealPctMaxHp > 0 || d.TickSourceMpPctMaxMp > 0)
+        {
+            // gUtir: sau nhịp độc, anh hùng trúng mất 20% nội lực tối đa; người gắn hồi 15% nội lực và 15% sinh lực tối đa.
+            if (d.TickBearerMpLossPctIfPlayer > 0 && bearer.IsPlayer)
+                bearer.CurrentMp = Math.Max(0, bearer.CurrentMp - d.TickBearerMpLossPctIfPlayer * bearer.GetEffectiveStats().MaxMp);
+            if (FindEntity(buff.SourceEntityId) is { IsAlive: true } src)
+            {
+                var ss = src.GetEffectiveStats();
+                if (d.TickSourceMpPctMaxMp > 0) src.CurrentMp = Math.Min(ss.MaxMp, src.CurrentMp + d.TickSourceMpPctMaxMp * ss.MaxMp);
+                if (d.TickSourceHealPctMaxHp > 0) src.CurrentHp = Math.Min(ss.MaxHp, src.CurrentHp + d.TickSourceHealPctMaxHp * ss.MaxHp);
+            }
+            return;
+        }
         if (d.DrainPetPct > 0 && PetOf(bearer, d.DrainPetKind) is { } pet)
         {
             double pq = pet.GetEffectiveStats().MaxHp;

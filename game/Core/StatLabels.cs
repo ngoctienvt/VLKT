@@ -64,7 +64,7 @@ public static class StatLabels
         StatKey.HpRegenPct => "Tỉ lệ hồi sinh lực",
         StatKey.ReflectDamagePct => "Phản đòn sát thương kỹ năng",
         StatKey.TakeExtraNgoaiPct => "Chịu thêm sát thương ngoại",
-        StatKey.TakeExtraNoiPct => "Chịu thêm sát thương nội",
+        StatKey.TakeExtraNoiPct => "Chịu thêm sát thương nội", StatKey.TakeExtraPoisonPct => "Chịu thêm độc sát",
         StatKey.ReduceNgoaiDmgOutPct => "Giảm sát thương ngoại gây ra",
         StatKey.ReduceNoiDmgOutPct => "Giảm sát thương nội gây ra",
         StatKey.CritCapBonus => "Giới hạn bạo kích tối đa",

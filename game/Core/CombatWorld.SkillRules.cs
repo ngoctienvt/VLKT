@@ -402,8 +402,9 @@ public sealed partial class CombatWorld
             if (lv <= 0 || !hero.SkillCatalog.TryGetValue(sid, out var sk) || sk.BasicAttackProc is not { } bp || !match(bp)) continue;
             if (sk.Effects.Count == 0 || !Catalog.ContainsKey(sid)) continue;
             if (bp.RequireBuffId.Length > 0 && !hero.Buffs.ActiveBuffs.Any(b => b.Def.Id == bp.RequireBuffId)) continue;
+            if (bp.RequireUoSlot > 0 && !hero.MatTich.UO(bp.RequireUoSlot)) continue;
             if (Rng.NextDouble() * 100.0 > bp.Chance(lv)) continue;
-            FireAttackProc(hero, sk, target, lv, bp.EffectIndices);
+            FireAttackProc(hero, MatTichSkillMods.Apply(sk, hero, () => Rng.NextDouble() * 100), target, lv, bp.EffectIndices);
         }
     }
 

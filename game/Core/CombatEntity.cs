@@ -353,9 +353,16 @@ public sealed class CombatEntity
                 pendingCleanse |= buff.Def.CleanseControls;
             if (buff.Def.TickDamage > 0)
             {
-                if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, buff.Def.TickDamage, buff.Def.Id);
-                else CurrentHp = Math.Max(0, CurrentHp - buff.Def.TickDamage);
+                double tick = buff.Def.TickDamage * (!IsBoss && !IsPlayer ? buff.Def.NonBossTickMult : 1.0);
+                if (buff.Def.TickBonusIfBearerBuff.Length > 0 && Buffs.ActiveBuffs.Any(b => b.Def.Id == buff.Def.TickBonusIfBearerBuff))
+                    tick *= buff.Def.TickBonusMult;
+                // zqi L105739: độc sát nhận vào ×(1 + Dsf).
+                if (buff.Def.TickDamageKind == DamageKind.Poison) tick *= 1.0 + GetEffectiveStats().TakeExtraPoisonPct;
+                if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, tick, buff.Def.Id);
+                else CurrentHp = Math.Max(0, CurrentHp - tick);
             }
+            if (IsAlive && (buff.Def.TickBearerMpLossPctIfPlayer > 0 || buff.Def.TickSourceHealPctMaxHp > 0 || buff.Def.TickSourceMpPctMaxMp > 0))
+                DamageSink?.OnBuffTick?.Invoke(this, buff);
         });
         if (expired != null) foreach (var id in expired) Buffs.Remove(id);
         if (pendingCleanse != ControlStatus.None)

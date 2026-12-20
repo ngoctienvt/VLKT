@@ -146,9 +146,27 @@ public sealed class BuffDefinition
     public bool SkipWhenZero { get; set; }
     /// <summary>Người trúng đang mang buff này thì không gắn lại, không làm mới (map gốc: not GetUnitAbilityLevel(u, mốc) &gt; 0).</summary>
     public bool NoRefresh { get; set; }
+    /// <summary>Sát thương mỗi nhịp ×hệ số này lên mục tiêu không phải anh hùng/Thủ Lĩnh (map gốc zz3: ×1.5).</summary>
+    public double NonBossTickMult { get; set; } = 1.0;
+    /// <summary>Mỗi nhịp người mang (nếu là người chơi) mất tỉ lệ này nội lực tối đa (DMAK Hấp Tinh gUtir: 20%).</summary>
+    public double TickBearerMpLossPctIfPlayer { get; set; }
+    /// <summary>Mỗi nhịp người gắn buff hồi tỉ lệ này sinh lực / nội lực tối đa của chính họ (DMAK Hấp Tinh gUtir: 15%).</summary>
+    public double TickSourceHealPctMaxHp { get; set; }
+    public double TickSourceMpPctMaxMp { get; set; }
+    /// <summary>Người mang đang có buff này thì sát thương nhịp ×TickBonusMult, với TickBonusMult = TickBonusBase + TickBonusPerLevel ×
+    /// cấp TickBonusLevelSkillId của người gắn lúc gắn (DMAK Xuyên Tâm nGe5: B01H → ×(1.12 + .03 × cấp Đoạt Phách Phiên)).</summary>
+    public string TickBonusIfBearerBuff { get; set; } = "";
+    public double TickBonusBase { get; set; }
+    public double TickBonusPerLevel { get; set; }
+    public string TickBonusLevelSkillId { get; set; } = "";
+    public double TickBonusMult { get; set; } = 1.0;
 
     public BuffDefinition CloneDefinition() => new()
     {
+        NonBossTickMult = NonBossTickMult, TickBearerMpLossPctIfPlayer = TickBearerMpLossPctIfPlayer,
+        TickSourceHealPctMaxHp = TickSourceHealPctMaxHp, TickSourceMpPctMaxMp = TickSourceMpPctMaxMp,
+        TickBonusIfBearerBuff = TickBonusIfBearerBuff, TickBonusBase = TickBonusBase, TickBonusPerLevel = TickBonusPerLevel,
+        TickBonusLevelSkillId = TickBonusLevelSkillId, TickBonusMult = TickBonusMult,
         Id = Id, Name = Name, IsDebuff = IsDebuff, Dispellable = Dispellable, MaxStacks = MaxStacks,
         TickInterval = TickInterval, TickDamage = TickDamage, TickDamageKind = TickDamageKind,
         TickHeal = TickHeal, Control = Control, Duration = Duration,
