@@ -1,0 +1,64 @@
+{
+  "functionName": "ziY",
+  "template": "branch",
+  "jass": "ziY → zik ×7 (cS, ±15, ±30, ±45) → bq6xl: 25wc3/flaj tối đa 40 nhịp, chạm r80 thì dừng; zit nổ r200 tại điểm dừng: FE nội, Làm chậm 100%/2s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 1,
+    "branchAnglesDeg": [
+      0,
+      15,
+      -15,
+      30,
+      -30,
+      45,
+      -45
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "length": 15.625,
+    "travelSpeed": 12.5,
+    "lineWidth": 2.5,
+    "burstRadius": 3.125,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_ziY",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_ziY",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_ziY",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_hellfire.mdl",
+      "from": "caster",
+      "distance": 15.625,
+      "speed": 12.5,
+      "heightOffset": 0.78125,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "geometry": "jass:ziY zik(c7,cZ,cS+{0,15,-15,30,-30,45,-45}); bq6xl 25wc3/flaj, DOd=40, r80 chạm → dừng",
+    "impact": "jass:zit r200 VrK WV FE, zzT 100/2",
+    "vfx": "jass:zik DOE=EFF_hellfire.mdl Z+50"
+  }
+}

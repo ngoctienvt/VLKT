@@ -1,0 +1,11 @@
+{
+  "unitId": "n0AT",
+  "name": "Xuân Thập Tam Nương",
+  "abilities": {
+    "instant": {
+      "fn": "zlZ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0AT: FE = BaseDamage*OV*nI0o8*16 → zlZ(lA,FE)"
+    }
+  }
+}

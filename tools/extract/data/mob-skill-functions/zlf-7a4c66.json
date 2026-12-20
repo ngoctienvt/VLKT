@@ -1,0 +1,51 @@
+{
+  "functionName": "zLf",
+  "template": "area",
+  "jass": "zLf → dHho: 20 lần cách 0.16s, điểm ngẫu nhiên ±200wc3 quanh điểm đích; zLp → iSqiu: rơi 18 flaj rồi nổ r160, FE nội, Làm chậm 100%/3s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.5,
+    "damageKind": "Internal",
+    "waves": 20,
+    "delay": 0.7225,
+    "waveInterval": 0.16,
+    "scatterSquareHalf": 3.125,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zLf",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLf",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLf",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "FrostWyrmMissile.mdl",
+      "effectIndex": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLf V5a .16 → dHho, e7=20",
+    "geometry": "jass:dHho GetRandomReal(c7±200, cZ±200)",
+    "fall": "jass:zLp el=18 flaj, Z 900 giảm 50/nhịp",
+    "damage": "jass:iSqiu r160 VrK WV FE",
+    "control": "jass:iSqiu zzT 100/3",
+    "vfx": "jass:zLp eE=FrostWyrmMissile.mdl rơi thẳng"
+  }
+}

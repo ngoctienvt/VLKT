@@ -1,0 +1,45 @@
+{
+  "functionName": "zHU",
+  "template": "area",
+  "jass": "zHU → thy1: 10 lần cách 0.5s, mỗi lần một điểm ngẫu nhiên ±800wc3 quanh boss; zH3 → ujwxc: 6 nhịp mỗi 1s r300, Tê liệt 100%/1s + FE nội Quang",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 4.6875,
+    "damageKind": "Internal",
+    "quang": true,
+    "waves": 10,
+    "delay": 0.5,
+    "waveInterval": 0.5,
+    "followCaster": true,
+    "scatterSquareHalf": 12.5,
+    "scatterImpactDelay": 1,
+    "repeatTicks": 5,
+    "repeatInterval": 1,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zHU",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "TLTT_batdongminhvuong.mdl",
+      "effectIndex": 0,
+      "hold": 6
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHU V5a .5 → thy1, DNm=10",
+    "geometry": "jass:thy1 GetRandomReal(x±800,y±800) quanh boss hiện tại",
+    "zone": "jass:zH3 V5a 1 → ujwxc, DNK=6, r300",
+    "damage": "jass:ujwxc VrK WV FE T7 (Quang)",
+    "control": "jass:ujwxc zz5 100/1",
+    "vfx": "jass:zH3 DNq=TLTT_batdongminhvuong.mdl yaw 270 tới hết vùng"
+  }
+}

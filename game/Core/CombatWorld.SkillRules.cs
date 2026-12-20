@@ -290,6 +290,7 @@ public sealed partial class CombatWorld
 
     private void AddStrike(PendingStrike p, SkillCastResult res, List<PendingStrike> immediate)
     {
+        if (double.IsNaN(p.ReturnX)) (p.ReturnX, p.ReturnZ) = (p.Caster.X, p.Caster.Z);
         if (p.DueAt <= Time) immediate.Add(p);
         else { _pending.Add(p); res.ScheduledStrikes++; }
     }

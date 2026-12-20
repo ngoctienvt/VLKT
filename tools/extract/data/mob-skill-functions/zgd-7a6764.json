@@ -1,0 +1,59 @@
+{
+  "functionName": "zgd",
+  "template": "area",
+  "jass": "zgd → oyfk7: sau 1s nổ r400 tại điểm đích: FE ngoại, Làm chậm 100%/4s, nội lực = 0; zgE → zwv7b: 4 nhịp FE nội mỗi 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Physical",
+    "waves": 1,
+    "delay": 1,
+    "targetManaLossPct": 1,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zgd",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 4,
+        "modifiers": [
+          {
+            "source": "slow_boss_zgd",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zgd",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1.0,
+        "waves": 4,
+        "waveInterval": 1.0,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_frostword.mdl",
+      "effectIndex": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgd V5a 1 → oyfk7, Yr=1",
+    "damage": "jass:oyfk7 VrK fW FE; zgE V5a 1 ×4 VrK WV FE",
+    "control": "jass:oyfk7 zzT 100/4, SetUnitState MANA 0",
+    "vfx": "jass:oyfk7 Yv=EFF_frostword.mdl"
+  }
+}

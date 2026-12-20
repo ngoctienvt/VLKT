@@ -1,0 +1,49 @@
+{
+  "functionName": "zgf",
+  "template": "area",
+  "jass": "zgf → wZs18: 15 nhịp cách 0.1s (bỏ nếu boss chết), 1 đạn facing ±15° ngẫu nhiên; zgN → wk2x: 30wc3/flaj, 20 nhịp, r150, mỗi mục tiêu một lần: FE ngoại, Tê liệt 100%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 15,
+    "delay": 0.1,
+    "waveInterval": 0.1,
+    "branchAnglesDeg": [
+      0
+    ],
+    "launchFacingJitterDeg": 15,
+    "length": 9.375,
+    "lineWidth": 4.6875,
+    "travelSpeed": 15.0,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zgf",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "NDTH_attack_thuongthan.mdl",
+      "from": "caster",
+      "distance": 9.375,
+      "speed": 15.0,
+      "heightOffset": 0.78125,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgf V5a .1 → wZs18, DuY=15",
+    "geometry": "jass:wZs18 zgN(x,y,GetRandomReal(-15,15)+facing); wk2x 30wc3/flaj, Dod=20, r150 DoB",
+    "damage": "jass:wk2x VrK fW FE",
+    "control": "jass:wk2x zz5 100/1",
+    "vfx": "jass:zgN DoE=NDTH_attack_thuongthan.mdl yaw-90 Z+50"
+  }
+}

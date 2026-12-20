@@ -1,0 +1,58 @@
+{
+  "functionName": "zHO",
+  "template": "area",
+  "jass": "zHO → sB18: 15 lần cách 0.3s, điểm ngẫu nhiên ±500wc3 quanh boss; zHB → jaaj1: sau 1s nổ r200 Tê liệt 100%/3s + FE nội; zHm → qEbx: 2 nhịp FE ngoại mỗi 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Internal",
+    "waves": 15,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "followCaster": true,
+    "scatterSquareHalf": 7.8125,
+    "scatterImpactDelay": 1,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zHO",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 3
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "delay": 1.0,
+        "waves": 2,
+        "waveInterval": 1.0,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_frosteffect1.mdl",
+      "effectIndex": 0,
+      "hold": 1,
+      "heightOffset": 0.78125
+    },
+    {
+      "kind": "hit",
+      "model": "EFF_frosteffect2.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHO V5a .3 → sB18, D0c=15, dừng nếu boss chết",
+    "geometry": "jass:sB18 GetRandomReal(x±500,y±500) quanh boss",
+    "impact": "jass:zHB V5a 1 → jaaj1 một lần, r200",
+    "damage": "jass:jaaj1 VrK WV FE; zHm/qEbx 2× VrK fW FE mỗi 1s",
+    "control": "jass:jaaj1 zz5 100/3"
+  }
+}

@@ -355,7 +355,8 @@ public sealed partial class CombatWorld
                 OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
                 CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
                 Target = target, DamageMult = (w == 1 ? dmgMult * secondScale : dmgMult) / (eff.ProcFinalWaveOnly && w < waves - 1 ? procMult : 1.0), ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,
-                KnockbackGuaranteed = kbGuaranteed, ZoneGroup = eff.ZoneGroup, ZoneInstanceId = zoneId
+                KnockbackGuaranteed = kbGuaranteed, ZoneGroup = eff.ZoneGroup, ZoneInstanceId = zoneId,
+                ReturnX = caster.X, ReturnZ = caster.Z
             };
             if (eff.UsePreviousFacing)
             {

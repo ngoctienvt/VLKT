@@ -41,6 +41,10 @@ public sealed class PendingStrike
     public bool KnockbackGuaranteed;
     public string? ZoneGroup;
     public int ZoneInstanceId;
+    /// <summary>Lần lặp tại chỗ (SkillEffectDef.RepeatTicks) và vị trí người thi triển lúc thi triển (CasterReturnAfterSeconds).</summary>
+    public int RepeatIndex;
+    public bool RepeatLocked;
+    public double ReturnX = double.NaN, ReturnZ = double.NaN;
 }
 
 public sealed class ActiveTrap
@@ -107,6 +111,8 @@ public sealed partial class CombatWorld
     public void ResetTransient()
     {
         _pending.Clear();
+        _chaseCenters.Clear();
+        _relocations.Clear();
         _boundBuffs.Clear();
         foreach (var d in _displacements) d.Entity.IsDisplaced = false;
         _displacements.Clear();
@@ -135,6 +141,8 @@ public sealed partial class CombatWorld
             _pending.Remove(p);
             ExecuteStrike(p);
         }
+
+        TickRelocations();
 
         // Catch up projectile samples when a frame spans multiple missile ticks.
         while (true)

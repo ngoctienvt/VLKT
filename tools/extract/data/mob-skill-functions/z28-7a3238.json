@@ -1,0 +1,61 @@
+{
+  "functionName": "z28",
+  "template": "area",
+  "jass": "z28 → xlln: 24 nhịp cách 0.1s, mỗi nhịp 1 đạn từ boss theo facing ±15° ngẫu nhiên; z2D → dY9le: 18wc3/flaj, 71 nhịp (1280/18), r100, mỗi mục tiêu một lần: FE nội, Làm chậm 100%/4s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 24,
+    "delay": 0.1,
+    "waveInterval": 0.1,
+    "branchAnglesDeg": [
+      0
+    ],
+    "launchFacingJitterDeg": 15,
+    "length": 19.96875,
+    "lineWidth": 3.125,
+    "travelSpeed": 9.0,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_z28",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 4,
+        "modifiers": [
+          {
+            "source": "slow_boss_z28",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z28",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "FrostWyrmMissile.mdl",
+      "from": "caster",
+      "distance": 19.96875,
+      "speed": 9.0,
+      "heightOffset": 1.5625,
+      "scale": 0.6
+    }
+  ],
+  "sources": {
+    "timer": "jass:z28 V5a .1 → xlln, DPq=24",
+    "geometry": "jass:xlln z2D(x,y,facing+GetRandomReal(-15,15)); z2D Do7=R2I(wTvs 1280/xLit 18)=71, dY9le r100 Do6",
+    "damage": "jass:dY9le VrK WV FE",
+    "control": "jass:dY9le zzT 100/4",
+    "vfx": "jass:z2D DoS=FrostWyrmMissile.mdl scale .6 Z+100"
+  }
+}

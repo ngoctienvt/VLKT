@@ -248,7 +248,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "line": {
@@ -470,7 +471,8 @@
         "volume": 1
       },
       "tags": [
-        "con"
+        "con",
+        "cbq_tuy_diep"
       ]
     }
   },
@@ -965,7 +967,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": null
@@ -1084,6 +1087,7 @@
               "controlRatePct": 30
             }
           ],
+          "armorCompensationFactor": 0.5,
           "scaleOnBaseAttack": true
         }
       ],
@@ -1126,7 +1130,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": {
@@ -1246,7 +1251,8 @@
         "volume": 1
       },
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ]
     },
     "attack": null
@@ -1435,7 +1441,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": {
@@ -2122,7 +2129,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "line": {
@@ -2231,7 +2239,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": null,
@@ -2446,7 +2455,8 @@
         "volume": 1
       },
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ]
     },
     "attack": {
@@ -2508,7 +2518,8 @@
         "volume": 1
       },
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ]
     }
   },
@@ -2606,7 +2617,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "line": null,
@@ -2787,6 +2799,23 @@
               }
             }
           ],
+          "hitBuffs": [
+            {
+              "id": "vdk_bon_loi_noi_phong",
+              "name": "Bôn Lôi: tăng sát thương nội công nhận vào",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "vdk_bon_loi_noi_phong",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
+                }
+              ]
+            }
+          ],
           "scaleOnBaseAttack": true,
           "delay": 0.125
         }
@@ -2827,7 +2856,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": null
@@ -4079,7 +4109,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": {
@@ -7655,6 +7686,7 @@
           "waveInterval": 0.21875,
           "travelSpeed": 20,
           "procs": [],
+          "hitMult": 2,
           "scaleOnBaseAttack": true,
           "ignoreRage": true
         },
@@ -8182,7 +8214,8 @@
         "volume": 1
       },
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ]
     },
     "line": {
@@ -8272,7 +8305,8 @@
         "volume": 1
       },
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ]
     },
     "point": {
@@ -8317,6 +8351,23 @@
               }
             }
           ],
+          "hitBuffs": [
+            {
+              "id": "vdk_bon_loi_noi_phong",
+              "name": "Bôn Lôi: tăng sát thương nội công nhận vào",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "vdk_bon_loi_noi_phong",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
+                }
+              ]
+            }
+          ],
           "scaleOnBaseAttack": true,
           "delay": 0.125
         }
@@ -8357,7 +8408,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": null
@@ -9247,7 +9299,8 @@
         "volume": 1
       },
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ]
     },
     "attack": {
@@ -9429,7 +9482,8 @@
         "volume": 1
       },
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ]
     },
     "attack": {
@@ -10498,7 +10552,8 @@
         "volume": 1
       },
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ]
     },
     "attack": {
@@ -10560,7 +10615,8 @@
         "volume": 1
       },
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ]
     }
   },
@@ -11719,7 +11775,91 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n07O_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zHO → sB18: 15 lần cách 0.3s, điểm ngẫu nhiên ±500wc3 quanh boss; zHB → jaaj1: sau 1s nổ r200 Tê liệt 100%/3s + FE nội; zHm → qEbx: 2 nhịp FE ngoại mỗi 1s",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "followCaster": true,
+          "scatterSquareHalf": 7.8125,
+          "scatterImpactDelay": 1,
+          "hitBuffs": [
+            {
+              "id": "root_boss_zHO",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "control": "Root",
+              "controlRatePct": 100,
+              "duration": 3
+            }
+          ],
+          "onHit": [
+            {
+              "kind": "Damage",
+              "shape": "Single",
+              "damageKind": "Physical",
+              "delay": 1,
+              "waves": 2,
+              "waveInterval": 1,
+              "scaleOnBaseAttack": true,
+              "statScale": 0.816
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "EFF_frosteffect1.mdl",
+            "effectIndex": 0,
+            "hold": 1,
+            "heightOffset": 0.78125
+          },
+          {
+            "kind": "hit",
+            "model": "EFF_frosteffect2.mdl",
+            "anchor": "origin"
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zHO V5a .3 → sB18, D0c=15, dừng nếu boss chết",
+        "geometry": "jass:sB18 GetRandomReal(x±500,y±500) quanh boss",
+        "impact": "jass:zHB V5a 1 → jaaj1 một lần, r200",
+        "damage": "jass:jaaj1 VrK WV FE; zHm/qEbx 2× VrK fW FE mỗi 1s",
+        "control": "jass:jaaj1 zz5 100/3",
+        "fn": "jass:zHO (zHO → sB18: 15 lần cách 0.3s, điểm ngẫu nhiên ±500wc3 quanh boss; zHB → jaaj1: sau 1s nổ r200 Tê liệt 100%/3s + FE nội; zHm → qEbx: 2 nhịp FE ngoại mỗi 1s)",
+        "feCoef": "jass:z0X n07O: FE = BaseDamage*OV*nI0o8*16 → zHO(lA,FE)"
+      }
+    },
     "line": {
       "id": "boss_n07O_line",
       "name": "Wk3J Boss_Line 8s",
@@ -12171,7 +12311,8 @@
         "volume": 1
       },
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ]
     },
     "point": {
@@ -12386,7 +12527,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": {
@@ -12649,7 +12791,92 @@
         "feCoef": "jass:z0K n07R: fw*OV*nI0o8*16 -> zgc"
       }
     },
-    "point": null,
+    "point": {
+      "id": "boss_n07R_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zgd → oyfk7: sau 1s nổ r400 tại điểm đích: FE ngoại, Làm chậm 100%/4s, nội lực = 0; zgE → zwv7b: 4 nhịp FE nội mỗi 1s",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 6.25,
+          "waves": 1,
+          "delay": 1,
+          "targetManaLossPct": 1,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zgd",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zgd",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zgd",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ],
+          "onHit": [
+            {
+              "kind": "Damage",
+              "shape": "Single",
+              "damageKind": "Internal",
+              "delay": 1,
+              "waves": 4,
+              "waveInterval": 1,
+              "scaleOnBaseAttack": true,
+              "statScale": 0.816
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "EFF_frostword.mdl",
+            "effectIndex": 0
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zgd V5a 1 → oyfk7, Yr=1",
+        "damage": "jass:oyfk7 VrK fW FE; zgE V5a 1 ×4 VrK WV FE",
+        "control": "jass:oyfk7 zzT 100/4, SetUnitState MANA 0",
+        "vfx": "jass:oyfk7 Yv=EFF_frostword.mdl",
+        "fn": "jass:zgd (zgd → oyfk7: sau 1s nổ r400 tại điểm đích: FE ngoại, Làm chậm 100%/4s, nội lực = 0; zgE → zwv7b: 4 nhịp FE nội mỗi 1s)",
+        "feCoef": "jass:z0C n07R: FE = BaseDamage*OV*nI0o8*16 → zgd(lA,FE,c7,cZ)"
+      }
+    },
     "attack": {
       "id": "boss_n07R_attack",
       "name": "OikO CREEP_ATTACK_SKILL",
@@ -13138,7 +13365,571 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n07Y_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zll → zli ×12 (facing + 0..330 mỗi 30°) → xT1k: mỗi 0.3s tiến 100wc3, 15 nhịp (1500/100), r200, FE ngoại, Làm chậm 100%/4s",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 0,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 30,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 60,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 90,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 120,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 150,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 180,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 210,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 240,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 270,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 300,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "waves": 15,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "waveAngleDeg": 330,
+          "waveAdvance": 1.5625,
+          "missileStartOffset": 0,
+          "radius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zll",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zll",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 0,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 1,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 2,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 3,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 4,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 5,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 6,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 7,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 8,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 9,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 10,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          },
+          {
+            "kind": "advance",
+            "model": "EFF_sand3.mdl",
+            "effectIndex": 11,
+            "repeat": 15,
+            "every": 0.3,
+            "at": 0.3
+          }
+        ]
+      },
+      "sources": {
+        "geometry": "jass:zll cS=GetUnitFacing, zli(cS+30k) k=0..11; zli R2I(qk8w 1500/bpvap 100)=15",
+        "timer": "jass:zli V5a .3 → xT1k",
+        "damage": "jass:xT1k r200 VrK fW FE",
+        "control": "jass:xT1k zzT 100/4",
+        "vfx": "jass:xT1k j2=EFF_sand3.mdl mỗi nhịp",
+        "fn": "jass:zll (zll → zli ×12 (facing + 0..330 mỗi 30°) → xT1k: mỗi 0.3s tiến 100wc3, 15 nhịp (1500/100), r200, FE ngoại, Làm chậm 100%/4s)",
+        "feCoef": "jass:z0X n07Y: FE = BaseDamage*OV*nI0o8*16 → zll(lA,FE)"
+      }
+    },
     "line": {
       "id": "boss_n07Y_line",
       "name": "Wk3J Boss_Line 8s",
@@ -14046,6 +14837,7 @@
             }
           ],
           "delay": 0.03125,
+          "armorCompensationFactor": 0.15,
           "scaleOnBaseAttack": true,
           "ignoreRage": true
         }
@@ -15340,7 +16132,80 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n089_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zge → hTqn: 15 nhịp cách 0.2s; 14 nhịp đầu boss dịch tới điểm ngẫu nhiên ±400wc3 quanh chỗ đứng lúc thi triển, nổ r200 Tê liệt 100%/2s + FE ngoại; nhịp cuối về chỗ cũ",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "waves": 14,
+          "delay": 0.2,
+          "waveInterval": 0.2,
+          "scatterSquareHalf": 6.25,
+          "casterTeleportsToCenter": true,
+          "casterReturnAfterSeconds": 0.2,
+          "waveAnim": "attack",
+          "waveAnimSpeed": 3,
+          "hitBuffs": [
+            {
+              "id": "root_boss_zge",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "control": "Root",
+              "controlRatePct": 100,
+              "duration": 2
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "CBQ_luchopquyenphap.mdl",
+            "effectIndex": 0
+          },
+          {
+            "kind": "hit",
+            "model": "CBQ_luchopquyenphap.mdl",
+            "anchor": "origin"
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zge V5a .2 → hTqn, Dq9=15, đánh khi Dq9>1 (14 nhịp)",
+        "geometry": "jass:hTqn GetRandomReal(DqC±400, DqA±400) quanh vị trí lúc thi triển; SetUnitX/Y boss tới đó; r200",
+        "damage": "jass:hTqn VrK fW FE",
+        "control": "jass:hTqn zz5 100/2",
+        "end": "jass:hTqn Dq9<=0: SetUnitX/Y(DqC,DqA), timescale 1",
+        "anim": "jass:zge SetUnitTimeScale 3, hTqn SetUnitAnimation attack",
+        "fn": "jass:zge (zge → hTqn: 15 nhịp cách 0.2s; 14 nhịp đầu boss dịch tới điểm ngẫu nhiên ±400wc3 quanh chỗ đứng lúc thi triển, nổ r200 Tê liệt 100%/2s + FE ngoại; nhịp cuối về chỗ cũ)",
+        "feCoef": "jass:z0X n089: FE = BaseDamage*OV*nI0o8*16 → zge(lA,FE)"
+      }
+    },
     "line": null,
     "point": {
       "id": "boss_n089_point",
@@ -16573,9 +17438,156 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n08F_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zHU → thy1: 10 lần cách 0.5s, mỗi lần một điểm ngẫu nhiên ±800wc3 quanh boss; zH3 → ujwxc: 6 nhịp mỗi 1s r300, Tê liệt 100%/1s + FE nội Quang",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 4.6875,
+          "quang": true,
+          "waves": 10,
+          "delay": 0.5,
+          "waveInterval": 0.5,
+          "followCaster": true,
+          "scatterSquareHalf": 12.5,
+          "scatterImpactDelay": 1,
+          "repeatTicks": 5,
+          "repeatInterval": 1,
+          "hitBuffs": [
+            {
+              "id": "root_boss_zHU",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "control": "Root",
+              "controlRatePct": 100,
+              "duration": 1
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "TLTT_batdongminhvuong.mdl",
+            "effectIndex": 0,
+            "hold": 6
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zHU V5a .5 → thy1, DNm=10",
+        "geometry": "jass:thy1 GetRandomReal(x±800,y±800) quanh boss hiện tại",
+        "zone": "jass:zH3 V5a 1 → ujwxc, DNK=6, r300",
+        "damage": "jass:ujwxc VrK WV FE T7 (Quang)",
+        "control": "jass:ujwxc zz5 100/1",
+        "vfx": "jass:zH3 DNq=TLTT_batdongminhvuong.mdl yaw 270 tới hết vùng",
+        "fn": "jass:zHU (zHU → thy1: 10 lần cách 0.5s, mỗi lần một điểm ngẫu nhiên ±800wc3 quanh boss; zH3 → ujwxc: 6 nhịp mỗi 1s r300, Tê liệt 100%/1s + FE nội Quang)",
+        "feCoef": "jass:z0X n08F: FE = BaseDamage*OV*nI0o8*16 → zHU(lA,FE)"
+      }
+    },
     "line": null,
-    "point": null,
+    "point": {
+      "id": "boss_n08F_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zHk → vHzbr: vùng cố định tại điểm đích, 10 nhịp cách 0.5s, r400, Làm chậm 100%/2s rồi FE nội; dừng khi boss chết",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 6.25,
+          "waves": 10,
+          "delay": 0.5,
+          "waveInterval": 0.5,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zHk",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 2,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zHk",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zHk",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "point",
+            "model": "EFF_niemkinh.mdl",
+            "anchor": "target",
+            "at": 0,
+            "hold": 5
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zHk V5a .5 → vHzbr, Yh=10",
+        "area": "jass:vHzbr GroupEnumUnitsInRange(YT,Y5,400)",
+        "damage": "jass:vHzbr VrK WV FE z8c",
+        "control": "jass:vHzbr zzT 100/2",
+        "end": "jass:vHzbr Yh<=0 or VjQ(boss)",
+        "vfx": "jass:zHk Yj=EFF_niemkinh.mdl tại điểm đích tới hết",
+        "fn": "jass:zHk (zHk → vHzbr: vùng cố định tại điểm đích, 10 nhịp cách 0.5s, r400, Làm chậm 100%/2s rồi FE nội; dừng khi boss chết)",
+        "feCoef": "jass:z0C n08F: FE = BaseDamage*OV*nI0o8*16 → zHk(lA,FE,c7,cZ)"
+      }
+    },
     "attack": {
       "id": "boss_n08F_attack",
       "name": "OikO CREEP_ATTACK_SKILL",
@@ -17076,6 +18088,154 @@
     }
   },
   {
+    "unitId": "n0AT",
+    "name": "Xuân Thập Tam Nương",
+    "reactDelay": 0.5,
+    "lineAfterPointSeconds": 2,
+    "lineAfterPointMaxRange": 15.625,
+    "sources": {},
+    "instant": {
+      "id": "boss_n0AT_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zlZ → mFroc: 20 đạn cách 0.1s từ boss (bỏ nếu boss chết), góc tuyệt đối 30×n (600..30° giảm 30°); zlY → jnxq: 20wc3/flaj, 40 nhịp, r100, mỗi mục tiêu một lần: FE nội hệ Hỏa, Làm chậm 100%/2s",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "Line",
+          "element": "Hoa",
+          "waves": 20,
+          "delay": 0.1,
+          "waveInterval": 0.1,
+          "branchAnglesDeg": [
+            0
+          ],
+          "volleyRotationsDeg": [
+            600,
+            570,
+            540,
+            510,
+            480,
+            450,
+            420,
+            390,
+            360,
+            330,
+            300,
+            270,
+            240,
+            210,
+            180,
+            150,
+            120,
+            90,
+            60,
+            30
+          ],
+          "liveFacingVolley": true,
+          "liveFacingAbsolute": true,
+          "length": 12.5,
+          "travelSpeed": 10,
+          "lineWidth": 3.125,
+          "sampleMissileDisc": true,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zlZ",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 2,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zlZ",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zlZ",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "launch",
+            "model": "Phoenix_Missile_mini.mdl",
+            "from": "caster",
+            "angles": [
+              600,
+              570,
+              540,
+              510,
+              480,
+              450,
+              420,
+              390,
+              360,
+              330,
+              300,
+              270,
+              240,
+              210,
+              180,
+              150,
+              120,
+              90,
+              60,
+              30
+            ],
+            "anglesRelative": false,
+            "distance": 12.5,
+            "speed": 10,
+            "heightOffset": 0.78125,
+            "scale": 1
+          },
+          {
+            "kind": "hit",
+            "model": "Phoenix_Missile_mini.mdl",
+            "anchor": "chest"
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zlZ V5a .1 → mFroc, Dft=20, góc Dft*30",
+        "geometry": "jass:jnxq 20wc3/flaj, Dfs=40, r100 DWD",
+        "damage": "jass:jnxq VrK WV FE f4 (Hỏa)",
+        "control": "jass:jnxq zzT 100/2",
+        "fn": "jass:zlZ (zlZ → mFroc: 20 đạn cách 0.1s từ boss (bỏ nếu boss chết), góc tuyệt đối 30×n (600..30° giảm 30°); zlY → jnxq: 20wc3/flaj, 40 nhịp, r100, mỗi mục tiêu một lần: FE nội hệ Hỏa, Làm chậm 100%/2s)",
+        "feCoef": "jass:z0X n0AT: FE = BaseDamage*OV*nI0o8*16 → zlZ(lA,FE)"
+      }
+    },
+    "line": null,
+    "point": null,
+    "attack": null
+  },
+  {
     "unitId": "n0AY",
     "name": "Viên Vân Phi",
     "reactDelay": 0.5,
@@ -17169,7 +18329,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "line": {
@@ -17302,7 +18463,8 @@
         "volume": 1
       },
       "tags": [
-        "con"
+        "con",
+        "cbq_tuy_diep"
       ]
     }
   },
@@ -17420,7 +18582,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": {
@@ -17638,7 +18801,95 @@
         "feCoef": "jass:z0X n0B3: fw*OV*nI0o8*16 -> ziJ"
       }
     },
-    "line": null,
+    "line": {
+      "id": "boss_n0B3_line",
+      "name": "Wk3J Boss_Line 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 31.25,
+      "description": "ziY → zik ×7 (cS, ±15, ±30, ±45) → bq6xl: 25wc3/flaj tối đa 40 nhịp, chạm r80 thì dừng; zit nổ r200 tại điểm dừng: FE nội, Làm chậm 100%/2s",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "Line",
+          "waves": 1,
+          "branchAnglesDeg": [
+            0,
+            15,
+            -15,
+            30,
+            -30,
+            45,
+            -45
+          ],
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "length": 15.625,
+          "travelSpeed": 12.5,
+          "lineWidth": 2.5,
+          "burstRadius": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_ziY",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 2,
+              "modifiers": [
+                {
+                  "source": "slow_boss_ziY",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_ziY",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastLine.mdl",
+            "anchor": "caster",
+            "face": true,
+            "at": 0
+          },
+          {
+            "kind": "launch",
+            "model": "EFF_hellfire.mdl",
+            "from": "caster",
+            "distance": 15.625,
+            "speed": 12.5,
+            "heightOffset": 0.78125,
+            "scale": 1
+          }
+        ]
+      },
+      "sources": {
+        "geometry": "jass:ziY zik(c7,cZ,cS+{0,15,-15,30,-30,45,-45}); bq6xl 25wc3/flaj, DOd=40, r80 chạm → dừng",
+        "impact": "jass:zit r200 VrK WV FE, zzT 100/2",
+        "vfx": "jass:zik DOE=EFF_hellfire.mdl Z+50",
+        "fn": "jass:ziY (ziY → zik ×7 (cS, ±15, ±30, ±45) → bq6xl: 25wc3/flaj tối đa 40 nhịp, chạm r80 thì dừng; zit nổ r200 tại điểm dừng: FE nội, Làm chậm 100%/2s)",
+        "feCoef": "jass:z0K n0B3: FE = BaseDamage*OV*nI0o8*16 → ziY(lA,FE,cS)"
+      }
+    },
     "point": {
       "id": "boss_n0B3_point",
       "name": "Ofcs Boss_Point 8s",
@@ -19468,6 +20719,7 @@
             }
           ],
           "delay": 0.03125,
+          "armorCompensationFactor": 0.15,
           "scaleOnBaseAttack": true,
           "ignoreRage": true
         }
@@ -19994,6 +21246,16 @@
           "skillTag": "loi",
           "procs": [],
           "quang": true,
+          "hitBuffs": [
+            {
+              "id": "root_con_lon_thien_loi",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Root",
+              "controlRatePct": 0
+            }
+          ],
           "scaleOnBaseAttack": true,
           "ignoreRage": true,
           "delay": 0.2
@@ -21089,7 +22351,86 @@
         "feCoef": "jass:z0K n0BO: fw*OV*nI0o8*16 -> zHe"
       }
     },
-    "point": null,
+    "point": {
+      "id": "boss_n0BO_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zHs → rXqs: vùng cố định tại điểm đích, 8 nhịp cách 1s, r200: Làm chậm 100%/1s, sinh lực ×0.85 rồi FE nội",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "waves": 8,
+          "delay": 1,
+          "waveInterval": 1,
+          "targetHpLossPct": 0.15,
+          "applyHpLossBeforeRoll": true,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zHs",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 1,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zHs",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zHs",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "point",
+            "model": "EFF_huyetlien1.mdl",
+            "anchor": "target",
+            "at": 0,
+            "hold": 8,
+            "heightOffset": 0.78125
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zHs V5a 1 → rXqs, y9=8",
+        "area": "jass:rXqs r200",
+        "damage": "jass:rXqs SetUnitState LIFE ×.85 rồi VrK WV FE",
+        "control": "jass:rXqs zzT 100/1",
+        "vfx": "jass:zHs y0=EFF_huyetlien1.mdl Z+50",
+        "fn": "jass:zHs (zHs → rXqs: vùng cố định tại điểm đích, 8 nhịp cách 1s, r200: Làm chậm 100%/1s, sinh lực ×0.85 rồi FE nội)",
+        "feCoef": "jass:z0C n0BO: FE = BaseDamage*OV*nI0o8*16 → zHs(lA,FE,c7,cZ)"
+      }
+    },
     "attack": null
   },
   {
@@ -21644,7 +22985,114 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n0BR_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zlm → gvlo5: 33 nhịp cách 0.15s, mỗi nhịp 2 kiếm facing ±8° ngẫu nhiên từ boss; zld → vZr1e: 20wc3/flaj, 75 nhịp (1500wc3), r150, mỗi mục tiêu một lần: Thọ thương 100%/2s, FE ngoại, đẩy 150wc3/0.5s theo hướng bay",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "Line",
+          "waves": 33,
+          "delay": 0.15,
+          "waveInterval": 0.15,
+          "branchAnglesDeg": [
+            0
+          ],
+          "launchFacingJitterDeg": 8,
+          "length": 23.4375,
+          "lineWidth": 4.6875,
+          "travelSpeed": 10,
+          "sampleMissileDisc": true,
+          "knockbackDistance": 2.34375,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "hitBuffs": [
+            {
+              "id": "wounded_boss_zlm",
+              "name": "Thọ thương",
+              "isDebuff": true,
+              "control": "Wounded",
+              "controlRatePct": 100,
+              "duration": 2
+            }
+          ]
+        },
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "Line",
+          "waves": 33,
+          "delay": 0.15,
+          "waveInterval": 0.15,
+          "branchAnglesDeg": [
+            0
+          ],
+          "launchFacingJitterDeg": 8,
+          "length": 23.4375,
+          "lineWidth": 4.6875,
+          "travelSpeed": 10,
+          "sampleMissileDisc": true,
+          "knockbackDistance": 2.34375,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "hitBuffs": [
+            {
+              "id": "wounded_boss_zlm",
+              "name": "Thọ thương",
+              "isDebuff": true,
+              "control": "Wounded",
+              "controlRatePct": 100,
+              "duration": 2
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "launch",
+            "model": "NMK_ngocnukiem.mdl",
+            "from": "caster",
+            "distance": 23.4375,
+            "speed": 10,
+            "heightOffset": 1.5625,
+            "scale": 1.5
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zlm V5a .15 → gvlo5, DWs=33, dừng nếu boss chết",
+        "geometry": "jass:gvlo5 2× zld(facing+GetRandomReal(-8,8)); zld R2I(bG85g 1500/nkvue 20)=75, vZr1e r150 Duc",
+        "damage": "jass:vZr1e VrK fW FE",
+        "control": "jass:vZr1e zzh 100/2, zzy 150/.5 theo Du8",
+        "vfx": "jass:zld Dug=NMK_ngocnukiem.mdl scale 1.5 Z+100",
+        "fn": "jass:zlm (zlm → gvlo5: 33 nhịp cách 0.15s, mỗi nhịp 2 kiếm facing ±8° ngẫu nhiên từ boss; zld → vZr1e: 20wc3/flaj, 75 nhịp (1500wc3), r150, mỗi mục tiêu một lần: Thọ thương 100%/2s, FE ngoại, đẩy 150wc3/0.5s theo hướng bay)",
+        "feCoef": "jass:z0X n0BR: FE = BaseDamage*OV*nI0o8*16 → zlm(lA,FE)"
+      }
+    },
     "line": {
       "id": "boss_n0BR_line",
       "name": "Wk3J Boss_Line 8s",
@@ -21744,7 +23192,78 @@
         "feCoef": "jass:z0K n0BR: fw*OV*nI0o8*16 -> zHe"
       }
     },
-    "point": null,
+    "point": {
+      "id": "boss_n0BR_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zlB → iHyub: 10 nhịp cách 0.3s; 9 nhịp đầu boss dịch tới tâm, nổ r200 Tê liệt 100%/2s + FE ngoại, rồi tâm mới = anh hùng trong r800 quanh tâm",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "waves": 9,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "casterTeleportsToCenter": true,
+          "chaseHeroRadius": 12.5,
+          "waveAnim": "attack",
+          "waveAnimSpeed": 3,
+          "hitBuffs": [
+            {
+              "id": "root_boss_zlB",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "control": "Root",
+              "controlRatePct": 100,
+              "duration": 2
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "VDB_thieuduongtarget.mdl",
+            "effectIndex": 0
+          },
+          {
+            "kind": "hit",
+            "model": "VDB_thieuduongtarget.mdl",
+            "anchor": "origin"
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zlB V5a .3 → iHyub, đếm 10, đánh khi >1 (9 nhịp)",
+        "geometry": "jass:iHyub SetUnitX/Y boss tới tâm; r200; GroupEnumUnitsInRange 800 IsUnitType HERO → tâm mới (map gốc lấy anh hùng cuối nhóm, port lấy anh hùng gần nhất)",
+        "damage": "jass:iHyub VrK fW FE",
+        "control": "jass:iHyub zz5 100/2",
+        "anim": "jass:zlB SetUnitTimeScale 3, SetUnitAnimation attack",
+        "fn": "jass:zlB (zlB → iHyub: 10 nhịp cách 0.3s; 9 nhịp đầu boss dịch tới tâm, nổ r200 Tê liệt 100%/2s + FE ngoại, rồi tâm mới = anh hùng trong r800 quanh tâm)",
+        "feCoef": "jass:z0C n0BR: FE = BaseDamage*OV*nI0o8*16 → zlB(lA,FE,BL)"
+      }
+    },
     "attack": {
       "id": "boss_n0BR_attack",
       "name": "OikO CREEP_ATTACK_SKILL",
@@ -21779,6 +23298,7 @@
             }
           ],
           "delay": 0.03125,
+          "armorCompensationFactor": 0.15,
           "scaleOnBaseAttack": true,
           "ignoreRage": true
         }
@@ -22075,7 +23595,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "line": null,
@@ -22196,7 +23717,8 @@
         "volume": 1
       },
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ]
     },
     "attack": {
@@ -22583,7 +24105,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": null,
@@ -23316,7 +24839,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": null
@@ -23328,7 +24852,80 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n0C4_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zgf → wZs18: 15 nhịp cách 0.1s (bỏ nếu boss chết), 1 đạn facing ±15° ngẫu nhiên; zgN → wk2x: 30wc3/flaj, 20 nhịp, r150, mỗi mục tiêu một lần: FE ngoại, Tê liệt 100%/1s",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "Line",
+          "waves": 15,
+          "delay": 0.1,
+          "waveInterval": 0.1,
+          "branchAnglesDeg": [
+            0
+          ],
+          "launchFacingJitterDeg": 15,
+          "length": 9.375,
+          "lineWidth": 4.6875,
+          "travelSpeed": 15,
+          "sampleMissileDisc": true,
+          "hitBuffs": [
+            {
+              "id": "root_boss_zgf",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "control": "Root",
+              "controlRatePct": 100,
+              "duration": 1
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "launch",
+            "model": "NDTH_attack_thuongthan.mdl",
+            "from": "caster",
+            "distance": 9.375,
+            "speed": 15,
+            "heightOffset": 0.78125,
+            "scale": 1
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zgf V5a .1 → wZs18, DuY=15",
+        "geometry": "jass:wZs18 zgN(x,y,GetRandomReal(-15,15)+facing); wk2x 30wc3/flaj, Dod=20, r150 DoB",
+        "damage": "jass:wk2x VrK fW FE",
+        "control": "jass:wk2x zz5 100/1",
+        "vfx": "jass:zgN DoE=NDTH_attack_thuongthan.mdl yaw-90 Z+50",
+        "fn": "jass:zgf (zgf → wZs18: 15 nhịp cách 0.1s (bỏ nếu boss chết), 1 đạn facing ±15° ngẫu nhiên; zgN → wk2x: 30wc3/flaj, 20 nhịp, r150, mỗi mục tiêu một lần: FE ngoại, Tê liệt 100%/1s)",
+        "feCoef": "jass:z0X n0C4: FE = BaseDamage*OV*nI0o8*16 → zgf(lA,FE)"
+      }
+    },
     "line": {
       "id": "boss_n0C4_line",
       "name": "Wk3J Boss_Line 8s",
@@ -23783,7 +25380,115 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n0C6_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zgX → cuei: 12 lần cách 0.5s, điểm ngẫu nhiên ±500wc3 quanh boss; zg1 → rMdl: 6 nhịp mỗi 1s r250: FE nội, Tê liệt 100%/2.5s, Làm chậm 100%/4s, trúng độc FE/4 ×4 mỗi 1s",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 3.90625,
+          "waves": 12,
+          "delay": 0.5,
+          "waveInterval": 0.5,
+          "followCaster": true,
+          "scatterSquareHalf": 7.8125,
+          "scatterImpactDelay": 1,
+          "repeatTicks": 5,
+          "repeatInterval": 1,
+          "hitBuffs": [
+            {
+              "id": "root_boss_zgX",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "control": "Root",
+              "controlRatePct": 100,
+              "duration": 2.5
+            },
+            {
+              "id": "slow_boss_zgX",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zgX",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zgX",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ],
+          "onHit": [
+            {
+              "kind": "Damage",
+              "shape": "Single",
+              "damageKind": "Poison",
+              "ignoreDodge": true,
+              "cleansablePoison": true,
+              "delay": 1,
+              "waves": 4,
+              "waveInterval": 1,
+              "scaleOnBaseAttack": true,
+              "statScale": 0.204
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "NDTH_buffthilietmacong.mdl",
+            "effectIndex": 0,
+            "hold": 6,
+            "scale": 1.5
+          },
+          {
+            "kind": "hit",
+            "model": "HydraliskImpact.mdl",
+            "anchor": "chest"
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zgX V5a .5 → cuei, DaS=12",
+        "geometry": "jass:cuei GetRandomReal(x±500,y±500) quanh boss",
+        "zone": "jass:zg1 V5a 1 → rMdl, Da2=6, r250",
+        "damage": "jass:rMdl VrK WV FE; zgo(FE/4, 4) → vyay VrK WV ur mỗi 1s, ấn TrungDoc",
+        "control": "jass:rMdl zz5 100/2.5, zzT 100/4",
+        "fn": "jass:zgX (zgX → cuei: 12 lần cách 0.5s, điểm ngẫu nhiên ±500wc3 quanh boss; zg1 → rMdl: 6 nhịp mỗi 1s r250: FE nội, Tê liệt 100%/2.5s, Làm chậm 100%/4s, trúng độc FE/4 ×4 mỗi 1s)",
+        "feCoef": "jass:z0X n0C6: FE = BaseDamage*OV*nI0o8*16 → zgX(lA,FE)"
+      }
+    },
     "line": {
       "id": "boss_n0C6_line",
       "name": "Wk3J Boss_Line 8s",
@@ -24001,7 +25706,8 @@
         "volume": 1
       },
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ]
     }
   },
@@ -24616,6 +26322,7 @@
           "waveInterval": 0.21875,
           "travelSpeed": 20,
           "procs": [],
+          "hitMult": 2,
           "scaleOnBaseAttack": true,
           "ignoreRage": true
         },
@@ -24802,7 +26509,8 @@
         "volume": 1
       },
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ]
     },
     "line": null,
@@ -25018,7 +26726,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": {
@@ -25469,7 +27178,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "line": {
@@ -25578,7 +27288,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": {
@@ -25622,6 +27333,7 @@
               "controlRatePct": 30
             }
           ],
+          "armorCompensationFactor": 0.5,
           "scaleOnBaseAttack": true
         }
       ],
@@ -25664,7 +27376,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "attack": {
@@ -25873,7 +27586,8 @@
         "volume": 1
       },
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ]
     }
   },
@@ -25913,6 +27627,16 @@
           "skillTag": "loi",
           "procs": [],
           "quang": true,
+          "hitBuffs": [
+            {
+              "id": "root_con_lon_thien_loi",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Root",
+              "controlRatePct": 0
+            }
+          ],
           "scaleOnBaseAttack": true,
           "ignoreRage": true,
           "delay": 0.2
@@ -27298,7 +29022,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "line": {
@@ -27407,7 +29132,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": {
@@ -27527,7 +29253,8 @@
         "volume": 1
       },
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ]
     },
     "attack": {
@@ -27656,6 +29383,7 @@
             }
           ],
           "delay": 0.03125,
+          "armorCompensationFactor": 0.15,
           "scaleOnBaseAttack": true,
           "ignoreRage": true
         }
@@ -28429,6 +30157,23 @@
               }
             }
           ],
+          "hitBuffs": [
+            {
+              "id": "vdk_bon_loi_noi_phong",
+              "name": "Bôn Lôi: tăng sát thương nội công nhận vào",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "vdk_bon_loi_noi_phong",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
+                }
+              ]
+            }
+          ],
           "scaleOnBaseAttack": true,
           "delay": 0.125
         }
@@ -28469,7 +30214,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": null
@@ -29441,7 +31187,8 @@
         "volume": 1
       },
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ]
     }
   },
@@ -29954,6 +31701,9 @@
             }
           ],
           "firstTargetDamageMult": 1.5,
+          "elementFromLinhDieu": true,
+          "linhDieuBonusElement": "Tho",
+          "linhDieuBonusMult": 1.3,
           "scaleOnBaseAttack": true,
           "sampleMissileDisc": true
         }
@@ -30039,6 +31789,9 @@
             }
           ],
           "firstTargetDamageMult": 1.5,
+          "elementFromLinhDieu": true,
+          "linhDieuBonusElement": "Tho",
+          "linhDieuBonusMult": 1.3,
           "scaleOnBaseAttack": true,
           "sampleMissileDisc": true
         }
@@ -30143,7 +31896,114 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n0DY_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "znM → rH0kc: ảo ảnh e00J 1.6s, nhịp đầu (0.4s) gọi zlm; zlm → gvlo5: 33 nhịp cách 0.15s, mỗi nhịp 2 kiếm facing ±8° ngẫu nhiên từ boss; zld → vZr1e: 20wc3/flaj, 75 nhịp (1500wc3), r150, mỗi mục tiêu một lần: Thọ thương 100%/2s, FE ngoại, đẩy 150wc3/0.5s theo hướng bay",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 1.02,
+          "shape": "Line",
+          "waves": 33,
+          "delay": 0.55,
+          "waveInterval": 0.15,
+          "branchAnglesDeg": [
+            0
+          ],
+          "launchFacingJitterDeg": 8,
+          "length": 23.4375,
+          "lineWidth": 4.6875,
+          "travelSpeed": 10,
+          "sampleMissileDisc": true,
+          "knockbackDistance": 2.34375,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "hitBuffs": [
+            {
+              "id": "wounded_boss_znM",
+              "name": "Thọ thương",
+              "isDebuff": true,
+              "control": "Wounded",
+              "controlRatePct": 100,
+              "duration": 2
+            }
+          ]
+        },
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 1.02,
+          "shape": "Line",
+          "waves": 33,
+          "delay": 0.55,
+          "waveInterval": 0.15,
+          "branchAnglesDeg": [
+            0
+          ],
+          "launchFacingJitterDeg": 8,
+          "length": 23.4375,
+          "lineWidth": 4.6875,
+          "travelSpeed": 10,
+          "sampleMissileDisc": true,
+          "knockbackDistance": 2.34375,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "hitBuffs": [
+            {
+              "id": "wounded_boss_znM",
+              "name": "Thọ thương",
+              "isDebuff": true,
+              "control": "Wounded",
+              "controlRatePct": 100,
+              "duration": 2
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "launch",
+            "model": "NMK_ngocnukiem.mdl",
+            "from": "caster",
+            "distance": 23.4375,
+            "speed": 10,
+            "heightOffset": 1.5625,
+            "scale": 1.5
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zlm V5a .15 → gvlo5, DWs=33, dừng nếu boss chết",
+        "geometry": "jass:gvlo5 2× zld(facing+GetRandomReal(-8,8)); zld R2I(bG85g 1500/nkvue 20)=75, vZr1e r150 Duc",
+        "damage": "jass:vZr1e VrK fW FE",
+        "control": "jass:vZr1e zzh 100/2, zzy 150/.5 theo Du8",
+        "vfx": "jass:zld Dug=NMK_ngocnukiem.mdl scale 1.5 Z+100",
+        "fn": "jass:znM (znM → rH0kc: ảo ảnh e00J 1.6s, nhịp đầu (0.4s) gọi zlm; zlm → gvlo5: 33 nhịp cách 0.15s, mỗi nhịp 2 kiếm facing ±8° ngẫu nhiên từ boss; zld → vZr1e: 20wc3/flaj, 75 nhịp (1500wc3), r150, mỗi mục tiêu một lần: Thọ thương 100%/2s, FE ngoại, đẩy 150wc3/0.5s theo hướng bay)",
+        "feCoef": "jass:z0X n0DY: FE = BaseDamage*OV*nI0o8*20 → znM(lA,FE)"
+      }
+    },
     "line": null,
     "point": null,
     "attack": {
@@ -30945,7 +32805,8 @@
         "volume": 1
       },
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ]
     },
     "attack": {
@@ -31793,7 +33654,78 @@
       }
     },
     "line": null,
-    "point": null,
+    "point": {
+      "id": "boss_n0E4_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zlF → odnqb: 7 nhịp cách 0.3s; 6 nhịp đầu boss dịch tới tâm, nổ r200 Tê liệt 100%/2s + FE ngoại, rồi tâm mới = anh hùng trong r800 quanh tâm",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 1.02,
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "waves": 6,
+          "delay": 0.3,
+          "waveInterval": 0.3,
+          "casterTeleportsToCenter": true,
+          "chaseHeroRadius": 12.5,
+          "waveAnim": "attack",
+          "waveAnimSpeed": 3,
+          "hitBuffs": [
+            {
+              "id": "root_boss_zlF",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "control": "Root",
+              "controlRatePct": 100,
+              "duration": 2
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "HydraliskImpact.mdl",
+            "effectIndex": 0
+          },
+          {
+            "kind": "hit",
+            "model": "HydraliskImpact.mdl",
+            "anchor": "chest"
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zlF V5a .3 → odnqb, đếm 7, đánh khi >1 (6 nhịp)",
+        "geometry": "jass:odnqb SetUnitX/Y boss tới tâm; r200; GroupEnumUnitsInRange 800 IsUnitType HERO → tâm mới (map gốc lấy anh hùng cuối nhóm, port lấy anh hùng gần nhất)",
+        "damage": "jass:odnqb VrK fW FE",
+        "control": "jass:odnqb zz5 100/2",
+        "anim": "jass:zlF SetUnitTimeScale 3, SetUnitAnimation attack",
+        "fn": "jass:zlF (zlF → odnqb: 7 nhịp cách 0.3s; 6 nhịp đầu boss dịch tới tâm, nổ r200 Tê liệt 100%/2s + FE ngoại, rồi tâm mới = anh hùng trong r800 quanh tâm)",
+        "feCoef": "jass:z0C n0E4: FE = BaseDamage*OV*nI0o8*20 → zlF(lA,FE,BL)"
+      }
+    },
     "attack": {
       "id": "boss_n0E4_attack",
       "name": "OikO CREEP_ATTACK_SKILL",
@@ -31853,7 +33785,8 @@
         "volume": 1
       },
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ]
     }
   },
@@ -32236,7 +34169,92 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n0E7_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "z28 → xlln: 24 nhịp cách 0.1s, mỗi nhịp 1 đạn từ boss theo facing ±15° ngẫu nhiên; z2D → dY9le: 18wc3/flaj, 71 nhịp (1280/18), r100, mỗi mục tiêu một lần: FE nội, Làm chậm 100%/4s",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "Line",
+          "waves": 24,
+          "delay": 0.1,
+          "waveInterval": 0.1,
+          "branchAnglesDeg": [
+            0
+          ],
+          "launchFacingJitterDeg": 15,
+          "length": 19.96875,
+          "lineWidth": 3.125,
+          "travelSpeed": 9,
+          "sampleMissileDisc": true,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_z28",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 4,
+              "modifiers": [
+                {
+                  "source": "slow_boss_z28",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_z28",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "launch",
+            "model": "FrostWyrmMissile.mdl",
+            "from": "caster",
+            "distance": 19.96875,
+            "speed": 9,
+            "heightOffset": 1.5625,
+            "scale": 0.6
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:z28 V5a .1 → xlln, DPq=24",
+        "geometry": "jass:xlln z2D(x,y,facing+GetRandomReal(-15,15)); z2D Do7=R2I(wTvs 1280/xLit 18)=71, dY9le r100 Do6",
+        "damage": "jass:dY9le VrK WV FE",
+        "control": "jass:dY9le zzT 100/4",
+        "vfx": "jass:z2D DoS=FrostWyrmMissile.mdl scale .6 Z+100",
+        "fn": "jass:z28 (z28 → xlln: 24 nhịp cách 0.1s, mỗi nhịp 1 đạn từ boss theo facing ±15° ngẫu nhiên; z2D → dY9le: 18wc3/flaj, 71 nhịp (1280/18), r100, mỗi mục tiêu một lần: FE nội, Làm chậm 100%/4s)",
+        "feCoef": "jass:z0X n0E7: FE = BaseDamage*OV*nI0o8*16 → z28(lA,FE)"
+      }
+    },
     "line": {
       "id": "boss_n0E7_line",
       "name": "Wk3J Boss_Line 8s",
@@ -32358,7 +34376,83 @@
         "mat_tich"
       ]
     },
-    "point": null,
+    "point": {
+      "id": "boss_n0E7_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zLf → dHho: 20 lần cách 0.16s, điểm ngẫu nhiên ±200wc3 quanh điểm đích; zLp → iSqiu: rơi 18 flaj rồi nổ r160, FE nội, Làm chậm 100%/3s",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 2.5,
+          "waves": 20,
+          "delay": 0.7225,
+          "waveInterval": 0.16,
+          "scatterSquareHalf": 3.125,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zLf",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 3,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zLf",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zLf",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "FrostWyrmMissile.mdl",
+            "effectIndex": 0
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zLf V5a .16 → dHho, e7=20",
+        "geometry": "jass:dHho GetRandomReal(c7±200, cZ±200)",
+        "fall": "jass:zLp el=18 flaj, Z 900 giảm 50/nhịp",
+        "damage": "jass:iSqiu r160 VrK WV FE",
+        "control": "jass:iSqiu zzT 100/3",
+        "vfx": "jass:zLp eE=FrostWyrmMissile.mdl rơi thẳng",
+        "fn": "jass:zLf (zLf → dHho: 20 lần cách 0.16s, điểm ngẫu nhiên ±200wc3 quanh điểm đích; zLp → iSqiu: rơi 18 flaj rồi nổ r160, FE nội, Làm chậm 100%/3s)",
+        "feCoef": "jass:z0C n0E7: FE = BaseDamage*OV*nI0o8*16 → zLf(lA,FE,c7,cZ)"
+      }
+    },
     "attack": {
       "id": "boss_n0E7_attack",
       "name": "OikO CREEP_ATTACK_SKILL",
@@ -33097,7 +35191,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "attack": null
@@ -33214,7 +35309,8 @@
         "volume": 1
       },
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ]
     },
     "line": {
@@ -34666,7 +36762,8 @@
         "volume": 1
       },
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ]
     }
   },
@@ -35069,7 +37166,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": {
@@ -35113,6 +37211,7 @@
               "controlRatePct": 30
             }
           ],
+          "armorCompensationFactor": 0.5,
           "scaleOnBaseAttack": true
         }
       ],
@@ -35155,7 +37254,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "attack": {
@@ -35400,6 +37500,7 @@
           "waveInterval": 0.21875,
           "travelSpeed": 20,
           "procs": [],
+          "hitMult": 2,
           "scaleOnBaseAttack": true,
           "ignoreRage": true
         },
@@ -35604,6 +37705,16 @@
           "skillTag": "loi",
           "procs": [],
           "quang": true,
+          "hitBuffs": [
+            {
+              "id": "root_con_lon_thien_loi",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Root",
+              "controlRatePct": 0
+            }
+          ],
           "scaleOnBaseAttack": true,
           "ignoreRage": true,
           "delay": 0.2
@@ -36422,7 +38533,8 @@
         "volume": 1
       },
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ]
     },
     "attack": {
@@ -37138,7 +39250,8 @@
         "volume": 1
       },
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ]
     },
     "point": null,

@@ -11,6 +11,16 @@
       "fn": "zFA",
       "feCoef": 16,
       "feSource": "jass:z0K n0E7: FE = BaseDamage*OV*nI0o8*16 → zFA(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zLf",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0E7: FE = BaseDamage*OV*nI0o8*16 → zLf(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "z28",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0E7: FE = BaseDamage*OV*nI0o8*16 → z28(lA,FE)"
     }
   }
 }

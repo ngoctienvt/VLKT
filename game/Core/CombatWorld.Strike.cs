@@ -266,6 +266,7 @@ public sealed partial class CombatWorld
                 else p.TravelBlocked = true;
             }
         }
+        ApplyCenterMoves(p, eff);
         var rec = new StrikeRecord
         {
             CastId = p.CastId, StrikeIndex = p.StrikeIndex, CasterId = p.Caster.Id, SkillId = p.Skill.Id,
@@ -504,6 +505,7 @@ public sealed partial class CombatWorld
                     ScheduleChildren(p, eff.OnHit, v.X, v.Z, v);
             }
         }
+        AfterCenterMoves(p, eff);
         OnStrike?.Invoke(rec);
         return rec;
     }

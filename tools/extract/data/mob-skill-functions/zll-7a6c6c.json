@@ -1,0 +1,411 @@
+{
+  "functionName": "zll",
+  "template": "area",
+  "jass": "zll → zli ×12 (facing + 0..330 mỗi 30°) → xT1k: mỗi 0.3s tiến 100wc3, 15 nhịp (1500/100), r200, FE ngoại, Làm chậm 100%/4s",
+  "advanceModel": "EFF_sand3.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 0,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 30,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 60,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 90,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 120,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 150,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 180,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 210,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 240,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 270,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 300,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 330,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zll",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zll",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zll cS=GetUnitFacing, zli(cS+30k) k=0..11; zli R2I(qk8w 1500/bpvap 100)=15",
+    "timer": "jass:zli V5a .3 → xT1k",
+    "damage": "jass:xT1k r200 VrK fW FE",
+    "control": "jass:xT1k zzT 100/4",
+    "vfx": "jass:xT1k j2=EFF_sand3.mdl mỗi nhịp"
+  }
+}
