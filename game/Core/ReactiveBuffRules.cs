@@ -21,10 +21,12 @@ public static class ReactiveBuffRules
         {
             if (lv <= 0 || !e.SkillCatalog.TryGetValue(id, out var sk) || sk.ReactiveBuff is not { } r0 || !match(r0)) continue;
             var r = MatTichSkillMods.Apply(sk, e, () => (rng ?? Random.Shared).NextDouble() * 100).ReactiveBuff!;
+            if (!r.Enabled) continue;
+            string cdKey = r.CooldownKey.Length > 0 ? r.CooldownKey : id;
             if (e.Buffs.ActiveBuffs.Any(b => b.Def.Id == r.Buff.Id)) continue;
             if (r.RequireBuffId.Length > 0 && !e.Buffs.ActiveBuffs.Any(b => b.Def.Id == r.RequireBuffId)) continue;
             if (r.YeuQuyetSlot > 0 && (!e.MatTich.W9(r.YeuQuyetSlot) || (rng ?? Random.Shared).NextDouble() * 100 > e.MatTich.Qd(r.YeuQuyetSlot))) continue;
-            if (e.SkillCooldowns.GetValueOrDefault(id, 0) > 0) continue;
+            if (e.SkillCooldowns.GetValueOrDefault(cdKey, 0) > 0) continue;
             if (r.HpPctAtMost > 0)
             {
                 double max = e.GetEffectiveStats().MaxHp;
@@ -33,7 +35,7 @@ public static class ReactiveBuffRules
             var def = r.Buff.CloneDefinition();
             if (r.DurationBase != 0 || r.DurationPerLevel != 0) def.Duration = r.DurationBase + r.DurationPerLevel * lv;
             double cd = r.CooldownBase + r.CooldownPerLevel * lv;
-            if (cd > 0) e.SkillCooldowns[id] = cd;
+            if (cd > 0) e.SkillCooldowns[cdKey] = cd;
             foreach (var m in r.BuffMods) def.Modifiers.Add(new StatModifier(def.Id, m.Stat, m.At(lv)));
             if (r.OwnStatPctMods.Count > 0)
             {

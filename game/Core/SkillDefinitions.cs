@@ -279,6 +279,10 @@ public sealed class TagDamageBonusDef
 /// <summary>Buff tự thân phản ứng theo sự kiện; không làm mới khi buff còn hiệu lực (map gốc kiểm GetUnitAbilityLevel trước).</summary>
 public sealed class ReactiveBuffDef
 {
+    /// <summary>false: chỉ chạy khi yếu quyết bật (MatTichModDef Op enable trên "ReactiveBuff.Enabled").</summary>
+    public bool Enabled { get; set; } = true;
+    /// <summary>Khóa hồi riêng trong SkillCooldowns (mặc định là Id kỹ năng): dùng khi kỹ năng chủ động mang ReactiveBuff của yếu quyết.</summary>
+    public string CooldownKey { get; set; } = "";
     public bool OnAttacked { get; set; }
     /// <summary>Bật khi anh hùng nhận sát thương (bộ xử lý sát thương của map gốc), trước khi trừ máu.</summary>
     public bool OnDamaged { get; set; }

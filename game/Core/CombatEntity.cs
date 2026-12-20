@@ -210,6 +210,8 @@ public sealed class CombatEntity
         foreach (var (id, lv) in SkillLevels)
         {
             if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.TagDamageBonus == null) continue;
+            // Bị động có yếu quyết (vd. Lôi Tế uO: +.01 × qo ô 2) dùng bản đã áp mật tịch.
+            if (sk.MatTich.Count > 0) sk = MatTichSkillMods.Apply(sk, this, () => Random.Shared.NextDouble() * 100);
             if (!tagSet.Contains(sk.TagDamageBonus.Tag)) continue;
             if (sk.TagDamageBonus.PerStat != null || sk.TagDamageBonus.PerMissingHp) stats ??= GetEffectiveStats();
             double hpFrac = stats != null && stats.MaxHp > 0 ? CurrentHp / stats.MaxHp : 1;
