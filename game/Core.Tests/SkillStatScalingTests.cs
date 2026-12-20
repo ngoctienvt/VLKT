@@ -556,3 +556,70 @@ public class RecoveredSkillTests
         Assert.Contains("nga_my_tg_01", db.Sects.Values.SelectMany(s => s.Branches).SelectMany(b => b.SkillIds));
     }
 }
+
+public class DanceTests
+{
+    private static readonly SkillDefinition StunSkill = CombatTestKit.Skill("stun", new SkillEffectDef
+    {
+        Kind = SkillEffectKind.ApplyBuff, Shape = SkillShape.Single, TargetTeam = TargetTeam.Enemy,
+        Buff = new BuffDefinition { Id = "st", IsDebuff = true, Duration = 1, Control = ControlStatus.Stun, ControlRatePct = 100 }
+    });
+
+    private static (CombatWorld world, CombatEntity hero, List<CombatEntity> dummies) Setup(params string[] ids)
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var catalog = ids.ToDictionary(id => id, id => db.Skills[id]);
+        catalog[StunSkill.Id] = StunSkill;
+        var hero = CombatTestKit.Caster();
+        foreach (var id in ids) hero.SkillLevels[id] = 1;
+        var dummies = CombatTestKit.Grid();
+        var all = new List<CombatEntity> { hero };
+        all.AddRange(dummies);
+        var world = new CombatWorld(catalog, new System.Random(5)) { EntitySource = () => all };
+        foreach (var e in all) world.Register(e);
+        return (world, hero, dummies);
+    }
+
+    [Fact]
+    public void MongXa_FivePulsesFromOneSecond_ManaPerPulse_HealOnEnd_BlocksOtherDances()
+    {
+        var (world, hero, dummies) = Setup("thuy_yen_10", "thuy_yen_03");
+        var skill = world.Catalog["thuy_yen_10"];
+        var strikes = new List<double>();
+        world.OnStrike += s => strikes.Add(world.Time);
+        hero.CurrentHp = 50000;
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        Assert.True(hero.IsDancing);
+        double mpAfterCast = hero.CurrentMp;
+        Assert.False(world.TryCast(hero, world.Catalog["thuy_yen_03"], null, 0, 0, out _, out _));
+        CombatTestKit.Run(world, hero, dummies, 0.9, 1d / 32);
+        Assert.Empty(strikes);
+        CombatTestKit.Run(world, hero, dummies, 4.3, 1d / 32);
+        Assert.Equal(5, strikes.Count);
+        Assert.Equal(1.0, strikes[0], 1);
+        Assert.Equal(mpAfterCast - 5 * 35, hero.CurrentMp, 3);
+        Assert.False(hero.IsDancing);
+        Assert.Equal(50000 + 0.3 * hero.GetEffectiveStats().MaxHp, hero.CurrentHp, 0);
+    }
+
+    [Fact]
+    public void Dance_StunEndsDanceAndRemainingPulses_NoManaStillDances()
+    {
+        var (world, hero, dummies) = Setup("thuy_yen_03");
+        var skill = world.Catalog["thuy_yen_03"];
+        int strikes = 0;
+        world.OnStrike += _ => strikes++;
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        hero.CurrentMp = 10; // < 15: nhịp vẫn ra, không trừ nội lực
+        CombatTestKit.Run(world, hero, dummies, 2.1, 1d / 32);
+        Assert.Equal(2, strikes);
+        Assert.Equal(10, hero.CurrentMp, 6);
+        Assert.True(hero.IsDancing);
+        var mob = dummies[0];
+        mob.FreeCasting = true;
+        Assert.True(world.TryMobCast(mob, StunSkill, hero));
+        Assert.False(hero.IsDancing);
+        CombatTestKit.Run(world, hero, dummies, 3, 1d / 32);
+        Assert.Equal(2, strikes);
+    }
+}

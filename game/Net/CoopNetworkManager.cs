@@ -479,7 +479,7 @@ public partial class CoopNetworkManager : Node
             }
 
             // Đang gồng: đứng yên, không đánh thường, không đi (mọi lệnh mới đã huỷ gồng ở Handle*).
-            bool ordersPaused = TickChest(s,delta) || s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true;
+            bool ordersPaused = TickChest(s,delta) || s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true || s.Entity.IsDancing;
             TickPlayerConfuse(s, delta);
 
             // Đánh thường kiểu WC3: đuổi tới tầm vũ khí gốc của nhánh, vung đòn, trúng ở damage point.
@@ -1055,6 +1055,8 @@ public partial class CoopNetworkManager : Node
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return;
         if (s.Death.IsDead || s.OpeningChest != null) return;
+        // Đang múa (YeC2): map gốc zww/Vjf huỷ mọi lệnh đi/đánh.
+        if (s.Entity.IsDancing) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = "";
         IssueMoveOrder(s, x, z, forceRecompute: false);
@@ -1073,6 +1075,8 @@ public partial class CoopNetworkManager : Node
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return;
         if (s.Death.IsDead || s.OpeningChest != null) return;
+        // Đang múa (YeC2): map gốc zww/Vjf huỷ mọi lệnh đi/đánh.
+        if (s.Entity.IsDancing) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = mobId;
     }
@@ -1144,7 +1148,7 @@ public partial class CoopNetworkManager : Node
         {
             s.AttackSwing.Cancel(); // lệnh ra chiêu cắt đòn đánh thường đang vung, như WC3
 
-            if (Combat.IsChanneling(s.Entity))
+            if (Combat.IsChanneling(s.Entity) || s.Entity.IsDancing)
             {
                 // Lệnh gồng thay mọi lệnh đi/đánh đang có: nhân vật đứng tại chỗ.
                 s.HasMoveOrder = false;

@@ -140,6 +140,9 @@ public sealed partial class CombatWorld
             _pending.Remove(next);
             ExecuteStrike(next);
         }
+        // Điệu múa không còn nhịp nào chờ (đổi màn / reset xóa đòn trễ) hoặc người múa tử vong: ngưng múa.
+        foreach (var e in EntitySource())
+            if (e.IsDancing && (!e.IsAlive || !_pending.Any(p => p.CastId == e.DanceCastId))) EndDance(e);
         TickDisplacements(dt);
         TickChannels(dt);
         BossRageRules.ApplyAura(AllEntities());

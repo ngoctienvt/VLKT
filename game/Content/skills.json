@@ -21822,6 +21822,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "dance": {
+      "manaPerPulse": 15,
+      "pulseEffectIndex": 0
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -21843,9 +21847,10 @@
         ],
         "sources": {
           "damage": "jass:qym9f/aIy1 5 đợt 1.0s, r=320wc3 (5.0m), z8U(3.5+1.5L) (L1=500%), +60% non-boss; proc *2.0",
-          "unmodeled": "Tiêu hao 15 nội lực mỗi giây khi nhảy múa; giảm giãn cách theo thuộc tính vũ đạo DI9."
+          "unmodeled": "Giảm giãn cách theo DI9 và mật tịch uO/qo/W9 chưa port."
         },
-        "nonBossDamageMult": 1.6
+        "nonBossDamageMult": 1.6,
+        "delay": 1
       }
     ],
     "audio": {
@@ -21857,7 +21862,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zdt SPh=TYVT_effect11.mdl"
+      "vfx": "jass:zdt SPh=TYVT_effect11.mdl",
+      "dance": "jass:qym9f/aIy1 (SPP) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<15 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-15); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
     }
   },
   {
@@ -21978,6 +21984,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "dance": {
+      "manaPerPulse": 20,
+      "pulseEffectIndex": 0
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -22000,8 +22010,9 @@
         ],
         "sources": {
           "damage": "jass:gmav0/uRks 3 đợt 1.0s, r=320wc3 (5.0m), z8U(4.2+1.8L) (L1=600%), đẩy lùi 150wc3 (non-boss); proc *1.5",
-          "unmodeled": "Tiêu hao 20 nội lực mỗi giây khi nhảy múa."
-        }
+          "unmodeled": "Giảm giãn cách theo DI9 và mật tịch uO/qo/W9 chưa port."
+        },
+        "delay": 1
       }
     ],
     "audio": {
@@ -22013,7 +22024,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:gmav0/uRks S4U=TYVT_effect1.mdl, S4y=TYVT_target1.mdl"
+      "vfx": "jass:gmav0/uRks S4U=TYVT_effect1.mdl, S4y=TYVT_target1.mdl",
+      "dance": "jass:gmav0/uRks (S4v) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<20 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-20); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
     }
   },
   {
@@ -22065,6 +22077,7 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "endsDance": true,
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -22075,8 +22088,7 @@
           "duration": 3
         },
         "sources": {
-          "buff": "jass:yXzkd/pOn7 3s z8K(80+20L) (100..280), ngưng trạng thái nhảy múa YeC2.",
-          "unmodeled": "Chỉ dùng để ngắt trạng thái đang nhảy múa."
+          "buff": "jass:yXzkd/pOn7 3s z8K(80+20L) (100..280), ngưng trạng thái nhảy múa YeC2. (endsDance)"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -22155,6 +22167,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "dance": {
+      "manaPerPulse": 25,
+      "pulseEffectIndex": 0
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -22203,8 +22219,9 @@
         ],
         "sources": {
           "damage": "jass:vw0et/wDie/zOi 6 đợt 1.0s, r=500wc3 (7.81m), z8U(3.5+1.5L) (L1=500%), Og +(8+2L)% 5s; proc thêm Og +10%.",
-          "unmodeled": "Tiêu hao 25 nội lực mỗi giây khi nhảy múa."
-        }
+          "unmodeled": "Giảm giãn cách theo DI9 và mật tịch uO/qo/W9 chưa port."
+        },
+        "delay": 1
       }
     ],
     "audio": {
@@ -22216,7 +22233,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:vw0et/wDie VDN=TYVT_effect14_2.mdl, VDM=TYVT_target1.mdl"
+      "vfx": "jass:vw0et/wDie VDN=TYVT_effect14_2.mdl, VDM=TYVT_target1.mdl",
+      "dance": "jass:vw0et/wDie (VDd) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<25 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-25); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
     }
   },
   {
@@ -22273,6 +22291,10 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "dance": {
+      "manaPerPulse": 30,
+      "pulseEffectIndex": 0
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -22309,8 +22331,9 @@
         ],
         "sources": {
           "damage": "jass:mnb9/urih 5 đợt 1.0s, r=360wc3 (5.625m), z8U(4.9+2.1L) (L1=700%), aura giảm 30% tốc chạy; proc *1.7",
-          "unmodeled": "Tiêu hao 30 nội lực mỗi giây khi nhảy múa."
-        }
+          "unmodeled": "Giảm giãn cách theo DI9 và mật tịch uO/qo/W9 chưa port."
+        },
+        "delay": 1
       }
     ],
     "audio": {
@@ -22322,7 +22345,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl"
+      "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl",
+      "dance": "jass:mnb9/urih (S9D) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<30 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-30); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
     }
   },
   {
@@ -22458,6 +22482,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "dance": {
+      "manaPerPulse": 35,
+      "pulseEffectIndex": 0,
+      "endHealPctMaxHp": 0.3
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -22502,8 +22531,9 @@
         ],
         "sources": {
           "damage": "jass:hI1j5/jsrjt 5 đợt 1.0s, r=400wc3 (6.25m), z8U(7.7+3.3L) (L1=1100%), zz5(30, 1.5s), aura -30% tốc đánh, hết múa hồi 30% HP; proc *2.0",
-          "unmodeled": "Tiêu hao 35 nội lực mỗi giây khi nhảy múa; hồi 30% sinh lực khi kết thúc."
-        }
+          "unmodeled": "Giảm giãn cách theo DI9 và mật tịch uO/qo/W9 chưa port."
+        },
+        "delay": 1
       }
     ],
     "audio": {
@@ -22515,7 +22545,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl"
+      "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl",
+      "dance": "jass:hI1j5/jsrjt (S4j) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<35 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-35); kết thúc (cả khi bị ngắt) z8w(.3); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
     }
   },
   {
@@ -22581,6 +22612,7 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "castBlockedWhileDancing": true,
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -22642,7 +22674,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:vG7r9/vqn1 SeH=TYVT_effect19.mdl, Sei=TYVT_thienhoa5.mdl, SeX=TYVT_target1.mdl"
+      "vfx": "jass:vG7r9/vqn1 SeH=TYVT_effect19.mdl, Sei=TYVT_thienhoa5.mdl, SeX=TYVT_target1.mdl",
+      "castBlockedWhileDancing": "jass:VWC(lk,false) tắt ô 3,5,7,8,10,11,13,14 khi đang múa"
     }
   },
   {
@@ -22800,28 +22833,17 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "dance": {
+      "manaPerPulse": 40,
+      "pulseEffectIndex": 0,
+      "pulseHealPctMaxHp": 0.15
+    },
+    "danceHitHeal": {
+      "chanceBase": 10,
+      "chancePerLevel": 3,
+      "healPctMaxHp": 0.03
+    },
     "effects": [
-      {
-        "kind": "ApplyBuff",
-        "shape": "SelfCircle",
-        "buff": {
-          "id": "loan_phung_hoi_mau",
-          "name": "Loan Phụng Cửu Thiên",
-          "duration": 9
-        },
-        "sources": {
-          "buff": "jass:iq7m mỗi giây hồi 15% MaxHP (z8w .15)"
-        },
-        "targetTeam": "Self",
-        "radius": 0.1,
-        "buffMods": [
-          {
-            "stat": "HpRegenPct",
-            "base": 0.15,
-            "perLevel": 0
-          }
-        ]
-      },
       {
         "kind": "AoE",
         "damageKind": "Physical",
@@ -22835,10 +22857,11 @@
         "nonBossTargetHpLossPct": 10,
         "sources": {
           "damage": "jass:wI8kd/iq7m 9 đợt 1.0s, r=600wc3 (9.375m), z8U(7+3L) (L1=1000%), aS=true, zz3 Hỏa (+50% non-boss), zdk(-10% HP hiện tại non-boss).",
-          "unmodeled": "Tiêu hao 40 nội lực mỗi giây khi nhảy múa. Bị động: mọi vũ đạo đánh trúng có (10+3L)% (13..40%) hồi 3% sinh lực bản thân (VWA)."
+          "unmodeled": "Giảm giãn cách theo DI9 và mật tịch (Ab, qd) chưa port."
         },
         "ignoreDodge": true,
-        "nonBossDamageMult": 1.5
+        "nonBossDamageMult": 1.5,
+        "delay": 1
       }
     ],
     "audio": {
@@ -22850,7 +22873,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:wI8kd SMg=TYVT_tranphai.mdl, SMF=TYLN_LoanPhuongCuuThien.mdl"
+      "vfx": "jass:wI8kd SMg=TYVT_tranphai.mdl, SMF=TYLN_LoanPhuongCuuThien.mdl",
+      "dance": "jass:wI8kd/iq7m (SMS) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<40 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-40); mỗi nhịp z8w(.15); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+      "danceHitHeal": "jass:VWA → chory: mỗi kẻ địch trúng nhịp vũ đạo, cấp ô 13>0 và GetRandomReal(0,100)<=10+3L thì z8w(.03)"
     }
   },
   {
@@ -22909,6 +22934,7 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "castBlockedWhileDancing": true,
     "effects": [
       {
         "kind": "AoE",
@@ -22974,7 +23000,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:DVq7/kAqn/zE5 + oJ0mi B2==16"
+      "handler": "jass:DVq7/kAqn/zE5 + oJ0mi B2==16",
+      "castBlockedWhileDancing": "jass:VWC(lk,false) tắt ô 3,5,7,8,10,11,13,14 khi đang múa"
     }
   },
   {

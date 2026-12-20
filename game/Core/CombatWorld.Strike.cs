@@ -9,6 +9,52 @@ public sealed partial class CombatWorld
     /// <summary>Thực thi một đòn: chọn nạn nhân theo shape, tính sát thương qua cổng duy nhất, phát sự kiện.</summary>
     private StrikeRecord? ExecuteStrike(PendingStrike p)
     {
+        if (p.Skill.Dance is not { } dance || p.CastId == 0) return ExecuteStrikeCore(p);
+        // Điệu múa đã ngưng (bị choáng, Đoạn Vân Quyết, hết nhịp): các nhịp còn lại không ra.
+        if (p.Caster.DanceCastId != p.CastId) return null;
+        bool pulse = p.EffectIndex == dance.PulseEffectIndex;
+        if (pulse)
+        {
+            if (dance.ManaPerPulse > 0 && p.Caster.CurrentMp >= dance.ManaPerPulse) p.Caster.CurrentMp -= dance.ManaPerPulse;
+            if (dance.PulseHealPctMaxHp > 0) HealPct(p.Caster, dance.PulseHealPctMaxHp);
+        }
+        var rec = ExecuteStrikeCore(p);
+        if (pulse && rec != null) ApplyDanceHitHeal(p.Caster, rec.Hits.Count);
+        if (pulse && p.Wave >= p.TotalWaves - 1) EndDance(p.Caster);
+        return rec;
+    }
+
+    private static void HealPct(CombatEntity e, double pct)
+    {
+        if (!e.IsAlive) return;
+        double max = e.GetEffectiveStats().MaxHp;
+        e.CurrentHp = Math.Min(max, e.CurrentHp + pct * max);
+    }
+
+    /// <summary>VWA: mỗi kẻ địch trúng nhịp vũ đạo, mỗi bị động DanceHitHeal đã học lăn xác suất hồi % sinh lực.</summary>
+    private void ApplyDanceHitHeal(CombatEntity caster, int hits)
+    {
+        if (hits <= 0 || caster.SkillCatalog == null) return;
+        foreach (var (sid, lv) in caster.SkillLevels)
+        {
+            if (lv <= 0 || !caster.SkillCatalog.TryGetValue(sid, out var sk) || sk.DanceHitHeal is not { } dh) continue;
+            for (int i = 0; i < hits; i++)
+                if (Rng.NextDouble() * 100.0 <= dh.ChanceBase + dh.ChancePerLevel * lv) HealPct(caster, dh.HealPctMaxHp);
+        }
+    }
+
+    /// <summary>Kết thúc điệu múa (hết nhịp hoặc bị ngắt): gỡ trạng thái múa và hồi EndHealPctMaxHp.</summary>
+    public void EndDance(CombatEntity e)
+    {
+        if (!e.IsDancing) return;
+        string sid = e.DanceSkillId;
+        e.DanceSkillId = "";
+        e.DanceCastId = 0;
+        if (Catalog.TryGetValue(sid, out var sk) && sk.Dance is { EndHealPctMaxHp: > 0 } d) HealPct(e, d.EndHealPctMaxHp);
+    }
+
+    private StrikeRecord? ExecuteStrikeCore(PendingStrike p)
+    {
         var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
         if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked) return null;
 

@@ -16,6 +16,7 @@ public sealed partial class CombatWorld
         if (!caster.Buffs.CanCast) { error = "Đang bị khống chế, không thể xuất chiêu."; return false; }
         if (FormBlocksCast(caster, out error)) return false;
         if (skill.IsPassive) { error = "Kỹ năng bị động, không thể thi triển."; return false; }
+        if (caster.IsDancing && (skill.CastBlockedWhileDancing || skill.Dance != null)) { error = "Đang thi triển kỹ năng!"; return false; }
         int lv = caster.SkillLevels.GetValueOrDefault(skill.Id, 0);
         if (lv <= 0) { error = "Chưa học kỹ năng này."; return false; }
         if (skill.Cast?.RequiresMount == true && !caster.GetEffectiveStats().IsMounted)
@@ -53,6 +54,7 @@ public sealed partial class CombatWorld
             if (skill.NoKhiCost > 0) caster.AddNoKhi(-skill.NoKhiCost);
         }
         if (skill.NoKhiGain != 0) caster.AddNoKhi(skill.NoKhiGain);
+        if (skill.EndsDance) EndDance(caster);
         ReactiveBuffRules.OnCast(caster, skill.Id);
         if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
         if (spec != null && spec.Anim != "") PlayClip(caster, spec.Anim, spec.AnimSpeedFor(caster.GetEffectiveStats().TocDoXuatChieuPct), Math.Max(0.58, spec.HoldSeconds));
@@ -71,6 +73,7 @@ public sealed partial class CombatWorld
                 if (!skill.IsProcOnlyEffect(i))
                     BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
 
+        if (skill.Dance != null) { caster.DanceSkillId = skill.Id; caster.DanceCastId = res.CastId; }
         OnCast?.Invoke(res);
         if (spec != null && spec.HoldSeconds > 0) StartChannel(caster, skill, res, target, lv);
         if (spec != null && spec.FormSeconds > 0) StartForm(caster, skill, res.CastId);
@@ -555,6 +558,8 @@ public sealed partial class CombatWorld
         var resolved = ControlResistRules.Resolve(victim, def, Rng);
         if (resolved == null) return;
         victim.Buffs.Apply(resolved, source.Id);
+        // zzQ (choáng) và zzj (phong bế) gỡ YeC2: điệu múa đang diễn ngưng.
+        if ((resolved.Control & (ControlStatus.Stun | ControlStatus.Seal)) != 0) EndDance(victim);
         RaiseBuffGiven(victim, resolved, res);
     }
 

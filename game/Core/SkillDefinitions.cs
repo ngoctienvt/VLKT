@@ -314,6 +314,26 @@ public sealed class PeriodicSelfHealDef
     public double IntervalAt(int level) => IntervalBase + IntervalPerLevel * level;
 }
 
+/// <summary>
+/// Điệu múa: các nhịp là các đợt (Waves) của Effects[PulseEffectIndex]. Mỗi nhịp trừ ManaPerPulse nội lực nếu đủ
+/// (không đủ thì map gốc chỉ ra lệnh "stop", điệu múa vẫn tiếp tục), hồi PulseHealPctMaxHp; khi kết thúc
+/// (hết nhịp hoặc bị ngắt) hồi EndHealPctMaxHp. Bị choáng / phong bế hoặc thi triển kỹ năng EndsDance thì ngưng.
+/// </summary>
+public sealed class DanceDef
+{
+    public double ManaPerPulse { get; set; }
+    public double PulseHealPctMaxHp { get; set; }
+    public double EndHealPctMaxHp { get; set; }
+    public int PulseEffectIndex { get; set; }
+}
+
+public sealed class DanceHitHealDef
+{
+    public double ChanceBase { get; set; }
+    public double ChancePerLevel { get; set; }
+    public double HealPctMaxHp { get; set; }
+}
+
 /// <summary>Hào quang gắn Buff lên đồng minh trong Radius mét quanh người đã học kỹ năng (kể cả bản thân).</summary>
 public sealed class SkillAuraDef
 {
@@ -617,6 +637,14 @@ public sealed class SkillDefinition
     public AttackedNoKhiDef? AttackedNoKhi { get; set; }
     /// <summary>Bị động tự hồi sinh lực theo chu kỳ (vd. TYLN ô 12 uQwhi: mỗi (22−L)×0,5 giây hồi 3%).</summary>
     public PeriodicSelfHealDef? PeriodicSelfHeal { get; set; }
+    /// <summary>Vũ đạo Thúy Yên (YeC2 NHAY MUA): đứng múa, mỗi nhịp tốn nội lực, kết thúc thì hồi máu.</summary>
+    public DanceDef? Dance { get; set; }
+    /// <summary>Không thi triển được khi đang múa (map gốc VWC khóa các ô vũ đạo).</summary>
+    public bool CastBlockedWhileDancing { get; set; }
+    /// <summary>Thi triển kỹ năng này sẽ ngưng điệu múa đang diễn (vd. Đoạn Vân Quyết gỡ YeC2).</summary>
+    public bool EndsDance { get; set; }
+    /// <summary>Bị động: mỗi kẻ địch trúng nhịp vũ đạo có xác suất hồi % sinh lực (VWA/chory).</summary>
+    public DanceHitHealDef? DanceHitHeal { get; set; }
     public List<SkillEffectDef> Effects { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
 
