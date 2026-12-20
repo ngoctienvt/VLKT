@@ -295,6 +295,20 @@ public sealed partial class SkillEffectDef
     public int Hits { get; set; } = 1;
     public int Waves { get; set; } = 1;
     public int WavesPerLevel { get; set; }
+    /// <summary>
+    /// Số đợt theo thời gian duy trì (map gốc: cầm khúc Nga My, R2I(SN6 / F9)): khi &gt; 0, số đợt gốc =
+    /// floor((DurationWavesSeconds + DurationBonusPerLevel × cấp kỹ năng DurationBonusSkillId) / WaveInterval), thay cho Waves.
+    /// </summary>
+    public double DurationWavesSeconds { get; set; }
+    public string DurationBonusSkillId { get; set; } = "";
+    public double DurationBonusPerLevel { get; set; }
+
+    public int BaseWavesFor(CombatEntity caster, int level)
+    {
+        if (DurationWavesSeconds <= 0 || WaveInterval <= 0) return Waves + WavesPerLevel * level;
+        int bonusLv = DurationBonusSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(DurationBonusSkillId, 0) : 0;
+        return (int)Math.Floor((DurationWavesSeconds + DurationBonusPerLevel * bonusLv) / WaveInterval + 1e-9);
+    }
     public double WaveInterval { get; set; }
     /// <summary>Vùng nổ tiến một bước trước mỗi nhịp, tính từ điểm xuất chiêu cố định.</summary>
     public double WaveLateralStep { get; set; }

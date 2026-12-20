@@ -59,7 +59,7 @@
           "statScalePerLevel": 1.2,
           "lineWidth": 3.75,
           "length": 10.9375,
-          "waves": 10,
+          "waves": 14,
           "waveInterval": 0.7,
           "travelSpeed": 15,
           "procs": [
@@ -72,8 +72,12 @@
             }
           ],
           "sources": {
-            "damage": "jass:pxuc0 z8y(2.8+1.2L) (L1=400%), vAexr r=$78=120wc3 (rộng 3.75m), mỗi 0.7s trong 10s"
-          }
+            "damage": "jass:pxuc0 z8y(2.8+1.2L) (L1=400%), vAexr r=$78=120wc3 (rộng 3.75m), mỗi 0.7s trong 10s",
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=0.7×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+          },
+          "durationWavesSeconds": 10,
+          "durationBonusSkillId": "nga_my_tg_07",
+          "durationBonusPerLevel": 0.5
         }
       ],
       "cast": {
@@ -150,8 +154,12 @@
             }
           ],
           "sources": {
-            "damage": "jass:qS9ix/sivvt z8y(1.4+0.6L) (L1=200%) mỗi 1.2s trong 10s + đốt 3.5+0.5L% máu địch không phải Thủ Lĩnh"
-          }
+            "damage": "jass:qS9ix/sivvt z8y(1.4+0.6L) (L1=200%) mỗi 1.2s trong 10s + đốt 3.5+0.5L% máu địch không phải Thủ Lĩnh",
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.2×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+          },
+          "durationWavesSeconds": 10,
+          "durationBonusSkillId": "nga_my_tg_07",
+          "durationBonusPerLevel": 0.5
         }
       ],
       "cast": {
@@ -265,8 +273,12 @@
             }
           ],
           "sources": {
-            "control": "jass:jMvv/zOO mỗi 1.5s zzj(46+4L%,2s) + z8m(TO/rX, 18+2L%) 7.5s; proc zzj(100%,4s)"
-          }
+            "control": "jass:jMvv/zOO mỗi 1.5s zzj(46+4L%,2s) + z8m(TO/rX, 18+2L%) 7.5s; proc zzj(100%,4s)",
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.5×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+          },
+          "durationWavesSeconds": 10,
+          "durationBonusSkillId": "nga_my_tg_07",
+          "durationBonusPerLevel": 0.5
         }
       ],
       "cast": {
@@ -285,7 +297,7 @@
       ],
       "passiveMods": [],
       "sources": {
-        "unmodeled": "jass:zxM A1==7 Dư Âm Nhiễu Lương Công: tăng 5L% thời gian duy trì cầm khúc"
+        "note": "Dư Âm Nhiễu Lương Công: +0,5 giây duy trì mỗi cấp cho 6 cầm khúc (NMD02/04/06/09/11/12), mô hình bằng durationWavesSeconds/durationBonusSkillId. Giảm F9 theo DtG chưa port."
       }
     },
     "8": {
@@ -381,8 +393,12 @@
             }
           ],
           "sources": {
-            "control": "jass:ie76/zEa mỗi 1.5s zzs(100%,2s) + giảm 6+3L% nội ngoại phòng 7.5s; proc hỗn loạn 4s"
-          }
+            "control": "jass:ie76/zEa mỗi 1.5s zzs(100%,2s) + giảm 6+3L% nội ngoại phòng 7.5s; proc hỗn loạn 4s",
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.5×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+          },
+          "durationWavesSeconds": 10,
+          "durationBonusSkillId": "nga_my_tg_07",
+          "durationBonusPerLevel": 0.5
         }
       ],
       "cast": {
@@ -562,8 +578,12 @@
             }
           ],
           "sources": {
-            "control": "jass:dsz6/zm9 r=$1F4=500wc3=7.8125m giảm 6+3L% tốc chạy & tốc đánh 7.5s; proc zz5(100%,4s)"
-          }
+            "control": "jass:dsz6/zm9 r=$1F4=500wc3=7.8125m giảm 6+3L% tốc chạy & tốc đánh 7.5s; proc zz5(100%,4s)",
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.5×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+          },
+          "durationWavesSeconds": 10,
+          "durationBonusSkillId": "nga_my_tg_07",
+          "durationBonusPerLevel": 0.5
         }
       ],
       "cast": {
@@ -629,8 +649,12 @@
             }
           ],
           "sources": {
-            "damage": "jass:bglnh/nQdw 10 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), r=$258=600wc3=9.375m, tối đa 15 mục tiêu, zzQ(17+3L%,2s); proc *2.0 + choáng 3s"
-          }
+            "damage": "jass:bglnh/nQdw 10 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), r=$258=600wc3=9.375m, tối đa 15 mục tiêu, zzQ(17+3L%,2s); proc *2.0 + choáng 3s",
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+          },
+          "durationWavesSeconds": 10,
+          "durationBonusSkillId": "nga_my_tg_07",
+          "durationBonusPerLevel": 0.5
         }
       ],
       "cast": {

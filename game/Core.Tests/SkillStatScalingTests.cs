@@ -227,3 +227,21 @@ public class PctOfStatBuffTests
         Assert.True(m.PctOfStat); Assert.Equal(StatKey.NgoaiCong, m.Stat); Assert.Equal(0.1, m.Base, 6); Assert.Equal(0.01, m.PerLevel, 6);
     }
 }
+
+public class CamKhucDurationTests
+{
+    [Theory]
+    [InlineData("nga_my_tg_02", 0, 14)]   // R2I(10 / .7)
+    [InlineData("nga_my_tg_02", 10, 21)]  // R2I(15 / .7)
+    [InlineData("nga_my_tg_06", 0, 6)]    // R2I(10 / 1.5)
+    [InlineData("nga_my_tg_06", 1, 7)]    // R2I(10.5 / 1.5)
+    [InlineData("nga_my_tg_12", 4, 12)]   // R2I(12 / 1)
+    public void DuAm_ExtendsSongWaves(string songId, int duAmLevel, int expected)
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var eff = db.Skills[songId].Effects.First(e => e.DurationWavesSeconds > 0);
+        var hero = new CombatEntity { IsPlayer = true };
+        if (duAmLevel > 0) hero.SkillLevels["nga_my_tg_07"] = duAmLevel;
+        Assert.Equal(expected, eff.BaseWavesFor(hero, 1));
+    }
+}

@@ -191,7 +191,7 @@ public sealed partial class CombatWorld
         }
         if (eff.SpreadEven)
         {
-            ScheduleSpread(caster, skill, eff, idx, lv, target, res, immediate, Math.Max(1, eff.Waves + extraWaves),
+            ScheduleSpread(caster, skill, eff, idx, lv, target, res, immediate, Math.Max(1, (eff.DurationWavesSeconds > 0 ? eff.BaseWavesFor(caster, lv) : eff.Waves) + extraWaves),
                 dmgMult, stun - eff.StunSeconds, extraBuff);
             return;
         }
@@ -206,7 +206,7 @@ public sealed partial class CombatWorld
             ScheduleBranches(caster, skill, eff, idx, lv, target, res, immediate, dmgMult, stun - eff.StunSeconds, extraBuff);
             return;
         }
-        int waves = Math.Max(1, eff.Waves + eff.WavesPerLevel * lv + extraWaves);
+        int waves = Math.Max(1, eff.BaseWavesFor(caster, lv) + extraWaves);
         if (eff.SecondStrikeBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.SecondStrikeBuff))
             waves = 2;
         if (skill.Vfx.Steps.Any(step => step.RepeatFromCast && step.EffectIndex == idx))
