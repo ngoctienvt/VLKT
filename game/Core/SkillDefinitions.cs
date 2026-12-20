@@ -405,6 +405,13 @@ public sealed partial class SkillEffectDef
     public bool Enabled { get; set; } = true;
     /// <summary>Đòn chắc chắn bạo kích (map gốc ac → Dh0, vd. TLVT Đại Tu Di Chưởng yếu quyết).</summary>
     public bool ForceCrit { get; set; }
+    /// <summary>Mỗi nạn nhân lăn (0–100) &lt; tỉ lệ này thì chắc chắn bạo kích (Vô Thượng Kiếm Quyết W9: ac theo qd).</summary>
+    public double ForceCritChancePct { get; set; }
+    /// <summary>Các đợt sau đợt đầu (Wave ≥ 1) nhân LaterWavesMult × (1 + WaveGrowthPct)^Wave (Võ Đang Kiếm Pháp: uO sau nhát đầu, W9 dồn mỗi nhát).</summary>
+    public double LaterWavesMult { get; set; } = 1;
+    public double WaveGrowthPct { get; set; }
+    /// <summary>Mỗi đạn / đợt chọn ngẫu nhiên một hệ trong danh sách (Vô Thượng Thái Cực zn1 GetRandomInt(1,5)).</summary>
+    public List<ElementType> RandomElements { get; set; } = new();
     /// <summary>Khi gồng bị ngắt (CancelStrikesOnInterrupt): hiệu ứng này phát ngay tại chỗ (vd. Như Lai Thần Chưởng yếu quyết Cao Cấp).</summary>
     public bool FireOnInterrupt { get; set; }
     public SkillEffectKind Kind { get; set; }

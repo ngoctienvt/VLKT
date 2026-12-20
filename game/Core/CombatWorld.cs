@@ -23,6 +23,7 @@ public sealed class PendingStrike
     public bool WaveProcResolved;
     /// <summary>Nhịp cầm khúc đã qua kiểm tra gồng / trừ nội lực (đạn bay tiếp không bị tính lại).</summary>
     public bool PulseCharged;
+    public int ElementPick = -1;
     public PendingStrike CopyStrike() => (PendingStrike)MemberwiseClone();
     public double DamageMult = 1.0;
     public double ExtraStun;

@@ -290,6 +290,11 @@ public sealed partial class CombatWorld
         double mult = tagMult * p.DamageMult;
         if (eff.LinhDieuBonusElement is { } ldEl && linhDieu?.ElementType == ldEl) mult *= eff.LinhDieuBonusMult;
         ElementType? strikeElement = eff.ElementFromLinhDieu ? (linhDieu?.ElementType ?? ElementType.VoHe) : eff.Element;
+        if (eff.RandomElements.Count > 0)
+        {
+            if (p.ElementPick < 0) p.ElementPick = Rng.Next(eff.RandomElements.Count);
+            strikeElement = eff.RandomElements[p.ElementPick];
+        }
         if (eff.AllPotentialBonusDivisor > 0)
         {
             int basePot = p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
@@ -300,6 +305,8 @@ public sealed partial class CombatWorld
             mult *= 1.0 + bonus;
         }
         int rl = p.Caster.MatTichCaoCapLevel;
+        if (p.Wave > 0 && (eff.LaterWavesMult != 1 || eff.WaveGrowthPct != 0))
+            mult *= eff.LaterWavesMult * Math.Pow(1.0 + eff.WaveGrowthPct, p.Wave);
         if (eff.CaoCap is { } ccWave && rl > 0 && ccWave.WaveEscalationPct > 0 && p.Wave > 0)
             mult *= Math.Pow(1.0 + ccWave.WaveEscalationPct, p.Wave);
         double stun = eff.StunSeconds + p.ExtraStun;
@@ -343,7 +350,7 @@ public sealed partial class CombatWorld
                     ? Math.Min(eff.ArmorCompensationCap, 1 + Math.Max(0, def.NgoaiPhong) * .01) : 1;
                 var dr = DamageCalculator.Calculate(atk, def, eff.DamageKind, flat * compensation, scale * compensation, v.Buffs.IsWounded,
                     (eff.IgnoreDodge || oneHit) ? 1.0 : Rng.NextDouble(), Rng.NextDouble(), eff.Quang,
-                    critBonusPct: eff.ForceCrit ? 1e6 : 0,
+                    critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : 0,
                     ignoreDodgeRoll: def.BoQuaNeTranhPct > 0 ? Rng.NextDouble() : 1.0,
                     blockRoll: def.BlockChancePct > 0 ? Rng.NextDouble() : 1.0);
                 double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets;

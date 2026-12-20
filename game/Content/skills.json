@@ -27343,6 +27343,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].LaterWavesMult",
+        "op": "set",
+        "caoCap": true,
+        "base": 1,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].WaveGrowthPct",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -27434,6 +27448,14 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Radius",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -27556,6 +27578,23 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "mul",
+        "scale": -0.01
+      },
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -27652,6 +27691,29 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -27683,7 +27745,24 @@
         ],
         "sources": {
           "damage": "jass:qkkm/yFpk6 z8y(4+2L) (L1=600%), r=$96=150wc3=2.34375m, hệ Thổ, zzy($12C=300wc3,0.5s); proc *2.0 + ngã 1.5s"
-        }
+        },
+        "hitBuffs": [
+          {
+            "id": "vdk_bon_loi_noi_phong",
+            "name": "Bôn Lôi: tăng sát thương nội công nhận vào",
+            "isDebuff": true,
+            "duration": 5,
+            "skipWhenZero": true,
+            "noRefresh": true,
+            "modifiers": [
+              {
+                "source": "vdk_bon_loi_noi_phong",
+                "stat": "TakeExtraNoiPct",
+                "value": 0
+              }
+            ]
+          }
+        ]
       }
     ],
     "audio": {
@@ -27812,6 +27891,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Waves",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Damage",
@@ -27835,6 +27926,20 @@
                 "value": -0.3
               }
             ]
+          },
+          {
+            "id": "vdk_trien_mong_suy_cong",
+            "name": "Triền Mộng: giảm sát thương ngoại công",
+            "isDebuff": true,
+            "duration": 1.001,
+            "skipWhenZero": true,
+            "modifiers": [
+              {
+                "source": "vdk_trien_mong_suy_cong",
+                "stat": "ReduceNgoaiDmgOutPct",
+                "value": 0
+              }
+            ]
           }
         ],
         "procs": [
@@ -27843,12 +27948,15 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "extraWaves": 2
+            "extraWaves": 2,
+            "chanceLevelSkillId": "vo_dang_08"
           }
         ],
         "sources": {
           "damage": "jass:azt5/lhdg 8 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), hệ Mộc, -30% tốc chạy; proc +2 nhịp"
-        }
+        },
+        "delay": 1,
+        "levelFromSkillId": "vo_dang_08"
       }
     ],
     "audio": {
@@ -27919,6 +28027,12 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[1].BuffDurationBase",
+        "op": "add"
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -27942,6 +28056,24 @@
         ],
         "sources": {
           "wall": "jass:pc9el/zdi gồng 1.5/(1+Bu)s dựng tường kiếm 10+2L giây, đẩy lùi $64=100wc3 trong r=$A0=160wc3; unmodeled bức tường chắn vật lý"
+        }
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "buff": {
+          "id": "vdk_kiem_tran",
+          "name": "Huyền Vũ Kiếm Trận",
+          "isDebuff": false,
+          "duration": 10,
+          "modifiers": []
+        },
+        "buffDurationBase": 10,
+        "buffDurationPerLevel": 2,
+        "sources": {
+          "buff": "jass:zdi SuY=F9×2+qd×2 nhịp 16 flaj, F9=10+2L; Suj đếm trận cho zd2"
         }
       }
     ],
@@ -28007,6 +28139,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Waves",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Damage",
@@ -28030,6 +28174,20 @@
                 "value": -0.3
               }
             ]
+          },
+          {
+            "id": "vdk_lac_suong_suy_cong",
+            "name": "Lạc Sương: giảm sát thương nội công",
+            "isDebuff": true,
+            "duration": 1.001,
+            "skipWhenZero": true,
+            "modifiers": [
+              {
+                "source": "vdk_lac_suong_suy_cong",
+                "stat": "ReduceNoiDmgOutPct",
+                "value": 0
+              }
+            ]
           }
         ],
         "procs": [
@@ -28043,7 +28201,8 @@
         ],
         "sources": {
           "damage": "jass:uEnu8/pr6a 8 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), hệ Thủy, -30% tốc đánh; proc +2 nhịp"
-        }
+        },
+        "delay": 1
       }
     ],
     "audio": {
@@ -28163,6 +28322,112 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].Delay",
+        "op": "add",
+        "caoCap": true,
+        "scale": -0.005
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[1].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[1].Delay",
+        "op": "add",
+        "caoCap": true,
+        "scale": -0.01
+      },
+      {
+        "path": "Effects[1].StatScale",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[1].StatScalePerLevel",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[2].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[2].Delay",
+        "op": "add",
+        "caoCap": true,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[2].StatScale",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[2].StatScalePerLevel",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[3].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[3].Delay",
+        "op": "add",
+        "caoCap": true,
+        "scale": -0.02
+      },
+      {
+        "path": "Effects[3].StatScale",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "Effects[3].StatScalePerLevel",
+        "op": "mul",
+        "slot": 8,
+        "caoCap": true,
+        "scale": 0.01,
+        "requireCasterBuff": "vdk_kiem_tran"
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -28375,6 +28640,24 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -28543,9 +28826,13 @@
     },
     "cast": {
       "targeting": "facing",
-      "channelSeconds": 6,
+      "channelSeconds": 21,
       "anim": "Spell Five",
-      "barLabel": "Vô Thượng Thái Cực"
+      "barLabel": "Vô Thượng Thái Cực",
+      "holdFromPulses": true,
+      "pulseEffectIndex": 1,
+      "pulseManaCost": 300,
+      "buffEndsWithChannel": true
     },
     "tags": [
       "kiem",
@@ -28554,6 +28841,24 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[1].ForceCritChancePct",
+        "op": "set"
+      },
+      {
+        "path": "Effects[1].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -28564,7 +28869,7 @@
           "id": "buff_vdk_vo_thuong_cc",
           "name": "Vô Thượng Thái Cực",
           "isDebuff": false,
-          "duration": 20,
+          "duration": 22,
           "modifiers": [
             {
               "source": "buff_vdk_vo_thuong_cc",
@@ -28583,17 +28888,26 @@
         "shape": "Line",
         "statScale": 5.6,
         "statScalePerLevel": 2.4,
-        "lineWidth": 4.6875,
-        "length": 12.5,
-        "waves": 20,
+        "lineWidth": 11.875,
+        "length": 18.75,
+        "waves": 66,
         "waveInterval": 0.3,
-        "delay": 0.3,
-        "travelSpeed": 18,
+        "delay": 1.5,
+        "travelSpeed": 25,
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
         "sources": {
-          "damage": "jass:cK07/pD2q mỗi 0.3s z8y(5.6+2.4L) (L1=800%), bỏ qua né, ×1.5 quái thường"
-        }
+          "damage": "jass:cK07/pD2q mỗi 0.3s z8y(5.6+2.4L) (L1=800%), bỏ qua né, ×1.5 quái thường",
+          "rebuild": "jass:pD2q ViG=70 nhịp .3s, zn1 khi ViG≤66; ovq36 r=$17C, vewz4=$4B0/nK2w=50; mỗi nhịp 300 nội lực (thiếu thì stop)"
+        },
+        "sampleMissileDisc": true,
+        "randomElements": [
+          "Kim",
+          "Moc",
+          "Thuy",
+          "Hoa",
+          "Tho"
+        ]
       }
     ],
     "audio": {
