@@ -76,7 +76,6 @@
           ],
           "sources": {
             "damage": "jass:zcu/zcW/ruq8f channel 1.5s (haste), r=250wc3 (3.91m), 10 đợt 1.0s độc sát (30+5L)*Nội công + Ot + VWL(lk); proc *1.3",
-            "unmodeled": "Cộng thêm điểm độc sát VWL(lk) từ cấp độ Linh Điêu.",
             "linhDieu": "jass:zcu (30+5L)×GetHeroInt+Ot+VWL(lk): VWL cộng qua ActiveLinhDieu trong Strike"
           },
           "dotPotentialKind": "NoiCong"
@@ -221,12 +220,12 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "damageMultiplier": 1
+              "extraDuration": 5
             }
           ],
           "sources": {
             "buff": "jass:zOE/rwwd 20s: Bw +(7+3L)% (10..37%), vm miễn làm chậm.",
-            "unmodeled": "Proc Tử Yên Oanh Nhiễu: tăng thêm 5 giây duy trì (20s -> 25s)."
+            "proc": "jass:zOE F9=20, proc Tử Yên Oanh Nhiễu F9=25"
           },
           "targetTeam": "Self",
           "radius": 0.1,

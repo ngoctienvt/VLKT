@@ -85,7 +85,10 @@ public sealed class VfxDataTests
             var names = new[] { v.CastModel, v.MissileModel, v.ImpactModel, v.BuffModel, v.Channel?.Model ?? "" }
                 .Concat(v.Steps.SelectMany(x => new[] { x.Model, x.CentreModel, x.EndModel }));
             foreach (var n in names.Where(n => !string.IsNullOrEmpty(n)))
-                if (!File.Exists(Path.Combine(VfxDir, Clean(n) + ".glb"))) missing.Add($"{s.Id}: {n}");
+                if (!File.Exists(Path.Combine(VfxDir, Clean(n) + ".glb"))
+                    && !(n.Contains('\\') && File.Exists(Path.Combine(Path.GetDirectoryName(VfxDir)!, "models",
+                        Path.ChangeExtension(n.Replace('\\', '/'), ".glb")))))
+                    missing.Add($"{s.Id}: {n}");
         }
         Assert.True(missing.Count == 0, string.Join("\n", missing));
     }

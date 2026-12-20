@@ -8115,7 +8115,21 @@
     "vfx": {
       "archetype": "GroundSlam",
       "element": "Moc",
-      "attach": "origin"
+      "attach": "origin",
+      "steps": [
+        {
+          "kind": "ring",
+          "model": "Abilities\\Spells\\Undead\\Web\\WebTarget.mdl",
+          "anchor": "target",
+          "at": 0,
+          "count": 18,
+          "radius": 3.90625,
+          "startDeg": 0,
+          "stepDeg": 20,
+          "hold": 4,
+          "holdPerLevel": 1
+        }
+      ]
     },
     "cast": {
       "targeting": "point",
@@ -8157,7 +8171,8 @@
         "buffDurationBase": 4,
         "buffDurationPerLevel": 1,
         "sources": {
-          "all": "jass:zBZ/zBY/zB4 + oJ0mi B2==9 (mana 40+20L, cd 40s, channel 1s, range 800wc3, r=600wc3, dur 4+L s)"
+          "all": "jass:zBZ/zBY/zB4 + oJ0mi B2==9 (mana 40+20L, cd 40s, channel 1s, range 800wc3, r=600wc3, dur 4+L s)",
+          "ringWall": "jass:zBY→zBt/lXa1: 18 trụ e003 (Thiên La Địa Võng, collision 20, Qth3 TUONG CHAN, Avul) cách tâm 250wc3 mỗi 20°, mỗi flaj 1 trụ; zBJ/zvth tồn tại F9×5×.2s = 4+L giây; zBY đẩy đồng minh trong 500wc3 ra xa tâm 300wc3 trong .1s. Ở đây vòng trụ là tường vòng chặn đi qua."
         },
         "pullToCenter": true,
         "caoCap": {
@@ -8178,6 +8193,15 @@
               "perLevel": 0.06
             }
           ]
+        },
+        "ringWall": {
+          "radius": 3.90625,
+          "pillarRadius": 0.3125,
+          "pillars": 18,
+          "durationBase": 4,
+          "durationPerLevel": 1,
+          "allyPushRadius": 7.8125,
+          "allyPushDistance": 4.6875
         }
       }
     ],
@@ -8191,8 +8215,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "handler": "jass:FEqJ/zBZ/zBY + oJ0mi B2==9",
-      "unmodeled": "Vòng 18 trụ vật lý (zBt) chưa port.",
-      "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong"
+      "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong",
+      "vfx": "jass:lXa1 CreateUnit e003 model WebTarget.mdl ×18"
     }
   },
   {
@@ -11409,9 +11433,25 @@
         "length": 10,
         "travelSpeed": 14,
         "sources": {
-          "damage": "jass:zmM/sl992/zmv/xgul channel 1.5s (haste), oImzt=640wc3 (10m), r=120wc3, z8y(2.1+0.9L) (L1=300%)",
-          "unmodeled": "Tiêu hao 1 Cổ; kèm độc sát 4s (13+3L)*Nội công + Độc sát (zmr)."
-        }
+          "damage": "jass:zmM/sl992/zmv/xgul channel 1.5s (haste), oImzt=640wc3 (10m), r=120wc3, z8y(2.1+0.9L) (L1=300%)"
+        },
+        "onHit": [
+          {
+            "kind": "Damage",
+            "damageKind": "Poison",
+            "shape": "Single",
+            "statScale": 13,
+            "statScalePerLevel": 3,
+            "dotPotentialKind": "NoiCong",
+            "waves": 4,
+            "waveInterval": 1,
+            "delay": 1,
+            "ignoreDodge": true,
+            "sources": {
+              "damage": "jass:zmM Sy8=(13+3L)×GetHeroInt+Ot ×zVS; xgul trúng → zmr(…,4): 4 nhịp mỗi 32×flaj=1s VrK(…, ur)"
+            }
+          }
+        ]
       }
     ],
     "audio": {
@@ -11926,11 +11966,27 @@
         "radius": 5.47,
         "duration": 15,
         "sources": {
-          "damage": "jass:zOe/lEugl/zOj/oG9b2 channel 1.5s (haste), r=350wc3 (5.47m), 15s mỗi 1s z8y(2.8+1.2L) (L1=400%)",
-          "unmodeled": "Tiêu hao 5 Cổ; kèm độc sát (12+3L)*Nội công + Độc sát sau 0.5s (zOQ)."
+          "damage": "jass:zOe/lEugl/zOj/oG9b2 channel 1.5s (haste), r=350wc3 (5.47m), 15s mỗi 1s z8y(2.8+1.2L) (L1=400%)"
         },
         "waves": 15,
-        "waveInterval": 1
+        "waveInterval": 1,
+        "onHit": [
+          {
+            "kind": "Damage",
+            "damageKind": "Poison",
+            "shape": "Single",
+            "statScale": 12,
+            "statScalePerLevel": 3,
+            "dotPotentialKind": "NoiCong",
+            "waves": 1,
+            "waveInterval": 1,
+            "delay": 0.5,
+            "ignoreDodge": true,
+            "sources": {
+              "damage": "jass:zOe VVs=((12+3L)×GetHeroInt+Ot)×zVS; oG9b2 mỗi đợt trúng → zOQ: 1 nhịp sau .5s"
+            }
+          }
+        ]
       }
     ],
     "audio": {
@@ -12320,15 +12376,32 @@
         "statScalePerLevel": 3,
         "radius": 6.25,
         "duration": 15,
-        "nonBossTargetHpLossPct": 10,
         "sources": {
-          "damage": "jass:znc/kuva/znF/nGvz channel 1.5s (haste), 15s mỗi 1s r=400wc3 (6.25m), z8y(7+3L) (L1=1000%), aS=true, zz3 Âm hệ (+50% non-boss), giảm 10% HP/s (non-boss).",
-          "unmodeled": "Tiêu hao 30 Vô Ảnh Cổ; di chuyển chậm về phía trước; kèm độc sát 10s (100+10L)*Nội công + Độc sát."
+          "damage": "jass:znc/kuva/znF/nGvz channel 1.5s (haste); tâm đi từ người thi triển về trước 3wc3 mỗi flaj (1.5m/s) trong 15s, mỗi 1s r=400wc3 (6.25m) z8y(7+3L) (L1=1000%), aS=true, zz3 Âm hệ (×1.5 không phải boss/anh hùng). Không có trừ % sinh lực trong nGvz."
         },
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
         "waves": 15,
-        "waveInterval": 1
+        "waveInterval": 1,
+        "waveAdvance": 1.5,
+        "onHitOncePerTarget": true,
+        "onHit": [
+          {
+            "kind": "Damage",
+            "damageKind": "Poison",
+            "shape": "Single",
+            "statScale": 100,
+            "statScalePerLevel": 10,
+            "dotPotentialKind": "NoiCong",
+            "waves": 10,
+            "waveInterval": 1,
+            "delay": 1,
+            "ignoreDodge": true,
+            "sources": {
+              "damage": "jass:znF VHQ=(100+10L)×GetHeroInt+Ot; nGvz lần đầu trúng (VHe) → znl: 10 nhịp mỗi 1s"
+            }
+          }
+        ]
       }
     ],
     "audio": {
@@ -20968,7 +21041,6 @@
         ],
         "sources": {
           "damage": "jass:zcu/zcW/ruq8f channel 1.5s (haste), r=250wc3 (3.91m), 10 đợt 1.0s độc sát (30+5L)*Nội công + Ot + VWL(lk); proc *1.3",
-          "unmodeled": "Cộng thêm điểm độc sát VWL(lk) từ cấp độ Linh Điêu.",
           "linhDieu": "jass:zcu (30+5L)×GetHeroInt+Ot+VWL(lk): VWL cộng qua ActiveLinhDieu trong Strike"
         },
         "dotPotentialKind": "NoiCong"
@@ -21215,12 +21287,12 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "damageMultiplier": 1
+            "extraDuration": 5
           }
         ],
         "sources": {
           "buff": "jass:zOE/rwwd 20s: Bw +(7+3L)% (10..37%), vm miễn làm chậm.",
-          "unmodeled": "Proc Tử Yên Oanh Nhiễu: tăng thêm 5 giây duy trì (20s -> 25s)."
+          "proc": "jass:zOE F9=20, proc Tử Yên Oanh Nhiễu F9=25"
         },
         "targetTeam": "Self",
         "radius": 0.1,

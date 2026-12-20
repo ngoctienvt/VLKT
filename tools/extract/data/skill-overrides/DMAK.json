@@ -737,7 +737,21 @@
       "vfx": {
         "archetype": "GroundSlam",
         "element": "Moc",
-        "attach": "origin"
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "ring",
+            "model": "Abilities\\Spells\\Undead\\Web\\WebTarget.mdl",
+            "anchor": "target",
+            "at": 0,
+            "count": 18,
+            "radius": 3.90625,
+            "startDeg": 0,
+            "stepDeg": 20,
+            "hold": 4,
+            "holdPerLevel": 1
+          }
+        ]
       },
       "cast": {
         "targeting": "point",
@@ -767,7 +781,8 @@
           "buffDurationBase": 4,
           "buffDurationPerLevel": 1,
           "sources": {
-            "all": "jass:zBZ/zBY/zB4 + oJ0mi B2==9 (mana 40+20L, cd 40s, channel 1s, range 800wc3, r=600wc3, dur 4+L s)"
+            "all": "jass:zBZ/zBY/zB4 + oJ0mi B2==9 (mana 40+20L, cd 40s, channel 1s, range 800wc3, r=600wc3, dur 4+L s)",
+            "ringWall": "jass:zBY→zBt/lXa1: 18 trụ e003 (Thiên La Địa Võng, collision 20, Qth3 TUONG CHAN, Avul) cách tâm 250wc3 mỗi 20°, mỗi flaj 1 trụ; zBJ/zvth tồn tại F9×5×.2s = 4+L giây; zBY đẩy đồng minh trong 500wc3 ra xa tâm 300wc3 trong .1s. Ở đây vòng trụ là tường vòng chặn đi qua."
           },
           "pullToCenter": true,
           "caoCap": {
@@ -788,13 +803,22 @@
                 "perLevel": 0.06
               }
             ]
+          },
+          "ringWall": {
+            "radius": 3.90625,
+            "pillarRadius": 0.3125,
+            "pillars": 18,
+            "durationBase": 4,
+            "durationPerLevel": 1,
+            "allyPushRadius": 7.8125,
+            "allyPushDistance": 4.6875
           }
         }
       ],
       "sources": {
         "handler": "jass:FEqJ/zBZ/zBY + oJ0mi B2==9",
-        "unmodeled": "Vòng 18 trụ vật lý (zBt) chưa port.",
-        "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong"
+        "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong",
+        "vfx": "jass:lXa1 CreateUnit e003 model WebTarget.mdl ×18"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",

@@ -166,6 +166,7 @@ public sealed partial class CombatWorld
             case SkillEffectKind.Dash: DashAndStrike(caster, skill, eff, idx, lv, target, res, immediate); break;
             default: ScheduleDamage(caster, skill, eff, idx, lv, target, res, immediate); break;
         }
+        if (eff.RingWall is { } ring) CreateRingWall(caster, ring, lv, res.TargetX, res.TargetZ);
     }
 
     private void ScheduleDamage(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv,

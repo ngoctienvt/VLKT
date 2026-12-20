@@ -34,6 +34,9 @@ if (!only)
 // choáng (effect_choang 'CjLf' = Storm Bolt, buff B006 không đổi art) → ThunderclapTarget gắn "overhead".
 const ENGINE_BUFF_ART = ['Abilities\\Spells\\Human\\Thunderclap\\ThunderclapTarget.mdl'];
 if (!only) for (const mp of ENGINE_BUFF_ART) if (!paths.has(mp)) paths.set(mp, 'engine-buff');
+// Model của đơn vị do kỹ năng tạo ra mà chỉ hiện như hiệu ứng (DMAK zBt: 18 trụ e003 Thiên La Địa Võng).
+const SKILL_UNIT_ART = ['Abilities\\Spells\\Undead\\Web\\WebTarget.mdl'];
+if (!only) for (const mp of SKILL_UNIT_ART) if (!paths.has(mp)) paths.set(mp, 'skill-unit');
 const resolver = new AssetResolver();
 await resolver.open();
 fs.mkdirSync(VFX, { recursive: true });

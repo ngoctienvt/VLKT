@@ -118,6 +118,7 @@ public sealed partial class CombatWorld
     {
         Time += dt;
         foreach (var e in EntitySource()) if (e.DamageSink == null) Register(e);
+        TickRingWalls();
 
         // Đòn trễ đến hạn (theo thứ tự thời gian)
         // Cộng dồn dt và tính delay + wave * interval có thể lệch vài ulp ở cùng nhịp.

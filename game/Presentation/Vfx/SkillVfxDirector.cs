@@ -112,7 +112,7 @@ public partial class SkillVfxDirector : Node3D
             _player ??= new SkillVfxPlayer(this, _lib);
             var actor = FindActorForEntity(c.CasterId);
             _player.Begin(c.CastId, skill, new VfxCastContext(actor, Ground(c.Ox, c.Oz), actor?.Scale.X ?? 1f, Ground(c.Tx, c.Tz), null,
-                new Vector3((float)c.Dx, 0, (float)c.Dz), c.Geometry, Ground));
+                new Vector3((float)c.Dx, 0, (float)c.Dz), c.Geometry, Ground, c.Level));
             SpawnedTotal++;
             if (!c.Dashed || skill.Effects.FirstOrDefault()?.DashStep is not > 0 || string.IsNullOrEmpty(v.CastModel)) return;
         }

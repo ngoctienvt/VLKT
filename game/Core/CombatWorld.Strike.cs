@@ -385,12 +385,21 @@ public sealed partial class CombatWorld
                     }
                 }
                 if (h == 0 && (!dodged || eff.OnHitOnDodge) && eff.OnHit.Count > 0
-                    && (eff.OnHitChancePct >= 100 || Rng.NextDouble() * 100 < eff.OnHitChancePct))
+                    && (eff.OnHitChancePct >= 100 || Rng.NextDouble() * 100 < eff.OnHitChancePct)
+                    && (!eff.OnHitOncePerTarget || MarkOnHitOnce(p.CastId, v.Id)))
                     ScheduleChildren(p, eff.OnHit, v.X, v.Z, v);
             }
         }
         OnStrike?.Invoke(rec);
         return rec;
+    }
+
+    // znl / IsUnitInGroup(VHe): mỗi lần thi triển chỉ gắn hiệu ứng con một lần cho mỗi nạn nhân.
+    private readonly HashSet<(int CastId, string VictimId)> _onHitOnce = new();
+    private bool MarkOnHitOnce(int castId, string victimId)
+    {
+        if (_onHitOnce.Count > 20000) _onHitOnce.Clear();
+        return _onHitOnce.Add((castId, victimId));
     }
 
     // zoA and zom start independent timers, even if another poison is already active.

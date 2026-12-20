@@ -64,6 +64,8 @@ public sealed class VfxStep
     public string Anchor { get; set; } = "target";   // chest | origin | overhead | target | caster
     public double At { get; set; }
     public double Hold { get; set; }
+    /// <summary>ring: giữ thêm HoldPerLevel × cấp kỹ năng giây (vd. trụ Thiên La Địa Võng tồn tại 4 + cấp giây).</summary>
+    public double HoldPerLevel { get; set; }
     /// <summary>Explicit DestroyEffect time from spawn, including the Birth sequence.</summary>
     public double? DestroyAfter { get; set; }
     public bool RepeatFromCast { get; set; }
