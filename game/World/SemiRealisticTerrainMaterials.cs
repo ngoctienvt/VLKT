@@ -202,7 +202,9 @@ public static class SemiRealisticTerrainMaterials
         if (img.GetFormat() != Image.Format.Rgba8)
             img.Convert(Image.Format.Rgba8);
         img.GenerateMipmaps();
-        img.Compress(Image.CompressMode.S3Tc, Image.CompressSource.Generic);
+        // Bộ nén BC chỉ có trong bản editor; bản xuất (export template) giữ RGBA8 + mipmap.
+        if (OS.HasFeature("editor"))
+            img.Compress(Image.CompressMode.S3Tc, Image.CompressSource.Generic);
         return img;
     }
 

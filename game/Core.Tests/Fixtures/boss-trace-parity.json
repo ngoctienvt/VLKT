@@ -1,0 +1,86 @@
+{
+ "scenario": {
+  "fe": 1000,
+  "distanceWc3": 400,
+  "anglesDeg": [
+   0,
+   120,
+   240
+  ],
+  "seconds": 8,
+  "tick": 0.03125
+ },
+ "functions": [
+  {
+   "fn": "zgw",
+   "unitId": "n0BH",
+   "slot": "instant",
+   "feCoef": 16,
+   "hits": {
+    "target2": [
+     [
+      0.506,
+      1
+     ],
+     [
+      2.006,
+      1
+     ]
+    ],
+    "target1": [
+     [
+      1.006,
+      1
+     ]
+    ],
+    "target3": [
+     [
+      1.506,
+      1
+     ]
+    ]
+   },
+   "moves": {}
+  },
+  {
+   "fn": "zOf",
+   "unitId": "n03A",
+   "slot": "point",
+   "feCoef": 16,
+   "hits": {
+    "target1": [
+     [
+      0.25,
+      1
+     ],
+     [
+      0.55,
+      1
+     ],
+     [
+      0.85,
+      1
+     ],
+     [
+      1.15,
+      1
+     ],
+     [
+      1.45,
+      1
+     ]
+    ]
+   },
+   "moves": {
+    "caster": [
+     400,
+     0
+    ],
+    "target1": [
+     550,
+     0
+    ]
+   }
+  }
+ ]
+}

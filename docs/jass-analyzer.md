@@ -30,7 +30,7 @@ Passes run in this order. The first pass to name a symbol wins. `main` and `conf
 |---|---|---|
 | `ABIL_/UNIT_/ITEM_/BUFF_<code>_<Name>`, `RAW_<code>` | Global that only ever holds one rawcode | Every value assigned to an integer global is the same `'XXXX'` or `$hex` rawcode. |
 | `w_<Native>` | Exact wrapper | The body is one call to a native, with only parameters, literals or engine constants as arguments. |
-| `sk_<code>_<Name>_cond/_onCast/_onEffect/_register` | Spell entry points | `GetSpellAbilityId()==X` (directly or through a local), the trigger that registers it, and its `EVENT_PLAYER_UNIT_SPELL_*`. |
+| `sk_<code>_<Name>_cond/_onCast/_onEffect/_register` | Spell entry points | `GetSpellAbilityId()==X` (directly or through a local), the trigger that registers it, and its `EVENT_PLAYER_UNIT_SPELL_*`. A function called in the matching branch is a handler only if that branch's function is its sole caller, so shared helpers (angle, distance) keep their own names. |
 | `sk_<code>_<Name>_fnN/_timerN/_enumN/_filterN/_cbN` | Helper owned by one spell | Every caller of the helper belongs to the same spell. The role says how the helper is referenced (as a timer callback, a group callback, and so on). |
 | `<owner>_Data_alloc/_free/_fN_<type>`, `structN_...` | Rebuilt vJASS struct | JassHelper allocator pattern. Fields are global arrays indexed by the instance id, followed across functions. |
 | `h_<Native>` | Small helper (6 statements or fewer) | Named after its first native that has a side effect. Less exact than `w_`. |
@@ -44,6 +44,49 @@ Names are heuristics. Before relying on a name, check its `reason` in the symbol
 - `TriggerSleepAction`/`PolledWait` are not suspended. They are counted under `sleeps`.
 - `--rng max` (the default) makes `GetRandomReal/Int` return the upper bound, so `roll <= chance` procs and crits never fire and the trace shows base numbers. `--rng min` forces every proc to fire. `--rng seeded` uses the sandbox PRNG.
 - Units have 1e9 life and mana, so a multi-hit spell is never cut short. The report gives `lifeLost` per unit.
+
+### Tracing a function directly (boss skills)
+
+Boss skills are not spell triggers of their own. In VLKT, `z0X`/`z0K`/`z0C` dispatch by unit type to a boss function such as `zOf(lA, FE, c7, cZ)`, so `--ability` never reaches them, and boss functions keep their original names in `war3map.named.j`. Use `--call` to run the function itself:
+
+```powershell
+node tools/jass-analyzer/cli.mjs trace --adapter vlkt --call zOf --args caster,1000,target1.x,target1.y --caster-type n03A --caster-player 12 --target-player 0 --distance 400 --seconds 3
+```
+
+- `--args` is a comma list. Each item is a number, `caster`, `targetN`, `targetN.x`/`targetN.y`, or a JASS global name (original name).
+- Pass `FE = 1000` so each hit's coefficient is `amount / 1000` (the share of FE). The port's `statScale` is `0.051 × feCoef × that share`.
+- Put the boss on the hostile player (`--caster-player 12`) and the targets on a player (`--target-player 0`). VLKT boss code checks `IsUnitEnemy(u, cY)` with `cY = PLAYER_NEUTRAL_AGGRESSIVE`; with the default owners the boss hits itself.
+- The cast world is an open flat field: every point is walkable, so movement probes (`Vel`: `SetItemPosition` + `GetItemX/Y`) never stop a dash.
+- Output: `data/raw/cast-traces/<fn>-call.txt/.json`.
+
+### Porting VLKT boss functions in batches
+
+Three scripts do the searching, so a porting session reads one brief per function and writes data. Use a fresh session per batch of about 10 functions: a long session re-sends its whole history on every turn.
+
+1. **Briefs.** `node tools/jass-analyzer/adapters/vlkt-boss-brief.mjs --all` (or a list of names) writes `data/raw/boss-briefs/<fn>-<hex>.md` (about 2–3k tokens each) and `index.json`. A brief holds:
+   - the units and slots that use the function;
+   - the standard trace: hits per target with time and share of FE, units moved, models, timers;
+   - the scalar constants it reads, and its control and damage calls (`zzQ`, `zzy`, `VrK`…; stuns do not show in the trace);
+   - its own code with timer and group callbacks from `war3map.named.j`; map-wide helpers appear by header only;
+   - the 3 most similar ported functions with their definitions (structural fingerprint: natives, numeric literals, models, shared helpers).
+   `index.json` flags functions that use `GetRandom*` (`random`) and groups functions that share a helper (`families`), which are cheaper to port together.
+2. **Write the data.** From the brief: `createMobSkillFunction`, then `node tools/extract/src/add-boss-function-to-mob-overrides.mjs <fn>`. Once per batch: the loader test, `build-skills.mjs`, `build-mob-skills.mjs`, and a diff of `mob-skills.json`.
+3. **Parity fixture.** `node tools/jass-analyzer/adapters/vlkt-boss-trace-fixtures.mjs <fn> [<fn>…]` records the standard trace in `game/Core.Tests/Fixtures/boss-trace-parity.json`. `BossTraceParityTests` then replays each entry in Core and checks hit count, hit times (±1 tick), FE share per hit and final positions. No hand-written test is needed. Functions that use `GetRandom*` are refused; they need a dedicated test.
+4. `dotnet test game/Core.Tests --filter "FullyQualifiedName~BossTraceParity"` per batch, the full suite at the end.
+
+Standard scenario, the same in the trace and in the parity test:
+- The boss stands at the origin and FE = 1000.
+- Three targets stand 400 wc3 away at WC3 angles 0°, 120° and 240°.
+- The point or direction is target1.
+- Rolls take their upper bound, so there are no crits, dodges or procs.
+- Arguments come from the dispatcher's parameter names: `lA` caster, `FE` 1000, `BL` target1, `c7,cZ` target1's position, `cS` 0. Unknown parameters are listed in the brief.
+
+Notes:
+- Ported functions as of 2026-12-20: `zOf` (dash and blasts) and `zgw` (rotating rocks, a twin of `z2Q`). Of the 75 unported, 31 use random rolls, and 17 deal no damage in the standard scenario (random points, or damage through state the scenario does not set up); read the code for those.
+- Do not judge by file name whether a function has a definition: `zgw-7a6757.json` holds `zgW`. `node tools/extract/src/report-missing-handlers.mjs` lists the functions still `needs-spec` and reads `VLKT v2.396_decoded.j` in the repo root, so keep that file. `w3jassdec.exe` is only needed to decode a new map version.
+- To check a direction or distance by hand, trace with `--call` and move the point, for example `--args caster,1000,300,0` with the target at 400.
+- In Core a WC3 heading θ points to (cos θ, −sin θ), so a target at WC3 angle θ sits at Core `X = r·cos θ`, `Z = −r·sin θ`.
+- The parity test found that a unit standing exactly on a knockback centre moves toward WC3 angle 0, because `Atan2(0, 0) = 0`. Core now does the same (`BossDashBlastTests`).
 
 ### Hero setup (adapter `prepareCast`)
 
@@ -78,6 +121,7 @@ The hit-count column (`wavesMatch`) is only a hint: `waves` in the port does not
 
 ### Limits
 
+- Damage through a dummy unit or an ability the sandbox does not implement is not seen.
 - Spells that check map state before acting log nothing. For example, `D6Pv` needs a stored target. On VLKT, 118 of 184 spells produce events and 47 deal damage.
 - Multipliers that come from map state the adapter does not set are left at their neutral value: equipment, buffs, sect bonuses, and the caster's life for `zV6`.
 - Timings follow the map's own timer step, so they can differ from the nominal values. For example, `R9Jv` waves land every 0.1875 s (6 ticks of 0.03125 s), not every 0.1667 s.

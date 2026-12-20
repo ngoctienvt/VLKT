@@ -128,6 +128,18 @@ test('cast trace: 3 ticks of 50 x level damage, one per second', async () => {
   assert.equal(trace.lifeLost.target1, 150);
   const failing = await traceSpellCast({ transpiledPath: file, ability: 'A001', seconds: 1, prepare: ctx => ctx.global('NoSuchGlobal') });
   assert.match(failing.errors[0].error, /no JASS global NoSuchGlobal/);
+
+  // Direct call (boss skills reached from AI code): original name, unit and number arguments.
+  const called = await traceSpellCast({
+    transpiledPath: file, seconds: 1, renames, call: { fn: 'Wd', args: ['caster', 'target1', '75'] },
+    casterPlayer: 12, targetPlayer: 0,
+  });
+  assert.equal(called.errorCount, 0, JSON.stringify(called.errors));
+  assert.deepEqual(called.firedPhases, [{ phase: 'CALL', fn: 'Wd' }]);
+  assert.deepEqual(called.damage.target1.amounts, [75]);
+  assert.equal(called.damage.target1.firstAt, 0);
+  const badArg = await traceSpellCast({ transpiledPath: file, seconds: 1, renames, call: { fn: 'Wd', args: ['caster', 'target9', '1'] } });
+  assert.match(badArg.errors[0].error, /no target9/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -139,4 +151,46 @@ test('cast world: rng modes and base damage', () => {
   assert.equal(max.natives.BlzGetUnitBaseDamage(max.natives.CreateUnit()), 1000);
   assert.equal(createCastWorld(api, { rng: 'min' }).natives.GetRandomReal(0, 100), 0);
   assert.equal(createCastWorld(api, { rng: 'seeded' }).natives.GetRandomReal(0, 100), 0.5);
+  // Open flat field: item pathing probes land where placed and every point is walkable.
+  const item = { x: 0, y: 0 };
+  max.natives.SetItemPosition(item, 350, -20);
+  assert.deepEqual([max.natives.GetItemX(item), max.natives.GetItemY(item)], [350, -20]);
+  assert.equal(max.natives.IsTerrainPathable(350, -20, 0), false);
+});
+
+test('function closure follows timer callbacks; fingerprint similarity', async () => {
+  const { functionClosure, closureFingerprint, closureSource, similarity } = await import('./function-closure-fingerprint.mjs');
+  const { buildCallGraph } = await import('./jass-source-model.mjs');
+  const model = parseJass(FIXTURE);
+  const graph = buildCallGraph(model);
+  const c = functionClosure('Hc', model, graph, { sharedCallers: 4 });
+  assert.equal(c.own[0], 'Hc');
+  assert.ok(c.own.includes('Tk'), 'timer callback passed as `function Tk` belongs to the closure');
+  assert.ok(c.own.includes('Wd') && c.own.includes('Al') && c.own.includes('Fr'));
+  const capped = functionClosure('Hc', model, graph, { sharedCallers: 0 });
+  assert.deepEqual(capped.own, ['Hc'], 'helpers with more callers than allowed are listed as shared');
+  assert.ok(capped.shared.includes('Tk'));
+  const fp = closureFingerprint(c, model, graph);
+  assert.ok(fp.has('n:TimerStart') && fp.has('#:50') && fp.has('#:3'));
+  assert.equal(similarity(fp, fp), 1);
+  assert.equal(similarity(fp, new Set(['n:Other'])), 0);
+  const src = closureSource(c, model, FIXTURE.split(/\r?\n/));
+  assert.match(src.own, /^function Hc takes nothing returns boolean/);
+  assert.match(src.own, /function Tk takes nothing returns nothing[\s\S]*endfunction/);
+});
+
+test('boss call arguments come from the dispatcher parameter names', async () => {
+  const { bossCallArgs, summarizeBossTrace } = await import('./adapters/vlkt-boss-trace-summary.mjs');
+  assert.deepEqual(bossCallArgs('unit lA,real FE,real c7,real cZ'), { args: ['caster', '1000', 'target1.x', 'target1.y'], unknown: [] });
+  assert.deepEqual(bossCallArgs('unit lA,real FE,unit BL,real cS'), { args: ['caster', '1000', 'target1', '0'], unknown: [] });
+  assert.deepEqual(bossCallArgs('unit lA,real FE,integer kk'), { args: ['caster', '1000', '0'], unknown: ['integer kk'] });
+  const s = summarizeBossTrace({ errors: [], events: [
+    { t: 0.25, native: 'UnitDamageTarget', args: ['caster', 'target1', 500] },
+    { t: 0.3, native: 'SetUnitX', args: ['target1', 550] },
+    { t: 0.3, native: 'SetUnitY', args: ['target1', 0] },
+    { t: 0, native: 'TimerStart', args: ['timer#1', 0.3, true, 'function eBo57'] },
+  ] });
+  assert.deepEqual(s.hits, { target1: [{ t: 0.25, coef: 0.5 }] });
+  assert.deepEqual(s.moves.target1, { x: 550, y: 0, lastAt: 0.3 });
+  assert.deepEqual(s.timers, { 'eBo57 every 0.3s': 1 });
 });

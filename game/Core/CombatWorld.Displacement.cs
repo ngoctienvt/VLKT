@@ -105,7 +105,9 @@ public sealed partial class CombatWorld
         {
             dx = v.X - p.CenterX; dz = v.Z - p.CenterZ;
             double len = double.Hypot(dx, dz);
-            if (len < 1e-6) { dx = p.DirX; dz = p.DirZ; } else { dx /= len; dz /= len; }
+            // On the centre the map's angle is Atan2(0, 0) = 0: the unit moves |distance| toward WC3 angle 0
+            // (+X) whether it is pushed (angle centre→victim) or pulled (angle victim→centre, positive distance).
+            if (len < 1e-6) { dx = Math.Sign(distance); dz = 0; } else { dx /= len; dz /= len; }
         }
         Displace(v, dx * distance, dz * distance, eff.KnockbackSeconds);
         if (eff.KnockbackSeconds > 0)

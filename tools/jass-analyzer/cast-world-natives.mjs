@@ -68,6 +68,13 @@ export function createCastWorld(api, cfg = {}) {
   }
 
   const natives = {
+    // The cast world is an open, flat field: every point is walkable and an item placed
+    // anywhere stays there (maps probe pathing with SetItemPosition + GetItemX/Y).
+    IsTerrainPathable: () => false,
+    SetItemPosition: (it, x, y) => { if (it) { it.x = Number(x); it.y = Number(y); } },
+    GetItemX: it => it?.x ?? 0,
+    GetItemY: it => it?.y ?? 0,
+    SetItemVisible: () => {},
     CreateUnit: (...args) => {
       const u = initUnit(base.CreateUnit(...args));
       return u;

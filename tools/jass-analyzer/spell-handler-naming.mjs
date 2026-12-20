@@ -67,8 +67,12 @@ function callsInBranch(fn, start, model) {
   return out;
 }
 
-/** Find spell entries: [{ fn, code, handlers: string[], wholeFunction: boolean }]. */
-export function findSpellEntries(model, rawcodeGlobals) {
+/**
+ * Find spell entries: [{ fn, code, handlers: string[], wholeFunction: boolean }].
+ * With `graph`, a function called in a spell branch is a handler only when the entry function is its
+ * sole caller: shared helpers (angle, distance) called in the branch keep their own names.
+ */
+export function findSpellEntries(model, rawcodeGlobals, graph = null) {
   const entries = [];
   for (const fn of model.functions.values()) {
     const spellExprs = ['GetSpellAbilityId()'];
@@ -80,8 +84,9 @@ export function findSpellEntries(model, rawcodeGlobals) {
     fn.body.forEach((line, idx) => {
       const codes = comparedSpellIds(line, spellExprs, rawcodeGlobals);
       if (!codes.length) return;
-      const handlers = referencedFunctions(line, model);
+      let handlers = referencedFunctions(line, model);
       if (/^(if|elseif)\b/.test(line)) handlers.push(...callsInBranch(fn, idx, model));
+      if (graph) handlers = handlers.filter(h => [...(graph.callers.get(h) || [])].every(c => c === fn.name));
       for (const code of codes) found.push({ code, handlers: codes.length === 1 ? handlers : [] });
     });
     const distinct = new Set(found.map(f => f.code));
@@ -132,7 +137,7 @@ function referenceRole(name, model, graph) {
 export function nameSpellHandlers(model, graph, rawcodeGlobals, catalog, registry, ownOnly = new Set()) {
   const owner = new Map();
   const base = code => spellBaseName(code, catalog);
-  const entries = findSpellEntries(model, rawcodeGlobals);
+  const entries = findSpellEntries(model, rawcodeGlobals, graph);
   const handlerCodes = new Map();
   for (const e of entries) for (const h of e.handlers) {
     if (!handlerCodes.has(h)) handlerCodes.set(h, new Set());

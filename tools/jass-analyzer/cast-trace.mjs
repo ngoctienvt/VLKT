@@ -63,6 +63,23 @@ function prepareContext(rt, runner, world, level, ability, renames = new Map()) 
 }
 
 /**
+ * Argument of a direct call: a number, `caster`, `targetN`, `targetN.x`/`.y`, or a JASS global name.
+ */
+function resolveCallArg(arg, world, ctx) {
+  if (typeof arg === 'number') return arg;
+  const s = String(arg).trim();
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return Number(s);
+  if (s === 'caster') return world.caster;
+  const m = /^target(\d+)(?:\.(x|y))?$/.exec(s);
+  if (m) {
+    const u = world.targets[Number(m[1]) - 1];
+    if (!u) throw new Error(`call: no ${s}`);
+    return m[2] ? u[m[2]] : u;
+  }
+  return ctx.global(s);
+}
+
+/**
  * @param {object} opts
  * @param {string} opts.transpiledPath module from jass-transpile.mjs (renamed source gives readable traces)
  * @param {string} opts.ability 4-char rawcode
@@ -71,10 +88,13 @@ function prepareContext(rt, runner, world, level, ability, renames = new Map()) 
  * @param {(ctx) => void} [opts.prepare] map-specific setup (hero stats, skill levels), see prepareContext
  * @param {Map<string,string>} [opts.renames] original -> traced name, for `prepare`
  * @param {object} [opts.world] createCastWorld config (rng, baseDamage, life)
+ * @param {number} [opts.casterPlayer=0] [opts.targetPlayer=12] owners; a boss skill needs the boss on the hostile player
+ * @param {{fn: string, args: Array<string|number>}} [opts.call] call this JASS function directly instead of
+ *   firing spell events (for skills reached from AI code, such as boss skills); see resolveCallArg
  */
 export async function traceSpellCast(opts) {
   const { transpiledPath, ability, level = 1, seconds = 10, targets = 1, distance = 200, warmup = 5, catalog = new Map() } = opts;
-  const abilityId = [...ability].reduce((n, c) => (n << 8) | c.charCodeAt(0), 0) >>> 0;
+  const abilityId = [...(ability || '')].reduce((n, c) => (n << 8) | c.charCodeAt(0), 0) >>> 0;
   const scheduler = createTimerScheduler();
   const events = [];
   let castStart = null;
@@ -132,12 +152,12 @@ export async function traceSpellCast(opts) {
   // Spawn caster and targets, then fire the spell events.
   const w = cast.world;
   const N = rt._fn('Player');
-  w.caster = rt._fn('CreateUnit')(N(0), opts.casterType ? [...opts.casterType].reduce((n, c) => (n << 8) | c.charCodeAt(0), 0) : 0x48303030, 0, 0, 0);
+  w.caster = rt._fn('CreateUnit')(N(opts.casterPlayer ?? 0), opts.casterType ? [...opts.casterType].reduce((n, c) => (n << 8) | c.charCodeAt(0), 0) : 0x48303030, 0, 0, 0);
   w.caster.hero = true;
   w.caster.abilities.set(abilityId | 0, level);
   for (let i = 0; i < targets; i++) {
     const ang = (i / Math.max(targets, 1)) * Math.PI * 2;
-    w.targets.push(rt._fn('CreateUnit')(N(12), 0x6E303030, Math.cos(ang) * distance, Math.sin(ang) * distance, 180));
+    w.targets.push(rt._fn('CreateUnit')(N(opts.targetPlayer ?? 12), 0x6E303030, Math.cos(ang) * distance, Math.sin(ang) * distance, 180));
   }
   w.spell = { abilityId: abilityId | 0, x: w.targets[0]?.x ?? distance, y: w.targets[0]?.y ?? 0, eventId: 0, orderId: 0 };
   if (opts.prepare) run('prepare', () => opts.prepare(prepareContext(rt, runner, w, level, ability, opts.renames)));
@@ -145,7 +165,12 @@ export async function traceSpellCast(opts) {
   castRooted = true;
 
   const fired = [];
-  for (const phase of SPELL_PHASES) {
+  if (opts.call) {
+    const ctx = prepareContext(rt, runner, w, level, ability, opts.renames);
+    run(`call:${opts.call.fn}`, () => ctx.fn(opts.call.fn)(...opts.call.args.map(a => resolveCallArg(a, w, ctx))));
+    fired.push({ phase: 'CALL', fn: opts.call.fn });
+  }
+  for (const phase of opts.call ? [] : SPELL_PHASES) {
     const ev = rt._g(`EVENT_PLAYER_UNIT_SPELL_${phase}`);
     const evUnit = rt._g(`EVENT_UNIT_SPELL_${phase}`);
     w.spell.eventId = ev;

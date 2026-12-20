@@ -1870,7 +1870,101 @@
         "feCoef": "jass:z0K n03A: FE = BaseDamage*OV*nI0o8*16 → z2y(lA,FE,cS)"
       }
     },
-    "point": null,
+    "point": {
+      "id": "boss_n03A_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zOf → cMd22: lướt 50wc3/0.03125s tới điểm đích (R2I(d/50) bước, dừng nếu Vel sai), nổ r300 choáng 100%/1s + kéo 150wc3/0.3s về tâm; zOp → eBo57: thêm 4 nhịp 0.3s tại điểm đáp, r300, choáng 100%/1s",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Dash",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0,
+          "dashDistance": 21.875,
+          "dashSpeed": 25,
+          "dashStep": 0.78125,
+          "dashDamages": false
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 4.6875,
+          "afterDash": true,
+          "hitBuffs": [
+            {
+              "id": "stun_boss_zOf",
+              "name": "Choáng",
+              "isDebuff": true,
+              "control": "Stun",
+              "controlRatePct": 100,
+              "duration": 1
+            }
+          ],
+          "knockbackDistance": -2.34375,
+          "knockbackSeconds": 0.3
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 4.6875,
+          "afterDash": true,
+          "hitBuffs": [
+            {
+              "id": "stun_boss_zOf",
+              "name": "Choáng",
+              "isDebuff": true,
+              "control": "Stun",
+              "controlRatePct": 100,
+              "duration": 1
+            }
+          ],
+          "delay": 0.3,
+          "waves": 4,
+          "waveInterval": 0.3
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "EFF_explosion.mdl",
+            "anchor": "target"
+          }
+        ]
+      },
+      "sources": {
+        "dash": "jass:zOf struct365 bước qg4cv=50, V5a flaj; cự li tới điểm Ofcs (tầm 1400wc3)",
+        "damage": "jass:cMd22/eBo57 UnitDamageTarget fW=false (ATTACK_TYPE_HERO, ngoại phòng) FE, 5 đòn",
+        "control": "jass:cMd22/eBo57 zzQ $64 1.0; cMd22 zzy 150 .3 góc VQr(nạn nhân→điểm đáp)",
+        "vfx": "jass:cMd22/eBo57 J9=EFF_explosion.mdl tại điểm đáp",
+        "trace": "jass-analyzer trace --call zOf: chạm đất 0.25s (400wc3), đòn 0.25/0.55/0.85/1.15/1.45, kéo 400→250 khi tâm 300",
+        "fn": "jass:zOf (zOf → cMd22: lướt 50wc3/0.03125s tới điểm đích (R2I(d/50) bước, dừng nếu Vel sai), nổ r300 choáng 100%/1s + kéo 150wc3/0.3s về tâm; zOp → eBo57: thêm 4 nhịp 0.3s tại điểm đáp, r300, choáng 100%/1s)",
+        "feCoef": "jass:z0C n03A: FE = BaseDamage*OV*nI0o8*16 → zOf(lA,FE,c7,cZ)"
+      }
+    },
     "attack": {
       "id": "boss_n03A_attack",
       "name": "OikO CREEP_ATTACK_SKILL",
@@ -19949,7 +20043,130 @@
     "lineAfterPointSeconds": 2,
     "lineAfterPointMaxRange": 15.625,
     "sources": {},
-    "instant": null,
+    "instant": {
+      "id": "boss_n0BH_instant",
+      "name": "EMDl Boss_Instant 15s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 15,
+      "manaCost": 0,
+      "range": 7.8125,
+      "description": "zgw → ly9u: 20 đạn cách 0.1s từ vị trí boss hiện tại (bỏ qua nếu boss chết), góc tuyệt đối 24*n (480..24° giảm 24°); zgx/fu260 bay 25wc3/tick tối đa 40 tick (1000wc3), quét r80, chạm hoặc hết tầm → zg9 nổ r150, Physical FE, Choáng 100%/1s",
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "Line",
+          "waves": 20,
+          "delay": 0.1,
+          "waveInterval": 0.1,
+          "branchAnglesDeg": [
+            0
+          ],
+          "volleyRotationsDeg": [
+            480,
+            456,
+            432,
+            408,
+            384,
+            360,
+            336,
+            312,
+            288,
+            264,
+            240,
+            216,
+            192,
+            168,
+            144,
+            120,
+            96,
+            72,
+            48,
+            24
+          ],
+          "length": 15.625,
+          "travelSpeed": 12.5,
+          "lineWidth": 2.5,
+          "burstRadius": 2.34375,
+          "hitBuffs": [
+            {
+              "id": "stun_boss_zgw",
+              "name": "Choáng",
+              "isDebuff": true,
+              "control": "Stun",
+              "controlRatePct": 100,
+              "duration": 1
+            }
+          ],
+          "liveFacingVolley": true,
+          "liveFacingAbsolute": true
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "caster",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "launch",
+            "model": "EFF_rockmissile.mdl",
+            "from": "caster",
+            "angles": [
+              480,
+              456,
+              432,
+              408,
+              384,
+              360,
+              336,
+              312,
+              288,
+              264,
+              240,
+              216,
+              192,
+              168,
+              144,
+              120,
+              96,
+              72,
+              48,
+              24
+            ],
+            "anglesRelative": false,
+            "distance": 15.625,
+            "speed": 12.5,
+            "scale": 1
+          },
+          {
+            "kind": "hit",
+            "model": "EFF_rockmissile.mdl",
+            "anchor": "chest"
+          }
+        ]
+      },
+      "sources": {
+        "timer": "jass:zgw V5a .1 → ly9u, struct781 count 20, góc 24*count",
+        "geometry": "jass:zgx DnG cao +60, 40 tick; fu260 25wc3/tick, GroupEnumUnitsInRange r80, chạm thì dừng",
+        "impact": "jass:zg9 r$96=150, UnitDamageTarget fW=false (ngoại phòng) FE, zzQ $64 1.0",
+        "vfx": "jass:zgx DnG=EFF_rockmissile.mdl; zg9 DnG trên nạn nhân \"chest\"",
+        "trace": "jass-analyzer trace --call zgw (3 mục tiêu cách 400wc3 ở 0/120/240°): trúng 0.506/1.006/1.506/2.006s, mỗi đòn = FE",
+        "fn": "jass:zgw (zgw → ly9u: 20 đạn cách 0.1s từ vị trí boss hiện tại (bỏ qua nếu boss chết), góc tuyệt đối 24*n (480..24° giảm 24°); zgx/fu260 bay 25wc3/tick tối đa 40 tick (1000wc3), quét r80, chạm hoặc hết tầm → zg9 nổ r150, Physical FE, Choáng 100%/1s)",
+        "feCoef": "jass:z0X n0BH: FE = BaseDamage*OV*nI0o8*16 → zgw(lA,FE)"
+      }
+    },
     "line": null,
     "point": {
       "id": "boss_n0BH_point",
@@ -27998,7 +28215,101 @@
         "feCoef": "jass:z0K n0DO: FE = BaseDamage*OV*nI0o8*24 → zLu(lA,FE,f9,fx)"
       }
     },
-    "point": null,
+    "point": {
+      "id": "boss_n0DO_point",
+      "name": "Ofcs Boss_Point 8s",
+      "sectId": "",
+      "maxLevel": 1,
+      "cooldown": 8,
+      "manaCost": 0,
+      "range": 21.875,
+      "description": "zOf → cMd22: lướt 50wc3/0.03125s tới điểm đích (R2I(d/50) bước, dừng nếu Vel sai), nổ r300 choáng 100%/1s + kéo 150wc3/0.3s về tâm; zOp → eBo57: thêm 4 nhịp 0.3s tại điểm đáp, r300, choáng 100%/1s",
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell"
+      },
+      "effects": [
+        {
+          "kind": "Dash",
+          "damageKind": "Internal",
+          "scaleOnBaseAttack": true,
+          "statScale": 0,
+          "dashDistance": 21.875,
+          "dashSpeed": 25,
+          "dashStep": 0.78125,
+          "dashDamages": false
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 4.6875,
+          "afterDash": true,
+          "hitBuffs": [
+            {
+              "id": "stun_boss_zOf",
+              "name": "Choáng",
+              "isDebuff": true,
+              "control": "Stun",
+              "controlRatePct": 100,
+              "duration": 1
+            }
+          ],
+          "knockbackDistance": -2.34375,
+          "knockbackSeconds": 0.3
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "scaleOnBaseAttack": true,
+          "statScale": 0.816,
+          "shape": "TargetCircle",
+          "radius": 4.6875,
+          "afterDash": true,
+          "hitBuffs": [
+            {
+              "id": "stun_boss_zOf",
+              "name": "Choáng",
+              "isDebuff": true,
+              "control": "Stun",
+              "controlRatePct": 100,
+              "duration": 1
+            }
+          ],
+          "delay": 0.3,
+          "waves": 4,
+          "waveInterval": 0.3
+        }
+      ],
+      "vfx": {
+        "archetype": "AoE",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "BossCastPoint.mdl",
+            "anchor": "target",
+            "face": false,
+            "at": 0
+          },
+          {
+            "kind": "wave",
+            "model": "EFF_explosion.mdl",
+            "anchor": "target"
+          }
+        ]
+      },
+      "sources": {
+        "dash": "jass:zOf struct365 bước qg4cv=50, V5a flaj; cự li tới điểm Ofcs (tầm 1400wc3)",
+        "damage": "jass:cMd22/eBo57 UnitDamageTarget fW=false (ATTACK_TYPE_HERO, ngoại phòng) FE, 5 đòn",
+        "control": "jass:cMd22/eBo57 zzQ $64 1.0; cMd22 zzy 150 .3 góc VQr(nạn nhân→điểm đáp)",
+        "vfx": "jass:cMd22/eBo57 J9=EFF_explosion.mdl tại điểm đáp",
+        "trace": "jass-analyzer trace --call zOf: chạm đất 0.25s (400wc3), đòn 0.25/0.55/0.85/1.15/1.45, kéo 400→250 khi tâm 300",
+        "fn": "jass:zOf (zOf → cMd22: lướt 50wc3/0.03125s tới điểm đích (R2I(d/50) bước, dừng nếu Vel sai), nổ r300 choáng 100%/1s + kéo 150wc3/0.3s về tâm; zOp → eBo57: thêm 4 nhịp 0.3s tại điểm đáp, r300, choáng 100%/1s)",
+        "feCoef": "jass:z0C n0DO: FE = BaseDamage*OV*nI0o8*16 → zOf(lA,FE,c7,cZ)"
+      }
+    },
     "attack": null
   },
   {
