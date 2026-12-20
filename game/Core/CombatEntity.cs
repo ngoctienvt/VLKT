@@ -138,13 +138,18 @@ public sealed class CombatEntity
     private List<StatModifier> GetStatScaledPassiveModifiers(CombatStats stats)
     {
         var list = new List<StatModifier>();
-        if (SkillCatalog == null) return list;
         foreach (var (id, lv) in SkillLevels)
         {
-            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk)) continue;
+            if (lv <= 0 || SkillCatalog == null || !SkillCatalog.TryGetValue(id, out var sk)) continue;
             foreach (var pm in sk.PassiveMods)
                 if (pm.PerStat != null)
                     list.Add(new StatModifier("passive:" + id + ":per", pm.Stat, pm.ValueFor(lv, stats) - pm.At(lv)));
+        }
+        foreach (var b in Buffs.ActiveBuffs)
+        {
+            if (b.Def.ScaledMods.Count == 0) continue;
+            int lv = SkillLevels.GetValueOrDefault(b.Def.ScaledModsLevelSkillId, 0);
+            foreach (var pm in b.Def.ScaledMods) list.Add(new StatModifier(b.Def.Id, pm.Stat, pm.ValueFor(lv, stats)));
         }
         return list;
     }

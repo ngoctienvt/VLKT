@@ -231,6 +231,15 @@ public sealed class TagDamageBonusDef
     }
 }
 
+/// <summary>Hào quang gắn Buff lên đồng minh trong Radius mét quanh người đã học kỹ năng (kể cả bản thân).</summary>
+public sealed class SkillAuraDef
+{
+    public double Radius { get; set; }
+    /// <summary>Chỉ áp lên anh hùng (người chơi), như các buff chỉ có tác dụng với UNIT_TYPE_HERO.</summary>
+    public bool HeroesOnly { get; set; } = true;
+    public BuffDefinition Buff { get; set; } = new();
+}
+
 /// <summary>Thưởng tầng Mật Tịch Cao Cấp (map gốc qL == 2, rl[lk] = 1..10) của kỹ năng ô 14.</summary>
 public sealed class CaoCapBonusDef
 {
@@ -495,6 +504,8 @@ public sealed class SkillDefinition
     public List<string> Tags { get; set; } = new();
     public List<PassiveModDef> PassiveMods { get; set; } = new();
     public TagDamageBonusDef? TagDamageBonus { get; set; }
+    /// <summary>Hào quang của kỹ năng đã học (vd. A020/A021 Kim Cang Bất Hoại, Endurance Aura 900wc3).</summary>
+    public SkillAuraDef? Aura { get; set; }
     public List<SkillEffectDef> Effects { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
 

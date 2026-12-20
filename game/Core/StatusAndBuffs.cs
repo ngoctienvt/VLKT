@@ -60,6 +60,10 @@ public sealed class BuffDefinition
     public ControlStatus ImmuneControls { get; set; } = ControlStatus.None;
     /// <summary>Xác suất (0–100) giảm một nửa sát thương nhận vào (map gốc NDCS Linh Cổ S6V = 5 + L).</summary>
     public double DamageHalveChancePct { get; set; }
+    /// <summary>Chỉ số tính theo chỉ số của chính người mang buff (vd. B00J: min(floor(Nội công/15), 9+3L)%),
+    /// với L là cấp kỹ năng ScaledModsLevelSkillId của người mang (0 nếu chưa học).</summary>
+    public List<PassiveModDef> ScaledMods { get; set; } = new();
+    public string ScaledModsLevelSkillId { get; set; } = "";
     /// <summary>Ghi đè hệ ngũ hành của người mang buff (vd. MGTB Phụ Kỳ Lệnh chuyển theo Trận Kỳ gần nhất).</summary>
     public ElementType? OverrideElement { get; set; }
 
@@ -76,6 +80,7 @@ public sealed class BuffDefinition
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
         ImmuneControls = ImmuneControls, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
+        ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId,
         Modifiers = new List<StatModifier>(Modifiers)
     };
 }

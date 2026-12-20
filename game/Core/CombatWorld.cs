@@ -143,6 +143,7 @@ public sealed partial class CombatWorld
         TickDisplacements(dt);
         TickChannels(dt);
         BossRageRules.ApplyAura(AllEntities());
+        SkillAuraRules.Apply(AllEntities().ToList());
         TickForms(dt);
         TickTraps(dt);
         TickSummons(dt);

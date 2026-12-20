@@ -376,10 +376,21 @@
       "tags": [
         "passive"
       ],
-      "passiveMods": [],
+      "passiveMods": [
+        {
+          "stat": "BlockChancePct",
+          "base": 5,
+          "perLevel": 1
+        },
+        {
+          "stat": "BlockPct",
+          "base": 0.08,
+          "perLevel": 0.04
+        }
+      ],
       "sources": {
         "passiveMods": "jass:zwf A1==9 z8m(DIB,5+1L), z8m(DIO,.08+.04L)",
-        "unmodeled": "Tỉ lệ (5+1L)% (6..15%) hóa giải (8+4L)% (12..48%) sát thương phải chịu."
+        "block": "zqd L105876: random(0,100) < DIB thì sát thương ×(1−DIO)"
       }
     },
     "10": {

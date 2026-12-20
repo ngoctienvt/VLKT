@@ -72,7 +72,8 @@ public partial class CoopNetworkManager
         var res = DamageCalculator.Calculate(
             heroStats, tst, DamageKind.Physical,
             0, 1.0, mob.Buffs.IsWounded, oneHit ? 1.0 : _rng.NextDouble(), _rng.NextDouble(),
-            ignoreDodgeRoll: !oneHit && tst.BoQuaNeTranhPct > 0 ? _rng.NextDouble() : 1.0);
+            ignoreDodgeRoll: !oneHit && tst.BoQuaNeTranhPct > 0 ? _rng.NextDouble() : 1.0,
+            blockRoll: !oneHit && tst.BlockChancePct > 0 ? _rng.NextDouble() : 1.0);
         double dealt = res.IsDodged ? 0 : (oneHit ? Math.Max(res.FinalDamage, mob.CurrentHp) : res.FinalDamage);
         if (!res.IsDodged)
         {

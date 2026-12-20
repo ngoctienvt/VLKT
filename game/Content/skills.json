@@ -18063,6 +18063,30 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "aura": {
+      "radius": 14.0625,
+      "heroesOnly": true,
+      "buff": {
+        "id": "kim_cang_bat_hoai",
+        "name": "Kim Cang Bất Hoại",
+        "isDebuff": false,
+        "dispellable": false,
+        "duration": 1000000000,
+        "scaledMods": [
+          {
+            "stat": "DamageTakenDivPct",
+            "base": 0,
+            "perLevel": 0,
+            "perStat": "NoiCong",
+            "stepBase": 15,
+            "perStep": 0.01,
+            "capBase": 0.09,
+            "capPerLevel": 0.03
+          }
+        ],
+        "scaledModsLevelSkillId": "thieu_lam_tt_07"
+      }
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -18073,7 +18097,7 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "unmodeled": "jass:L105920 A020 Kim Cang Bất Hoại: mỗi 15 Nội công giảm 1% sát thương nhận vào, tối đa 9+3L% (L1=12%, L10=39%)"
+      "aura": "jass:L118428 học ô 7 thêm A020 (Aspb chứa A021 Endurance Aura, area 900wc3=14.0625m, buff B00J). zqd L105919: anh hùng mang B00J chịu sát thương ÷(1+min(floor(Nội công/15), 9+3L+12×Xg)%), L là cấp ô 7 của chính người bị đánh. Xg (trang bị) chưa port."
     }
   },
   {
@@ -20774,7 +20798,18 @@
     "tags": [
       "passive"
     ],
-    "passiveMods": [],
+    "passiveMods": [
+      {
+        "stat": "BlockChancePct",
+        "base": 5,
+        "perLevel": 1
+      },
+      {
+        "stat": "BlockPct",
+        "base": 0.08,
+        "perLevel": 0.04
+      }
+    ],
     "tagDamageBonus": null,
     "effects": [],
     "audio": {
@@ -20787,7 +20822,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zwf A1==9 z8m(DIB,5+1L), z8m(DIO,.08+.04L)",
-      "unmodeled": "Tỉ lệ (5+1L)% (6..15%) hóa giải (8+4L)% (12..48%) sát thương phải chịu."
+      "block": "zqd L105876: random(0,100) < DIB thì sát thương ×(1−DIO)"
     }
   },
   {

@@ -58,7 +58,8 @@ public static class DamageCalculator
         double critRoll,
         bool quang = false,
         double critBonusPct = 0,
-        double ignoreDodgeRoll = 1.0)
+        double ignoreDodgeRoll = 1.0,
+        double blockRoll = 1.0)
     {
         // zqi L105733: Độc sát (ur) đi nhánh riêng, không nhân hệ số tương khắc ngũ hành.
         double elemMul = (quang || kind == DamageKind.Poison) ? 1.0 : GetElementMultiplier(attacker.Element, defender.Element);
@@ -72,6 +73,10 @@ public static class DamageCalculator
         dmg *= elemMul;
         dmg *= 1 + attacker.DamageAmplificationPct;
         dmg *= 1.0 - Math.Clamp(defender.MienDichPct, 0.0, 0.999);
+        // zqd L105876: random(0,100) < DIB thì nhân (1 − DIO).
+        if (blockRoll * 100 < defender.BlockChancePct) dmg *= 1.0 - Math.Clamp(defender.BlockPct, 0.0, 1.0);
+        // zqd L105919 (B00J Kim Cang Bất Hoại): chia (1 + %), áp cho anh hùng bị đánh.
+        dmg /= 1.0 + Math.Max(0.0, defender.DamageTakenDivPct);
         // Hóa giải ngũ hành chỉ áp lên sát thương mang hệ (không phải Quang, không phải độc).
         if (!quang && kind != DamageKind.Poison && attacker.Element != ElementType.VoHe)
             dmg *= 1.0 - Math.Clamp(defender.HoaGiaiNguHanhPct, 0.0, 1.0);

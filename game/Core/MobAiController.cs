@@ -235,7 +235,8 @@ public sealed class MobAiController
         var res = DamageCalculator.Calculate(
             st, tst, dmgKind,
             0, 1.0, target.Buffs.IsWounded, rng.NextDouble(), rng.NextDouble(),
-            ignoreDodgeRoll: tst.BoQuaNeTranhPct > 0 ? rng.NextDouble() : 1.0);
+            ignoreDodgeRoll: tst.BoQuaNeTranhPct > 0 ? rng.NextDouble() : 1.0,
+            blockRoll: tst.BlockChancePct > 0 ? rng.NextDouble() : 1.0);
         if (!res.IsDodged && !target.Invulnerable)
         {
             target.CurrentHp = Math.Max(0, target.CurrentHp - res.FinalDamage);

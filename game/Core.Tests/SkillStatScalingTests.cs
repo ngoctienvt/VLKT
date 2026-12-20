@@ -112,3 +112,72 @@ public class PassiveModPerStatTests
         Assert.Equal(before + 20, hero.GetEffectiveStats().NgoaiPhong, 6);
     }
 }
+
+/// <summary>zqd: DIB/DIO (Linh Động Quyết) và B00J (Kim Cang Bất Hoại, hào quang A021).</summary>
+public class DamageTakenRulesTests
+{
+    private static CombatStats Atk() => new() { NgoaiCong = 1000 };
+
+    [Fact]
+    public void Block_RollUnderChance_ReducesByBlockPct()
+    {
+        var def = new CombatStats { NgoaiPhong = 0, BlockChancePct = 15, BlockPct = 0.48 };
+        double plain = DamageCalculator.Calculate(Atk(), new CombatStats { NgoaiPhong = 0 }, DamageKind.Physical, 0, 1, false, 0.99, 0.99).FinalDamage;
+        double hit = DamageCalculator.Calculate(Atk(), def, DamageKind.Physical, 0, 1, false, 0.99, 0.99, blockRoll: 0.14).FinalDamage;
+        double miss = DamageCalculator.Calculate(Atk(), def, DamageKind.Physical, 0, 1, false, 0.99, 0.99, blockRoll: 0.15).FinalDamage;
+        Assert.Equal(System.Math.Round(plain * 0.52, 2), hit, 2);
+        Assert.Equal(plain, miss, 2);
+    }
+
+    [Fact]
+    public void DamageTakenDiv_DividesByOnePlusPct()
+    {
+        double plain = DamageCalculator.Calculate(Atk(), new CombatStats(), DamageKind.Physical, 0, 1, false, 0.99, 0.99).FinalDamage;
+        double kc = DamageCalculator.Calculate(Atk(), new CombatStats { DamageTakenDivPct = 0.39 }, DamageKind.Physical, 0, 1, false, 0.99, 0.99).FinalDamage;
+        Assert.Equal(System.Math.Round(plain / 1.39, 2), kc, 2);
+    }
+
+    private static SkillDefinition KimCang() => new()
+    {
+        Id = "kc", IsPassive = true,
+        Aura = new SkillAuraDef
+        {
+            Radius = 14.0625,
+            Buff = new BuffDefinition
+            {
+                Id = "kim_cang_bat_hoai", Dispellable = false, Duration = 1e9, ScaledModsLevelSkillId = "kc",
+                ScaledMods = { new PassiveModDef { Stat = StatKey.DamageTakenDivPct, PerStat = StatKey.NoiCong, StepBase = 15, PerStep = 0.01, CapBase = 0.09, CapPerLevel = 0.03 } }
+            }
+        }
+    };
+
+    [Fact]
+    public void KimCang_AuraUsesWearerNoiCongAndOwnLevelCap()
+    {
+        var cat = new Dictionary<string, SkillDefinition> { ["kc"] = KimCang() };
+        var monk = new CombatEntity { Id = "monk", IsPlayer = true, SkillCatalog = cat };
+        monk.SkillLevels["kc"] = 10; monk.Potentials.NoiCong = 590;          // 600/15 = 40 → trần 39%
+        var ally = new CombatEntity { Id = "ally", IsPlayer = true, X = 14, SkillCatalog = cat };
+        ally.Potentials.NoiCong = 290;                                        // 300/15 = 20 → trần 9% (chưa học)
+        var far = new CombatEntity { Id = "far", IsPlayer = true, X = 15, SkillCatalog = cat };
+        var mob = new CombatEntity { Id = "mob", Team = 1, X = 1 };
+        SkillAuraRules.Apply(new[] { monk, ally, far, mob });
+        Assert.Equal(0.39, monk.GetEffectiveStats().DamageTakenDivPct, 6);
+        Assert.Equal(0.09, ally.GetEffectiveStats().DamageTakenDivPct, 6);
+        Assert.Equal(0, far.GetEffectiveStats().DamageTakenDivPct, 6);
+        Assert.Equal(0, mob.GetEffectiveStats().DamageTakenDivPct, 6);
+        ally.X = 20;
+        SkillAuraRules.Apply(new[] { monk, ally, far, mob });
+        Assert.Equal(0, ally.GetEffectiveStats().DamageTakenDivPct, 6);
+    }
+
+    [Fact]
+    public void Content_KimCangAndLinhDong()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var aura = db.Skills["thieu_lam_tt_07"].Aura!;
+        Assert.Equal(14.0625, aura.Radius, 6);
+        Assert.Equal(StatKey.DamageTakenDivPct, aura.Buff.ScaledMods.Single().Stat);
+        Assert.Contains(db.Skills["thuy_yen_ln_09"].PassiveMods, m => m.Stat == StatKey.BlockChancePct && m.Base == 5 && m.PerLevel == 1);
+    }
+}
