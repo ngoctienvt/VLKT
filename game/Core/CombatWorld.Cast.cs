@@ -568,7 +568,7 @@ public sealed partial class CombatWorld
     }
 
     /// <summary>Tạo bản sao buff với chỉ số / thời gian / sát thương DoT theo cấp kỹ năng và tầng Mật Tịch Cao Cấp (rl).</summary>
-    private static BuffDefinition LeveledBuff(CombatEntity caster, SkillEffectDef eff, int lv)
+    private BuffDefinition LeveledBuff(CombatEntity caster, SkillEffectDef eff, int lv)
     {
         var b = eff.Buff!;
         // JASS zV7 / zV8 scale only designated support effects, not every positive buff.
@@ -623,6 +623,8 @@ public sealed partial class CombatWorld
         if (eff.BuffOwnStatMods.Count > 0)
         {
             var st = caster.GetEffectiveStats();
+            double ownMult = eff.BuffOwnStatModsBonusChancePct > 0 && Rng.NextDouble() * 100 < eff.BuffOwnStatModsBonusChancePct
+                ? eff.BuffOwnStatModsBonusMult : 1;
             foreach (var m in eff.BuffOwnStatMods)
             {
                 double cur = m.Stat switch
@@ -633,7 +635,7 @@ public sealed partial class CombatWorld
                     StatKey.ThanPhap => caster.Potentials.ThanPhap + basePot,
                     _ => StatValue(st, m.Stat)
                 };
-                c.Modifiers.Add(new StatModifier(b.Id, m.Stat, Math.Floor(m.At(lv) * cur)));
+                c.Modifiers.Add(new StatModifier(b.Id, m.Stat, Math.Floor(Math.Floor(m.At(lv) * cur) * ownMult)));
             }
         }
         if (eff.DotScaleBase != 0 || eff.DotScalePerLevel != 0)

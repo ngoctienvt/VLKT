@@ -67,6 +67,15 @@ public sealed partial class CombatWorld
     private void OnWorldBuffTick(CombatEntity bearer, BuffInstance buff)
     {
         var d = buff.Def;
+        if (d.TickRandomControlRatePct > 0 && d.TickRandomControls.Count > 0)
+        {
+            int k = Rng.Next(1, Math.Max(1, d.TickRandomControlSlots) + 1);
+            if (k <= d.TickRandomControls.Count && FindEntity(buff.SourceEntityId) is { } ctlSrc)
+            {
+                var rc = d.TickRandomControls[k - 1];
+                GiveBuff(ctlSrc, bearer, CuongThiAttacks.ControlBuff(rc.Control, d.TickRandomControlRatePct, rc.Seconds), null);
+            }
+        }
         if (d.TickBearerMpLossPctIfPlayer > 0 || d.TickSourceHealPctMaxHp > 0 || d.TickSourceMpPctMaxMp > 0)
         {
             // gUtir: sau nhịp độc, anh hùng trúng mất 20% nội lực tối đa; người gắn hồi 15% nội lực và 15% sinh lực tối đa.

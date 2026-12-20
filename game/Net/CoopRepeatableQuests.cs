@@ -34,7 +34,8 @@ public partial class CoopNetworkManager
     {
         if (!CoMauRules.HasCoMau(s.Entity, Content.Skills)) return "Chỉ Ngũ Độc Cổ Sư mới nuôi Cổ Mẫu.";
         var ids = csv.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        return CoMauRules.FeedMany(s.Progression.CoMau, ids, JassIndexOfItem, id => s.Inventory.RemoveItem(id, 1));
+        return CoMauRules.FeedMany(s.Progression.CoMau, ids, JassIndexOfItem, id => s.Inventory.RemoveItem(id, 1),
+            CoMauRules.KeepLossChancePct(s.Entity), _rng);
     }
 
     internal string JassUnitName(string unitId)

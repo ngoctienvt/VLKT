@@ -13322,6 +13322,34 @@
         }
       ]
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].Duration",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].Waves",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].HitMultChancePct",
+        "op": "set"
+      },
+      {
+        "path": "Effects[1].HitMult",
+        "op": "set",
+        "base": 2,
+        "scale": 0
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -13356,7 +13384,7 @@
         "boundToTargetBuff": "doc_co",
         "sources": {
           "damage": "jass:zns/ych1 mỗi 32 nhịp (1s) VrK(WV, ((10+5L)*GetHeroInt+Ot)*zVS, ur), 15 lần; dừng khi mất PJpR.",
-          "unmodeledMatTich": "Mật tịch qo ô 3 (+giây), qd ô 3 (xác suất ×2)."
+          "matTich": "jass:zns Vcf=15+qo; ych1 random<=qd → ×2"
         }
       }
     ],
@@ -13437,6 +13465,31 @@
       "kind": "Co",
       "count": 1
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].OnHit[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].OnHit[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -13448,7 +13501,8 @@
         "length": 10,
         "travelSpeed": 14,
         "sources": {
-          "damage": "jass:zmM/sl992/zmv/xgul channel 1.5s (haste), oImzt=640wc3 (10m), r=120wc3, z8y(2.1+0.9L) (L1=300%)"
+          "damage": "jass:zmM/sl992/zmv/xgul channel 1.5s (haste), oImzt=640wc3 (10m), r=120wc3, z8y(2.1+0.9L) (L1=300%)",
+          "matTich": "jass:zmM si40 −(qd12+qd4)%, Sy8 ×(1+qo4%)"
         },
         "onHit": [
           {
@@ -13549,6 +13603,23 @@
         }
       ]
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].BuffOwnStatModsBonusChancePct",
+        "op": "set"
+      },
+      {
+        "path": "Effects[0].Buff.DamageNegateChancePct",
+        "op": "set",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -13564,7 +13635,7 @@
         },
         "sources": {
           "buff": "jass:zEQ 180s×(1+X6): giáp +int((.1+.02L)×giáp), E2 +int((.1+.02L)×E2); xknd/zXwa8 bị đánh random<=15 → zz5(15, 2s); gỡ HOJe (Huyễn Cổ), KzCc (Yêu Cổ).",
-          "unmodeledMatTich": "Mật tịch qd ô 5 (20% ×1.2), uO/qo ô 5 (DsN)."
+          "matTich": "jass:zEQ random<qd → ×1.2 (R2I); uO DsN +qo"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -13583,7 +13654,8 @@
         "removeTargetBuffIds": [
           "huyen_co",
           "yeu_co"
-        ]
+        ],
+        "buffOwnStatModsBonusMult": 1.2
       }
     ],
     "audio": {
@@ -13650,6 +13722,25 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Radius",
+        "op": "mul",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -13683,9 +13774,9 @@
         ],
         "sources": {
           "damage": "jass:zFZ/vasq3 3 đợt (8*flaj=0.25s), r=120wc3 (1.875m), z8y(1.75+0.75L) (L1=250%); ×zVS (Huyết Đỉnh Công)",
-          "unmodeled": "Mật tịch qo (+% sát thương) và qd (+% bán kính) chưa port.",
           "timing": "jass:vasq3 DjI=8, flaj=1/32s",
-          "proc": "jass:zFZ ysdc=L+7+KP (tối đa 80): DjM=(30×GetHeroInt+Ot)×zVS; vasq3 gọi zFY(...,DjM,3) cho mục tiêu đầu tiên trúng rồi tắt Djv"
+          "proc": "jass:zFZ ysdc=L+7+KP (tối đa 80): DjM=(30×GetHeroInt+Ot)×zVS; vasq3 gọi zFY(...,DjM,3) cho mục tiêu đầu tiên trúng rồi tắt Djv",
+          "matTich": "jass:zFZ Djr ×(1+qo%), DjP=120×(1+qd%)"
         },
         "delay": 0.25
       }
@@ -13773,6 +13864,41 @@
         }
       ]
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].Duration",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].HitBuffs[1].Duration",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].HitBuffs[1].VictimStatPctMods[0].Pct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].TickInterval",
+        "op": "set",
+        "caoCap": true,
+        "base": 2,
+        "scale": 0
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].TickRandomControlRatePct",
+        "op": "set",
+        "caoCap": true
+      }
+    ],
     "targetRequirements": [
       {
         "chuyenSinhAboveCasterBlocks": 2,
@@ -13792,12 +13918,52 @@
             "name": "Thi Cổ",
             "isDebuff": true,
             "duration": 30,
-            "modifiers": []
+            "modifiers": [],
+            "tickRandomControls": [
+              {
+                "control": "Stun",
+                "seconds": 1
+              },
+              {
+                "control": "Slow",
+                "seconds": 3
+              },
+              {
+                "control": "Seal",
+                "seconds": 1
+              },
+              {
+                "control": "Root",
+                "seconds": 2
+              },
+              {
+                "control": "Wounded",
+                "seconds": 3
+              },
+              {
+                "control": "Confuse",
+                "seconds": 3
+              }
+            ],
+            "tickRandomControlSlots": 8
+          },
+          {
+            "id": "thi_co_chinh_xac",
+            "name": "Thi Cổ: chính xác",
+            "isDebuff": true,
+            "duration": 30,
+            "victimStatPctMods": [
+              {
+                "stat": "ChinhXac",
+                "pct": 0,
+                "add": true
+              }
+            ]
           }
         ],
         "sources": {
           "buff": "jass:zoX 30s: S6H += (18+2L)*GetHeroInt*zVS*mH (mH=.5 khi mục tiêu hơn 1 cấp chuyển sinh); hàm sát thương chung: người mang S6H gây sát thương thì nhận lại S6H (×eKg3 .6 nếu bên bị đánh là anh hùng).",
-          "unmodeledMatTich": "Mật tịch qd ô 7 (+% thời gian, giảm E6), uO/qo ô 7 (khống chế ngẫu nhiên mỗi 2s), Nx ô 30 (zB8)."
+          "matTich": "jass:zoX VmH=30×(1+qd%), Vmc=qd%×E6 (cộng); pq7yh uO mỗi 64 flaj GetRandomInt(1,8): zzQ 1s/zzT 3s/zzj 1s/zz5 2s/zzh 3s/zzs 3s, tỉ lệ qo"
         },
         "hitBuffDealtReflectNoiCongBase": 18,
         "hitBuffDealtReflectNoiCongPerLevel": 2,
@@ -13884,6 +14050,30 @@
         }
       ]
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].BuffControlChargesBase",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].Buff.TickInterval",
+        "op": "set",
+        "base": 5,
+        "scale": 0
+      },
+      {
+        "path": "Effects[0].Buff.TickHealPctMaxHp",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -13896,7 +14086,7 @@
         },
         "sources": {
           "buff": "jass:zn0 180s×(1+X6): fj = 13+2L; các zz? khống chế qua lần lăn thì zzU trừ 1 thay vì dính, về 0 gỡ KzCc; gỡ HOJe, PjDK.",
-          "unmodeledMatTich": "Mật tịch qo ô 8 (+lần), qd ô 8 (hồi % máu mỗi 5s)."
+          "matTich": "jass:zn0 fj=13+2L+qo; zV46 Vlc 160 flaj hồi Vld=qd%×máu tối đa"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -13980,6 +14170,26 @@
       "kind": "Co",
       "count": 5
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -13991,7 +14201,8 @@
         "radius": 5.47,
         "duration": 15,
         "sources": {
-          "damage": "jass:zOe/lEugl/zOj/oG9b2 channel 1.5s (haste), r=350wc3 (5.47m), 15s mỗi 1s z8y(2.8+1.2L) (L1=400%)"
+          "damage": "jass:zOe/lEugl/zOj/oG9b2 channel 1.5s (haste), r=350wc3 (5.47m), 15s mỗi 1s z8y(2.8+1.2L) (L1=400%)",
+          "matTich": "jass:zOe VVe ×(1+qo%)"
         },
         "waves": 15,
         "waveInterval": 1,
@@ -14071,7 +14282,7 @@
     "cast": {
       "targeting": "self",
       "anim": "Spell",
-      "channelSeconds": 1.5,
+      "channelSeconds": 2,
       "hasteScaled": true
     },
     "tags": [
@@ -14094,6 +14305,19 @@
         }
       ]
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.02
+      },
+      {
+        "path": "Effects[0].Buff.Duration",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -14105,7 +14329,7 @@
         },
         "sources": {
           "buff": "jass:zEs 8s: z8m Ab +.99, DsW +.99, z8I +int((.13+.02L)×EF); HOJe→BpFA AOae +30% tốc chạy; gỡ PjDK, KzCc.",
-          "unmodeledMatTich": "Mật tịch qo ô 10 (+giây)."
+          "matTich": "jass:zd6 si40=2×(1−qd12%); zEs SWG=zV8(8+qo)"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -14223,6 +14447,46 @@
         }
       ]
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].Duration",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].ConditionalHitBuffs[0].TargetBuff.Duration",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].ConditionalHitBuffs[1].TargetBuff.Duration",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].ConditionalHitBuffs[2].TargetBuff.Duration",
+        "op": "add"
+      },
+      {
+        "path": "Effects[1].Waves",
+        "op": "add",
+        "scale": 0.5,
+        "floor": 1
+      },
+      {
+        "path": "Effects[2].Delay",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "targetRequirements": [
       {
         "lacksBuffId": "tam_co"
@@ -14241,7 +14505,13 @@
             "name": "Tàm Cổ",
             "isDebuff": true,
             "duration": 12,
-            "modifiers": []
+            "modifiers": [
+              {
+                "source": "tam_co",
+                "stat": "TakeExtraPoisonPct",
+                "value": 0
+              }
+            ]
           }
         ],
         "conditionalHitBuffs": [
@@ -14322,7 +14592,8 @@
         ],
         "sources": {
           "buff": "jass:zBV VeU(KvUW) 12s. PJpR+OKnP: rX,TO +.2 (lúc hết gỡ .25), C6zt/TloD không chỉ số; chỉ OKnP: z8m(người thi triển, Bu, −.25) và MP4s/RnG7 AOae −25% tốc đánh; chỉ PJpR: L5an/KfUj AOae −25% tốc chạy.",
-          "unmodeled": "AOae 900wc3 cũng áp cho đồng minh quanh mục tiêu; JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn (không chép lỗi này)."
+          "unmodeled": "AOae 900wc3 cũng áp cho đồng minh quanh mục tiêu; JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn (không chép lỗi này).",
+          "matTich": "jass:zBV STC=12+qd (STA 2 nhịp/1 độc), uO Dsf +qo%"
         }
       },
       {
@@ -14509,6 +14780,38 @@
       "kind": "VoAnh",
       "count": 30
     },
+    "matTich": [
+      {
+        "path": "Cast.ChannelSeconds",
+        "op": "add",
+        "slot": 12,
+        "scale": -0.015
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].OnHit[0].StatScale",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].OnHit[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -14520,7 +14823,8 @@
         "radius": 6.25,
         "duration": 15,
         "sources": {
-          "damage": "jass:znc/kuva/znF/nGvz channel 1.5s (haste); tâm đi từ người thi triển về trước 3wc3 mỗi flaj (1.5m/s) trong 15s, mỗi 1s r=400wc3 (6.25m) z8y(7+3L) (L1=1000%), aS=true, zz3 Âm hệ (×1.5 không phải boss/anh hùng). Không có trừ % sinh lực trong nGvz."
+          "damage": "jass:znc/kuva/znF/nGvz channel 1.5s (haste); tâm đi từ người thi triển về trước 3wc3 mỗi flaj (1.5m/s) trong 15s, mỗi 1s r=400wc3 (6.25m) z8y(7+3L) (L1=1000%), aS=true, zz3 Âm hệ (×1.5 không phải boss/anh hùng). Không có trừ % sinh lực trong nGvz.",
+          "matTich": "jass:znF VH5 ×(1+qo%), VHQ ×(1+qd%)"
         },
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,

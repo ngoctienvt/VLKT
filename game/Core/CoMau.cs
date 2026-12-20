@@ -85,25 +85,42 @@ public static class CoMauRules
     public static string NotEnoughMessage(CoKind k) => $"Số lượng {Name(k)} không đủ!";
 
     /// <summary>Gọi mỗi giây (bộ đếm 1s của rFmo). Đủ chu kỳ thì sinh sản nếu độ đói khát ≥ 30.</summary>
-    public static void Second(CoMauState st, int intervalSeconds, Random rng, List<string> say)
+    public static void Second(CoMauState st, int intervalSeconds, Random rng, List<string> say, bool kingBreed = false)
     {
         st.Timer++;
         if (st.Timer < intervalSeconds) return;
         st.Timer = 0;
         if (st.Hunger < MinHungerToBreed) { say.Add("Độ đói khát của Cổ Mẫu thấp hơn 30, không thể sinh sản!"); return; }
-        Breed(st, rng, say);
+        Breed(st, rng, say, kingBreed);
     }
 
-    /// <summary>Một lần sinh sản (iIu9, chưa có mật tịch Cổ Mẫu uO ô 2).</summary>
-    public static void Breed(CoMauState st, Random rng, List<string> say)
+    /// <summary>Một lần sinh sản (iIu9). kingBreed = yếu quyết Dưỡng Cổ cao cấp (uO ô 2): tổng 4 hệ 400 → Cổ Thần
+    /// (+4 mỗi loại trong 6 loại, +4 Cổ), ≥ 300 → Kim Cổ Vương (+5 cho 3 loại ngẫu nhiên, +2 Cổ), thay cho phần sinh theo hệ.</summary>
+    public static void Breed(CoMauState st, Random rng, List<string> say, bool kingBreed = false)
     {
         st.Hunger--;
-        int q9 = st.LineageSum / 32 + 4;
+        int sum = st.LineageSum;
+        int q9 = sum / 32 + 4;
+        bool king = false;
+        if (kingBreed && sum == 4 * LineageMax)
+        {
+            q9 += 4; king = true;
+            for (var k = CoKind.Doc; k <= CoKind.Huyen; k++) st.Add(k, 4);
+            say.Add("Cổ Mẫu đã sinh ra 4 Độc Cổ, Hương Cổ, Thi Cổ, Yêu Cổ, Tàm Cổ, Huyễn Cổ");
+        }
+        else if (kingBreed && sum >= 300)
+        {
+            q9 += 2; king = true;
+            var a = (CoKind)rng.Next(1, 3); var b = (CoKind)rng.Next(3, 5); var c = (CoKind)rng.Next(5, 7);
+            st.Add(a, 5); st.Add(b, 5); st.Add(c, 5);
+            say.Add($"Cổ Mẫu đã sinh ra 5 {Name(a)}, {Name(b)}, {Name(c)}");
+        }
         st.Add(CoKind.Co, q9);
         say.Add($"Cổ Mẫu đã sinh ra {q9} Cổ");
 
         void Give(CoKind k, int n) { st.Add(k, n); say.Add($"Cổ Mẫu đã sinh ra {n} {Name(k)}"); }
         CoKind Pick(CoKind a, CoKind b) => rng.Next(1, 3) == 1 ? a : b;
+        if (king) { Specials(); return; }
 
         int max = Math.Max(Math.Max(st.Doc, st.Huyet), Math.Max(st.Linh, st.Sa));
         if (max != 0 && max == st.Doc && st.Doc >= 20) Give(CoKind.Doc, st.Doc / 20);
@@ -117,20 +134,28 @@ public static class CoMauRules
         else if (st.Doc == st.Sa && st.Doc >= 20) Give(Pick(CoKind.Doc, CoKind.Yeu), st.Doc / 20);
         else if (st.Huyet == st.Sa && st.Sa >= 20) Give(Pick(CoKind.Thi, CoKind.Yeu), st.Sa / 20);
 
-        if (st.Linh == LineageMax) Give(CoKind.Linh, 1);
-        if (st.Sa == LineageMax) Give(CoKind.VoAnh, 1);
+        Specials();
+
+        void Specials()
+        {
+            if (st.Linh == LineageMax) Give(CoKind.Linh, 1);
+            if (st.Sa == LineageMax) Give(CoKind.VoAnh, 1);
+        }
     }
 
     public static bool CanFeed(int jassItem) => CoMauData.Feed.ContainsKey(jassItem);
 
     /// <summary>Cho Cổ Mẫu ăn một vật phẩm (một lượt của zF4).</summary>
-    public static void FeedOne(CoMauState st, int jassItem)
+    /// <param name="keepLossChancePct">zFI (uO Dưỡng Cổ ô 2): mỗi hệ bị giảm lăn (0–100) &lt; tỉ lệ này thì không giảm.</param>
+    public static void FeedOne(CoMauState st, int jassItem, double keepLossChancePct = 0, Random? rng = null)
     {
         if (!CoMauData.Feed.TryGetValue(jassItem, out var d)) return;
-        st.Doc = Shift(st.Doc, d.Doc);
-        st.Huyet = Shift(st.Huyet, d.Huyet);
-        st.Linh = Shift(st.Linh, d.Linh);
-        st.Sa = Shift(st.Sa, d.Sa);
+        int Keep(int delta) => delta < 0 && keepLossChancePct > 0 && (rng ?? Random.Shared).NextDouble() * 100 < keepLossChancePct ? 0 : delta;
+        int dd = Keep(d.Doc), dh = Keep(d.Huyet), dl = Keep(d.Linh), ds = Keep(d.Sa);
+        st.Doc = Shift(st.Doc, dd);
+        st.Huyet = Shift(st.Huyet, dh);
+        st.Linh = Shift(st.Linh, dl);
+        st.Sa = Shift(st.Sa, ds);
         int gain = HungerGain(jassItem);
         if (st.Hunger + gain > LineageMax) gain = LineageMax - st.Hunger;
         if (st.Hunger < LineageMax) st.Hunger += gain;
@@ -197,24 +222,32 @@ public static class CoMauRules
         => skills.Values.Any(sk => sk.CoMauBreeder != null && sk.SectId == e.SectId && sk.Branch == e.Branch);
 
     /// <summary>Cho ăn tối đa 8 vật phẩm (mỗi mục 1 cái). itemToJass: id runtime → chỉ số JASS; take: bỏ 1 cái khỏi túi.</summary>
-    public static string FeedMany(CoMauState st, IReadOnlyList<string> itemIds, Func<string, int?> itemToJass, Func<string, bool> take)
+    public static string FeedMany(CoMauState st, IReadOnlyList<string> itemIds, Func<string, int?> itemToJass, Func<string, bool> take,
+        double keepLossChancePct = 0, Random? rng = null)
     {
         int fed = 0;
         foreach (var id in itemIds.Take(FeedSlots))
         {
             if (itemToJass(id) is not { } j || !CanFeed(j)) continue;
             if (!take(id)) continue;
-            FeedOne(st, j);
+            FeedOne(st, j, keepLossChancePct, rng);
             fed++;
         }
         return fed == 0 ? "Không có vật phẩm nào Cổ Mẫu ăn được." : FeedReport(st);
     }
 
-    /// <summary>Cấp sinh sản của nhân vật: kỹ năng đã học có CoMauBreeder (null nếu không có).</summary>
+    /// <summary>Chu kỳ sinh sản của nhân vật: kỹ năng đã học có CoMauBreeder (null nếu không có). iIu9 so DIv với DIM − qd ô 3
+    /// (map gốc đọc qd ô 3, không phải ô 2 như mô tả "Rút ngắn thời gian sinh sản").</summary>
     public static int? IntervalFor(CombatEntity e, IReadOnlyDictionary<string, SkillDefinition> skills)
     {
         foreach (var (id, lv) in e.SkillLevels)
-            if (lv > 0 && skills.TryGetValue(id, out var sk) && sk.CoMauBreeder is { } b) return b.IntervalAt(lv);
+            if (lv > 0 && skills.TryGetValue(id, out var sk) && sk.CoMauBreeder is { } b) return Math.Max(1, b.IntervalAt(lv) - e.MatTich.Qd(3));
         return null;
     }
+
+    /// <summary>Dưỡng Cổ cao cấp (uO ô 2): sinh Cổ Thần / Kim Cổ Vương.</summary>
+    public static bool KingBreed(CombatEntity e) => e.MatTich.UO(2);
+
+    /// <summary>zFI: tỉ lệ (0–100) giữ hệ không giảm khi cho ăn = qo ô 2 nếu uO ô 2.</summary>
+    public static double KeepLossChancePct(CombatEntity e) => e.MatTich.UO(2) ? e.MatTich.Qo(2) : 0;
 }

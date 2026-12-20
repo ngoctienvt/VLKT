@@ -50,6 +50,13 @@ public static class CuongThiAttacks
     };
 
     // zzT: Tc5i (Aslo) chậm 90% tốc chạy, 75% tốc đánh.
+    /// <summary>Buff khống chế theo hàm zz? của map gốc (zzT chậm có −90% tốc chạy, −75% tốc đánh).</summary>
+    public static BuffDefinition ControlBuff(ControlStatus c, double chance, double sec) => c switch
+    {
+        ControlStatus.Slow => Slow(chance, sec),
+        _ => Ctl(c.ToString().ToLowerInvariant(), c, chance, sec),
+    };
+
     private static BuffDefinition Slow(double chance, double sec) => Ctl("slow", ControlStatus.Slow, chance, sec,
         new StatModifier("ct_slow", StatKey.TocChayPct, -0.9), new StatModifier("ct_slow", StatKey.TocDanhPct, -0.75));
     private static BuffDefinition Seal(double c, double s) => Ctl("seal", ControlStatus.Seal, c, s);

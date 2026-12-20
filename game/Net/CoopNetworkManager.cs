@@ -2191,7 +2191,7 @@ public partial class CoopNetworkManager : Node
         if (s.CoMauClock < 1.0) return;
         s.CoMauClock -= 1.0;
         var say = new List<string>();
-        CoMauRules.Second(s.Progression.CoMau, interval, _rng, say);
+        CoMauRules.Second(s.Progression.CoMau, interval, _rng, say, CoMauRules.KingBreed(s.Entity));
         if (say.Count == 0) return;
         foreach (var line in say) SendSystemMsgToPeer(s.PeerId, line);
         PushPlayerState(s.PeerId);

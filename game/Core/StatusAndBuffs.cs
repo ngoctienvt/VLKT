@@ -18,6 +18,13 @@ public enum ControlStatus
     Knockdown = 1 << 7  // Đánh ngã
 }
 
+/// <summary>Một khống chế trong bảng ngẫu nhiên (TickRandomControls): loại và số giây.</summary>
+public sealed class RandomControlDef
+{
+    public ControlStatus Control { get; set; }
+    public double Seconds { get; set; }
+}
+
 public sealed class VictimStatPctDef
 {
     public StatKey Stat { get; set; }
@@ -119,6 +126,11 @@ public sealed class BuffDefinition
     public string DrainPetKind { get; set; } = "";
     /// <summary>mhwjl uO ô 8: mỗi nhịp người mang còn hồi DrainPetPct × nội lực tối đa của chính mình.</summary>
     public bool DrainPetRestoresMp { get; set; }
+    /// <summary>pq7yh (Thi Cổ uO): mỗi nhịp lăn 1..TickRandomControlSlots; số k ≤ số mục thì người gắn buff gây khống chế thứ k
+    /// lên người mang với tỉ lệ TickRandomControlRatePct (0 = tắt).</summary>
+    public List<RandomControlDef> TickRandomControls { get; set; } = new();
+    public int TickRandomControlSlots { get; set; } = 8;
+    public double TickRandomControlRatePct { get; set; }
     /// <summary>Mỗi nhịp: độc sát AuraPoisonFlat lên tối đa AuraMaxTargets kẻ địch trong AuraRadius quanh người mang, tính cho người thi triển (zme/gt8ib Tà Độc Công).</summary>
     public double AuraPoisonFlat { get; set; }
     public double AuraRadius { get; set; }
@@ -181,7 +193,7 @@ public sealed class BuffDefinition
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
         ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
-        DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
+        DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
         VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods), SkipWhenZero = SkipWhenZero, NoRefresh = NoRefresh,

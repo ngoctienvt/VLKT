@@ -367,7 +367,8 @@ public sealed class CombatEntity
                 if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, tick, buff.Def.Id);
                 else CurrentHp = Math.Max(0, CurrentHp - tick);
             }
-            if (IsAlive && (buff.Def.TickBearerMpLossPctIfPlayer > 0 || buff.Def.TickSourceHealPctMaxHp > 0 || buff.Def.TickSourceMpPctMaxMp > 0))
+            if (IsAlive && (buff.Def.TickBearerMpLossPctIfPlayer > 0 || buff.Def.TickSourceHealPctMaxHp > 0 || buff.Def.TickSourceMpPctMaxMp > 0
+                || buff.Def.TickRandomControlRatePct > 0))
                 DamageSink?.OnBuffTick?.Invoke(this, buff);
         });
         if (expired != null) foreach (var id in expired) Buffs.Remove(id);

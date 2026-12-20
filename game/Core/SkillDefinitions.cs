@@ -572,6 +572,9 @@ public sealed partial class SkillEffectDef
     public List<PassiveModDef> BuffMods { get; set; } = new();
     /// <summary>Chỉ số buff cộng thêm theo tỉ lệ (Base + PerLevel × cấp) của chỉ số hiện có trên người thi triển (vd. TLVT ES, TLTT/DGT giáp).</summary>
     public List<PassiveModDef> BuffOwnStatMods { get; set; } = new();
+    /// <summary>Lăn (0–100) &lt; tỉ lệ này thì mỗi giá trị BuffOwnStatMods = floor(giá trị × BuffOwnStatModsBonusMult) (zEQ W9: qd% ×1.2).</summary>
+    public double BuffOwnStatModsBonusChancePct { get; set; }
+    public double BuffOwnStatModsBonusMult { get; set; } = 1;
     /// <summary>Tỉ lệ hồi máu mỗi nhịp theo cấp của buff (Base + PerLevel × cấp; vd. TLTT 0.02+0.01L, MGTC 0.05+0.01L).</summary>
     public double BuffTickHealPctBase { get; set; }
     public double BuffTickHealPctPerLevel { get; set; }
