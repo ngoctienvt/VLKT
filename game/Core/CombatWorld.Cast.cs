@@ -17,6 +17,12 @@ public sealed partial class CombatWorld
         if (FormBlocksCast(caster, out error)) return false;
         if (skill.IsPassive) { error = "Kỹ năng bị động, không thể thi triển."; return false; }
         if (caster.IsDancing && (skill.CastBlockedWhileDancing || skill.Dance != null)) { error = "Đang thi triển kỹ năng!"; return false; }
+        if (skill.RequiresComboFrom.Count > 0 && !skill.RequiresComboFrom.Any(id =>
+                caster.ComboWindows.TryGetValue(id, out var w) && Time >= w.From - 1e-9 && Time <= w.Until + 1e-9))
+        {
+            error = skill.RequiresComboMessage.Length > 0 ? skill.RequiresComboMessage : "Cần thi triển chiêu dẫn trước đó!";
+            return false;
+        }
         int lv = caster.SkillLevels.GetValueOrDefault(skill.Id, 0);
         if (lv <= 0) { error = "Chưa học kỹ năng này."; return false; }
         if (skill.Cast?.RequiresMount == true && !caster.GetEffectiveStats().IsMounted)
@@ -55,6 +61,8 @@ public sealed partial class CombatWorld
         }
         if (skill.NoKhiGain != 0) caster.AddNoKhi(skill.NoKhiGain);
         if (skill.EndsDance) EndDance(caster);
+        if (skill.ComboOpenSeconds > 0)
+            caster.ComboWindows[skill.Id] = (Time + skill.ComboOpenDelay, Time + skill.ComboOpenDelay + skill.ComboOpenSeconds);
         ReactiveBuffRules.OnCast(caster, skill.Id);
         if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
         if (spec != null && spec.Anim != "") PlayClip(caster, spec.Anim, spec.AnimSpeedFor(caster.GetEffectiveStats().TocDoXuatChieuPct), Math.Max(0.58, spec.HoldSeconds));

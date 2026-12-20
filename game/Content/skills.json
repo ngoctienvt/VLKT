@@ -19316,6 +19316,8 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "comboOpenSeconds": 4,
+    "comboOpenDelay": 0.09375,
     "effects": [
       {
         "kind": "AoE",
@@ -19357,7 +19359,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3",
-      "unmodeled": "Chuỗi chiêu 4 giây (zdW/SvK) cho Vi Đà Quyền, mật tịch uO/qo (thọ thương) và W9/qd chưa port; Ea5F (+100 kháng khống chế khi đánh) chưa port."
+      "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port; Ea5F (+100 kháng khống chế khi đánh) chưa port.",
+      "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối"
     }
   },
   {
@@ -19466,6 +19469,8 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "comboOpenSeconds": 4,
+    "comboOpenDelay": 0.09375,
     "effects": [
       {
         "kind": "AoE",
@@ -19508,7 +19513,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3"
+      "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3",
+      "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối"
     }
   },
   {
@@ -19615,6 +19621,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "requiresComboFrom": [
+      "thieu_lam_vt_03",
+      "thieu_lam_vt_05"
+    ],
+    "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
     "effects": [
       {
         "kind": "AoE",
@@ -19644,8 +19655,7 @@
         ],
         "sources": {
           "damage": "jass:xJjdx z8y(2.1+0.9L) (L1=300%, L10=1110%), qNrs 4 đợt r=$8C=140wc3=2.1875m, VrK(...,WV,VLk,fZ)",
-          "proc": "jass:zni/qNrs ysdc=L+7 cap80 → *1.7 + zz5(100%,2s)",
-          "unmodeled": "Yêu cầu chuỗi chiêu sau La Hán Quyền / Ca Diệp Thối"
+          "proc": "jass:zni/qNrs ysdc=L+7 cap80 → *1.7 + zz5(100%,2s)"
         }
       }
     ],
@@ -19658,7 +19668,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3"
+      "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3",
+      "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ"
     }
   },
   {
@@ -19703,6 +19714,11 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "requiresComboFrom": [
+      "thieu_lam_vt_03",
+      "thieu_lam_vt_05"
+    ],
+    "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
     "effects": [
       {
         "kind": "AoE",
@@ -19745,7 +19761,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:znV/zVh tại origin"
+      "vfx": "jass:znV/zVh tại origin",
+      "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ"
     }
   },
   {

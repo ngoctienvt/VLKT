@@ -639,6 +639,15 @@ public sealed class SkillDefinition
     public PeriodicSelfHealDef? PeriodicSelfHeal { get; set; }
     /// <summary>Vũ đạo Thúy Yên (YeC2 NHAY MUA): đứng múa, mỗi nhịp tốn nội lực, kết thúc thì hồi máu.</summary>
     public DanceDef? Dance { get; set; }
+    /// <summary>
+    /// Mở cửa sổ chuỗi chiêu sau khi thi triển: bắt đầu sau ComboOpenDelay giây, kéo dài ComboOpenSeconds giây
+    /// (vd. La Hán Quyền zdW→zdf: 3×flaj rồi 4 giây). Thi triển lại thì đóng cửa sổ cũ trước.
+    /// </summary>
+    public double ComboOpenSeconds { get; set; }
+    public double ComboOpenDelay { get; set; }
+    /// <summary>Chỉ thi triển được khi cửa sổ chuỗi chiêu của một trong các kỹ năng này đang mở (vd. Vi Đà Quyền cần SvK hoặc Sod).</summary>
+    public List<string> RequiresComboFrom { get; set; } = new();
+    public string RequiresComboMessage { get; set; } = "";
     /// <summary>Không thi triển được khi đang múa (map gốc VWC khóa các ô vũ đạo).</summary>
     public bool CastBlockedWhileDancing { get; set; }
     /// <summary>Thi triển kỹ năng này sẽ ngưng điệu múa đang diễn (vd. Đoạn Vân Quyết gỡ YeC2).</summary>

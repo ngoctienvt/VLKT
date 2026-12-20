@@ -248,6 +248,7 @@ public class SkillDataAndSimulationTests
         var near = dummies.First(d => d.Id == "left"); // kéo một hình nộm sát người để chiêu quanh người bán kính nhỏ vẫn có mục tiêu
         near.X = 1.5; near.Z = 0.5;
         if (s.Effects.Any(e => e.MatchLastZoneElement)) hero.LastZoneElement = ElementType.Thuy;
+        foreach (var from in s.RequiresComboFrom) hero.ComboWindows[from] = (0, 1e9); // chiêu nối chuỗi: giả lập đã ra chiêu dẫn
         var ok = world.TryCast(hero, s, dummies[0], 4, 0, out var res, out var err);
         Assert.True(ok, err);
         CombatTestKit.Run(world, hero, dummies, 12);

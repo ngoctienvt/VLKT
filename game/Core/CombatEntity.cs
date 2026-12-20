@@ -68,6 +68,8 @@ public sealed class CombatEntity
     public string DanceSkillId { get; set; } = "";
     public int DanceCastId { get; set; }
     public bool IsDancing => DanceCastId != 0;
+    /// <summary>Cửa sổ chuỗi chiêu theo id kỹ năng mở cửa sổ: (mở từ, đến) theo đồng hồ CombatWorld.Time.</summary>
+    public Dictionary<string, (double From, double Until)> ComboWindows { get; } = new();
     public bool IsDisplaced { get; internal set; }
     /// <summary>Bậc Mật Tịch (0/1/2 = qL) và tầng phụ Mật Tịch Cao Cấp (0..10 = rl[lk]).</summary>
     public int MatTichTier { get; set; }

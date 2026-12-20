@@ -623,3 +623,39 @@ public class DanceTests
         Assert.Equal(2, strikes);
     }
 }
+
+public class ComboChainTests
+{
+    [Fact]
+    public void ViDaQuyen_NeedsLaHanQuyenWindow_OpensAfterThreeTicks_LastsFourSeconds()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var lahan = db.Skills["thieu_lam_vt_03"];
+        var vida = db.Skills["thieu_lam_vt_07"];
+        Assert.Equal(new[] { "thieu_lam_vt_03", "thieu_lam_vt_05" }, vida.RequiresComboFrom);
+        var catalog = new Dictionary<string, SkillDefinition> { [lahan.Id] = lahan, [vida.Id] = vida };
+        var hero = CombatTestKit.Caster();
+        hero.SkillLevels[lahan.Id] = 1; hero.SkillLevels[vida.Id] = 1;
+        var dummies = CombatTestKit.Grid();
+        var all = new List<CombatEntity> { hero };
+        all.AddRange(dummies);
+        var world = new CombatWorld(catalog, new System.Random(5)) { EntitySource = () => all };
+        foreach (var e in all) world.Register(e);
+        hero.NoKhi = 10;
+
+        Assert.False(world.TryCast(hero, vida, null, 1, 0, out _, out var err));
+        Assert.Equal("Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!", err);
+
+        Assert.True(world.TryCast(hero, lahan, null, 1, 0, out _, out err), err);
+        var w = hero.ComboWindows[lahan.Id];
+        Assert.Equal(world.Time + 3d / 32, w.From, 6);
+        Assert.Equal(world.Time + 3d / 32 + 4, w.Until, 6);
+        Assert.False(world.TryCast(hero, vida, null, 1, 0, out _, out err));   // chưa đủ 3 tick
+        CombatTestKit.Run(world, hero, dummies, 1.0, 1d / 32);
+        Assert.True(world.TryCast(hero, vida, null, 1, 0, out _, out err), err);
+        Assert.Equal(w, hero.ComboWindows[lahan.Id]);                           // dùng không tiêu cờ
+        CombatTestKit.Run(world, hero, dummies, 3.5, 1d / 32);
+        Assert.False(world.TryCast(hero, vida, null, 1, 0, out _, out err));
+        Assert.Equal("Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!", err);
+    }
+}

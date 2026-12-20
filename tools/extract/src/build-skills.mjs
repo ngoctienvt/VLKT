@@ -69,6 +69,8 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       ...(o.attackedNoKhi ? { attackedNoKhi: o.attackedNoKhi } : {}),
       ...(o.periodicSelfHeal ? { periodicSelfHeal: o.periodicSelfHeal } : {}),
       ...(o.dance ? { dance: o.dance } : {}),
+      ...(o.comboOpenSeconds ? { comboOpenSeconds: o.comboOpenSeconds, comboOpenDelay: o.comboOpenDelay ?? 0 } : {}),
+      ...(o.requiresComboFrom ? { requiresComboFrom: o.requiresComboFrom, requiresComboMessage: o.requiresComboMessage ?? '' } : {}),
       ...(o.castBlockedWhileDancing ? { castBlockedWhileDancing: true } : {}),
       ...(o.endsDance ? { endsDance: true } : {}),
       ...(o.danceHitHeal ? { danceHitHeal: o.danceHitHeal } : {}),
