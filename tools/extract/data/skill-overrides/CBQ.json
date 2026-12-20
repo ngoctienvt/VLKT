@@ -266,11 +266,19 @@
           "buff": {
             "id": "thong_ty_quyen",
             "name": "Thông Tý Quyền",
-            "duration": 180
+            "duration": 180,
+            "modifiers": [
+              {
+                "source": "thong_ty_quyen",
+                "stat": "TangStNgoaiPct",
+                "value": 0
+              }
+            ]
           },
           "sources": {
             "buff": "jass:zMkg/zFO/hm7bt 180s",
-            "secondStrike": "Khi đánh Bá Vương Quyền tạo đòn thứ 2 bằng (50+5L)% sát thương chiêu thức (55..100%)."
+            "secondStrike": "Khi đánh Bá Vương Quyền tạo đòn thứ 2 bằng (50+5L)% sát thương chiêu thức (55..100%).",
+            "matTich": "jass:zOz W9 z8m(Bc, qd5%)"
           },
           "targetTeam": "Self",
           "radius": 0.1
@@ -283,7 +291,14 @@
       },
       "sources": {
         "vfx": "jass:zMkg"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -308,7 +323,19 @@
         }
       ],
       "sources": {
-        "passiveMods": "jass:zwS A1==6 z8m(co,.1+.02L), z8m(Xz,.1+.02L), z8W(700+300L)"
+        "passiveMods": "jass:zwS A1==6 z8m(co,.1+.02L), z8m(Xz,.1+.02L), z8W(700+300L)",
+        "reactiveBuff": "jass:lJup6 (Basa khi khảm ô 6) GetRandomReal ≤ qd6, chưa có SjJ → zBp z8d(vm,f5,WL) 3s"
+      },
+      "reactiveBuff": {
+        "onAttacked": true,
+        "yeuQuyetSlot": 6,
+        "buff": {
+          "id": "cbq_thien_can_hap_yeu_quyet",
+          "name": "Thiên Cân Hạp Yếu Quyết",
+          "duration": 3,
+          "immuneControls": "Slow, Stun, Confuse",
+          "modifiers": []
+        }
       }
     },
     "7": {

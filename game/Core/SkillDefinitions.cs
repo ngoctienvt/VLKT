@@ -853,6 +853,8 @@ public sealed class CastImmunityDef
     public bool Enabled { get; set; } = true;
     public ControlStatus Controls { get; set; } = ControlStatus.None;
     public bool Knockback { get; set; }
+    /// <summary>fT cộng thêm (0–100) suốt lần thi triển (VDK uO ô 12 VuO/Vun: z8m(fT, qo12)).</summary>
+    public double ControlImmunePct { get; set; }
 }
 
 public sealed class ItemCostDef

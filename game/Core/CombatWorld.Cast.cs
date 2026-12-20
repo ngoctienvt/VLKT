@@ -783,6 +783,7 @@ public sealed partial class CombatWorld
 
     private void GrantCastImmunity(CombatEntity caster, SkillDefinition skill, CastImmunityDef ci, SkillCastResult res, SkillCastSpec? spec)
     {
+        if (ci.Controls == ControlStatus.None && !ci.Knockback && ci.ControlImmunePct == 0) return;
         double last = _pending.Where(p => p.CastId == res.CastId).Select(p => p.DueAt).DefaultIfEmpty(Time).Max();
         double hold = ChannelOf(caster) is { } ch && ch.Skill == skill ? ch.Hold : spec?.HoldSeconds ?? 0;
         double seconds = Math.Max(Math.Max(last - Time, res.DashSeconds), hold);
@@ -792,6 +793,7 @@ public sealed partial class CombatWorld
             Id = id, Name = skill.Name, Duration = Math.Max(seconds, 0.1), Dispellable = false, ImmuneControls = ci.Controls
         };
         if (ci.Knockback) b.Modifiers.Add(new StatModifier(id, StatKey.KnockbackResistPct, 1));
+        if (ci.ControlImmunePct != 0) b.Modifiers.Add(new StatModifier(id, StatKey.ControlImmunePct, ci.ControlImmunePct));
         caster.Buffs.Replace(b, caster.Id);
         RaiseBuffGiven(caster, b, res);
     }

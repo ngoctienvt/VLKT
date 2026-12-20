@@ -293,7 +293,8 @@
         "barLabel": "Tích Dương Kiếm Khí"
       },
       "sources": {
-        "vfx": "jass:ms1br/zOF VDK_caster3.mdl + VDK_tichduongkiem1.mdl"
+        "vfx": "jass:ms1br/zOF VDK_caster3.mdl + VDK_tichduongkiem1.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
       },
       "matTich": [
         {
@@ -310,8 +311,24 @@
           "path": "Effects[0].Procs[0].NoCap",
           "op": "enable",
           "caoCap": true
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
+      }
     },
     "5": {
       "tags": [
@@ -614,14 +631,31 @@
         "barLabel": "Huyền Vũ Kiếm Trận"
       },
       "sources": {
-        "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl"
+        "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
       },
       "matTich": [
         {
           "path": "Effects[1].BuffDurationBase",
           "op": "add"
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
+      }
     },
     "9": {
       "tags": [
@@ -928,7 +962,8 @@
         "barLabel": "Bát Quái Kiếm Khí"
       },
       "sources": {
-        "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl"
+        "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
       },
       "matTich": [
         {
@@ -1034,8 +1069,24 @@
           "caoCap": true,
           "scale": 0.01,
           "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
+      }
     },
     "11": {
       "tags": [
@@ -1116,7 +1167,8 @@
         "barLabel": "Thái Ất Tam Thanh"
       },
       "sources": {
-        "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl"
+        "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
       },
       "matTich": [
         {
@@ -1134,8 +1186,24 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
+      }
     },
     "12": {
       "passive": true,

@@ -805,7 +805,18 @@
             "name": "Anh Hùng Khí",
             "isDebuff": false,
             "duration": 60,
-            "modifiers": []
+            "modifiers": [
+              {
+                "source": "buff_dgt_anh_hung_khi",
+                "stat": "MienDichPct",
+                "value": 0
+              },
+              {
+                "source": "buff_dgt_anh_hung_khi",
+                "stat": "ChinhXac",
+                "value": 0
+              }
+            ]
           },
           "buffMods": [
             {
@@ -837,7 +848,8 @@
           "buffDurationBase": 50,
           "buffDurationPerLevel": 10,
           "sources": {
-            "buff": "jass:zxw A1==10 znr (50+10*DMp)s giảm thời gian chậm/tê/hỗn/choáng 16+4L%, phòng thủ bạo kích 15+5L"
+            "buff": "jass:zxw A1==10 znr (50+10*DMp)s giảm thời gian chậm/tê/hỗn/choáng 16+4L%, phòng thủ bạo kích 15+5L",
+            "matTich": "jass:zEE W9 z8m(Ab, qd%), uO z8m(E6, qo)"
           }
         }
       ],
@@ -847,7 +859,19 @@
       },
       "sources": {
         "vfx": "jass:không có model riêng"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "11": {
       "tags": [

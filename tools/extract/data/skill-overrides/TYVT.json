@@ -811,8 +811,53 @@
         }
       ],
       "sources": {
-        "passiveMods": "jass:zwA A1==9 z8C/z8A(10+2L), wm/wO/EB/wB(.17+.03L)"
-      }
+        "passiveMods": "jass:zwA A1==9 z8C/z8A(10+2L), wm/wO/EB/wB(.17+.03L)",
+        "reactiveBuff": "jass:kNyg uO ô 9 khi múa, z8q ≤ 40 → zc4 z8A/z8C(10qo) 160 flaj, S9K khóa 800 flaj"
+      },
+      "reactiveBuff": {
+        "enabled": false,
+        "onAttacked": true,
+        "hpPctAtMost": 40,
+        "requireBuffId": "thuy_yen_vu_dao",
+        "cooldownKey": "thuy_yen_09_thien_lai",
+        "cooldownBase": 25,
+        "buff": {
+          "id": "thuy_yen_thien_lai_yeu_quyet",
+          "name": "Thiên Lại Yếu Quyết",
+          "duration": 5,
+          "modifiers": [
+            {
+              "source": "thuy_yen_thien_lai_yeu_quyet",
+              "stat": "NgoaiPhong",
+              "value": 0
+            },
+            {
+              "source": "thuy_yen_thien_lai_yeu_quyet",
+              "stat": "NoiPhong",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "matTich": [
+        {
+          "path": "ReactiveBuff.Enabled",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "ReactiveBuff.Buff.Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 10
+        },
+        {
+          "path": "ReactiveBuff.Buff.Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 10
+        }
+      ]
     },
     "10": {
       "tags": [

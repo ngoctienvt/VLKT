@@ -2011,6 +2011,13 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.Modifiers[0].Value",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -2018,11 +2025,19 @@
         "buff": {
           "id": "thong_ty_quyen",
           "name": "Thông Tý Quyền",
-          "duration": 180
+          "duration": 180,
+          "modifiers": [
+            {
+              "source": "thong_ty_quyen",
+              "stat": "TangStNgoaiPct",
+              "value": 0
+            }
+          ]
         },
         "sources": {
           "buff": "jass:zMkg/zFO/hm7bt 180s",
-          "secondStrike": "Khi đánh Bá Vương Quyền tạo đòn thứ 2 bằng (50+5L)% sát thương chiêu thức (55..100%)."
+          "secondStrike": "Khi đánh Bá Vương Quyền tạo đòn thứ 2 bằng (50+5L)% sát thương chiêu thức (55..100%).",
+          "matTich": "jass:zOz W9 z8m(Bc, qd5%)"
         },
         "targetTeam": "Self",
         "radius": 0.1
@@ -2091,6 +2106,17 @@
       }
     ],
     "tagDamageBonus": null,
+    "reactiveBuff": {
+      "onAttacked": true,
+      "yeuQuyetSlot": 6,
+      "buff": {
+        "id": "cbq_thien_can_hap_yeu_quyet",
+        "name": "Thiên Cân Hạp Yếu Quyết",
+        "duration": 3,
+        "immuneControls": "Slow, Stun, Confuse",
+        "modifiers": []
+      }
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -2101,7 +2127,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "passiveMods": "jass:zwS A1==6 z8m(co,.1+.02L), z8m(Xz,.1+.02L), z8W(700+300L)"
+      "passiveMods": "jass:zwS A1==6 z8m(co,.1+.02L), z8m(Xz,.1+.02L), z8W(700+300L)",
+      "reactiveBuff": "jass:lJup6 (Basa khi khảm ô 6) GetRandomReal ≤ qd6, chưa có SjJ → zBp z8d(vm,f5,WL) 3s"
     }
   },
   {
@@ -7856,6 +7883,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.Modifiers[0].Value",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Buff.Modifiers[1].Value",
+        "op": "set",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -7867,7 +7906,18 @@
           "name": "Anh Hùng Khí",
           "isDebuff": false,
           "duration": 60,
-          "modifiers": []
+          "modifiers": [
+            {
+              "source": "buff_dgt_anh_hung_khi",
+              "stat": "MienDichPct",
+              "value": 0
+            },
+            {
+              "source": "buff_dgt_anh_hung_khi",
+              "stat": "ChinhXac",
+              "value": 0
+            }
+          ]
         },
         "buffMods": [
           {
@@ -7899,7 +7949,8 @@
         "buffDurationBase": 50,
         "buffDurationPerLevel": 10,
         "sources": {
-          "buff": "jass:zxw A1==10 znr (50+10*DMp)s giảm thời gian chậm/tê/hỗn/choáng 16+4L%, phòng thủ bạo kích 15+5L"
+          "buff": "jass:zxw A1==10 znr (50+10*DMp)s giảm thời gian chậm/tê/hỗn/choáng 16+4L%, phòng thủ bạo kích 15+5L",
+          "matTich": "jass:zEE W9 z8m(Ab, qd%), uO z8m(E6, qo)"
         }
       }
     ],
@@ -28441,6 +28492,50 @@
       }
     ],
     "tagDamageBonus": null,
+    "reactiveBuff": {
+      "enabled": false,
+      "onAttacked": true,
+      "hpPctAtMost": 40,
+      "requireBuffId": "thuy_yen_vu_dao",
+      "cooldownKey": "thuy_yen_09_thien_lai",
+      "cooldownBase": 25,
+      "buff": {
+        "id": "thuy_yen_thien_lai_yeu_quyet",
+        "name": "Thiên Lại Yếu Quyết",
+        "duration": 5,
+        "modifiers": [
+          {
+            "source": "thuy_yen_thien_lai_yeu_quyet",
+            "stat": "NgoaiPhong",
+            "value": 0
+          },
+          {
+            "source": "thuy_yen_thien_lai_yeu_quyet",
+            "stat": "NoiPhong",
+            "value": 0
+          }
+        ]
+      }
+    },
+    "matTich": [
+      {
+        "path": "ReactiveBuff.Enabled",
+        "op": "enable",
+        "caoCap": true
+      },
+      {
+        "path": "ReactiveBuff.Buff.Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 10
+      },
+      {
+        "path": "ReactiveBuff.Buff.Modifiers[1].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 10
+      }
+    ],
     "effects": [],
     "audio": {
       "castSound": "",
@@ -28451,7 +28546,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "passiveMods": "jass:zwA A1==9 z8C/z8A(10+2L), wm/wO/EB/wB(.17+.03L)"
+      "passiveMods": "jass:zwA A1==9 z8C/z8A(10+2L), wm/wO/EB/wB(.17+.03L)",
+      "reactiveBuff": "jass:kNyg uO ô 9 khi múa, z8q ≤ 40 → zc4 z8A/z8C(10qo) 160 flaj, S9K khóa 800 flaj"
     }
   },
   {
@@ -31407,8 +31503,24 @@
         "path": "Effects[0].Procs[0].NoCap",
         "op": "enable",
         "caoCap": true
+      },
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 12,
+        "caoCap": true
+      },
+      {
+        "path": "CastImmunity.ControlImmunePct",
+        "op": "set",
+        "slot": 12,
+        "caoCap": true
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 0
+    },
     "effects": [
       {
         "kind": "Projectile",
@@ -31450,7 +31562,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:ms1br/zOF VDK_caster3.mdl + VDK_tichduongkiem1.mdl"
+      "vfx": "jass:ms1br/zOF VDK_caster3.mdl + VDK_tichduongkiem1.mdl",
+      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
     }
   },
   {
@@ -31845,8 +31958,24 @@
       {
         "path": "Effects[1].BuffDurationBase",
         "op": "add"
+      },
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 12,
+        "caoCap": true
+      },
+      {
+        "path": "CastImmunity.ControlImmunePct",
+        "op": "set",
+        "slot": 12,
+        "caoCap": true
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 0
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -31900,7 +32029,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl"
+      "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl",
+      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
     }
   },
   {
@@ -32240,8 +32370,24 @@
         "caoCap": true,
         "scale": 0.01,
         "requireCasterBuff": "vdk_kiem_tran"
+      },
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 12,
+        "caoCap": true
+      },
+      {
+        "path": "CastImmunity.ControlImmunePct",
+        "op": "set",
+        "slot": 12,
+        "caoCap": true
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 0
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -32382,7 +32528,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl"
+      "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl",
+      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
     }
   },
   {
@@ -32470,8 +32617,24 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable",
+        "slot": 12,
+        "caoCap": true
+      },
+      {
+        "path": "CastImmunity.ControlImmunePct",
+        "op": "set",
+        "slot": 12,
+        "caoCap": true
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 0
+    },
     "effects": [
       {
         "kind": "Projectile",
@@ -32516,7 +32679,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl"
+      "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl",
+      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
     }
   },
   {
