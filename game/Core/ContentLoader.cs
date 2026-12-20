@@ -60,6 +60,7 @@ public sealed class ContentDatabase
     public Dictionary<string, DungeonDefinition> Dungeons { get; } = new();
     public NpcCatalogData NpcCatalog { get; private set; } = new();
     public SandboxData? Sandbox { get; private set; }
+    public WorldBossScheduleData WorldBosses { get; private set; } = new();
     public string ContentHash { get; private set; } = "";
 
     private static readonly JsonSerializerOptions Opts = new()
@@ -108,6 +109,14 @@ public sealed class ContentDatabase
         LoadList<NpcDefinition>("npcs.json", x => db.Npcs[x.Id] = x);
         LoadList<QuestDefinition>("quests.json", x => db.Quests[x.Id] = x);
         LoadList<DungeonDefinition>("dungeons.json", x => db.Dungeons[x.Id] = x);
+
+        string wbPath = Path.Combine(contentDir, "world-bosses.json");
+        if (File.Exists(wbPath))
+        {
+            string txt = File.ReadAllText(wbPath);
+            hashBuilder.Append("world-bosses.json").Append(':').Append(txt);
+            db.WorldBosses = JsonSerializer.Deserialize<WorldBossScheduleData>(txt, Opts) ?? new();
+        }
 
         string npcCatPath = Path.Combine(contentDir, "npc-catalog.json");
         if (File.Exists(npcCatPath))

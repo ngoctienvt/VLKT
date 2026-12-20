@@ -1,0 +1,142 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace VLKT.Core;
+
+/// <summary>Một điểm xuất hiện (toạ độ WC3, tâm rect gốc).</summary>
+public sealed class WorldBossPoint
+{
+    public double X { get; set; }
+    public double Y { get; set; }
+}
+
+/// <summary>Boss Hoàng Kim: edpy1 Vvf(chu kỳ) → VbN(unit, rect, thời gian tồn tại, ô TAB).</summary>
+public sealed class HoangKimBossDef
+{
+    public int Slot { get; set; }
+    public string UnitId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public double PeriodSeconds { get; set; }
+    public double LifetimeSeconds { get; set; }
+    public string Announce { get; set; } = "";
+    /// <summary>Nhiều điểm thì mỗi lần chọn ngẫu nhiên một (Nguyệt Lượng Thố: VOB[GetRandomInt(1,8)]).</summary>
+    public List<WorldBossPoint> Spawns { get; set; } = new();
+    public string Source { get; set; } = "";
+}
+
+/// <summary>Boss thế giới một lần: edpy1 Vvp(giây) → CreateUnit tại rect, không hồi sinh.</summary>
+public sealed class OnceWorldBossDef
+{
+    public string UnitId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public double AtSeconds { get; set; }
+    public string Announce { get; set; } = "";
+    public WorldBossPoint Spawn { get; set; } = new();
+    public string Source { get; set; } = "";
+}
+
+public sealed class WorldBossScheduleData
+{
+    public List<HoangKimBossDef> HoangKim { get; set; } = new();
+    public List<OnceWorldBossDef> Once { get; set; } = new();
+
+    public bool IsScheduled(string unitId) =>
+        HoangKim.Any(h => h.UnitId == unitId) || Once.Any(o => o.UnitId == unitId);
+}
+
+public enum WorldBossEventKind { Spawn, Despawn }
+
+/// <summary>Sự kiện lịch boss: tạo boss (kèm lời rao và thời hạn) hoặc xoá boss Hoàng Kim hết giờ.</summary>
+public readonly record struct WorldBossEvent(WorldBossEventKind Kind, string UnitId, string Name, double X, double Y,
+    int Slot, double LifetimeSeconds, string Announce);
+
+/// <summary>Trạng thái một ô TAB của boss Hoàng Kim: EA = lần xuất hiện tới, Fr = mốc hiển thị (hết giờ khi đang sống).</summary>
+public readonly record struct HoangKimTimer(int Slot, string Name, double NextSpawnAt, double? DespawnAt);
+
+/// <summary>
+/// Lịch boss thế giới theo đồng hồ trận (Fv, giây). Hoàng Kim: timer lặp chu kỳ P (lần đầu ở P), mỗi lần tạo boss sống tối đa
+/// L giây (lKzoh mỗi 1s đếm L rồi RemoveUnit nếu chưa chết); một lần: timer một phát. Host gọi <see cref="Advance"/>.
+/// </summary>
+public sealed class WorldBossScheduler
+{
+    private readonly WorldBossScheduleData _data;
+    private readonly Random _rng;
+    private readonly Dictionary<int, double> _next = new();
+    private readonly Dictionary<int, double> _despawnAt = new();
+    private readonly HashSet<int> _onceFired = new();
+
+    public double Time { get; private set; }
+
+    public WorldBossScheduler(WorldBossScheduleData data, Random rng)
+    {
+        _data = data;
+        _rng = rng;
+        foreach (var h in data.HoangKim) _next[h.Slot] = h.PeriodSeconds;
+    }
+
+    public List<WorldBossEvent> Advance(double dt)
+    {
+        Time += dt;
+        var events = new List<WorldBossEvent>();
+        foreach (var h in _data.HoangKim)
+        {
+            if (_despawnAt.TryGetValue(h.Slot, out double until) && Time >= until)
+            {
+                _despawnAt.Remove(h.Slot);
+                events.Add(new(WorldBossEventKind.Despawn, h.UnitId, h.Name, 0, 0, h.Slot, 0, ""));
+            }
+            while (h.PeriodSeconds > 0 && Time >= _next[h.Slot])
+            {
+                double at = _next[h.Slot];
+                _next[h.Slot] = at + h.PeriodSeconds;
+                if (h.Spawns.Count == 0) continue;
+                var p = h.Spawns[h.Spawns.Count == 1 ? 0 : _rng.Next(h.Spawns.Count)];
+                _despawnAt[h.Slot] = at + h.LifetimeSeconds;
+                events.Add(new(WorldBossEventKind.Spawn, h.UnitId, h.Name, p.X, p.Y, h.Slot, h.LifetimeSeconds, h.Announce));
+            }
+        }
+        for (int i = 0; i < _data.Once.Count; i++)
+        {
+            var o = _data.Once[i];
+            if (_onceFired.Contains(i) || Time < o.AtSeconds) continue;
+            _onceFired.Add(i);
+            events.Add(new(WorldBossEventKind.Spawn, o.UnitId, o.Name, o.Spawn.X, o.Spawn.Y, 0, 0, o.Announce));
+        }
+        return events;
+    }
+
+    /// <summary>Boss Hoàng Kim chết: lKzoh thấy VjQ → đặt lại Fr = EA (ô TAB quay về đếm tới lần sau).</summary>
+    public void NotifyKilled(int slot) => _despawnAt.Remove(slot);
+
+    public IEnumerable<HoangKimTimer> Timers() => _data.HoangKim.Select(h => new HoangKimTimer(h.Slot, h.Name, _next[h.Slot],
+        _despawnAt.TryGetValue(h.Slot, out double d) ? d : null));
+}
+
+/// <summary>Hồi sinh quái thế giới theo zzc/tC09 của map gốc.</summary>
+public static class MobRespawnRules
+{
+    /// <summary>zzc: 10s; TAUREN +90; n01V +120; có Dxbf (Mật Thất) = 600; n04W +300.</summary>
+    public static double Seconds(string unitId, bool isBoss, bool matThatSuMon)
+    {
+        double s = 10;
+        if (isBoss) s += 90;
+        if (unitId == "n01V") s += 120;
+        if (matThatSuMon) s = 600;
+        if (unitId == "n04W") s += 300;
+        return s;
+    }
+
+    /// <summary>Quái có Dxbf (CREEP_MAT_THAT_SU_MON) trong object data.</summary>
+    public static readonly HashSet<string> MatThatSuMon = new() { "n0A2", "n0A3", "n0A4", "n0A5", "n0A6" };
+
+    /// <summary>
+    /// tC09: quái không phải TAUREN hồi sinh thành Tinh Anh nếu GetRandomReal(0,100) ≤ 2 + OV, với OV = 2 − m6
+    /// (mỗi 100 lần hạ của người giết: 17 − m6), m6 = 2.4 + May mắn (X7) của người giết.
+    /// </summary>
+    public static double EliteChancePct(double killerMayMan, bool hundredthKill) => 2 + (hundredthKill ? 17 : 2) - (2.4 + killerMayMan);
+
+    /// <summary>zzl: công ×1.6, giáp ×2, nội phòng ×2, máu ×4.</summary>
+    public const double EliteAttackMult = 1.6, EliteDefenseMult = 2, EliteHpMult = 4;
+    public const string EliteNamePrefix = "[ Tinh Anh ] ";
+}

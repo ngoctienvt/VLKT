@@ -339,6 +339,8 @@ public partial class CoopNetworkManager : Node
                     int bossIdx = 0;
                     foreach (var sp in ws.WorldBosses)
                     {
+                        // Boss Hoàng Kim / boss thế giới một lần do lịch edpy1 tạo (CoopWorldBosses), không đặt sẵn.
+                        if (Content.WorldBosses.IsScheduled(sp.UnitId)) continue;
                         var ent = BuildMobEntity($"boss_{sp.UnitId}_{bossIdx++}", sp, isPreplacedBoss: true);
                         var ai = BuildMobAi(sp.UnitId);
                         Mobs[ent.Id] = (ent, ai, "world", 0.0);
@@ -418,7 +420,7 @@ public partial class CoopNetworkManager : Node
             HomeZ = gz,
             FacingDeg = sp.FacingDeg,
             CollisionRadius = cat?.CollisionRadius ?? 0.5,
-            RespawnSeconds = cat?.RespawnSeconds ?? (isBoss ? 180.0 : isDummy ? 30.0 : 12.0),
+            RespawnSeconds = MobRespawnRules.Seconds(sp.UnitId, isBoss, MobRespawnRules.MatThatSuMon.Contains(sp.UnitId)),
             ExpReward = cat?.ExpReward ?? (isDummy ? 0 : isBoss ? 2500 : 120),
             DropTableId = isDummy ? "" : (cat?.DropTableId ?? (isBoss ? "drop_wb_lv30" : "drop_train_lv1")),
             BaseStats = new CombatStats
@@ -675,6 +677,7 @@ public partial class CoopNetworkManager : Node
 
         TickPets(delta);
         TickEliteEvents(delta);
+        TickWorldBosses(delta);
 
         // 2. Mobs AI & Respawn (spatially culled for 60 FPS with 1,192+ world mobs)
         var allPlayers = Sessions.Values.Select(p => p.Entity).ToList();
@@ -699,6 +702,7 @@ public partial class CoopNetworkManager : Node
                         mob.DeathCorpseTimer = 0;
                         mob.CorpseSealed = false;
                         respawnTimer = 0.0;
+                        OnWorldMobRespawned(mobId, mob);
                     }
                     Mobs[mobId] = (mob, ai, zId, respawnTimer);
                 }
@@ -1192,6 +1196,7 @@ public partial class CoopNetworkManager : Node
         mob.AnimState = "Death";
         mob.DeathCorpseTimer = 1.6;
         GrantEliteKillBonus(killer, mob);
+        OnWorldMobKilled(killer, mob);
         Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
         var source = Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId);
         long expGain = mob.IsStaticDummy ? 0 : source != null
