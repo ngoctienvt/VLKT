@@ -126,6 +126,9 @@ public sealed class BuffDefinition
     public string DrainPetKind { get; set; } = "";
     /// <summary>mhwjl uO ô 8: mỗi nhịp người mang còn hồi DrainPetPct × nội lực tối đa của chính mình.</summary>
     public bool DrainPetRestoresMp { get; set; }
+    /// <summary>mdsy (Kim Chung Tráo uO): bị đánh thường bởi kẻ trong AttackedReflectRange thì lăn (0–100) &lt; tỉ lệ này để hồi AttackedHealPctMaxHp máu tối đa.</summary>
+    public double AttackedHealChancePct { get; set; }
+    public double AttackedHealPctMaxHp { get; set; }
     /// <summary>pq7yh (Thi Cổ uO): mỗi nhịp lăn 1..TickRandomControlSlots; số k ≤ số mục thì người gắn buff gây khống chế thứ k
     /// lên người mang với tỉ lệ TickRandomControlRatePct (0 = tắt).</summary>
     public List<RandomControlDef> TickRandomControls { get; set; } = new();
@@ -193,7 +196,7 @@ public sealed class BuffDefinition
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
         ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
-        DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
+        DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AttackedHealChancePct = AttackedHealChancePct, AttackedHealPctMaxHp = AttackedHealPctMaxHp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
         VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods), SkipWhenZero = SkipWhenZero, NoRefresh = NoRefresh,

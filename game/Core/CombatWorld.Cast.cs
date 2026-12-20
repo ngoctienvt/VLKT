@@ -615,7 +615,7 @@ public sealed partial class CombatWorld
             c.AttackedReflectGanCotScale = (eff.BuffAttackedReflectBase + eff.BuffAttackedReflectPerLevel * lv) * eff.BuffAttackedReflectFactor;
         if (eff.BuffControlChargesBase != 0 || eff.BuffControlChargesPerLevel != 0)
             c.ControlCharges = eff.BuffControlChargesBase + eff.BuffControlChargesPerLevel * lv;
-        CombatStats? casterStats = eff.BuffMods.Any(m => m.PerStat != null) ? caster.GetEffectiveStats() : null;
+        CombatStats? casterStats = eff.BuffMods.Any(m => m.PerStat != null || m.PctOfStat) ? caster.GetEffectiveStats() : null;
         foreach (var m in eff.BuffMods) c.Modifiers.Add(new StatModifier(b.Id, m.Stat, m.ValueFor(lv, casterStats)));
         int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
         if (eff.BuffAuraPoisonNoiCongBase != 0 || eff.BuffAuraPoisonNoiCongPerLevel != 0)

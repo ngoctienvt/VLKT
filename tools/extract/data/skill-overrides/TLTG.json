@@ -99,9 +99,11 @@
             "radius": "jass:cQ63g $96=150wc3/64=2.34375m",
             "waves": "jass:zOa/cQ63g DeS==6 và DeS==1 (cách 5*flaj=0.15625s)",
             "proc": "jass:zOa ysdc=L+7 cap80 → *1.7",
-            "timing": "jass:cQ63g DeS=6,1 trước giảm, flaj=1/32s"
+            "timing": "jass:cQ63g DeS=6,1 trước giảm, flaj=1/32s",
+            "matTich": "jass:zOa DeV ×(1+qd%); cQ63g random<qo → ×VrA(u,.15,2)"
           },
-          "delay": 0.03125
+          "delay": 0.03125,
+          "armorCompensationFactor": 0.15
         }
       ],
       "cast": {
@@ -110,7 +112,33 @@
       },
       "sources": {
         "vfx": "jass:cQ63g DeL=TLTG_target2.mdl tại nạn nhân; âm thanh trammasound.mp3"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].ArmorCompensationCap",
+          "op": "set",
+          "caoCap": true,
+          "base": 2,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].ArmorCompensationChancePct",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "4": {
       "tags": [
@@ -135,20 +163,27 @@
             "duration": 86400,
             "modifiers": [],
             "tickInterval": 1,
-            "attackedReflectRange": 4.6875
+            "attackedReflectRange": 4.6875,
+            "attackedHealPctMaxHp": 0.05
           },
           "buffMods": [
             {
               "stat": "NgoaiPhong",
               "base": 24,
               "perLevel": 3
+            },
+            {
+              "stat": "NoiPhong",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 86400,
           "sources": {
             "buffMods": "jass:zdB z8C(24+3L) (L1=27, L10=54)",
             "toggle": "jass:fUvv đang có SaY thì gỡ, không thì zdB; zdB không giới hạn thời gian (dùng 86400s), yid0p mỗi 32 nhịp (1s) nội lực > SaT=4L thì trừ, không thì tự tắt",
-            "reflect": "jass:mdsy (EVENT attacked, buff SaY): kẻ đánh trong $12C=300wc3 (4.6875m) → Vrq phản (30+12×SaQ)×GetHeroStr(Gân cốt)×lQpff(1)×eKg3(.6); bonus Xg và mật tịch qo (hồi 5%) chưa port"
+            "reflect": "jass:mdsy (EVENT attacked, buff SaY): kẻ đánh trong $12C=300wc3 (4.6875m) → Vrq phản (30+12×SaQ)×GetHeroStr(Gân cốt)×lQpff(1)×eKg3(.6); bonus Xg và mật tịch qo (hồi 5%) chưa port",
+            "matTich": "jass:zdB W9 z8A(qd); mdsy random<qo → z89(.05×máu tối đa)"
           },
           "buffTickMpCostBase": 0,
           "buffTickMpCostPerLevel": 4,
@@ -164,7 +199,18 @@
       "sources": {
         "vfx": "jass:zdB không có model riêng (ability ẩn SaY)"
       },
-      "toggleBuff": true
+      "toggleBuff": true,
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[1].Base",
+          "op": "set"
+        },
+        {
+          "path": "Effects[0].Buff.AttackedHealChancePct",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "5": {
       "passive": true,
@@ -253,7 +299,30 @@
             "dash": "jass:vu80h tối đa $258=600wc3=9.375m, py0ze=50wc3/flaj=25m/s",
             "damage": "jass:vu80h z8U(7+3L) (L1=1000%, L10=3700%), hVzv bán kính $12C=300wc3=4.6875m, VrK(...,fW,ZU,fZ)",
             "knockback": "jass:hVzv zzy($C8=200wc3=3.125m, 0.5s, Zh) + IssueImmediateOrder stop",
-            "proc": "jass:hVzv/zox ysdc=L+7 cap80 → miễn sát thương 5s (Ab+1)"
+            "proc": "jass:hVzv/zox ysdc=L+7 cap80 → miễn sát thương 5s (Ab+1)",
+            "matTich": "jass:hVzv uO zLD(qo,2s); W9 z89(qd%×máu tối đa)"
+          },
+          "hitBuffs": [
+            {
+              "id": "knockdown_thieu_lam_xa_than",
+              "name": "Đánh ngã",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Knockdown",
+              "controlRatePct": 0
+            }
+          ]
+        },
+        {
+          "kind": "Heal",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "delay": 0.35,
+          "healPctMaxHp": 0,
+          "sources": {
+            "heal": "jass:hVzv W9 z89(qd%×máu tối đa)"
           }
         }
       ],
@@ -264,7 +333,23 @@
       },
       "sources": {
         "vfx": "jass:zow ZT=TLTG_BuddhaSpirit.mdl xuất phát, hVzv UD=TLTG_buffcast1.mdl điểm đáp, US=TLTT_targeteffect1.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].HitBuffs[0].ControlRatePct",
+          "op": "set",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].HealPctMaxHp",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "7": {
       "tags": [
@@ -410,7 +495,30 @@
             "damage": "jass:zm4 z8U(4+2L) (L1=600%, L10=2400%), ehh3f sau 8*flaj=0.25s, bán kính $FA=250wc3=3.90625m, VrK(...,fW,Dem,z8c)",
             "root": "jass:ehh3f zz5(20%,1s)",
             "proc": "jass:zm4 ysdc=L+7 cap80 → *1.7",
-            "timing": "jass:ehh3f Dec=8, flaj=1/32s"
+            "timing": "jass:ehh3f Dec=8, flaj=1/32s",
+            "matTich": "jass:zm4 Dem ×(1+qo%), W9 Ab +qd% tới hết ehh3f; ehh3f r250×(1+qo5%)"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thieu_lam_phong_ma_con_ab",
+            "name": "Phong Ma Côn: miễn dịch",
+            "duration": 0.25,
+            "modifiers": [
+              {
+                "source": "thieu_lam_phong_ma_con_ab",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass: yếu quyết (xem matTich của chiêu)"
           }
         }
       ],
@@ -420,7 +528,37 @@
       },
       "sources": {
         "vfx": "jass:zm4 Den=TLTG_datmavk1.mdl tại mục tiêu, ehh3f Deo=TLTG_target2.mdl; âm thanh phongmacp.mp3"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "slot": 5,
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "9": {
       "passive": true,
@@ -510,7 +648,57 @@
           "sources": {
             "damage": "jass:pRmjh z8U(10.5+4.5L) (L1=1500%, L10=5550%), dD1p6 sau 4*flaj=0.125s, bán kính $190=400wc3=6.25m, VrK(...,fW,V2s,z8c)",
             "root": "jass:dD1p6 zz5(100%,1s)",
-            "proc": "jass:zno/dD1p6 ysdc=L+7 cap80 → *2.0 + zzy($FA=250wc3=3.90625m, 0.5s)"
+            "proc": "jass:zno/dD1p6 ysdc=L+7 cap80 → *2.0 + zzy($FA=250wc3=3.90625m, 0.5s)",
+            "matTich": "jass:pRmjh FE ×(1+qo%); znO z8X/z8K +qd 4s; znn Ab +qd5% 2s; dD1p6 r400×(1+qo5%)"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thieu_lam_vo_thuong_con_toc",
+            "name": "Vô Thường Côn: tốc độ",
+            "duration": 4,
+            "modifiers": [
+              {
+                "source": "thieu_lam_vo_thuong_con_toc",
+                "stat": "TocDanh",
+                "value": 0
+              },
+              {
+                "source": "thieu_lam_vo_thuong_con_toc",
+                "stat": "TocChay",
+                "value": 0
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass: yếu quyết (xem matTich của chiêu)"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thieu_lam_vo_thuong_con_ab",
+            "name": "Vô Thường Côn: triệt tiêu sát thương",
+            "duration": 2,
+            "modifiers": [
+              {
+                "source": "thieu_lam_vo_thuong_con_ab",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass: yếu quyết (xem matTich của chiêu)"
           }
         }
       ],
@@ -520,7 +708,51 @@
       },
       "sources": {
         "vfx": "jass:zno Vi7=TLTG_phongmaconeffect.mdl tại bản thân, dD1p6 ViV=TLTG_target2.mdl; âm thanh vothuongcp.mp3"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set"
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[1].Value",
+          "op": "set"
+        },
+        {
+          "path": "Effects[2].Enabled",
+          "op": "enable",
+          "slot": 5
+        },
+        {
+          "path": "Effects[2].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 5,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "slot": 5,
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -575,7 +807,8 @@
             }
           ],
           "sources": {
-            "damage": "jass:zcP/zcv thức 1 z8U(5.6+2.4L) (L1=800%, L10=2960%) tại +200wc3, bán kính $F0=240wc3=3.75m, zzQ(30%,2s)"
+            "damage": "jass:zcP/zcv thức 1 z8U(5.6+2.4L) (L1=800%, L10=2960%) tại +200wc3, bán kính $F0=240wc3=3.75m, zzQ(30%,2s)",
+            "matTich": "jass:zcv ysdc+qd (W9 không trần 80); zcP uv/uP ×(1+qo%)"
           }
         },
         {
@@ -620,7 +853,49 @@
       },
       "sources": {
         "vfx": "jass:zcv/fwup Ud=TLTG_datmavk2.mdl, Um=TLTG_target2.mdl; âm thanh datmavk.mp3"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[1].Procs[0].NoCap",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "12": {
       "passive": true,
@@ -720,8 +995,18 @@
             ]
           },
           "sources": {
-            "buff": "jass:zPy4 z8m(Ab,+1) + z8m(fT,+100) suốt 15s (Kim Thân La Hán)"
-          }
+            "buff": "jass:zPy4 z8m(Ab,+1) + z8m(fT,+100) suốt 15s (Kim Thân La Hán)",
+            "matTich": "jass:zPy4 SGY ×(1+qo%); W9 z8k(R2I(qd%×GetHeroStr))"
+          },
+          "buffMods": [
+            {
+              "stat": "GanCot",
+              "base": 0,
+              "perLevel": 0,
+              "pctOfStat": true,
+              "pctOfStatKey": "SucManh"
+            }
+          ]
         },
         {
           "kind": "AoE",
@@ -752,7 +1037,26 @@
       },
       "sources": {
         "vfx": "jass:zPy4 SGy=TLTG_tranphai.mdl 3s; vzdz mỗi 1s SG5=TLTG_tranphai4.mdl origin + SGQ=TLTG_BuddhaSpirit.mdl tại nạn nhân; âm thanh batdongsound.mp3"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[0].Base",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [

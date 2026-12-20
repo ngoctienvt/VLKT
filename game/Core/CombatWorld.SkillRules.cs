@@ -436,9 +436,17 @@ public sealed partial class CombatWorld
                     attacker.AddNoKhi(sk.BasicAttackNoKhiGain);
         }
         if (victim.IsPlayer) FireBasicAttackProcs(victim, attacker, bp => bp.WhenAttacked);
-        foreach (var b in victim.Buffs.ActiveBuffs.Where(b => b.Def.AttackedReflectGanCotScale > 0).ToList())
-            if (victim.IsAlive && attacker.IsAlive && double.Hypot(attacker.X - victim.X, attacker.Z - victim.Z) <= b.Def.AttackedReflectRange + 1e-9)
+        foreach (var b in victim.Buffs.ActiveBuffs.Where(b => b.Def.AttackedReflectGanCotScale > 0 || b.Def.AttackedHealChancePct > 0).ToList())
+        {
+            if (!victim.IsAlive || !attacker.IsAlive || double.Hypot(attacker.X - victim.X, attacker.Z - victim.Z) > b.Def.AttackedReflectRange + 1e-9) continue;
+            if (b.Def.AttackedReflectGanCotScale > 0)
                 Sink.Apply(victim, attacker, b.Def.AttackedReflectGanCotScale * victim.GetEffectiveStats().GanCotTotal, "reflect");
+            if (victim.IsAlive && b.Def.AttackedHealChancePct > 0 && Rng.NextDouble() * 100 < b.Def.AttackedHealChancePct)
+            {
+                double mx = victim.GetEffectiveStats().MaxHp;
+                victim.CurrentHp = Math.Min(mx, victim.CurrentHp + b.Def.AttackedHealPctMaxHp * mx);
+            }
+        }
         var stun = AttackedReactionRules.OnAttacked(attacker, victim, Rng);
         if (stun != null) RaiseBuffGiven(attacker, stun, null);
     }

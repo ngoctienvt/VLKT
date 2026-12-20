@@ -349,7 +349,8 @@ public class SkillIdMigrationTests
                 if (e.Kind == SkillEffectKind.Heal)
                 {
                     if (e.TargetTeam == TargetTeam.Enemy) bad.Add($"{s.Id}.effects[{i}]: Heal nhắm Enemy");
-                    if (e.FlatBase == 0 && e.HealScaleBase == 0 && e.HealScalePerLevel == 0 && e.HealPctMaxHp == 0)
+                    // Hiệu ứng tắt sẵn chỉ bật và nhận giá trị qua yếu quyết (MatTichModDef).
+                    if (e.Enabled && e.FlatBase == 0 && e.HealScaleBase == 0 && e.HealScalePerLevel == 0 && e.HealPctMaxHp == 0)
                         bad.Add($"{s.Id}.effects[{i}]: Heal = 0");
                 }
                 // Ven có thể nhảy thẳng đứng tại chỗ, vẫn phải có độ cao và thời gian hợp lệ.
