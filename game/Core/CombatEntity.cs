@@ -119,12 +119,34 @@ public sealed class CombatEntity
         var allMods = new List<StatModifier>(ExternalModifiers);
         allMods.AddRange(Buffs.GetModifiers());
         allMods.AddRange(GetPassiveModifiers());
-        var stats = CombatStats.Compute(BaseStats, Potentials, allMods, SectPotentialRules.For(SectId, Branch),
-            IsPlayer ? JassCombatCurves.StartingPotential : 0);
+        var rules = SectPotentialRules.For(SectId, Branch);
+        int startPot = IsPlayer ? JassCombatCurves.StartingPotential : 0;
+        var stats = CombatStats.Compute(BaseStats, Potentials, allMods, rules, startPot);
+        // Bị động "mỗi N điểm chỉ số" đọc chỉ số đã tính ở lượt đầu rồi tính lại (nguồn là tiềm năng hoặc sinh/nội lực tối đa).
+        var scaled = GetStatScaledPassiveModifiers(stats);
+        if (scaled.Count > 0)
+        {
+            allMods.AddRange(scaled);
+            stats = CombatStats.Compute(BaseStats, Potentials, allMods, rules, startPot);
+        }
         stats.IsStaticDummy = IsStaticDummy;
         foreach (var b in Buffs.ActiveBuffs)
             if (b.Def.OverrideElement is { } ovEl) stats.Element = ovEl;
         return stats;
+    }
+
+    private List<StatModifier> GetStatScaledPassiveModifiers(CombatStats stats)
+    {
+        var list = new List<StatModifier>();
+        if (SkillCatalog == null) return list;
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk)) continue;
+            foreach (var pm in sk.PassiveMods)
+                if (pm.PerStat != null)
+                    list.Add(new StatModifier("passive:" + id + ":per", pm.Stat, pm.ValueFor(lv, stats) - pm.At(lv)));
+        }
+        return list;
     }
 
     /// <summary>Chỉ số cộng vĩnh viễn từ các kỹ năng bị động đã học, theo cấp.</summary>

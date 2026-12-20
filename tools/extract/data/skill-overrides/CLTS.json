@@ -22,8 +22,8 @@
       ],
       "sources": {
         "passiveMods": "jass:z8v(700+300L)",
-        "unmodeled": "hồi nội lực +%: khóa OL .12+.03L; +1 công nội/điểm thân pháp",
-        "mpRegen": "jass:z8m(OL,.12+.03L)"
+        "mpRegen": "jass:z8m(OL,.12+.03L)",
+        "note": "+1 công nội/điểm thân pháp nằm ở potentialRules của nhánh (B2==15); OL ở passiveMods."
       }
     },
     "2": {
@@ -457,7 +457,6 @@
       ],
       "sources": {
         "passiveMods": "jass:z8W(800+400L)",
-        "unmodeled": "giảm thời gian chậm/tê liệt 20%",
         "durationReduce": "jass:z8m(Ed/Em,.18+.02L); zzy: thời gian/(1+Ed)"
       }
     },

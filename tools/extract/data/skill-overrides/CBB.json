@@ -237,7 +237,8 @@
           ],
           "sources": {
             "buff": "jass:zde/pF57 180s: ED +(10+3L)%; proc Od +30%",
-            "unmodeled": "Mỗi điểm Thân pháp tăng thêm 1 Né tránh (dynamic stat conversion). Mỗi 3s có xác suất (25+5L)% (30..75%) xóa chậm/choáng/điểm huyệt."
+            "unmodeled": "Mỗi 3s có xác suất (25+5L)% (30..75%) xóa chậm/choáng/điểm huyệt (pF57, SJB).",
+            "buffThanPhap": "jass:zde SJO=(.1+.03L)×ED + BH: cộng thêm Thân pháp (chụp lúc thi triển) vào Né tránh"
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -246,6 +247,14 @@
               "stat": "NeTranhPct",
               "base": 0.1,
               "perLevel": 0.03
+            },
+            {
+              "stat": "NeTranh",
+              "base": 0,
+              "perLevel": 0,
+              "perStat": "ThanPhap",
+              "stepBase": 1,
+              "perStep": 1
             }
           ]
         }

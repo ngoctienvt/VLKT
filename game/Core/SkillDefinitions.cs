@@ -173,6 +173,29 @@ public sealed class PassiveModDef
     public double Base { get; set; }
     public double PerLevel { get; set; }
     public double At(int level) => Base + PerLevel * level;
+
+    /// <summary>
+    /// Phần cộng theo chỉ số (map gốc: znK "mỗi 12 Gân cốt +1 Ngoại phòng", zde "+Thân pháp Né tránh"):
+    /// floor(PerStat / (StepBase + StepPerLevel×L)) × PerStep, tối đa CapBase + CapPerLevel×L (0 = không trần), cộng vào At(L).
+    /// </summary>
+    public StatKey? PerStat { get; set; }
+    public double StepBase { get; set; }
+    public double StepPerLevel { get; set; }
+    public double PerStep { get; set; } = 1;
+    public double CapBase { get; set; }
+    public double CapPerLevel { get; set; }
+
+    public double ValueFor(int level, CombatStats? stats)
+    {
+        double v = At(level);
+        if (PerStat is not { } key || stats == null) return v;
+        double step = StepBase + StepPerLevel * level;
+        if (step <= 0) return v;
+        double extra = Math.Floor(stats.SourceValue(key) / step) * PerStep;
+        double cap = CapBase + CapPerLevel * level;
+        if (cap > 0) extra = Math.Min(extra, cap);
+        return v + extra;
+    }
 }
 
 /// <summary>Bị động tăng sát thương kỹ năng mang tag (vd Lôi Tế -> "loi").</summary>

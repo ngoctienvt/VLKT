@@ -389,7 +389,8 @@
         ],
         "sources": {
           "buff": "jass:zde/pF57 180s: ED +(10+3L)%; proc Od +30%",
-          "unmodeled": "Mỗi điểm Thân pháp tăng thêm 1 Né tránh (dynamic stat conversion). Mỗi 3s có xác suất (25+5L)% (30..75%) xóa chậm/choáng/điểm huyệt."
+          "unmodeled": "Mỗi 3s có xác suất (25+5L)% (30..75%) xóa chậm/choáng/điểm huyệt (pF57, SJB).",
+          "buffThanPhap": "jass:zde SJO=(.1+.03L)×ED + BH: cộng thêm Thân pháp (chụp lúc thi triển) vào Né tránh"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -398,6 +399,14 @@
             "stat": "NeTranhPct",
             "base": 0.1,
             "perLevel": 0.03
+          },
+          {
+            "stat": "NeTranh",
+            "base": 0,
+            "perLevel": 0,
+            "perStat": "ThanPhap",
+            "stepBase": 1,
+            "perStep": 1
           }
         ]
       }
@@ -2771,8 +2780,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:z8v(700+300L)",
-      "unmodeled": "hồi nội lực +%: khóa OL .12+.03L; +1 công nội/điểm thân pháp",
-      "mpRegen": "jass:z8m(OL,.12+.03L)"
+      "mpRegen": "jass:z8m(OL,.12+.03L)",
+      "note": "+1 công nội/điểm thân pháp nằm ở potentialRules của nhánh (B2==15); OL ở passiveMods."
     }
   },
   {
@@ -3490,7 +3499,6 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:z8W(800+400L)",
-      "unmodeled": "giảm thời gian chậm/tê liệt 20%",
       "durationReduce": "jass:z8m(Ed/Em,.18+.02L); zzy: thời gian/(1+Ed)"
     }
   },
@@ -18232,7 +18240,12 @@
           {
             "stat": "NgoaiPhong",
             "base": 7,
-            "perLevel": 3
+            "perLevel": 3,
+            "perStat": "GanCot",
+            "stepBase": 12,
+            "perStep": 1,
+            "capBase": 30,
+            "capPerLevel": 5
           },
           {
             "stat": "NoiPhong",
@@ -18243,7 +18256,7 @@
         "buffDurationBase": 30,
         "sources": {
           "buff": "jass:znK 30s z8C(7+3L), z8A(7+3L), miễn làm chậm và điểm huyệt",
-          "unmodeled": "Mỗi 12 Gân cốt tăng thêm 1 Ngoại phòng (tối đa 30+5L)"
+          "buffPerGanCot": "jass:znK D4q=7+3L+min(floor(GetHeroStr/12), 30+5L) cho Ngoại phòng (z8C); Nội phòng (z8A) chỉ 7+3L. Str = Gân cốt (z8k)."
         }
       }
     ],

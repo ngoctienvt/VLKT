@@ -78,3 +78,37 @@ public class SkillStatScalingTests
         Assert.Equal(15, proc.DamageStatStep); Assert.Equal(2.5, proc.DamageStatMultCap, 6);
     }
 }
+
+/// <summary>Chỉ số buff/bị động cộng theo tiềm năng: Vô Tướng Thần Công (znK), Nê Thu Công (zde).</summary>
+public class PassiveModPerStatTests
+{
+    [Theory]
+    // znK: Ngoại phòng = 7+3L + min(floor(Gân cốt/12), 30+5L).
+    [InlineData(1, 240, 30)]   // 10 + 20
+    [InlineData(1, 1200, 45)]  // 10 + trần 35
+    [InlineData(10, 1200, 117)] // 37 + 80 (trần 80 → floor 100 bị chặn)
+    public void VoTuong_NgoaiPhongPerGanCot(int level, double ganCot, double expected)
+    {
+        var m = new PassiveModDef { Stat = StatKey.NgoaiPhong, Base = 7, PerLevel = 3, PerStat = StatKey.GanCot, StepBase = 12, CapBase = 30, CapPerLevel = 5 };
+        Assert.Equal(expected, m.ValueFor(level, new CombatStats { GanCotTotal = ganCot }), 6);
+    }
+
+    [Fact]
+    public void NeThuCong_AddsThanPhapAsNeTranh()
+    {
+        var m = new PassiveModDef { Stat = StatKey.NeTranh, PerStat = StatKey.ThanPhap, StepBase = 1 };
+        Assert.Equal(357, m.ValueFor(3, new CombatStats { ThanPhapTotal = 357 }), 6);
+    }
+
+    [Fact]
+    public void LearnedPassive_PerStatModAppliesThroughEffectiveStats()
+    {
+        var sk = new SkillDefinition { Id = "p", IsPassive = true };
+        sk.PassiveMods.Add(new PassiveModDef { Stat = StatKey.NgoaiPhong, PerStat = StatKey.GanCot, StepBase = 12, CapBase = 30, CapPerLevel = 5 });
+        var hero = new CombatEntity { IsPlayer = true, SkillCatalog = new Dictionary<string, SkillDefinition> { ["p"] = sk } };
+        hero.Potentials.GanCot = 230; // + 10 khởi đầu = 240 → 20
+        double before = hero.GetEffectiveStats().NgoaiPhong;
+        hero.SkillLevels["p"] = 1;
+        Assert.Equal(before + 20, hero.GetEffectiveStats().NgoaiPhong, 6);
+    }
+}

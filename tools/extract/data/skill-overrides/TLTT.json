@@ -436,7 +436,12 @@
             {
               "stat": "NgoaiPhong",
               "base": 7,
-              "perLevel": 3
+              "perLevel": 3,
+              "perStat": "GanCot",
+              "stepBase": 12,
+              "perStep": 1,
+              "capBase": 30,
+              "capPerLevel": 5
             },
             {
               "stat": "NoiPhong",
@@ -447,7 +452,7 @@
           "buffDurationBase": 30,
           "sources": {
             "buff": "jass:znK 30s z8C(7+3L), z8A(7+3L), miễn làm chậm và điểm huyệt",
-            "unmodeled": "Mỗi 12 Gân cốt tăng thêm 1 Ngoại phòng (tối đa 30+5L)"
+            "buffPerGanCot": "jass:znK D4q=7+3L+min(floor(GetHeroStr/12), 30+5L) cho Ngoại phòng (z8C); Nội phòng (z8A) chỉ 7+3L. Str = Gân cốt (z8k)."
           }
         }
       ],
