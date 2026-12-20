@@ -22,6 +22,8 @@ public sealed class VictimStatPctDef
 {
     public StatKey Stat { get; set; }
     public double Pct { get; set; }
+    /// <summary>true: cộng thêm floor(Pct × chỉ số) thay vì trừ (Lưu Thủy Quyết W9: né tránh +qd% của chính người nhận).</summary>
+    public bool Add { get; set; }
 }
 
 public sealed class BuffDefinition

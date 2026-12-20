@@ -43,7 +43,7 @@ public class DaiBiChuTests
         var offers = new List<(int, double)>();
         var notes = new List<string>();
         w.OnNotice += (_, m) => notes.Add(m);
-        w.OfferRevive = (_, x, z, r, pct) => { if (!hasTarget) return false; if (pct > 0) offers.Add((pct, r)); return true; };
+        w.OfferRevive = (_, x, z, r, pct, _) => { if (!hasTarget) return false; if (pct > 0) offers.Add((pct, r)); return true; };
         hero.SkillLevels["nga_my_12"] = 1;
         return (w, hero, offers, notes);
     }

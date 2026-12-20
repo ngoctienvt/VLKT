@@ -102,7 +102,7 @@ public partial class CoopNetworkManager
     }
 
     /// <summary>Đại Bi Chú (zc0/zcw): người chơi trọng thương đầu tiên trong bán kính quanh điểm đích nhận lời mời hồi sinh.</summary>
-    private bool OfferReviveNear(CombatEntity caster, double x, double z, double radius, int pct)
+    private bool OfferReviveNear(CombatEntity caster, double x, double z, double radius, int pct, double shield)
     {
         var casterSession = SessionOfEntity(caster.Id);
         var target = Sessions.Values.FirstOrDefault(p => p.Death.IsDead && p.Death.ReviveOfferPct == 0 && p.Entity.Id != caster.Id
@@ -110,7 +110,7 @@ public partial class CoopNetworkManager
             && double.Hypot(p.Entity.X - x, p.Entity.Z - z) <= radius);
         if (target == null) return false;
         if (pct <= 0) return true;
-        if (!DeathRules.OfferRevive(target.Death, pct)) return false;
+        if (!DeathRules.OfferRevive(target.Death, pct, shield)) return false;
         SendDeathState(target);
         SendSystemMsgToPeer(target.PeerId, $"{caster.Name} thi triển Đại Bi Chú: chấp nhận để hồi sinh với {pct}% sinh lực và nội lực.");
         return true;

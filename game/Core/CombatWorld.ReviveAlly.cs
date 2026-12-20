@@ -18,6 +18,8 @@ public sealed class ReviveAllyDef
     public double FullChanceCap { get; set; } = 80;
     public string CostItemId { get; set; } = "";
     public string CostMessage { get; set; } = "";
+    /// <summary>zcw/zc9 (yếu quyết uO ô 12): người được hồi sinh nhận Ab = ShieldPct trong 5 giây.</summary>
+    public double ShieldPct { get; set; }
 }
 
 public sealed partial class SkillEffectDef
@@ -29,7 +31,7 @@ public sealed partial class CombatWorld
 {
     /// <summary>Host: tìm người chơi trọng thương trong bán kính quanh (x, z) chưa có lời mời và gửi lời mời pct%; true nếu có người nhận.
     /// pct = 0: chỉ hỏi có người như vậy hay không, không gửi gì.</summary>
-    public Func<CombatEntity, double, double, double, int, bool>? OfferRevive { get; set; }
+    public Func<CombatEntity, double, double, double, int, double, bool>? OfferRevive { get; set; }
 
     private void TryOfferRevive(CombatEntity caster, ReviveAllyDef def, int lv, double x, double z)
     {
@@ -41,10 +43,10 @@ public sealed partial class CombatWorld
         if (def.CostItemId.Length > 0 && caster.Inventory != null && !caster.FreeCasting && caster.Inventory.CountOf(def.CostItemId) < 1)
         {
             // zc0 chỉ báo thiếu khi thật sự có người để hồi sinh: thử với pct = 0 để hỏi host có ai không.
-            if (OfferRevive(caster, x, z, def.Radius, 0)) Notify(caster, def.CostMessage);
+            if (OfferRevive(caster, x, z, def.Radius, 0, 0)) Notify(caster, def.CostMessage);
             return;
         }
-        if (OfferRevive(caster, x, z, def.Radius, pct) && def.CostItemId.Length > 0 && caster.Inventory != null && !caster.FreeCasting)
+        if (OfferRevive(caster, x, z, def.Radius, pct, def.ShieldPct) && def.CostItemId.Length > 0 && caster.Inventory != null && !caster.FreeCasting)
             caster.Inventory.RemoveItem(def.CostItemId, 1);
     }
 }

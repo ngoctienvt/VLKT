@@ -12,6 +12,8 @@ public sealed class DeathState
     public string KillerName { get; set; } = "";
     /// <summary>Đại Bi Chú (zcw): % sinh lực / nội lực khi chấp nhận hồi sinh tại chỗ (SDO), 0 = không có lời mời.</summary>
     public int ReviveOfferPct { get; set; }
+    /// <summary>Ab (miễn dịch sát thương) 5 giây sau khi chấp nhận lời mời (Đại Bi Chú uO).</summary>
+    public double ReviveOfferShield { get; set; }
     /// <summary>Lời mời Đại Bi Chú còn hiệu lực bao nhiêu giây (zcw: 30 giây).</summary>
     public double ReviveOfferSeconds { get; set; }
 }
@@ -43,10 +45,11 @@ public static class DeathRules
     public const double ReviveOfferDuration = 30.0;
 
     /// <summary>zcw: gửi lời mời hồi sinh pct% cho người đang trọng thương; giữ màn trọng thương ít nhất 30 giây để kịp chấp nhận.</summary>
-    public static bool OfferRevive(DeathState d, int pct)
+    public static bool OfferRevive(DeathState d, int pct, double shield = 0)
     {
         if (!d.IsDead || d.ReviveOfferPct > 0) return false;
         d.ReviveOfferPct = pct;
+        d.ReviveOfferShield = shield;
         d.ReviveOfferSeconds = ReviveOfferDuration;
         d.Countdown = Math.Max(d.Countdown, ReviveOfferDuration);
         return true;
@@ -57,9 +60,17 @@ public static class DeathRules
     {
         if (!d.IsDead || d.ReviveOfferPct <= 0) return false;
         double pct = d.ReviveOfferPct / 100.0;
+        double shield = d.ReviveOfferShield;
         Revive(e, d, maxHp, maxMp);
         e.CurrentHp = Math.Max(1, maxHp * pct);
         e.CurrentMp = maxMp * pct;
+        d.ReviveOfferShield = 0;
+        if (shield > 0)
+            e.Buffs.Replace(new BuffDefinition
+            {
+                Id = "dai_bi_ho_than", Name = "Đại Bi Chú", Duration = 5, Dispellable = false,
+                Modifiers = { new StatModifier("dai_bi_ho_than", StatKey.MienDichPct, shield) }
+            }, e.Id);
         return true;
     }
 

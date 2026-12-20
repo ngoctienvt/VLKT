@@ -118,7 +118,8 @@
           "sources": {
             "timing": "jass:rZf4 7 ticks between launches, zmH Z+100, wC5a 22 steps × 40wc3 first collision r100, zmL D5P r140 on victim without W9",
             "damage": "jass:zm2 z8y(3.5+1.5L) (L1=500%), 2 đợt r=$64=100wc3 (rộng 3.125m), zmz +30 tốc đánh 5s; proc *2.0"
-          }
+          },
+          "hitMult": 2
         },
         {
           "kind": "ApplyBuff",
@@ -149,7 +150,36 @@
       },
       "sources": {
         "vfx": "jass:zmH D5a=NMK_missile.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BurstRadius",
+          "op": "set",
+          "base": 0,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].BurstOnVictimOnly",
+          "op": "disable"
+        },
+        {
+          "path": "Effects[0].HitMultChancePct",
+          "op": "set",
+          "scale": 1
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        }
+      ]
     },
     "3": {
       "tags": [
@@ -183,7 +213,9 @@
           "healPctMaxHp": 0.15,
           "sources": {
             "heal": "jass:zxa/bDm4 hồi 1500+500L + 13+2L% MaxHp cho đồng đội trong r=$12C=300wc3=4.6875m"
-          }
+          },
+          "healPctOfCasterMaxHp": true,
+          "healPctMaxHpPerLevel": 0.02
         },
         {
           "kind": "AoE",
@@ -211,7 +243,26 @@
       },
       "sources": {
         "vfx": "jass:vwav/zmk NMK_buffcast11.mdl + ManaDrainTarget.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].HealMult",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        }
+      ]
     },
     "4": {
       "passive": true,
@@ -293,6 +344,11 @@
               "stat": "NgoaiPhong",
               "base": 13,
               "perLevel": 2
+            },
+            {
+              "stat": "NoiPhong",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 180,
@@ -307,7 +363,15 @@
       },
       "sources": {
         "vfx": "jass:zmW không có model riêng"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[1].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 1
+        }
+      ]
     },
     "7": {
       "tags": [
@@ -352,6 +416,21 @@
               "stat": "TocDoXuatChieuPct",
               "base": 0.13,
               "perLevel": 0.03
+            },
+            {
+              "stat": "StunRateReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "SealRateReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "ConfuseRateReducePct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 30,
@@ -393,7 +472,27 @@
       },
       "sources": {
         "vfx": "jass:sKee1/zdv NMK_buffcast4.mdl + NMK_buff7.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[4].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -426,13 +525,35 @@
             "name": "Lưu Thủy Quyết",
             "isDebuff": false,
             "duration": 120,
-            "modifiers": []
+            "modifiers": [],
+            "victimStatPctMods": [
+              {
+                "stat": "NeTranh",
+                "pct": 0,
+                "add": true
+              }
+            ]
           },
           "buffMods": [
             {
               "stat": "TocChay",
               "base": 50,
               "perLevel": 5
+            },
+            {
+              "stat": "DodgeCapBonus",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "SlowRateReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "SlowDurationReducePct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 110,
@@ -465,7 +586,32 @@
       },
       "sources": {
         "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[1].Base",
+          "op": "set",
+          "base": 10,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "9": {
       "tags": [
@@ -495,12 +641,52 @@
           "statScale": 2.8,
           "statScalePerLevel": 1.2,
           "radius": 3.90625,
-          "waves": 5,
-          "waveInterval": 1,
+          "waves": 1,
+          "waveInterval": 0,
           "quang": true,
           "sources": {
-            "damage": "jass:xb9w/smk6 5 nhịp mỗi 1s z8y(2.8+1.2L) (L1=400%), r=$FA=250wc3=3.90625m, VrK(...,WV,hU,T7=Quang)"
-          }
+            "damage": "jass:xb9w/smk6 5 nhịp mỗi 1s z8y(2.8+1.2L) (L1=400%), r=$FA=250wc3=3.90625m, VrK(...,WV,hU,T7=Quang)",
+            "timing": "jass:smk6 h3=20 flaj: đồng đội ở nhịp 10, địch ở nhịp 20 (.625s) rồi zB1 5 nhịp/1s"
+          },
+          "delay": 0.625,
+          "onHit": [
+            {
+              "kind": "AoE",
+              "damageKind": "Internal",
+              "shape": "Single",
+              "statScale": 2.8,
+              "statScalePerLevel": 1.2,
+              "quang": true,
+              "waves": 5,
+              "waveInterval": 1,
+              "delay": 1,
+              "sources": {
+                "damage": "jass:zB1/vYzq TL=5, mỗi 32 flaj VrK(WV, FE, T7)"
+              }
+            }
+          ],
+          "hitBuffs": [
+            {
+              "id": "nmk_thanh_am_suy_cong",
+              "name": "Thanh Âm: giảm lực tấn công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "nmk_thanh_am_suy_cong",
+                  "stat": "ReduceNgoaiDmgOutPct",
+                  "value": 0
+                },
+                {
+                  "source": "nmk_thanh_am_suy_cong",
+                  "stat": "ReduceNoiDmgOutPct",
+                  "value": 0
+                }
+              ]
+            }
+          ]
         },
         {
           "kind": "ApplyBuff",
@@ -525,8 +711,11 @@
             }
           ],
           "sources": {
-            "proc": "jass:zBo 4s z8m(fT,+100) cho đồng đội"
-          }
+            "proc": "jass:zBo 4s z8m(fT,+100) cho đồng đội",
+            "cleanse": "jass:smk6 GetRandomReal(0,100)<=30+4L(+qd) → UnitRemoveBuffs(u,false,true)"
+          },
+          "cleanseDebuffChanceBase": 30,
+          "cleanseDebuffChancePerLevel": 4
         }
       ],
       "cast": {
@@ -542,7 +731,25 @@
       },
       "sources": {
         "vfx": "jass:zBX/smk6 NMK_cast1.mdl + NMK_buffcast8.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].CleanseDebuffChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].HitBuffs[0].Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "10": {
       "tags": [
@@ -672,6 +879,16 @@
               "stat": "TangStNgoaiPct",
               "base": 0.18,
               "perLevel": 0.02
+            },
+            {
+              "stat": "BoQuaNeTranhPct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "DamageAmplificationPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 140,
@@ -720,7 +937,20 @@
       },
       "sources": {
         "vfx": "jass:hPhhn NMK_buffcast10.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "set",
+          "scale": 1
+        },
+        {
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -755,8 +985,7 @@
           "quang": true,
           "sources": {
             "damage": "jass:zc0/pJzz Kim Đan Hiển Thánh: 10 nhịp mỗi 1s z8y(9.1+3.9L) (L1=1300%), r=$C8=200wc3=3.125m, Quang",
-            "revive": "jass:zc0 B3=40+4L, phụ hiệu Cửu Khí Quy Chân (7+L+KP, tối đa 80) → B3=100; đồng minh anh hùng đã chết đầu tiên trong 200wc3 quanh điểm đích, SDO==0; b4>=2 (1 Xá Lợi Kim Đơn) thì zcw: SDO=B3 trong 30s, hiện nút S6o[4]; yjty XC==3 → zqK(…, SDO) \"Đại Bi Chú phục sinh!\"",
-            "unmodeledMatTich": "Mật tịch uO/qo ô 12 (mH: thêm % khi hồi sinh)."
+            "revive": "jass:zc0 B3=40+4L, phụ hiệu Cửu Khí Quy Chân (7+L+KP, tối đa 80) → B3=100; đồng minh anh hùng đã chết đầu tiên trong 200wc3 quanh điểm đích, SDO==0; b4>=2 (1 Xá Lợi Kim Đơn) thì zcw: SDO=B3 trong 30s, hiện nút S6o[4]; yjty XC==3 → zqK(…, SDO) \"Đại Bi Chú phục sinh!\""
           },
           "reviveAlly": {
             "radius": 3.125,
@@ -784,7 +1013,24 @@
       },
       "sources": {
         "vfx": "jass:zcb/zc0 NMK_buffcast10.mdl + NMK_buffcast9.mdl"
-      }
+      },
+      "castImmunity": {
+        "enabled": false,
+        "controls": "Slow, Stun, Root, Wounded, Seal, Confuse",
+        "knockback": true
+      },
+      "matTich": [
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[0].ReviveAlly.ShieldPct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -839,6 +1085,26 @@
               }
             ]
           },
+          "buffDurationBase": 5,
+          "buffDurationPerLevel": 2,
+          "sources": {
+            "buff": "jass:znz/znL 5+2L giây miễn khống chế, +500 tốc chạy, triệt tiêu 10+4L% sát thương"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 12.5,
+          "buff": {
+            "id": "buff_nmk_van_tuong_ho",
+            "name": "Vạn Tướng Thần Công",
+            "isDebuff": false,
+            "duration": 5,
+            "tickInterval": 1,
+            "noRefresh": true,
+            "cleanseControls": "Slow, Stun, Root, Wounded, Seal, Confuse"
+          },
           "buffMods": [
             {
               "stat": "MienDichPct",
@@ -848,18 +1114,10 @@
           ],
           "buffDurationBase": 5,
           "buffDurationPerLevel": 2,
+          "buffTickHealPctBase": 0.5,
+          "buffTickHealPctPerLevel": 0.05,
           "sources": {
-            "buff": "jass:znz/znL 5+2L giây miễn khống chế, +500 tốc chạy, triệt tiêu 10+4L% sát thương"
-          }
-        },
-        {
-          "kind": "Heal",
-          "shape": "SelfCircle",
-          "targetTeam": "Ally",
-          "radius": 12.5,
-          "healPctMaxHp": 0.55,
-          "sources": {
-            "heal": "jass:npepj hồi 50+5L% sinh lực cho đồng đội r=$320=800wc3"
+            "buff": "jass:npepj/znL/omhe r=$320, F9=5+2L, Ab +.1+.04L, mỗi 32 flaj hồi (.5+.05L)×MaxHp, W9 VLg% gỡ trạng thái xấu"
           }
         },
         {
@@ -887,7 +1145,26 @@
       },
       "sources": {
         "vfx": "jass:znz/sevn4 NMK_VanTuongThanCong3.mdl + NMK_VanTuongHoaSen2.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].BuffCleanseChanceBase",
+          "op": "set",
+          "scale": 1
+        },
+        {
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[2].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        }
+      ]
     },
     "14": {
       "tags": [

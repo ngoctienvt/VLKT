@@ -302,6 +302,7 @@ public sealed partial class CombatWorld
                 previousTargets++;
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
                 if (eff.BonusVsElement is { } bve && def.Element == bve) vMult *= eff.BonusVsElementMult;
+                if (eff.HitMultChancePct > 0 && Rng.NextDouble() * 100 <= eff.HitMultChancePct) vMult *= eff.HitMult;
                 if (eff.BonusVsTargetBuff.Length > 0
                     && ((eff.BonusVsTargetBuffFromAnchor ? p.Target ?? v : v).Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.BonusVsTargetBuff)))
                     vMult *= eff.BonusVsTargetBuffMult;

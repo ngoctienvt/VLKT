@@ -446,7 +446,7 @@ public sealed partial class CombatWorld
                 _pending.RemoveAll(p => p.Target == e && p.Effect?.CleansablePoison == true
                     && !stacks.Add((p.CastId, p.PoisonSourceStrike)));
             }
-            double a = amount + pct * e.GetEffectiveStats().MaxHp;
+            double a = (amount + pct * (eff.HealPctOfCasterMaxHp ? healer.MaxHp : e.GetEffectiveStats().MaxHp)) * eff.HealMult;
             e.CurrentHp = Math.Min(e.GetEffectiveStats().MaxHp, e.CurrentHp + a);
             res.Heals.Add(new HealRecord(e.Id, a));
         }
@@ -495,6 +495,15 @@ public sealed partial class CombatWorld
             foreach (var r in recipients)
                 foreach (var id in eff.RemoveTargetBuffIds) r.Buffs.Remove(id);
         }
+        if (eff.CleanseDebuffChanceBase > 0 || eff.CleanseDebuffChancePerLevel > 0)
+        {
+            recipients = recipients.ToList();
+            double ch = eff.CleanseDebuffChanceBase + eff.CleanseDebuffChancePerLevel * lvB;
+            foreach (var r in recipients)
+                if (Rng.NextDouble() * 100 <= ch)
+                    foreach (var id in r.Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && b.Def.Dispellable).Select(b => b.Def.Id).ToList())
+                        r.Buffs.Remove(id);
+        }
         var def = LeveledBuff(caster, eff, lvB);
         if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el)
         {
@@ -509,7 +518,12 @@ public sealed partial class CombatWorld
             def = LeveledBuff(caster, eff, lvB);
             if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el2) { def = CloneBuff(def); def.OverrideElement = el2; }
             def = WithBuffProcs(caster, eff, lvB, def);
-            foreach (var r in list) { r.Buffs.Replace(def, caster.Id); RaiseBuffGiven(r, def, res); }
+            foreach (var r in list)
+            {
+                var rd = WithVictimStatPct(def, r);
+                if (rd == null) continue;
+                r.Buffs.Replace(rd, caster.Id); RaiseBuffGiven(r, rd, res);
+            }
             return;
         }
         if ((eff.BuffOwnStatMods.Count > 0 || (eff.CaoCap?.SelfOwnStatMods.Count > 0)) && !eff.Buff.IsDebuff)
@@ -667,25 +681,33 @@ public sealed partial class CombatWorld
         if (def.SkipWhenZero && def.Modifiers.TrueForAll(m => m.Value == 0)
             && def.Control == ControlStatus.None && def.TickDamage == 0) return;
         if (def.NoRefresh && victim.Buffs.ActiveBuffs.Any(b => b.Def.Id == def.Id)) return;
-        if (def.VictimStatPctMods.Count > 0 && def.VictimStatPctMods.TrueForAll(m => m.Pct == 0))
-        {
-            // Chưa có giá trị (yếu quyết chưa khảm): buff chỉ dùng để giảm chỉ số thì bỏ, còn lại gắn như thường.
-            if (def.Modifiers.Count == 0 && def.Control == ControlStatus.None && def.TickDamage == 0) return;
-        }
-        else if (def.VictimStatPctMods.Count > 0)
-        {
-            if (victim.Buffs.ActiveBuffs.Any(b => b.Def.Id == def.Id)) return;
-            var vs = victim.GetEffectiveStats();
-            def = def.CloneDefinition();
-            foreach (var m in def.VictimStatPctMods)
-                def.Modifiers.Add(new StatModifier(def.Id, m.Stat, -Math.Floor(m.Pct * StatValue(vs, m.Stat))));
-        }
+        if (def.VictimStatPctMods.Count > 0 && !def.VictimStatPctMods.TrueForAll(m => m.Pct == 0)
+            && victim.Buffs.ActiveBuffs.Any(b => b.Def.Id == def.Id)) return;
+        if (WithVictimStatPct(def, victim) is not { } vdef) return;
+        def = vdef;
         var resolved = ControlResistRules.Resolve(victim, def, Rng);
         if (resolved == null) return;
         victim.Buffs.Apply(resolved, source.Id);
         // zzQ (choáng) và zzj (phong bế) gỡ YeC2: điệu múa đang diễn ngưng.
         if ((resolved.Control & (ControlStatus.Stun | ControlStatus.Seal)) != 0) EndDance(victim);
         RaiseBuffGiven(victim, resolved, res);
+    }
+
+    /// <summary>VictimStatPctMods: ±floor(Pct × chỉ số hiện có của người nhận); mọi Pct = 0 (yếu quyết chưa khảm) thì buff
+    /// chỉ dùng cho việc đó bị bỏ (null), còn lại giữ nguyên.</summary>
+    private static BuffDefinition? WithVictimStatPct(BuffDefinition def, CombatEntity victim)
+    {
+        if (def.VictimStatPctMods.Count == 0) return def;
+        if (def.VictimStatPctMods.TrueForAll(m => m.Pct == 0))
+            return def.Modifiers.Count == 0 && def.Control == ControlStatus.None && def.TickDamage == 0 ? null : def;
+        var vs = victim.GetEffectiveStats();
+        var c = def.CloneDefinition();
+        foreach (var m in c.VictimStatPctMods)
+        {
+            double v = Math.Floor(m.Pct * StatValue(vs, m.Stat));
+            c.Modifiers.Add(new StatModifier(c.Id, m.Stat, m.Add ? v : -v));
+        }
+        return c;
     }
 
     private void RaiseBuffGiven(CombatEntity victim, BuffDefinition def, SkillCastResult? res)

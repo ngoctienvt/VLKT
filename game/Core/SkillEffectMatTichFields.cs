@@ -34,6 +34,16 @@ public sealed partial class SkillEffectDef
     public string BonusVsTargetBuff { get; set; } = "";
     public double BonusVsTargetBuffMult { get; set; } = 1;
     public bool BonusVsTargetBuffFromAnchor { get; set; }
+    /// <summary>Mỗi nạn nhân lăn HitMultChancePct (%) để nhân sát thương HitMult (vd. Ngọc Nữ Kiếm W9: qd% ×2).</summary>
+    public double HitMultChancePct { get; set; }
+    public double HitMult { get; set; } = 1;
+    /// <summary>Heal: phần % tính theo sinh lực tối đa của người thi triển (Phổ Tế vwav: (.13+.02L) × MaxHp người thi triển).</summary>
+    public bool HealPctOfCasterMaxHp { get; set; }
+    /// <summary>Heal: nhân tổng lượng hồi (yếu quyết Phổ Tế W9 ×(1+qd%)).</summary>
+    public double HealMult { get; set; } = 1;
+    /// <summary>ApplyBuff: mỗi người nhận lăn (Base + PerLevel × cấp)% để gỡ mọi trạng thái xấu (UnitRemoveBuffs(u,false,true)).</summary>
+    public double CleanseDebuffChanceBase { get; set; }
+    public double CleanseDebuffChancePerLevel { get; set; }
 
     /// <summary>Bản sao nông với Delay mới (đòn phát ngay khi gồng bị ngắt).</summary>
     public SkillEffectDef CloneWithDelay(double delay)
