@@ -52,6 +52,7 @@ public partial class CoopNetworkManager
         swing.Begin(hero, mob, curStats);
         // Sự kiện "bị công kích" bắn lúc bắt đầu vung (boss hẹn chiêu, quái rảnh quay sang đánh trả).
         ai.OnAttackedBy(hero);
+        Combat?.OnHeroBasicAttackSwing(hero, mob);
         var instant = swing.Advance(hero, delta, reach);
         if (instant != null) LandHeroBasicAttack(s, instant);
     }
@@ -85,6 +86,7 @@ public partial class CoopNetworkManager
 
         // Map gốc gọi hàm phóng kỹ năng trong cùng sự kiện sát thương (zqB), nên kỹ năng ra cả khi đòn này kết liễu.
         FireAutoCastSkill(s, mob);
+        if (!res.IsDodged) Combat?.OnHeroBasicAttackHit(hero, mob);
 
         if (!mob.IsAlive)
         {

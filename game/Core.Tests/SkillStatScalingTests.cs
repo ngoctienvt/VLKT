@@ -366,3 +366,24 @@ public class LowHpReactionTests
         Assert.Equal(100, DamageNegateRules.Apply(hero, 100, rng), 6);
     }
 }
+
+public class BasicAttackProcTests
+{
+    [Fact]
+    public void ThaiAtTieuDieu_SwingProcsTenPlusTwoLPct_NotOnHit()
+    {
+        var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["vo_dang_tg_06"];
+        Assert.Equal(30, skill.BasicAttackProc!.Chance(10), 6);
+        Assert.Equal(1.75 + 0.75 * 10, skill.Effects[0].ScaleAt(10), 6);
+        var (world, hero, targets) = CombatTestKit.Setup(skill, level: 10);
+        hero.SkillCatalog ??= new Dictionary<string, SkillDefinition> { [skill.Id] = skill };
+        var victim = targets[0];
+        victim.X = 1; victim.Z = 0;
+        int casts = 0;
+        world.OnCast += r => { if (r.SkillId == skill.Id) casts++; };
+        for (int i = 0; i < 1000; i++) world.OnHeroBasicAttackSwing(hero, victim);
+        Assert.InRange(casts, 250, 350);
+        world.OnHeroBasicAttackHit(hero, victim);
+        Assert.InRange(casts, 250, 350);
+    }
+}

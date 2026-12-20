@@ -229,12 +229,43 @@
     "6": {
       "passive": true,
       "tags": [
-        "passive"
+        "passive",
+        "vdb_but_phap"
       ],
-      "passiveMods": [],
       "sources": {
-        "unmodeled": "jass:zxh A1==6 Rc78 Thái Ất Tiêu Diêu Công: khi đánh thường có 10+2L% liên kích z8U(1.75+0.75L)"
-      }
+        "basicAttackProc": "jass:nD7g8/pnhj3 EVENT_PLAYER_UNIT_ATTACKED, kẻ địch, GetRandomReal(0,100)<=10+2L gọi zBd",
+        "unmodeled": "Mật tịch uO/qo (+%) chưa port."
+      },
+      "basicAttackProc": {
+        "onHit": false,
+        "chanceBase": 10,
+        "chancePerLevel": 2
+      },
+      "effects": [
+        {
+          "kind": "Damage",
+          "damageKind": "Physical",
+          "shape": "Single",
+          "statScale": 1.75,
+          "statScalePerLevel": 0.75,
+          "waves": 2,
+          "waveInterval": 0.3,
+          "delay": 0.3,
+          "procs": [
+            {
+              "name": "Dĩ Hư Kích Thực",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5
+            }
+          ],
+          "sources": {
+            "damage": "jass:zBd S53=z8U(1.75+.75L)*zVD, VrK(fW=false, fZ); proc ysdc=L+7+KP (tối đa 80) ×1.5",
+            "timing": "jass:iVn3 S5Z=2 đòn, S5y=.3 giây mỗi đòn"
+          }
+        }
+      ]
     },
     "7": {
       "passive": true,

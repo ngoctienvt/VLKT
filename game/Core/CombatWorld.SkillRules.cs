@@ -338,6 +338,24 @@ public sealed partial class CombatWorld
         return true;
     }
 
+    /// <summary>Anh hùng bắt đầu vung đòn đánh thường vào target (sự kiện "bị công kích" của map gốc).</summary>
+    public void OnHeroBasicAttackSwing(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, onHit: false);
+
+    /// <summary>Đòn đánh thường của anh hùng trúng target.</summary>
+    public void OnHeroBasicAttackHit(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, onHit: true);
+
+    private void FireBasicAttackProcs(CombatEntity hero, CombatEntity target, bool onHit)
+    {
+        if (!hero.IsAlive || !target.IsAlive || hero.SkillCatalog == null || hero.Team == target.Team) return;
+        foreach (var (sid, lv) in hero.SkillLevels.ToList())
+        {
+            if (lv <= 0 || !hero.SkillCatalog.TryGetValue(sid, out var sk) || sk.BasicAttackProc is not { } bp || bp.OnHit != onHit) continue;
+            if (sk.Effects.Count == 0 || !Catalog.ContainsKey(sid)) continue;
+            if (Rng.NextDouble() * 100.0 > bp.Chance(lv)) continue;
+            FireAttackProc(hero, sk, target, lv);
+        }
+    }
+
     private void FireAttackProc(CombatEntity caster, SkillDefinition skill, CombatEntity target, int level)
     {
         Register(caster);

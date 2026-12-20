@@ -264,6 +264,20 @@ public sealed class ReactiveBuffDef
     public List<PassiveModDef> BuffMods { get; set; } = new();
 }
 
+/// <summary>
+/// Phụ hiệu đánh thường của kỹ năng bị động: khi anh hùng vung đòn (OnHit = false, EVENT_PLAYER_UNIT_ATTACKED)
+/// hoặc khi đòn đánh thường trúng (OnHit = true), lăn GetRandomReal(0,100) ≤ ChanceBase + ChancePerLevel × cấp
+/// rồi phát Effects của kỹ năng ở cấp đã học vào mục tiêu.
+/// </summary>
+public sealed class BasicAttackProcDef
+{
+    public bool OnHit { get; set; }
+    public double ChanceBase { get; set; }
+    public double ChancePerLevel { get; set; }
+    public double ChanceCap { get; set; } = 100;
+    public double Chance(int level) => Math.Min(ChanceCap, ChanceBase + ChancePerLevel * level);
+}
+
 /// <summary>Hào quang gắn Buff lên đồng minh trong Radius mét quanh người đã học kỹ năng (kể cả bản thân).</summary>
 public sealed class SkillAuraDef
 {
@@ -555,6 +569,8 @@ public sealed class SkillDefinition
     public SkillAuraDef? Aura { get; set; }
     /// <summary>Buff tự thân bật khi bị đánh thường hoặc khi thi triển kỹ năng trong OnCastSkillIds (vd. Khí Hóa Du Long, zdF).</summary>
     public ReactiveBuffDef? ReactiveBuff { get; set; }
+    /// <summary>Bị động phát Effects của chính kỹ năng này vào mục tiêu đánh thường theo xác suất (vd. Thái Ất Tiêu Diêu Công zBd).</summary>
+    public BasicAttackProcDef? BasicAttackProc { get; set; }
     public List<SkillEffectDef> Effects { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
 
