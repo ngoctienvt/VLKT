@@ -146,7 +146,7 @@ public sealed class CombatEntity
         var list = new List<StatModifier>();
         foreach (var (id, lv) in SkillLevels)
         {
-            if (lv <= 0 || SkillCatalog == null || !SkillCatalog.TryGetValue(id, out var sk)) continue;
+            if (lv <= 0 || SkillCatalog == null || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk)) continue;
             foreach (var pm in sk.PassiveMods)
                 if (pm.PerStat != null)
                     list.Add(new StatModifier("passive:" + id + ":per", pm.Stat, pm.ValueFor(lv, stats) - pm.At(lv)));
@@ -168,7 +168,7 @@ public sealed class CombatEntity
         double effTp = Potentials.ThanPhap + basePot;
         foreach (var (id, lv) in SkillLevels)
         {
-            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk)) continue;
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk)) continue;
             foreach (var pm in sk.PassiveMods) yield return new StatModifier("passive:" + id, pm.Stat, pm.At(lv));
             if (sk.PassiveThanPhapCritDiv18MinusL)
             {
@@ -263,11 +263,18 @@ public sealed class CombatEntity
 
     /// <summary>Bộ đếm của các bị động hồi sinh lực theo chu kỳ, theo id kỹ năng.</summary>
     public Dictionary<string, double> PeriodicHealTimers { get; } = new();
+    /// <summary>Đồng hồ chu kỳ bị động bật/tắt theo kỹ năng (giây kể từ khi bắt đầu chu kỳ).</summary>
+    public Dictionary<string, double> PassiveCycleTimers { get; } = new();
+
+    /// <summary>Bị động có chu kỳ (vd. VDB Quân Tử Công: bật 9s trong mỗi 10s) chỉ cộng chỉ số trong phần bật.</summary>
+    public bool IsPassiveCycleOn(string id, SkillDefinition sk)
+        => sk.PassiveCycle is not { PeriodSeconds: > 0 } c || PassiveCycleTimers.GetValueOrDefault(id, 0) < c.OnSeconds - 1e-9;
 
     public void Tick(double dt)
     {
         Potions.Tick(this, dt);
         TickPeriodicSelfHeal(dt);
+        TickPassiveCycles(dt);
         if (AttackCooldownTimer > 0) AttackCooldownTimer = Math.Max(0, AttackCooldownTimer - dt);
         if (EvadeTimer > 0) EvadeTimer = Math.Max(0, EvadeTimer - dt);
         if (ActionLockTimer > 0)
@@ -312,6 +319,18 @@ public sealed class CombatEntity
         if (pendingCleanse != ControlStatus.None)
             foreach (var id in Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && (b.Def.Control & pendingCleanse) != 0).Select(b => b.Def.Id).ToList())
                 Buffs.Remove(id);
+    }
+
+    private void TickPassiveCycles(double dt)
+    {
+        if (SkillCatalog == null) return;
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.PassiveCycle is not { PeriodSeconds: > 0 } c) continue;
+            double t = PassiveCycleTimers.GetValueOrDefault(id, 0) + dt;
+            while (t >= c.PeriodSeconds - 1e-9) t -= c.PeriodSeconds;
+            PassiveCycleTimers[id] = t;
+        }
     }
 
     private void TickPeriodicSelfHeal(double dt)

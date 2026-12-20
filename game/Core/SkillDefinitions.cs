@@ -597,6 +597,8 @@ public sealed class SkillDefinition
     public double CaoCapCooldown { get; set; }
     /// <summary>Bị động VDB: cộng thêm Thân pháp / (18 - L) vào Bạo kích.</summary>
     public bool PassiveThanPhapCritDiv18MinusL { get; set; }
+    /// <summary>Bị động bật OnSeconds trong mỗi PeriodSeconds (VDB Quân Tử Công zmT/zmh: $120/$140 nhịp = 9s/10s).</summary>
+    public PassiveCycleDef? PassiveCycle { get; set; }
     /// <summary>Bị động VDB Cao Cấp (rl > 0): cộng (0.10 + 0.05×rl) × Thân pháp vào Ngoại công.</summary>
     public bool PassiveCaoCapThanPhapToNgoaiCong { get; set; }
     public bool IsPassive { get; set; }
@@ -672,4 +674,10 @@ public sealed class SkillDefinition
 public interface ISkillHook
 {
     void OnCast(CombatEntity caster, CombatEntity? target, SkillDefinition skill, int level, double targetX, double targetZ);
+}
+
+public sealed class PassiveCycleDef
+{
+    public double OnSeconds { get; set; }
+    public double PeriodSeconds { get; set; }
 }

@@ -746,3 +746,24 @@ public class MiscSectSkillTests
         Assert.Equal(0.2, m.Base + m.PerLevel, 6);
     }
 }
+
+public class PassiveCycleTests
+{
+    [Fact]
+    public void QuanTuCong_OnNineSecondsOffOneSecond()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = db.Skills, CurrentHp = 1, BaseStats = new CombatStats { MaxHp = 100 } };
+        double off = hero.GetEffectiveStats().BaoKich;
+        hero.SkillLevels["vo_dang_tg_14"] = 1;
+        double on = hero.GetEffectiveStats().BaoKich;
+        Assert.True(on - off >= 100);                       // 80 + 20L
+        void Advance(double sec) { for (int i = 0; i < (int)Math.Round(sec * 32); i++) hero.Tick(1d / 32); }
+        Advance(8.9);
+        Assert.Equal(on, hero.GetEffectiveStats().BaoKich, 6);
+        Advance(0.2);                                       // 9.1s: đang tắt
+        Assert.Equal(off, hero.GetEffectiveStats().BaoKich, 6);
+        Advance(1.0);                                       // 10.1s: bật lại
+        Assert.Equal(on, hero.GetEffectiveStats().BaoKich, 6);
+    }
+}

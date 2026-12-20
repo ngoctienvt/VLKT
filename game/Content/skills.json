@@ -24330,6 +24330,10 @@
       }
     ],
     "tagDamageBonus": null,
+    "passiveCycle": {
+      "onSeconds": 9,
+      "periodSeconds": 10
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -24341,7 +24345,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "handler": "jass:Cowj/zmT/zmh + oJ0mi B2==8 (ES 80+20L, DPZ 2+L, wg 4+L%, E7 4+L%)",
-      "unmodeled": "Chu kỳ tắt 1s mỗi 10s của Quân Tử Công (zmT $120/$140)"
+      "passiveCycle": "jass:zmT gọi zmh ngay rồi tR7s đếm DZQ=$140 (320 nhịp = 10s) gọi lại; zmh hd8o giữ D3S=$120 (288 nhịp = 9s) rồi gỡ → bật 9s, tắt 1s. Thân pháp chụp lúc bật trong JASS, ở đây tính trực tiếp."
     }
   },
   {
