@@ -126,6 +126,7 @@ public sealed partial class CombatWorld
 
     private static void EndChannelBuffs(ActiveChannel ch)
     {
+        if (ch.Skill.CastImmunity != null) ch.Caster.Buffs.Remove(CastImmunityBuffId(ch.Skill));
         if (ch.Skill.Cast?.BuffEndsWithChannel != true) return;
         foreach (var eff in ch.Skill.Effects)
             if (eff.Kind == SkillEffectKind.ApplyBuff && eff.Buff is { IsDebuff: false } b) ch.Caster.Buffs.Remove(b.Id);

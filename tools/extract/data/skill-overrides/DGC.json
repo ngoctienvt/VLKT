@@ -97,13 +97,58 @@
           "kind": "Projectile",
           "damageKind": "Physical",
           "shape": "Line",
-          "statScale": 1.05,
-          "statScalePerLevel": 0.45,
+          "statScale": 0,
+          "statScalePerLevel": 0,
           "lineWidth": 2.5,
-          "length": 12.5,
-          "waves": 3,
-          "waveInterval": 0.12,
-          "travelSpeed": 20,
+          "length": 14.0625,
+          "travelSpeed": 15,
+          "stopOnFirstHit": true,
+          "onHitOnDodge": true,
+          "onHit": [
+            {
+              "kind": "AoE",
+              "damageKind": "Physical",
+              "shape": "TargetCircle",
+              "statScale": 1.05,
+              "statScalePerLevel": 0.45,
+              "radius": 1.5625,
+              "sources": {
+                "damage": "jass:zEw r=$64=100wc3 tại địch đầu tiên"
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:zEb z8U(1.05+0.45L), mũi đầu ở 0",
+            "movement": "jass:zE0 30wc3/flaj=15m/s, tU4o=900wc3, r=80"
+          }
+        },
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 0,
+          "statScalePerLevel": 0,
+          "lineWidth": 2.5,
+          "length": 14.0625,
+          "travelSpeed": 15,
+          "stopOnFirstHit": true,
+          "onHitOnDodge": true,
+          "onHit": [
+            {
+              "kind": "AoE",
+              "damageKind": "Physical",
+              "shape": "TargetCircle",
+              "statScale": 1.05,
+              "statScalePerLevel": 0.45,
+              "radius": 1.5625,
+              "sources": {
+                "damage": "jass:zEw r=$64=100wc3 tại địch đầu tiên"
+              }
+            }
+          ],
+          "delay": 0.1875,
+          "waves": 2,
+          "waveInterval": 0.125,
           "procs": [
             {
               "name": "Tiễn Tẩu Liên Hoàn",
@@ -114,7 +159,7 @@
             }
           ],
           "sources": {
-            "damage": "jass:zEb/dyh9w 3 mũi tên z8U(1.05+0.45L) (L1=150%), r=80wc3 (rộng 2.5m); proc Tiễn Tẩu Liên Hoàn +4 mũi tên (tổng 7)"
+            "timing": "jass:xwe7 DTZ .16 rồi .12 (6 và 4 nhịp flaj), DTY=2, phát động 6"
           }
         }
       ],
@@ -125,7 +170,113 @@
       },
       "sources": {
         "vfx": "jass:zE0 D5V=DGC_arrow2.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StopOnFirstHit",
+          "op": "disable",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen"
+        },
+        {
+          "path": "Effects[0].OnHit[0].Enabled",
+          "op": "disable",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "set",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen",
+          "base": 1.05,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "set",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen",
+          "base": 0.45,
+          "scale": 0
+        },
+        {
+          "path": "Effects[1].StopOnFirstHit",
+          "op": "disable",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen"
+        },
+        {
+          "path": "Effects[1].OnHit[0].Enabled",
+          "op": "disable",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen"
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "set",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen",
+          "base": 1.05,
+          "scale": 0
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "set",
+          "caoCap": true,
+          "chance": true,
+          "chanceGroup": "xuyen",
+          "base": 0.45,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].OnHit[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].OnHit[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        }
+      ]
     },
     "4": {
       "tags": [
@@ -157,39 +308,73 @@
           "kind": "Projectile",
           "damageKind": "Physical",
           "shape": "Line",
-          "statScale": 4,
-          "statScalePerLevel": 2,
+          "statScale": 0,
+          "statScalePerLevel": 0,
           "lineWidth": 3.125,
-          "length": 12.5,
-          "travelSpeed": 18,
-          "knockbackDistance": 5.46875,
-          "knockbackSeconds": 0.5,
-          "knockbackDirection": "cast",
-          "procs": [
+          "length": 14.0625,
+          "travelSpeed": 15,
+          "stopOnFirstHit": true,
+          "onHitOnDodge": true,
+          "onHit": [
             {
-              "name": "Long Hồi Đầu",
-              "chanceBase": 7,
-              "chancePerLevel": 1,
-              "chanceCap": 80,
-              "targetBuff": {
-                "id": "dot_dgc_hoi_long",
-                "name": "Long Hồi Đầu",
-                "isDebuff": true,
-                "duration": 5,
-                "tickInterval": 0.5,
-                "tickDamageKind": "Physical"
+              "kind": "AoE",
+              "damageKind": "Physical",
+              "shape": "TargetCircle",
+              "statScale": 4,
+              "statScalePerLevel": 2,
+              "radius": 1.875,
+              "knockbackDistance": 5.46875,
+              "knockbackSeconds": 0.5,
+              "knockbackDirection": "cast",
+              "procs": [
+                {
+                  "name": "Long Hồi Đầu",
+                  "chanceBase": 7,
+                  "chancePerLevel": 1,
+                  "chanceCap": 80,
+                  "targetBuff": {
+                    "id": "dot_dgc_hoi_long",
+                    "name": "Long Hồi Đầu",
+                    "isDebuff": true,
+                    "duration": 5,
+                    "tickInterval": 0.5,
+                    "tickDamageKind": "Physical"
+                  }
+                }
+              ],
+              "sources": {
+                "damage": "jass:zEC r=$78=120wc3, z8U(4+2L), zzy($15E,0.5s)"
               }
             }
           ],
           "sources": {
-            "damage": "jass:zEA z8U(4+2L) (L1=600%), aVfqk r=$64=100wc3 (rộng 3.125m), zzy($15E=350wc3=5.46875m, 0.5s)"
+            "movement": "jass:aVfqk xz77o=30wc3/flaj=15m/s, fScy=900wc3, r=$64"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "dgc_hoi_long_cua_so",
+            "name": "Hồi Long Tiễn",
+            "isDebuff": false,
+            "duration": 0.5
+          },
+          "sources": {
+            "buff": "jass:zEX S0x 16 flaj (W9: 64) cho Toái Kim Tiễn"
           }
         }
       ],
       "cast": {
         "targeting": "facing",
         "anim": "Spell One",
-        "animSpeed": 2
+        "animSpeed": 2,
+        "requiresMount": true,
+        "blockedByCasterBuffs": [
+          "buff_dgc_ky_mon_thuan"
+        ]
       },
       "sources": {
         "vfx": "jass:zEA S0F=DGC_hoilongtien.mdl",
@@ -199,7 +384,15 @@
         "itemId": "orig_12_bao_ten",
         "count": 1,
         "message": "Số lượng mũi tên không đủ!"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].Buff.Duration",
+          "op": "set",
+          "base": 2,
+          "scale": 0
+        }
+      ]
     },
     "5": {
       "passive": true,
@@ -207,8 +400,7 @@
         "passive"
       ],
       "sources": {
-        "reactiveBuff": "jass:pcmo/mCln EVENT_PLAYER_UNIT_ATTACKED khi z8q<=50 và chưa khóa V8N: zOr mỗi 1s (32×flaj) hồi 10% sinh lực tối đa trong L lần, khóa $BE-10L giây.",
-        "unmodeled": "Mật tịch uO/qo (hồi ngay %) và W9/qd (+BJ) chưa port."
+        "reactiveBuff": "jass:pcmo/mCln EVENT_PLAYER_UNIT_ATTACKED khi z8q<=50 và chưa khóa V8N: zOr mỗi 1s (32×flaj) hồi 10% sinh lực tối đa trong L lần, khóa $BE-10L giây."
       },
       "reactiveBuff": {
         "onAttacked": true,
@@ -226,8 +418,27 @@
           "tickInterval": 1,
           "tickHealPctMaxHp": 0.1
         },
-        "buffMods": []
-      }
+        "buffMods": [
+          {
+            "stat": "DamageTakenDivPct",
+            "base": 0,
+            "perLevel": 0
+          }
+        ]
+      },
+      "matTich": [
+        {
+          "path": "ReactiveBuff.BuffMods[0].Base",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "ReactiveBuff.HealPctMaxHp",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "6": {
       "tags": [
@@ -274,6 +485,18 @@
                   "value": -0.12
                 }
               ]
+            },
+            {
+              "id": "debuff_dgc_trien_van_bk",
+              "name": "Triền Vân Tiễn: giảm phòng thủ bạo kích",
+              "isDebuff": true,
+              "duration": 8,
+              "victimStatPctMods": [
+                {
+                  "stat": "PhongThuBaoKich",
+                  "pct": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -287,17 +510,39 @@
           ],
           "sources": {
             "damage": "jass:zEf z8U(5.6+2.4L) (L1=800%), qGklb r=$FA=250wc3=3.90625m, debuff 8s -30% tốc chạy & -9+3L% né tránh"
-          }
+          },
+          "delay": 0.5
         }
       ],
       "cast": {
         "targeting": "point",
         "pointRange": 12.5,
         "anim": "Spell Two",
-        "animSpeed": 3
+        "animSpeed": 3,
+        "requiresMount": true,
+        "blockedByCasterBuffs": [
+          "buff_dgc_ky_mon_thuan"
+        ]
       },
       "sources": {
         "vfx": "jass:qGklb SbA=DGC_trienvantien.mdl"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StopOrderPct",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].HitBuffs[1].VictimStatPctMods[0].Pct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ],
+      "itemCost": {
+        "itemId": "orig_12_bao_ten",
+        "message": "Số lượng mũi tên không đủ!",
+        "count": 1
       }
     },
     "7": {
@@ -354,7 +599,11 @@
         "targeting": "point",
         "pointRange": 12.5,
         "anim": "Spell One",
-        "animSpeed": 3
+        "animSpeed": 3,
+        "requiresMount": true,
+        "blockedByCasterBuffs": [
+          "buff_dgc_ky_mon_thuan"
+        ]
       },
       "sources": {
         "vfx": "jass:zEo/zEn DGC_hoilongtien.mdl + DGC_chinhkhitien.mdl",
@@ -364,7 +613,25 @@
         "itemId": "orig_12_bao_ten",
         "count": 1,
         "message": "Số lượng mũi tên không đủ!"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -396,14 +663,83 @@
           "kind": "Projectile",
           "damageKind": "Physical",
           "shape": "Line",
+          "statScale": 0,
+          "statScalePerLevel": 0,
+          "lineWidth": 3.125,
+          "length": 15.625,
+          "travelSpeed": 15,
+          "stopOnFirstHit": true,
+          "onHitOnDodge": true,
+          "procGate": "miss",
+          "sharedProcKey": "dgc_toai_kim",
+          "procs": [
+            {
+              "name": "Bách Bộ Xuyên Dương",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80
+            }
+          ],
+          "onHit": [
+            {
+              "kind": "AoE",
+              "damageKind": "Physical",
+              "shape": "TargetCircle",
+              "statScale": 11.2,
+              "statScalePerLevel": 4.8,
+              "radius": 4.6875,
+              "knockbackDistance": 4.6875,
+              "knockbackSeconds": 0.5,
+              "knockbackDirection": "cast",
+              "hitBuffs": [
+                {
+                  "id": "dgc_toai_kim_suy_phong",
+                  "name": "Toái Kim Tiễn: suy yếu phòng ngự",
+                  "isDebuff": true,
+                  "duration": 5,
+                  "skipWhenZero": true,
+                  "noRefresh": true,
+                  "modifiers": [
+                    {
+                      "source": "dgc_toai_kim_suy_phong",
+                      "stat": "TakeExtraNgoaiPct",
+                      "value": 0
+                    },
+                    {
+                      "source": "dgc_toai_kim_suy_phong",
+                      "stat": "TakeExtraNoiPct",
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "bonusVsTargetBuff": "debuff_dgc_trien_van",
+              "bonusVsTargetBuffMult": 1.5,
+              "bonusVsTargetBuffFromAnchor": true,
+              "sources": {
+                "damage": "jass:zOX r=$12C=300wc3, FE×OV (OV=1.5 khi địch đầu có Dz1)"
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:zOC z8U(11.2+4.8L)",
+            "movement": "jass:wwrqv eOcb=30wc3/flaj=15m/s, sSq53=1000wc3, DzO=100"
+          }
+        },
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
           "statScale": 11.2,
           "statScalePerLevel": 4.8,
-          "lineWidth": 3.125,
-          "length": 14.0625,
-          "travelSpeed": 22,
+          "lineWidth": 4.6875,
+          "length": 15.625,
+          "travelSpeed": 15,
           "knockbackDistance": 4.6875,
           "knockbackSeconds": 0.5,
           "knockbackDirection": "cast",
+          "procGate": "hit",
+          "sharedProcKey": "dgc_toai_kim",
           "procs": [
             {
               "name": "Bách Bộ Xuyên Dương",
@@ -413,9 +749,32 @@
               "damageMultiplier": 2
             }
           ],
+          "hitBuffs": [
+            {
+              "id": "dgc_toai_kim_suy_phong",
+              "name": "Toái Kim Tiễn: suy yếu phòng ngự",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "dgc_toai_kim_suy_phong",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                },
+                {
+                  "source": "dgc_toai_kim_suy_phong",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "bonusVsTargetBuff": "debuff_dgc_trien_van",
+          "bonusVsTargetBuffMult": 1.5,
           "sources": {
-            "damage": "jass:zOC z8U(11.2+4.8L) (L1=1600%), gồng 2/(1+Bu)s, wwrqv zzy($12C=300wc3=4.6875m, 0.5s)",
-            "proc": "jass:zOK ysdc=L+7 cap80 → *2.0"
+            "proc": "jass:zOK ysdc=L+7+KP cap80 → ×2, DzO=$96 xuyên thấu, OV=1.5 với Dz1"
           }
         }
       ],
@@ -427,11 +786,108 @@
         "anim": "Spell Three",
         "animSpeed": 0.32,
         "animHasteFactor": 0.5,
-        "barLabel": "Toái Kim Tiễn"
+        "barLabel": "Toái Kim Tiễn",
+        "requiresMount": true,
+        "blockedByCasterBuffs": [
+          "buff_dgc_ky_mon_thuan"
+        ]
       },
       "sources": {
         "vfx": "jass:zOK DGC_toaikimtien.mdl + DGC_arrow1.mdl"
-      }
+      },
+      "castImmunity": {
+        "enabled": false,
+        "controls": "Stun, Seal, Confuse",
+        "knockback": true
+      },
+      "itemCost": {
+        "itemId": "orig_12_bao_ten",
+        "message": "Số lượng mũi tên không đủ!",
+        "count": 1,
+        "consumeOnRelease": true
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].OnHit[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].HitBuffs[0].Modifiers[1].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].HitBuffs[0].Modifiers[1].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Procs[0].NoCap",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "Cast.ChannelSeconds",
+          "op": "mul",
+          "always": true,
+          "requireCasterBuff": "dgc_hoi_long_cua_so",
+          "scale": -0.9
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScale",
+          "op": "mul",
+          "scale": 1,
+          "always": true,
+          "requireCasterBuff": "dgc_hoi_long_cua_so"
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 1,
+          "always": true,
+          "requireCasterBuff": "dgc_hoi_long_cua_so"
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 1,
+          "always": true,
+          "requireCasterBuff": "dgc_hoi_long_cua_so"
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 1,
+          "always": true,
+          "requireCasterBuff": "dgc_hoi_long_cua_so"
+        }
+      ]
     },
     "9": {
       "tags": [
@@ -471,6 +927,16 @@
               "stat": "BaoKichPct",
               "base": 0.15,
               "perLevel": 0.01
+            },
+            {
+              "stat": "TangStNgoaiPct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "StBaoKichPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 30,
@@ -485,7 +951,20 @@
       },
       "sources": {
         "vfx": "jass:zEG không có model riêng"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[4].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "10": {
       "tags": [
@@ -533,6 +1012,11 @@
                 "source": "buff_dgc_ky_mon_thuan",
                 "stat": "TocChayPct",
                 "value": -0.9
+              },
+              {
+                "source": "buff_dgc_ky_mon_thuan",
+                "stat": "ControlImmunePct",
+                "value": 0
               }
             ]
           },
@@ -557,7 +1041,8 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Four"
+        "anim": "Spell Four",
+        "requiresMount": true
       },
       "sources": {
         "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl",
@@ -567,7 +1052,26 @@
         "itemId": "orig_12_bao_ten",
         "count": 6,
         "message": "Số lượng mũi tên không đủ!"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[3].Value",
+          "op": "set",
+          "scale": 1
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -613,10 +1117,10 @@
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
           "lineWidth": 4.6875,
-          "length": 12.5,
-          "waves": 13,
-          "waveInterval": 0.1,
-          "travelSpeed": 20,
+          "length": 14.0625,
+          "waves": 26,
+          "waveInterval": 0.0625,
+          "travelSpeed": 15,
           "procs": [
             {
               "name": "Lưu Quang Tứ Tán",
@@ -635,18 +1139,74 @@
             }
           ],
           "sources": {
-            "damage": "jass:zdh/uOil z8U(2.1+0.9L) (L1=300%), r=$96=150wc3 (rộng 4.6875m); proc Lưu Quang Tứ Tán *1.7 + zzh(100%,2s)"
-          }
+            "damage": "jass:zdh/uOil z8U(2.1+0.9L) (L1=300%), r=$96=150wc3 (rộng 4.6875m); proc Lưu Quang Tứ Tán *1.7 + zzh(100%,2s)",
+            "timing": "jass:qSgi .0625s, SMe=32, SMs=26 → 26 mũi từ .4375s",
+            "movement": "jass:zdy/uOil 30wc3/flaj, aIpll=900wc3, xuất phát 100wc3 lệch mZ×10°"
+          },
+          "delay": 0.4375,
+          "randomOriginFromCaster": true,
+          "randomOriginAlongMin": 1.5625,
+          "randomOriginAlongMax": 1.5625,
+          "randomOriginAlongStep": 1,
+          "randomOriginAnglesDeg": [
+            -60,
+            -50,
+            -40,
+            -30,
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "bonusVsTargetBuff": "debuff_dgc_trien_van",
+          "bonusVsTargetBuffMult": 1.5
         }
       ],
       "cast": {
         "targeting": "facing",
         "anim": "Spell Five",
-        "animSpeed": 1.5
+        "animSpeed": 1.5,
+        "channelSeconds": 2,
+        "cancelStrikesOnInterrupt": true,
+        "requiresMount": true,
+        "blockedByCasterBuffs": [
+          "buff_dgc_ky_mon_thuan"
+        ]
       },
       "sources": {
         "vfx": "jass:zdh/zdy DGC_tuyetanhcast.mdl + DGC_arrow2.mdl"
-      }
+      },
+      "castImmunity": {
+        "controls": "Root, Stun, Seal",
+        "knockback": true
+      },
+      "itemCost": {
+        "itemId": "orig_12_bao_ten",
+        "message": "Số lượng mũi tên không đủ!",
+        "count": 12
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Waves",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Cast.ChannelSeconds",
+          "op": "add",
+          "caoCap": true,
+          "scale": 0.0625
+        }
+      ]
     },
     "12": {
       "passive": true,
@@ -655,7 +1215,7 @@
       ],
       "sources": {
         "reactiveBuff": "jass:L105911 bộ xử lý sát thương: anh hùng có F21o và máu/máu tối đa <=.2 thì zOJ: gắn XfsF (sát thương = 0) tới khi DsT (=L, trừ 1 mỗi giây) về 0, tức L+1 giây; F21o trở lại sau $B9-5L giây.",
-        "unmodeled": "Mô tả ghi giải hiệu ứng xấu nhưng zOJ không giải. Mật tịch W9/qd (giảm hồi) chưa port. Sát thương độc theo nhịp chưa đi qua bước này."
+        "unmodeled": "Mô tả ghi giải hiệu ứng xấu nhưng zOJ không giải. Sát thương độc theo nhịp chưa đi qua bước này."
       },
       "reactiveBuff": {
         "onDamaged": true,
@@ -673,7 +1233,14 @@
           "damageNegateChancePct": 100
         },
         "buffMods": []
-      }
+      },
+      "matTich": [
+        {
+          "path": "ReactiveBuff.CooldownBase",
+          "op": "add",
+          "scale": -1
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -709,9 +1276,9 @@
           "element": "Hoa",
           "statScale": 14,
           "statScalePerLevel": 6,
-          "lineWidth": 6.25,
-          "length": 14.0625,
-          "travelSpeed": 15,
+          "lineWidth": 10.9375,
+          "length": 23.4375,
+          "travelSpeed": 25,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "onHit": [
@@ -729,11 +1296,15 @@
               "nonBossDamageMult": 1.5,
               "sources": {
                 "damage": "jass:iCip thức 2: thiêu đốt 10s mỗi 1s z8U(7+3L) (L1=1000%), hệ Hỏa, bỏ qua né"
-              }
+              },
+              "applyHpLossBeforeRoll": true,
+              "targetHpLossNonBoss": true,
+              "targetHpLossPct": 0
             }
           ],
           "sources": {
-            "damage": "jass:iCip/zFX thức 1: z8U(14+6L) (L1=2000%), hệ Hỏa, bỏ qua né, ×1.5 quái thường"
+            "damage": "jass:iCip/zFX thức 1: z8U(14+6L) (L1=2000%), hệ Hỏa, bỏ qua né, ×1.5 quái thường",
+            "movement": "jass:bEw0 cOq6=50wc3/flaj=25m/s, vMp7=1500wc3, Snu=$15E=350wc3"
           }
         }
       ],
@@ -743,7 +1314,32 @@
       },
       "sources": {
         "vfx": "jass:zFX DGC_phuonghoang5.mdl + DGC_bavuongtieneffect2.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Length",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "path": "Effects[0].LineWidth",
+          "op": "add",
+          "scale": 0.9375
+        },
+        {
+          "path": "Effects[0].OnHit[0].TargetHpLossPct",
+          "op": "set",
+          "caoCap": true,
+          "base": 0.1,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].OnHit[0].TargetHpLossChancePct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 1
+        }
+      ]
     },
     "14": {
       "tags": [
@@ -775,7 +1371,8 @@
       "cast": {
         "targeting": "point",
         "pointRange": 12.5,
-        "animSpeed": 3
+        "animSpeed": 3,
+        "requiresMount": true
       },
       "effects": [
         {

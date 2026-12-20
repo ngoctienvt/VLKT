@@ -274,7 +274,8 @@ public sealed partial class CombatWorld
                     foreach (var debuff in eff.PreDamageDebuffs)
                         GiveBuff(p.Caster, v, debuff, null);
                 double directLoss = h == 0 && eff.ApplyHpLossBeforeRoll && !v.Invulnerable
-                    && eff.TargetHpLossPct is > 0 and < 1 ? eff.TargetHpLossPct : 0;
+                    && eff.TargetHpLossPct is > 0 and < 1 && !(eff.TargetHpLossNonBoss && v.IsBoss)
+                    && (eff.TargetHpLossChancePct >= 100 || Rng.NextDouble() * 100 < eff.TargetHpLossChancePct) ? eff.TargetHpLossPct : 0;
                 if (directLoss > 0) v.CurrentHp *= 1 - directLoss;
                 var atk = p.Caster.GetEffectiveStats();
                 // Coating already captured Ot at application; OO and oQ remain live per tick.
@@ -301,6 +302,9 @@ public sealed partial class CombatWorld
                 previousTargets++;
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
                 if (eff.BonusVsElement is { } bve && def.Element == bve) vMult *= eff.BonusVsElementMult;
+                if (eff.BonusVsTargetBuff.Length > 0
+                    && ((eff.BonusVsTargetBuffFromAnchor ? p.Target ?? v : v).Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.BonusVsTargetBuff)))
+                    vMult *= eff.BonusVsTargetBuffMult;
                 if (eff.ArmorRatioDamageStat is { } arStat)
                 {
                     double os = (arStat == StatKey.NoiPhong ? def.NoiPhong : def.NgoaiPhong) * 0.5;

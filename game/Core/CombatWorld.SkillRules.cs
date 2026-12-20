@@ -480,6 +480,7 @@ public sealed partial class CombatWorld
         StatKey.NoiKich => s.NoiKich,
         StatKey.NgoaiCong => s.NgoaiCong,
         StatKey.BaoKich => s.BaoKich,
+        StatKey.PhongThuBaoKich => s.PhongThuBaoKich,
         StatKey.NgoaiPhong => s.NgoaiPhong,
         StatKey.NoiPhong => s.NoiPhong,
         StatKey.MaxHp => s.MaxHp,

@@ -226,7 +226,8 @@
       "cast": {
         "targeting": "point",
         "pointRange": 3.90625,
-        "anim": "Spell One"
+        "anim": "Spell One",
+        "requiresMount": true
       },
       "sources": {
         "vfx": "jass:zo7/iekxp DGT_bonlangthuong.mdl + DGT_slide.mdl"
@@ -394,7 +395,8 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Two"
+        "anim": "Spell Two",
+        "requiresMount": true
       },
       "sources": {
         "vfx": "jass:zol/zghsn DGT_effect4.mdl + DGT_effect12.mdl"
@@ -507,7 +509,8 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell One",
+        "requiresMount": true
       },
       "sources": {
         "vfx": "jass:zEu không có model riêng"
@@ -946,7 +949,8 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Four"
+        "anim": "Spell Four",
+        "requiresMount": true
       },
       "sources": {
         "vfx": "jass:nb2tk DpJ=DGT_effect17.mdl tại bản thân"
@@ -1199,7 +1203,8 @@
         "channelSeconds": 10,
         "anim": "Spell Five",
         "animSpeed": 3,
-        "barLabel": "Liên Hoàn Toàn Long"
+        "barLabel": "Liên Hoàn Toàn Long",
+        "requiresMount": true
       },
       "sources": {
         "vfx": "jass:cn2y DGT_caster.mdl + DGT_slide.mdl"

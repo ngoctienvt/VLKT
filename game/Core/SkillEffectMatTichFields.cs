@@ -22,6 +22,18 @@ public sealed partial class SkillEffectDef
     public double BonusVsElementMult { get; set; } = 1;
     /// <summary>Hiệu ứng con không kế thừa hệ số phụ hiệu của đòn cha (map gốc DpI = Dpf × qo% tính trước ×1.7).</summary>
     public bool OwnDamageMult { get; set; }
+    /// <summary>"hit"/"miss": chỉ dựng hiệu ứng khi phụ hiệu (Procs, lăn chung theo SharedProcKey) phát động / không phát động
+    /// (vd. Toái Kim Tiễn: không phát động thì dừng ở mục tiêu đầu và nổ, phát động thì xuyên thấu ×2).</summary>
+    public string ProcGate { get; set; } = "";
+    /// <summary>Xác suất (%) của TargetHpLossPct (vyeh: GetRandomReal(0,100) &lt; qo).</summary>
+    public double TargetHpLossChancePct { get; set; } = 100;
+    /// <summary>TargetHpLossPct không áp lên boss (map gốc: not IsUnitType(u, UNIT_TYPE_TAUREN)).</summary>
+    public bool TargetHpLossNonBoss { get; set; }
+    /// <summary>Nạn nhân (hoặc mục tiêu neo của hiệu ứng con nếu BonusVsTargetBuffFromAnchor) mang buff này thì sát thương × BonusVsTargetBuffMult
+    /// (vd. Dương Gia Cung: mục tiêu dính Triền Vân Tiễn Dz1 ×1.5).</summary>
+    public string BonusVsTargetBuff { get; set; } = "";
+    public double BonusVsTargetBuffMult { get; set; } = 1;
+    public bool BonusVsTargetBuffFromAnchor { get; set; }
 
     /// <summary>Bản sao nông với Delay mới (đòn phát ngay khi gồng bị ngắt).</summary>
     public SkillEffectDef CloneWithDelay(double delay)

@@ -289,6 +289,8 @@ public sealed class ReactiveBuffDef
     public BuffDefinition Buff { get; set; } = new();
     /// <summary>Chỉ số theo cấp kỹ năng chứa ReactiveBuff.</summary>
     public List<PassiveModDef> BuffMods { get; set; } = new();
+    /// <summary>Hồi ngay tỉ lệ sinh lực tối đa khi bật (vd. Trận Liệu Thuật uO mCln: qo% sinh lực tối đa).</summary>
+    public double HealPctMaxHp { get; set; }
 }
 
 /// <summary>
@@ -647,6 +649,8 @@ public sealed class SkillDefinition
     /// làm La Hán Quyền, Ca Diệp Thối, Vi Đà Quyền, Văn Thù Xuất Vân Thối, Đại Tu Di Chưởng, Thất Bảo Thần Chiếu miễn khống chế).
     /// </summary>
     public string ControlImmuneIfCasterBuff { get; set; } = "";
+    /// <summary>Miễn các khống chế này trong lúc thi triển (map gốc z8d(cờ, +1) lúc bắt đầu, −1 khi kết thúc / bị ngắt).</summary>
+    public CastImmunityDef? CastImmunity { get; set; }
     /// <summary>Thời gian miễn khống chế cố định (0 = đến khi đòn cuối của lần thi triển xong).</summary>
     public double ControlImmuneSeconds { get; set; }
 
@@ -768,6 +772,14 @@ public sealed class PassiveCycleDef
 {
     public double OnSeconds { get; set; }
     public double PeriodSeconds { get; set; }
+}
+
+/// <summary>Miễn khống chế theo loại trong lúc thi triển (z8d: a8 tê liệt, f5 choáng, af phong bế, WL hỗn loạn, Wf đẩy lùi, vm chậm, vB thọ thương).</summary>
+public sealed class CastImmunityDef
+{
+    public bool Enabled { get; set; } = true;
+    public ControlStatus Controls { get; set; } = ControlStatus.None;
+    public bool Knockback { get; set; }
 }
 
 public sealed class ItemCostDef

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 
 namespace VLKT.Core;
@@ -22,6 +23,8 @@ public static class SkillTargeting
 public sealed class SkillCastSpec
 {
     public bool RequiresMount { get; set; }
+    /// <summary>Không thi triển được khi người thi triển đang mang một trong các buff này (vd. Dương Gia Cung trong Kỳ Môn Thuẫn KDRh).</summary>
+    public List<string> BlockedByCasterBuffs { get; set; } = new();
     /// <summary>Ngắt gồng thì huỷ mọi đòn chưa tới của lần thi triển (map gốc: vòng lặp kiểm tra GetUnitCurrentOrder rồi dừng).</summary>
     public bool CancelStrikesOnInterrupt { get; set; }
     public string Targeting { get; set; } = SkillTargeting.Point;

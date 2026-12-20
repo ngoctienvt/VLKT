@@ -922,6 +922,7 @@ public class SkillItemCostTests
         var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         var skill = db.Skills["duong_gia_ck_10"];
         var (world, hero, d) = CombatTestKit.Setup(skill);
+        hero.BaseStats.IsMounted = true;
         hero.Inventory = new Inventory();
         hero.Inventory.AddItem("orig_12_bao_ten", 5);
         Assert.False(world.TryCast(hero, skill, null, 4, 0, out _, out var err));

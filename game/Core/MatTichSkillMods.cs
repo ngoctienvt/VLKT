@@ -32,6 +32,11 @@ public sealed class MatTichModDef
     public string ValueFrom { get; set; } = "";
     /// <summary>Chỉ áp dụng khi người thi triển đang mang buff này (vd. Cà Sa Phục Ma trong cửa sổ phối hợp của Bất Động Minh Vương).</summary>
     public string RequireCasterBuff { get; set; } = "";
+    /// <summary>Các hiệu lực cùng nhóm dùng chung một lần lăn Chance (vd. Liên Xạ xuyên thấu: bật xuyên và tắt nổ cùng lúc).</summary>
+    public string ChanceGroup { get; set; } = "";
+    /// <summary>Không cần yếu quyết (v = 1): hiệu lực của chính chiêu, thường đi với RequireCasterBuff
+    /// (vd. Toái Kim Tiễn trong cửa sổ Hồi Long Tiễn S0x: gồng /10, sát thương ×2).</summary>
+    public bool Always { get; set; }
 }
 
 public static class MatTichSkillMods
@@ -45,15 +50,26 @@ public static class MatTichSkillMods
 
     public static SkillDefinition Apply(SkillDefinition skill, MatTichMods m, Func<double> roll100, Func<string, bool>? hasBuff = null)
     {
-        if (skill.MatTich.Count == 0 || !m.Any) return skill;
+        if (skill.MatTich.Count == 0) return skill;
         SkillDefinition? copy = null;
+        Dictionary<string, bool>? groups = null;
         foreach (var mod in skill.MatTich)
         {
             int slot = mod.Slot > 0 ? mod.Slot : skill.Slot;
-            if (mod.CaoCap ? !m.UO(slot) : !m.W9(slot)) continue;
+            if (!mod.Always && (mod.CaoCap ? !m.UO(slot) : !m.W9(slot))) continue;
             if (mod.RequireCasterBuff.Length > 0 && (hasBuff == null || !hasBuff(mod.RequireCasterBuff))) continue;
-            double v = ValueOf(mod, slot, m);
-            if (mod.Chance && roll100() > v * mod.ChanceScale) continue;
+            double v = mod.Always ? 1 : ValueOf(mod, slot, m);
+            if (mod.Chance)
+            {
+                bool pass;
+                if (mod.ChanceGroup.Length > 0)
+                {
+                    groups ??= new();
+                    if (!groups.TryGetValue(mod.ChanceGroup, out pass)) groups[mod.ChanceGroup] = pass = roll100() <= v * mod.ChanceScale;
+                }
+                else pass = roll100() <= v * mod.ChanceScale;
+                if (!pass) continue;
+            }
             copy ??= (SkillDefinition)Clone.Invoke(skill, null)!;
             ApplyPath(copy, mod, v);
         }

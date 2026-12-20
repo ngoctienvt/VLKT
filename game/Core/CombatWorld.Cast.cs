@@ -28,6 +28,8 @@ public sealed partial class CombatWorld
         skill = MatTichSkillMods.Apply(skill, caster, () => Rng.NextDouble() * 100);
         if (skill.Cast?.RequiresMount == true && !caster.GetEffectiveStats().IsMounted)
         { error = "Kỹ năng chỉ có thể thi triển khi cưỡi ngựa!"; return false; }
+        if (skill.Cast is { BlockedByCasterBuffs.Count: > 0 } bspec && caster.Buffs.ActiveBuffs.Any(b => bspec.BlockedByCasterBuffs.Contains(b.Def.Id)))
+        { error = "Kỹ năng chỉ có thể thi triển khi cưỡi ngựa!"; return false; }
         if (!caster.FreeCasting)
         {
             if (caster.SkillCooldowns.GetValueOrDefault(skill.Id, 0) > 0) { error = "Kỹ năng đang hồi."; return false; }
@@ -112,6 +114,7 @@ public sealed partial class CombatWorld
         foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
         if (skill.ControlImmuneIfCasterBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == skill.ControlImmuneIfCasterBuff))
             GrantCastControlImmunity(caster, skill, res, spec);
+        if (skill.CastImmunity is { Enabled: true } ci) GrantCastImmunity(caster, skill, ci, res, spec);
 
         if (!string.IsNullOrEmpty(skill.HookName) && hooks != null && hooks.TryGetValue(skill.HookName, out var hook))
             hook.OnCast(caster, target, skill, lv, tx, tz);
@@ -125,6 +128,7 @@ public sealed partial class CombatWorld
         CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
     {
         if (!eff.Enabled || (eff.InterruptOnly && !_firingInterrupt)) return;
+        if (eff.ProcGate.Length > 0 && (RollProcs(caster, eff, lv, res).Count > 0) != (eff.ProcGate == "hit")) return;
         if (eff.ResetCooldownSkillIds.Count > 0)
             foreach (var sid in eff.ResetCooldownSkillIds) caster.SkillCooldowns.Remove(sid);
         if (eff.ZoneGroup == "tran_ky" && eff.Element is { } zEl)
@@ -735,6 +739,23 @@ public sealed partial class CombatWorld
             OnTrap?.Invoke(ToRecord(t), "cleared");
         }
     }
+
+    private void GrantCastImmunity(CombatEntity caster, SkillDefinition skill, CastImmunityDef ci, SkillCastResult res, SkillCastSpec? spec)
+    {
+        double last = _pending.Where(p => p.CastId == res.CastId).Select(p => p.DueAt).DefaultIfEmpty(Time).Max();
+        double hold = ChannelOf(caster) is { } ch && ch.Skill == skill ? ch.Hold : spec?.HoldSeconds ?? 0;
+        double seconds = Math.Max(Math.Max(last - Time, res.DashSeconds), hold);
+        string id = CastImmunityBuffId(skill);
+        var b = new BuffDefinition
+        {
+            Id = id, Name = skill.Name, Duration = Math.Max(seconds, 0.1), Dispellable = false, ImmuneControls = ci.Controls
+        };
+        if (ci.Knockback) b.Modifiers.Add(new StatModifier(id, StatKey.KnockbackResistPct, 1));
+        caster.Buffs.Replace(b, caster.Id);
+        RaiseBuffGiven(caster, b, res);
+    }
+
+    internal static string CastImmunityBuffId(SkillDefinition skill) => "cast_immunity_" + skill.Id;
 
     private void GrantCastControlImmunity(CombatEntity caster, SkillDefinition skill, SkillCastResult res, SkillCastSpec? spec)
     {

@@ -80,6 +80,7 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       ...(o.controlImmuneIfCasterBuff ? { controlImmuneIfCasterBuff: o.controlImmuneIfCasterBuff } : {}),
       ...(o.controlImmuneSeconds ? { controlImmuneSeconds: o.controlImmuneSeconds } : {}),
       ...(o.matTich ? { matTich: o.matTich } : {}),
+      ...(o.castImmunity ? { castImmunity: o.castImmunity } : {}),
       ...(o.coMauBreeder ? { coMauBreeder: o.coMauBreeder } : {}),
       ...(o.taLinh ? { taLinh: o.taLinh } : {}),
       ...(o.petMods ? { petMods: o.petMods } : {}),
