@@ -1,0 +1,63 @@
+{
+  "functionName": "zg0",
+  "template": "branch",
+  "jass": "zg0: 7 đá từ boss theo cS 0/±15/±30/±45; zgx/fu260 25wc3/flaj tối đa 40 nhịp, chạm r80 thì dừng; zg9 nổ r150: FE ngoại, Choáng 100%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "branchAnglesDeg": [
+      0,
+      -15,
+      15,
+      -30,
+      30,
+      -45,
+      45
+    ],
+    "length": 15.625,
+    "travelSpeed": 12.5,
+    "lineWidth": 2.5,
+    "burstRadius": 2.34375,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zg0",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_rockmissile.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        -15,
+        15,
+        -30,
+        30,
+        -45,
+        45
+      ],
+      "distance": 15.625,
+      "speed": 12.5,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "EFF_rockmissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zgx Dn9=40, fu260 25wc3/nhịp r80 chạm thì dừng",
+    "impact": "jass:zg9 r150 VrK fW FE, zzQ 100/1",
+    "vfx": "jass:zgx DnG=EFF_rockmissile.mdl"
+  }
+}

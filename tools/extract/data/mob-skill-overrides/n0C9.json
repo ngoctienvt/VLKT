@@ -11,6 +11,16 @@
       "fn": "zm2",
       "feCoef": 5,
       "feSource": "jass:tUknf n0C9 fw*OV*nI0o8*5 → zm2(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zmk",
+      "feCoef": 24,
+      "feSource": "jass:z0X n0C9: FE = BaseDamage*OV*nI0o8*24 → zmk(lA,FE,.05*GetUnitState(lA,UNIT_STATE_MAX_LIFE),f9,fx)"
+    },
+    "point": {
+      "fn": "zBX",
+      "feCoef": 24,
+      "feSource": "jass:z0C n0C9: FE = BaseDamage*OV*nI0o8*24 → zBX(lA,FE,0,c7,cZ,.5)"
     }
   }
 }

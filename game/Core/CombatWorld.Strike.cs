@@ -66,8 +66,9 @@ public sealed partial class CombatWorld
     {
         double rad = heading * Math.PI / 180;
         (p.DirX, p.DirZ) = (Math.Cos(rad), -Math.Sin(rad));
-        p.OriginX = p.Caster.X + p.DirX * eff.MissileStartOffset;
-        p.OriginZ = p.Caster.Z + p.DirZ * eff.MissileStartOffset;
+        var (bx, bz) = eff.LaunchFromCastOrigin && !double.IsNaN(p.ReturnX) ? (p.ReturnX, p.ReturnZ) : (p.Caster.X, p.Caster.Z);
+        p.OriginX = bx + p.DirX * eff.MissileStartOffset;
+        p.OriginZ = bz + p.DirZ * eff.MissileStartOffset;
         if (eff.TurnPerStepDeg > 0)
             p.Flight = new WanderingMissile(eff, p.MissileSeed, p.Caster.X, p.Caster.Z, rad);
         p.ScatterLocked = true;
@@ -75,7 +76,7 @@ public sealed partial class CombatWorld
             p.OriginX, p.OriginZ, heading));
         // Disc sampling adds the launch offset to the locked caster position itself.
         if (eff.SampleMissileDisc && eff.BurstRadius <= 0 && p.Flight == null)
-            (p.OriginX, p.OriginZ) = (p.Caster.X, p.Caster.Z);
+            (p.OriginX, p.OriginZ) = (bx, bz);
         p.DueAt += MissileStep;
     }
 
@@ -294,6 +295,7 @@ public sealed partial class CombatWorld
         if (eff.FirstPlayerOnly) victims = victims.Where(v => v.IsPlayer).Take(1).ToList();
         if (eff.MaxTargets > 0 && victims.Count > eff.MaxTargets)
             victims = victims.OrderBy(_ => Rng.Next()).Take(eff.MaxTargets).ToList();
+        if (eff.OnlyVsElement is { } onlyEl) victims = victims.Where(v => v.GetEffectiveStats().Element == onlyEl).ToList();
         ApplyWaveChildren(p, eff, victims);
 
         double scale = eff.ScaleAt(p.Level);

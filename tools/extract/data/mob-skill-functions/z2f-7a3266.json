@@ -1,0 +1,81 @@
+{
+  "functionName": "z2f",
+  "template": "branch",
+  "jass": "z2f → jvge: 30 đạn cách 0.15s từ boss, góc = facing lúc thi triển + 20×n (n=30..1); z2p → hVvlj: 25wc3/flaj, 40 nhịp, r120, mỗi mục tiêu một lần: nội lực ×0.9, FE ngoại, Phong bế 100%/1.5s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 30,
+    "delay": 0.15,
+    "waveInterval": 0.15,
+    "branchAnglesDeg": [
+      0
+    ],
+    "volleyRotationsDeg": [
+      600,
+      580,
+      560,
+      540,
+      520,
+      500,
+      480,
+      460,
+      440,
+      420,
+      400,
+      380,
+      360,
+      340,
+      320,
+      300,
+      280,
+      260,
+      240,
+      220,
+      200,
+      180,
+      160,
+      140,
+      120,
+      100,
+      80,
+      60,
+      40,
+      20
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "length": 15.625,
+    "travelSpeed": 12.5,
+    "lineWidth": 3.75,
+    "sampleMissileDisc": true,
+    "targetManaLossPct": 0.1,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_z2f",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_gioloc.mdl",
+      "from": "caster",
+      "distance": 15.625,
+      "speed": 12.5,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2f V5a .15 → jvge, D9o=30, D91=GetUnitFacing lúc thi triển",
+    "geometry": "jass:jvge z2p(D91+20*D9o) từ vị trí boss hiện tại; R2I(gqca 1000/pJpfn 25)=40, r120 D9N",
+    "damage": "jass:hVvlj SetUnitState MANA ×.9 rồi VrK fW FE",
+    "control": "jass:hVvlj zzj 100/1.5"
+  }
+}

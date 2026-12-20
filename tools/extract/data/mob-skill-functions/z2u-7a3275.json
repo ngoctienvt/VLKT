@@ -1,0 +1,60 @@
+{
+  "functionName": "z2u",
+  "template": "area",
+  "jass": "z2u → xzxu: 33 lần cách 0.12s, điểm ngẫu nhiên ±220wc3 quanh điểm đích; z2W → fIw13: 2 nhịp mỗi 0.5s r250: FE nội, Phong bế 100%/1s, Làm chậm 100%/2s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.90625,
+    "damageKind": "Internal",
+    "waves": 33,
+    "delay": 0.62,
+    "waveInterval": 0.12,
+    "scatterSquareHalf": 3.4375,
+    "repeatTicks": 1,
+    "repeatInterval": 0.5,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_z2u",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      },
+      {
+        "id": "slow_boss_z2u",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_z2u",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z2u",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "VDK_trienmongbuff.mdl",
+      "effectIndex": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2u V5a .12 → xzxu, Qq=33",
+    "geometry": "jass:xzxu GetRandomReal(QC±220, QA±220)",
+    "zone": "jass:z2W V5a .5 → fIw13, Qb=2, r250",
+    "damage": "jass:fIw13 VrK WV FE",
+    "control": "jass:fIw13 zzj 100/1, zzT 100/2"
+  }
+}

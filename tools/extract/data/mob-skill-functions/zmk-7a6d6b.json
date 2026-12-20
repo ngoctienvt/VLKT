@@ -1,0 +1,44 @@
+{
+  "functionName": "zmk",
+  "template": "area",
+  "jass": "zmk(boss, FE, 5% sinh lực tối đa, x, y) → bDm4: ở nhịp 10 (0.3125s) hồi cho đồng minh r300 lượng 5% sinh lực tối đa của boss; nhịp 20 (0.625s) FE nội Quang lên địch hệ Âm trong r300. Phụ hiệu Thiên Giáng Cam Lâm không chạy với boss (TAUREN)",
+  "effects": [
+    {
+      "kind": "Heal",
+      "shape": "TargetCircle",
+      "targetTeam": "Ally",
+      "radius": 4.6875,
+      "feMult": 0,
+      "delay": 0.3125,
+      "healPctMaxHp": 0.05,
+      "healPctOfCasterMaxHp": true
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 4.6875,
+      "damageKind": "Internal",
+      "quang": true,
+      "delay": 0.625,
+      "onlyVsElement": "AmHe"
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "NMK_buffcast11.mdl",
+      "anchor": "target",
+      "at": 0
+    },
+    {
+      "kind": "hit",
+      "model": "SpiritOfVengeanceMissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "args": "jass:z0X n0C9 → zmk(lA,FE,.05*MAX_LIFE,f9,fx)",
+    "heal": "jass:bDm4 Dat==10: IsUnitAlly r300 SetUnitState LIFE + B3",
+    "damage": "jass:bDm4 Dat<=0: IsUnitEnemy r300 và z8c(lu)==fY (hệ Âm) → VrK WV FE T7",
+    "proc": "jass:zmk proc chỉ khi not IsUnitType(lA, TAUREN); boss là TAUREN nên không có HoT zmt / DoT zmJ"
+  }
+}

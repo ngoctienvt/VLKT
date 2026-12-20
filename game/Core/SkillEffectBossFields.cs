@@ -34,4 +34,9 @@ public sealed partial class SkillEffectDef
     public int HomingSteps { get; set; }
     public double HomingContactRadius { get; set; }
     public double HomingStartAngleDeg { get; set; }
+    /// <summary>Chỉ đánh kẻ địch mang đúng hệ này (zmk bDm4: z8c(lu) == fY, chỉ địch hệ Âm).</summary>
+    public ElementType? OnlyVsElement { get; set; }
+    /// <summary>Đạn phóng theo đợt xuất phát từ chỗ người thi triển đứng lúc thi triển, không theo vị trí hiện tại
+    /// (z2F: D_X/D_K chốt trong z2F rồi mọi đợt z2l dùng lại).</summary>
+    public bool LaunchFromCastOrigin { get; set; }
 }

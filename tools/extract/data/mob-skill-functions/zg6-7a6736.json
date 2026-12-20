@@ -1,0 +1,53 @@
+{
+  "functionName": "zg6",
+  "template": "area",
+  "jass": "zg6 → nr37: vùng cát tại điểm đích, 6 nhịp mỗi 1s r400: FE ngoại, kéo về tâm trong 0.5s, Làm chậm 100%/2s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Physical",
+    "waves": 6,
+    "delay": 1,
+    "waveInterval": 1,
+    "pullStopDistance": 0,
+    "knockbackSeconds": 0.5,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zg6",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_zg6",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zg6",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_sandstorm.mdl",
+      "anchor": "target",
+      "at": 0,
+      "hold": 6
+    }
+  ],
+  "sources": {
+    "timer": "jass:zg6 V5a 1 → nr37, Zo=6",
+    "area": "jass:nr37 r400",
+    "damage": "jass:nr37 VrK fW FE",
+    "pull": "jass:nr37 zzy(lu, VQv(tâm,lu), .5, VQr(lu→tâm)) kéo đúng về tâm",
+    "control": "jass:nr37 zzT 100/2"
+  }
+}

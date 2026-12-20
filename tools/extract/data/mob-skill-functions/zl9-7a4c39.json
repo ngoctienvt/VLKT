@@ -1,0 +1,41 @@
+{
+  "functionName": "zL9",
+  "template": "area",
+  "jass": "zL9 → fXgwp: 25 lần cách 0.2s (dừng nếu boss chết), điểm ngẫu nhiên ±500wc3 quanh boss; zLG → qXh2u: sau 0.5s nổ r200: Phong bế 100%/1s, FE ngoại",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Physical",
+    "waves": 25,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "followCaster": true,
+    "scatterSquareHalf": 7.8125,
+    "scatterImpactDelay": 0.5,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zL9",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "BlizzardTarget.mdl",
+      "effectIndex": 0,
+      "hold": 0.5
+    }
+  ],
+  "sources": {
+    "timer": "jass:zL9 V5a .2 → fXgwp, DGS=25",
+    "geometry": "jass:fXgwp GetRandomReal(x±500,y±500) quanh boss",
+    "impact": "jass:zLG V5a .5 → qXh2u một lần, r200",
+    "damage": "jass:qXh2u VrK fW FE",
+    "control": "jass:qXh2u zzj 100/1"
+  }
+}
