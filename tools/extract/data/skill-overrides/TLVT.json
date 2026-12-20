@@ -591,8 +591,10 @@
           "sources": {
             "damage": "jass:znr $4EC+$21C*L (12.6+5.4L, L1=1800%; lưu ý oc2vw trong map có lỗi gõ 1.26+5.4L), zcu2g r=$C8=200wc3 (rộng 6.25m), VrK(...,WV,Sqd,fZ)",
             "proc": "jass:zcN ysdc=L+7 cap80 → *1.35",
-            "unmodeled": "Tăng tối đa 150% sát thương theo ngoại phòng của mục tiêu (+2%/1%)"
-          }
+            "armor": "jass:zcu2g OS=giáp mục tiêu, lx=min(2.5, 1+Sqo×OS×.01/(OS×.01+1)), Sqo=2 (zcN) → VrK(...,Sqd×lx)"
+          },
+          "armorBonusDamageCap": 2.5,
+          "armorBonusDamageRatioMult": 2
         }
       ],
       "cast": {

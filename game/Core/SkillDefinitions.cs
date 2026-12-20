@@ -154,6 +154,9 @@ public sealed class ProcDef
     public bool TargetBuffFirstVictimOnly { get; set; }
     /// <summary>Phụ hiệu gắn thêm buff tự thân lên người thi triển (vd. VDK Kiếm Ảnh Phi Sương).</summary>
     public BuffDefinition? SelfBuff { get; set; }
+    /// <summary>Khi phụ hiệu nổ: gắn buff này lên mọi kẻ địch trong AreaBuffRadius (m) quanh người thi triển (CBQ Túy Điệp Cuồng Vũ zOU choáng 3s).</summary>
+    public BuffDefinition? AreaBuff { get; set; }
+    public double AreaBuffRadius { get; set; }
     /// <summary>Phụ hiệu buff tự thân cộng thêm hồi nội lực % theo nhịp (vd. TLTT Vô Niệm Vô Trần: 0.05).</summary>
     public double TickMpPctMaxMp { get; set; }
     /// <summary>Xác suất tính theo cấp của kỹ năng khác (vd. TLVT Phi Long Đằng Vân dùng cấp ô 3), rỗng = cấp của kỹ năng đang phát.</summary>
@@ -520,10 +523,15 @@ public sealed partial class SkillEffectDef
     /// <summary>Tỉ lệ hồi máu mỗi nhịp theo cấp của buff (Base + PerLevel × cấp; vd. TLTT 0.02+0.01L, MGTC 0.05+0.01L).</summary>
     public double BuffTickHealPctBase { get; set; }
     public double BuffTickHealPctPerLevel { get; set; }
+    /// <summary>Xác suất (%) gỡ khống chế mỗi nhịp của buff theo cấp: Base + PerLevel × cấp (CBB Nê Thu Công 25+5L).</summary>
+    public double BuffCleanseChanceBase { get; set; }
+    public double BuffCleanseChancePerLevel { get; set; }
     /// <summary>Xoá hồi chiêu các kỹ năng này khi thi triển (vd. DGT Trấn Quân Phi Long Thương).</summary>
     public List<string> ResetCooldownSkillIds { get; set; } = new();
     /// <summary>Hệ số tăng sát thương tối đa theo ngoại phòng mục tiêu (vd. CBB Quỳ Thiên Du Long Côn: trần 3.0).</summary>
     public double ArmorBonusDamageCap { get; set; }
+    /// <summary>Hệ số nhân tỉ lệ giáp a/(a+1) trong 1 + tỉ lệ × hệ số (CBB 4; TLVT Đại Tu Di Chưởng Sqo=2, trần 2.5).</summary>
+    public double ArmorBonusDamageRatioMult { get; set; } = 4.0;
     /// <summary>Độc DoT tính theo tiềm năng thay vì công kích: "NoiCong" (NMK) hoặc "SmTp" (DGC Sức Mạnh + Thân Pháp).</summary>
     public string? DotPotentialKind { get; set; }
     /// <summary>Xác suất giảm một nửa sát thương nhận vào theo cấp (NDCS S6V: 5 + L %).</summary>

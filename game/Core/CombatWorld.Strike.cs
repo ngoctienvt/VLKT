@@ -281,7 +281,7 @@ public sealed partial class CombatWorld
                 if (eff.ArmorBonusDamageCap > 0 && def.NgoaiPhong > 0)
                 {
                     double armorRatio = def.NgoaiPhong * 0.01 / (def.NgoaiPhong * 0.01 + 1.0);
-                    vMult *= Math.Min(eff.ArmorBonusDamageCap, 1.0 + armorRatio * 4.0);
+                    vMult *= Math.Min(eff.ArmorBonusDamageCap, 1.0 + armorRatio * eff.ArmorBonusDamageRatioMult);
                 }
                 double dealt = dr.IsDodged ? 0 : (oneHit ? Math.Max(dr.FinalDamage * vMult, v.CurrentHp) : dr.FinalDamage * vMult);
                 // Xác suất hóa giải 100% hoặc giảm 50% (S6V Linh Cổ) sát thương nhận vào.

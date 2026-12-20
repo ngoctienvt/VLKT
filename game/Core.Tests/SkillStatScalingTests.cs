@@ -659,3 +659,90 @@ public class ComboChainTests
         Assert.Equal("Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!", err);
     }
 }
+
+
+public class MiscSectSkillTests
+{
+    private static SkillDefinition NoCast(SkillDefinition s) => new()
+    {
+        Id = s.Id, Name = s.Name, Hotkey = "Q", Slot = 3, Range = 100, Effects = s.Effects, NoKhiCost = s.NoKhiCost
+    };
+
+    [Fact]
+    public void DaiTuDiChuong_ArmorRatioTimesTwo_CappedAtTwoPointFive()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = NoCast(db.Skills["thieu_lam_vt_11"]);
+        for (int seed = 1; seed < 50; seed++)
+        {
+            var (world, hero, d) = CombatTestKit.Setup(skill, level: 1, seed: seed);
+            hero.NoKhi = 10;
+            var armored = d.First(x => x.Id == "front");
+            armored.BaseStats.NgoaiPhong = 100;                 // tỉ lệ 1/(1+1) = .5 → ×(1 + 2×.5) = ×2
+            var plain = d.First(x => x.Id == "left"); plain.X = 4; plain.Z = 1;
+            var huge = d.First(x => x.Id == "right"); huge.X = 4; huge.Z = -1;
+            huge.BaseStats.NgoaiPhong = 100000;                 // tỉ lệ ≈1 → 3 nhưng trần 2.5
+            var hits = new Dictionary<string, HitEntry>();
+            world.OnStrike += s => { foreach (var h in s.Hits) hits[h.VictimId] = h; };
+            Assert.True(world.TryCast(hero, skill, null, 10, 0, out _, out var err), err);
+            CombatTestKit.Run(world, hero, d, 2.0, 1d / 32);
+            Assert.Equal(3, hits.Count);
+            if (hits.Values.Any(h => h.IsCrit)) continue;        // bạo kích tối thiểu 5%: bỏ lượt có bạo
+            double basis = hits[plain.Id].Damage;
+            Assert.True(basis > 0);
+            Assert.Equal(2.0, hits[armored.Id].Damage / basis, 3);
+            Assert.Equal(2.5, hits[huge.Id].Damage / basis, 3);
+            return;
+        }
+        Assert.Fail("không có lượt nào không bạo kích");
+    }
+
+    [Fact]
+    public void NeThuCong_EveryThreeTicks_RollsToCleanseSlowStunSeal_NotRoot()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = NoCast(db.Skills["cai_bang_05"]);
+        var (world, hero, d) = CombatTestKit.Setup(skill, level: 1);
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        var inst = hero.Buffs.ActiveBuffs.First(b => b.Def.Id == "ne_thu_cong");
+        Assert.Equal(30, inst.Def.CleanseChancePct, 6);       // 25 + 5L
+        Assert.Equal(3d / 32, inst.Def.TickInterval, 9);
+        hero.Buffs.Apply(new BuffDefinition { Id = "st", IsDebuff = true, Duration = 10, Control = ControlStatus.Stun }, "x");
+        hero.Buffs.Apply(new BuffDefinition { Id = "rt", IsDebuff = true, Duration = 10, Control = ControlStatus.Root }, "x");
+        CombatTestKit.Run(world, hero, d, 2.0, 1d / 32);
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "st");
+        Assert.Contains(hero.Buffs.ActiveBuffs, b => b.Def.Id == "rt");
+    }
+
+    [Fact]
+    public void BuffProc_SelfBuffAndAreaStunAroundCaster()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var real = db.Skills["cai_bang_ty_12"].Effects[0].Procs[0];
+        Assert.Equal(6.25, real.AreaBuffRadius, 6);
+        Assert.Equal(3, real.AreaBuff!.Duration, 6);
+        Assert.Equal(ControlStatus.Stun, real.AreaBuff.Control);
+        var proc = new ProcDef { Name = "p", ChanceBase = 100, SelfBuff = real.SelfBuff, AreaBuff = real.AreaBuff, AreaBuffRadius = real.AreaBuffRadius };
+        var skill = CombatTestKit.Skill("buffproc", new SkillEffectDef
+        {
+            Kind = SkillEffectKind.ApplyBuff, Shape = SkillShape.SelfCircle, TargetTeam = TargetTeam.Self, Radius = 0.1,
+            Buff = new BuffDefinition { Id = "b", Duration = 10 }, Procs = new() { proc }
+        });
+        var (world, hero, d) = CombatTestKit.Setup(skill);
+        hero.FreeCasting = true;
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        Assert.Contains(hero.Buffs.ActiveBuffs, b => b.Def.Id == "tuy_diep_cuong_vu");
+        Assert.Contains(d.First(x => x.Id == "front").Buffs.ActiveBuffs, b => b.Def.Control == ControlStatus.Stun);
+        Assert.DoesNotContain(d.First(x => x.Id == "front_far").Buffs.ActiveBuffs, b => b.Def.Control == ControlStatus.Stun);
+    }
+
+    [Fact]
+    public void CuuVyHoaTien_FixedDamageReductionTenPlusTenL()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var e = db.Skills["thuy_yen_ln_13"].Effects[0];
+        Assert.Equal(0, e.DamageNegateBase);
+        var m = e.BuffMods.Single(x => x.Stat == StatKey.MienDichPct);
+        Assert.Equal(0.2, m.Base + m.PerLevel, 6);
+    }
+}

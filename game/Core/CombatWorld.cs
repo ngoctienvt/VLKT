@@ -81,6 +81,7 @@ public sealed partial class CombatWorld
         Catalog = catalog;
         Rng = rng ?? new Random();
         Sink.ResolveEntity = FindEntity;
+        Sink.Roll = () => Rng.NextDouble();
     }
 
     public IEnumerable<CombatEntity> AllEntities() => EntitySource().Concat(Summons);

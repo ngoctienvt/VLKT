@@ -476,6 +476,7 @@ public sealed partial class CombatWorld
         if (eff.BuffMods.Count == 0 && eff.BuffOwnStatMods.Count == 0
             && eff.BuffDurationBase == 0 && eff.BuffDurationPerLevel == 0
             && eff.BuffTickHealPctBase == 0 && eff.BuffTickHealPctPerLevel == 0
+            && eff.BuffCleanseChanceBase == 0 && eff.BuffCleanseChancePerLevel == 0
             && eff.DotScaleBase == 0 && eff.DotScalePerLevel == 0
             && eff.DamageNegateBase == 0 && eff.DamageNegatePerLevel == 0
             && eff.DamageHalveBase == 0 && eff.DamageHalvePerLevel == 0
@@ -493,6 +494,8 @@ public sealed partial class CombatWorld
             c.DamageHalveChancePct = eff.DamageHalveBase + eff.DamageHalvePerLevel * lv;
         if (eff.BuffTickHealPctBase != 0 || eff.BuffTickHealPctPerLevel != 0)
             c.TickHealPctMaxHp = eff.BuffTickHealPctBase + eff.BuffTickHealPctPerLevel * lv;
+        if (eff.BuffCleanseChanceBase != 0 || eff.BuffCleanseChancePerLevel != 0)
+            c.CleanseChancePct = eff.BuffCleanseChanceBase + eff.BuffCleanseChancePerLevel * lv;
         CombatStats? casterStats = eff.BuffMods.Any(m => m.PerStat != null) ? caster.GetEffectiveStats() : null;
         foreach (var m in eff.BuffMods) c.Modifiers.Add(new StatModifier(b.Id, m.Stat, m.ValueFor(lv, casterStats)));
         int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;

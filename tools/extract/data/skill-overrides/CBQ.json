@@ -641,13 +641,23 @@
                     "value": 0.3
                   }
                 ]
+              },
+              "areaBuffRadius": 6.25,
+              "areaBuff": {
+                "id": "stun_cbq_tuy_diep_cuong_vu",
+                "name": "Choáng",
+                "isDebuff": true,
+                "duration": 3,
+                "control": "Stun",
+                "controlRatePct": 100
               }
             }
           ],
           "sources": {
             "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-            "unmodeled": "Proc Túy Điệp Cuồng Vũ còn làm choáng kẻ địch r=400wc3 (6.25m) trong 3s (zOU). Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
-            "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))"
+            "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) và mật tịch uO/qo (B2==10) chưa port.",
+            "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))",
+            "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng"
           },
           "targetTeam": "Self",
           "radius": 0.1

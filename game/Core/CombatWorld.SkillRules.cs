@@ -304,7 +304,16 @@ public sealed partial class CombatWorld
     /// <summary>Phụ hiệu của buff tự thân: cộng thêm OwnStatPct × chỉ số hiện có hoặc cộng thẳng FlatStatValue.</summary>
     private BuffDefinition WithBuffProcs(CombatEntity caster, SkillEffectDef eff, int lv, BuffDefinition def)
     {
-        var procs = RollProcs(caster, eff, lv)
+        var rolled = RollProcs(caster, eff, lv);
+        foreach (var p in rolled)
+        {
+            if (p.SelfBuff != null) GiveBuff(caster, caster, p.SelfBuff, null);
+            if (p.AreaBuff != null && p.AreaBuffRadius > 0)
+                foreach (var e in AllEntities().Where(e => e.IsAlive && SkillHitShapeResolver.TeamMatches(caster, e, TargetTeam.Enemy)
+                             && double.Hypot(e.X - caster.X, e.Z - caster.Z) <= p.AreaBuffRadius).ToList())
+                    GiveBuff(caster, e, p.AreaBuff, null);
+        }
+        var procs = rolled
             .Where(p => (p.OwnStat != null && p.OwnStatPct != 0) || (p.FlatStat != null && p.FlatStatValue != 0)
                 || p.TargetBuff != null || p.ExtraDuration != 0 || p.TickMpPctMaxMp != 0)
             .ToList();

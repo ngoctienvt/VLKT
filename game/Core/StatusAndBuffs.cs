@@ -60,6 +60,9 @@ public sealed class BuffDefinition
     public int TickNoKhiGain { get; set; }
     /// <summary>Miễn dịch chính xác các loại khống chế trong mask này (vd. TLTT Vô Trần: Choáng|Hỗn loạn|Tê liệt|Phong bế).</summary>
     public ControlStatus ImmuneControls { get; set; } = ControlStatus.None;
+    /// <summary>Mỗi nhịp TickInterval lăn CleanseChancePct (%) để gỡ các khống chế này khỏi người mang (CBB Nê Thu Công pF57).</summary>
+    public ControlStatus CleanseControls { get; set; } = ControlStatus.None;
+    public double CleanseChancePct { get; set; }
     /// <summary>Xác suất (0–100) giảm một nửa sát thương nhận vào (map gốc NDCS Linh Cổ S6V = 5 + L).</summary>
     public double DamageHalveChancePct { get; set; }
     /// <summary>Chỉ số tính theo chỉ số của chính người mang buff (vd. B00J: min(floor(Nội công/15), 9+3L)%),
@@ -94,7 +97,7 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
-        ImmuneControls = ImmuneControls, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,

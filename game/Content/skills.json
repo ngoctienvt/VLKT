@@ -365,7 +365,9 @@
         "buff": {
           "id": "ne_thu_cong",
           "name": "Nê Thu Công",
-          "duration": 180
+          "duration": 180,
+          "tickInterval": 0.09375,
+          "cleanseControls": "Slow, Stun, Seal"
         },
         "procs": [
           {
@@ -389,8 +391,8 @@
         ],
         "sources": {
           "buff": "jass:zde/pF57 180s: ED +(10+3L)%; proc Od +30%",
-          "unmodeled": "Mỗi 3s có xác suất (25+5L)% (30..75%) xóa chậm/choáng/điểm huyệt (pF57, SJB).",
-          "buffThanPhap": "jass:zde SJO=(.1+.03L)×ED + BH: cộng thêm Thân pháp (chụp lúc thi triển) vào Né tránh"
+          "buffThanPhap": "jass:zde SJO=(.1+.03L)×ED + BH: cộng thêm Thân pháp (chụp lúc thi triển) vào Né tránh",
+          "cleanse": "jass:zde SJB=25+5L, pF57 mỗi flaj đếm SJn, cứ 3 nhịp (3/32s) GetRandomReal(0,100)<=SJB thì gỡ Mf (chậm, zzT), fy (choáng, zzQ), ap (phong bế, zzj)"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -408,7 +410,9 @@
             "stepBase": 1,
             "perStep": 1
           }
-        ]
+        ],
+        "buffCleanseChanceBase": 25,
+        "buffCleanseChancePerLevel": 5
       }
     ],
     "audio": {
@@ -2347,13 +2351,23 @@
                   "value": 0.3
                 }
               ]
+            },
+            "areaBuffRadius": 6.25,
+            "areaBuff": {
+              "id": "stun_cbq_tuy_diep_cuong_vu",
+              "name": "Choáng",
+              "isDebuff": true,
+              "duration": 3,
+              "control": "Stun",
+              "controlRatePct": 100
             }
           }
         ],
         "sources": {
           "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-          "unmodeled": "Proc Túy Điệp Cuồng Vũ còn làm choáng kẻ địch r=400wc3 (6.25m) trong 3s (zOU). Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
-          "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))"
+          "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) và mật tịch uO/qo (B2==10) chưa port.",
+          "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))",
+          "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng"
         },
         "targetTeam": "Self",
         "radius": 0.1
@@ -20058,8 +20072,10 @@
         "sources": {
           "damage": "jass:znr $4EC+$21C*L (12.6+5.4L, L1=1800%; lưu ý oc2vw trong map có lỗi gõ 1.26+5.4L), zcu2g r=$C8=200wc3 (rộng 6.25m), VrK(...,WV,Sqd,fZ)",
           "proc": "jass:zcN ysdc=L+7 cap80 → *1.35",
-          "unmodeled": "Tăng tối đa 150% sát thương theo ngoại phòng của mục tiêu (+2%/1%)"
-        }
+          "armor": "jass:zcu2g OS=giáp mục tiêu, lx=min(2.5, 1+Sqo×OS×.01/(OS×.01+1)), Sqo=2 (zcN) → VrK(...,Sqd×lx)"
+        },
+        "armorBonusDamageCap": 2.5,
+        "armorBonusDamageRatioMult": 2
       }
     ],
     "audio": {
@@ -21548,16 +21564,19 @@
           ]
         },
         "sources": {
-          "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: Bw +(10+10L)% (20..110%), miễn sát thương (15+5L)% (20..65%), miễn trạng thái xấu.",
-          "unmodeled": "Tăng 50% sát thương lên kẻ địch không phải Thủ Lĩnh trong thời gian hiệu lực."
+          "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: SCO=.1+.1L, z8m(Bw,SCO) +sát thương nội, z8m(Ab,SCO) miễn thương cố định (không phải xác suất), z8m(fT,+100) miễn trạng thái xấu",
+          "unmodeled": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port. Mật tịch W9/qd (zcO) và uO/qo (+thời gian) chưa port."
         },
         "targetTeam": "Self",
         "radius": 0.1,
-        "damageNegateBase": 15,
-        "damageNegatePerLevel": 5,
         "buffMods": [
           {
             "stat": "TangStNoiPct",
+            "base": 0.1,
+            "perLevel": 0.1
+          },
+          {
+            "stat": "MienDichPct",
             "base": 0.1,
             "perLevel": 0.1
           }

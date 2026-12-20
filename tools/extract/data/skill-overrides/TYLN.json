@@ -592,16 +592,19 @@
             ]
           },
           "sources": {
-            "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: Bw +(10+10L)% (20..110%), miễn sát thương (15+5L)% (20..65%), miễn trạng thái xấu.",
-            "unmodeled": "Tăng 50% sát thương lên kẻ địch không phải Thủ Lĩnh trong thời gian hiệu lực."
+            "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: SCO=.1+.1L, z8m(Bw,SCO) +sát thương nội, z8m(Ab,SCO) miễn thương cố định (không phải xác suất), z8m(fT,+100) miễn trạng thái xấu",
+            "unmodeled": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port. Mật tịch W9/qd (zcO) và uO/qo (+thời gian) chưa port."
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "damageNegateBase": 15,
-          "damageNegatePerLevel": 5,
           "buffMods": [
             {
               "stat": "TangStNoiPct",
+              "base": 0.1,
+              "perLevel": 0.1
+            },
+            {
+              "stat": "MienDichPct",
               "base": 0.1,
               "perLevel": 0.1
             }
