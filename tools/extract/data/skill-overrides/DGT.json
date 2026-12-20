@@ -147,7 +147,29 @@
       },
       "sources": {
         "vfx": "jass:zoi/lsx9 DGT_phaphongthuong.mdl + DGT_targeteffect.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable",
+          "caoCap": true
+        }
+      ]
     },
     "4": {
       "tags": [
@@ -208,7 +230,24 @@
       },
       "sources": {
         "vfx": "jass:zo7/iekxp DGT_bonlangthuong.mdl + DGT_slide.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        }
+      ]
     },
     "5": {
       "passive": true,
@@ -253,7 +292,7 @@
             "kind": "point",
             "model": "DGT_effect12.mdl",
             "anchor": "caster",
-            "at": 0.6
+            "at": 1.5625
           }
         ]
       },
@@ -266,8 +305,41 @@
           "statScalePerLevel": 0.9,
           "radius": 4.6875,
           "waves": 4,
-          "waveInterval": 0.15,
+          "waveInterval": 0.3125,
           "ignoreDodge": true,
+          "procs": [
+            {
+              "name": "Kim Nhạn Hoành Không",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5
+            }
+          ],
+          "sources": {
+            "damage": "jass:zol/zghsn đòn 1: 4 đợt z8U(2.1+0.9L) (L1=300%), r=$12C=300wc3=4.6875m, bỏ qua né"
+          },
+          "delay": 0.3125,
+          "sharedProcKey": "dgt_thien_hoanh"
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "statScale": 8.4,
+          "statScalePerLevel": 3.6,
+          "radius": 6.25,
+          "delay": 1.5625,
+          "ignoreDodge": true,
+          "knockbackDistance": 3.125,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "away",
+          "sources": {
+            "damage": "jass:zol/zghsn đòn 2: z8U(8.4+3.6L) (L1=1200%), r=$190=400wc3=6.25m, zzy($C8=200wc3,0.5s)",
+            "timing": "jass:zol Vcy=5 Vch=10 flaj: đòn nhỏ 0.3125..1.25s, đòn lớn 1.5625s",
+            "yeuQuyet": "jass:zghsn W9 zog(mH=qd%) rX 5s, không gắn lại khi còn VED"
+          },
+          "sharedProcKey": "dgt_thien_hoanh",
           "procs": [
             {
               "name": "Kim Nhạn Hoành Không",
@@ -278,24 +350,45 @@
               "stunSeconds": 2
             }
           ],
-          "sources": {
-            "damage": "jass:zol/zghsn đòn 1: 4 đợt z8U(2.1+0.9L) (L1=300%), r=$12C=300wc3=4.6875m, bỏ qua né"
-          }
+          "hitBuffs": [
+            {
+              "id": "dgt_thien_hoanh_giam_cong",
+              "name": "Thiên Hoành: giảm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "dgt_thien_hoanh_giam_cong",
+                  "stat": "ReduceNgoaiDmgOutPct",
+                  "value": 0
+                }
+              ]
+            }
+          ]
         },
         {
-          "kind": "AoE",
-          "damageKind": "Physical",
+          "kind": "ApplyBuff",
           "shape": "SelfCircle",
-          "statScale": 8.4,
-          "statScalePerLevel": 3.6,
-          "radius": 6.25,
-          "delay": 0.6,
-          "ignoreDodge": true,
-          "knockbackDistance": 3.125,
-          "knockbackSeconds": 0.5,
-          "knockbackDirection": "away",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_dgt_thien_hoanh_mien",
+            "name": "Thiên Hoành Thương",
+            "isDebuff": false,
+            "duration": 1.5625,
+            "immuneControls": "Stun, Confuse, Root, Seal",
+            "modifiers": [
+              {
+                "source": "buff_dgt_thien_hoanh_mien",
+                "stat": "KnockbackResistPct",
+                "value": 1
+              }
+            ]
+          },
           "sources": {
-            "damage": "jass:zol/zghsn đòn 2: z8U(8.4+3.6L) (L1=1200%), r=$190=400wc3=6.25m, zzy($C8=200wc3,0.5s)"
+            "buff": "jass:zol z8d(WL,f5,a8,af,Wf,+1) tới khi zghsn kết thúc (1.5625s)"
           }
         }
       ],
@@ -305,7 +398,38 @@
       },
       "sources": {
         "vfx": "jass:zol/zghsn DGT_effect4.mdl + DGT_effect12.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        }
+      ]
     },
     "7": {
       "tags": [
@@ -340,6 +464,11 @@
               "stat": "TiLePhatDongPhuPct",
               "base": 0.08,
               "perLevel": 0.02
+            },
+            {
+              "stat": "BaoKich",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 3,
@@ -382,7 +511,14 @@
       },
       "sources": {
         "vfx": "jass:zEu không có model riêng"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "add",
+          "caoCap": true
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -417,6 +553,51 @@
               "stat": "ControlRateReducePct",
               "base": 0.08,
               "perLevel": 0.02
+            },
+            {
+              "stat": "WoundDurationReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "SlowDurationReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "RootDurationReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "StunDurationReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "SealDurationReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "ConfuseDurationReducePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "MaxMpPct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "ControlImmunePct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "KnockbackResistPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 180,
@@ -431,7 +612,63 @@
       },
       "sources": {
         "vfx": "jass:không có model riêng"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "set",
+          "base": 0.08,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "base": 0.08,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[4].Base",
+          "op": "set",
+          "base": 0.08,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[5].Base",
+          "op": "set",
+          "base": 0.08,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[6].Base",
+          "op": "set",
+          "base": 0.08,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[7].Base",
+          "op": "set",
+          "base": 0.08,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[8].Base",
+          "op": "set",
+          "base": 0.08,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[9].Base",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].BuffMods[10].Base",
+          "op": "set",
+          "caoCap": true,
+          "base": 1,
+          "scale": 0
+        }
+      ]
     },
     "9": {
       "tags": [
@@ -481,6 +718,25 @@
             "damage": "jass:hpi2p z8U(10.5+4.5L) (L1=1500%), nI8b r=$12C=300wc3=4.6875m",
             "proc": "jass:nI8b ysdc=L+7 cap80 → *1.7 + zzy($C8=200wc3,0.5s)"
           }
+        },
+        {
+          "kind": "AoE",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "afterDash": true,
+          "ignoreDodge": true,
+          "enabled": false,
+          "buff": {
+            "id": "buff_dgt_dao_hai_mien",
+            "name": "Đảo Hải: miễn trạng thái xấu",
+            "isDebuff": false,
+            "duration": 0,
+            "immuneControls": "Slow, Stun, Root, Wounded, Seal, Confuse"
+          },
+          "sources": {
+            "buff": "jass:nI8b uO zo8(qo giây): z8d(vm,f5,WL,af,a8,vB) khi rQ<=0"
+          }
         }
       ],
       "cast": {
@@ -491,7 +747,40 @@
       },
       "sources": {
         "vfx": "jass:nI8b DGT_slide.mdl + DGT_effect16.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].DashDistance",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.PointRange",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Duration",
+          "op": "set",
+          "caoCap": true,
+          "scale": 1
+        }
+      ]
     },
     "10": {
       "tags": [
@@ -604,6 +893,21 @@
                   "value": -0.3
                 }
               ]
+            },
+            {
+              "id": "dgt_ngu_ma_suy_phong",
+              "name": "Ngự Mã: suy yếu phòng ngự ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "dgt_ngu_ma_suy_phong",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -619,7 +923,25 @@
           "sources": {
             "damage": "jass:nn0n z8U(12.6+5.4L) (L1=1800%), nb2tk r=$1F4=500wc3=7.8125m, zzT(17+3L%,4s)",
             "proc": "jass:zoH/nb2tk ysdc=L+7 cap80 → *1.7 + zzy($C8=200wc3,0.5s)"
-          }
+          },
+          "onHitOnDodge": true,
+          "onHit": [
+            {
+              "kind": "AoE",
+              "damageKind": "Physical",
+              "shape": "Single",
+              "statScale": 12.6,
+              "statScalePerLevel": 5.4,
+              "waves": 4,
+              "waveInterval": 1,
+              "delay": 1,
+              "ownDamageMult": true,
+              "enabled": false,
+              "sources": {
+                "damage": "jass:zoz/tehqo 4 lần mỗi 32 flaj VrK(DpI), DpI = Dpf × qo%"
+              }
+            }
+          ]
         }
       ],
       "cast": {
@@ -628,7 +950,31 @@
       },
       "sources": {
         "vfx": "jass:nb2tk DpJ=DGT_effect17.mdl tại bản thân"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].Enabled",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScale",
+          "op": "scale",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScalePerLevel",
+          "op": "scale",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -672,7 +1018,7 @@
               {
                 "source": "buff_dgt_bich_nguyet",
                 "stat": "MienDichPct",
-                "value": 1
+                "value": 0
               },
               {
                 "source": "buff_dgt_bich_nguyet",
@@ -737,11 +1083,40 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Five",
-        "animSpeed": 2
+        "animSpeed": 2,
+        "requiresMount": true
       },
       "sources": {
         "vfx": "jass:vpkv DGT_caster.mdl + TLVT_target1.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set",
+          "base": 1,
+          "scale": 0
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[2].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -828,7 +1203,26 @@
       },
       "sources": {
         "vfx": "jass:cn2y DGT_caster.mdl + DGT_slide.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].Radius",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        }
+      ]
     },
     "14": {
       "tags": [

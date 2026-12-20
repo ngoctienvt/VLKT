@@ -121,6 +121,8 @@ public sealed partial class CombatWorld
     private void ScheduleChildren(PendingStrike parent, List<SkillEffectDef> kids, double cx, double cz, CombatEntity? target)
     {
         foreach (var kid in kids)
+        {
+            if (!kid.Enabled) continue;
             for (int w = 0; w < Math.Max(1, kid.Waves); w++)
             {
                 var c = new PendingStrike
@@ -129,7 +131,7 @@ public sealed partial class CombatWorld
                     Level = parent.Level, DueAt = Time + kid.Delay + w * kid.WaveInterval, Caster = parent.Caster, Skill = parent.Skill,
                     Effect = kid, OriginX = cx, OriginZ = cz, DirX = parent.DirX, DirZ = parent.DirZ, CenterX = cx, CenterZ = cz,
                     PoisonSourceStrike = parent.StrikeIndex,
-                    DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = parent.DamageMult
+                    DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = kid.OwnDamageMult ? 1.0 : parent.DamageMult
                 };
                 if (kid.ReverseFlight)
                 {
@@ -141,5 +143,6 @@ public sealed partial class CombatWorld
                 if (c.DueAt <= Time) ExecuteStrike(c);
                 else _pending.Add(c);
             }
+        }
     }
 }

@@ -132,6 +132,10 @@ public sealed class BuffDefinition
     /// Người trúng đang mang buff này thì không gắn lại; mọi Pct = 0 thì bỏ qua.
     /// </summary>
     public List<VictimStatPctDef> VictimStatPctMods { get; set; } = new();
+    /// <summary>Mọi Modifiers đều bằng 0 (yếu quyết chưa khảm, map gốc "if mH&gt;0") và không khống chế / sát thương nhịp: không gắn.</summary>
+    public bool SkipWhenZero { get; set; }
+    /// <summary>Người trúng đang mang buff này thì không gắn lại, không làm mới (map gốc: not GetUnitAbilityLevel(u, mốc) &gt; 0).</summary>
+    public bool NoRefresh { get; set; }
 
     public BuffDefinition CloneDefinition() => new()
     {
@@ -150,7 +154,7 @@ public sealed class BuffDefinition
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
-        VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods),
+        VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods), SkipWhenZero = SkipWhenZero, NoRefresh = NoRefresh,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,

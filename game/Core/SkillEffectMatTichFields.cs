@@ -20,6 +20,8 @@ public sealed partial class SkillEffectDef
     /// <summary>Chỉ phát khi gồng bị ngắt (cùng FireOnInterrupt), không phát khi thi triển bình thường.</summary>
     public bool InterruptOnly { get; set; }
     public double BonusVsElementMult { get; set; } = 1;
+    /// <summary>Hiệu ứng con không kế thừa hệ số phụ hiệu của đòn cha (map gốc DpI = Dpf × qo% tính trước ×1.7).</summary>
+    public bool OwnDamageMult { get; set; }
 
     /// <summary>Bản sao nông với Delay mới (đòn phát ngay khi gồng bị ngắt).</summary>
     public SkillEffectDef CloneWithDelay(double delay)

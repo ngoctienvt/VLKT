@@ -10,7 +10,7 @@ namespace VLKT.Core;
 /// <summary>
 /// Một hiệu lực yếu quyết đọc trong hàm của chiêu (map gốc: if W9[ô] then … qd[ô] …, if uO[ô] then … qo[ô] …).
 /// Path chỉ tới một trường số / bool của SkillDefinition, vd "Cooldown", "Effects[0].RadiusBase", "Effects[1].Procs[0].ChanceBase".
-/// Op: add → x += v × Scale; mul → x × (1 + v × Scale); set → x = Base + v × Scale; const → x += Base; enable → bool = true.
+/// Op: add → x += v × Scale; mul → x × (1 + v × Scale); scale → x × v × Scale; set → x = Base + v × Scale; const → x += Base; enable → bool = true.
 /// Chance: chỉ áp dụng khi GetRandomReal(0,100) ≤ v × ChanceScale (lăn một lần mỗi lần thi triển).
 /// </summary>
 public sealed class MatTichModDef
@@ -122,6 +122,7 @@ public static class MatTichSkillMods
         {
             "add" => x + v * mod.Scale,
             "mul" => x * (1 + v * mod.Scale),
+            "scale" => x * v * mod.Scale,
             "set" => mod.Base + v * mod.Scale,
             "enable" => 1,
             "const" => x + mod.Base,

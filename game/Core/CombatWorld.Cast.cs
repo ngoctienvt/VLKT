@@ -660,6 +660,9 @@ public sealed partial class CombatWorld
 
     private void GiveBuff(CombatEntity source, CombatEntity victim, BuffDefinition def, SkillCastResult? res)
     {
+        if (def.SkipWhenZero && def.Modifiers.TrueForAll(m => m.Value == 0)
+            && def.Control == ControlStatus.None && def.TickDamage == 0) return;
+        if (def.NoRefresh && victim.Buffs.ActiveBuffs.Any(b => b.Def.Id == def.Id)) return;
         if (def.VictimStatPctMods.Count > 0 && def.VictimStatPctMods.TrueForAll(m => m.Pct == 0))
         {
             // Chưa có giá trị (yếu quyết chưa khảm): buff chỉ dùng để giảm chỉ số thì bỏ, còn lại gắn như thường.
