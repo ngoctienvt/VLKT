@@ -1,6 +1,9 @@
 {
   "manifest": {
-    "sha256": "486287411c6125961b590a9b28ee9e7b764cf46c59aa8d039461aedf58de9331",
+    "recoveryBranches": 19,
+    "equipmentPools": 220,
+    "craftableCodes": 844,
+    "sha256": "9cba27ac3daf5203c2813403efa9d43445066c5e6bf02c4e4136c7094d41082f",
     "staticExecuteSites": 273,
     "runtimeExecutions": 268,
     "triggersCreated": 1468,
@@ -12,7 +15,7 @@
     "thaiHu": 6,
     "rings": 9,
     "potions": 20,
-    "tierGear": 134,
+    "tierGear": 163,
     "newDefinitions": 333,
     "linkedItems": 501,
     "unresolvedRequirements": 0,
@@ -21,5 +24,1550 @@
     "worldSites": 10
   },
   "unresolved": [],
-  "pendingEquipmentOutputs": []
+  "pendingEquipmentOutputs": [],
+  "crafting": {
+    "outputs": 844,
+    "pools": [
+      {
+        "tier": 1,
+        "category": 2,
+        "branch": 0,
+        "first": 3001,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 3,
+        "branch": 0,
+        "first": 3004,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 4,
+        "branch": 0,
+        "first": 3007,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 1,
+        "first": 3010,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 2,
+        "first": 3013,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 14,
+        "first": 3043,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 3,
+        "first": 3016,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 4,
+        "first": 3019,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 5,
+        "first": 3022,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 6,
+        "first": 3025,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 7,
+        "first": 3022,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 8,
+        "first": 3028,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 9,
+        "first": 3031,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 10,
+        "first": 3010,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 11,
+        "first": 3034,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 12,
+        "first": 3037,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 13,
+        "first": 3040,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 15,
+        "first": 3022,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 16,
+        "first": 3046,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 17,
+        "first": 3049,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 18,
+        "first": 3028,
+        "count": 3
+      },
+      {
+        "tier": 1,
+        "category": 1,
+        "branch": 19,
+        "first": 3043,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 2,
+        "branch": 0,
+        "first": 3101,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 3,
+        "branch": 0,
+        "first": 3104,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 4,
+        "branch": 0,
+        "first": 3107,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 1,
+        "first": 3110,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 2,
+        "first": 3113,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 14,
+        "first": 3143,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 3,
+        "first": 3116,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 4,
+        "first": 3119,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 5,
+        "first": 3122,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 6,
+        "first": 3125,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 7,
+        "first": 3122,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 8,
+        "first": 3128,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 9,
+        "first": 3131,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 10,
+        "first": 3110,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 11,
+        "first": 3134,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 12,
+        "first": 3137,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 13,
+        "first": 3140,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 15,
+        "first": 3122,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 16,
+        "first": 3146,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 17,
+        "first": 3149,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 18,
+        "first": 3128,
+        "count": 3
+      },
+      {
+        "tier": 2,
+        "category": 1,
+        "branch": 19,
+        "first": 3143,
+        "count": 3
+      },
+      {
+        "tier": 3,
+        "category": 2,
+        "branch": 0,
+        "first": 3201,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 3,
+        "branch": 0,
+        "first": 3205,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 4,
+        "branch": 0,
+        "first": 3209,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 1,
+        "first": 3213,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 2,
+        "first": 3217,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 14,
+        "first": 3257,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 3,
+        "first": 3221,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 4,
+        "first": 3225,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 5,
+        "first": 3229,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 6,
+        "first": 3233,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 7,
+        "first": 3229,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 8,
+        "first": 3237,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 9,
+        "first": 3241,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 10,
+        "first": 3213,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 11,
+        "first": 3245,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 12,
+        "first": 3249,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 13,
+        "first": 3253,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 15,
+        "first": 3229,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 16,
+        "first": 3261,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 17,
+        "first": 3265,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 18,
+        "first": 3237,
+        "count": 4
+      },
+      {
+        "tier": 3,
+        "category": 1,
+        "branch": 19,
+        "first": 3257,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 2,
+        "branch": 0,
+        "first": 3301,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 3,
+        "branch": 0,
+        "first": 3305,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 4,
+        "branch": 0,
+        "first": 3309,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 1,
+        "first": 3313,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 2,
+        "first": 3317,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 14,
+        "first": 3357,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 3,
+        "first": 3321,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 4,
+        "first": 3325,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 5,
+        "first": 3329,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 6,
+        "first": 3333,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 7,
+        "first": 3329,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 8,
+        "first": 3337,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 9,
+        "first": 3341,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 10,
+        "first": 3313,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 11,
+        "first": 3345,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 12,
+        "first": 3349,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 13,
+        "first": 3353,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 15,
+        "first": 3329,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 16,
+        "first": 3361,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 17,
+        "first": 3365,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 18,
+        "first": 3337,
+        "count": 4
+      },
+      {
+        "tier": 4,
+        "category": 1,
+        "branch": 19,
+        "first": 3357,
+        "count": 4
+      },
+      {
+        "tier": 5,
+        "category": 2,
+        "branch": 0,
+        "first": 3401,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 3,
+        "branch": 0,
+        "first": 3406,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 4,
+        "branch": 0,
+        "first": 3411,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 1,
+        "first": 3416,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 2,
+        "first": 3421,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 14,
+        "first": 3471,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 3,
+        "first": 3426,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 4,
+        "first": 3431,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 5,
+        "first": 3436,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 6,
+        "first": 3441,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 7,
+        "first": 3436,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 8,
+        "first": 3446,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 9,
+        "first": 3451,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 10,
+        "first": 3416,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 11,
+        "first": 3456,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 12,
+        "first": 3461,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 13,
+        "first": 3466,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 15,
+        "first": 3436,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 16,
+        "first": 3476,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 17,
+        "first": 3481,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 18,
+        "first": 3446,
+        "count": 5
+      },
+      {
+        "tier": 5,
+        "category": 1,
+        "branch": 19,
+        "first": 3471,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 2,
+        "branch": 0,
+        "first": 3501,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 3,
+        "branch": 0,
+        "first": 3506,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 4,
+        "branch": 0,
+        "first": 3511,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 1,
+        "first": 3516,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 2,
+        "first": 3521,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 14,
+        "first": 3571,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 3,
+        "first": 3526,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 4,
+        "first": 3531,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 5,
+        "first": 3536,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 6,
+        "first": 3541,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 7,
+        "first": 3536,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 8,
+        "first": 3546,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 9,
+        "first": 3551,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 10,
+        "first": 3516,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 11,
+        "first": 3556,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 12,
+        "first": 3561,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 13,
+        "first": 3566,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 15,
+        "first": 3536,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 16,
+        "first": 3576,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 17,
+        "first": 3581,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 18,
+        "first": 3546,
+        "count": 5
+      },
+      {
+        "tier": 6,
+        "category": 1,
+        "branch": 19,
+        "first": 3571,
+        "count": 5
+      },
+      {
+        "tier": 7,
+        "category": 2,
+        "branch": 0,
+        "first": 3601,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 3,
+        "branch": 0,
+        "first": 3607,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 4,
+        "branch": 0,
+        "first": 3613,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 1,
+        "first": 3619,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 2,
+        "first": 3625,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 14,
+        "first": 3685,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 3,
+        "first": 3631,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 4,
+        "first": 3637,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 5,
+        "first": 3643,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 6,
+        "first": 3649,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 7,
+        "first": 3643,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 8,
+        "first": 3655,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 9,
+        "first": 3661,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 10,
+        "first": 3619,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 11,
+        "first": 3667,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 12,
+        "first": 3673,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 13,
+        "first": 3679,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 15,
+        "first": 3643,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 16,
+        "first": 3691,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 17,
+        "first": 3697,
+        "count": 3
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 18,
+        "first": 3655,
+        "count": 6
+      },
+      {
+        "tier": 7,
+        "category": 1,
+        "branch": 19,
+        "first": 3685,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 2,
+        "branch": 0,
+        "first": 3701,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 3,
+        "branch": 0,
+        "first": 3707,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 4,
+        "branch": 0,
+        "first": 3713,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 1,
+        "first": 3719,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 2,
+        "first": 3725,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 14,
+        "first": 3785,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 3,
+        "first": 3731,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 4,
+        "first": 3737,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 5,
+        "first": 3743,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 6,
+        "first": 3749,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 7,
+        "first": 3743,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 8,
+        "first": 3755,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 9,
+        "first": 3761,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 10,
+        "first": 3719,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 11,
+        "first": 3767,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 12,
+        "first": 3773,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 13,
+        "first": 3779,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 15,
+        "first": 3743,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 16,
+        "first": 3791,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 17,
+        "first": 3797,
+        "count": 3
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 18,
+        "first": 3755,
+        "count": 6
+      },
+      {
+        "tier": 8,
+        "category": 1,
+        "branch": 19,
+        "first": 3785,
+        "count": 6
+      },
+      {
+        "tier": 9,
+        "category": 2,
+        "branch": 0,
+        "first": 3801,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 3,
+        "branch": 0,
+        "first": 3808,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 4,
+        "branch": 0,
+        "first": 3815,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 1,
+        "first": 3822,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 2,
+        "first": 3829,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 14,
+        "first": 3899,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 3,
+        "first": 3836,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 4,
+        "first": 3843,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 5,
+        "first": 3850,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 6,
+        "first": 3857,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 7,
+        "first": 3850,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 8,
+        "first": 3864,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 9,
+        "first": 3871,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 10,
+        "first": 3822,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 11,
+        "first": 3878,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 12,
+        "first": 3885,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 13,
+        "first": 3892,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 15,
+        "first": 3850,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 16,
+        "first": 3906,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 17,
+        "first": 3913,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 18,
+        "first": 3864,
+        "count": 7
+      },
+      {
+        "tier": 9,
+        "category": 1,
+        "branch": 19,
+        "first": 3899,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 2,
+        "branch": 0,
+        "first": 4001,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 3,
+        "branch": 0,
+        "first": 4008,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 4,
+        "branch": 0,
+        "first": 4015,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 1,
+        "first": 4022,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 2,
+        "first": 4029,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 14,
+        "first": 4099,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 3,
+        "first": 4036,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 4,
+        "first": 4043,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 5,
+        "first": 4050,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 6,
+        "first": 4057,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 7,
+        "first": 4050,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 8,
+        "first": 4064,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 9,
+        "first": 4071,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 10,
+        "first": 4022,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 11,
+        "first": 4078,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 12,
+        "first": 4085,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 13,
+        "first": 4092,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 15,
+        "first": 4050,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 16,
+        "first": 4106,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 17,
+        "first": 4113,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 18,
+        "first": 4064,
+        "count": 7
+      },
+      {
+        "tier": 10,
+        "category": 1,
+        "branch": 19,
+        "first": 4099,
+        "count": 7
+      }
+    ]
+  }
 }

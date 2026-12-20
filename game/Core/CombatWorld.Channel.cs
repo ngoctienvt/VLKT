@@ -55,7 +55,13 @@ public sealed partial class CombatWorld
         {
             double fastSec = caster.Buffs.ActiveBuffs.Where(b => b.Def.FastChannelSeconds > 0).Select(b => b.Def.FastChannelSeconds).DefaultIfEmpty(0).Min();
             if (fastSec > 0 && spec.HoldSeconds > 0) ch.TimeScale = fastSec / spec.HoldSeconds;
-            else ch.TimeScale = 1.0 / (1.0 + Math.Max(0.0, caster.GetEffectiveStats().TocDoXuatChieuPct));
+            else
+            {
+                var stats = caster.GetEffectiveStats();
+                double haste = skill.Effects.Any(e=>e.Kind==SkillEffectKind.Trap)
+                    ? stats.TrapSpeedPct + 0.5 * stats.TocDoXuatChieuPct : stats.TocDoXuatChieuPct;
+                ch.TimeScale = 1.0 / (1.0 + Math.Max(0.0, haste));
+            }
         }
         _channels.Add(ch);
         caster.IsChanneling = true;

@@ -1,0 +1,26 @@
+{
+  "unitId": "n0DH",
+  "name": "Thác Bạc Hoằng",
+  "abilities": {
+    "line": {
+      "fn": "zOo",
+      "feCoef": 66,
+      "feSource": "jass:z0K n0DH: FE = BaseDamage*OV*nI0o8*66 → zOo(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zOT",
+      "feCoef": 32,
+      "feSource": "jass:z0X n0DH: fw*OV*nI0o8*32 → zOT(lA,FE,GetUnitFacing(lA))"
+    },
+    "attack": {
+      "fn": "zFO",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DH: fw*OV*nI0o8*5 → zFO(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zET",
+      "feCoef": 40,
+      "feSource": "jass:z0C n0DH: fw*OV*nI0o8*40 → zET(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ))"
+    }
+  }
+}

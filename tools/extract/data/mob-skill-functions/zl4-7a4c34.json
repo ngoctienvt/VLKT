@@ -1,0 +1,66 @@
+{
+  "functionName": "zL4",
+  "template": "area",
+  "jass": "zL4 → qvdhd/zLM/limp: 50 đợt cách 0.08s, mỗi đợt 2 đạn từ góc tuyệt đối 10..170 và 190..350, xuất phát r1000 rồi bay ngược về tâm, r100, mỗi mục tiêu một lần, fW, Slow 100%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 50,
+    "delay": 0.08,
+    "waveInterval": 0.08,
+    "randomBranchAngleRangesDeg": [
+      10,
+      170,
+      190,
+      350
+    ],
+    "branchOriginDistance": 15.625,
+    "branchDirectionReversed": true,
+    "length": 15.625,
+    "travelSpeed": 15,
+    "lineWidth": 1.5625,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zL4",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 1,
+        "modifiers": [
+          {
+            "source": "slow_boss_zL4",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zL4",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "VDK_vodangkp.mdl",
+      "from": "caster",
+      "distance": 15.625,
+      "heightOffset": 1.5625,
+      "speed": 15,
+      "scale": 0.5
+    }
+  ],
+  "sources": {
+    "timer": "jass:zL4 V5a .08 → qvdhd",
+    "geometry": "jass:qvdhd two GetRandomInt angles: 10..170 and 190..350; endpoint caster + 1000wc3, zLM direction VQr(endpoint,caster)",
+    "travel": "jass:zLM R2I(1200/30), V5a flaj=1/32, +30wc3/tick",
+    "damage": "jass:limp VrK fW, FE; GroupAddUnit per missile",
+    "control": "jass:limp zzT 100% 1s",
+    "vfx": "jass:zLM DC9=VDK_vodangkp.mdl"
+  }
+}

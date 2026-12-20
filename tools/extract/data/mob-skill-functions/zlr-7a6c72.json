@@ -1,0 +1,70 @@
+{
+  "functionName": "zlr",
+  "template": "branch",
+  "jass": "zlr -> arwdi: 3 đợt cách 1s, mỗi đợt 9 đạn facing -40..+40 mỗi 10°; zla bắt đầu trước 50 WC3, đi 40 bước × 15 WC3, quét r100",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 3,
+    "waveInterval": 1,
+    "delay": 1,
+    "branchAnglesDeg": [
+      -40,
+      -30,
+      -20,
+      -10,
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 0.78125,
+    "length": 10.15625,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zlr",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2.5,
+        "modifiers": [
+          {
+            "source": "slow_boss_zlr",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zlr",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "LordofFlameMissile.mdl",
+      "from": "caster",
+      "distance": 10.15625,
+      "heightOffset": 1.5625,
+      "speed": 7.5,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlr V5a 1; Dxe=3",
+    "geometry": "jass:arwdi 9 đạn cS-40..cS+40; zla +50 WC3; R2I(600/15)=40 ticks; GroupEnumUnitsInRange r100",
+    "damage": "jass:tBwu8 VrK WV FE, mỗi mục tiêu một lần",
+    "control": "jass:tBwu8 zzT 100/2.5",
+    "vfx": "jass:zla LordofFlameMissile.mdl Z+100"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "functionName": "zgB",
+  "template": "area",
+  "jass": "zgB -> uwu7g fW zzT zzs -> zgm cmosa WV, r1000, 0.5s, 8 ticks",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 15.625,
+    "damageKind": "Physical",
+    "delay": 0.5,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zgB",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 4,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_zgB",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zgB",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      },
+      {
+        "id": "confuse_boss_zgB",
+        "name": "Hỗn loạn",
+        "isDebuff": true,
+        "control": "Confuse",
+        "duration": 3,
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waves": 8,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "EFF_blackdragon.mdl",
+      "at": 0
+    },
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "EFF_blackdragon.mdl",
+      "at": 0.5
+    }
+  ]
+}

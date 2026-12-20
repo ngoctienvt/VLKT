@@ -1,0 +1,26 @@
+{
+  "unitId": "n0E9",
+  "name": "Hỏa Phụng",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0E9: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "z2G",
+      "feCoef": 30,
+      "feSource": "jass:z0K n0E9: fw*OV*nI0o8*30 -> z2G(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zlN",
+      "feCoef": 24,
+      "feSource": "jass:z0C n0E9: fw*OV*nI0o8*24 -> zlN"
+    },
+    "instant": {
+      "fn": "zi9",
+      "feCoef": 24,
+      "feSource": "jass:z0X n0E9: FE = BaseDamage*OV*nI0o8*24 → zi9(lA,FE)"
+    }
+  }
+}

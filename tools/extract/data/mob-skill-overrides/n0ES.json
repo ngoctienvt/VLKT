@@ -1,0 +1,21 @@
+{
+  "unitId": "n0ES",
+  "name": "Bành Oánh Ngọc",
+  "abilities": {
+    "instant": {
+      "fn": "zmQ",
+      "feCoef": 60,
+      "feSource": "jass:z0X n0ES: FE = BaseDamage*OV*nI0o8*60 → zmQ(lA,FE,$64,f9,fx)"
+    },
+    "point": {
+      "fn": "zOo",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0ES: FE = BaseDamage*OV*nI0o8*20 → zOo(lA,FE,VQr(f9,fx,c7,cZ))"
+    },
+    "line": {
+      "fn": "zLE",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0ES: fw*OV*nI0o8*20 -> zLE(lA,FE,cS)"
+    }
+  }
+}

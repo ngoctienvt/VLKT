@@ -1,0 +1,16 @@
+{
+  "unitId": "n0BZ",
+  "name": "Trí Đa Tinh Ngô Dụng",
+  "abilities": {
+    "point": {
+      "fn": "zn3",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0BZ: fw*OV*nI0o8*16 → zn3(lA,FE,FE,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zLt",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0BZ: fw*OV*nI0o8*16 -> zLt(lA,FE,cS)"
+    }
+  }
+}

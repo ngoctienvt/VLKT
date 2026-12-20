@@ -1,0 +1,16 @@
+{
+  "unitId": "n05S",
+  "name": "Tổng Quản Ngoại Viện",
+  "abilities": {
+    "attack": {
+      "fn": "zm2",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n05S fw*OV*nI0o8*5 → zm2(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zgy",
+      "feCoef": 16,
+      "feSource": "jass:z0K n05S: FE = BaseDamage*OV*nI0o8*16 → zgy(lA,FE,cS)"
+    }
+  }
+}

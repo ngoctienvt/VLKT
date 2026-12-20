@@ -1,0 +1,55 @@
+{
+  "functionName": "zgb",
+  "template": "area",
+  "jass": "zgb → cggyd",
+  "effect": {
+    "kind": "Damage",
+    "shape": "Single",
+    "damageKind": "Physical",
+    "element": "Kim",
+    "delay": 0.12,
+    "waves": 3,
+    "waveInterval": 0.12,
+    "stopWhenTargetDies": true,
+    "procPerWave": true,
+    "procs": [
+      {
+        "name": "cggyd",
+        "chanceBase": 15,
+        "damageMultiplier": 2
+      }
+    ],
+    "hitBuffs": [
+      {
+        "id": "seal_zgb",
+        "name": "Phong bế",
+        "control": "Seal",
+        "isDebuff": true,
+        "controlRatePct": 30,
+        "duration": 1
+      },
+      {
+        "id": "wounded_zgb",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "duration": 1,
+        "control": "Wounded",
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "face": true,
+      "yawOffsetDeg": -90,
+      "model": "NDTH_attack_thuongthan.mdl"
+    }
+  ],
+  "sources": {
+    "damage": "jass:cggyd 3 × .12 fW fa 15% ×2 per strike zzj(30,1) zzh(100,1)",
+    "visual": "jass:zgb NDTH_attack_thuongthan VQr-90",
+    "unmodeled": "zgb wg +100, timescale 2 until cggyd cleanup; order of control vs damage"
+  }
+}

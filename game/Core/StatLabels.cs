@@ -46,7 +46,7 @@ public static class StatLabels
         StatKey.SealImmunePct => "Miễn điểm huyệt",
         StatKey.ConfuseImmunePct => "Miễn hỗn loạn",
         StatKey.DocSat => "Độc sát", StatKey.TiLeDocSatPct => "Tỉ lệ độc sát", StatKey.KhangDocPct => "Kháng độc",
-        StatKey.HieuLucThuocPct => "Hiệu lực thuốc", StatKey.TocDoXuatChieuPct => "Tốc độ xuất chiêu",
+        StatKey.TrapSpeedPct => "Tốc độ đặt bẫy", StatKey.HieuLucThuocPct => "Hiệu lực thuốc", StatKey.TocDoXuatChieuPct => "Tốc độ xuất chiêu",
         StatKey.TiLePhatDongPhuPct => "Tỉ lệ phát động phụ", StatKey.MayMan => "May mắn",
         StatKey.SucManh => "Sức mạnh", StatKey.NoiCong => "Nội công (tiềm năng)",
         StatKey.ThanPhap => "Thân pháp", StatKey.GanCot => "Gân cốt",

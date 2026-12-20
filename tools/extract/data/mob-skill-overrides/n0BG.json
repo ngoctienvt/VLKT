@@ -1,0 +1,21 @@
+{
+  "unitId": "n0BG",
+  "name": "Tần Thủy Hoàng",
+  "abilities": {
+    "attack": {
+      "fn": "zBU",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0BG: FE = BaseDamage*OV(=1)*nI0o8*5 → zBU(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zg2",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0BG: FE = BaseDamage*OV*nI0o8*16 → zg2(lA,FE,)"
+    },
+    "point": {
+      "fn": "zgi",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0BG: FE = BaseDamage*OV*nI0o8*16 → zgi(lA,FE,c7,cZ)"
+    }
+  }
+}

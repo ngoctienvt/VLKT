@@ -1,0 +1,10 @@
+{
+  "functionName": "zdE",
+  "template": "sect",
+  "sectSkill": "cai_bang_03",
+  "jass": "zdE → kD6cg",
+  "sources": {
+    "damage": "jass:zdE FE replaces DjG before kD6cg rolls 7% ×1.5 per pulse, fW",
+    "timing": "jass:kD6cg Dj9 reset .16, ceil(.16/flaj)=6, DjK=3, Djq=150 at original target position"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "functionName": "ziJ",
+  "template": "area",
+  "jass": "ziJ: WV r800, zz5; ziI -> jepe WV FE/2",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 12.5,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "root_boss_ziJ",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 8,
+        "control": "Root",
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "feMult": 0.5,
+        "waves": 4,
+        "delay": 1,
+        "waveInterval": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_hacam1.mdl",
+      "anchor": "caster",
+      "heightOffset": 3.125
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "functionName": "zHb",
+  "template": "area",
+  "jass": "zHb -> etkp WV zzj -> zH0 jhh3 fW, r200, 150wc3/0.2s",
+  "advanceModel": "DoomDeath.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 3.125,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "waves": 8,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHb",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Physical",
+          "delay": 1,
+          "waves": 3,
+          "waveInterval": 1,
+          "feMult": 1
+        }
+      ]
+    }
+  ]
+}

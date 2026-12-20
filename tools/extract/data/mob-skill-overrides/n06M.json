@@ -1,0 +1,11 @@
+{
+  "unitId": "n06M",
+  "name": "Hỏa Vũ",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 16,
+      "feSource": "jass:tUknf n06M: FE = BaseDamage*OV(=1)*nI0o8*16 → zHW(lA,FE,BL)"
+    }
+  }
+}

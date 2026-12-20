@@ -1,0 +1,16 @@
+{
+  "unitId": "n0C8",
+  "name": "Dương Hồng",
+  "abilities": {
+    "attack": {
+      "fn": "zoi",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0C8: FE = BaseDamage*OV(=1)*nI0o8*5 → zoi(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zoV",
+      "feCoef": 32,
+      "feSource": "jass:z0C n0C8: fw*OV*nI0o8*32 → zoV(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64)"
+    }
+  }
+}

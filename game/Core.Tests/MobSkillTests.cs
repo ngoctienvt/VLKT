@@ -12,7 +12,7 @@ public sealed class MobSkillTests
 {
     private static MobSkillKitDef LamDaQuy()
     {
-        ContentDatabase.LoadFromDirectory(TestPaths.Content);
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         return MobSkillCatalog.For("n050")!;
     }
 

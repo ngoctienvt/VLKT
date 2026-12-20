@@ -35,8 +35,18 @@ public partial class UiCapture : Node
         }
         var size = DisplayServer.WindowGetSize();
         string root = ProjectSettings.GlobalizePath("res://").Replace('\\', '/');
-        _outDir = mode == "hpbars"
+        _outDir = OS.GetCmdlineUserArgs().Contains("sandbox-shop")
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "sandbox-ui"))
+            : mode == "atmosphere"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1706-thieu-lam-atmosphere", "captures"))
+            : mode == "terrain"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2013-semi-realistic-terrain", "captures"))
+            : mode == "weapons"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2128-hero-weapons", "captures"))
+            : mode == "hpbars"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1647-hp-bar-polish", "captures"))
+            : mode == "lighting"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2145-graphics-lighting-materials", "captures"))
             : Path.GetFullPath(Path.Combine(root, "..", "plans", "261217-1550-ui-ux-overhaul", mode));
         Directory.CreateDirectory(_outDir);
         GD.Print($"[UI_CAPTURE] mode={mode} window={size.X}x{size.Y} out={_outDir}");
@@ -52,6 +62,82 @@ public partial class UiCapture : Node
 
     private void BuildSteps()
     {
+        if (OS.GetCmdlineUserArgs().Contains("sandbox-shop"))
+        {
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-ui-"+Guid.NewGuid().ToString("N"));
+            _steps.Add(("", () => _main.StartHostGame("sandbox_ui", "HiepKhach", "thieu_lam", "tuc_gia"), 7));
+            int beforeBrew = 0;
+            _steps.Add(("brewing", () => {
+                var session = _main.Net.LocalSession!;
+                var state = session.Progression;
+                var rng = new Random(53);
+                for (int i=0; i<100 && (state.MilitarySupplies.GetValueOrDefault(3)<8 || state.CraftResources.GetValueOrDefault("Eitn:1")<3 || state.CraftResources.GetValueOrDefault("KW7k:1")<3); i++)
+                    VLKT.Core.ResourceChests.TryReward(state,rng,out _);
+                for (int i=0; i<8; i++)
+                    if (!_main.Net.DoUiAction("shop_slot", (684+i%2).ToString(), "", 1).Ok)
+                    { GD.PushError("Cannot exchange herbs"); GetTree().Quit(4); return; }
+                beforeBrew = session.Inventory.Bag.Where(x=>x.ItemId=="pot_hp_1").Sum(x=>x.Quantity);
+                _main.Hud.NewHud?.HideTutorial();
+                var window=_main.Ui.Windows.Open("progression")!;
+                window.FindChildren("*","TabContainer",true,false).OfType<TabContainer>().First().CurrentTab=4;
+            }, 1.0));
+            _steps.Add(("brewed", () => {
+                var window = _main.Ui.Windows.Open("progression")!;
+                var button = window.FindChildren("*","Button",true,false).OfType<Button>()
+                    .FirstOrDefault(x=>x.Text=="Kim Sáng Tán" && x.IsVisibleInTree() && !x.Disabled);
+                if (button==null) { GD.PushError("Missing active brew button"); GetTree().Quit(5); return; }
+                var session = _main.Net.LocalSession!;
+                var stock = session.Progression.CraftResources;
+                int a = stock["KjFc:1"], b = stock["KjFc:2"];
+                button.EmitSignal(Button.SignalName.Pressed);
+                int delta = session.Inventory.Bag.Where(x=>x.ItemId=="pot_hp_1").Sum(x=>x.Quantity)-beforeBrew;
+                GD.Print($"[BrewSmoke] hp={delta} herbs={a-stock["KjFc:1"]},{b-stock["KjFc:2"]}");
+                if (delta!=20 || a-stock["KjFc:1"]!=4 || b-stock["KjFc:2"]!=4) GetTree().Quit(6);
+            }, 0.8));
+            _steps.Add(("forge", () => {
+                var window=_main.Ui.Windows.Open("progression")!;
+                window.FindChildren("*","TabContainer",true,false).OfType<TabContainer>().First().CurrentTab=5;
+            },0.8));
+            _steps.Add(("forged", () => {
+                var window=_main.Ui.Windows.Open("progression")!;
+                var session=_main.Net.LocalSession!;
+                var stock=session.Progression.CraftResources;
+                int ore=stock.GetValueOrDefault("Eitn:1"), wood=stock.GetValueOrDefault("KW7k:1");
+                var button=window.FindChildren("*","Button",true,false).OfType<Button>().FirstOrDefault(x=>x.Text=="Vũ khí" && x.IsVisibleInTree());
+                if (button==null || button.Disabled) { GD.PushError("Weapon crafting unavailable"); GetTree().Quit(7); return; }
+                button.EmitSignal(Button.SignalName.Pressed);
+                string id=session.Inventory.Bag.Last().ItemId;
+                GD.Print($"[GearSmoke] {id} ore={ore-stock["Eitn:1"]} wood={wood-stock["KW7k:1"]}");
+                if (id is not ("map_equip_3010" or "map_equip_3011" or "map_equip_3012") || ore-stock["Eitn:1"]!=3 || wood-stock["KW7k:1"]!=3) GetTree().Quit(8);
+            },0.8));
+            _steps.Add(("", () => _main.Ui.Windows.Close("progression"), 0.3));
+            foreach (var (unit,option,label) in new[]{("n03M",139,"herbs"),("n0CU",91,"pills")})
+            {
+                _steps.Add(("", () => {
+                    _main.Hud.NewHud?.HideTutorial();
+                    var binding=_main.Content.NpcCatalog.FindNpc(unit,"")!;
+                    _main.Hud.OpenNpcDialog("npc_giang_ho",binding.Name,unit);
+                }, 0.6));
+                _steps.Add((label+"-menu", () => { }, 0.2));
+                _steps.Add(("", () => {
+                    var win=_main.Ui.Windows.Open("npc")!;
+                    string title=_main.Content.NpcCatalog.GetMenuOption(option)!.Title;
+                    var button=win.FindChildren("*","RichTextLabel",true,false).OfType<RichTextLabel>()
+                        .FirstOrDefault(text=>text.Text.Contains(title) && text.GetParent() is Button)?.GetParent() as Button;
+                    if (button==null) { GD.PushError("Missing shop option: "+title); GetTree().Quit(2); return; }
+                    button.EmitSignal(Button.SignalName.Pressed);
+                }, 0.5));
+                _steps.Add((label, () => {
+                    var slot=_main.Ui.Windows.Open("npc")!.FindChildren("*","Control",true,false).OfType<ItemSlot>()
+                        .FirstOrDefault(x=>x.TooltipProvider!=null);
+                    if (slot==null) { GD.PushError("Missing shop slots: "+label); GetTree().Quit(3); return; }
+                    GD.Print("[Shop] "+slot.TooltipProvider!());
+                    slot.EmitSignal(Control.SignalName.MouseEntered);
+                }, 1.0));
+                _steps.Add(("", () => _main.Ui.Windows.Close("npc"), 0.3));
+            }
+            return;
+        }
         if (System.Array.IndexOf(OS.GetCmdlineUserArgs(), "frontend") >= 0)
         {
             if (System.Array.IndexOf(OS.GetCmdlineUserArgs(), "flow") >= 0)
@@ -80,6 +166,26 @@ public partial class UiCapture : Node
         if (_mode == "hpbars")
         {
             HpBarCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "atmosphere")
+        {
+            AtmosphereCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "weapons")
+        {
+            WeaponCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "lighting")
+        {
+            LightingMaterialsCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "terrain")
+        {
+            TerrainCaptureSteps.Append(_steps, _main);
             return;
         }
         if (_mode == "render-check")

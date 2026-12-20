@@ -1,0 +1,35 @@
+{
+  "functionName": "zgJ",
+  "template": "area",
+  "jass": "zgJ -> imu0e fW zzQ zzy +150/.3, r250, 10 x 0.5s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.90625,
+    "damageKind": "Physical",
+    "waves": 10,
+    "delay": 0.5,
+    "waveInterval": 0.5,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgJ",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "duration": 1,
+        "controlRatePct": 100
+      }
+    ],
+    "knockbackDistance": 2.34375,
+    "knockbackSeconds": 0.3
+  },
+  "vfx": [
+    {
+      "model": "EFF_gioloc2.mdl",
+      "anchor": "target",
+      "kind": "point",
+      "hold": 5,
+      "scale": 2.5,
+      "heightOffset": 0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "unitId": "n07R",
+  "name": "Tây Môn Phi Tuyết",
+  "abilities": {
+    "attack": {
+      "fn": "zoi",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n07R: FE = BaseDamage*OV(=1)*nI0o8*5 → zoi(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zgB",
+      "feCoef": 16,
+      "feSource": "jass:z0X n07R: fw*OV*nI0o8*16 -> zgB"
+    },
+    "line": {
+      "fn": "zgc",
+      "feCoef": 16,
+      "feSource": "jass:z0K n07R: fw*OV*nI0o8*16 -> zgc"
+    }
+  }
+}

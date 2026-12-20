@@ -1,0 +1,40 @@
+{
+  "functionName": "z2B",
+  "template": "area",
+  "jass": "z2B -> pu3eo WV zz5 -> z2m tc0t2 WV, r400, 1s, 3 ticks",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Internal",
+    "delay": 1,
+    "hitBuffs": [
+      {
+        "id": "root_boss_z2B",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Root",
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waves": 3,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "EFF_darkbomb.mdl",
+      "at": 1
+    }
+  ]
+}

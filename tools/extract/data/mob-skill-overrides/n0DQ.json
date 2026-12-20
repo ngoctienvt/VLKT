@@ -1,0 +1,26 @@
+{
+  "unitId": "n0DQ",
+  "name": "Yêu Hạt",
+  "abilities": {
+    "point": {
+      "fn": "zid",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0DQ: fw*OV*nI0o8*20 → zid(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zo9",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DQ: fw*OV*nI0o8*5 → zo9(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zHT",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0DQ: fw*OV*nI0o8*20 → zHT [0, 15, 30, -15, -30, -45, 45]"
+    },
+    "instant": {
+      "fn": "zH5",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0DQ: fw*OV*nI0o8*20 -> zH5"
+    }
+  }
+}

@@ -4,20 +4,25 @@ import assert from 'node:assert/strict';
 export function buildTierGear(source,abilities,names,slots){
   const gear=[], armor=abilities.RYb9.tip.split(',');
   const groups=[67,68,69,85];
-  for(const [,line] of source.matchAll(/^call zpa\(((?:67|68|69|85|52|88|89),[^)]*)\)/gm)){
+  for(const [,line] of source.matchAll(/^call zpa\(((?:10|51|80|67|68|69|85|52|88|89),[^)]*)\)/gm)){
     const row=line.split(',');
-    const group=+row[0], index=+row[1], grade=+row[5], cs=Number(row[4].replace('$','0x'))-100;
+    const group=+row[0], index=+row[1], grade=+row[5], kk=Number(row[4].replace('$','0x')), cs=Math.max(0,kk-100);
+    const quest=[10,51,80].includes(group);
     const slot=({ob:'Helm',oN:'Armor',op:'Pants',of:'Ring1',ou:'Ring2'})[row[2]]??'Weapon';
-    assert.equal(slot==='Weapon',index>10);
-    const name=(index>10?names:armor)[Number(row[12].replace('$','0x'))-1];
+    assert.equal(slot==='Weapon',index>(group===10?5:10));
+    const name=(slot==='Weapon'?names:armor)[Number(row[12].replace('$','0x'))-1];
     const jewel=[52,88,89].includes(group);
-    const shop=jewel?slots[82+index]:slots[index<=25?465+index:[632,633,735,736][index-26]];
-    assert(name && shop && cs>0);
+    const shop=quest?null:jewel?slots[82+index]:slots[index<=25?465+index:[632,633,735,736][index-26]];
+    assert(name && (quest || (shop && cs>0)),line);
     const id=`map_equip_${100*group+index}`;
     if(group===67){assert.equal(shop.title,name);shop.outputItemId=id;}
-    const level=10+cs*3+grade, power=2*grade+level, attr=10*grade+4*level+6;
+    const level=(kk<=100?Math.floor(kk/10):10+cs*3)+grade, power=2*grade+level, attr=10*grade+4*level+6;
     const attack=40*grade+20*level, crit=5*grade+3*level+6;
-    const stats={EE:['WoundDurationReducePct',power+8],Em:['RootDurationReducePct',power+8],
+    const stats={B1:['MaxMp',300*grade+150*level],ED:['NeTranh',50*grade+25*level],
+      Bf:['TocDanh',8*grade+2*level],EV:['GiamStBaoKichPct',3*grade+level+6],BA:['MaxMpPct',power+3],
+      cn:['PhaDichPct',5+3*grade],oj:['TiLePhatDongPhuPct',4*grade],Bt:['HieuLucThuocPct',5*grade+level+8],
+      oe:['AttackBuffDurationPct',5*grade+level+8],X6:['DefenseBuffDurationPct',5*grade+level+8],
+      EE:['WoundDurationReducePct',power+8],Em:['RootDurationReducePct',power+8],
       OO:['TiLeDocSatPct',power+8],oQ:['KhangDocPct',power+3],EB:['StunDurationReducePct',power+8],
       Ed:['SlowDurationReducePct',power+8],X7:['MayMan',33],Xz:['ControlRateReducePct',grade+level+3],
       XD:['SucManh NoiCong ThanPhap GanCot',7*grade+2*level+3],OH:['ControlDurationReducePct',power+3],
@@ -32,13 +37,13 @@ export function buildTierGear(source,abilities,names,slots){
       const isPercent=stat.endsWith('Pct');
       baseModifiers.push({source,stat,value:isPercent?n/100:n,isPercent});
     }}
-    if(index>10)add('weapon-base','NgoaiCong NoiKich',100*grade+50*level);
-    if(!jewel && index<=6)add('armor-base','NgoaiPhong NoiPhong',power+3);
+    if(slot==='Weapon')add('weapon-base','NgoaiCong NoiKich',100*grade+50*level);
+    if(quest?index<=3:!jewel && index<=6)add('armor-base','NgoaiPhong NoiPhong',power+3);
     for(const key of row.slice(6,11))if(key!=='0')add('equip',...stats[key]);
-    gear.push({id,name,slot,iconPath:shop.iconPath,reqChuyenSinh:cs,maxSockets:2,baseModifiers,
-      rarity:jewel?(grade===4?'Gold':'Platinum'):['Purple','Gold','Platinum','Platinum'][groups.indexOf(group)]});
+    gear.push({id,name,slot,iconPath:quest?(id==='map_equip_1018'?'':`icons/quest/${100*group+index}.png`):shop.iconPath,reqChuyenSinh:cs,maxSockets:2,baseModifiers,
+      rarity:quest?['Green','Blue','Purple','Gold'][grade-1]:jewel?(grade===4?'Gold':'Platinum'):['Purple','Gold','Platinum','Platinum'][groups.indexOf(group)]});
   }
-  assert.equal(new Set(gear.map(g=>g.id)).size,134);
+  assert.equal(new Set(gear.map(g=>g.id)).size,163);
   const paths=[...source.matchAll(/set dr=zbu\(lk,\$(\w+),\$(\w+),\$(\w+)\)[\s\S]*?zok\(OG\+\$(\w+),KC,Cv,CP,/g)];
   assert.equal(paths.length,9);
   paths.forEach((match,i)=>{

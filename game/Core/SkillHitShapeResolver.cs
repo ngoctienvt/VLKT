@@ -8,8 +8,14 @@ public static class SkillHitShapeResolver
 {
     public static (double X, double Z) WaveCenter(SkillEffectDef effect, int wave, double x, double z, double dx, double dz)
     {
+        if (effect.AbsoluteWaveStepDeg != 0)
+        {
+            double angle = (effect.WaveAngleDeg + wave * effect.AbsoluteWaveStepDeg) * Math.PI / 180;
+            double radius = effect.MissileStartOffset + wave * effect.WaveAdvance;
+            return (x + radius * Math.Cos(angle), z - radius * Math.Sin(angle));
+        }
         double a = effect.WaveAngleDeg * Math.PI / 180;
-        double distance = (wave + 1) * effect.WaveAdvance;
+        double distance = effect.MissileStartOffset + (wave + 1) * effect.WaveAdvance;
         return (x + distance * (dx * Math.Cos(a) + dz * Math.Sin(a)),
                 z + distance * (dz * Math.Cos(a) - dx * Math.Sin(a)));
     }

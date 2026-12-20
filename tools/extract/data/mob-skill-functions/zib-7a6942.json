@@ -1,0 +1,86 @@
+{
+  "functionName": "ziB",
+  "template": "area",
+  "jass": "ziB -> zim mafo; 0+10*100 wc3, flaj, r100, Internal",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "length": 15.625,
+    "missileStartOffset": 0,
+    "travelSpeed": 5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "branchAnglesDeg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "absoluteBranchAngles": false,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_ziB",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 2.5,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_ziB",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_ziB",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "CryptFiendMissile.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "anglesRelative": true,
+      "speed": 5,
+      "distance": 15.625,
+      "heightOffset": 1.5625,
+      "scale": 1.5
+    },
+    {
+      "kind": "hit",
+      "model": "CryptFiendMissile.mdl",
+      "anchor": "chest",
+      "count": 1
+    }
+  ]
+}

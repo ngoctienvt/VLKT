@@ -1,0 +1,43 @@
+{
+  "functionName": "zHQ",
+  "template": "area",
+  "jass": "zHQ → grj70: 20 nhịp cách 0.2s, bán kính 200wc3, Phong bế 100% 2s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Internal",
+    "waves": 20,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zHQ",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ],
+    "scatterSquareHalf": 9.375
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "EFF_huyetlien2.mdl",
+      "anchor": "caster",
+      "repeat": 20,
+      "at": 0.2,
+      "every": 0.2,
+      "radius": 9.375,
+      "square": true
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHQ V5a .2 → grj70",
+    "area": "jass:grj70 call GroupEnumUnitsInRange(mi,c7,cZ,$C8,mg)",
+    "damage": "jass:grj70 call VrK(DWM[lr],lu,WV,DWI[lr],z8c(DWM[lr]))",
+    "control": "jass:grj70 call zzj(DWM[lr],lu,$64,2.)",
+    "vfx": "jass:zHQ/grj70 EFF_huyetlien2.mdl"
+  }
+}

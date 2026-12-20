@@ -30,10 +30,33 @@ public sealed class SkillVfxPlayer
     /// <summary>Một lần thi triển đang chờ: model gồng gắn trên người, các bước chờ bùng phát.</summary>
     private sealed class Cast
     {
+        public int Id;
         public SkillDefinition Skill = null!;
         public VfxCastContext Ctx = null!;
+        public float? PreviousFacing;
         public MdxEffect? ChannelFx;
         public bool Cancelled, Released;
+    }
+
+    // Register before launch: a host contact can arrive before the local timer fires.
+    private readonly Dictionary<(int Cast, int Effect, int Wave), Action?> _contactFlights = new();
+
+    public void LaunchFromHost(MissileLaunchDto launch, VfxStep step, Vector3 origin, SkillEffectDef effect)
+    {
+        var key = (launch.CastId, launch.EffectIndex, launch.Wave);
+        if (step.Speed <= 0 || _contactFlights.ContainsKey(key)) return;
+        var context = new VfxCastContext(null, origin, 1f, origin, null);
+        double distance = step.Distance;
+        if (effect.SampleMissileDisc && effect.BurstRadius <= 0 && effect.TurnPerStepDeg <= 0)
+            distance -= effect.MissileStartOffset;
+        Launch(step, origin, (float)launch.AngleDeg, context, step.Scale, step.BranchAngles, distance,
+            onLaunch: stop => _contactFlights[key] = stop);
+        After((float)(distance / step.Speed + .1), () => _contactFlights.Remove(key));
+    }
+
+    public void EndContactFlight(HitEventDto hit)
+    {
+        if (_contactFlights.Remove((hit.CastId, hit.EffectIndex, hit.Wave), out var stop)) stop?.Invoke();
     }
 
     private readonly Dictionary<int, Cast> _casts = new();
@@ -46,7 +69,7 @@ public sealed class SkillVfxPlayer
     public void Begin(int castId, SkillDefinition s, VfxCastContext c, bool driveAnimation = false)
     {
         Interrupt(castId);
-        var cast = new Cast { Skill = s, Ctx = c };
+        var cast = new Cast { Id = castId, Skill = s, Ctx = c };
         _casts[castId] = cast;
         var spec = s.Cast; var ch = s.Vfx.Channel;
         if (driveAnimation && spec != null && spec.Anim != "") PlayClip(c.Caster, spec.Anim, (float)spec.AnimSpeed);
@@ -92,10 +115,16 @@ public sealed class SkillVfxPlayer
     private void RunSteps(Cast cast)
     {
         // Tâm pulse chỉ xác định lúc host phát HitEventDto.
-        foreach (var st in cast.Skill.Vfx.Steps.Where(s => s.Kind is not ("pulse" or "wave")))
-            for (int k = 0; k < Math.Max(1, st.Repeat); k++)
+        foreach (var st in cast.Skill.Vfx.Steps.Where(s => s.Kind is not ("pulse" or "wave" or "launch")))
+            for (int k = 0; k < (st.RepeatFromCast ? cast.Ctx.Geometry?.ProjectileWaves ?? 1 : Math.Max(1, st.Repeat)); k++)
             {
                 var step = st; int idx = k;
+                if (st.Kind == "sweep" && cast.Skill.Effects.ElementAtOrDefault(st.EffectIndex)?.BurstOnVictimOnly == true)
+                {
+                    var key = (cast.Id, st.EffectIndex, idx);
+                    _contactFlights[key] = null;
+                    After((float)(st.At + idx * st.Every + st.Distance / st.Speed + 0.1), () => _contactFlights.Remove(key));
+                }
                 After((float)(st.At + k * st.Every), () => { if (!cast.Cancelled) Run(step, idx, cast); });
             }
     }
@@ -107,8 +136,21 @@ public sealed class SkillVfxPlayer
         {
             case "attach": Attach(st.Model, st.Anchor, (float)st.Hold, c); break;
             case "point":
-                Place(st.Model, Anchor(st, c) + WorldDir(BaseDeg(c)) * (float)st.ForwardOffset + Vector3.Up * (float)st.HeightOffset,
-                    st.Scale, st.Face ? BaseDeg(c) : st.Model == "BossCastPoint.mdl" ? 270f : null, (float)st.Hold);
+                if (cast.Skill.Effects.ElementAtOrDefault(st.EffectIndex)?.UsePreviousFacing == true && st.Face)
+                {
+                    float heading = cast.PreviousFacing ?? BaseDeg(c);
+                    var origin = c.CasterPos;
+                    if (c.Caster is { } actor && Live(actor))
+                    {
+                        origin = actor.GlobalPosition;
+                        cast.PreviousFacing = Mathf.RadToDeg(actor.GlobalRotation.Y);
+                    }
+                    Place(st.Model, origin + WorldDir(heading) * (float)st.ForwardOffset + Vector3.Up * (float)st.HeightOffset,
+                        st.Scale, heading + (float)st.YawOffsetDeg, (float)st.Hold);
+                    break;
+                }
+                Place(st.Model, Anchor(st, c) + WorldDir(BaseDeg(c)) * (float)(st.ForwardOffset + index * st.StepForward) + Vector3.Up * (float)st.HeightOffset,
+                    st.Scale, st.Face ? BaseDeg(c) + (float)st.YawOffsetDeg : st.Model == "BossCastPoint.mdl" ? 270f : null, (float)st.Hold);
                 break;
             case "advance":
                 if ((uint)st.EffectIndex >= (uint)cast.Skill.Effects.Count) break;
@@ -131,8 +173,8 @@ public sealed class SkillVfxPlayer
                     PlaceScatter(st, Anchor(st, c) + offset);
                 }
                 break;
-            case "ring": Ring(st, c); break;
-            case "sweep": Sweep(st, c, cast.Skill, index); break;
+            case "ring": Ring(st, c, index); break;
+            case "sweep": Sweep(st, c, cast.Skill, index, cast.Id); break;
             case "converge": Converge(st, index, c); break;
             case "hit":
                 if (c.HitPoints == null) break;
@@ -141,25 +183,87 @@ public sealed class SkillVfxPlayer
         }
     }
 
-    private void Ring(VfxStep st, VfxCastContext c)
+    private void Ring(VfxStep st, VfxCastContext c, int repetition = 0)
     {
         var centre = Anchor(st, c);
         for (int k = 0; k < st.Count; k++)
         {
-            Place(st.Model, centre + WorldDir((float)(st.StartDeg + st.StepDeg * k)) * (float)st.Radius, st.Scale);
+            Place(st.Model, centre + WorldDir((float)(st.StartDeg + st.RotationStepDeg * repetition + st.StepDeg * k)) * (float)st.Radius, st.Scale);
         }
         if (!string.IsNullOrEmpty(st.CentreModel)) Place(st.CentreModel, centre, st.Scale);
     }
 
-    private void Sweep(VfxStep st, VfxCastContext c, SkillDefinition skill, int index)
+    private void Wander(VfxStep st, VfxCastContext c, WanderingMissile path)
+    {
+        float y = (c.Ground?.Invoke(path.X, path.Z).Y ?? c.CasterPos.Y) + (float)st.HeightOffset;
+        Vector3 Position() => new((float)path.X, y, (float)path.Z);
+        var fx = Spawn(st.Model, Position(), -1);
+        if (fx == null) return;
+        fx.Scale = Vector3.One * (float)st.Scale;
+        void Sample(float elapsed)
+        {
+            while (path.Steps < path.Total && (path.Steps + 1) * CombatWorld.MissileStep <= elapsed)
+                path.Advance();
+            fx.Position = Position();
+            fx.Rotation = new Vector3(0, (float)path.Angle, 0);
+        }
+        Sample(0);
+        float duration = (float)(path.Total * CombatWorld.MissileStep);
+        var tween = fx.CreateTween();
+        tween.TweenMethod(Callable.From<float>(Sample), 0f, duration, duration);
+        tween.TweenCallback(Callable.From(() => fx.Destroy()));
+    }
+
+    private void Sweep(VfxStep st, VfxCastContext c, SkillDefinition skill, int index, int castId)
     {
         float baseDeg = BaseDeg(c);
         var from = st.From == "caster" ? c.CasterPos : c.TargetPos;
+        if (skill.Effects.ElementAtOrDefault(st.EffectIndex) is { BurstOnContactOnly: true } fan)
+        {
+            for (int i = 0; i < fan.BranchAnglesDeg.Count; i++)
+            {
+                var lane = (castId, st.EffectIndex, i);
+                Launch(st, from, baseDeg + (float)fan.BranchAnglesDeg[i], c, st.Scale, st.BranchAngles,
+                    onLaunch: stop => _contactFlights[lane] = stop);
+                After((float)(st.Distance / st.Speed + .1), () => _contactFlights.Remove(lane));
+            }
+            return;
+        }
+        if (skill.Effects.ElementAtOrDefault(st.EffectIndex)?.BurstOnVictimOnly == true)
+        {
+            var key = (castId, st.EffectIndex, index);
+            if (_contactFlights.ContainsKey(key))
+                Launch(st, from, baseDeg, c, st.Scale, st.BranchAngles, onLaunch: stop => _contactFlights[key] = stop);
+            return;
+        }
         var missile = st.From == "caster" && skill.Effects.Count == 1 ? skill.Effects[0] : null;
+        if (missile != null && (missile.VolleyRotationMaxDeg > 0 || missile.VolleyRotationsDeg.Count > 0))
+        {
+            if (c.Geometry?.Angles is not { } rotations || index >= rotations.Count) return;
+            if (c.Caster is { } actor && Live(actor)) from = actor.GlobalPosition;
+            foreach (double angle in missile.BranchAnglesDeg)
+            {
+                float heading = (float)(rotations[index] + angle);
+                Launch(st, from + WorldDir(heading) * (float)missile.MissileStartOffset, heading, c, st.Scale, st.BranchAngles);
+            }
+            return;
+        }
         if (missile?.RepeatOriginRadius > 0 && c.Geometry?.MissileOrigins is { } origins && index < origins.Count)
         {
             var pt = origins[index];
             from = c.Ground?.Invoke(pt.X, pt.Z) ?? new Vector3((float)pt.X, from.Y, (float)pt.Z);
+        }
+        if (missile?.TurnPerStepDeg > 0)
+        {
+            if (c.Geometry?.MissileSeeds is not { } seeds || seeds.Count != missile.BranchAnglesDeg.Count)
+            {
+                GD.PushWarning($"Missing host missile seeds for {skill.Id}");
+                return;
+            }
+            for (int i = 0; i < seeds.Count; i++)
+                Wander(st, c, new WanderingMissile(missile, seeds[i], from.X, from.Z,
+                    (baseDeg + missile.BranchAnglesDeg[i]) * Math.PI / 180));
+            return;
         }
         double offset = missile?.MissileStartOffset ?? st.ForwardOffset;
         double distance = offset > 0 && missile != null ? Math.Max(0, missile.Length - offset) : st.Distance;
@@ -183,7 +287,7 @@ public sealed class SkillVfxPlayer
     }
 
     /// <summary>Một đạn lao thẳng; dừng khi hết quãng đường hoặc chạm điểm đích (StopRadius), rồi đặt EndModel và rẽ nhánh.</summary>
-    private void Launch(VfxStep st, Vector3 from, float deg, VfxCastContext c, double scale, List<double> branch, double? distance = null)
+    private void Launch(VfxStep st, Vector3 from, float deg, VfxCastContext c, double scale, List<double> branch, double? distance = null, Action<Action>? onLaunch = null)
     {
         from.Y += (float)st.HeightOffset;
         var fx = Spawn(st.Model, from, -1);
@@ -201,12 +305,21 @@ public sealed class SkillVfxPlayer
         }
         var end = from + dir * dist;
         var tw = fx.CreateTween();
+        onLaunch?.Invoke(() =>
+        {
+            if (tw.IsValid()) tw.Kill();
+            if (GodotObject.IsInstanceValid(fx)) fx.Destroy();
+        });
         tw.TweenProperty(fx, "position", end, dur);
         tw.TweenCallback(Callable.From(() =>
         {
             fx.Destroy();
             if (!string.IsNullOrEmpty(st.EndModel)) Place(st.EndModel, end, 1);
-            foreach (var b in branch) Launch(st, end, deg + (float)b, c, st.BranchScale, new List<double>());
+            var branchOrigin = end;
+            if (st.BranchHeightOffset is double height)
+                branchOrigin = (c.Ground?.Invoke(end.X, end.Z) ?? end - Vector3.Up * (float)st.HeightOffset)
+                    + Vector3.Up * (float)(height - st.HeightOffset);
+            foreach (var b in branch) Launch(st, branchOrigin, deg + (float)b, c, st.BranchScale, new List<double>());
         }));
     }
 
@@ -246,13 +359,21 @@ public sealed class SkillVfxPlayer
         return fx;
     }
 
-    private void PlaceScatter(VfxStep step, Vector3 landing)
+    internal void PlaceScatter(VfxStep step, Vector3 landing)
     {
+        if (step.DestroyAfter is double lifetime)
+        {
+            var timed = Spawn(step.Model, landing, -1);
+            if (timed == null) return;
+            timed.Scale = Vector3.One * (float)step.Scale;
+            timed.DestroyAfter(lifetime);
+            return;
+        }
         if (step.FallSeconds <= 0) { Place(step.Model, landing, step.Scale); return; }
         var fx = Spawn(step.Model, landing + Vector3.Up * (float)step.HeightOffset, -1);
         if (fx == null) return;
         fx.Scale = Vector3.One * (float)step.Scale;
-        fx.RotationDegrees = new Vector3(90, 270, 0);
+        if (step.Kind == "scatter") fx.RotationDegrees = new Vector3(90, 270, 0);
         var tween = fx.CreateTween();
         tween.TweenProperty(fx, "global_position", landing, step.FallSeconds);
         tween.TweenCallback(Callable.From(fx.Destroy));

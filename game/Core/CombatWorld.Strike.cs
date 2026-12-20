@@ -10,10 +10,56 @@ public sealed partial class CombatWorld
     private StrikeRecord? ExecuteStrike(PendingStrike p)
     {
         var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
-        if (!p.Caster.IsAlive && p.CastId != 0) return null;
+        if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked) return null;
 
+        if ((eff.LaunchFacingJitterDeg > 0 || eff.LiveFacingVolley) && !p.ScatterLocked)
+        {
+            double heading = (eff.LiveFacingAbsolute || eff.LockCastDirection ? 0 : p.Caster.FacingDeg) + (eff.LiveFacingVolley
+                ? p.WaveAngleDeg
+                : (2 * Rng.NextDouble() - 1) * eff.LaunchFacingJitterDeg);
+            double rad = heading * Math.PI / 180;
+            (p.DirX, p.DirZ) = (Math.Cos(rad), -Math.Sin(rad));
+            p.OriginX = p.Caster.X + p.DirX * eff.MissileStartOffset;
+            p.OriginZ = p.Caster.Z + p.DirZ * eff.MissileStartOffset;
+            if (eff.TurnPerStepDeg > 0)
+                p.Flight = new WanderingMissile(eff, p.MissileSeed, p.Caster.X, p.Caster.Z, rad);
+            p.ScatterLocked = true;
+            OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave,
+                p.OriginX, p.OriginZ, heading));
+            // Disc sampling adds the launch offset to the locked caster position itself.
+            if (eff.SampleMissileDisc && eff.BurstRadius <= 0 && p.Flight == null)
+                (p.OriginX, p.OriginZ) = (p.Caster.X, p.Caster.Z);
+            p.DueAt += MissileStep;
+            if (p.DueAt > Time + 1e-9) { _pending.Add(p); return null; }
+        }
+        if (!eff.LiveFacingVolley && (eff.VolleyRotationMaxDeg > 0 || eff.VolleyRotationsDeg.Count > 0 || eff.UsePreviousFacing))
+        {
+            // Chốt gốc lúc phóng, lần quét đầu sau đúng một nhịp bay.
+            if (!p.ScatterLocked)
+            {
+                (p.OriginX, p.OriginZ) = (p.Caster.X, p.Caster.Z);
+                if (p.NextLaunch is { } next)
+                {
+                    double a = p.Caster.FacingDeg * Math.PI / 180;
+                    (next.DirX, next.DirZ) = (Math.Cos(a), -Math.Sin(a));
+                    p.NextLaunch = null;
+                }
+                p.ScatterLocked = true;
+                p.DueAt += eff.MissileInterval;
+                if (p.DueAt > Time + 1e-9) { _pending.Add(p); return null; }
+            }
+        }
+        if (eff.StopWhenTargetDies)
+        {
+            if (p.Target is not { IsAlive: true } victim)
+            {
+                _pending.RemoveAll(q => q.CastId == p.CastId && q.EffectIndex == p.EffectIndex && q.Target == p.Target);
+                return null;
+            }
+            (p.CenterX, p.CenterZ) = (victim.X, victim.Z);
+        }
         if (eff.WaveAnim.Length > 0) PlayClip(p.Caster, eff.WaveAnim, eff.WaveAnimSpeed, eff.WaveInterval);
-        if (eff.FollowCaster)
+        if (eff.FollowCaster && !p.ScatterLocked)
         {
             p.OriginX = p.CenterX = p.Caster.X;
             p.OriginZ = p.CenterZ = p.Caster.Z;
@@ -22,6 +68,19 @@ public sealed partial class CombatWorld
             {
                 p.CenterX += (2 * Rng.NextDouble() - 1) * eff.ScatterSquareHalf;
                 p.CenterZ += (2 * Rng.NextDouble() - 1) * eff.ScatterSquareHalf;
+                if (eff.ScatterImpactDelay > 0)
+                {
+                    // rw3v creates an independent zlb timer at this fixed location.
+                    p.ScatterLocked = true;
+                    p.DueAt += eff.ScatterImpactDelay;
+                    OnGroundWarning?.Invoke(new(p.CastId, p.StrikeIndex, p.Caster.Id, p.Skill.Id,
+                        p.EffectIndex, p.Wave, p.CenterX, p.CenterZ, new(), true));
+                    if (p.DueAt > Time + 1e-9)
+                    {
+                        _pending.Add(p);
+                        return null;
+                    }
+                }
             }
         }
         // nc2v scans a small disc but only the final zoq burst deals damage.
@@ -30,14 +89,35 @@ public sealed partial class CombatWorld
             double head = Math.Min(eff.Length, p.TravelFrom + eff.TravelSpeed * MissileStep);
             p.CenterX = p.OriginX + p.DirX * head;
             p.CenterZ = p.OriginZ + p.DirZ * head;
-            if (head < eff.Length && !AllEntities().Any(v => v.IsAlive &&
+            var contact = AllEntities().FirstOrDefault(v => v.IsAlive &&
                 SkillHitShapeResolver.TeamMatches(p.Caster, v, eff.TargetTeam) &&
-                double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) <= eff.LineWidth / 2))
+                double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) <= eff.LineWidth / 2);
+            if (contact != null && eff.BurstOnVictimOnly)
+                (p.CenterX, p.CenterZ) = (contact.X, contact.Z);
+            if (contact == null && head >= eff.Length && (eff.BurstOnVictimOnly || eff.BurstOnContactOnly)) return null;
+            if (contact == null && head < eff.Length)
             {
                 p.TravelFrom = head;
                 p.DueAt += MissileStep;
                 _pending.Add(p);
                 return null;
+            }
+        }
+        if (p.Flight is { } flight)
+        {
+            flight.Advance();
+            (p.CenterX, p.CenterZ) = (flight.X, flight.Z);
+        }
+        else if (eff.SampleMissileDisc && eff.TravelSpeed > 0 && eff.Shape == SkillShape.Line)
+        {
+            double head = Math.Min(eff.Length, eff.MissileStartOffset + Math.Max(0, p.TravelFrom) + eff.TravelSpeed * eff.MissileInterval);
+            p.CenterX = p.OriginX + p.DirX * head;
+            p.CenterZ = p.OriginZ + p.DirZ * head;
+            if (eff.MissileCarriesCaster)
+            {
+                if (Pathing == null || Pathing.IsWalkable(p.CenterX, p.CenterZ, 0))
+                    (p.Caster.X, p.Caster.Z) = (p.CenterX, p.CenterZ);
+                else p.TravelBlocked = true;
             }
         }
         var rec = new StrikeRecord
@@ -62,6 +142,8 @@ public sealed partial class CombatWorld
             victims = AdvanceMissile(p, eff, victims);
             if (!first && victims.Count == 0) return null;
         }
+        // zgC clears the group as soon as the first eligible hero is found.
+        if (eff.FirstPlayerOnly) victims = victims.Where(v => v.IsPlayer).Take(1).ToList();
         if (eff.MaxTargets > 0 && victims.Count > eff.MaxTargets)
             victims = victims.OrderBy(_ => Rng.Next()).Take(eff.MaxTargets).ToList();
 
@@ -106,9 +188,12 @@ public sealed partial class CombatWorld
             mult *= Math.Pow(1.0 + ccWave.WaveEscalationPct, p.Wave);
         double stun = eff.StunSeconds + p.ExtraStun;
 
+        // A travelling missile strikes once per flight step; victims hit on earlier steps
+        // still count as previous targets of the same missile (vGk6 keeps one flag per missile).
+        int earlierMissileVictims = p.TravelHits != null ? Math.Max(0, p.TravelHits.Count - victims.Count) : 0;
         for (int h = 0; h < Math.Max(1, eff.Hits); h++)
         {
-            int previousTargets = 0;
+            int previousTargets = earlierMissileVictims;
             foreach (var v in victims)
             {
                 if (!v.IsAlive) { continue; }
@@ -118,6 +203,12 @@ public sealed partial class CombatWorld
                     rec.Hits.Add(new HitEntry(v.Id, 0, false, true, false));
                     continue;
                 }
+                if (h == 0)
+                    foreach (var debuff in eff.PreDamageDebuffs)
+                        GiveBuff(p.Caster, v, debuff, null);
+                double directLoss = h == 0 && eff.ApplyHpLossBeforeRoll && !v.Invulnerable
+                    && eff.TargetHpLossPct is > 0 and < 1 ? eff.TargetHpLossPct : 0;
+                if (directLoss > 0) v.CurrentHp *= 1 - directLoss;
                 var atk = p.Caster.GetEffectiveStats();
                 // Coating already captured Ot at application; OO and oQ remain live per tick.
                 if (p.EffectIndex == -1) { atk = atk.Clone(); atk.DocSat = 0; }
@@ -130,10 +221,15 @@ public sealed partial class CombatWorld
                     def.NoiPhong *= 1.0 - eff.IgnoreDefensePct;
                 }
                 bool oneHit = p.Caster.OneHitKill && !v.IsPlayer && !v.IsStaticDummy;
-                var dr = DamageCalculator.Calculate(atk, def, eff.DamageKind, flat, scale, v.Buffs.IsWounded,
+                // VrA → zqH: bù ngoại phòng trước VrK, không xuyên vô hạn khi giáp cao.
+                double compensation = eff.ArmorCompensationCap > 0
+                    ? Math.Min(eff.ArmorCompensationCap, 1 + Math.Max(0, def.NgoaiPhong) * .01) : 1;
+                var dr = DamageCalculator.Calculate(atk, def, eff.DamageKind, flat * compensation, scale * compensation, v.Buffs.IsWounded,
                     (eff.IgnoreDodge || oneHit) ? 1.0 : Rng.NextDouble(), Rng.NextDouble(), eff.Quang,
                     ignoreDodgeRoll: def.BoQuaNeTranhPct > 0 ? Rng.NextDouble() : 1.0);
-                double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets++;
+                double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets;
+                if (eff.FirstTargetDamageMult > 0 && previousTargets == 0) vMult *= eff.FirstTargetDamageMult;
+                previousTargets++;
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
                 if (eff.ArmorBonusDamageCap > 0 && def.NgoaiPhong > 0)
                 {
@@ -160,12 +256,14 @@ public sealed partial class CombatWorld
                 if (noDamage) dealt = 0;
                 // zgW và zLC: SetUnitState trước VrK, vẫn tôn trọng luật né của game.
                 if (h == 0 && !dr.IsDodged && eff.TargetManaLossPct > 0) v.CurrentMp *= 1.0 - eff.TargetManaLossPct;
-                if (h == 0 && !dr.IsDodged && eff.TargetHpLossPct > 0 && !v.Invulnerable) v.CurrentHp *= 1.0 - eff.TargetHpLossPct;
+                if (h == 0 && !dr.IsDodged && !eff.ApplyHpLossBeforeRoll && eff.TargetHpLossPct > 0 && !v.Invulnerable) v.CurrentHp *= 1.0 - eff.TargetHpLossPct;
                 bool killed = !dr.IsDodged && !noDamage && dealt > 0 && Sink.Apply(p.Caster, v, dealt, p.Skill.Id);
+                if (h == 0 && !dr.IsDodged && !killed && !v.Invulnerable && eff.PostDamageHpLossPct > 0)
+                    v.CurrentHp *= 1.0 - eff.PostDamageHpLossPct;
                 // Phản đòn sát thương kỹ năng (DtJ = 93: La Hán Trận, Càn Khôn Đại Na Di).
                 if (dealt > 0 && def.ReflectDamagePct > 0 && p.Caster.IsAlive && !ReferenceEquals(p.Caster, v))
                     Sink.Apply(v, p.Caster, dealt * def.ReflectDamagePct, "reflect");
-                rec.Hits.Add(new HitEntry(v.Id, dealt, dr.IsCrit, dr.IsDodged, killed));
+                rec.Hits.Add(new HitEntry(v.Id, dealt, dr.IsCrit, dr.IsDodged, killed) { DirectHpLoss = directLoss });
                 if (!v.IsAlive) continue;
                 // Né: không sát thương, không mất sinh lực / nội lực, buff có lợi không áp; debuff (khống chế) vẫn dính
                 // vì trong JASS các zz? gọi độc lập với VrK.
@@ -196,16 +294,6 @@ public sealed partial class CombatWorld
                         };
                         Give(rdb);
                     }
-                    if (ccHit.TargetKnockdownSeconds > 0)
-                    {
-                        var kd = new BuffDefinition
-                        {
-                            Id = $"kd_cc_{p.Skill.Id}", Name = "Đánh Ngã", IsDebuff = true,
-                            Duration = ccHit.TargetKnockdownSeconds, Control = ControlStatus.Knockdown,
-                            ControlRatePct = ccHit.TargetKnockdownChanceBase + ccHit.TargetKnockdownChancePerRl * rl
-                        };
-                        Give(kd);
-                    }
                 }
                 if (h == 0 && !dodged && eff.NonBossTargetHpLossPct > 0 && !v.IsBoss && !v.Invulnerable
                     && v.CurrentHp / Math.Max(1.0, def.MaxHp) > eff.NonBossTargetHpLossPct)
@@ -218,6 +306,8 @@ public sealed partial class CombatWorld
                 {
                     if (eff.CoatingChancePct > 0) TryApplyCoating(p, v, atk, eff.CoatingChancePct);
                     ApplyKnockback(p, eff, v);
+                    if (rl > 0 && eff.CaoCap is { TargetKnockdownSeconds: > 0 } bonus)
+                        TryAdvancedKnockdown(p, v, bonus, rl);
                     double stop = eff.StopOrderPct + eff.StopOrderPerLevel * p.Level;
                     if (stop > 0 && Rng.NextDouble() * 100 <= stop)
                     {
@@ -225,7 +315,9 @@ public sealed partial class CombatWorld
                         OnStopOrder?.Invoke(v);
                     }
                 }
-                if (h == 0 && !dodged && eff.OnHit.Count > 0) ScheduleChildren(p, eff.OnHit, v.X, v.Z, v);
+                if (h == 0 && (!dodged || eff.OnHitOnDodge) && eff.OnHit.Count > 0
+                    && (eff.OnHitChancePct >= 100 || Rng.NextDouble() * 100 < eff.OnHitChancePct))
+                    ScheduleChildren(p, eff.OnHit, v.X, v.Z, v);
             }
         }
         OnStrike?.Invoke(rec);

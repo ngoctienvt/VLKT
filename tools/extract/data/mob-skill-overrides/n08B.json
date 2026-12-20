@@ -1,0 +1,26 @@
+{
+  "unitId": "n08B",
+  "name": "Thượng Cổ Hỏa Kỳ Lân",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n08B: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zHp",
+      "feCoef": 16,
+      "feSource": "jass:z0C n08B: FE = BaseDamage*OV*nI0o8*16 → zHp(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zHb",
+      "feCoef": 16,
+      "feSource": "jass:z0K n08B: fw*OV*nI0o8*16 -> zHb"
+    },
+    "instant": {
+      "fn": "zHf",
+      "feCoef": 16,
+      "feSource": "jass:z0B n08B: BaseDamage*OV*nI0o8*16 → zHf(lA,FE)"
+    }
+  }
+}

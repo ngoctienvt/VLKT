@@ -1,0 +1,11 @@
+{
+  "unitId": "n082",
+  "name": "Độc Vĩ Hạt",
+  "abilities": {
+    "instant": {
+      "fn": "zHd",
+      "feCoef": 16,
+      "feSource": "jass:z0X n082 fw*OV*nI0o8*16 -> zHd"
+    }
+  }
+}

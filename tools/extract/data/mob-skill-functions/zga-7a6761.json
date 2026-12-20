@@ -1,0 +1,53 @@
+{
+  "functionName": "zga",
+  "template": "area",
+  "jass": "zga -> vW0m WV zzT zzh, r400, 8 x 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Internal",
+    "waves": 8,
+    "delay": 1,
+    "waveInterval": 1,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zga",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_zga",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zga",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      },
+      {
+        "id": "wounded_boss_zga",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Wounded",
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "model": "EFF_flame1.mdl",
+      "anchor": "target",
+      "kind": "point",
+      "hold": 8,
+      "scale": 1,
+      "heightOffset": 0.78125
+    }
+  ]
+}

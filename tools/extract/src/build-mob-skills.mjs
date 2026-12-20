@@ -1,6 +1,6 @@
 // Dựng game/Content/mob-skills.json từ tools/extract/data/mob-skill-overrides/<unitId>.json.
 // Mỗi file mô tả bộ kỹ năng một boss theo hàm JASS gốc (z0X / z0K / z0C, đòn đánh tUknf).
-// Một mục có thể trỏ tới hàm dùng chung `fn` trong mob-skill-functions/<fn>.json (hình dạng + nguồn JASS ghi một lần),
+// Một mục có thể trỏ tới hàm dùng chung `fn` trong mob-skill-functions/<lower>-<hex>.json (hình dạng + nguồn JASS ghi một lần),
 // chỉ ghi riêng hệ số `feCoef` (k trong FE = công kích gốc × 0,051 × k). Phần chung của đạn z2L nằm ở MISSILE.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -120,6 +120,10 @@ function vfx(spec) {
       steps.push({ kind: 'advance', model: spec.advanceModel, effectIndex, repeat: e.waves, every: e.waveInterval, at: e.delay });
     }
   }
+  if (shared && spec.vfx) {
+    spec = { ...spec, vfx: spec.vfx.map(step => step.kind === 'sweep' && !step.angles && spec.effect?.branchAnglesDeg?.length
+      ? { ...step, angles: spec.effect.branchAnglesDeg } : step) };
+  }
   if (shared) return { ...shared, ...(spec.skipChannel ? { channel: null, castModel: "" } : {}), steps: [...steps, ...(spec.vfx ?? shared.steps ?? [])] };
   steps.push(...(spec.vfx ?? []));
   return { archetype: 'AoE', steps };
@@ -176,6 +180,7 @@ if (previewAt > 0) {
 
 const kits = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort().map(f => {
   const o = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
+  if (!/^[a-z0-9]{4}$/i.test(o.unitId) || f !== o.unitId + '.json') throw new Error('Sai unitId: ' + f);
   const a = o.abilities ?? {};
   const kit = {
     unitId: o.unitId, name: o.name, reactDelay: o.reactDelay ?? 0.5, lineAfterPointSeconds: o.lineAfterPointSeconds ?? 2,

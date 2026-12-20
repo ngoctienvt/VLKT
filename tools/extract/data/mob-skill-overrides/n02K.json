@@ -1,0 +1,16 @@
+{
+  "unitId": "n02K",
+  "name": "Lý Lập",
+  "abilities": {
+    "instant": {
+      "fn": "zmQ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n02K: FE = BaseDamage*OV*nI0o8*16 → zmQ(lA,FE,$64,f9,fx)"
+    },
+    "line": {
+      "fn": "zFf",
+      "feCoef": 16,
+      "feSource": "jass:z0K n02K: FE = BaseDamage*OV*nI0o8*16 → zFf(lA,FE,cS)"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "functionName": "zHp",
+  "jass": "zHp: 25 lần mỗi 0.15s, mỗi lần một điểm ngẫu nhiên trong ô ±200wc3 quanh mục tiêu: RainOfFireTarget, 0.5s sau nổ bán kính 150wc3 gây FE và tê liệt 50%/2s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "waves": 25,
+    "waveInterval": 0.15,
+    "delay": 0.65,
+    "scatterSquareHalf": 3.125,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zHp",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Root",
+        "controlRatePct": 50
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "RainOfFireTarget.mdl",
+      "anchor": "target",
+      "radius": 3.125,
+      "count": 1,
+      "repeat": 25,
+      "every": 0.15,
+      "at": 0.15
+    }
+  ],
+  "sources": {
+    "waves": "jass:zHp tz=25, V5a(lr,.15,true,gvds) → lần đầu ở 0.15s",
+    "scatter": "jass:gvds GetRandomReal(tL-$C8,tL+$C8), GetRandomReal(tH-$C8,tH+$C8): ô vuông ±200wc3",
+    "delay": "jass:zHN tm=1, V5a(lr,.5,true,ekd9) → nổ 0.5s sau",
+    "hit": "jass:ekd9 GroupEnumUnitsInRange(…,$96) 150wc3; VrK(tF,lu,WV,tc,z8c(tF)) phòng thủ nội, hệ của boss",
+    "root": "jass:ekd9 zz5(tF,lu,50,2.) tê liệt 50% 2s",
+    "vfx": "jass:gvds AddSpecialEffect(t2=RainOfFireTarget.mdl) tại điểm rơi (host truyền 25 tâm nổ qua CastEventDto.Geometry)"
+  }
+}

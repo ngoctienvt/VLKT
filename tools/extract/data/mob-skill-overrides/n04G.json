@@ -1,0 +1,21 @@
+{
+  "unitId": "n04G",
+  "name": "Miêu Lĩnh Dũng Sĩ",
+  "abilities": {
+    "line": {
+      "fn": "z2y",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04G: FE = BaseDamage*OV*nI0o8*16 → z2y(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zm5",
+      "feCoef": 16,
+      "feSource": "jass:zm5 n02M/n04G: FE = BaseDamage*OV*nI0o8*16"
+    },
+    "instant": {
+      "fn": "z2Q",
+      "feCoef": 16,
+      "feSource": "jass:z0B n04G: BaseDamage*OV*nI0o8*16 → z2Q(lA,FE)"
+    }
+  }
+}

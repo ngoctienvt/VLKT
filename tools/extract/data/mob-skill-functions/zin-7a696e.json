@@ -1,0 +1,51 @@
+{
+  "functionName": "zin",
+  "template": "branch",
+  "jass": "zin → zc0dt → ziO → go0tt; 3 × ±10°, Wounded 2s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 3,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "branchAnglesDeg": [
+      -10
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "randomBranchRotationMaxDeg": 20,
+    "missileStartOffset": 0,
+    "length": 14.0625,
+    "lineWidth": 3.125,
+    "travelSpeed": 7.5,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zin",
+        "name": "Thọ thương",
+        "control": "Wounded",
+        "isDebuff": true,
+        "duration": 2,
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_kangdao.mdl",
+      "scale": 2,
+      "from": "caster",
+      "heightOffset": 1.5625,
+      "speed": 7.5,
+      "distance": 14.0625
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zc0dt → ziO → go0tt cS ±10; start 0; 900/15 ticks; r100",
+    "damage": "jass:zc0dt → ziO → go0tt VrK fW FE; separate groups",
+    "control": "jass:go0tt zzh 100/2",
+    "vfx": "jass:ziO DVE Z+100"
+  }
+}

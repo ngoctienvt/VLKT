@@ -1,0 +1,99 @@
+{
+  "functionName": "zgw",
+  "template": "branch",
+  "jass": "zgw → ly9u: 20 đạn cách 0.1s từ vị trí boss hiện tại (bỏ qua nếu boss chết), góc tuyệt đối 24*n (480..24° giảm 24°); zgx/fu260 bay 25wc3/tick tối đa 40 tick (1000wc3), quét r80, chạm hoặc hết tầm → zg9 nổ r150, Physical FE, Choáng 100%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 20,
+    "delay": 0.1,
+    "waveInterval": 0.1,
+    "branchAnglesDeg": [
+      0
+    ],
+    "volleyRotationsDeg": [
+      480,
+      456,
+      432,
+      408,
+      384,
+      360,
+      336,
+      312,
+      288,
+      264,
+      240,
+      216,
+      192,
+      168,
+      144,
+      120,
+      96,
+      72,
+      48,
+      24
+    ],
+    "length": 15.625,
+    "travelSpeed": 12.5,
+    "lineWidth": 2.5,
+    "burstRadius": 2.34375,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgw",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "liveFacingVolley": true,
+    "liveFacingAbsolute": true
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_rockmissile.mdl",
+      "from": "caster",
+      "angles": [
+        480,
+        456,
+        432,
+        408,
+        384,
+        360,
+        336,
+        312,
+        288,
+        264,
+        240,
+        216,
+        192,
+        168,
+        144,
+        120,
+        96,
+        72,
+        48,
+        24
+      ],
+      "anglesRelative": false,
+      "distance": 15.625,
+      "speed": 12.5,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "EFF_rockmissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgw V5a .1 → ly9u, struct781 count 20, góc 24*count",
+    "geometry": "jass:zgx DnG cao +60, 40 tick; fu260 25wc3/tick, GroupEnumUnitsInRange r80, chạm thì dừng",
+    "impact": "jass:zg9 r$96=150, UnitDamageTarget fW=false (ngoại phòng) FE, zzQ $64 1.0",
+    "vfx": "jass:zgx DnG=EFF_rockmissile.mdl; zg9 DnG trên nạn nhân \"chest\"",
+    "trace": "jass-analyzer trace --call zgw (3 mục tiêu cách 400wc3 ở 0/120/240°): trúng 0.506/1.006/1.506/2.006s, mỗi đòn = FE"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "unitId": "n0CE",
+  "name": "Triệu Tử Bình",
+  "abilities": {
+    "attack": {
+      "fn": "zBU",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0CE: FE = BaseDamage*OV(=1)*nI0o8*5 → zBU(lA,FE,BL)"
+    }
+  }
+}

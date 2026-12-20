@@ -1,0 +1,11 @@
+{
+  "unitId": "n06V",
+  "name": "Phó Đường Chủ Sát Thủ Đường",
+  "abilities": {
+    "point": {
+      "fn": "zoB",
+      "feCoef": 16,
+      "feSource": "jass:z0C n06V: fw*OV*nI0o8*16 → zoB(lA,FE,c7,cZ)"
+    }
+  }
+}

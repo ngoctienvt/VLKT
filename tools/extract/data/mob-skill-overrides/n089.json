@@ -1,0 +1,11 @@
+{
+  "unitId": "n089",
+  "name": "Kiếm Vương",
+  "abilities": {
+    "point": {
+      "fn": "zgs",
+      "feCoef": 16,
+      "feSource": "jass:z0C n089: FE = BaseDamage*OV*nI0o8*16 → zgs(lA,FE,c7,cZ)"
+    }
+  }
+}

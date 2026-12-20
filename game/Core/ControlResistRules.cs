@@ -8,7 +8,8 @@ namespace VLKT.Core;
 /// zzT chậm, zzh thọ thương, zzs hỗn loạn):
 /// - Miễn: mục tiêu là boss; đang dính đúng loại đó (không làm mới); random(0,100) &lt; fT; riêng chậm MW, điểm huyệt aW, hỗn loạn WH.
 /// - Thời gian: giây×10 / (1 + giảm riêng + OH), lấy phần nguyên theo 0,1s, kẹp 0,1–10s (choáng, tê liệt, chậm)
-///   hoặc 0,1–5s (điểm huyệt, thọ thương). Hỗn loạn: giây / (1 + wB + OH), không kẹp.
+///   hoặc 0,1–5s (điểm huyệt, thọ thương). Hỗn loạn: giây / (1 + wB + OH), không kẹp,
+///   rồi làm tròn xuống theo nhịp 0,3s của zze (tối thiểu một nhịp).
 /// - Tỉ lệ: tỉ lệ / (1 + Xz + giảm tỉ lệ riêng), lăn random(0,100).
 /// Đẩy lùi và đánh ngã không đi qua các hàm này nên giữ nguyên.
 /// </summary>
@@ -93,7 +94,7 @@ public static class ControlResistRules
     public static double Duration(double seconds, ControlStatus kind, CombatStats st)
     {
         double div = 1 + DurationReduce(st, kind) + st.ControlDurationReducePct;
-        if (kind == ControlStatus.Confuse) return seconds / div;
+        if (kind == ControlStatus.Confuse) return ConfuseWander.QuantizedDuration(seconds / div);
         double tenths = seconds * 10 / div;
         double max = kind is ControlStatus.Seal or ControlStatus.Wounded ? 50 : 100;
         tenths = Math.Clamp(tenths, 1, max);

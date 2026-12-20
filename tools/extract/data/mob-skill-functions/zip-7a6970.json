@@ -1,0 +1,51 @@
+{
+  "functionName": "zip",
+  "template": "area",
+  "jass": "zip -> miyn WV zzT -> ziN orl7e WV, r250, 150wc3/0.3s",
+  "advanceModel": "VDB_thieuameffect2.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 3.90625,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zip",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zip",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zip",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1,
+          "waves": 3,
+          "waveInterval": 1,
+          "feMult": 1
+        }
+      ]
+    }
+  ]
+}

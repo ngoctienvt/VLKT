@@ -1,0 +1,50 @@
+{
+  "functionName": "zm5",
+  "template": "area",
+  "jass": "zm5 → Du Long Súy Vĩ: r450wc3, FE × physical armor bonus cap 3, knockback 300wc3/0.5s; cao cấp knockdown",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 7.03125,
+    "damageKind": "Physical",
+    "knockbackDistance": 4.6875,
+    "knockbackSeconds": 0.5,
+    "knockbackDirection": "cast",
+    "caoCap": {
+      "targetKnockdownChanceBase": 20,
+      "targetKnockdownChancePerRl": 5,
+      "targetKnockdownSeconds": 3
+    },
+    "procs": [
+      {
+        "name": "Du Long Súy Vĩ",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "damageMultiplier": 1.7,
+        "targetBuff": {
+          "id": "stun_boss_zm5_proc",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      }
+    ],
+    "armorBonusDamageCap": 3
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "CBB_slam.mdl",
+      "anchor": "target",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "damage": "jass:zm5 r450; VrK fW FE × min(3,1+4×OS*.01/(OS*.01+1))",
+    "knockback": "jass:zm5 zzy 300/.5 lahm (zL7); miễn TAUREN",
+    "control": "jass:zm5 proc zzQ 100/2; cao cấp zLD (20+5×rl)%/3s",
+    "vfx": "jass:zm5 AddSpecialEffect CBB_slam.mdl"
+  }
+}

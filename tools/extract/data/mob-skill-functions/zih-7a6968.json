@@ -1,0 +1,96 @@
+{
+  "functionName": "zih",
+  "template": "area",
+  "jass": "zih -> ziU xO117; 0+25*50 wc3, flaj, r150, Internal",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "length": 19.53125,
+    "missileStartOffset": 0,
+    "travelSpeed": 12.5,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "branchAnglesDeg": [
+      0,
+      -15,
+      15,
+      -30,
+      30,
+      -45,
+      45,
+      -60,
+      60
+    ],
+    "absoluteBranchAngles": false,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zih",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_zih",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zih",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      },
+      {
+        "id": "wounded_boss_zih",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Wounded",
+        "controlRatePct": 100
+      },
+      {
+        "id": "seal_boss_zih",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "duration": 1,
+        "control": "Seal",
+        "controlRatePct": 30
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "DruidoftheTalonMissile.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        -15,
+        15,
+        -30,
+        30,
+        -45,
+        45,
+        -60,
+        60
+      ],
+      "anglesRelative": true,
+      "speed": 12.5,
+      "distance": 19.53125,
+      "heightOffset": 0.78125,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "DruidoftheTalonMissile.mdl",
+      "anchor": "chest",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "functionName": "zm8",
+  "template": "sect",
+  "sectSkill": "thuy_yen_ln_10",
+  "targeting": "point",
+  "range": 14.0625,
+  "jass": "zm8 → vGk6: 900wc3, 30wc3/flaj, r200wc3, mỗi mục tiêu một lần, mục tiêu đầu tiên ×1.5, proc Tật Phong Tiêu Âm",
+  "effect": {
+    "length": 14.0625,
+    "travelSpeed": 30,
+    "lineWidth": 3.125,
+    "shape": "Line",
+    "sampleMissileDisc": true,
+    "firstTargetDamageMult": 1.5
+  },
+  "sources": {
+    "damage": "jass:vGk6 WV r200, first target ×1.5; FE 9.1+3.9L overridden by DhY"
+  }
+}

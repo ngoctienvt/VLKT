@@ -1,0 +1,11 @@
+{
+  "unitId": "n04J",
+  "name": "Miêu Lĩnh Thủ Lĩnh",
+  "abilities": {
+    "instant": {
+      "fn": "zi8",
+      "feCoef": 16,
+      "feSource": "jass:z0X n04J fw*OV*nI0o8*16 → zi8(lA,FE)"
+    }
+  }
+}

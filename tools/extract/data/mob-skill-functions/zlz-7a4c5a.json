@@ -1,0 +1,64 @@
+{
+  "functionName": "zLZ",
+  "template": "branch",
+  "jass": "zLZ -> zO5t: 20 đợt cách 0,3s, 3 đạn random trong các cung 0..120/120..240/240..360; zLY đi 1500 WC3 với 10 WC3/tick, trúng r100 mỗi mục tiêu một lần",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 20,
+    "waveInterval": 0.3,
+    "delay": 0.3,
+    "branchAnglesDeg": [
+      0,
+      120,
+      240
+    ],
+    "liveFacingVolley": true,
+    "liveFacingAbsolute": true,
+    "randomBranchRotationMaxDeg": 120,
+    "length": 23.4375,
+    "travelSpeed": 5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zLZ",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLZ",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLZ",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "AvengerMissile.mdl",
+      "from": "caster",
+      "distance": 23.4375,
+      "speed": 5,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLZ V5a .3; 20 lần",
+    "geometry": "jass:zO5t 3 x GetRandomReal(0,120)/(120,240)/(240,360); zLY 1500/10 ticks, GroupEnumUnitsInRange r100",
+    "damage": "jass:dQ077 VrK WV FE; mỗi mục tiêu một lần",
+    "control": "jass:dQ077 zzT 100/2",
+    "vfx": "jass:zLY AvengerMissile.mdl Z+100"
+  }
+}

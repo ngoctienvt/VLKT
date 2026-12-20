@@ -1,0 +1,43 @@
+{
+  "functionName": "ziX",
+  "template": "area",
+  "jass": "ziX → sznp → zi1/fGcj: 24 giọt, điểm gốc bên trái 500wc3, ngẫu nhiên 0..1000wc3, mỗi 0.1s, r100wc3",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Physical",
+    "shape": "TargetCircle",
+    "radius": 1.5625,
+    "waves": 24,
+    "waveInterval": 0.1,
+    "delay": 0.1,
+    "scatterSquareHalf": 7.8125,
+    "scatterOriginOffset": 7.8125,
+    "ignoreDodge": true,
+    "hitBuffs": [
+      {
+        "id": "paralysis_zix",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "VDK_batquai2.mdl",
+      "anchor": "target",
+      "repeat": 24,
+      "every": 0.1,
+      "at": 0.1,
+      "square": true,
+      "radius": 7.8125
+    }
+  ],
+  "sources": {
+    "damage": "jass:zi1/fGcj fW r100wc3, 24 nhịp, zz5 2s",
+    "origin": "ziX facing+90, 500wc3, random 0..1000wc3"
+  }
+}

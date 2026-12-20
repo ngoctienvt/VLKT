@@ -1,0 +1,41 @@
+{
+  "functionName": "zig",
+  "template": "area",
+  "jass": "zig -> iSr9 WV zzj mana x.5 -> zii rMzc WV, r220, 0.5s, 5 ticks",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.4375,
+    "damageKind": "Internal",
+    "delay": 0.5,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zig",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Seal",
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waves": 5,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ],
+    "targetManaLossPct": 0.5
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "VDB_luckhihoangoc.mdl",
+      "at": 0
+    }
+  ]
+}

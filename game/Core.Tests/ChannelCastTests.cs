@@ -157,6 +157,44 @@ public sealed class ChannelCastTests
     }
 
     [Fact]
+    public void FollowCasterPulseCentersUseCasterPositionAtEachDueTime()
+    {
+        var aoe = Dmg(SkillShape.SelfCircle, 1);
+        aoe.Waves = 2; aoe.Delay = 0.1; aoe.WaveInterval = 1; aoe.FollowCaster = true;
+        var skill = Skill("follow_pulse", aoe);
+        var (w, hero, d) = Setup(skill);
+        var strikes = Strikes(w);
+        Assert.True(w.TryCast(hero, skill, null, 0, 0, out _, out _));
+        Run(w, hero, d, 0.2);
+        hero.X = 10;
+        Run(w, hero, d, 1.0);
+        Assert.Equal(2, strikes.Count);
+        Assert.Equal(0, strikes[0].X, 6);
+        Assert.Equal(10, strikes[1].X, 6);
+    }
+
+    [Fact]
+    public void FollowCasterDualPulseEffectsKeepIndependentCadence()
+    {
+        var near = Dmg(SkillShape.SelfCircle, 300d / 64);
+        near.Waves = 2; near.Delay = 1; near.WaveInterval = 1; near.FollowCaster = true;
+        var far = Dmg(SkillShape.SelfCircle, 750d / 64);
+        far.Waves = 3; far.Delay = .5; far.WaveInterval = 1; far.FollowCaster = true;
+        var skill = Skill("dual_pulse", near, far);
+        var (w, hero, d) = Setup(skill);
+        var strikes = Strikes(w);
+        Assert.True(w.TryCast(hero, skill, null, 0, 0, out _, out _));
+        w.Tick(.5);
+        Assert.Single(strikes);
+        hero.X = 10;
+        w.Tick(.5);
+        Assert.Equal(2, strikes.Count);
+        w.Tick(.5);
+        Assert.Equal(3, strikes.Count);
+        Assert.Equal(10, strikes[^1].X, 6);
+    }
+
+    [Fact]
     public void ChannelEventsRoundTripForClients()
     {
         var dto = CombatNetEvents.ToDto(new ChannelRecord(7, "hero", "con_lon_10", "start", 3, 3));

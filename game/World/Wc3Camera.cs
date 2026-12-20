@@ -54,6 +54,13 @@ public partial class Wc3Camera : Node3D
         GlobalPosition = new Vector3(x, GlobalPosition.Y, z);
     }
 
+    /// <summary>Đặt khoảng cách camera (kẹp trong Min/MaxDistance), ví dụ cho chụp ảnh toàn cảnh.</summary>
+    public void SetZoom(float distance)
+    {
+        Distance = Mathf.Clamp(distance, MinDistance, MaxDistance);
+        ApplyCameraTransform();
+    }
+
     public override void _UnhandledInput(InputEvent @event)
     {
         if (@event is InputEventMouseButton mb)

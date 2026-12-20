@@ -1,0 +1,1027 @@
+{
+  "sectId": "vo_dang",
+  "prefix": "VDK",
+  "branchId": "dao_gia",
+  "branchIds": [
+    "dao_gia"
+  ],
+  "idPrefix": "vo_dang",
+  "potentialRules": [
+    {
+      "potential": "NoiCong",
+      "stat": "MaxMp",
+      "perPoint": 10,
+      "step": 1
+    },
+    {
+      "potential": "ThanPhap",
+      "stat": "TocDoXuatChieuPct",
+      "perPoint": 0.01,
+      "step": 20
+    }
+  ],
+  "potentialRulesSource": "jass:z8Y nhánh B2[lk]==7 (z8v +10 MaxMp/Nội công) và z8Z nhánh B2[lk]==7 (+1% tốc độ xuất chiêu mỗi 20 Thân pháp)",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxMpPct",
+          "base": 0.13,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "MpRegenPct",
+          "base": 0.12,
+          "perLevel": 0.03
+        },
+        {
+          "stat": "TocDoXuatChieuPct",
+          "base": 0.1,
+          "perLevel": 0.02
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxt A1==1 z8P(.13+.02L), z8m(OL,.12+.03L), z8m(Bu,.1+.02L)"
+      }
+    },
+    "2": {
+      "tags": [
+        "kiem"
+      ],
+      "range": 14.0625,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Tho",
+        "missileModel": "VDK_vodangkp.mdl",
+        "impactModel": "SpiritOfVengeanceMissile.mdl",
+        "attach": "weapon",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "SpiritOfVengeanceMissile.mdl",
+            "anchor": "hand right",
+            "at": 0
+          },
+          {
+            "kind": "sweep",
+            "model": "VDK_vodangkp.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "at": 0,
+            "every": 0.25,
+            "repeat": 3,
+            "speed": 15,
+            "distance": 14.0625,
+            "scale": 0.3,
+            "heightOffset": 1.5625
+          },
+          {
+            "kind": "hit",
+            "model": "SpiritOfVengeanceMissile.mdl",
+            "anchor": "chest"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 1.4,
+          "statScalePerLevel": 0.6,
+          "lineWidth": 2.5,
+          "length": 14.0625,
+          "waves": 3,
+          "waveInterval": 0.25,
+          "travelSpeed": 15,
+          "procs": [
+            {
+              "name": "Tiên Nhân Chỉ Lộ",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:znm/as0x 3 đợt z8y(1.4+0.6L) (L1=200%), r=80wc3 (rộng 2.5m); proc *2.0",
+            "flight": "jass:znm/pn09 1+2 waves every 8 flaj; znd/as0x pUn9=900, mmdn=30, radius=80"
+          },
+          "sampleMissileDisc": true
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Attack 1"
+      },
+      "sources": {
+        "vfx": "jass:znm D5h hand right; znd DQL scale .3 height 100; as0x D5h chest"
+      }
+    },
+    "3": {
+      "tags": [
+        "kim"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Kim",
+        "impactModel": "VDK_thaithanhkiem.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "wave",
+            "model": "VDK_thaithanhkiem.mdl",
+            "effectIndex": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Kim",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 1.875,
+          "procs": [
+            {
+              "name": "Bạch Hồng Kinh Thiên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "slow_vdk_thai_thanh",
+                "name": "Làm chậm",
+                "isDebuff": true,
+                "duration": 4,
+                "control": "Slow",
+                "controlRatePct": 100,
+                "modifiers": [
+                  {
+                    "source": "slow_vdk_thai_thanh",
+                    "stat": "TocChayPct",
+                    "value": -0.3
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:hHejm/wUvhq z8y(5.6+2.4L) (L1=800%), hệ Kim; proc *2.0 + zzT(100%,4s)",
+            "geometry": "jass:zBB +400 left, wUvhq advances 100 before scan, M9 1..8, MN 120, .12 rounded to 4 flaj"
+          },
+          "delay": 0.125,
+          "waves": 7,
+          "waveInterval": 0.125,
+          "waveLateralStep": 1.5625
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "anim": "Spell One",
+        "animSpeed": 1.5
+      },
+      "sources": {
+        "vfx": "jass:wUvhq Mp=VDK_thaithanhkiem.mdl"
+      }
+    },
+    "4": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Hoa",
+        "castModel": "VDK_caster3.mdl",
+        "missileModel": "VDK_tichduongkiem1.mdl",
+        "attach": "ground",
+        "channel": {
+          "seconds": 3,
+          "model": "VDK_caster3.mdl",
+          "attach": "chest"
+        },
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "VDK_tichduongkiem1.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 18,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "element": "Hoa",
+          "statScale": 10.5,
+          "statScalePerLevel": 4.5,
+          "lineWidth": 3.125,
+          "length": 12.5,
+          "travelSpeed": 18,
+          "procs": [
+            {
+              "name": "Trường Hồng Quán Nhật",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "dot_vdk_tich_duong",
+                "name": "Trường Hồng Quán Nhật",
+                "isDebuff": true,
+                "duration": 5,
+                "tickInterval": 1,
+                "tickDamageKind": "Internal"
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:ms1br/cWu6v gồng 3/(1+Bu)s z8y(10.5+4.5L) (L1=1500%), r=$64=100wc3, hệ Hỏa"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "channelSeconds": 3,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Two",
+        "animSpeed": 0.5,
+        "animHasteFactor": 0.5,
+        "barLabel": "Tích Dương Kiếm Khí"
+      },
+      "sources": {
+        "vfx": "jass:ms1br/zOF VDK_caster3.mdl + VDK_tichduongkiem1.mdl"
+      }
+    },
+    "5": {
+      "tags": [
+        "tho"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Tho",
+        "impactModel": "VDK_bonloikiem2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "VDK_bonloikiem2.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Tho",
+          "statScale": 4,
+          "statScalePerLevel": 2,
+          "radius": 2.34375,
+          "knockbackDistance": 4.6875,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "procs": [
+            {
+              "name": "Thiên Lôi Động",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "kd_vdk_bon_loi",
+                "name": "Ngã",
+                "isDebuff": true,
+                "duration": 1.5,
+                "control": "Knockdown",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:qkkm/yFpk6 z8y(4+2L) (L1=600%), r=$96=150wc3=2.34375m, hệ Thổ, zzy($12C=300wc3,0.5s); proc *2.0 + ngã 1.5s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "anim": "Spell Three",
+        "animSpeed": 1.5
+      },
+      "sources": {
+        "vfx": "jass:yFpk6 Wx=VDK_bonloikiem2.mdl"
+      }
+    },
+    "6": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "unmodeled": "jass:L105952 M9Ct Vô Ngã Tâm Pháp: khi nội lực >30%, triệt tiêu tối đa 17+3L% sát thương (mỗi điểm nội lực triệt tiêu 2+L sát thương)"
+      }
+    },
+    "7": {
+      "tags": [
+        "moc"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Moc",
+        "impactModel": "VDK_lacsuongkiem2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "VDK_lacsuongkiem2.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Damage",
+          "damageKind": "Internal",
+          "shape": "Single",
+          "element": "Moc",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "waves": 8,
+          "waveInterval": 1,
+          "hitBuffs": [
+            {
+              "id": "slow_vdk_trien_mong",
+              "name": "Triền Mộng Kiếm Ý",
+              "isDebuff": true,
+              "duration": 8,
+              "modifiers": [
+                {
+                  "source": "slow_vdk_trien_mong",
+                  "stat": "TocChayPct",
+                  "value": -0.3
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Thiên Mộng Triền Hồn",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraWaves": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:azt5/lhdg 8 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), hệ Mộc, -30% tốc chạy; proc +2 nhịp"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Spell Two"
+      },
+      "sources": {
+        "vfx": "jass:zOI ee=VDK_lacsuongkiem2.mdl"
+      }
+    },
+    "8": {
+      "tags": [
+        "tho"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Tho",
+        "impactModel": "VDK_chanvuthattiet.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "VDK_chanvuthattiet.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Tho",
+          "statScale": 0,
+          "radius": 2.5,
+          "knockbackDistance": 1.5625,
+          "knockbackSeconds": 0.2,
+          "knockbackDirection": "away",
+          "hitBuffs": [
+            {
+              "id": "kb_vdk_huyen_vu",
+              "name": "Huyền Vũ Kiếm Trận",
+              "isDebuff": true,
+              "duration": 1,
+              "control": "Knockback",
+              "controlRatePct": 100
+            }
+          ],
+          "sources": {
+            "wall": "jass:pc9el/zdi gồng 1.5/(1+Bu)s dựng tường kiếm 10+2L giây, đẩy lùi $64=100wc3 trong r=$A0=160wc3; unmodeled bức tường chắn vật lý"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "channelSeconds": 1.5,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Four",
+        "animSpeed": 1,
+        "animHasteFactor": 0.5,
+        "barLabel": "Huyền Vũ Kiếm Trận"
+      },
+      "sources": {
+        "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl"
+      }
+    },
+    "9": {
+      "tags": [
+        "thuy"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "impactModel": "VDK_huyenanhmtk.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "VDK_huyenanhmtk.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Damage",
+          "damageKind": "Internal",
+          "shape": "Single",
+          "element": "Thuy",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "waves": 8,
+          "waveInterval": 1,
+          "hitBuffs": [
+            {
+              "id": "debuff_vdk_lac_suong",
+              "name": "Lạc Sương Kiếm Ý",
+              "isDebuff": true,
+              "duration": 8,
+              "modifiers": [
+                {
+                  "source": "debuff_vdk_lac_suong",
+                  "stat": "TocDanhPct",
+                  "value": -0.3
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Tử Vi Ngưng Lộ",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraWaves": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:uEnu8/pr6a 8 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), hệ Thủy, -30% tốc đánh; proc +2 nhịp"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Spell Two"
+      },
+      "sources": {
+        "vfx": "jass:uEnu8 Sv7=VDK_huyenanhmtk.mdl"
+      }
+    },
+    "10": {
+      "tags": [
+        "tho"
+      ],
+      "range": 11.71875,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Tho",
+        "castModel": "VDK_batquaicaster2.mdl",
+        "impactModel": "VDK_batquai7.mdl",
+        "attach": "ground",
+        "channel": {
+          "seconds": 5,
+          "model": "VDK_batquaicaster2.mdl",
+          "attach": "origin"
+        },
+        "steps": [
+          {
+            "kind": "point",
+            "model": "VDK_batquai7.mdl",
+            "anchor": "target",
+            "at": 0,
+            "heightOffset": 0.15625,
+            "hold": 2
+          },
+          {
+            "kind": "point",
+            "anchor": "target",
+            "model": "VDK_batquai2.mdl",
+            "at": 0.5,
+            "repeat": 3,
+            "every": 0.5
+          },
+          {
+            "kind": "sweep",
+            "model": "VDK_batquai2.mdl",
+            "from": "target",
+            "angles": [
+              0,
+              45,
+              90,
+              135,
+              180,
+              225,
+              270,
+              315
+            ],
+            "at": 1.5,
+            "speed": 10,
+            "distance": 14.0625,
+            "scale": 0.35,
+            "forwardOffset": 0.625
+          },
+          {
+            "kind": "point",
+            "anchor": "target",
+            "model": "VDK_batquai4.mdl",
+            "at": 2
+          },
+          {
+            "kind": "point",
+            "model": "VDK_batquai5.mdl",
+            "anchor": "target",
+            "at": 2
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Tho",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 4.21875,
+          "waves": 1,
+          "waveInterval": 0,
+          "procs": [
+            {
+              "name": "Kiếm Phi Kinh Thiên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "root_vdk_bat_quai",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "duration": 3,
+                "control": "Root",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:ggfk uU=4 uy=5.6+2.4L r270, zz5 3s khi u3"
+          },
+          "delay": 0.5,
+          "sharedProcKey": "zn3"
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Tho",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 5.15625,
+          "waves": 1,
+          "waveInterval": 0,
+          "procs": [
+            {
+              "name": "Kiếm Phi Kinh Thiên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "root_vdk_bat_quai",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "duration": 3,
+                "control": "Root",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:ggfk uU=3 uy r330"
+          },
+          "delay": 1,
+          "sharedProcKey": "zn3"
+        },
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "element": "Tho",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "lineWidth": 5,
+          "length": 14.6875,
+          "delay": 1.53125,
+          "travelSpeed": 10,
+          "spreadEven": true,
+          "waves": 8,
+          "sources": {
+            "damage": "jass:znZ/sMc6f uh=2.8+1.2L; 8×45°, 40+45×20wc3 r160, không zz5"
+          },
+          "missileStartOffset": 0.625,
+          "sampleMissileDisc": true,
+          "spreadOffsetDeg": -45,
+          "sharedProcKey": "zn3",
+          "procs": [
+            {
+              "name": "Kiếm Phi Kinh Thiên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Tho",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 7.5,
+          "waves": 1,
+          "waveInterval": 0,
+          "procs": [
+            {
+              "name": "Kiếm Phi Kinh Thiên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "root_vdk_bat_quai",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "duration": 3,
+                "control": "Root",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:ggfk uU=1 VrK uy (không dùng uT) r480"
+          },
+          "delay": 2,
+          "sharedProcKey": "zn3"
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 11.71875,
+        "channelSeconds": 5,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Five",
+        "animSpeed": 0.2,
+        "animHasteFactor": 0.5,
+        "barLabel": "Bát Quái Kiếm Khí"
+      },
+      "sources": {
+        "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl"
+      }
+    },
+    "11": {
+      "tags": [
+        "kim"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Kim",
+        "castModel": "VDK_thaiatcaster.mdl",
+        "missileModel": "VDK_tamthanhkiem.mdl",
+        "attach": "ground",
+        "channel": {
+          "seconds": 2,
+          "model": "VDK_thaiatcaster.mdl",
+          "attach": "origin"
+        },
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "VDK_tamthanhkiem.mdl",
+            "from": "caster",
+            "angles": [
+              -15,
+              0,
+              15
+            ],
+            "anglesRelative": true,
+            "speed": 18,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "element": "Kim",
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "lineWidth": 3.75,
+          "length": 12.5,
+          "travelSpeed": 18,
+          "branchAnglesDeg": [
+            -15,
+            0,
+            15
+          ],
+          "knockbackDistance": 3.125,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "knockbackChancePct": 0,
+          "procs": [
+            {
+              "name": "Nhất Kiếm Hóa Tam Thanh",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "knockbackGuaranteed": true
+            }
+          ],
+          "sources": {
+            "damage": "jass:dLl7s/zBE/jE7u gồng 2/(1+Bu)s, 3 đạo z8y(7+3L) (L1=1000%), r=$78=120wc3 (rộng 3.75m), hệ Kim; proc *2.0 + zzy($C8=200wc3,0.5s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "channelSeconds": 2,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Four",
+        "animSpeed": 0.8,
+        "animHasteFactor": 0.5,
+        "barLabel": "Thái Ất Tam Thanh"
+      },
+      "sources": {
+        "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl"
+      }
+    },
+    "12": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TangStNoiPct",
+          "base": 0.17,
+          "perLevel": 0.03
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxt A1==12 z8m(Bw,.17+.03L)",
+        "unmodeled": "Mỗi 700 nội lực tối đa tăng 1% sát thương chiêu thức, tối đa 20+4L% (VuA)"
+      }
+    },
+    "13": {
+      "tags": [
+        "kiem",
+        "tranphai"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Tho",
+        "castModel": "VDK_vothuongkiemcast.mdl",
+        "missileModel": "VDK_vothuongthaicuckiem.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "VDK_vothuongkiemcast.mdl",
+            "anchor": "origin",
+            "hold": 10
+          },
+          {
+            "kind": "sweep",
+            "model": "VDK_vothuongthaicuckiem.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "at": 0.3,
+            "every": 0.3,
+            "repeat": 20,
+            "speed": 18,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_vdk_vo_thuong_cc",
+            "name": "Vô Thượng Thái Cực",
+            "isDebuff": false,
+            "duration": 20,
+            "modifiers": [
+              {
+                "source": "buff_vdk_vo_thuong_cc",
+                "stat": "ControlImmunePct",
+                "value": 100
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:cK07 z8m(fT,+100) suốt 20s"
+          }
+        },
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "lineWidth": 4.6875,
+          "length": 12.5,
+          "waves": 20,
+          "waveInterval": 0.3,
+          "delay": 0.3,
+          "travelSpeed": 18,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "sources": {
+            "damage": "jass:cK07/pD2q mỗi 0.3s z8y(5.6+2.4L) (L1=800%), bỏ qua né, ×1.5 quái thường"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "channelSeconds": 6,
+        "anim": "Spell Five",
+        "barLabel": "Vô Thượng Thái Cực"
+      },
+      "sources": {
+        "vfx": "jass:cK07/pD2q VDK_vothuongkiemcast.mdl + VDK_vothuongthaicuckiem.mdl"
+      }
+    },
+    "14": {
+      "tags": [
+        "mat_tich"
+      ],
+      "range": 12.5,
+      "manaCost": 100,
+      "manaCostPerLevel": 20,
+      "cooldown": 10,
+      "description": "Chủ động tấn công (Mật Tịch) - Liên tiếp phóng ra kiếm khí vô hình khiến đối phương hỗn loạn.\n- Gây 5 lần sát thương, mỗi lần (420 + 180×cấp)% công kích nội công, bỏ qua né tránh\n- Gây hỗn loạn 2 giây · Giãn cách 10 giây\n\nKiếm Ảnh Phi Sương: (7 + cấp)% phát động\n- Tốc chạy +144, tốc độ xuất chiêu +44% trong 5 giây\n\n[Mật Tịch Cao Cấp] Miễn khống chế 2 giây khi thi triển · Mỗi đòn kế tiếp tăng dồn 15% sát thương",
+      "vfx": {
+        "archetype": "GroundBurst",
+        "element": "Tho",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "vfx/VDK_lacsuongkiem.glb",
+            "anchor": "target",
+            "at": 0,
+            "hold": 1.2
+          }
+        ]
+      },
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "targetTeam": "Enemy",
+          "radius": 2.34,
+          "waves": 5,
+          "waveInterval": 0.15625,
+          "statScale": 4.2,
+          "statScalePerLevel": 1.8,
+          "ignoreDodge": true,
+          "hitBuffs": [
+            {
+              "id": "confuse_vdk_huyen_anh",
+              "name": "Hỗn Loạn",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Confuse",
+              "controlRatePct": 100
+            }
+          ],
+          "procs": [
+            {
+              "name": "Kiếm Ảnh Phi Sương",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "selfBuff": {
+                "id": "buff_vdk_kiem_anh",
+                "name": "Kiếm Ảnh Phi Sương",
+                "isDebuff": false,
+                "duration": 5,
+                "modifiers": [
+                  {
+                    "source": "buff_vdk_kiem_anh",
+                    "stat": "TocChay",
+                    "value": 144
+                  },
+                  {
+                    "source": "buff_vdk_kiem_anh",
+                    "stat": "TocDoXuatChieuPct",
+                    "value": 0.44
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "all": "jass:oogu/zoE/zoc + oJ0mi B2==7 (mana 80+20L, cd 10s, range 800wc3, r=150wc3, 5 waves/5 ticks, z8y(4.2+1.8L), ignoreDodge, confuse 2s, proc self +144 speed/+44% Bu 5s)"
+          },
+          "caoCap": {
+            "selfControlImmuneSeconds": 2,
+            "waveEscalationPct": 0.15
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:Hufk/oogu + oJ0mi B2==7"
+      }
+    }
+  }
+}

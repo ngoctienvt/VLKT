@@ -43,6 +43,13 @@ public partial class QuestTracker : PanelContainer
                 sb.Append($"\n  {ObjectiveText(o, content)}: {have}/{o.RequiredCount}");
             }
         }
+        var extra = RepeatableQuestTracker.Lines(s.Progression.Repeatable, id =>
+            content.Sandbox?.Units.GetValueOrDefault(id)?.Name ?? id);
+        foreach (var (title, detail) in extra)
+        {
+            if (shown++ >= 3) break;
+            sb.Append(shown > 1 ? "\n" : "").Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{title}[/color][/b]\n  {detail}");
+        }
         string text = shown == 0 ? "[color=#9fb5b0]Chưa nhận nhiệm vụ nào.\nNói chuyện với NPC có dấu ! để nhận.[/color]" : sb.ToString();
         if (text != _last) { _last = text; _text.Text = text; }
     }

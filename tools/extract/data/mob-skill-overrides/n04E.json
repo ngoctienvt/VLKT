@@ -1,0 +1,16 @@
+{
+  "unitId": "n04E",
+  "name": "Ngự Độc Âm Cơ",
+  "abilities": {
+    "point": {
+      "fn": "zid",
+      "feCoef": 16,
+      "feSource": "jass:z0C n04E: fw*OV*nI0o8*16 → zid(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "ziB",
+      "feCoef": 20,
+      "feSource": "jass:z0X n04E: fw*OV*nI0o8*20 -> ziB"
+    }
+  }
+}

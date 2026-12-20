@@ -1,0 +1,730 @@
+{
+  "sectId": "vo_dang",
+  "prefix": "VDB",
+  "branchId": "tuc_gia",
+  "branchIds": [
+    "tuc_gia"
+  ],
+  "idPrefix": "vo_dang_tg",
+  "potentialRules": [
+    {
+      "potential": "ThanPhap",
+      "stat": "NeTranh",
+      "perPoint": 2,
+      "step": 1
+    }
+  ],
+  "potentialRulesSource": "jass:z8Z nhánh B2[lk]==8 → ED +3*F6 (chênh +2 Né tránh / điểm Thân pháp)",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "NeTranh",
+          "base": 160,
+          "perLevel": 40
+        },
+        {
+          "stat": "ChinhXac",
+          "base": 160,
+          "perLevel": 40
+        },
+        {
+          "stat": "TocDanh",
+          "base": 12,
+          "perLevel": 4
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxh A1==1 z8m(ED,160+40L), z8m(E6,160+40L), z8X(12+4L)"
+      }
+    },
+    "2": {
+      "tags": [
+        "but"
+      ],
+      "range": 3.125,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Tho",
+        "castModel": "VDB_thattinhquyet5.mdl",
+        "impactModel": "VDB_thattinhtarget.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "hit",
+            "model": "VDB_thattinhtarget.mdl",
+            "at": 0.1875,
+            "every": 0.1875,
+            "repeat": 3
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Damage",
+          "damageKind": "Physical",
+          "shape": "Single",
+          "statScale": 1.75,
+          "statScalePerLevel": 0.75,
+          "waves": 3,
+          "waveInterval": 0.1875,
+          "procs": [
+            {
+              "name": "Thất Long Trấn Hải",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5,
+              "targetBuff": {
+                "id": "root_vdb_that_tinh",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "duration": 3,
+                "control": "Root",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:zBx/zfeb 3 lần z8U(1.75+0.75L) (L1=250%); proc *1.5 + zz5(100%,3s)",
+            "timing": "jass:zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s"
+          },
+          "delay": 0.1875
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Attack 1"
+      },
+      "sources": {
+        "vfx": "jass:zBx/zfeb VDB_thattinhquyet5.mdl + VDB_thattinhtarget.mdl"
+      }
+    },
+    "3": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "unmodeled": "jass:zxh A1==3 Võ Đang Bút Pháp: mỗi (50-2L) Thân pháp tăng 1% sát thương kỹ năng (zVD)"
+      }
+    },
+    "4": {
+      "tags": [
+        "but"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Tho",
+        "castModel": "VDB_thieuduongcaster21.mdl",
+        "missileModel": "VDB_thieuduongwave.mdl",
+        "impactModel": "VDB_labua.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "VDB_thieuduongwave.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 18,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "lineWidth": 3.125,
+          "length": 12.5,
+          "travelSpeed": 18,
+          "procs": [
+            {
+              "name": "Càn Tụ Tam Dương",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraWaves": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "channelSeconds": 0.7,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell One",
+        "animSpeed": 1,
+        "animHasteFactor": 0.5,
+        "barLabel": "Thiếu Dương Quyết"
+      },
+      "sources": {
+        "vfx": "jass:tP75c/zBT VDB_thieuduongcaster21.mdl + VDB_thieuduongwave.mdl + VDB_labua.mdl"
+      }
+    },
+    "5": {
+      "tags": [
+        "heal"
+      ],
+      "range": 7.8125,
+      "vfx": {
+        "archetype": "HealPulse",
+        "element": "Tho",
+        "impactModel": "VDB_buff.mdl",
+        "attach": "chest",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "VDB_buff.mdl",
+            "anchor": "chest",
+            "hold": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Heal",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 6.25,
+          "healPctMaxHp": 0.15,
+          "sources": {
+            "heal": "jass:hpjb giải độc 25+5L%; proc Khí Thông Lục Mạch hồi 15% máu & giải trạng thái xấu"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:hpjb SMv=VDB_buff.mdl"
+      }
+    },
+    "6": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "unmodeled": "jass:zxh A1==6 Rc78 Thái Ất Tiêu Diêu Công: khi đánh thường có 10+2L% liên kích z8U(1.75+0.75L)"
+      }
+    },
+    "7": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TocChay",
+          "base": 60,
+          "perLevel": 10
+        },
+        {
+          "stat": "ThanPhap",
+          "base": 15,
+          "perLevel": 5
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxh A1==7 z8K(60+10L), z8Z(15+5L), z8m(Dtc,1*L) (trần né chưa có StatKey)"
+      }
+    },
+    "8": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "cooldown": 50,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Tho",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_vdb_tan_anh",
+            "name": "Tàn Ảnh Quyết (Vô Địch)",
+            "isDebuff": false,
+            "duration": 6,
+            "modifiers": [
+              {
+                "source": "buff_vdb_tan_anh",
+                "stat": "ChinhXacPct",
+                "value": 10
+              },
+              {
+                "source": "buff_vdb_tan_anh",
+                "stat": "BaoKich",
+                "value": 999
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "TangStNgoaiPct",
+              "base": 0.5,
+              "perLevel": 0.08
+            }
+          ],
+          "buffDurationBase": 6,
+          "sources": {
+            "buff": "jass:zBH/zB2 trạng thái Vô Địch 6s +1000% chính xác, +999 bạo kích, +50+8L% sát thương ngoại; unmodeled ẩn thân 45s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Two",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:zBH không có model riêng"
+      }
+    },
+    "9": {
+      "tags": [
+        "but"
+      ],
+      "range": 7.8125,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Tho",
+        "impactModel": "VDB_thieuameffect2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "wave",
+            "effectIndex": 0,
+            "model": "VDB_thieuameffect2.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "radius": 2.34375,
+          "hitBuffs": [
+            {
+              "id": "root_vdb_thieu_am",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Root",
+              "controlRatePct": 100
+            }
+          ],
+          "procs": [
+            {
+              "name": "Minh Âm Phá Nguyên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:aixo 7+3L; zBh → qZtc 10 × flaj, 150 wc3, VrA(1,3), zz5 2s"
+          },
+          "delay": 0.3125,
+          "waveAdvance": 2.34375,
+          "armorCompensationCap": 3
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 7.8125,
+        "anim": "Spell Three"
+      },
+      "sources": {
+        "vfx": "jass:qZtc DAz=VDB_thieuameffect2.mdl"
+      }
+    },
+    "10": {
+      "tags": [
+        "but"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "DashTrail",
+        "element": "Tho",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "Dash",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "dashDistance": 9.375,
+          "dashSeconds": 0.2,
+          "dashDamages": true,
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 3.125,
+          "hits": 3,
+          "procs": [
+            {
+              "name": "Càn Khôn Nhất Trịch",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "buff_vdb_can_khon",
+                "name": "Càn Khôn Nhất Trịch",
+                "isDebuff": false,
+                "duration": 3,
+                "modifiers": [
+                  {
+                    "source": "buff_vdb_can_khon",
+                    "stat": "MienDichPct",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:bmlk9/qcz2b lướt $258=600wc3, 3 đòn z8U(5.6+2.4L) (L1=800%); proc znQ miễn sát thương 3s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "anim": "Spell Four",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:không có model riêng"
+      }
+    },
+    "11": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Tho",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 7.8125,
+          "buff": {
+            "id": "buff_vdb_bac_dau",
+            "name": "Bắc Đẩu Thất Tinh Trận",
+            "isDebuff": false,
+            "duration": 180,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "TocDoXuatChieuPct",
+              "base": 0.08,
+              "perLevel": 0.02
+            },
+            {
+              "stat": "TangStNgoaiPct",
+              "base": 0.16,
+              "perLevel": 0.02
+            },
+            {
+              "stat": "TangStNoiPct",
+              "base": 0.16,
+              "perLevel": 0.02
+            },
+            {
+              "stat": "TiLePhatDongPhuPct",
+              "base": 0.04,
+              "perLevel": 0.01
+            }
+          ],
+          "buffDurationBase": 180,
+          "sources": {
+            "buff": "jass:zxh A1==11 180s +8+2L% tốc xuất chiêu, +16+2L% ST nội ngoại, +4+1L% tỉ lệ phụ hiệu"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:không có model riêng"
+      }
+    },
+    "12": {
+      "tags": [
+        "but"
+      ],
+      "range": 4.6875,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Tho",
+        "castModel": "VDB_thuongthanhbut.mdl",
+        "impactModel": "VDB_ThuongThanhVoCuc2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "VDB_ThuongThanhVoCuc2.mdl",
+            "anchor": "target",
+            "at": 0,
+            "every": 0.15,
+            "repeat": 4
+          },
+          {
+            "kind": "point",
+            "model": "VDB_ThuongThanhVoCuc3.mdl",
+            "anchor": "target",
+            "at": 0.7
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 2.5,
+          "waves": 4,
+          "waveInterval": 0.15,
+          "procs": [
+            {
+              "name": "Chính Khí Bát Phương",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "root_vdb_thuong_thanh",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "duration": 5,
+                "control": "Root",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:dGhau/wCvh thức 1: 4 đợt z8U(5.6+2.4L) (L1=800%) r=$A0=160wc3=2.5m"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "radius": 3.125,
+          "delay": 0.7,
+          "sources": {
+            "damage": "jass:dGhau/wCvh thức 2: z8U(7+3L) (L1=1000%) r=$C8=200wc3=3.125m"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 4.6875,
+        "anim": "Spell Five",
+        "animSpeed": 1.5
+      },
+      "sources": {
+        "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl"
+      }
+    },
+    "13": {
+      "tags": [
+        "tho",
+        "tranphai"
+      ],
+      "range": 4.6875,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Tho",
+        "castModel": "VDB_thaicucdragon.mdl",
+        "impactModel": "VDB_thaicucthancong.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "VDB_thaicucdragon.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "point",
+            "model": "VDB_batquaieffect1.mdl",
+            "anchor": "caster",
+            "at": 0.4
+          },
+          {
+            "kind": "point",
+            "model": "VDB_thaicucthancong.mdl",
+            "anchor": "caster",
+            "at": 1
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_vdb_diem_mac_thanh_long",
+            "name": "Điểm Mặc Thành Long",
+            "isDebuff": false,
+            "duration": 20,
+            "modifiers": [
+              {
+                "source": "buff_vdb_diem_mac_thanh_long",
+                "stat": "NeTranhPct",
+                "value": 1
+              },
+              {
+                "source": "buff_vdb_diem_mac_thanh_long",
+                "stat": "BoQuaNeTranhPct",
+                "value": 100
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:zo1 18..20s +100% né tránh, +30% trần né (Dtc), +100% bỏ qua né"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "element": "Tho",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 4.6875,
+          "waves": 2,
+          "waveInterval": 0.15,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "sources": {
+            "damage": "jass:kXsz/aXxdh thức 1 (Lưỡng Nghi): 2 đợt z8U(2.1+0.9L) (L1=300%) r=$12C=300wc3, hệ Thổ"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "element": "Tho",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "radius": 4.6875,
+          "waves": 4,
+          "waveInterval": 0.15,
+          "delay": 0.4,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "sources": {
+            "damage": "jass:kXsz/aXxdh thức 2 (Tứ Tượng): 4 đợt z8U(3.5+1.5L) (L1=500%) r=$12C=300wc3, hệ Thổ"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "element": "Tho",
+          "statScale": 4.9,
+          "statScalePerLevel": 2.1,
+          "radius": 4.6875,
+          "waves": 8,
+          "waveInterval": 0.15,
+          "delay": 1.1,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "sources": {
+            "damage": "jass:kXsz/aXxdh thức 3 (Bát Quái): 8 đợt z8U(4.9+2.1L) (L1=700%) r=$12C=300wc3, hệ Thổ"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Five"
+      },
+      "sources": {
+        "vfx": "jass:kXsz/aXxdh VDB_thaicucdragon.mdl + VDB_batquaieffect1.mdl + VDB_thaicucthancong.mdl"
+      }
+    },
+    "14": {
+      "passive": true,
+      "tags": [
+        "passive",
+        "mat_tich"
+      ],
+      "range": 0,
+      "manaCost": 0,
+      "manaCostPerLevel": 0,
+      "cooldown": 0,
+      "description": "Hỗ trợ tấn công bị động (Mật Tịch) - Bút pháp uy lực cực mạnh, liên tiếp chí mạng.\n- Trạng thái Quân Tử Công (kích hoạt định kỳ 9/10 giây):\n  · Bạo kích tăng (80 + 20×cấp)\n  · Giới hạn bạo kích tối đa tăng (2 + cấp)%\n  · Bỏ qua né tránh tăng (4 + cấp)%\n  · Sát thương bạo kích tăng (4 + cấp)%\n  · Cộng thêm Thân pháp / (18 − cấp) vào Bạo kích\n\n[Mật Tịch Cao Cấp] Ngoại công tăng thêm (10 + 5×tầng)% Thân pháp",
+      "passiveMods": [
+        {
+          "stat": "BaoKich",
+          "base": 80,
+          "perLevel": 20
+        },
+        {
+          "stat": "CritCapBonus",
+          "base": 2,
+          "perLevel": 1
+        },
+        {
+          "stat": "BoQuaNeTranhPct",
+          "base": 4,
+          "perLevel": 1
+        },
+        {
+          "stat": "StBaoKichPct",
+          "base": 0.04,
+          "perLevel": 0.01
+        }
+      ],
+      "sources": {
+        "handler": "jass:Cowj/zmT/zmh + oJ0mi B2==8 (ES 80+20L, DPZ 2+L, wg 4+L%, E7 4+L%)",
+        "unmodeled": "Chu kỳ tắt 1s mỗi 10s của Quân Tử Công (zmT $120/$140)"
+      },
+      "passiveThanPhapCritDiv18MinusL": true,
+      "passiveCaoCapThanPhapToNgoaiCong": true
+    }
+  }
+}

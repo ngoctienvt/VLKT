@@ -1,0 +1,11 @@
+{
+  "functionName": "zBx",
+  "template": "sect",
+  "sectSkill": "vo_dang_tg_02",
+  "jass": "zBx: Thất Tinh Quyết, zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s",
+  "sources": {
+    "reuse": "jass:zBx VDB ô 2",
+    "timing": "jass:zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s",
+    "damage": "jass:zBx FE thay sát thương theo cấp"
+  }
+}

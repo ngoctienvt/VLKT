@@ -1,0 +1,16 @@
+{
+  "unitId": "n0F2",
+  "name": "Quang Minh Tả Sứ",
+  "abilities": {
+    "attack": {
+      "fn": "zdM",
+      "feCoef": 8,
+      "feSource": "jass:tUknf n0F2: FE = BaseDamage*OV(=1)*nI0o8*8 → zdM(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zFv",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0F2: FE = BaseDamage*OV*nI0o8*20 → zFv(lA,FE)"
+    }
+  }
+}

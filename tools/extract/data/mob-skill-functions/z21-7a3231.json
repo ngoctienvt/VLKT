@@ -1,0 +1,53 @@
+{
+  "functionName": "z21",
+  "template": "area",
+  "jass": "z21 → ugofv: 6 nhịp cách 0.5s, bán kính 350wc3, Làm chậm 100% 2.5s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 5.46875,
+    "damageKind": "Physical",
+    "waves": 6,
+    "waveInterval": 0.5,
+    "delay": 0.5,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_z21",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2.5,
+        "modifiers": [
+          {
+            "source": "slow_boss_z21",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z21",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "followCaster": true
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "DGT_effect17.mdl",
+      "anchor": "caster",
+      "repeat": 6,
+      "at": 0.5,
+      "every": 0.5
+    }
+  ],
+  "sources": {
+    "timer": "jass:z21 V5a .5 → ugofv",
+    "area": "jass:ugofv call GroupEnumUnitsInRange(mi,c7,cZ,$15E,mg)",
+    "damage": "jass:ugofv call VrK(DAM[lr],lu,fW,DAI[lr],z8c(DAM[lr]))",
+    "control": "jass:ugofv call zzT(DAM[lr],lu,$64,2.5)",
+    "vfx": "jass:z21/ugofv DGT_effect17.mdl"
+  }
+}

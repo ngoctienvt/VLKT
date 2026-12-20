@@ -1,0 +1,44 @@
+{
+  "functionName": "z2U",
+  "jass": "z2U: EFF_AncientExplode.mdl, 400wc3, FE Physical, Phong bế 4s, jass:z23 → qz3b: 3 × FE, mỗi 1s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Physical",
+    "hitBuffs": [
+      {
+        "id": "seal_boss_z2U",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "duration": 4
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "waves": 3,
+        "delay": 1,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "EFF_AncientExplode.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:z2U 400wc3",
+    "damage": "jass:z2U call VrK(lA,lu,fW,FE,z8c(lA))",
+    "control": "call zzj(lA,lu,$64,4)",
+    "vfx": "jass:z2U AddSpecialEffect EFF_AncientExplode.mdl",
+    "onHit": "jass:z23 → qz3b: 3 × FE, mỗi 1s"
+  }
+}

@@ -75,7 +75,7 @@ public class PathingAndAnimTests
     [Fact]
     public void PathingMap_RealBakedMap_BienKinhSpawnWalkable()
     {
-        string rawDir = TestPaths.Raw;
+        string rawDir = TestPaths.RawDir;
         if (!File.Exists(Path.Combine(rawDir, "pathing-baked.bin"))) return;
 
         var map = PathingMap.LoadFromRaw(rawDir);
@@ -92,7 +92,7 @@ public class PathingAndAnimTests
     [Fact]
     public void PathingMap_RealBakedMap_HasMapPathingBlockers_AndPathsKeepBodyOffWalls()
     {
-        string rawDir = TestPaths.Raw;
+        string rawDir = TestPaths.RawDir;
         if (!File.Exists(Path.Combine(rawDir, "pathing-baked.bin"))) return;
         var map = PathingMap.LoadFromRaw(rawDir)!;
 

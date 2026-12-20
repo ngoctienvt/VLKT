@@ -1,0 +1,25 @@
+{
+  "functionName": "zHa",
+  "template": "area",
+  "jass": "zHa → fT7mr",
+  "effect": {
+    "kind": "Damage",
+    "damageKind": "Internal",
+    "shape": "Single",
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "waves": 4,
+    "stopWhenTargetDies": true
+  },
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "TYLN_effect14.mdl",
+      "anchor": "target"
+    }
+  ],
+  "sources": {
+    "damage": "jass:fT7mr VrK WV VCd z8c at live VCc position, VCm TYLN_effect14",
+    "timing": "jass:zHa VCE=4 every .2; stop when VCF or VCc dead"
+  }
+}

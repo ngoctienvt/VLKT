@@ -1,0 +1,21 @@
+{
+  "unitId": "n0DU",
+  "name": "Yêu Đế",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 10,
+      "feSource": "jass:tUknf n0DU: FE = BaseDamage*OV(=1)*nI0o8*10 → zHW(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "z2A",
+      "feCoef": 32,
+      "feSource": "jass:z0X n0DU: FE = BaseDamage*OV*nI0o8*32 → z2A(lA,FE,)"
+    },
+    "point": {
+      "fn": "zHp",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0DU: FE = BaseDamage*OV*nI0o8*20 → zHp(lA,FE,c7,cZ)"
+    }
+  }
+}

@@ -213,7 +213,7 @@ public sealed class ConLonSkillRulesTests
     [Fact]
     public void BaoLoiReleaseSendsActualEightAndTwelveLaneAngles()
     {
-        var skill = ContentDatabase.LoadFromDirectory(TestPaths.Content).Skills["con_lon_10"];
+        var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["con_lon_10"];
         var counts = new HashSet<int>();
         for (int seed = 1; seed <= 100 && counts.Count < 2; seed++)
         {
@@ -237,7 +237,7 @@ public sealed class ConLonSkillRulesTests
     [Fact]
     public void BaoLoiFiresEvenSpreadMissilesFromTargetPoint()
     {
-        var src = ContentDatabase.LoadFromDirectory(TestPaths.Content).Skills["con_lon_10"].Effects[0];
+        var src = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["con_lon_10"].Effects[0];
         var eff = new SkillEffectDef
         {
             Kind = src.Kind, DamageKind = src.DamageKind, Shape = src.Shape, StatScale = src.StatScale, LineWidth = src.LineWidth,

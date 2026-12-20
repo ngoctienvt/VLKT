@@ -1,0 +1,16 @@
+{
+  "unitId": "n0FE",
+  "name": "Xi Vưu",
+  "abilities": {
+    "attack": {
+      "fn": "zdM",
+      "feCoef": 8,
+      "feSource": "jass:tUknf n0FE: FE = BaseDamage*OV(=1)*nI0o8*8 → zdM(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "z2X",
+      "feCoef": 150,
+      "feSource": "jass:z0K n0FE: FE = BaseDamage*OV*nI0o8*150 → z2X(lA,FE,cS)"
+    }
+  }
+}

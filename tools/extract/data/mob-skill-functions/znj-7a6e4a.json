@@ -1,0 +1,69 @@
+{
+  "functionName": "znJ",
+  "template": "sect",
+  "sectSkill": "vo_dang_11",
+  "skipChannel": true,
+  "jass": "znJ -> zBE → jE7u: 70wc3 origin, 20wc3/flaj, 900wc3, r120wc3, mỗi mục tiêu một lần, zzy 200wc3 .5s",
+  "effect": {
+    "length": 15.15625,
+    "travelSpeed": 20,
+    "lineWidth": 3.75,
+    "shape": "Line",
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "missileStartOffset": 1.09375,
+    "branchAnglesDeg": [
+      0
+    ],
+    "procs": [],
+    "knockbackChancePct": 100,
+    "absoluteBranchAngles": false,
+    "lateralOffsets": [
+      0,
+      -1.5625,
+      1.5625,
+      -3.125,
+      3.125,
+      -4.6875,
+      4.6875,
+      -6.25,
+      6.25,
+      -7.8125,
+      7.8125
+    ]
+  },
+  "targeting": "point",
+  "range": 14.0625,
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "VDK_tamthanhkiem.mdl",
+      "from": "caster",
+      "anglesRelative": true,
+      "speed": 20,
+      "distance": 14.0625,
+      "angles": [
+        0
+      ],
+      "offsets": [
+        0,
+        1.5625,
+        -1.5625,
+        3.125,
+        -3.125,
+        4.6875,
+        -4.6875,
+        6.25,
+        -6.25,
+        7.8125,
+        -7.8125
+      ]
+    },
+    {
+      "kind": "hit",
+      "model": "VDK_thaithanhkiemtarget.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ]
+}

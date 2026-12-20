@@ -1,0 +1,71 @@
+{
+  "functionName": "zLx",
+  "template": "area",
+  "jass": "zLx → wUyp: 8 vụ nổ mỗi 0.3s, tiến 150wc3, bán kính 250wc3, choáng 2s",
+  "advanceModel": "EFF_explosion.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 8,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "radius": 3.90625,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zLx",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 8,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 30,
+      "waveAdvance": 2.34375,
+      "radius": 3.90625,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zLx",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 8,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -30,
+      "waveAdvance": 2.34375,
+      "radius": 3.90625,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zLx",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "area": "jass:wUyp GroupEnumUnitsInRange 250wc3, bước trước khi nổ",
+    "damage": "jass:wUyp VrK fW FE, zzQ 100% 2s",
+    "angles": "jass:z0K cS + [0,30,-30]",
+    "vfx": "jass:wUyp AddSpecialEffect EFF_explosion.mdl"
+  }
+}

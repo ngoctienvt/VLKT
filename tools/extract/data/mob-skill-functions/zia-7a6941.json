@@ -1,0 +1,66 @@
+{
+  "functionName": "ziA",
+  "template": "area",
+  "jass": "ziA -> ziC -> yble -> ziK",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "branchAnglesDeg": [
+      8,
+      24,
+      40,
+      56,
+      -8,
+      -24,
+      -40,
+      -56
+    ],
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "travelSpeed": 6,
+    "length": 31.125,
+    "lineWidth": 2.8125,
+    "burstRadius": 3.125,
+    "burstOnContactOnly": true,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_ziA",
+        "name": "Choáng",
+        "control": "Stun",
+        "isDebuff": true,
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "catapultmissile.mdl",
+      "from": "caster",
+      "angles": [
+        8,
+        24,
+        40,
+        56,
+        -8,
+        -24,
+        -40,
+        -56
+      ],
+      "anglesRelative": true,
+      "heightOffset": 1.5625,
+      "speed": 6,
+      "distance": 31.125
+    },
+    {
+      "kind": "hit",
+      "model": "catapultmissile.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "damage": "jass:ziK VrK fW FE r200 at missile, zzQ 100/2, ZP origin",
+    "geometry": "ziA +/-8,24,40,56; ziC ZP Z+100; yble r90, R2I(2000/12) steps x12, contact only"
+  }
+}

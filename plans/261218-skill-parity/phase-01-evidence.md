@@ -1,0 +1,8 @@
+# 01 — Chốt nguồn và phạm vi
+
+- [ ] Đối chiếu `VLKT v2.396_decoded.j` với `data/raw/war3map.readable.j` theo tên phân biệt hoa thường. Đã tìm thấy 258/258 hàm boss ở cả hai: 150 trùng sau bỏ CR, 108 khác văn bản. Phân loại khác biệt hằng số, chuỗi, nhánh, timer và hàm con; truy ngược caller, ExecuteFunc, global và hashtable trong `data/raw/sandbox-dump`. Khi mâu thuẫn, kiểm tra script map gốc và trace thực thi; không ưu tiên chỉ vì tên decoded.
+- [ ] Dùng `tools/extract/src/archive.mjs` đọc trực tiếp từng MPQ `VLKT v2.396_decoded.w3x` và `VLKT v2.396.w3x`. Hai listfile đều trả 0 tên; `war3map.j` đọc được ở bản gốc, chưa đọc được ở bản decoded theo đường dẫn này. Không coi đó là bằng chứng thiếu asset. W3A/W3U/W3I/W3E đã khớp byte ở lần đối chiếu đầu. Lập danh sách đường dẫn từ object data, JASS và phụ thuộc model; ghi hash từng file, nguồn MPQ/data pack/CASC, file không đọc được. Không dùng fallback để kết luận hai bản giống nhau.
+- [ ] So hai chiều rawcode, mô tả từng cấp, bảng học chiêu và handler với hero-baseline; tìm chiêu ẩn, dùng chung, đánh thường, biến thể và ô thiếu/thừa. Ghi từng dòng mô tả → hàm, dòng theo phiên bản, công thức, đơn vị, override, test và trạng thái.
+- [ ] Đối chiếu `boss-skill-assignments.json` trong dump và `data/raw` với z0X/z0K/z0C/tUknf. Giải thích 74 dòng vượt số ô, giữ điều kiện, tham số và thứ tự gọi; không lấy dòng đầu mặc định. Rà 196 unit không có assignment qua trigger, AI, đổi dạng và đòn thường; phân biệt không có chiêu với chưa tìm thấy.
+
+Đầu ra: danh mục hai chiều, chênh lệch và danh sách bị chặn có bằng chứng. Chỉ triển khai các dòng đủ căn cứ; cập nhật mẫu số nếu phát hiện thêm.

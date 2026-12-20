@@ -1,0 +1,21 @@
+{
+  "unitId": "n074",
+  "name": "Thượng Cổ Hung Thú Đào Ngột",
+  "abilities": {
+    "point": {
+      "fn": "zoV",
+      "feCoef": 16,
+      "feSource": "jass:z0C n074: fw*OV*nI0o8*16 → zoV(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64)"
+    },
+    "line": {
+      "fn": "zLT",
+      "feCoef": 16,
+      "feSource": "jass:z0K n074: FE = BaseDamage*OV*nI0o8*16 → zLT(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zLQ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n074: FE = BaseDamage*OV*nI0o8*16 → zLQ(lA,FE)"
+    }
+  }
+}

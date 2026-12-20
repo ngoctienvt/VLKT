@@ -1,3 +1,5 @@
+import {craftGear} from './craft-gear.mjs';
+import {craftPools} from './craft-pools.mjs';
 import {buildTierGear,bindJewelUpgrades} from './shop-tier-gear.mjs';
 import {bindKimXa} from './shop-kim-xa.mjs';
 import {buildRings} from './shop-rings.mjs';
@@ -306,6 +308,16 @@ function build(){
   }
   assert.equal(assassinWeapons.length,18);
   const strings=fs.readFileSync('data/_spike/map/Units/CampaignAbilityStrings.txt','utf8');
+  // Keep potion tiers in the same order as the activated tooltips used by z_w.
+  const brew=source.match(/function z_w takes [\s\S]*?endfunction/)[0];
+  assert(brew.includes('call Vpm(lk,lv,20)'));
+  assert.match(brew,/if XC==10 then\s+set lu=6\s+set Scj=9\s+set Sce=10\s+else\s+set lu=4\s+set Scj=XC\s+set Sce=XC\+1/);
+  for(const [code,hp] of [['U9P8',true],['C9yK',false]]){
+    assert(brew.includes(`BlzGetAbilityActivatedTooltip('${code}'`));
+    const ids=strings.split(`[${code}]`)[1].split('\n[')[0].match(/^Untip=([\d,]+)/m)[1].split(',').map(Number);
+    assert.equal(ids.length,10);
+    assert.deepEqual(potions.filter(p=>p.hp===hp).map(p=>p.id),ids.map(id=>byMap.get(id).runtimeId));
+  }
   bindJewelUpgrades(strings,npc.shopSlots,byMap);
   // zXk and zKw use the final field of the activated command, not the shop label.
   const commands=strings.split('[QUHf]')[1].split(/\r?\n\[/)[0].match(/^Unubertip=(.+)$/m)[1].split(',');
@@ -399,9 +411,29 @@ function build(){
   }
   assert.equal(Object.values(legacyGear).flat().length,29);
   pendingEquipmentOutputs.push(...Object.values(npc.shopSlots).filter(s=>s.pendingEquipmentOutput).map(s=>s.id));
-  const packageText=JSON.stringify({version:6,legacyGear,tierGear,assassinWeapons,thaiHu,rings,potions,stealItems,additions,units:Object.fromEntries(units),npc,links,quests,
+  const crafting=craftPools(source);
+  const craftedGear=craftGear(source,abilities,names);
+  const materialNames={};
+  for(const key of ['Eitn','KW7k','Hz6S','D2NK']){
+    const labels=strings.split(`[${key}]`)[1].split('\n[')[0].match(/^Untip=(.+)$/m)[1].split(',');
+    assert.equal(labels.length,10);
+    labels.forEach((label,i)=>{materialNames[`${key}:${i+1}`]=label.trim();});
+  }
+  const recovery=[];
+  for(const body of source.split('endfunction')){
+    const hp=body.match(/call z8m\(lA,DMi,(\.\d+)\)/);
+    if(!hp)continue;
+    const branch=Number(body.match(/set B2\[lk\]=(\d+)/)[1]);
+    const mp=Number(body.match(/call z8m\(lA,DMg,(\.\d+)\)/)[1]);
+    assert(branch>=1 && branch<=19 && !recovery[branch-1]);
+    assert.equal(Number(hp[1])+mp,1);
+    recovery[branch-1]={hp:Number(hp[1]),mp};
+  }
+  assert.equal(recovery.filter(Boolean).length,19);
+  const packageText=JSON.stringify({version:8,recovery,materialNames,craftedGear,gearPools:crafting.pools,legacyGear,tierGear,assassinWeapons,thaiHu,rings,potions,stealItems,additions,units:Object.fromEntries(units),npc,links,quests,
     grants:rewards.grants.map(({source,...grant})=>grant),worldItems:rewards.worldItemCreationSource.sites.map(({source,...site})=>site)})+'\n';
-  const manifest={sha256:sha(packageText),staticExecuteSites:dispatch.callCount,runtimeExecutions:summary.executeFuncTotal,
+
+  const manifest={recoveryBranches:recovery.length,equipmentPools:crafting.pools.length,craftableCodes:crafting.outputs,sha256:sha(packageText),staticExecuteSites:dispatch.callCount,runtimeExecutions:summary.executeFuncTotal,
     triggersCreated:summary.triggersRegistered,triggersWithEventsOrHandlers:triggers.length,
     units:units.size,slots:Object.keys(npc.shopSlots).length,recipes:recipes.size,quests:quests.length,
     thaiHu:thaiHu.length,rings:rings.length,potions:potions.length,tierGear:tierGear.length,newDefinitions:additions.length,linkedItems:links.filter(x=>x.runtimeId).length,unresolvedRequirements:unresolved.length,
@@ -411,7 +443,7 @@ function build(){
     fs.writeFileSync(target+'.tmp',packageText);
     fs.renameSync(target+'.tmp',target);
   }
-  fs.writeFileSync(report+'.json',JSON.stringify({manifest,unresolved,pendingEquipmentOutputs},null,2));
+  fs.writeFileSync(report+'.json',JSON.stringify({manifest,unresolved,pendingEquipmentOutputs,crafting},null,2));
   console.log(manifest);
   fs.appendFileSync(report+'.log',`${new Date().toISOString()} ${JSON.stringify(manifest)}\n`);
 }

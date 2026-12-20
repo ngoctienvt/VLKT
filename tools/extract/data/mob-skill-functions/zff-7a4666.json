@@ -1,0 +1,54 @@
+{
+  "functionName": "zFf",
+  "template": "area",
+  "jass": "zFf → iM80c: moving 30wc3/tick from caster +100, 900wc3, radius 200wc3, each target once",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Internal",
+    "shape": "Line",
+    "missileStartOffset": 1.5625,
+    "length": 15.625,
+    "lineWidth": 6.25,
+    "travelSpeed": 15,
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zFf",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 0.5
+      }
+    ],
+    "procs": [
+      {
+        "name": "Tụ Lãm Càn Khôn",
+        "chanceBase": 7,
+        "chancePerLevel": 1,
+        "chanceCap": 80,
+        "damageMultiplier": 1.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "TLTT_casanew.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "heightOffset": 1.5625,
+      "speed": 15,
+      "distance": 14.0625,
+      "scale": 1.3
+    }
+  ],
+  "sources": {
+    "damage": "jass:iM80c VrK WV FE, zzy(200,.5), mỗi mục tiêu một lần; proc *1.5 khi trong 300wc3",
+    "geometry": "jass:zFf offset 100wc3, iM80c +30wc3/tick, 900wc3, radius 200wc3, tick .03125"
+  }
+}

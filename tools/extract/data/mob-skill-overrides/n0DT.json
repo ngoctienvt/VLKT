@@ -1,0 +1,21 @@
+{
+  "unitId": "n0DT",
+  "name": "Quỷ Tâm",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DT: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zHp",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0DT: FE = BaseDamage*OV*nI0o8*20 → zHp(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zlJ",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0DT: FE = BaseDamage*OV*nI0o8*20 → zlJ(lA,FE,cS)"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "unitId": "n075",
+  "name": "Gia Luật Hạo Thiên",
+  "abilities": {
+    "attack": {
+      "fn": "znm",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n075: fw*OV*nI0o8*5 → znm(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zHw",
+      "feCoef": 16,
+      "feSource": "jass:z0X n075: fw*OV*nI0o8*16 -> zHw"
+    },
+    "line": {
+      "fn": "zHG",
+      "feCoef": 16,
+      "feSource": "jass:z0K n075: fw*OV*nI0o8*16 -> zHG"
+    }
+  }
+}

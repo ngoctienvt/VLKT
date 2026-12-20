@@ -1,0 +1,41 @@
+{
+  "functionName": "zHc",
+  "template": "area",
+  "jass": "zHc → mSni: 6 nhịp cách 1s, bán kính 350wc3, Choáng 100% 0.5s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 5.46875,
+    "damageKind": "Physical",
+    "waves": 6,
+    "waveInterval": 1,
+    "delay": 1,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zHc",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 0.5
+      }
+    ],
+    "followCaster": true
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "WarStompCaster.mdl",
+      "anchor": "caster",
+      "repeat": 6,
+      "at": 1,
+      "every": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHc V5a 1. → mSni",
+    "area": "jass:mSni call GroupEnumUnitsInRange(mi,c7,cZ,$15E,mg)",
+    "damage": "jass:mSni call VrK(DAA[lr],lu,fW,DAq[lr],z8c(DAA[lr]))",
+    "control": "jass:mSni call zzQ(DAA[lr],lu,$64,.5)",
+    "vfx": "jass:zHc/mSni WarStompCaster.mdl"
+  }
+}

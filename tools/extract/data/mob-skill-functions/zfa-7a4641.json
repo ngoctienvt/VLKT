@@ -1,0 +1,14 @@
+{
+  "functionName": "zFA",
+  "template": "sect",
+  "sectSkill": "nga_my_tg_14",
+  "jass": "zFA → ct17c → zFC → vnxf: 3 sóng Thủy, 20wc3/nhịp, 50 nhịp, bán kính 250wc3, đẩy 200wc3/0,5s",
+  "effect": {
+    "caoCap": null
+  },
+  "sources": {
+    "reuse": "jass:zFA NMD ô 14",
+    "timing": "jass:ct17c D7d=30, tạo sóng khi còn 21,11,1; vnxf dịch 20wc3 trước lần quét đầu",
+    "damage": "jass:zFC D79=FE, phụ hiệu 7% ×2 và zzT 100% 2s; vnxf VrK WV fM"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "unitId": "n0CC",
+  "name": "Mã Tịnh Sinh",
+  "abilities": {
+    "line": {
+      "fn": "zOo",
+      "feCoef": 32,
+      "feSource": "jass:z0K n0CC: FE = BaseDamage*OV*nI0o8*32 → zOo(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zOT",
+      "feCoef": 32,
+      "feSource": "jass:z0X n0CC: fw*OV*nI0o8*32 → zOT(lA,FE,GetUnitFacing(lA))"
+    },
+    "attack": {
+      "fn": "zFO",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0CC: fw*OV*nI0o8*5 → zFO(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zd3",
+      "feCoef": 32,
+      "feSource": "jass:z0C n0CC: FE = BaseDamage*OV*nI0o8*32 → zd3(lA,FE,GetUnitFacing(lA))"
+    }
+  }
+}

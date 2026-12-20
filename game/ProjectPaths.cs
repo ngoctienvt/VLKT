@@ -1,22 +1,21 @@
-using System;
 using System.IO;
 using Godot;
 
 namespace VLKT;
 
-/// <summary>Đường dẫn gốc repo (thư mục cha của game/). Đặt biến môi trường VLKT_ROOT để ghi đè.</summary>
+/// <summary>
+/// Đường dẫn dữ liệu ngoài project Godot, tính tương đối từ res:// (thư mục game/)
+/// để dự án chạy được ở bất kỳ ổ/thư mục nào sau khi clone.
+/// </summary>
 public static class ProjectPaths
 {
-    public static string Root
-    {
-        get
-        {
-            string? env = System.Environment.GetEnvironmentVariable("VLKT_ROOT");
-            if (!string.IsNullOrWhiteSpace(env)) return env.Replace('\\', '/').TrimEnd('/');
-            return Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..")).Replace('\\', '/').TrimEnd('/');
-        }
-    }
+    /// <summary>Thư mục gốc repo (cha của game/).</summary>
+    public static string RepoRoot =>
+        Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), ".."));
 
-    public static string RawData => Root + "/data/raw";
-    public static string Saves => Root + "/saves";
+    /// <summary>Dữ liệu trích từ map gốc: &lt;repo&gt;/data/raw.</summary>
+    public static string RawDataDir => Path.Combine(RepoRoot, "data", "raw");
+
+    /// <summary>Thư mục save người chơi: &lt;repo&gt;/saves.</summary>
+    public static string SaveRootDir => Path.Combine(RepoRoot, "saves");
 }

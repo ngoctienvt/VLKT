@@ -34,6 +34,7 @@ public sealed class VfxLayerDef
     public string? Texture { get; set; }
     public bool TwoSided { get; set; }
     public bool Unshaded { get; set; }
+    public float Alpha { get; set; } = 1f;
 }
 
 public sealed class VfxGeosetDef
@@ -87,6 +88,22 @@ public static class VfxSidecarLoader
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
     private static readonly Dictionary<string, Node3D> _templateCache = new();
     private static GradientTexture2D? _softGlowTex;
+
+    /// <summary>Đọc sidecar .vfx.json nằm cạnh file GLB; null nếu không có hoặc lỗi.</summary>
+    public static VfxSidecar? TryReadSidecarForGlb(string glbAbsolutePath)
+    {
+        string sidecarPath = Path.ChangeExtension(glbAbsolutePath, ".vfx.json");
+        if (!File.Exists(sidecarPath)) return null;
+        try
+        {
+            return JsonSerializer.Deserialize<VfxSidecar>(File.ReadAllText(sidecarPath), JsonOpts);
+        }
+        catch (System.Exception ex) when (ex is JsonException or IOException)
+        {
+            GD.PushWarning($"[VLKT] Sidecar lỗi {sidecarPath}: {ex.Message}");
+            return null;
+        }
+    }
 
     public static void ClearCache()
     {
@@ -172,7 +189,7 @@ public static class VfxSidecarLoader
         return scene;
     }
 
-    private static HashSet<int> ComputeHiddenStandSurfaces(VfxSidecar? vfx, int surfCount)
+    internal static HashSet<int> ComputeHiddenStandSurfaces(VfxSidecar? vfx, int surfCount)
     {
         var hidden = new HashSet<int>();
         if (vfx == null || vfx.Geosets.Count == 0 || surfCount <= 0) return hidden;
@@ -242,21 +259,28 @@ public static class VfxSidecarLoader
         return hidden;
     }
 
-    private static int ResolveSurfaceFilterMode(VfxSidecar? vfx, int surfaceIdx)
-    {
-        if (vfx == null || surfaceIdx < 0 || surfaceIdx >= vfx.Geosets.Count) return -1;
-        int matId = vfx.Geosets[surfaceIdx].MaterialId;
-        if (matId < 0 || matId >= vfx.Materials.Count) return -1;
-        var layers = vfx.Materials[matId].Layers;
-        if (layers == null || layers.Count == 0) return -1;
+    internal static int ResolveSurfaceFilterMode(VfxSidecar? vfx, int surfaceIdx) =>
+        ResolveSurfaceLayer(vfx, surfaceIdx)?.FilterMode ?? -1;
 
-        int bestFm = 999;
+    /// <summary>
+    /// Lớp vật liệu MDX mà GLB đã chọn làm texture chính cho surface (geoset) này: lớp có texture với filterMode thấp nhất,
+    /// giống cách mdx2glb chọn. Surface thứ i của mesh doodad/unit ứng với geoset thứ i trong sidecar.
+    /// </summary>
+    internal static VfxLayerDef? ResolveSurfaceLayer(VfxSidecar? vfx, int surfaceIdx)
+    {
+        if (vfx == null || surfaceIdx < 0 || surfaceIdx >= vfx.Geosets.Count) return null;
+        int matId = vfx.Geosets[surfaceIdx].MaterialId;
+        if (matId < 0 || matId >= vfx.Materials.Count) return null;
+        var layers = vfx.Materials[matId].Layers;
+        if (layers == null || layers.Count == 0) return null;
+
+        VfxLayerDef? best = null;
         foreach (var l in layers)
         {
-            if (!string.IsNullOrEmpty(l.Texture) && l.FilterMode < bestFm)
-                bestFm = l.FilterMode;
+            if (!string.IsNullOrEmpty(l.Texture) && (best == null || l.FilterMode < best.FilterMode))
+                best = l;
         }
-        return bestFm < 999 ? bestFm : layers[0].FilterMode;
+        return best ?? layers[0];
     }
 
     /// <summary>

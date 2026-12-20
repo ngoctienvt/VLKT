@@ -138,6 +138,8 @@ public sealed class BuffManager
     public bool CanMove => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Root | ControlStatus.Knockdown | ControlStatus.Knockback)) == 0;
     public bool CanAttack => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Knockdown)) == 0;
     public bool CanCast => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Seal | ControlStatus.Knockdown)) == 0;
+    // Hỗn loạn (zze) không cấm đánh/ra chiêu: chỉ ép lệnh "move" ngẫu nhiên mỗi 0,3s (xem ConfuseWander).
+    public bool IsConfused => (GetActiveControl() & ControlStatus.Confuse) != 0;
     public bool IsWounded => (GetActiveControl() & ControlStatus.Wounded) != 0;
 
     public IEnumerable<StatModifier> GetModifiers()

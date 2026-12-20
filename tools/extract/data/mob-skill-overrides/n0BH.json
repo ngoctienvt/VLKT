@@ -1,0 +1,16 @@
+{
+  "unitId": "n0BH",
+  "name": "Thủ Lăng Cơ Quan Nhân",
+  "abilities": {
+    "point": {
+      "fn": "zgG",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0BH: fw*OV*nI0o8*16 -> zgG"
+    },
+    "instant": {
+      "fn": "zgw",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0BH: FE = BaseDamage*OV*nI0o8*16 → zgw(lA,FE)"
+    }
+  }
+}

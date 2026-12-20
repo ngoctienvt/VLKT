@@ -1,0 +1,43 @@
+{
+  "functionName": "z2s",
+  "template": "area",
+  "jass": "z2s → eBae: 7 nhịp cách 0.2s, bán kính 200wc3, Choáng 100% 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Physical",
+    "waves": 7,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_z2s",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "scatterSquareHalf": 3.125
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "EFF_HelGate.mdx",
+      "anchor": "target",
+      "repeat": 7,
+      "at": 0.2,
+      "every": 0.2,
+      "radius": 3.125,
+      "square": true
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2s V5a .2 → eBae",
+    "area": "jass:eBae call GroupEnumUnitsInRange(mi,c7,cZ,$C8,mg)",
+    "damage": "jass:eBae call VrK(J6[lr],lu,fW,JD[lr],z8c(J6[lr]))",
+    "control": "jass:eBae call zzQ(J6[lr],lu,$64,1.)",
+    "vfx": "jass:z2s/eBae EFF_HelGate.mdx"
+  }
+}

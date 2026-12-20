@@ -1,0 +1,44 @@
+{
+  "functionName": "zLq",
+  "template": "area",
+  "jass": "zLq → zLA ×3 → dZf8: 3 hướng -25/0/+25°, mỗi 0.2s, 8 nhịp, tốc độ 150wc3/flaj, r150wc3",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Physical",
+    "shape": "Line",
+    "length": 2.34375,
+    "travelSpeed": 4.6875,
+    "lineWidth": 4.6875,
+    "waves": 8,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "branchAnglesDeg": [
+      -25,
+      0,
+      25
+    ],
+    "branchWaves": true,
+    "waveAdvance": 2.34375
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "VDK_batquai2.mdl",
+      "from": "caster",
+      "angles": [
+        -25,
+        0,
+        25
+      ],
+      "anglesRelative": true,
+      "at": 0.2,
+      "every": 0.2,
+      "repeat": 8,
+      "speed": 4.6875,
+      "distance": 2.34375
+    }
+  ],
+  "sources": {
+    "damage": "jass:zLA fW r150wc3; dZf8 r150wc3, repeat target hits, zz5 2s"
+  }
+}

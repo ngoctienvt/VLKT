@@ -1,0 +1,66 @@
+{
+  "functionName": "zOf",
+  "template": "area",
+  "jass": "zOf → cMd22: lướt 50wc3/0.03125s tới điểm đích (R2I(d/50) bước, dừng nếu Vel sai), nổ r300 choáng 100%/1s + kéo 150wc3/0.3s về tâm; zOp → eBo57: thêm 4 nhịp 0.3s tại điểm đáp, r300, choáng 100%/1s",
+  "effects": [
+    {
+      "kind": "Dash",
+      "dashDistance": 21.875,
+      "dashSpeed": 25,
+      "dashStep": 0.78125,
+      "dashDamages": false,
+      "statScale": 0
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "radius": 4.6875,
+      "afterDash": true,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zOf",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 1
+        }
+      ],
+      "knockbackDistance": -2.34375,
+      "knockbackSeconds": 0.3
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "radius": 4.6875,
+      "afterDash": true,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zOf",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 1
+        }
+      ],
+      "delay": 0.3,
+      "waves": 4,
+      "waveInterval": 0.3
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_explosion.mdl",
+      "anchor": "target"
+    }
+  ],
+  "sources": {
+    "dash": "jass:zOf struct365 bước qg4cv=50, V5a flaj; cự li tới điểm Ofcs (tầm 1400wc3)",
+    "damage": "jass:cMd22/eBo57 UnitDamageTarget fW=false (ATTACK_TYPE_HERO, ngoại phòng) FE, 5 đòn",
+    "control": "jass:cMd22/eBo57 zzQ $64 1.0; cMd22 zzy 150 .3 góc VQr(nạn nhân→điểm đáp)",
+    "vfx": "jass:cMd22/eBo57 J9=EFF_explosion.mdl tại điểm đáp",
+    "trace": "jass-analyzer trace --call zOf: chạm đất 0.25s (400wc3), đòn 0.25/0.55/0.85/1.15/1.45, kéo 400→250 khi tâm 300"
+  }
+}

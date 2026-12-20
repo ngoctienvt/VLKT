@@ -1,0 +1,44 @@
+{
+  "functionName": "zgv",
+  "template": "area",
+  "jass": "zgv → pmet: 3 nhịp, 0.2s, 300wc3, Choáng 50% 1s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 4.6875,
+    "damageKind": "Physical",
+    "waves": 3,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgv",
+        "name": "Choáng",
+        "control": "Stun",
+        "isDebuff": true,
+        "duration": 1,
+        "controlRatePct": 50
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "DGT_caster.mdl",
+      "anchor": "caster",
+      "at": 0.2,
+      "repeat": 3,
+      "every": 0.2
+    },
+    {
+      "kind": "hit",
+      "model": "DGT_targeteffect.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgv → pmet",
+    "area": "jass:pmet GroupEnumUnitsInRange 300wc3",
+    "damage": "jass:pmet VrK Physical FE",
+    "vfx": "jass:zgv/pmet DGT_caster"
+  }
+}

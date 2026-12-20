@@ -1,0 +1,39 @@
+{
+  "functionName": "zmQ",
+  "jass": "zmQ: TLTT_stheffect tại boss; mọi địch trong 800wc3: choáng 100%/3s và FE (phòng thủ nội, hệ của boss), TLTT_targeteffect1 trên từng địch",
+  "template": "area",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 12.5,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zmQ",
+        "name": "Choáng",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Stun"
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "TLTT_stheffect.mdl",
+      "anchor": "caster",
+      "at": 0
+    },
+    {
+      "kind": "hit",
+      "model": "TLTT_targeteffect1.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "centre": "jass:z0X gọi zmQ(lA,FE,$64,f9,fx): tâm = vị trí boss lúc thi triển (mọi unit dùng)",
+    "area": "jass:zmQ GroupEnumUnitsInRange(mi,c7,cZ,$320) 800wc3",
+    "stun": "jass:zmQ zzQ(lA,lu,$64,3.) choáng 100% 3s",
+    "damage": "jass:zmQ VrK(lA,lu,WV,FE,z8c(lA))",
+    "vfx": "jass:zmQ AddSpecialEffect(DCM=TLTT_stheffect.mdl, c7,cZ); zV5(DCI=TLTT_targeteffect1.mdl) tại từng địch"
+  }
+}

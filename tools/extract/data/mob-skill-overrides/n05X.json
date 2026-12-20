@@ -1,0 +1,21 @@
+{
+  "unitId": "n05X",
+  "name": "Cửu Tuyệt Kiếm Ma",
+  "abilities": {
+    "line": {
+      "fn": "zLt",
+      "feCoef": 16,
+      "feSource": "jass:z0K n05X: fw*OV*nI0o8*16 -> zLt(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zLP",
+      "feCoef": 16,
+      "feSource": "jass:z0C n05X: FE = BaseDamage*OV*nI0o8*16 → zLP(lA,FE,c7,cZ,1)"
+    },
+    "instant": {
+      "fn": "zLI",
+      "feCoef": 16,
+      "feSource": "jass:z0B n05X: BaseDamage*OV*nI0o8*16 → zLI(lA,FE)"
+    }
+  }
+}

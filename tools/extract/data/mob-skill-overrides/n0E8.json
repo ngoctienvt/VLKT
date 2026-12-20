@@ -1,0 +1,11 @@
+{
+  "unitId": "n0E8",
+  "name": "Môn Chủ Đậu Hạo",
+  "abilities": {
+    "attack": {
+      "fn": "znm",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0E8: fw*OV*nI0o8*5 → znm(lA,FE,BL)"
+    }
+  }
+}

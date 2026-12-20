@@ -1,0 +1,19 @@
+{
+  "functionName": "zm2",
+  "template": "sect",
+  "sectSkill": "nga_my_02",
+  "jass": "zm2 → rZf4 → zmH → wC5a → zmL; zmz",
+  "effects": [
+    {
+      "procs": []
+    },
+    {
+      "scaleOnBaseAttack": false,
+      "statScale": 0
+    }
+  ],
+  "sources": {
+    "damage": "jass:zm2 DhY replaces D5O after double proc; no W9 on boss; zmL WV fZ radius 140",
+    "timing": "jass:rZf4 2 waves every ceil(.2/flaj); zmz +30 attack speed 5s"
+  }
+}

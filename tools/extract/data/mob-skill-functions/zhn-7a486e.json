@@ -1,0 +1,55 @@
+{
+  "functionName": "zHn",
+  "template": "area",
+  "jass": "zHn → donp: 11 nhịp cách 0.2s, bán kính 150wc3, Làm chậm 100% 3s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Internal",
+    "waves": 11,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zHn",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zHn",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zHn",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "scatterSquareHalf": 3.125
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "FrostNovaTarget.mdl",
+      "anchor": "target",
+      "repeat": 11,
+      "at": 0.2,
+      "every": 0.2,
+      "radius": 3.125,
+      "square": true
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHn V5a .2 → donp",
+    "area": "jass:donp call GroupEnumUnitsInRange(mi,c7,cZ,$96,mg)",
+    "damage": "jass:donp call VrK(kC[lr],lu,WV,kA[lr],z8c(kC[lr]))",
+    "control": "jass:donp call zzT(kC[lr],lu,$64,3.)",
+    "vfx": "jass:zHn/donp FrostNovaTarget.mdl"
+  }
+}

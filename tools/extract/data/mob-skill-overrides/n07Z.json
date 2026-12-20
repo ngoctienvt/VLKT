@@ -1,0 +1,26 @@
+{
+  "unitId": "n07Z",
+  "name": "Hoa Hòa Thượng Lỗ Trí Thâm",
+  "abilities": {
+    "instant": {
+      "fn": "zgW",
+      "feCoef": 20,
+      "feSource": "jass:z0X n07Z: FE = BaseDamage*OV*nI0o8*20 → zgW(lA,FE,)"
+    },
+    "attack": {
+      "fn": "zq8",
+      "feCoef": 10,
+      "feSource": "jass:tUknf n07Z: FE = BaseDamage*OV(=1)*nI0o8*10 → zq8(lA,BL,fW,FE,z8c(lA))"
+    },
+    "line": {
+      "fn": "zFA",
+      "feCoef": 16,
+      "feSource": "jass:z0K n07Z: FE = BaseDamage*OV*nI0o8*16 → zFA(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zoV",
+      "feCoef": 16,
+      "feSource": "jass:z0C n07Z: fw*OV*nI0o8*16 → zoV(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64)"
+    }
+  }
+}

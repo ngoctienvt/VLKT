@@ -1,0 +1,21 @@
+{
+  "unitId": "n0EZ",
+  "name": "Bạch Mi Ưng Vương",
+  "abilities": {
+    "line": {
+      "fn": "zLq",
+      "feCoef": 30,
+      "feSource": "jass:z0K n0EZ: fw*OV*nI0o8*30 → zLq(lA,FE,cS)"
+    },
+    "attack": {
+      "fn": "zm2",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0EZ fw*OV*nI0o8*5 → zm2(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zd8",
+      "feCoef": 30,
+      "feSource": "jass:z0X n0EZ: FE = BaseDamage*OV*nI0o8*30 → zd8(lA,FE,f9,fx)"
+    }
+  }
+}

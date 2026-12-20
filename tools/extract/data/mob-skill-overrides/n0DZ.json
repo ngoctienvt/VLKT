@@ -1,0 +1,26 @@
+{
+  "unitId": "n0DZ",
+  "name": "Kỳ Lân Thú",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DZ: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zHp",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0DZ: FE = BaseDamage*OV*nI0o8*20 → zHp(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zHb",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0DZ: fw*OV*nI0o8*20 -> zHb"
+    },
+    "instant": {
+      "fn": "zHf",
+      "feCoef": 20,
+      "feSource": "jass:z0B n0DZ: BaseDamage*OV*nI0o8*20 → zHf(lA,FE)"
+    }
+  }
+}

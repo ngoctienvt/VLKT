@@ -94,6 +94,8 @@ public sealed class CombatEntity
     public string LastAttackerName { get; set; } = "";
     /// <summary>Máu ở lần AI quái kiểm trước, để nhận ra quái vừa bị đánh.</summary>
     public double AiLastHp { get; set; } = double.MaxValue;
+    /// <summary>Đồng hồ nhịp đi lung tung khi hỗn loạn; âm = không trong hỗn loạn (xem <see cref="ConfuseWander"/>).</summary>
+    public double ConfuseWanderTimer { get; set; } = -1;
 
     public void TriggerAction(string animState, double lockDuration = 0.6)
     {
@@ -119,6 +121,7 @@ public sealed class CombatEntity
         allMods.AddRange(GetPassiveModifiers());
         var stats = CombatStats.Compute(BaseStats, Potentials, allMods, SectPotentialRules.For(SectId, Branch),
             IsPlayer ? JassCombatCurves.StartingPotential : 0);
+        stats.IsStaticDummy = IsStaticDummy;
         foreach (var b in Buffs.ActiveBuffs)
             if (b.Def.OverrideElement is { } ovEl) stats.Element = ovEl;
         return stats;

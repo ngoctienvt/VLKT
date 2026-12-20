@@ -1,0 +1,17 @@
+{
+  "functionName": "zoi",
+  "template": "sect",
+  "sectSkill": "duong_gia_03",
+  "jass": "zoi: Dương Gia Phá Phong Thương, lsx9 DTA=11,6,1 trước giảm, flaj=1/32s",
+  "sources": {
+    "reuse": "jass:zoi DGT ô 3",
+    "timing": "jass:lsx9 DTA=11,6,1 trước giảm, flaj=1/32s",
+    "damage": "jass:zoi FE thay sát thương theo cấp"
+  },
+  "effects": [
+    {},
+    {
+      "feMult": 1.5
+    }
+  ]
+}

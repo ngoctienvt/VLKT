@@ -1,0 +1,21 @@
+{
+  "unitId": "n0BY",
+  "name": "Cập Thời Vũ Tống Giang",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0BY: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "z2A",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0BY: FE = BaseDamage*OV*nI0o8*20 → z2A(lA,FE,)"
+    },
+    "point": {
+      "fn": "zgG",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0BY: fw*OV*nI0o8*20 -> zgG"
+    }
+  }
+}

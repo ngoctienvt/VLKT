@@ -1,0 +1,21 @@
+{
+  "unitId": "n0E5",
+  "name": "Thiết Diện Phán Quan",
+  "abilities": {
+    "point": {
+      "fn": "zgs",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0E5: FE = BaseDamage*OV*nI0o8*20 → zgs(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zBx",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0E5: FE = BaseDamage*OV(=1)*nI0o8*5 → zBx(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zgC",
+      "feCoef": 24,
+      "feSource": "jass:z0X n0E5 fw*OV*nI0o8*24 -> zgC"
+    }
+  }
+}

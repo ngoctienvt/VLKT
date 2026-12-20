@@ -1,0 +1,43 @@
+{
+  "functionName": "zlo",
+  "template": "area",
+  "jass": "zlo → dfuz1: 20 nhịp cách 0.2s, bán kính 150wc3, Choáng 50% 2s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Physical",
+    "waves": 20,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zlo",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 50,
+        "duration": 2
+      }
+    ],
+    "scatterSquareHalf": 3.125
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "EFF_lightning2.mdl",
+      "anchor": "target",
+      "repeat": 20,
+      "at": 0.2,
+      "every": 0.2,
+      "radius": 3.125,
+      "square": true
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlo V5a .2 → dfuz1",
+    "area": "jass:dfuz1 call GroupEnumUnitsInRange(mi,c7,cZ,$96,mg)",
+    "damage": "jass:dfuz1 call VrK(ZG[lr],lu,fW,Z9[lr],z8c(ZG[lr]))",
+    "control": "jass:dfuz1 call zzQ(ZG[lr],lu,50,2.)",
+    "vfx": "jass:zlo/dfuz1 EFF_lightning2.mdl"
+  }
+}

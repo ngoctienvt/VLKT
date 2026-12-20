@@ -1,0 +1,21 @@
+{
+  "unitId": "n04U",
+  "name": "Đoàn Thừa Ân",
+  "abilities": {
+    "attack": {
+      "fn": "zq8",
+      "feCoef": 10,
+      "feSource": "jass:tUknf n04U: FE = BaseDamage*OV(=1)*nI0o8*10 → zq8(lA,BL,fW,FE,z8c(lA))"
+    },
+    "instant": {
+      "fn": "zHz",
+      "feCoef": 16,
+      "feSource": "jass:z0X n04U: FE = BaseDamage*OV*nI0o8*16 → zHz(lA,FE)"
+    },
+    "line": {
+      "fn": "zHL",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04U: FE = BaseDamage*OV*nI0o8*16 → zHL(lA,FE,cS)"
+    }
+  }
+}

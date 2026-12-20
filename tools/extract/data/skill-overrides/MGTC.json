@@ -1,0 +1,820 @@
+{
+  "sectId": "minh_giao",
+  "prefix": "MGTC",
+  "branchId": "thanh_chien",
+  "branchIds": [
+    "thanh_chien",
+    "huyet_nhan"
+  ],
+  "idPrefix": "minh_giao",
+  "potentialRules": [
+    {
+      "potential": "SucManh",
+      "stat": "NgoaiCong",
+      "perPoint": 1,
+      "step": 1
+    }
+  ],
+  "potentialRulesSource": "jass:zw5 nw[1] (- Mỗi điểm tăng 3 công kích ngoại = 2 từ z8t + 1 thuộc tính chính Agi của anh hùng MGTC), khớp mô tả ô 1",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxHp",
+          "base": 700,
+          "perLevel": 300
+        },
+        {
+          "stat": "ChinhXac",
+          "base": 160,
+          "perLevel": 40
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zwQ A1==1 z8W($2BC+$12C*L) = 700+300L, z8m(E6,$A0+40*L) = 160+40L (lệch znr mô tả $FA+50L = 250+50L; lấy số JASS thực)"
+      }
+    },
+    "2": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "basicAttackNoKhiGain": 1,
+      "passiveMods": [
+        {
+          "stat": "NgoaiCong",
+          "base": 165,
+          "perLevel": 35
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zwQ A1==2 z8M($A5+35*L) = 165+35L (L1=200, L10=515)",
+        "noKhi": "jass:mOw6e/jRjkb Y9CQ THANH HOA DAO PHAP → zBA(lk,1) mỗi đòn đánh thường +1 Nộ Khí (tối đa 10)"
+      }
+    },
+    "3": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 2.34,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Hoa",
+        "missileModel": "MGD_lietdiemtram.mdl",
+        "impactModel": "MGD_lietdiemtram.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "MGD_lietdiemtram.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "element": "Hoa",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "radius": 2.34375,
+          "waves": 2,
+          "waveInterval": 0.25,
+          "hitBuffs": [
+            {
+              "id": "slow_mg_liet_diem_tram",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "duration": 3,
+              "control": "Slow",
+              "controlRatePct": 30,
+              "modifiers": [
+                {
+                  "source": "slow_mg_liet_diem_tram",
+                  "stat": "TocChayPct",
+                  "value": -0.3
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Liệt Diệm Thôn Nhật",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7,
+              "noKhiGain": 1
+            }
+          ],
+          "sources": {
+            "damage": "jass:zdM z8U(2.8+1.2L), VrK(...,fW,dmg,f4=FIRE)",
+            "radius": "jass:bLs8r $96=150wc3/64",
+            "waves": "jass:zdM DsC=2, Dsx=0.25s",
+            "slow": "objectData:AdtD (AHca Frost Arrows -30%) + mô tả 30% làm chậm 3s",
+            "proc": "jass:zdM ysdc=L+7 cap80 → *1.7 + VJ9(lk,1)",
+            "timing": "jass:bLs8r Dsx=.25, flaj=1/32s"
+          },
+          "delay": 0.25
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Attack 1"
+      },
+      "sources": {
+        "vfx": "jass:zdM Ds9=MGD_lietdiemtram.mdl tại mục tiêu"
+      }
+    },
+    "4": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Hoa",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_mg_kim_lo_ho_the",
+            "name": "Kim Lô Hộ Thể",
+            "isDebuff": false,
+            "duration": 180,
+            "attackedNoKhiChance": 0.3,
+            "attackedNoKhiGain": 1,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "NgoaiPhong",
+              "base": 24,
+              "perLevel": 3
+            }
+          ],
+          "buffDurationBase": 180,
+          "procs": [
+            {
+              "name": "Viêm Minh Gia Thân",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "flatStat": "NgoaiPhong",
+              "flatStatValue": 30
+            }
+          ],
+          "sources": {
+            "buffMods": "jass:kTcs8 mH=24+3L → z8C (L1=27, L10=54)",
+            "duration": "jass:kTcs8 zV8($B4=180s)",
+            "reaction": "jass:yIqu Srz bị công kích 30% → VJ9(lk,1)",
+            "proc": "jass:kTcs8 ysdc=L+7 cap80 → mH+30"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:kTcs8 không có special effect; âm thanh kimlohothesound.mp3"
+      }
+    },
+    "5": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 9.375,
+      "noKhiGain": 1,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Hoa",
+        "impactModel": "LargeBuildingFire1.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "hit",
+            "model": "LargeBuildingFire1.mdl",
+            "at": 1,
+            "every": 1,
+            "repeat": 5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Damage",
+          "damageKind": "Physical",
+          "shape": "Single",
+          "element": "Hoa",
+          "statScale": 4.2,
+          "statScalePerLevel": 1.8,
+          "waves": 5,
+          "waveInterval": 1,
+          "delay": 1,
+          "ignoreDodge": true,
+          "procs": [
+            {
+              "name": "Viêm Phần Thất Phách",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5,
+              "extraWaves": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:ms7n z8U(4.2+1.8L) (L1=600%, L10=2220%), pX908 VrK(...,fW,DD0,f4=FIRE) mỗi 32 tick (1s), 5 nhịp; bỏ qua né theo mô tả",
+            "noKhi": "jass:ms7n zBA(lk,1) +1 Nộ Khí",
+            "proc": "jass:ms7n ysdc=L+7 cap80 → FE*1.5, F9+2 nhịp"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Spell Two"
+      },
+      "sources": {
+        "vfx": "jass:pX908 DDp=LargeBuildingFire1.mdl gắn origin mục tiêu mỗi 1s; âm thanh thienkiepphansound.mp3",
+        "unmodeled": "Khí Hóa Du Long (ô 12) kích hoạt +10+2L% Vô Cụ trong 5s khi dùng Thiên Kiếp Phần"
+      }
+    },
+    "6": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Hoa",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_mg_ngung_bich_hoa",
+            "name": "Ngưng Bích Hỏa",
+            "isDebuff": false,
+            "duration": 15,
+            "modifiers": []
+          },
+          "buffDurationBase": 15,
+          "buffDurationCap": 30,
+          "damageNegateBase": 2,
+          "damageNegatePerLevel": 2,
+          "procs": [
+            {
+              "name": "Cửu Diệm Hóa Hình",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "flatStat": "KnockbackResistPct",
+              "flatStatValue": 1
+            }
+          ],
+          "sources": {
+            "negate": "jass:L105937 WKQ7 xác suất 2+2L% (L1=4%, L10=22%) đặt Dh9=0",
+            "duration": "jass:yBu3e zV8(15) kẹp tối đa 30s",
+            "proc": "jass:zmc StT → z8m(Wp,100) miễn đẩy lùi"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:yBu3e không có model riêng; âm thanh ngunghoasound.mp3"
+      }
+    },
+    "7": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 4.375,
+      "noKhiCost": 2,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Hoa",
+        "castModel": "MGD_chichphongtuyen2.mdl",
+        "impactModel": "MGD_target1.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "MGD_chichphongtuyen2.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "hit",
+            "model": "MGD_target1.mdl",
+            "at": 0.125,
+            "every": 0.125,
+            "repeat": 5,
+            "anchor": "chest"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "statScale": 6.3,
+          "statScalePerLevel": 2.7,
+          "radius": 4.375,
+          "waves": 5,
+          "waveInterval": 0.125,
+          "delay": 0.125,
+          "knockbackDistance": 3.125,
+          "knockbackSeconds": 0.3,
+          "knockbackDirection": "away",
+          "knockbackChancePct": 80,
+          "knockbackFinalWaveOnly": true,
+          "procs": [
+            {
+              "name": "Chước Diệm Huyền Mang",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "knockbackGuaranteed": true
+            }
+          ],
+          "sources": {
+            "cost": "jass:fdjsl DyD>=2 → VJ9(lk,-2)",
+            "damage": "jass:fdjsl z8U(6.3+2.7L) (L1=900%, L10=3330%), VrK(...,fW,Drm,fZ)",
+            "radius": "jass:zFv Drd=$118=280wc3/64",
+            "waves": "jass:zFv/hM1ig DrE=5, mỗi 4*flaj=0.125s",
+            "knockback": "jass:hM1ig DrE==1 80% (100% khi proc) zzy($C8=200wc3=3.125m, 0.3s)",
+            "proc": "jass:zFv ysdc=L+7 cap80 → *2.0, DrB=100"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Three",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:zFv Dro=MGD_chichphongtuyen2.mdl tại bản thân, hM1ig Dr1=MGD_target1.mdl ngực nạn nhân"
+      }
+    },
+    "8": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 14.0625,
+      "noKhiCost": 2,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Hoa",
+        "missileModel": "MGD_bahoangdoan.mdl",
+        "impactModel": "MGD_target2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "MGD_bahoangdoan.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 16,
+            "distance": 14.0625
+          },
+          {
+            "kind": "sweep",
+            "model": "MGD_bahoangfire.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 16,
+            "distance": 14.0625
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 8.4,
+          "statScalePerLevel": 3.6,
+          "lineWidth": 4.6875,
+          "length": 14.0625,
+          "missileStartOffset": 0.78125,
+          "travelSpeed": 16,
+          "procs": [
+            {
+              "name": "Thiên Đao Trảm Nham",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.75,
+              "stunSeconds": 2
+            }
+          ],
+          "sources": {
+            "cost": "jass:um3g DyD>=2 → VJ9(lk,-2)",
+            "damage": "jass:um3g z8U(8.4+3.6L) (L1=1200%, L10=4440%), VrK(...,fW,Sm9,fZ)",
+            "missile": "jass:zFS/sEbzf start +50wc3, qatx3=$384=900wc3, xHit=32wc3/flaj=16m/s, bán kính $96=150wc3 (rộng 4.6875m)",
+            "proc": "jass:zFS ysdc=L+7 cap80 → *1.75 + zzQ(100%,2s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Attack Slam",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:zFS Smp=MGD_bahoangdoan.mdl + SmW=MGD_bahoangfire.mdl bay 16m/s; sEbzf Smu=MGD_target2.mdl"
+      }
+    },
+    "9": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 10.9375,
+      "noKhiGain": 1,
+      "vfx": {
+        "archetype": "DashTrail",
+        "element": "Hoa",
+        "missileModel": "LargeBuildingFire1.mdl",
+        "impactModel": "MGD_effect2.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "MGD_effect2.mdl",
+            "anchor": "target",
+            "at": 0.35
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Dash",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "dashDistance": 10.9375,
+          "dashSeconds": 0.35,
+          "dashDamages": true,
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "radius": 4.6875,
+          "hitBuffs": [
+            {
+              "id": "root_mg_cuong_diem_bon",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 3,
+              "control": "Root",
+              "controlRatePct": 100
+            }
+          ],
+          "procs": [
+            {
+              "name": "Khoa Phụ Trục Nhật",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "noKhiGain": 1
+            }
+          ],
+          "sources": {
+            "dash": "jass:vVnu tối đa $2BC=700wc3=10.9375m, lZg1=50wc3/flaj=25m/s",
+            "damage": "jass:vVnu z8U(7+3L) (L1=1000%, L10=3700%), lavn bán kính $12C=300wc3=4.6875m, VrK(...,fW,DDE,fZ)",
+            "root": "jass:lavn zz5(100%,3s)",
+            "noKhi": "jass:lavn VJ9(lk,1) (+2 khi proc Khoa Phụ Trục Nhật)",
+            "proc": "jass:lavn ysdc=L+7 cap80 → *2.0 + thêm 1 Nộ Khí"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 10.9375,
+        "anim": "Spell Four"
+      },
+      "sources": {
+        "vfx": "jass:lavn DDm=LargeBuildingFire1.mdl dọc đường, DDO=MGD_effect2.mdl điểm đáp; âm thanh cuongdiembonsound.mp3"
+      }
+    },
+    "10": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 9.375,
+      "noKhiCost": 3,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Hoa",
+        "impactModel": "MGD_baosatkinh.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "MGD_baosatkinh.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 21,
+          "statScalePerLevel": 9,
+          "radius": 3.90625,
+          "hitBuffs": [
+            {
+              "id": "debuff_mg_bao_sat_kinh",
+              "name": "Bạo Sát Kình",
+              "isDebuff": true,
+              "duration": 5,
+              "modifiers": [
+                {
+                  "source": "debuff_mg_bao_sat_kinh",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0.18
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Toái Ngọc Băng Thiên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "debuff_mg_toai_ngoc",
+                "name": "Toái Ngọc Băng Thiên",
+                "isDebuff": true,
+                "duration": 5,
+                "modifiers": [
+                  {
+                    "source": "debuff_mg_toai_ngoc",
+                    "stat": "TakeExtraNgoaiPct",
+                    "value": 0.12
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "cost": "jass:bome9 DyD>=3 → VJ9(lk,-3)",
+            "damage": "jass:bome9 z8U(21+9L) (L1=3000%, L10=11100%), zFg bán kính $FA=250wc3=3.90625m, VrK(...,fW,FE,fZ)",
+            "debuff": "jass:zFi z8m(Og,0.18) 5s; proc Toái Ngọc Băng Thiên +0.12 Og"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "anim": "Spell Five",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:zFg QO=MGD_baosatkinh.mdl tại điểm đích; âm thanh baosatkinhsound.mp3"
+      }
+    },
+    "11": {
+      "tags": [
+        "hoa"
+      ],
+      "range": 3.125,
+      "noKhiCost": 3,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Hoa",
+        "castModel": "MGD_duongviembao.mdl",
+        "impactModel": "MGD_duongviemeffect.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "MGD_duongviembao.mdl",
+            "anchor": "target",
+            "at": 0
+          },
+          {
+            "kind": "point",
+            "model": "MGD_duongviemeffect.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "element": "Hoa",
+          "statScale": 28,
+          "statScalePerLevel": 12,
+          "bonusInternalScale": 0.8,
+          "radius": 4.375,
+          "hitBuffs": [
+            {
+              "id": "confuse_mg_duong_viem_bao",
+              "name": "Hỗn loạn",
+              "isDebuff": true,
+              "duration": 3,
+              "control": "Confuse",
+              "controlRatePct": 100
+            }
+          ],
+          "procs": [
+            {
+              "name": "Liệt Hỏa Ngưng Bích",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7,
+              "noKhiGain": 3
+            }
+          ],
+          "sources": {
+            "cost": "jass:qnx6 DyD>=3 → VJ9(lk,-3)",
+            "damage": "jass:qnx6 z8U(28+12L) + z8y(28+12L)*0.8 (L1=4000% ngoại + 80% nội), zEv bán kính $118=280wc3=4.375m, VrK(...,fW,FE,f4=FIRE)",
+            "confuse": "jass:zEv zzs(100%,3s)",
+            "proc": "jass:zEv ysdc=L+7 cap80 → *1.7 + VJ9(lk,3)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 3.125,
+        "anim": "Spell Six",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:zEv DKk=MGD_duongviembao.mdl + DKY=MGD_duongviemeffect.mdl tại điểm đích"
+      }
+    },
+    "12": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "ControlDurationReducePct",
+          "base": 0,
+          "perLevel": 0.1
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zwQ A1==12 z8m(OH, 0.1*L) (L1=10%, L10=100%)",
+        "unmodeled": "Tấn công hoặc thi triển Thiên Kiếp Phần kích hoạt buff zdF +10+2L% Vô Cụ (co) trong 5s"
+      }
+    },
+    "13": {
+      "tags": [
+        "buff",
+        "tranphai"
+      ],
+      "range": 0,
+      "noKhiCost": 10,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Hoa",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_mg_can_khon_dai_na_di",
+            "name": "Càn Khôn Đại Na Di",
+            "isDebuff": false,
+            "duration": 11,
+            "tickInterval": 0.5,
+            "fullHealOnTick": true,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "ReflectDamagePct",
+              "base": 2,
+              "perLevel": 3
+            }
+          ],
+          "buffDurationBase": 10,
+          "buffDurationPerLevel": 1,
+          "sources": {
+            "cost": "jass:kAk81 DyD>=10 → VJ9(lk,-10)",
+            "reflect": "jass:kAk81/zFw z8m(DtJ, 2+3L) (L1=x5, L10=x32)",
+            "heal": "jass:gcgr4 mỗi 16*flaj=0.5s hồi 100% sinh lực",
+            "duration": "jass:kAk81 F9=10+L (L1=11s, L10=20s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Five"
+      },
+      "sources": {
+        "vfx": "jass:zFw không gắn special effect riêng (ability ẩn P9M6)"
+      }
+    },
+    "14": {
+      "tags": [
+        "buff",
+        "mat_tich"
+      ],
+      "range": 0,
+      "manaCost": 150,
+      "manaCostPerLevel": 50,
+      "cooldown": 75,
+      "description": "Hỗ trợ chủ động (Mật Tịch) - Mật tịch Minh Giáo Thánh Chiến.\n- Mỗi giây hồi 1 ô Nộ Khí và hồi (5 + cấp)% sinh lực tối đa\n- Duy trì (9 + cấp) giây · Giãn cách 75 giây\n\nNhật Nguyệt Đồng Huy: (7 + cấp)% phát động\n- Tỉ lệ phát động chiêu thức phụ tăng 15%\n\n[Mật Tịch Cao Cấp] Bạo kích tăng (40×tầng) và giới hạn bạo kích tối đa tăng 20%",
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Hoa",
+        "attach": "origin"
+      },
+      "cast": {
+        "targeting": "self"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_mgtc_hoi_phong",
+            "name": "Hồi Phong Trảm Nhật Công",
+            "isDebuff": false,
+            "duration": 10,
+            "tickInterval": 1,
+            "tickNoKhiGain": 1
+          },
+          "buffDurationBase": 9,
+          "buffDurationPerLevel": 1,
+          "buffTickHealPctBase": 0.05,
+          "buffTickHealPctPerLevel": 0.01,
+          "procs": [
+            {
+              "name": "Nhật Nguyệt Đồng Huy",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "flatStat": "TiLePhatDongPhuPct",
+              "flatStatValue": 0.15
+            }
+          ],
+          "sources": {
+            "all": "jass:fQ49/zEU/zhse + oJ0mi B2==19 (mana 100+50L, cd 75s, dur 9+L s, heal (5+L)%/s + 1 NoKhi/s, proc KP +15%)"
+          },
+          "caoCap": {
+            "selfBuffMods": [
+              {
+                "stat": "BaoKich",
+                "base": 0,
+                "perLevel": 40
+              },
+              {
+                "stat": "CritCapBonus",
+                "base": 20,
+                "perLevel": 0
+              }
+            ]
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:HhuL/fQ49/zEU + oJ0mi B2==19"
+      }
+    }
+  }
+}

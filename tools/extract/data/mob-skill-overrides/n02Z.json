@@ -1,0 +1,16 @@
+{
+  "unitId": "n02Z",
+  "name": "Ngân Hồ",
+  "abilities": {
+    "line": {
+      "fn": "ziV",
+      "feCoef": 16,
+      "feSource": "jass:z0K n02Z: FE = BaseDamage*OV*nI0o8*16 → ziV(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "ziz",
+      "feCoef": 16,
+      "feSource": "jass:z0X n02Z: fw*OV*nI0o8*16 -> ziz"
+    }
+  }
+}

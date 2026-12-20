@@ -1,0 +1,32 @@
+{
+  "functionName": "zl3",
+  "jass": "zl3: NMD_duongquantamdiep6.mdl, 800wc3, FE Internal, Hỗn loạn 6s",
+  "template": "area",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 12.5,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "confuse_boss_zl3",
+        "name": "Hỗn loạn",
+        "isDebuff": true,
+        "control": "Confuse",
+        "duration": 6
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "NMD_duongquantamdiep6.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zl3 800wc3",
+    "damage": "jass:zl3 call VrK(lA,lu,WV,FE,z8c(lA))",
+    "control": "call zzs(lA,lu,$64,6)",
+    "vfx": "jass:zl3 AddSpecialEffect NMD_duongquantamdiep6.mdl"
+  }
+}

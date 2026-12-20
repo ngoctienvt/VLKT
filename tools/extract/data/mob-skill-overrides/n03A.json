@@ -1,0 +1,26 @@
+{
+  "unitId": "n03A",
+  "name": "Bắc Lục Lâm Minh Chủ",
+  "abilities": {
+    "attack": {
+      "fn": "zLX",
+      "feCoef": 10,
+      "feSource": "jass:tUknf n03A: FE = BaseDamage*OV(=1)*nI0o8*10 → zLX(lA,FE,)"
+    },
+    "line": {
+      "fn": "z2y",
+      "feCoef": 16,
+      "feSource": "jass:z0K n03A: FE = BaseDamage*OV*nI0o8*16 → z2y(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zOu",
+      "feCoef": 16,
+      "feSource": "jass:z0X n03A: FE = BaseDamage*OV*nI0o8*16 → zOu(lA,FE)"
+    },
+    "point": {
+      "fn": "zOf",
+      "feCoef": 16,
+      "feSource": "jass:z0C n03A: FE = BaseDamage*OV*nI0o8*16 → zOf(lA,FE,c7,cZ)"
+    }
+  }
+}

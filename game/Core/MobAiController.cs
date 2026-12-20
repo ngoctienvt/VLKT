@@ -42,6 +42,22 @@ public sealed class MobAiController
         Func<CombatEntity, SkillDefinition, CombatEntity, bool>? tryCast)
     {
         if (!mob.IsBoss || !mob.IsAlive) return false;
+        // zqd → z84: kiểm tra khi nhận sát thương, không phải mỗi frame.
+        if (double.Hypot(mob.X - mob.HomeX, mob.Z - mob.HomeZ) > 4000.0 / 64
+            && rng.NextDouble() <= 0.30)
+        {
+            System.Diagnostics.Debug.WriteLine($"[z84] {mob.Id} ({mob.X},{mob.Z}) -> ({mob.HomeX},{mob.HomeZ})");
+            mob.X = mob.HomeX;
+            mob.Z = mob.HomeZ;
+            Swing.Cancel();
+            _target = null;
+            _waypoints.Clear();
+            _repathTimer = _provokedTimer = 0;
+            State = MobAiState.Idle;
+            mob.AnimState = "Stand";
+            BossRageRules.OnLeashReset(mob);
+            mob.CurrentHp = mob.AiLastHp = mob.GetEffectiveStats().MaxHp;
+        }
         if (source != null && source.IsAlive && Skills != null && tryCast != null && mob.Buffs.CanCast
             && rng.NextDouble() * 100.0 <= MobSkillBrain.PointOnDamageChancePct)
             Skills.CastPoint(mob, source, tryCast);
@@ -63,6 +79,7 @@ public sealed class MobAiController
         // Map gốc ra lệnh kỹ năng boss cả khi bị trói chân hay không di chuyển được; chỉ khống chế cấm chiêu mới chặn.
         if (Skills != null && tryCast != null && mob.Buffs.CanCast) Skills.Tick(mob, dt, tryCast);
         if (mob.IsDisplaced || mob.BaseStats.TocChay <= 0) { Swing.Cancel(); return; }
+        if (UpdateConfused(mob, dt, rng, pathing)) return;
 
         // Bị trúng đòn (máu giảm so với lần kiểm trước) thì nổi giận và mở rộng tầm phát hiện một lúc
         if (mob.AiLastHp != double.MaxValue && mob.CurrentHp < mob.AiLastHp - 0.01) _provokedTimer = 8.0;
@@ -85,7 +102,7 @@ public sealed class MobAiController
 
         bool canMove = mob.Buffs.CanMove;
         double distHome = double.Hypot(mob.X - mob.HomeX, mob.Z - mob.HomeZ);
-        if (distHome > LeashRange && !Swing.IsWindingUp) { State = MobAiState.ReturnHome; _target = null; }
+        if (!mob.IsBoss && distHome > LeashRange && !Swing.IsWindingUp) { State = MobAiState.ReturnHome; _target = null; }
 
         if (State == MobAiState.ReturnHome)
         {
@@ -227,6 +244,35 @@ public sealed class MobAiController
         if (!target.IsAlive) BossRageRules.OnKilledHero(mob);
         onHit?.Invoke(target, res);
     }
+
+    /// <summary>Hỗn loạn: bỏ đòn/mục tiêu, đi tới điểm ngẫu nhiên đổi mỗi 0,3s (zze). Trả true nếu đang hỗn loạn.</summary>
+    private bool UpdateConfused(CombatEntity mob, double dt, Random rng, PathingMap? pathing)
+    {
+        var step = ConfuseWander.Tick(mob, dt, rng, out double wx, out double wz);
+        if (step == ConfuseWanderStep.None) return false;
+        if (step == ConfuseWanderStep.Started)
+        {
+            Swing.Cancel();
+            _target = null;
+            _waypoints.Clear();
+            _confuseDest = null;
+            if (mob.ActionLockTimer <= 0) mob.AnimState = "Stand";
+            return true;
+        }
+        if (step == ConfuseWanderStep.NewPoint)
+        {
+            _confuseDest = (wx, wz);
+            _waypoints.Clear();
+        }
+        if (_confuseDest is { } d && mob.Buffs.CanMove)
+        {
+            State = MobAiState.Chase;
+            MoveTowards(mob, d.x, d.z, dt, pathing);
+        }
+        return true;
+    }
+
+    private (double x, double z)? _confuseDest;
 
     private void MoveTowards(CombatEntity mob, double tx, double tz, double dt, PathingMap? pathing)
     {

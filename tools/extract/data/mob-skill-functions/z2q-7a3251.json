@@ -1,0 +1,102 @@
+{
+  "functionName": "z2Q",
+  "template": "branch",
+  "jass": "z2Q → z25/cMpcd: 18 đạn cách 0.3s, góc tuyệt đối 30..540° giảm 30°, bắt đầu trước 100 WC3, bay 990 WC3 với 15 WC3/tick, quét r90; chạm hoặc hết tầm thì nổ r250, Physical FE, Choáng 100%/1s và 2 nhịp FE/2 cách 1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 18,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "branchAnglesDeg": [
+      0
+    ],
+    "volleyRotationsDeg": [
+      540,
+      510,
+      480,
+      450,
+      420,
+      390,
+      360,
+      330,
+      300,
+      270,
+      240,
+      210,
+      180,
+      150,
+      120,
+      90,
+      60,
+      30
+    ],
+    "missileStartOffset": 1.5625,
+    "length": 15.46875,
+    "travelSpeed": 7.5,
+    "lineWidth": 2.8125,
+    "burstRadius": 3.90625,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_z2Q",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "AoE",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "delay": 1,
+        "waves": 2,
+        "waveInterval": 1,
+        "feMult": 0.5
+      }
+    ],
+    "liveFacingVolley": true,
+    "liveFacingAbsolute": true,
+    "onHitOnDodge": true
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "VolcanoMissile.mdl",
+      "from": "caster",
+      "angles": [
+        540,
+        510,
+        480,
+        450,
+        420,
+        390,
+        360,
+        330,
+        300,
+        270,
+        240,
+        210,
+        180,
+        150,
+        120,
+        90,
+        60,
+        30
+      ],
+      "anglesRelative": false,
+      "distance": 15.46875,
+      "speed": 7.5,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2Q V5a .3 → jIwv, 18 waves",
+    "geometry": "jass:jIwv z25 angle=30*Dqf; start +100wc3; R2I(1000/15)=66 ticks",
+    "impact": "jass:cMpcd contact or expiry → z2T r250; zzQ 100/1; yio6d single target FE/2 twice",
+    "vfx": "jass:z25 Dqt=VolcanoMissile.mdl"
+  }
+}

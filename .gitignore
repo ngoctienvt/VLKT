@@ -6,7 +6,16 @@ Godot_v4.7.2-stable_mono_win64/
 data/
 VLKT23_Data_Pack/
 saves/
-tools/extract/data/
+# Only authored skill definitions, never snapshots, locks or transient files.
+!/tools/extract/data/
+/tools/extract/data/*
+!/tools/extract/data/mob-skill-functions/
+!/tools/extract/data/mob-skill-overrides/
+!/tools/extract/data/skill-overrides/
+/tools/extract/data/*/*
+!/tools/extract/data/mob-skill-functions/*.json
+!/tools/extract/data/mob-skill-overrides/*.json
+!/tools/extract/data/skill-overrides/*.json
 
 # Heavy plan screenshots / captures
 plans/**/after/
@@ -30,3 +39,6 @@ Thumbs.db
 .DS_Store
 run-vlkt.log
 game-run.log
+
+# Data bundles shared outside git
+*.zip

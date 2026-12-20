@@ -1,0 +1,43 @@
+{
+  "functionName": "zLU",
+  "template": "area",
+  "jass": "zLU → tms0: 20 nhịp cách 0.2s, bán kính 150wc3, Tê liệt 50% 2s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Internal",
+    "waves": 20,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zLU",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 50,
+        "duration": 2
+      }
+    ],
+    "scatterSquareHalf": 3.125
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "EFF_darklightning.mdx",
+      "anchor": "target",
+      "repeat": 20,
+      "at": 0.2,
+      "every": 0.2,
+      "radius": 3.125,
+      "square": true
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLU V5a .2 → tms0",
+    "area": "jass:tms0 call GroupEnumUnitsInRange(mi,c7,cZ,$96,mg)",
+    "damage": "jass:tms0 call VrK(tv[lr],lu,WV,tP[lr],z8c(tv[lr]))",
+    "control": "jass:tms0 call zz5(tv[lr],lu,50,2.)",
+    "vfx": "jass:zLU/tms0 EFF_darklightning.mdx"
+  }
+}

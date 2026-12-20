@@ -1,0 +1,43 @@
+{
+  "functionName": "ziq",
+  "template": "area",
+  "jass": "ziq → hocx: 20 nhịp cách 0.2s, bán kính 150wc3, Choáng 50% 2s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Physical",
+    "waves": 20,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_ziq",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 50,
+        "duration": 2
+      }
+    ],
+    "scatterSquareHalf": 3.125
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "catapultmissile.mdl",
+      "anchor": "target",
+      "repeat": 20,
+      "at": 0.2,
+      "every": 0.2,
+      "radius": 3.125,
+      "square": true
+    }
+  ],
+  "sources": {
+    "timer": "jass:ziq V5a .2 → hocx",
+    "area": "jass:hocx call GroupEnumUnitsInRange(mi,c7,cZ,$96,mg)",
+    "damage": "jass:hocx call VrK(ZW[lr],lu,fW,Zu[lr],z8c(ZW[lr]))",
+    "control": "jass:hocx call zzQ(ZW[lr],lu,50,2.)",
+    "vfx": "jass:ziq/hocx catapultmissile.mdl"
+  }
+}

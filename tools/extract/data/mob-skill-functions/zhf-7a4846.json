@@ -1,0 +1,57 @@
+{
+  "functionName": "zHF",
+  "template": "area",
+  "jass": "zHF → wm1b: 30 nhịp × 30wc3, bán kính 150wc3, mỗi mục tiêu một lần",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "length": 14.0625,
+    "travelSpeed": 15,
+    "lineWidth": 4.6875,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zHF",
+        "control": "Slow",
+        "duration": 2,
+        "isDebuff": true,
+        "name": "Làm chậm",
+        "modifiers": [
+          {
+            "source": "slow_boss_zHF",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zHF",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "model": "BreathOfFrostMissile.mdl",
+      "heightOffset": 0.78125,
+      "scale": 1,
+      "distance": 14.0625,
+      "speed": 15
+    }
+  ],
+  "sources": {
+    "travel": "jass:zHF R2I(900/30), V5a flaj=1/32",
+    "damage": "jass:wm1b VrK WV, FE, GroupAddUnit",
+    "control": "jass:wm1b zzT 100% 2s",
+    "vfx": "jass:zHF BreathOfFrostMissile, Z +50wc3"
+  }
+}

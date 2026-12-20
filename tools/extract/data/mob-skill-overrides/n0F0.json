@@ -1,0 +1,16 @@
+{
+  "unitId": "n0F0",
+  "name": "Tử Sam Long Vương",
+  "abilities": {
+    "attack": {
+      "fn": "zBU",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0F0: FE = BaseDamage*OV(=1)*nI0o8*5 → zBU(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zgB",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0F0: fw*OV*nI0o8*20 -> zgB"
+    }
+  }
+}

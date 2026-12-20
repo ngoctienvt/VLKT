@@ -1,0 +1,54 @@
+{
+  "functionName": "zi2",
+  "jass": "zi2: 3 đạn ziH từ boss hướng mục tiêu, lệch 0/+15/−15°; mỗi đạn xuất phát cách 50wc3, bay 30wc3/nhịp (15 m/s) 30 nhịp, bán kính 100wc3, mỗi địch trúng 1 lần: FE hệ Thủy, tê liệt 15%/2s, mất 10% nội lực",
+  "template": "area",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "branchAnglesDeg": [
+      0,
+      15,
+      -15
+    ],
+    "travelSpeed": 15,
+    "missileStartOffset": 0.78125,
+    "length": 14.84375,
+    "lineWidth": 3.125,
+    "element": "Thuy",
+    "targetManaLossPct": 0.1,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zi2",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Root",
+        "controlRatePct": 15
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "DruidoftheTalonMissile.mdl",
+      "from": "caster",
+      "anglesRelative": true,
+      "angles": [
+        0,
+        15,
+        -15
+      ],
+      "speed": 15,
+      "distance": 14.0625,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "angles": "jass:zi2 cS=VQr(boss,BL); ziH(…,cS), ziH(…,cS+15), ziH(…,cS-15)",
+    "missile": "jass:ziH VK2/VKi = x+50·cos(cS); VKg=R2I($384/30)=30 nhịp; V5a(flaj) → qUrdj +30wc3/nhịp; model DruidoftheTalonMissile",
+    "hit": "jass:qUrdj GroupEnumUnitsInRange(…,$64) 100wc3, IsUnitInGroup(VKc) mỗi địch 1 lần",
+    "damage": "jass:qUrdj VrK(VKH,lu,WV,VKl,fM): WV=true → phòng thủ nội; fM = Thủy (z8E 3, DMU[3])",
+    "root": "jass:qUrdj zz5(VKH,lu,15,2) tê liệt 15% 2s",
+    "mana": "jass:qUrdj SetUnitState(lu,MANA,mana*.9)"
+  }
+}

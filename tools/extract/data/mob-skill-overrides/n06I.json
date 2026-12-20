@@ -1,0 +1,16 @@
+{
+  "unitId": "n06I",
+  "name": "Phong Dương",
+  "abilities": {
+    "attack": {
+      "fn": "znm",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n06I: fw*OV*nI0o8*5 → znm(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zBB",
+      "feCoef": 16,
+      "feSource": "jass:z0C n06I: FE = BaseDamage*OV*nI0o8*16 → zBB(lA,FE,c7,cZ,GetUnitFacing(lA),true)"
+    }
+  }
+}

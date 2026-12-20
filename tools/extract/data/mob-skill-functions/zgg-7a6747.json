@@ -1,0 +1,46 @@
+{
+  "functionName": "zgG",
+  "template": "area",
+  "jass": "zgG -> fkjgx -> zgq -> bUhu1 fW FE +0.5s; +/-200 wc3, r150, 20 x 0.2s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Physical",
+    "waves": 20,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgG",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "duration": 1,
+        "controlRatePct": 100
+      }
+    ],
+    "scatterSquareHalf": 3.125,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "delay": 0.5,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "model": "EFF_rock.mdl",
+      "anchor": "target",
+      "kind": "scatter",
+      "square": true,
+      "radius": 3.125,
+      "at": 0.2,
+      "every": 0.2,
+      "repeat": 20,
+      "count": 1
+    }
+  ]
+}

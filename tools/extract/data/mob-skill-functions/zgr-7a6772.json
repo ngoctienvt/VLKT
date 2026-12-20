@@ -1,0 +1,33 @@
+{
+  "functionName": "zgr",
+  "template": "area",
+  "jass": "zgr: r600 fW zzy 600/1s zgu -> bOwx0 WV FE 20x1s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 9.375,
+    "damageKind": "Physical",
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "ignoreDodge": false,
+        "cleansablePoison": false,
+        "delay": 1,
+        "waves": 20,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ],
+    "knockbackDistance": 9.375,
+    "knockbackSeconds": 1
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "EFF_flame1.mdl",
+      "count": 1
+    }
+  ]
+}

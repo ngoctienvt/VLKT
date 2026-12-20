@@ -1,0 +1,43 @@
+{
+  "functionName": "ziw",
+  "template": "area",
+  "jass": "ziw: r400 zzj 4s zix -> osall WV FE 5x1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Internal",
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "ignoreDodge": false,
+        "cleansablePoison": false,
+        "delay": 1,
+        "waves": 5,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ],
+    "statScale": 0,
+    "ignoreDodge": true,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_ziw",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "duration": 4,
+        "control": "Seal",
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "CBB_effect3.mdl",
+      "count": 1
+    }
+  ]
+}

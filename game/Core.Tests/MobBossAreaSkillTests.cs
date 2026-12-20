@@ -11,20 +11,402 @@ public sealed class MobBossAreaSkillTests
 {
     private static MobSkillKitDef Kit(string unitId)
     {
-        ContentDatabase.LoadFromDirectory(TestPaths.Content);
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         return MobSkillCatalog.For(unitId)!;
+    }
+
+    [Theory]
+    [InlineData("n06W", 16)]
+    [InlineData("n0DR", 20)]
+    public void FirestoneTracksOnlySurvivingVictimsAfterImpact(string id, int coefficient)
+    {
+        var skill = Kit(id).Point!;
+        var area = Assert.Single(skill.Effects);
+        var tick = Assert.Single(area.OnHit);
+        Assert.Equal(250.0 / 64, area.Radius);
+        Assert.Equal(0.051 * coefficient, area.ScaleAt(1), 8);
+        Assert.Equal(area.ScaleAt(1), tick.ScaleAt(1));
+        Assert.Equal(DamageKind.Physical, tick.DamageKind);
+        Assert.Contains(area.HitBuffs, b => b.Control == ControlStatus.Stun && b.Duration == 5);
+        Assert.Contains(area.HitBuffs, b => b.Control == ControlStatus.Wounded && b.Duration == 2);
+        Assert.Contains(skill.Vfx.Steps, s => s.Model == "EFF_firestone2.mdx" && s.Anchor == "target");
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        var victim = targets[0];
+        var second = CombatTestKit.Dummy("second", victim.X + 249.0 / 64, 0);
+        var outside = CombatTestKit.Dummy("outside", victim.X + 251.0 / 64, 0);
+        world.EntitySource = () => new[] { boss, victim, second, outside };
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        world.Tick(1.25);
+        Assert.Empty(strikes);
+        world.Tick(0.25);
+        var hits = Assert.Single(strikes).Hits;
+        Assert.Equal(2, hits.Count);
+        Assert.Contains(hits, h => h.VictimId == second.Id);
+        Assert.Contains(hits, h => h.VictimId == victim.Id);
+        second.CurrentHp = 0;
+        victim.X += 10;
+        for (int i = 1; i <= 5; i++)
+        {
+            world.Tick(0.25);
+            Assert.Equal(i, strikes.Count);
+            world.Tick(0.25);
+            Assert.Equal(i + 1, strikes.Count);
+            Assert.Equal(victim.Id, Assert.Single(strikes.Last().Hits).VictimId);
+        }
+        world.Tick(1);
+        Assert.Equal(6, strikes.Count);
     }
 
     private static string FirstUnitWith(string fn)
     {
         Kit("n050");
-        var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText((TestPaths.Content + "/mob-skills.json")));
+        var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(Path.Combine(TestPaths.ContentDir, "mob-skills.json")));
         foreach (var kit in doc.RootElement.EnumerateArray())
             foreach (var slot in new[] { "instant", "line", "point", "attack" })
                 if (kit.GetProperty(slot).ValueKind == System.Text.Json.JsonValueKind.Object
                     && kit.GetProperty(slot).GetProperty("sources").TryGetProperty("fn", out var f) && f.GetString()!.StartsWith("jass:" + fn + " "))
                     return kit.GetProperty("unitId").GetString()!;
         throw new InvalidOperationException(fn);
+    }
+
+    [Theory]
+    [InlineData("n04A", 16)]
+    [InlineData("n0B7", 16)]
+    public void FivePulseDoomDeathAreaUsesRootAndDoomRing(string id, int coefficient)
+    {
+        var skill = Kit(id).Point!;
+        var area = Assert.Single(skill.Effects);
+        Assert.Equal(600.0 / 64, area.Radius);
+        Assert.Equal(5, area.Waves);
+        Assert.Equal(1, area.Delay);
+        Assert.Equal(1, area.WaveInterval);
+        Assert.Equal(0.051 * coefficient, area.ScaleAt(1), 8);
+        Assert.Equal(DamageKind.Internal, area.DamageKind);
+        Assert.Empty(area.HitBuffs);
+        var root = Assert.Single(area.PreDamageDebuffs);
+        Assert.Equal(ControlStatus.Root, root.Control);
+        Assert.Equal(100, root.ControlRatePct);
+        Assert.Equal(0.5, root.Duration);
+        Assert.Empty(root.Modifiers);
+        Assert.Contains(skill.Vfx.Steps, s => s.Model == "DoomDeath.mdl" && s.Kind == "ring" && s.Anchor == "target"
+            && s.Count == 19 && s.Radius == 300d / 64 && s.StartDeg == 0 && s.StepDeg == 20
+            && s.At == 1 && s.Repeat == 5 && s.Every == 1);
+
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        var victim = targets[0];
+        const double center = 6;
+        victim.X = center;
+        var outside = CombatTestKit.Dummy("outside", center + 600d / 64 + .001, 0);
+        world.EntitySource = () => new[] { boss, victim, outside };
+        var strikes = new List<StrikeRecord>();
+        var hpAtRoot = new List<double>();
+        world.OnStrike += strikes.Add;
+        world.OnBuff += b =>
+        {
+            if (b.BuffId != root.Id) return;
+            Assert.Equal(victim.Id, b.EntityId);
+            hpAtRoot.Add(victim.CurrentHp);
+        };
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        victim.X += 600d / 64;
+        boss.X = -30;
+        for (int pulse = 1; pulse <= 5; pulse++)
+        {
+            double hp = victim.CurrentHp;
+            world.Tick(.999);
+            Assert.Equal(pulse - 1, strikes.Count);
+            world.Tick(.001);
+            Assert.Equal(pulse, strikes.Count);
+            Assert.Equal(pulse, hpAtRoot.Count);
+            Assert.Equal(hp, hpAtRoot[^1]);
+            Assert.True(victim.CurrentHp < hp);
+            Assert.Equal(center, strikes[^1].X);
+            Assert.Equal(victim.Id, Assert.Single(strikes[^1].Hits).VictimId);
+            Assert.False(victim.Buffs.CanMove);
+            Assert.True(victim.Buffs.CanAttack && victim.Buffs.CanCast);
+            victim.Tick(.499);
+            Assert.False(victim.Buffs.CanMove);
+            victim.Tick(.002);
+            Assert.True(victim.Buffs.CanMove);
+        }
+        Assert.Equal(0, world.PendingCount);
+    }
+
+    [Theory]
+    [InlineData("n02M", 16)]
+    [InlineData("n04G", 16)]
+    public void DuLongSuyViUsesPhysicalArmorBonusAndKnockback(string id, int coefficient)
+    {
+        var skill = Kit(id).Point!;
+        var area = Assert.Single(skill.Effects);
+        Assert.Equal(450.0 / 64, area.Radius);
+        Assert.Equal(DamageKind.Physical, area.DamageKind);
+        Assert.Equal(3, area.ArmorBonusDamageCap);
+        Assert.Equal(0, area.ArmorCompensationCap);
+        Assert.Equal("cast", area.KnockbackDirection);
+        Assert.Empty(area.HitBuffs);
+        var proc = Assert.Single(area.Procs);
+        Assert.Equal(7, proc.ChanceBase);
+        Assert.Equal(80, proc.ChanceCap);
+        Assert.Equal(1.7, proc.DamageMultiplier);
+        Assert.Equal(ControlStatus.Stun, proc.TargetBuff!.Control);
+        Assert.Equal(100, proc.TargetBuff.ControlRatePct);
+        Assert.Equal(2, proc.TargetBuff.Duration);
+        Assert.Equal(300.0 / 64, area.KnockbackDistance);
+        Assert.Equal(0.5, area.KnockbackSeconds);
+        Assert.Equal(0.051 * coefficient, area.ScaleAt(1), 8);
+        Assert.Contains(skill.Vfx.Steps, s => s.Model == "CBB_slam.mdl" && s.Anchor == "target");
+
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        var victim = targets[0];
+        victim.X = 2;
+        world.EntitySource = () => new[] { boss, victim };
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        world.Tick(0);
+        var hit = Assert.Single(Assert.Single(strikes).Hits);
+        Assert.Equal(victim.Id, hit.VictimId);
+        world.Tick(0.5);
+        Assert.True(victim.X > 2);
+    }
+
+    [Theory]
+    [InlineData("n02M")]
+    [InlineData("n04G")]
+    public void DuLongSharesOneProcAndCapsPhysicalArmorBonusPerTarget(string id)
+    {
+        var skill = Kit(id).Point!;
+        bool withProc = false, withoutProc = false;
+        for (int seed = 1; seed <= 128 && !(withProc && withoutProc); seed++)
+        {
+            var (world, boss, targets) = CombatTestKit.Setup(skill, seed: seed);
+            var victims = targets.Take(3).ToArray();
+            foreach (var v in victims) { v.X = 4; v.Z = 0; }
+            victims[1].BaseStats.NgoaiPhong = 50;
+            victims[2].BaseStats.NgoaiPhong = 300;
+            world.EntitySource = () => victims.Append(boss);
+            var hits = new List<HitEntry>();
+            world.OnStrike += r => hits.AddRange(r.Hits);
+            Assert.True(world.TryMobCast(boss, skill, victims[0]));
+            Assert.Equal(3, hits.Count);
+            bool proc = victims[0].Buffs.GetActiveControl().HasFlag(ControlStatus.Stun);
+            Assert.All(victims, v => Assert.Equal(proc, v.Buffs.GetActiveControl().HasFlag(ControlStatus.Stun)));
+            double NonCritical(int index)
+            {
+                var hit = hits.Single(h => h.VictimId == victims[index].Id);
+                return hit.Damage / (hit.IsCrit ? 1.5 : 1);
+            }
+            double damage = NonCritical(0);
+            Assert.Equal(832.32 * (proc ? 1.7 : 1), damage, 6);
+            Assert.Equal(damage * (1 + 4d / 3) / 1.5, NonCritical(1), 6);
+            Assert.Equal(damage * 3 / 4, NonCritical(2), 6);
+            if (proc) withProc = true; else withoutProc = true;
+        }
+        Assert.True(withProc && withoutProc);
+    }
+
+    [Theory]
+    [InlineData("n02M")]
+    [InlineData("n04G")]
+    public void DuLongKnockdownRollsAfterPushAndUsesWholeTimerTicks(string id)
+    {
+        var skill = Kit(id).Point!;
+        var bonus = Assert.Single(skill.Effects).CaoCap!;
+        Assert.Equal(20, bonus.TargetKnockdownChanceBase);
+        Assert.Equal(5, bonus.TargetKnockdownChancePerRl);
+        Assert.Equal(3, bonus.TargetKnockdownSeconds);
+        bool applied = false, resisted = false;
+        for (int seed = 1; seed <= 64 && !(applied && resisted); seed++)
+        {
+            var (world, boss, targets) = CombatTestKit.Setup(skill, seed: seed);
+            boss.MatTichCaoCapLevel = 1;
+            var victim = targets[0];
+            victim.BaseStats.ControlDurationReducePct = .3;
+            world.EntitySource = () => new[] { boss, victim };
+            var buffs = new List<BuffRecord>();
+            world.OnBuff += buffs.Add;
+            Assert.True(world.TryMobCast(boss, skill, victim));
+            int push = buffs.FindIndex(b => b.BuffId == "knockback_skill");
+            int down = buffs.FindIndex(b => b.BuffId.StartsWith("kd_cc_"));
+            Assert.True(push >= 0);
+            if (down < 0) { resisted = true; continue; }
+            applied = true;
+            Assert.True(down > push);
+            Assert.Equal(73d / 32, buffs[down].Duration);
+            Assert.Equal("Clip:death*1.5", victim.AnimState);
+            Assert.False(victim.Buffs.CanCast);
+            victim.Tick(73d / 32);
+            Assert.Equal("Stand", victim.AnimState);
+            Assert.True(victim.Buffs.CanCast);
+        }
+        Assert.True(applied && resisted);
+    }
+
+    [Fact]
+    public void DuLongDoesNotExtendAnExistingKnockdown()
+    {
+        var skill = Kit("n02M").Point!;
+        var (world, boss, targets) = CombatTestKit.Setup(skill, seed: 1);
+        boss.MatTichCaoCapLevel = 4;
+        var victim = targets[0];
+        world.EntitySource = () => new[] { boss, victim };
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        Assert.True(victim.Buffs.GetActiveControl().HasFlag(ControlStatus.Knockdown));
+        victim.Tick(1);
+        var seq = victim.ActionSeq;
+        boss.SkillCooldowns.Clear();
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        Assert.Equal(seq, victim.ActionSeq);
+        Assert.Equal(2, Assert.Single(victim.Buffs.ActiveBuffs,
+            b => b.Def.Control == ControlStatus.Knockdown).Remaining);
+    }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 100)]
+    public void DuLongNoKnockdownWithoutTierOrAgainstImmunity(int tier, int immunity)
+    {
+        var skill = Kit("n02M").Point!;
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        boss.MatTichCaoCapLevel = tier;
+        targets[0].BaseStats.ControlImmunePct = immunity;
+        world.EntitySource = () => new[] { boss, targets[0] };
+        Assert.True(world.TryMobCast(boss, skill, targets[0]));
+        Assert.False(targets[0].Buffs.GetActiveControl().HasFlag(ControlStatus.Knockdown));
+    }
+
+    [Fact]
+    public void ZhiLaunchesEightFacingRelativeMissilesWithSealAndHpLoss()
+    {
+        var skill = Kit("n06U").Instant!;
+        var area = Assert.Single(skill.Effects);
+        Assert.Equal(new double[] { 0, 45, 90, 135, 180, 225, 270, 315 }, area.BranchAnglesDeg);
+        Assert.Equal(1000.0 / 64, area.Length);
+        Assert.Equal(25.0 / 0.03125 / 64, area.TravelSpeed);
+        Assert.Equal(2 * 120.0 / 64, area.LineWidth);
+        Assert.Equal(0.1, area.TargetHpLossPct);
+        Assert.Equal(ControlStatus.Seal, Assert.Single(area.HitBuffs).Control);
+        Assert.Equal(1, area.HitBuffs[0].Duration);
+        Assert.Contains(skill.Vfx.Steps, s => s.Model == "EFF_pttx446.mdl" && s.Angles.Count == 8);
+
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        var victim = targets[0];
+        victim.X = 120.0 / 64;
+        victim.Z = 0;
+        double hp = victim.CurrentHp;
+        world.EntitySource = () => new[] { boss, victim };
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        world.Tick(1.0 / 32);
+        Assert.NotEmpty(strikes);
+        Assert.Contains(strikes.SelectMany(s => s.Hits), h => h.VictimId == victim.Id);
+        Assert.True(victim.CurrentHp < hp);
+        Assert.Contains(victim.Buffs.ActiveBuffs, b => b.Def.Control == ControlStatus.Seal);
+    }
+
+    [Theory]
+    [InlineData("n04T", 16)]
+    [InlineData("n080", 16)]
+    [InlineData("n0ES", 20)]
+    public void SevenLaneWoundSamplesEveryStep(string id, int coefficient)
+    {
+        var skill = Kit(id).Line!;
+        var eff = Assert.Single(skill.Effects);
+        Assert.Equal(0.051 * coefficient, eff.ScaleAt(1), 8);
+        Assert.Equal(new double[] { 0, -10, -20, 10, 20, 30, -30 }, eff.BranchAnglesDeg);
+        Assert.Equal(eff.BranchAnglesDeg, skill.Vfx.Steps.Single(s => s.Kind == "sweep").Angles);
+        Assert.Equal(5, Assert.Single(eff.HitBuffs).Duration);
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        var victim = targets[0];
+        victim.X = 14; victim.Z = 0;
+        world.EntitySource = () => new[] { boss, victim };
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        Assert.Empty(strikes);
+        world.Tick(1.0 / 32);
+        Assert.Equal(7, strikes.Count);
+        Assert.Contains(strikes, s => Math.Abs(s.X - 80.0 / 64) < 1e-6 && Math.Abs(s.Z) < 1e-6);
+        world.Tick(1);
+        Assert.Equal(7 * 33, strikes.Count);
+        Assert.Equal(1040.0 / 64, strikes.Max(s => s.X), 6);
+        // 800, 830, ..., 980 wc3 fall within 100 wc3 of x=896 on the centre lane.
+        Assert.Equal(7, strikes.SelectMany(s => s.Hits).Count(h => h.VictimId == victim.Id));
+    }
+
+    [Theory]
+    [InlineData("n05V", false)]
+    [InlineData("n05V", true)]
+    [InlineData("n0CA", true)]
+    [InlineData("n0ET", true)]
+    public void BossThaiAtTamThanhHitsOncePerSword(string id, bool radial)
+    {
+        var kit = Kit(id);
+        var skill = (radial ? kit.Instant : kit.Line)!;
+        var eff = Assert.Single(skill.Effects);
+        var angles = radial ? Enumerable.Range(0, 12).Select(i => i * 30.0).ToArray() : new double[] { -15, 0, 15 };
+        Assert.Equal(angles, eff.BranchAnglesDeg);
+        Assert.Equal(angles, skill.Vfx.Steps.Single(s => s.Kind == "sweep").Angles);
+        Assert.Empty(eff.Procs);
+        Assert.Equal(100, eff.KnockbackChancePct);
+        Assert.Equal(0.051 * 16, eff.ScaleAt(1), 8);
+        Assert.Equal(20, eff.TravelSpeed, 8);
+        Assert.Equal(70.0 / 64, eff.MissileStartOffset, 8);
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        var far = targets[0]; far.X = 12; far.Z = 0;
+        var near = targets[1]; near.X = 3; near.Z = 0;
+        world.EntitySource = () => new[] { boss, far, near };
+        var hitIds = new List<string>();
+        world.OnStrike += r => hitIds.AddRange(r.Hits.Select(h => h.VictimId));
+        Assert.True(world.TryMobCast(boss, skill, far));
+        for (int i = 0; i < 32; i++) world.Tick(1.0 / 32);
+        Assert.Single(hitIds, x => x == far.Id);
+        Assert.Equal(3, hitIds.Count(x => x == near.Id));
+    }
+
+    [Theory]
+    [InlineData("n07O n08A n0BF", 16)]
+    [InlineData("n0EZ", 30)]
+    public void ThreeBladeWaveBossHasEightTimedStepsPerLane(string ids, int coefficient)
+    {
+        foreach (string id in ids.Split(' '))
+        {
+            var skill = Kit(id).Line!;
+            var eff = Assert.Single(skill.Effects);
+            Assert.Equal(3, eff.BranchAnglesDeg.Count);
+            Assert.True(eff.BranchWaves);
+            Assert.Equal(8, eff.Waves);
+            Assert.Equal(.2, eff.WaveInterval, 8);
+            Assert.Equal(0.051 * coefficient, eff.ScaleAt(1), 8);
+            var (world, boss, targets) = CombatTestKit.Setup(skill);
+            targets[0].BaseStats.BoQuaNeTranhPct = 100;
+            var strikes = new List<StrikeRecord>(); world.OnStrike += strikes.Add;
+            Assert.True(world.TryMobCast(boss, skill, targets[0]));
+            world.Tick(2);
+            Assert.Equal(24, strikes.Count);
+            Assert.Equal(0, strikes.Select(x => x.Wave).Distinct().Min());
+            Assert.Equal(7, strikes.Select(x => x.Wave).Distinct().Max());
+        }
+    }
+
+    [Fact]
+    public void FallingLightningHasTwentyFourIndependentDrops()
+    {
+        var skill = Kit("n086").Instant!;
+        var eff = Assert.Single(skill.Effects);
+        Assert.Equal(24, eff.Waves);
+        Assert.Equal(.1, eff.WaveInterval, 8);
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        targets[0].BaseStats.BoQuaNeTranhPct = 100;
+        var strikes = new List<StrikeRecord>(); world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, targets[0]));
+        world.Tick(3);
+        Assert.Equal(24, strikes.Count);
+        Assert.All(strikes, x => Assert.Equal(0, x.EffectIndex));
     }
 
     [Theory]
@@ -467,5 +849,133 @@ public sealed class MobBossAreaSkillTests
         Assert.Equal((SkillShape.SelfCircle, 800.0 / 64, 0.051 * 60), (e.Shape, e.Radius, e.StatScale));
         var stun = e.HitBuffs.Single();
         Assert.Equal((100.0, ControlStatus.Stun, 3.0), (stun.ControlRatePct, stun.Control, stun.Duration));
+    }
+
+    [Fact]
+    public void ZgiKeepsFixedPointAndRunsThirtyPointFifteenSecondPulses()
+    {
+        var skill = Kit("n0BG").Point!;
+        var effect = Assert.Single(skill.Effects);
+        Assert.Equal(SkillShape.TargetCircle, effect.Shape);
+        Assert.Equal(160.0 / 64, effect.Radius, 8);
+        Assert.Equal(30, effect.Waves);
+        Assert.Equal(.15, effect.WaveInterval, 8);
+        Assert.Equal(.15, effect.Delay, 8);
+        var stun = Assert.Single(effect.HitBuffs);
+        Assert.Equal((50.0, ControlStatus.Stun, 1.0), (stun.ControlRatePct, stun.Control, stun.Duration));
+
+        var (world, boss, targets) = CombatTestKit.Setup(skill, seed: 2);
+        var target = targets[0];
+        target.BaseStats.BoQuaNeTranhPct = 100;
+        world.EntitySource = () => new[] { boss, target };
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, target));
+        world.Tick(.15);
+        Assert.Single(strikes);
+        world.Tick(30 * .15);
+        Assert.Equal(30, strikes.Count);
+        Assert.All(strikes, x => Assert.Equal(target.Id, Assert.Single(x.Hits).VictimId));
+    }
+
+    [Fact]
+    public void ZgIStartsAheadOfCasterAndUsesSealOnFirstContact()
+    {
+        var skill = Kit("n073").Line!;
+        var effect = Assert.Single(skill.Effects);
+        Assert.Equal(15.625, effect.Length, 8);
+        Assert.Equal(5.0, effect.TravelSpeed, 8);
+        Assert.Equal(320.0 / 64, effect.LineWidth, 8);
+        Assert.Equal(80.0 / 64, effect.MissileStartOffset, 8);
+        Assert.False(effect.StopOnFirstHit);
+        Assert.Contains("zIyrm", skill.Description);
+        Assert.Contains("EFF_gioloc2.mdl", skill.Vfx.Steps.Select(x => x.Model));
+    }
+
+    [Fact]
+    public void Z2eSchedulesTenThreeLaneBranchWaves()
+    {
+        var skill = Kit("n08D").Line!;
+        var effect = Assert.Single(skill.Effects);
+        Assert.Empty(effect.BranchAnglesDeg);
+        Assert.False(effect.BranchWaves);
+        Assert.Equal(10, effect.Waves);
+        Assert.Equal(.3, effect.WaveInterval, 8);
+        Assert.Equal(150.0 / 64, effect.WaveAdvance, 8);
+        Assert.Equal(150.0 / 64 / .3, effect.TravelSpeed, 8);
+        Assert.Equal(400.0 / 64, effect.LineWidth, 8);
+        var seal = Assert.Single(effect.HitBuffs);
+        Assert.Equal((ControlStatus.Seal, 100.0, 2.0), (seal.Control, seal.ControlRatePct, seal.Duration));
+        var dot = Assert.Single(effect.OnHit);
+        Assert.Equal((3, 1.0, 1.0), (dot.Waves, dot.WaveInterval, dot.Delay));
+
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        targets[0].BaseStats.BoQuaNeTranhPct = 100;
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, targets[0]));
+        world.Tick(3.1);
+        Assert.True(strikes.Count >= 10);
+        Assert.All(Enumerable.Range(0, 10), wave => Assert.Contains(strikes, x => x.Wave == wave));
+    }
+
+    [Theory]
+    [InlineData("n032", 16, 200.0 / 64)]
+    [InlineData("n0CC", 32, 200.0 / 64)]
+    [InlineData("n0EY", 99, 200.0 / 64)]
+    public void Zd3UsesLuchHopGeometryAndBossCoefficient(string id, int coefficient, double radius)
+    {
+        var skill = Kit(id).All().Single(x => x.Sources.TryGetValue("fn", out var fn) && fn.StartsWith("jass:zd3 "));
+        var effect = Assert.Single(skill.Effects);
+        Assert.Equal(coefficient * .051, effect.ScaleAt(1), 8);
+        Assert.Equal(SkillShape.TargetCircle, effect.Shape);
+        Assert.Equal(radius, effect.Radius, 8);
+        Assert.Contains("100wc3", skill.Description);
+        Assert.Contains("zzQ", skill.Description);
+    }
+
+    [Fact]
+    public void ZnTUsesDelayedBonLoiAreaWithFacingKnockback()
+    {
+        var skill = Kit("n043").Point!;
+        Assert.StartsWith("jass:znT ", skill.Sources["fn"]);
+        var effect = Assert.Single(skill.Effects);
+        Assert.Equal(150.0 / 64, effect.Radius, 8);
+        Assert.Equal(4.0 / 32, effect.Delay, 8);
+        Assert.Equal(4.6875, effect.KnockbackDistance, 8);
+        Assert.Equal(.5, effect.KnockbackSeconds, 8);
+        Assert.Equal("cast", effect.KnockbackDirection);
+    }
+
+    [Theory]
+    [InlineData("n033", 16)]
+    [InlineData("n06H", 16)]
+    [InlineData("n0C7", 24)]
+    public void ZcqUsesDelayedDaiLucKimCangArea(string id, int coefficient)
+    {
+        var skill = Kit(id).Point!;
+        var hero = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["thieu_lam_tt_12"];
+        Assert.Equal(10.0 / 32, Assert.Single(hero.Effects).Delay);
+        foreach (var variant in new[] { hero, skill })
+            Assert.Contains(variant.Vfx.Steps, s => s.Kind == "hit" && s.Model == "TLTT_targeteffect1.mdl" && s.Anchor == "chest");
+        Assert.Equal(0.051 * coefficient, skill.Effects.Single().ScaleAt(1), 8);
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        var victim = targets[0];
+        var edge = CombatTestKit.Dummy("edge", victim.X + 299d / 64, 0);
+        var outside = CombatTestKit.Dummy("outside", victim.X + 301d / 64, 0);
+        world.EntitySource = () => new[] { boss, victim, edge, outside };
+        var strikes = new List<StrikeRecord>();
+        world.OnStrike += strikes.Add;
+        Assert.True(world.TryMobCast(boss, skill, victim));
+        world.Tick(9d / 32);
+        Assert.Empty(strikes);
+        victim.X += 10;
+        world.Tick(1d / 32);
+        Assert.Equal(edge.Id, Assert.Single(Assert.Single(strikes).Hits).VictimId);
+        Assert.StartsWith("jass:zcq ", skill.Sources["fn"]);
+        var effect = Assert.Single(skill.Effects);
+        Assert.Equal(300.0 / 64, effect.Radius, 8);
+        Assert.Equal(10.0 / 32, effect.Delay, 8);
+        Assert.Contains(effect.Procs, p => p.DamageMultiplier == 2);
     }
 }

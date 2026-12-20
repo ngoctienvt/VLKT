@@ -1,0 +1,11 @@
+{
+  "unitId": "n0DY",
+  "name": "Thiên Diện",
+  "abilities": {
+    "attack": {
+      "fn": "zoi",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DY: FE = BaseDamage*OV(=1)*nI0o8*5 → zoi(lA,FE,BL)"
+    }
+  }
+}

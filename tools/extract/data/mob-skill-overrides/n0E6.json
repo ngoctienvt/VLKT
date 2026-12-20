@@ -1,0 +1,16 @@
+{
+  "unitId": "n0E6",
+  "name": "Đào Hoa Đảo Chủ Hoàng Long",
+  "abilities": {
+    "point": {
+      "fn": "zoB",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0E6: fw*OV*nI0o8*20 → zoB(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zHa",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0E6 fw*OV*nI0o8*5 → zHa(lA,FE,BL)"
+    }
+  }
+}

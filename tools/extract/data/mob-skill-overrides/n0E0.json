@@ -1,0 +1,16 @@
+{
+  "unitId": "n0E0",
+  "name": "Ám Liệp",
+  "abilities": {
+    "point": {
+      "fn": "zgs",
+      "feCoef": 50,
+      "feSource": "jass:z0C n0E0: FE = BaseDamage*OV*nI0o8*50 → zgs(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zo9",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0E0: fw*OV*nI0o8*5 → zo9(lA,FE,BL)"
+    }
+  }
+}

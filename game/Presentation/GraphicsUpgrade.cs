@@ -5,12 +5,12 @@ namespace VLKT.Presentation;
 public enum WeatherMode { Clear, Rain, Snow }
 
 /// <summary>
-/// Phase 8 — Forward+ High-Quality Graphics Stack:
-/// - Directional sun/moon light with soft cascaded shadows
-/// - WorldEnvironment with ACES tonemapping, SDFGI, SSAO, SSIL, Glow/Bloom, Volumetric Fog
-/// - Dynamic Day-Night cycle
-/// - Weather particle overlay (Rain / Snow)
-/// - Optional quality toggle for lower-end PCs (defaults to Ultra)
+/// Forward+ graphics stack:
+/// - Directional sun/moon light with soft cascaded shadows tuned to the WC3 camera range
+/// - WorldEnvironment (tonemap, SSAO, sky-based ambient, color grading LUT, glow, fog, volumetric fog)
+///   driven by a per-zone <see cref="RegionAtmosphereProfile"/>
+/// - Smooth blend between zone profiles on zone change (<see cref="ApplyRegion"/>)
+/// - Ambient particles per zone, optional day–night cycle and weather overlay
 /// </summary>
 public partial class GraphicsUpgrade : Node3D
 {
@@ -18,29 +18,58 @@ public partial class GraphicsUpgrade : Node3D
     [Export] public float DayLengthSeconds { get; set; } = 360f;
     [Export] public float TimeOfDayHours { get; set; } = 11.5f; // 0..24
     [Export] public WeatherMode Weather { get; set; } = WeatherMode.Clear;
+    [Export] public float RegionBlendSeconds { get; set; } = 2.5f;
 
     public DirectionalLight3D SunLight { get; private set; } = null!;
     public WorldEnvironment WorldEnv { get; private set; } = null!;
+    public RegionAtmosphereProfile CurrentProfile { get; private set; } = RegionAtmosphereCatalog.Default;
+
     private GpuParticles3D? _weatherParticles;
+    private ProceduralSkyMaterial _skyMaterial = null!;
+    private AmbientParticleField _ambientParticles = null!;
+    private readonly RegionColorGradingLut _gradingLut = new();
+    private RegionAtmosphereProfile _blendFrom = RegionAtmosphereCatalog.Default;
+    private RegionAtmosphereProfile _blendTo = RegionAtmosphereCatalog.Default;
+    private float _blendElapsed;
+    private float _blendDuration;
+    private float _groundReferenceY;
 
     public override void _Ready()
     {
         SetupLighting();
         SetupEnvironment(ultraQuality: true);
-        ApplyTimeOfDay();
+        _ambientParticles = new AmbientParticleField { Name = "AmbientParticles" };
+        AddChild(_ambientParticles);
+        ApplyProfile(CurrentProfile);
+        if (EnableDayNightCycle) ApplyTimeOfDay();
+    }
+
+    public override void _ExitTree()
+    {
+        // Gỡ LUT khỏi Environment trước khi thoát để RenderingServer giải phóng texture 3D (tránh cảnh báo rò RID).
+        if (WorldEnv?.Environment != null)
+            WorldEnv.Environment.AdjustmentColorCorrection = null;
+        _gradingLut.Dispose();
     }
 
     private void SetupLighting()
     {
+        // Camera WC3 cách đất 18–85 m (mặc định 36 m), góc 56°: vùng nhìn thấy ở mặc định nằm khoảng 25–55 m.
+        // Dồn 4 split vào 0–120 m (30 / 48 / 78 / 120 m) để hai split giữa phủ đúng vùng chơi với độ phân giải cao;
+        // split gần dư ra nên bias thấp hơn mặc định mà không bị sọc bóng.
         SunLight = new DirectionalLight3D
         {
             Name = "SunLight",
-            LightEnergy = 1.08f,
-            LightColor = new Color(1.0f, 0.98f, 0.95f),
             ShadowEnabled = true,
-            ShadowOpacity = 0.42f,
             DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits,
-            DirectionalShadowMaxDistance = 240f,
+            DirectionalShadowMaxDistance = 120f,
+            DirectionalShadowSplit1 = 0.25f,
+            DirectionalShadowSplit2 = 0.40f,
+            DirectionalShadowSplit3 = 0.65f,
+            DirectionalShadowBlendSplits = true,
+            DirectionalShadowFadeStart = 0.85f,
+            ShadowBias = 0.04f,
+            ShadowNormalBias = 0.9f,
             ShadowBlur = 1.4f
         };
         AddChild(SunLight);
@@ -48,33 +77,30 @@ public partial class GraphicsUpgrade : Node3D
 
     public void SetupEnvironment(bool ultraQuality = true)
     {
-        var sky = new Sky { SkyMaterial = new ProceduralSkyMaterial() };
+        _skyMaterial = new ProceduralSkyMaterial();
         var env = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.Sky,
-            Sky = sky,
+            // Radiance nhỏ: bầu trời thủ tục đổi màu liên tục khi chuyển khu, và ánh sáng nền chỉ cần tần số thấp.
+            Sky = new Sky { SkyMaterial = _skyMaterial, RadianceSize = Sky.RadianceSizeEnum.Size64 },
             TonemapMode = Godot.Environment.ToneMapper.Filmic,
-            TonemapExposure = 1.02f,
-            AmbientLightSource = Godot.Environment.AmbientSource.Color,
-            AmbientLightColor = new Color(0.76f, 0.80f, 0.84f),
-            AmbientLightEnergy = 0.62f,
+            AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             AdjustmentEnabled = true,
             AdjustmentBrightness = 1.0f,
-            AdjustmentContrast = 1.02f,
-            AdjustmentSaturation = 1.02f,
             GlowEnabled = true,
-            GlowIntensity = 0.25f,
-            GlowBloom = 0.06f,
             GlowHdrThreshold = 1.25f,
             GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight,
-            SsaoEnabled = ultraQuality,
-            SsaoRadius = 1.0f,
-            SsaoIntensity = 0.55f,
+            // SSAO bật ở mọi mức: mức vừa đủ làm chân tường, gốc cây, khe mái bám đất; ultra đậm và rộng hơn.
+            SsaoEnabled = true,
+            SsaoRadius = ultraQuality ? 1.2f : 0.9f,
+            SsaoIntensity = ultraQuality ? 1.1f : 0.8f,
+            SsaoPower = 1.4f,
+            SsaoDetail = 0.5f,
+            SsaoLightAffect = 0.08f,
             SsilEnabled = false,
             SdfgiEnabled = false,
-            VolumetricFogEnabled = false,
-            VolumetricFogDensity = 0.008f,
-            VolumetricFogAlbedo = new Color(0.82f, 0.88f, 0.96f)
+            FogMode = Godot.Environment.FogModeEnum.Depth,
+            VolumetricFogLength = 80f,
         };
 
         if (WorldEnv == null)
@@ -86,6 +112,32 @@ public partial class GraphicsUpgrade : Node3D
         {
             WorldEnv.Environment = env;
         }
+        if (SunLight != null) ApplyProfile(CurrentProfile);
+    }
+
+    /// <summary>
+    /// Đổi không khí sang hồ sơ của khu <paramref name="zoneId"/>.
+    /// <paramref name="groundReferenceY"/> là cao độ mặt đất điểm vào khu, làm mốc cho sương sát đất.
+    /// </summary>
+    public void ApplyRegion(string zoneId, float groundReferenceY, bool instant = false)
+    {
+        var target = RegionAtmosphereCatalog.For(zoneId);
+        _groundReferenceY = groundReferenceY;
+        _blendFrom = CurrentProfile;
+        _blendTo = target;
+        _blendElapsed = 0f;
+        _blendDuration = instant ? 0f : RegionBlendSeconds;
+        _ambientParticles.SetKinds(target.Particles);
+        if (instant) ApplyProfile(target);
+    }
+
+    /// <summary>Áp ngay một hồ sơ tuỳ ý (dùng khi tinh chỉnh/chụp so sánh), bỏ qua danh mục khu.</summary>
+    public void PreviewProfile(RegionAtmosphereProfile profile, float groundReferenceY)
+    {
+        _groundReferenceY = groundReferenceY;
+        _blendFrom = _blendTo = profile;
+        _ambientParticles.SetKinds(profile.Particles);
+        ApplyProfile(profile);
     }
 
     public void SetWeather(WeatherMode mode)
@@ -126,9 +178,59 @@ public partial class GraphicsUpgrade : Node3D
 
     public override void _Process(double delta)
     {
+        if (!ReferenceEquals(CurrentProfile, _blendTo))
+        {
+            _blendElapsed += (float)delta;
+            float t = _blendDuration <= 0f ? 1f : _blendElapsed / _blendDuration;
+            // smoothstep cho cảm giác chuyển cảnh mềm ở hai đầu
+            float eased = Mathf.SmoothStep(0f, 1f, Mathf.Min(t, 1f));
+            ApplyProfile(t >= 1f ? _blendTo : RegionAtmosphereProfile.Lerp(_blendFrom, _blendTo, eased));
+        }
+
         if (!EnableDayNightCycle || DayLengthSeconds <= 0) return;
         TimeOfDayHours = (TimeOfDayHours + (float)delta * (24f / DayLengthSeconds)) % 24f;
         ApplyTimeOfDay();
+    }
+
+    private void ApplyProfile(RegionAtmosphereProfile p)
+    {
+        CurrentProfile = p;
+        SunLight.Rotation = new Vector3(p.SunPitch, p.SunYaw, 0f);
+        SunLight.LightEnergy = p.SunEnergy;
+        SunLight.LightColor = p.SunColor;
+        SunLight.ShadowOpacity = p.ShadowOpacity;
+
+        _skyMaterial.SkyTopColor = p.SkyTop;
+        _skyMaterial.SkyHorizonColor = p.SkyHorizon;
+        _skyMaterial.GroundHorizonColor = p.GroundHorizon;
+        _skyMaterial.GroundBottomColor = p.GroundBottom;
+
+        var env = WorldEnv.Environment;
+        env.AmbientLightColor = p.AmbientColor;
+        env.AmbientLightEnergy = p.AmbientEnergy;
+        env.AmbientLightSkyContribution = p.AmbientSkyContribution;
+        env.TonemapExposure = p.Exposure;
+        env.AdjustmentContrast = p.Contrast;
+        env.AdjustmentSaturation = p.Saturation;
+        env.GlowIntensity = p.GlowIntensity;
+        env.GlowBloom = p.GlowBloom;
+        env.AdjustmentColorCorrection = _gradingLut.For(p.GradeShadowTint, p.GradeHighlightTint);
+
+        env.FogEnabled = p.UsesFog;
+        env.FogDensity = p.FogDensity;
+        env.FogDepthBegin = p.FogDepthBegin;
+        env.FogDepthEnd = p.FogDepthEnd;
+        env.FogLightColor = p.FogColor;
+        env.FogSunScatter = p.FogSunScatter;
+        env.FogAerialPerspective = p.FogAerialPerspective;
+        env.FogSkyAffect = p.FogSkyAffect;
+        env.FogHeight = _groundReferenceY + p.FogHeightAboveGround;
+        env.FogHeightDensity = p.FogHeightDensity;
+
+        env.VolumetricFogEnabled = p.UsesVolumetricFog;
+        env.VolumetricFogDensity = p.VolumetricDensity;
+        env.VolumetricFogAlbedo = p.VolumetricAlbedo;
+        env.VolumetricFogAnisotropy = p.VolumetricAnisotropy;
     }
 
     private void ApplyTimeOfDay()

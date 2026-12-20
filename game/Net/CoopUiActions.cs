@@ -176,6 +176,17 @@ public partial class CoopNetworkManager
             case "companion": msg = ActionToggleCompanion(peerId); break;
             case "teleport": msg = ActionTeleport(peerId, a); break;
             case "heal": msg = ActionHealFull(peerId); break;
+            case "craft_gear":
+                if (Content.Sandbox == null || !int.TryParse(a,out int category) || !Content.Sects.TryGetValue(s.Entity.SectId,out var sectDef) ||
+                    !sectDef.Branches.Any(x=>x.Id==s.Entity.Branch)) return new(false,"craft_gear.invalid","Công thức hoặc nhánh không hợp lệ.");
+                bool crafted = Content.Sandbox.TryCraftGear(s.Progression,s.Inventory,s.Entity,n,category,_rng,out msg);
+                GD.Print($"[Sandbox] craft gear category={category} tier={n} success={crafted}");
+                break;
+            case "brew_potion":
+                if (Content.Sandbox == null || a is not ("hp" or "mp")) return new(false,"brew_potion.invalid","Công thức không hợp lệ.");
+                bool made = Content.Sandbox.TryBrew(s.Progression,s.Inventory,a=="hp",n,out msg);
+                GD.Print($"[Sandbox] brew {a} tier={n} success={made}");
+                break;
             case "shop_slot": msg = ActionExecuteShopSlot(peerId, a, Math.Max(1, n)); break;
             case "enhance_stone": msg = ActionEnhanceWithStone(peerId, a); break;
             case "downgrade_equip": msg = ActionDowngradeEquip(peerId, a); break;
@@ -184,6 +195,7 @@ public partial class CoopNetworkManager
             case "reset_potentials": msg = ActionResetPotentials(peerId); break;
             case "dungeon_next_stage": msg = ActionDungeonNpcAdvance(peerId); break;
             case "direct_upgrade": msg = ActionDirectNpcUpgrade(peerId, n); break;
+            case "npc_talk": msg = ActionNpcTalk(peerId, a); break;
             case "save": SavePlayer(s); return new UiActionResult(true, "save.ok", "Đã lưu nhân vật.");
             default: return new UiActionResult(false, kind + ".unknown", "Thao tác không được hỗ trợ.");
         }
@@ -212,7 +224,7 @@ public partial class CoopNetworkManager
         var inv = s.Inventory; var p = s.Progression; var e = s.Entity;
         return string.Join('|',
             string.Join(',', inv.Bag.Select(i => i.InstanceId)), s.Death.IsDead, s.AutoCastSkillId,
-            inv.Silver, inv.Gold, inv.Bag.Count, inv.Bag.Sum(i => i.Quantity), inv.Bag.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
+            inv.Silver, inv.Gold, inv.Bag.Count, inv.Bag.Sum(i => (long)i.Quantity), inv.Bag.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
             inv.Equipped.Count, string.Join(',', inv.Equipped.OrderBy(k => k.Key).Select(k => $"{k.Key}:{k.Value.InstanceId}:{k.Value.EnhanceLevel}")),
             e.Potentials.UnspentPoints, e.SkillPoints, e.SkillLevels.Values.Sum(), e.Level, e.Exp,
             (int)e.CurrentHp, (int)e.CurrentMp,
@@ -222,7 +234,10 @@ public partial class CoopNetworkManager
             p.MatTichTier, p.MatTichLevel, p.TranPhaiBookLevel,
             p.GuildFund, p.TichLuy, p.CongTrang, p.QuanCong, p.SuMonPoints, p.HiepNghia, p.HeroMedals, p.EventPoints, p.MocNhanPoints, p.HoatBat, p.NguSacChiTinh, p.CsPath.ToString(),
             ActiveDungeon?.InstanceId ?? "", ActiveDungeon?.CurrentStageIndex ?? -1, ActiveDungeon?.IsCompleted ?? false,
-            ActiveDungeon?.Def.Id ?? "", ActiveDungeon?.Difficulty.ToString() ?? "");
+            ActiveDungeon?.Def.Id ?? "", ActiveDungeon?.Difficulty.ToString() ?? "",
+            p.Repeatable.DaTauPoints, p.Repeatable.DaTauSelector, p.Repeatable.DaTauDone, p.Repeatable.DaTauCancels, p.Repeatable.DaTauMilestone,
+            p.Repeatable.SuMonPoints, p.Repeatable.SuMonAccepted, p.Repeatable.SuMonMob, p.Repeatable.SuMonBoss, p.Repeatable.SuMonRemaining,
+            p.Repeatable.SuMonCancels, p.Repeatable.SuMonMilestone, p.Repeatable.SuMonInMatThat, p.Repeatable.TanThuStage, p.Repeatable.TanThuRabbits);
     }
 
     // ---- Thao tác mới (trước đây UI gọi thẳng vào ProgressionState/Inventory) ----
@@ -360,30 +375,9 @@ public partial class CoopNetworkManager
             return result;
         }
 
-        // Option 20 & 50: Nhiệm vụ Dã Tẩu (36/37/38) & Nhiệm vụ Sư Môn (123/124/125)
-        if (slotId is 36 or 123)
-        {
-            string qid = slotId == 36 ? "q_hiep_khach_hanh" : "q_tan_thu_1";
-            return ActionAcceptQuest(peerId, qid);
-        }
-        if (slotId is 37 or 124)
-        {
-            var active = s.Quests.FirstOrDefault(q => !q.TurnedIn);
-            if (active == null) return "Hiện không có nhiệm vụ nào đang làm để hủy.";
-            s.Quests.Remove(active);
-            return "Đã hủy nhiệm vụ hiện tại.";
-        }
-        if (slotId is 38 or 125)
-        {
-            int done = s.Quests.Count(q => q.TurnedIn);
-            if (done < 1) return "Cần hoàn thành ít nhất 1 nhiệm vụ để nhận thưởng tích lũy!";
-            string key = $"quest_acc_{slotId}_{done}";
-            if (!s.Progression.ClaimedRewards.Add(key)) return "Bạn đã nhận thưởng tích lũy cho mốc này rồi!";
-            s.Inventory.Gold += 20;
-            s.Progression.AddPoint("su_mon", 500);
-            OnAudioEvent?.Invoke("gold");
-            return "Nhận thưởng tích lũy nhiệm vụ: +20 Vàng, +500 Điểm Sư Môn!";
-        }
+        // Option 20 & 50: Nhiệm vụ Dã Tẩu (36/37/38) & Nhiệm vụ Sư Môn (123/124/125) — port JASS z1x/z1N/z1w, z1W/z1u/z1a
+        if (slotId is 36 or 37 or 38 or 123 or 124 or 125)
+            return ActionRepeatableQuest(peerId, slotId);
 
         // Option 35: Đổi Quẻ Thái Hư Bát Quái (slots 76..82, 107)
         if (slotId is >= 76 and <= 82 or 107)

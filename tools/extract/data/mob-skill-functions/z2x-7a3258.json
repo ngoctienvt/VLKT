@@ -1,0 +1,69 @@
+{
+  "functionName": "z2X",
+  "template": "area",
+  "jass": "z2X → xq8xi: 53 nhịp × 30wc3, bán kính 300wc3, mỗi mục tiêu một lần",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "length": 24.84375,
+    "travelSpeed": 15,
+    "lineWidth": 9.375,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_z2X",
+        "control": "Slow",
+        "duration": 5,
+        "isDebuff": true,
+        "name": "Làm chậm",
+        "modifiers": [
+          {
+            "source": "slow_boss_z2X",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z2X",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "wounded_boss_z2X",
+        "name": "Thọ thương",
+        "control": "Wounded",
+        "isDebuff": true,
+        "duration": 5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "model": "EFF_blackslash.mdl",
+      "heightOffset": 1.5625,
+      "scale": 1,
+      "distance": 24.84375,
+      "speed": 15
+    },
+    {
+      "kind": "hit",
+      "anchor": "chest",
+      "model": "EFF_bloodex.mdl"
+    }
+  ],
+  "sources": {
+    "travel": "jass:z2X R2I(1600/30), V5a flaj=1/32",
+    "damage": "jass:xq8xi VrK fW, FE, GroupAddUnit",
+    "control": "jass:xq8xi zzT, zzh 100% 5s",
+    "vfx": "jass:z2X EFF_blackslash, Z +100wc3"
+  }
+}

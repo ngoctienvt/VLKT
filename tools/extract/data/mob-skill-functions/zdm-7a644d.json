@@ -1,0 +1,23 @@
+{
+  "functionName": "zdM",
+  "template": "sect",
+  "sectSkill": "minh_giao_03",
+  "jass": "zdM: Liệt Diệm Trảm, bLs8r Dsx=.25, flaj=1/32s",
+  "sources": {
+    "reuse": "jass:zdM MGTC ô 3",
+    "timing": "jass:bLs8r Dsx=.25, flaj=1/32s",
+    "damage": "jass:zdM FE thay sát thương theo cấp"
+  },
+  "effect": {
+    "hitBuffs": [],
+    "procs": [
+      {
+        "name": "Liệt Diệm Thôn Nhật",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "damageMultiplier": 1.7
+      }
+    ]
+  }
+}

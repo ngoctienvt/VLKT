@@ -1,0 +1,56 @@
+{
+  "functionName": "zLQ",
+  "template": "area",
+  "jass": "zLQ → zL5 → dN96: 12 tia tuyệt đối, 12 nhịp cách 0.1s, r150, choáng 2s, có thể trúng lại",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Physical",
+    "radius": 2.34375,
+    "waves": 12,
+    "waveInterval": 0.1,
+    "delay": 0.1,
+    "branchAnglesDeg": [
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      0
+    ],
+    "branchWaves": true,
+    "absoluteBranchAngles": true,
+    "missileStartOffset": 1.5625,
+    "waveAdvance": 1.5625,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zLQ",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_impale.mdx",
+      "effectIndex": 0,
+      "waveStride": 1
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zLQ 12×zL5 angles 30..330,0; +100 WC3; R2I(1200/100)=12 ticks; GroupEnumUnitsInRange r150",
+    "damage": "jass:dN96 VrK fW FE",
+    "control": "jass:dN96 zzQ 100/2",
+    "vfx": "jass:dN96 DwC on every step, even without victims",
+    "timer": "jass:zL5 V5a .1; dN96 no per-target group"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "unitId": "n072",
+  "name": "Liêu Quốc Đại Lực Sĩ",
+  "abilities": {
+    "instant": {
+      "fn": "z2A",
+      "feCoef": 16,
+      "feSource": "jass:z0X n072: FE = BaseDamage*OV*nI0o8*16 → z2A(lA,FE,)"
+    },
+    "point": {
+      "fn": "z2C",
+      "feCoef": 16,
+      "feSource": "jass:z0C n072: FE = BaseDamage*OV*nI0o8*16 → z2C(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "z2G",
+      "feCoef": 16,
+      "feSource": "jass:z0K n072: fw*OV*nI0o8*16 -> z2G(lA,FE,cS)"
+    }
+  }
+}

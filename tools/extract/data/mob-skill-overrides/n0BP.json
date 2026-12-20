@@ -1,0 +1,26 @@
+{
+  "unitId": "n0BP",
+  "name": "Dạ Hành Nữ Vương",
+  "abilities": {
+    "attack": {
+      "fn": "z26",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0BP: FE = BaseDamage*OV(=1)*nI0o8*5 → z26(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zLk",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0BP: FE = BaseDamage*OV*nI0o8*16 → zLk(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "z2S",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0BP: FE = BaseDamage*OV*nI0o8*16 → z2S(lA,FE)"
+    },
+    "line": {
+      "fn": "z27",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0BP: FE = BaseDamage*OV*nI0o8*16 → z27(lA,FE,cS)"
+    }
+  }
+}

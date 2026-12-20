@@ -1,0 +1,11 @@
+{
+  "unitId": "n0BW",
+  "name": "Song Tiên Hô Diên Chước",
+  "abilities": {
+    "attack": {
+      "fn": "zm4",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0BW: FE = BaseDamage*OV(=1)*nI0o8*5 → zm4(lA,FE,BL)"
+    }
+  }
+}

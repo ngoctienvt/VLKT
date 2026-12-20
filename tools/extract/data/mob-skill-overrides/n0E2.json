@@ -1,0 +1,16 @@
+{
+  "unitId": "n0E2",
+  "name": "Cực Lạc Đồng Tử",
+  "abilities": {
+    "point": {
+      "fn": "zOj",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0E2: fw*OV*nI0o8*16 → zOj(lA,FE,FE,c7,cZ,cY,GetUnitFacing(lA))"
+    },
+    "instant": {
+      "fn": "zi8",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0E2 fw*OV*nI0o8*20 → zi8(lA,FE)"
+    }
+  }
+}

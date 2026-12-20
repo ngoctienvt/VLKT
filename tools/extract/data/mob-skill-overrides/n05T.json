@@ -1,0 +1,16 @@
+{
+  "unitId": "n05T",
+  "name": "Tổng Quản Nội Viện",
+  "abilities": {
+    "point": {
+      "fn": "zgh",
+      "feCoef": 16,
+      "feSource": "jass:z0C n05T: FE = BaseDamage*OV*nI0o8*16 → zgh(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zgT",
+      "feCoef": 16,
+      "feSource": "jass:z0X n05T: fw*OV*nI0o8*16 -> zgT"
+    }
+  }
+}

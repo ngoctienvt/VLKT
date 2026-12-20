@@ -1,0 +1,34 @@
+{
+  "functionName": "zgW",
+  "jass": "zgW: DGT_effect17.mdl, 800wc3, FE Physical, Phong bế 2s, SetUnitState LIFE ×0.5 trước VrK",
+  "template": "area",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 12.5,
+    "damageKind": "Physical",
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zgW",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "duration": 2
+      }
+    ],
+    "targetHpLossPct": 0.5
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "DGT_effect17.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zgW 800wc3",
+    "damage": "jass:zgW call VrK(lA,lu,fW,FE,z8c(lA))",
+    "control": "call zzj(lA,lu,$64,2)",
+    "vfx": "jass:zgW AddSpecialEffect DGT_effect17.mdl",
+    "loss": "SetUnitState LIFE ×0.5 trước VrK"
+  }
+}

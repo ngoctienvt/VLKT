@@ -1,0 +1,16 @@
+{
+  "unitId": "n043",
+  "name": "Thiên Âm Võ Sĩ",
+  "abilities": {
+    "instant": {
+      "fn": "zgK",
+      "feCoef": 16,
+      "feSource": "jass:z0X n043: FE = BaseDamage*OV*nI0o8*16 → zgK(lA,FE,24)"
+    },
+    "point": {
+      "fn": "znT",
+      "feCoef": 16,
+      "feSource": "jass:znT n043: FE = BaseDamage*OV*nI0o8*16 → znT(lA,FE,...)"
+    }
+  }
+}

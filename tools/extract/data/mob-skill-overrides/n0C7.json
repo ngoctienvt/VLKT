@@ -1,0 +1,21 @@
+{
+  "unitId": "n0C7",
+  "name": "Tịnh Viên",
+  "abilities": {
+    "attack": {
+      "fn": "zm3",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0C7 fw*OV*nI0o8*5 → zm3(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zFf",
+      "feCoef": 24,
+      "feSource": "jass:z0K n0C7: FE = BaseDamage*OV*nI0o8*24 → zFf(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zcq",
+      "feCoef": 24,
+      "feSource": "jass:z0C n0C7: FE = BaseDamage*OV*nI0o8*24 → zcq(lA,FE,c7,cZ)"
+    }
+  }
+}

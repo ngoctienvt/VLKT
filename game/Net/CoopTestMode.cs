@@ -30,6 +30,7 @@ public partial class CoopNetworkManager
         public int Strikes, Hits;
         public double Damage;
         public int Total, Passed;
+        public HashSet<string> ExpectedCastIds = new();
         public List<string> Failures = new();
         public bool Done, Casting;
         public string ScreenshotSect = "";
@@ -234,6 +235,20 @@ public partial class CoopNetworkManager
             run.SkillIdx++;
             if (run.SkillIdx >= run.Queue.Count) { AdvanceCastAllSect(s); return; }
             var skill = run.Queue[run.SkillIdx];
+            run.ExpectedCastIds.Add(skill.Id);
+            if (skill.Cast?.RequiresMount == true && !s.Entity.GetEffectiveStats().IsMounted)
+            {
+                var mount = s.Inventory.Bag.FirstOrDefault(item => item.ItemId == "mount_tuyet_anh");
+                string reason = "thiếu Tuyết Ảnh";
+                if (mount == null || !s.Inventory.TryEquip(mount.InstanceId, s.Entity, Content.Items, out reason))
+                {
+                    run.Total++;
+                    run.Failures.Add($"{skill.Id}: {reason}");
+                    return;
+                }
+                s.Entity.BaseStats.IsMounted = s.Inventory.Equipped.ContainsKey(EquipSlot.Mount);
+                GD.Print($"[CAST_MOUNT] {skill.Id} mounted={s.Entity.BaseStats.IsMounted}");
+            }
             Combat!.ResetTransient();
             // Không mang vị trí sau lướt/đẩy lùi của chiêu trước sang phép thử kế tiếp.
             s.Entity.X = run.OriginX; s.Entity.Z = run.OriginZ;
@@ -250,7 +265,9 @@ public partial class CoopNetworkManager
             if (skill.Range is > 0 and < 4) target.X = run.OriginX + skill.Range * 0.9;
             GD.Print($"[CAST_GEOMETRY] {skill.Id} distance={double.Hypot(target.X - s.Entity.X, target.Z - s.Entity.Z):F3} range={skill.Range:F3}");
             run.Strikes = 0; run.Hits = 0; run.Damage = 0;
-            void OnStrike(StrikeRecord k) { if (k.SkillId == skill.Id) { run.Strikes++; run.Hits += k.Hits.Count; run.Damage += k.Hits.Sum(h => h.Damage); } }
+            void OnStrike(StrikeRecord k) { if (k.SkillId == skill.Id) { run.Strikes++; run.Hits += k.Hits.Count; run.Damage += k.Hits.Sum(h => h.Damage);
+                foreach (var h in k.Hits.Where(h => h.Damage == 0))
+                    GD.Print($"[CAST_ZERO] skill={k.SkillId} cast={k.CastId} wave={k.Wave} victim={h.VictimId} dodged={h.IsDodged}"); } }
             Combat.OnStrike += OnStrike;
             run.Total++;
             if (!Combat.TryCast(s.Entity, skill, target, target.X, target.Z, out var res, out var err) || res == null)
@@ -259,8 +276,9 @@ public partial class CoopNetworkManager
                 Combat.OnStrike -= OnStrike; return;
             }
             run.Current = res; run.Casting = true; run.Timer = 0; run.ShotsTaken = 0;
-            var e0 = skill.Effects[0];
-            run.WaitFor = Math.Max(3.0, e0.Delay + e0.Waves * e0.WaveInterval + e0.Duration + (e0.Buff?.Duration ?? 0) * 0 + 1.5);
+            double lastWave = skill.Effects.Select(e => e.Delay + Math.Max(0, e.Waves - 1) * e.WaveInterval
+                + e.Duration + e.ScatterImpactDelay).DefaultIfEmpty(0).Max();
+            run.WaitFor = Math.Max(3.0, (skill.Cast?.HoldSeconds ?? 0) + lastWave + 1.5);
             _castAllUnsub = () => Combat.OnStrike -= OnStrike;
             return;
         }

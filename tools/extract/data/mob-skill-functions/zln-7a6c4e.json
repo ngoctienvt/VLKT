@@ -1,0 +1,36 @@
+{
+  "functionName": "zlN",
+  "template": "area",
+  "jass": "zlN -> rw3v 50x .1s +/-800 -> zlb -> lhq6b .5s r200 WV zzh 1.5s",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Internal",
+    "radius": 3.125,
+    "waves": 50,
+    "waveInterval": 0.1,
+    "delay": 0.1,
+    "followCaster": true,
+    "scatterSquareHalf": 12.5,
+    "scatterImpactDelay": 0.5,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zlb",
+        "name": "Thọ thương",
+        "control": "Wounded",
+        "isDebuff": true,
+        "duration": 1.5,
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "EFF_firestone.mdl",
+      "anchor": "caster",
+      "repeat": 50,
+      "at": 0.1,
+      "every": 0.1
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "functionName": "z2k",
+  "template": "area",
+  "jass": "z2k -> z2t x8 -> hIw2 WV zzT -> z2J qAs5x ur FE/4, r150, 150wc3/0.3s",
+  "advanceModel": "ImpaleMissTarget.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 45,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 90,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 135,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 180,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 225,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 270,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 315,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "radius": 2.34375,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_z2k",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_z2k",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "delay": 1,
+          "waves": 5,
+          "waveInterval": 1,
+          "feMult": 0.25,
+          "cleansablePoison": true,
+          "ignoreDodge": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "unitId": "n04H",
+  "name": "Miêu Lĩnh Lực Sĩ",
+  "abilities": {
+    "point": {
+      "fn": "z2s",
+      "feCoef": 16,
+      "feSource": "jass:z0C n04H: FE = BaseDamage*OV*nI0o8*16 → z2s(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zOo",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04H: FE = BaseDamage*OV*nI0o8*16 → zOo(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "z2e",
+      "feCoef": 16,
+      "feSource": "jass:z0B n04H: BaseDamage*OV*nI0o8*16 → z2e(lA,FE)"
+    }
+  }
+}

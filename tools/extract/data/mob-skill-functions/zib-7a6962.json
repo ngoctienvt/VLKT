@@ -1,0 +1,45 @@
+{
+  "functionName": "zib",
+  "template": "area",
+  "jass": "zib: WV r800, zzj; HP*0.7 after VrK; zi0 -> jPk22 WV fY",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 12.5,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zib",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 5
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "feMult": 1,
+        "waves": 10,
+        "delay": 1,
+        "waveInterval": 1
+      }
+    ],
+    "postDamageHpLossPct": 0.3
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "VDB_thieuameffect.mdl",
+      "anchor": "caster"
+    },
+    {
+      "kind": "hit",
+      "model": "VDB_thaicucdragon.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ]
+}

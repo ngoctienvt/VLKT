@@ -9,7 +9,7 @@ public class CombatNetEventsTests
     [Fact]
     public void CastAndHitEvents_RoundTripThroughJson()
     {
-        var db = ContentDatabase.LoadFromDirectory(TestPaths.Content);
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         var skill = db.Skills["con_lon_05"];
         var (world, hero, dummies) = CombatTestKit.Setup(skill, 3);
         hero.FreeCasting = true;

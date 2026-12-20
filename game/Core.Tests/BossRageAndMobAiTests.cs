@@ -15,6 +15,23 @@ public sealed class BossRageAndMobAiTests
         BaseStats = new CombatStats { MaxHp = 1000, NgoaiCong = 500, TocChay = 3, TocDanh = 100 }
     };
 
+    [Theory]
+    [InlineData(62.5, 1, false)]
+    [InlineData(62.51, 1, true)]
+    [InlineData(62.51, 0, false)]
+    public void BossReturnRequiresBothDistanceAndDamageRoll(double distance, int seed, bool returns)
+    {
+        var boss = Boss(0.4);
+        boss.HomeX = boss.X = 10;
+        boss.HomeZ = -3;
+        boss.Z = boss.HomeZ + distance;
+        var ai = new MobAiController();
+        Assert.Equal(!returns, ai.OnDamagedBy(boss, null, new Random(seed), null));
+        Assert.Equal(returns ? boss.HomeZ : boss.HomeZ + distance, boss.Z);
+        Assert.Equal(returns ? 1000 : 400, boss.CurrentHp);
+        Assert.Equal(!returns, boss.Enraged);
+    }
+
     [Fact]
     public void BossEnragesAtHalfHealthAndBoostsAllies()
     {
@@ -48,7 +65,7 @@ public sealed class BossRageAndMobAiTests
     [Fact]
     public void AttackedBossCastsThroughCombatWorldEvenWhenRooted()
     {
-        ContentDatabase.LoadFromDirectory(TestPaths.Content);
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         var kit = MobSkillCatalog.For("n050")!;
         var boss = Boss(1.0);
         boss.Buffs.Apply(new BuffDefinition { Id = "root", IsDebuff = true, Duration = 10, Control = ControlStatus.Root }, "x");

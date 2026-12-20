@@ -1,22 +1,26 @@
 using System;
 using System.IO;
 
-namespace VLKT.Core.Tests;
-
-/// <summary>Đường dẫn gốc repo cho test: biến môi trường VLKT_ROOT, không có thì dò ngược từ thư mục chạy test tới nơi có game/Content.</summary>
-public static class TestPaths
+/// <summary>
+/// Tìm thư mục gốc repo bằng cách đi ngược từ thư mục chạy test tới khi gặp game/Content,
+/// để test không phụ thuộc vào ổ đĩa cố định.
+/// </summary>
+internal static class TestPaths
 {
-    public static readonly string Root = Find();
-    public static string Content => Root + "/game/Content";
-    public static string Raw => Root + "/data/raw";
-    public static string Saves => Root + "/saves";
+    public static readonly string RepoRoot = FindRepoRoot();
+    public static readonly string ContentDir = Path.Combine(RepoRoot, "game", "Content");
+    public static readonly string RawDir = Path.Combine(RepoRoot, "data", "raw");
+    public static readonly string SavesDir = Path.Combine(RepoRoot, "saves");
 
-    private static string Find()
+    private static string FindRepoRoot()
     {
-        string? env = Environment.GetEnvironmentVariable("VLKT_ROOT");
-        if (!string.IsNullOrWhiteSpace(env)) return env.Replace('\\', '/').TrimEnd('/');
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "game", "Content"))) dir = dir.Parent;
-        return (dir?.FullName ?? "E:/VoLamKyTruyen").Replace('\\', '/').TrimEnd('/');
+        while (dir != null)
+        {
+            if (Directory.Exists(Path.Combine(dir.FullName, "game", "Content")))
+                return dir.FullName;
+            dir = dir.Parent;
+        }
+        throw new DirectoryNotFoundException("Không tìm thấy thư mục gốc repo (cần game/Content).");
     }
 }

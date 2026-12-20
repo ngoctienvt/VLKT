@@ -1,0 +1,61 @@
+{
+  "functionName": "zHI",
+  "template": "branch",
+  "jass": "zHI -> zHM/un0n: 8 huong theo facing moi 45 do, bay 1000wc3 voi 25wc3/tick, quet r120, moi muc tieu mot lan; tru 10% HP, Phong be 1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "branchAnglesDeg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "length": 15.625,
+    "travelSpeed": 12.5,
+    "lineWidth": 3.75,
+    "sampleMissileDisc": true,
+    "targetHpLossPct": 0.1,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zHI",
+        "name": "Phong be",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_pttx446.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "anglesRelative": true,
+      "speed": 12.5,
+      "distance": 15.625
+    }
+  ],
+  "sources": {
+    "flight": "jass:zHM 1000wc3 / 25wc3 per tick; GroupEnum r120",
+    "damage": "jass:un0n SetUnitState life x0.9 before VrK",
+    "control": "jass:un0n zzj 100/1",
+    "vfx": "jass:zHM EFF_pttx446.mdl"
+  }
+}

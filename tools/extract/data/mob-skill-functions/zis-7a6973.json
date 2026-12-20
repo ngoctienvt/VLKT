@@ -1,0 +1,58 @@
+{
+  "functionName": "zis",
+  "template": "area",
+  "jass": "zis → gI8n: mỗi flaj tiến 50wc3 theo cS, kéo boss theo nếu Vel, 18 nhịp (900/50), r250, mỗi mục tiêu một lần, VrK fW, zzy 300/.6 từ điểm quét, zzQ 100%/3s, dừng lệnh",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Physical",
+    "shape": "Line",
+    "length": 14.0625,
+    "lineWidth": 7.8125,
+    "travelSpeed": 25,
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "missileCarriesCaster": true,
+    "knockbackDistance": 4.6875,
+    "knockbackSeconds": 0.6,
+    "knockbackDirection": "away",
+    "stopOrderPct": 100,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zis",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 3
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "attach",
+      "model": "EFF_shieldball.mdl",
+      "anchor": "chest",
+      "hold": 0.5625
+    },
+    {
+      "kind": "point",
+      "model": "EFF_sandnova.mdl",
+      "anchor": "caster",
+      "at": 0.03125,
+      "repeat": 18,
+      "every": 0.03125,
+      "forwardOffset": 0.78125,
+      "stepForward": 0.78125,
+      "hold": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:zis V5a flaj → gI8n; Dmw=R2I(iyiu 900/lP17 50)=18",
+    "movement": "jass:gI8n Dm9+=50*Cos(cS); Vel → SetUnitX/Y(DmG), else Dmw=0 (sweep this tick, then stop)",
+    "hit": "jass:gI8n GroupEnumUnitsInRange r250, Dmp per-cast group",
+    "damage": "jass:gI8n VrK fW(false)=ATTACK_TYPE_HERO → armor, FE",
+    "knockback": "jass:gI8n zzy(lu,300,.6,VQr(point→unit))",
+    "control": "jass:gI8n zzQ 100%/3s; IssueImmediateOrder stop",
+    "vfx": "jass:gI8n Dma=EFF_sandnova.mdl created+destroyed per tick; zis Dmu=EFF_shieldball.mdl on chest until end"
+  }
+}

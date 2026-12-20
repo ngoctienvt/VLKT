@@ -91,7 +91,7 @@ public static class DamageCalculator
             }
 
             // zqc: wg đọc ở bên bị đánh (đúng như map gốc); trúng wg thì đòn không thể bị né.
-            bool cannotDodge = ignoreDodgeRoll * 100 < defender.BoQuaNeTranhPct;
+            bool cannotDodge = defender.IsStaticDummy || ignoreDodgeRoll * 100 < defender.BoQuaNeTranhPct;
             double dodgePct = cannotDodge ? 0
                 : JassCombatCurves.DodgeChancePct(JassCombatCurves.DodgeDelta(attacker, defender), defender.DodgeCapBonus);
             if (dodgeRoll * 100 < dodgePct)

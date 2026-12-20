@@ -1,0 +1,21 @@
+{
+  "unitId": "n04P",
+  "name": "Dạ Xoa",
+  "abilities": {
+    "line": {
+      "fn": "zL3",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04P: FE = BaseDamage*OV*nI0o8*16 → zL3(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zLU",
+      "feCoef": 16,
+      "feSource": "jass:z0C n04P: FE = BaseDamage*OV*nI0o8*16 → zLU(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zLZ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n04P: FE = BaseDamage*OV*nI0o8*16 → zLZ(lA,FE)"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "functionName": "zLT",
+  "template": "area",
+  "jass": "zLT → eJhnu → zLh → kGqix → zLy → eQqeg",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Internal",
+    "shape": "Line",
+    "usePreviousFacing": true,
+    "waves": 3,
+    "waveInterval": 0.3,
+    "delay": 0.3,
+    "missileStartOffset": 1.5625,
+    "length": 10.9375,
+    "lineWidth": 6.875,
+    "travelSpeed": 31.25,
+    "missileInterval": 0.1,
+    "sampleMissileDisc": true,
+    "postDamageHpLossPct": 0.1,
+    "onHitOnDodge": true,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zLT",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "waves": 3,
+        "delay": 0.5,
+        "waveInterval": 0.5,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_firebeam.mdx",
+      "anchor": "caster",
+      "face": true,
+      "forwardOffset": 1.5625,
+      "heightOffset": 1.5625,
+      "scale": 4,
+      "repeat": 3,
+      "at": 0.3,
+      "every": 0.3,
+      "hold": 0.2
+    }
+  ],
+  "sources": {
+    "damage": "jass:kGqix WV FE, zzj 100/1, current HP ×.9, zLy 3 × WV FE every .5",
+    "geometry": "jass:eJhnu facing after launch; zLh offset 100; kGqix 3 × 200 wc3 r220, destroy at step 2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "unitId": "n0CB",
+  "name": "Đường Ngạo",
+  "abilities": {
+    "instant": {
+      "fn": "zgn",
+      "feCoef": 32,
+      "feSource": "jass:z0X n0CB: FE = BaseDamage*OV*nI0o8*32 → zgn(lA,FE,)"
+    },
+    "point": {
+      "fn": "zoB",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0CB: fw*OV*nI0o8*16 → zoB(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zo9",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0CB: fw*OV*nI0o8*5 → zo9(lA,FE,BL)"
+    }
+  }
+}

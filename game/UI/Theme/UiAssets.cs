@@ -9,7 +9,7 @@ namespace VLKT.UI;
 /// </summary>
 public static class UiAssets
 {
-    public static string RawDir { get; private set; } = ProjectPaths.RawData;
+    public static string RawDir { get; private set; } = ProjectPaths.RawDataDir;
     private static readonly Dictionary<string, Texture2D?> Cache = new();
     private static FontFile? _font;
 

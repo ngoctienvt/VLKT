@@ -1,0 +1,21 @@
+{
+  "unitId": "n04T",
+  "name": "A Tu La",
+  "abilities": {
+    "instant": {
+      "fn": "zgn",
+      "feCoef": 16,
+      "feSource": "jass:z0X n04T: FE = BaseDamage*OV*nI0o8*16 → zgn(lA,FE,)"
+    },
+    "line": {
+      "fn": "zLE",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04T: fw*OV*nI0o8*16 -> zLE(lA,FE,cS)"
+    },
+    "attack": {
+      "fn": "zm3",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n04T fw*OV*nI0o8*5 → zm3(lA,FE,BL)"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "functionName": "z27",
+  "template": "area",
+  "jass": "z27 -> z2D -> dY9le",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Internal",
+    "shape": "Line",
+    "branchAnglesDeg": [
+      -8,
+      -24,
+      -40,
+      -56,
+      8,
+      24,
+      40,
+      56
+    ],
+    "delay": 0.03125,
+    "length": 19.96875,
+    "lineWidth": 3.125,
+    "travelSpeed": 9,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_z2D",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 4,
+        "modifiers": [
+          {
+            "source": "slow_boss_z2D",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z2D",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "FrostWyrmMissile.mdl",
+      "from": "caster",
+      "heightOffset": 1.5625,
+      "speed": 9,
+      "distance": 19.96875,
+      "scale": 0.6,
+      "angles": [
+        -8,
+        -24,
+        -40,
+        -56,
+        8,
+        24,
+        40,
+        56
+      ],
+      "anglesRelative": true
+    }
+  ],
+  "sources": {
+    "damage": "jass:dY9le VrK WV FE, zzT(100,4), Do6 per projectile",
+    "geometry": "z27 cS +/-8,24,40,56; z2D DoS scale .6 Z+100, R2I(1280/18) ticks x 18, r100"
+  }
+}

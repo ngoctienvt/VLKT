@@ -842,6 +842,9 @@ public partial class CoopNetworkManager
             };
             killer.Progression.AddPoint("moc_nhan", pts);
             SendSystemMsgToPeer(killer.PeerId, $"Bạn đã đánh bại {mob.Name}, nhận được +{pts} tích lũy Mộc Nhân (hiện có {killer.Progression.MocNhanPoints}).");
+            // zXb → zX0: đòn kết liễu đầu tiên hoàn thành ngay nhiệm vụ Sư Môn
+            var done = SuMonRules.CompleteInMatThat(BuildRepeatableEnv(killer));
+            if (done.Ok) SendSystemMsgToPeer(killer.PeerId, done.Message);
         }
 
         // Tàng Kiếm Ải 5: mỗi Ngũ Hành Du Long Kiếm (n060) phá hủy gọi 5 Ngũ Hành Thủ Vệ (n05Q)

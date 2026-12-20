@@ -1,0 +1,44 @@
+{
+  "functionName": "zgn",
+  "jass": "zgn: DGT_effect9.mdl, 800wc3, FE Physical, Hỗn loạn 5s, jass:zgO → rAgeo: 5 × FE, mỗi 1s",
+  "template": "area",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 12.5,
+    "damageKind": "Physical",
+    "hitBuffs": [
+      {
+        "id": "confuse_boss_zgn",
+        "name": "Hỗn loạn",
+        "isDebuff": true,
+        "control": "Confuse",
+        "duration": 5
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "waves": 5,
+        "delay": 1,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "DGT_effect9.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zgn 800wc3",
+    "damage": "jass:zgn call VrK(lA,lu,fW,FE,z8c(lA))",
+    "control": "call zzs(lA,lu,$64,5)",
+    "vfx": "jass:zgn AddSpecialEffect DGT_effect9.mdl",
+    "onHit": "jass:zgO → rAgeo: 5 × FE, mỗi 1s"
+  }
+}

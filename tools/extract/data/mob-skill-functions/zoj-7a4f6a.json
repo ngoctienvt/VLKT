@@ -1,0 +1,29 @@
+{
+  "functionName": "zOj",
+  "template": "area",
+  "jass": "zOj → oG9b2: vùng 350wc3, 15 lần mỗi 1s, zOQ FE nội sau 0.5s, zVT hit VFX",
+  "effect": {
+    "kind": "AoE",
+    "damageKind": "Internal",
+    "shape": "TargetCircle",
+    "radius": 5.46875,
+    "waves": 15,
+    "waveInterval": 1,
+    "delay": 1,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 0.5,
+        "flatBase": 0,
+        "statScale": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "sources": {
+    "damage": "jass:oG9b2 VrK WV mỗi 1s + zOQ delay .5",
+    "vfx": "zOj NDCS_vanco2.mdl, zVT chest"
+  }
+}

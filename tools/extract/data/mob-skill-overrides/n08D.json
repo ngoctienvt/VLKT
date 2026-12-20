@@ -1,0 +1,22 @@
+{
+  "unitId": "n08D",
+  "name": "Lãnh Hương Lăng",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n08D: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "z2E",
+      "feCoef": 16,
+      "targeting": "point",
+      "feSource": "jass:z0K n08D: 1 calls z2E, FE ×16"
+    },
+    "point": {
+      "fn": "z2B",
+      "feCoef": 16,
+      "feSource": "jass:z0C n08D: fw*OV*nI0o8*16 -> z2B"
+    }
+  }
+}

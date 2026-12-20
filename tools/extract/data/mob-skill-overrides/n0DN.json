@@ -1,0 +1,21 @@
+{
+  "unitId": "n0DN",
+  "name": "Bách Liệt",
+  "abilities": {
+    "instant": {
+      "fn": "zmQ",
+      "feCoef": 36,
+      "feSource": "jass:z0X n0DN: FE = BaseDamage*OV*nI0o8*36 → zmQ(lA,FE,$64,f9,fx)"
+    },
+    "point": {
+      "fn": "zoV",
+      "feCoef": 32,
+      "feSource": "jass:z0C n0DN: fw*OV*nI0o8*32 → zoV(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64)"
+    },
+    "line": {
+      "fn": "z2w",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0DN: FE = BaseDamage*OV*nI0o8*16 → z2w(lA,FE)"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "unitId": "n054",
+  "name": "Ngô Việt Lão Tổ",
+  "abilities": {
+    "attack": {
+      "fn": "zi2",
+      "feCoef": 4,
+      "feSource": "jass:tUknf n054: FE = BaseDamage*OV(=1)*nI0o8*4 → zi2(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zBT",
+      "feCoef": 16,
+      "targeting": "point",
+      "feSource": "jass:z0K n054: 5 calls zBT, FE ×16",
+      "effect": {
+        "branchAnglesDeg": [
+          0,
+          -10,
+          -20,
+          10,
+          20
+        ]
+      }
+    },
+    "point": {
+      "fn": "zig",
+      "feCoef": 16,
+      "feSource": "jass:z0C n054: fw*OV*nI0o8*16 -> zig"
+    },
+    "instant": {
+      "fn": "ziF",
+      "feCoef": 16,
+      "feSource": "jass:z0X n054: FE = BaseDamage*OV*nI0o8*16 → ziF(lA,FE)"
+    }
+  }
+}

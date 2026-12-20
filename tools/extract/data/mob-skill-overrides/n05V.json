@@ -1,0 +1,21 @@
+{
+  "unitId": "n05V",
+  "name": "Đại Trang Chủ",
+  "abilities": {
+    "line": {
+      "fn": "zBE",
+      "feCoef": 16,
+      "feSource": "jass:z0K n05V: fw*OV*nI0o8*16, cS + [-15,0,15], lx=true"
+    },
+    "point": {
+      "fn": "znT",
+      "feCoef": 16,
+      "feSource": "jass:znT n05V: FE = BaseDamage*OV*nI0o8*16 → znT(lA,FE,...)"
+    },
+    "instant": {
+      "fn": "zBE",
+      "feCoef": 16,
+      "feSource": "jass:z0X n05V: fw*OV*nI0o8*16, GetUnitFacing + 0..330 step 30, lx=true"
+    }
+  }
+}

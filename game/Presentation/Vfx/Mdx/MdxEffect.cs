@@ -179,6 +179,20 @@ public partial class MdxEffect : Node3D
 
     public void Destroy() { _holdForever = false; _holdMs = 0; }
 
+    public void DestroyAfter(double seconds)
+    {
+        void Finish()
+        {
+            Destroy();
+            int death = _stages.IndexOf("death");
+            if (death < 0 || _stage >= death) return;
+            _stage = death - 1;
+            NextStage();
+        }
+        if (seconds <= 0) Finish();
+        else CreateTween().TweenInterval(seconds).Finished += Finish;
+    }
+
     private void NextStage()
     {
         _stage++;

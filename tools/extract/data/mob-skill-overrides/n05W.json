@@ -1,0 +1,16 @@
+{
+  "unitId": "n05W",
+  "name": "Tàng Kiếm Đại Trưởng Lão",
+  "abilities": {
+    "line": {
+      "fn": "zgg",
+      "feCoef": 16,
+      "feSource": "jass:z0K n05W: FE = BaseDamage*OV*nI0o8*16 → zgg(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zgl",
+      "feCoef": 16,
+      "feSource": "jass:z0X n05W: FE = BaseDamage*OV*nI0o8*16 → zgl(lA,FE,)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "functionName": "zi4",
+  "template": "area",
+  "jass": "zi4: WV r250, zzj; ziI -> jepe WV FE",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.90625,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zi4",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "feMult": 1,
+        "waves": 4,
+        "delay": 1,
+        "waveInterval": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_darknova.mdl",
+      "anchor": "target"
+    }
+  ]
+}

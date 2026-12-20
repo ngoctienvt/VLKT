@@ -1,0 +1,32 @@
+{
+  "functionName": "zHD",
+  "jass": "zHD: DarkPortalTarget.mdl, 200wc3, FE Internal, Choáng 8s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zHD",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "duration": 8
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "DarkPortalTarget.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zHD 200wc3",
+    "damage": "jass:zHD call VrK(lA,lu,WV,FE,z8c(lA))",
+    "control": "call zzQ(lA,lu,$64,8.)",
+    "vfx": "jass:zHD AddSpecialEffect DarkPortalTarget.mdl"
+  }
+}

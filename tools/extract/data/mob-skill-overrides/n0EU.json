@@ -1,0 +1,21 @@
+{
+  "unitId": "n0EU",
+  "name": "Bố Đại Hòa Thượng",
+  "abilities": {
+    "line": {
+      "fn": "zFA",
+      "feCoef": 44,
+      "feSource": "jass:z0K n0EU: FE = BaseDamage*OV*nI0o8*44 → zFA(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zFq",
+      "feCoef": 30,
+      "feSource": "jass:z0X n0EU: fw*OV*nI0o8*30 -> zFq"
+    },
+    "point": {
+      "fn": "zgT",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0EU: fw*OV*nI0o8*20 -> zgT"
+    }
+  }
+}

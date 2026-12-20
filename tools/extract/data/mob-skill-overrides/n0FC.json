@@ -1,0 +1,21 @@
+{
+  "unitId": "n0FC",
+  "name": "Nhậm Ngã Hành",
+  "abilities": {
+    "instant": {
+      "fn": "zgl",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0FC: FE = BaseDamage*OV*nI0o8*20 → zgl(lA,FE,)"
+    },
+    "line": {
+      "fn": "zOo",
+      "feCoef": 24,
+      "feSource": "jass:z0K n0FC: FE = BaseDamage*OV*nI0o8*24 → zOo(lA,FE,cS)"
+    },
+    "attack": {
+      "fn": "zFO",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0FC: fw*OV*nI0o8*5 → zFO(lA,FE,BL)"
+    }
+  }
+}

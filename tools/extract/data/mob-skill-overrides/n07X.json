@@ -1,0 +1,16 @@
+{
+  "unitId": "n07X",
+  "name": "Nụy Cước Hổ Vương Anh",
+  "abilities": {
+    "point": {
+      "fn": "ziq",
+      "feCoef": 16,
+      "feSource": "jass:z0C n07X: FE = BaseDamage*OV*nI0o8*16 → ziq(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "ziA",
+      "feCoef": 16,
+      "feSource": "jass:z0K n07X: FE = BaseDamage*OV*nI0o8*16 → ziA(lA,FE,cS)"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "functionName": "zLC",
+  "jass": "zLC: EFF_frost.mdl, 600wc3, FE Physical, Làm chậm 6s, SetUnitState MANA ×0.3 trước VrK",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 9.375,
+    "damageKind": "Physical",
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zLC",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "duration": 6,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLC",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLC",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "targetManaLossPct": 0.7
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "EFF_frost.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zLC 600wc3",
+    "damage": "jass:zLC call VrK(lA,lu,fW,FE,z8c(lA))",
+    "control": "call zzT(lA,lu,$64,6)",
+    "vfx": "jass:zLC AddSpecialEffect EFF_frost.mdl",
+    "loss": "SetUnitState MANA ×0.3 trước VrK"
+  }
+}

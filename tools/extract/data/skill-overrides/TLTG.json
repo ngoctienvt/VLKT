@@ -1,0 +1,857 @@
+{
+  "sectId": "thieu_lam",
+  "prefix": "TLTG",
+  "branchId": "tuc_gia",
+  "branchIds": [
+    "tuc_gia"
+  ],
+  "idPrefix": "thieu_lam",
+  "potentialRules": [
+    {
+      "potential": "GanCot",
+      "stat": "NgoaiCong",
+      "perPoint": 1,
+      "step": 1
+    }
+  ],
+  "potentialRulesSource": "jass:z8k nhánh B2[lk]==14 → z8M(lA, 1*F6) (+1 công kích ngoại / điểm gân cốt)",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxHp",
+          "base": 700,
+          "perLevel": 300
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxq A1==1 z8W($2BC+$12C*L) = 700+300L (L1=1000, L10=3700)"
+      }
+    },
+    "2": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "NgoaiCong",
+          "base": 165,
+          "perLevel": 35
+        }
+      ],
+      "tagDamageBonus": {
+        "tag": "dao",
+        "base": 0.08,
+        "perLevel": 0.02
+      },
+      "sources": {
+        "passiveMods": "jass:zxq A1==2 z8M($A5+35L) = 165+35L (L1=200, L10=515)",
+        "tagDamageBonus": "jass:zOa/kn91/zcP *(1.08+0.02L) cho kỹ năng đao (L1=10%, L10=28%)"
+      }
+    },
+    "3": {
+      "tags": [
+        "dao"
+      ],
+      "range": 4.6875,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Kim",
+        "impactModel": "TLTG_target2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "hit",
+            "model": "TLTG_target2.mdl",
+            "at": 0.03125,
+            "every": 0.15625,
+            "repeat": 2
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 2.45,
+          "statScalePerLevel": 1.05,
+          "radius": 2.34375,
+          "waves": 2,
+          "waveInterval": 0.15625,
+          "skillTag": "dao",
+          "procs": [
+            {
+              "name": "Phật Đao Trảm Ma",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7
+            }
+          ],
+          "sources": {
+            "damage": "jass:zOa z8U(2.45+1.05L) (L1=350%, L10=1295%), cQ63g VrK(...,fW,DeV,z8c)",
+            "radius": "jass:cQ63g $96=150wc3/64=2.34375m",
+            "waves": "jass:zOa/cQ63g DeS==6 và DeS==1 (cách 5*flaj=0.15625s)",
+            "proc": "jass:zOa ysdc=L+7 cap80 → *1.7",
+            "timing": "jass:cQ63g DeS=6,1 trước giảm, flaj=1/32s"
+          },
+          "delay": 0.03125
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Attack 1"
+      },
+      "sources": {
+        "vfx": "jass:cQ63g DeL=TLTG_target2.mdl tại nạn nhân; âm thanh trammasound.mp3"
+      }
+    },
+    "4": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Kim",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_thieu_lam_kim_chung_trao",
+            "name": "Kim Chung Tráo",
+            "isDebuff": false,
+            "duration": 300,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "NgoaiPhong",
+              "base": 24,
+              "perLevel": 3
+            }
+          ],
+          "buffDurationBase": 300,
+          "sources": {
+            "buffMods": "jass:zdB z8C(24+3L) (L1=27, L10=54)",
+            "unmodeled": "Bật/tắt tiêu hao 4L nội lực/s và phản đòn cận chiến (30+12L)×Gân Cốt"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:zdB không có model riêng (ability ẩn SaY)"
+      }
+    },
+    "5": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TocDanh",
+          "base": 42,
+          "perLevel": 8
+        }
+      ],
+      "tagDamageBonus": {
+        "tag": "con",
+        "base": 0.08,
+        "perLevel": 0.02
+      },
+      "sources": {
+        "passiveMods": "jass:zxq A1==5 z8X(42+8L) (L1=50, L10=122)",
+        "tagDamageBonus": "jass:zm4/pRmjh *(1.08+0.02L) cho kỹ năng côn (L1=10%, L10=28%)"
+      }
+    },
+    "6": {
+      "tags": [
+        "kim"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "DashTrail",
+        "element": "Kim",
+        "castModel": "TLTG_BuddhaSpirit.mdl",
+        "impactModel": "TLTG_buffcast1.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TLTG_BuddhaSpirit.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "point",
+            "model": "TLTG_buffcast1.mdl",
+            "anchor": "target",
+            "at": 0.35
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Dash",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "dashDistance": 9.375,
+          "dashSeconds": 0.35,
+          "dashDamages": true,
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "radius": 4.6875,
+          "knockbackDistance": 3.125,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "procs": [
+            {
+              "name": "Xả Thân Thành Phật",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "buff_thieu_lam_xa_than_thanh_phat",
+                "name": "Xả Thân Thành Phật",
+                "isDebuff": false,
+                "duration": 5,
+                "modifiers": [
+                  {
+                    "source": "buff_thieu_lam_xa_than_thanh_phat",
+                    "stat": "MienDichPct",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "dash": "jass:vu80h tối đa $258=600wc3=9.375m, py0ze=50wc3/flaj=25m/s",
+            "damage": "jass:vu80h z8U(7+3L) (L1=1000%, L10=3700%), hVzv bán kính $12C=300wc3=4.6875m, VrK(...,fW,ZU,fZ)",
+            "knockback": "jass:hVzv zzy($C8=200wc3=3.125m, 0.5s, Zh) + IssueImmediateOrder stop",
+            "proc": "jass:hVzv/zox ysdc=L+7 cap80 → miễn sát thương 5s (Ab+1)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "anim": "Spell Four"
+      },
+      "sources": {
+        "vfx": "jass:zow ZT=TLTG_BuddhaSpirit.mdl xuất phát, hVzv UD=TLTG_buffcast1.mdl điểm đáp, US=TLTT_targeteffect1.mdl"
+      }
+    },
+    "7": {
+      "tags": [
+        "dao",
+        "kim"
+      ],
+      "range": 14.0625,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Kim",
+        "castModel": "TLTG_BuddhaSpirit.mdl",
+        "missileModel": "TLTG_nhienmocdp3.mdl",
+        "impactModel": "TLTG_BuddhistRoar.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TLTG_BuddhaSpirit.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "sweep",
+            "model": "TLTG_nhienmocdp3.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 14.0625,
+            "stopRadius": 1.5625,
+            "endModel": "TLTG_BuddhistRoar.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "element": "Kim",
+          "statScale": 0,
+          "lineWidth": 3.125,
+          "length": 14.0625,
+          "missileStartOffset": 0.78125,
+          "travelSpeed": 15,
+          "stopOnFirstHit": true,
+          "skillTag": "dao",
+          "procs": [
+            {
+              "name": "Nghiệp Hỏa Phần Ma",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "onEnd": [
+            {
+              "kind": "AoE",
+              "damageKind": "Physical",
+              "shape": "TargetCircle",
+              "element": "Kim",
+              "statScale": 8.4,
+              "statScalePerLevel": 3.6,
+              "radius": 5.46875,
+              "skillTag": "dao",
+              "sources": {
+                "damage": "jass:kn91 z8U(8.4+3.6L) (L1=1200%, L10=4440%), zmo bán kính $15E=350wc3=5.46875m, VrK(...,fW,FE,fa=KIM)"
+              }
+            }
+          ],
+          "sources": {
+            "missile": "jass:zm1/sGu1 start +50wc3, zz1d=$384=900wc3=14.0625m, iLbf=30wc3/flaj=15m/s, dừng khi gặp địch trong $64=100wc3 rồi nổ zmo",
+            "proc": "jass:zm1 ysdc=L+7 cap80 → *2.0"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Spell Two"
+      },
+      "sources": {
+        "vfx": "jass:qw3yj SkT=TLTG_BuddhaSpirit.mdl; zm1 Dfn=TLTG_nhienmocdp3.mdl; zmo DfX/DfK/DfC=TLTG_effect2/effect1/BuddhistRoar.mdl"
+      }
+    },
+    "8": {
+      "tags": [
+        "con"
+      ],
+      "range": 4.6875,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Kim",
+        "castModel": "TLTG_datmavk1.mdl",
+        "impactModel": "TLTG_target2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TLTG_datmavk1.mdl",
+            "anchor": "target",
+            "at": 0
+          },
+          {
+            "kind": "hit",
+            "model": "TLTG_target2.mdl",
+            "at": 0.25
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 4,
+          "statScalePerLevel": 2,
+          "radius": 3.90625,
+          "delay": 0.25,
+          "skillTag": "con",
+          "hitBuffs": [
+            {
+              "id": "root_thieu_lam_phong_ma_con",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 1,
+              "control": "Root",
+              "controlRatePct": 20
+            }
+          ],
+          "procs": [
+            {
+              "name": "Nhập Ma Cầu Phật",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7
+            }
+          ],
+          "sources": {
+            "damage": "jass:zm4 z8U(4+2L) (L1=600%, L10=2400%), ehh3f sau 8*flaj=0.25s, bán kính $FA=250wc3=3.90625m, VrK(...,fW,Dem,z8c)",
+            "root": "jass:ehh3f zz5(20%,1s)",
+            "proc": "jass:zm4 ysdc=L+7 cap80 → *1.7",
+            "timing": "jass:ehh3f Dec=8, flaj=1/32s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Attack 2"
+      },
+      "sources": {
+        "vfx": "jass:zm4 Den=TLTG_datmavk1.mdl tại mục tiêu, ehh3f Deo=TLTG_target2.mdl; âm thanh phongmacp.mp3"
+      }
+    },
+    "9": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TocChay",
+          "base": 25,
+          "perLevel": 5
+        },
+        {
+          "stat": "ReflectDamagePct",
+          "base": 0.06,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "TiLePhatDongPhuPct",
+          "base": 0.004,
+          "perLevel": 0.0056
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxq A1==9 z8K(25+5L) (L1=30, L10=75), z8m(DtJ,.06+.02L) (L1=8%, L10=26%); tỉ lệ phụ hiệu bậc 1..6% (L1-2=1%, L3-4=2%, L5-6=3%, L7-8=4%, L9=5%, L10=6%)"
+      }
+    },
+    "10": {
+      "tags": [
+        "con"
+      ],
+      "range": 6.25,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Kim",
+        "castModel": "TLTG_phongmaconeffect.mdl",
+        "impactModel": "TLTG_target2.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TLTG_phongmaconeffect.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "hit",
+            "model": "TLTG_target2.mdl",
+            "at": 0.125
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "statScale": 10.5,
+          "statScalePerLevel": 4.5,
+          "radius": 6.25,
+          "delay": 0.125,
+          "skillTag": "con",
+          "knockbackDistance": 3.90625,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "knockbackChancePct": 0,
+          "hitBuffs": [
+            {
+              "id": "root_thieu_lam_vo_thuong_con",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 1,
+              "control": "Root",
+              "controlRatePct": 100
+            }
+          ],
+          "procs": [
+            {
+              "name": "Vô Định Vô Pháp",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "knockbackGuaranteed": true
+            }
+          ],
+          "sources": {
+            "damage": "jass:pRmjh z8U(10.5+4.5L) (L1=1500%, L10=5550%), dD1p6 sau 4*flaj=0.125s, bán kính $190=400wc3=6.25m, VrK(...,fW,V2s,z8c)",
+            "root": "jass:dD1p6 zz5(100%,1s)",
+            "proc": "jass:zno/dD1p6 ysdc=L+7 cap80 → *2.0 + zzy($FA=250wc3=3.90625m, 0.5s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Three"
+      },
+      "sources": {
+        "vfx": "jass:zno Vi7=TLTG_phongmaconeffect.mdl tại bản thân, dD1p6 ViV=TLTG_target2.mdl; âm thanh vothuongcp.mp3"
+      }
+    },
+    "11": {
+      "tags": [
+        "dao"
+      ],
+      "range": 3.125,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Kim",
+        "castModel": "TLTG_datmavk2.mdl",
+        "impactModel": "TLTG_target2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TLTG_datmavk2.mdl",
+            "anchor": "target",
+            "at": 0,
+            "every": 0.40625,
+            "repeat": 2
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 3.75,
+          "delay": 0,
+          "skillTag": "dao",
+          "hitBuffs": [
+            {
+              "id": "stun_thieu_lam_dat_ma",
+              "name": "Choáng",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Stun",
+              "controlRatePct": 30
+            }
+          ],
+          "procs": [
+            {
+              "name": "Đạt Ma Vô Lượng Kình",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "stunSeconds": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:zcP/zcv thức 1 z8U(5.6+2.4L) (L1=800%, L10=2960%) tại +200wc3, bán kính $F0=240wc3=3.75m, zzQ(30%,2s)"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 10.5,
+          "statScalePerLevel": 4.5,
+          "radius": 3.75,
+          "delay": 0.40625,
+          "skillTag": "dao",
+          "hitBuffs": [
+            {
+              "id": "stun_thieu_lam_dat_ma_2",
+              "name": "Choáng",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Stun",
+              "controlRatePct": 30
+            }
+          ],
+          "procs": [
+            {
+              "name": "Đạt Ma Vô Lượng Kình",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "stunSeconds": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:zcP/fwup thức 2 sau 13*flaj=0.40625s z8U(10.5+4.5L) (L1=1500%, L10=5550%), bán kính $F0=240wc3=3.75m, zzQ(30%,2s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 3.125,
+        "anim": "Spell One",
+        "animSpeed": 1.5
+      },
+      "sources": {
+        "vfx": "jass:zcv/fwup Ud=TLTG_datmavk2.mdl, Um=TLTG_target2.mdl; âm thanh datmavk.mp3"
+      }
+    },
+    "12": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxHpPct",
+          "base": 0.2,
+          "perLevel": 0.04
+        },
+        {
+          "stat": "MaxMpPct",
+          "base": 0.2,
+          "perLevel": 0.04
+        },
+        {
+          "stat": "ConfuseDurationReducePct",
+          "base": 0.18,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "RootDurationReducePct",
+          "base": 0.18,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "BoQuaNeTranhPct",
+          "base": 10,
+          "perLevel": 2
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxq A1==12 z8u(.2+.04L), z8P(.2+.04L), z8m(wB,.18+.02L), z8m(Em,.18+.02L), z8m(wg,10+2L)"
+      }
+    },
+    "13": {
+      "tags": [
+        "quang",
+        "tranphai"
+      ],
+      "range": 6.25,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Kim",
+        "castModel": "TLTG_tranphai.mdl",
+        "impactModel": "TLTG_tranphai4.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "TLTG_tranphai.mdl",
+            "anchor": "origin",
+            "hold": 3
+          },
+          {
+            "kind": "attach",
+            "model": "TLTG_tranphai4.mdl",
+            "anchor": "origin",
+            "at": 1,
+            "every": 1,
+            "repeat": 15,
+            "hold": 0
+          },
+          {
+            "kind": "hit",
+            "model": "TLTG_BuddhaSpirit.mdl",
+            "at": 1,
+            "every": 1,
+            "repeat": 15
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_thieu_lam_kim_than_la_han",
+            "name": "Kim Thân La Hán",
+            "isDebuff": false,
+            "duration": 15,
+            "modifiers": [
+              {
+                "source": "buff_thieu_lam_kim_than_la_han",
+                "stat": "MienDichPct",
+                "value": 1
+              },
+              {
+                "source": "buff_thieu_lam_kim_than_la_han",
+                "stat": "ControlImmunePct",
+                "value": 100
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:zPy4 z8m(Ab,+1) + z8m(fT,+100) suốt 15s (Kim Thân La Hán)"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "statScale": 10.5,
+          "statScalePerLevel": 4.5,
+          "radius": 6.25,
+          "waves": 15,
+          "waveInterval": 1,
+          "delay": 1,
+          "followCaster": true,
+          "quang": true,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "knockbackDistance": -3.125,
+          "knockbackSeconds": 0.3,
+          "knockbackDirection": "away",
+          "sources": {
+            "damage": "jass:zPy4 z8U(10.5+4.5L) (L1=1500%, L10=5550%), vzdz mỗi 1s (15 đợt) r=$190=400wc3=6.25m, zz3(...,fW,SGY,T7=Quang), aS=true (bỏ qua né)",
+            "pull": "jass:vzdz kéo địch không phải Thủ Lĩnh $C8=200wc3=3.125m trong 0.3s về phía bản thân"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Five"
+      },
+      "sources": {
+        "vfx": "jass:zPy4 SGy=TLTG_tranphai.mdl 3s; vzdz mỗi 1s SG5=TLTG_tranphai4.mdl origin + SGQ=TLTG_BuddhaSpirit.mdl tại nạn nhân; âm thanh batdongsound.mp3"
+      }
+    },
+    "14": {
+      "tags": [
+        "control",
+        "mat_tich"
+      ],
+      "range": 0,
+      "manaCost": 300,
+      "manaCostPerLevel": 100,
+      "cooldown": 20,
+      "description": "Chủ động khống chế (Mật Tịch) - Kim cang pháp trận, phục ma vệ đạo.\n- Mỗi giây khiến kẻ địch trong phạm vi giảm 15% tốc độ di chuyển\n- Tỉ lệ 35% khiến kẻ địch bị tê liệt 2 giây\n- Kẻ địch chịu thêm (13 + 2×cấp)% sát thương ngoại công\n- Duy trì 8 giây · Giãn cách 20 giây\n\n[Mật Tịch Cao Cấp] Gân cốt bản thân tăng (50×tầng) trong 8 giây",
+      "vfx": {
+        "archetype": "GroundBurst",
+        "element": "Kim",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "vfx/TLTG_bannhuoccong.glb",
+            "anchor": "caster",
+            "at": 0,
+            "hold": 8
+          },
+          {
+            "kind": "point",
+            "model": "vfx/TLTG_BuddhaCast.glb",
+            "anchor": "caster",
+            "at": 0,
+            "hold": 1.5
+          },
+          {
+            "kind": "point",
+            "model": "vfx/TLTG_BuddhaCast.glb",
+            "anchor": "caster",
+            "at": 3,
+            "hold": 1.5
+          },
+          {
+            "kind": "hit",
+            "model": "vfx/TLTG_bannhuoccongbuff.glb",
+            "anchor": "target",
+            "at": 0,
+            "hold": 1
+          }
+        ]
+      },
+      "cast": {
+        "targeting": "self"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "targetTeam": "Enemy",
+          "radius": 9.375,
+          "statScale": 0,
+          "flatBase": 0,
+          "waves": 8,
+          "waveInterval": 1,
+          "buff": {
+            "id": "debuff_tltg_ban_nhuoc",
+            "name": "Kim Cang Bàn Nhược",
+            "isDebuff": true,
+            "duration": 8,
+            "modifiers": [
+              {
+                "source": "debuff_tltg_ban_nhuoc",
+                "stat": "TocChayPct",
+                "value": -0.15
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "TakeExtraNgoaiPct",
+              "base": 0.13,
+              "perLevel": 0.02
+            }
+          ],
+          "hitBuffs": [
+            {
+              "id": "root_tltg_ban_nhuoc",
+              "name": "Tê Liệt",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Root",
+              "controlRatePct": 35
+            }
+          ],
+          "sources": {
+            "all": "jass:zdm/uMg0/zdd + oJ0mi B2==14 (mana 200+100L, cd 20s, 8 waves/1s, r=600wc3, zz5 35% 2s, Og +(13+2L)%, slow -15%)"
+          },
+          "caoCap": {
+            "selfBuffDuration": 8,
+            "selfBuffMods": [
+              {
+                "stat": "GanCot",
+                "base": 0,
+                "perLevel": 50
+              }
+            ]
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:TO9D/zdm + oJ0mi B2==14"
+      }
+    }
+  }
+}

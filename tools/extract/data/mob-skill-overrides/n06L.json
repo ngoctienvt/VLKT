@@ -1,0 +1,11 @@
+{
+  "unitId": "n06L",
+  "name": "Tiệt Hoành Thú",
+  "abilities": {
+    "instant": {
+      "fn": "zgW",
+      "feCoef": 20,
+      "feSource": "jass:z0X n06L: FE = BaseDamage*OV*nI0o8*20 → zgW(lA,FE,)"
+    }
+  }
+}

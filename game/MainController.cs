@@ -126,6 +126,9 @@ public partial class MainController : Node3D
 
         Graphics = new GraphicsUpgrade { Name = "GraphicsUpgrade" };
         AddChild(Graphics);
+        var startZone = World.CurrentZone;
+        Graphics.ApplyRegion(startZone.Id, World.SampleActorHeight(startZone.DefaultSpawnGodot.X, startZone.DefaultSpawnGodot.Z), instant: true);
+        World.ZoneEntered += (zone, x, z) => Graphics.ApplyRegion(zone.Id, World.SampleActorHeight(x, z));
 
         Audio = new AudioManager { Name = "AudioManager" };
         AddChild(Audio);
@@ -149,6 +152,8 @@ public partial class MainController : Node3D
         Net.OnDungeonTelegraph += SpawnDungeonTelegraph;
         _vfxDirector = new VLKT.Presentation.Vfx.SkillVfxDirector { Name = "SkillVfxDirector" };
         AddChild(_vfxDirector);
+        _vfxDirector.DirectHpLoss += (pos, pct) =>
+            _floatText.Spawn(pos + Vector3.Up, VLKT.Presentation.FloatKind.HpPercent, pct);
         _vfxDirector.Setup(Content.Skills, World.RawDataDir, (x, z) => World.SampleActorHeight(x, z),
             id => id.StartsWith("player_") && _actorNodes.TryGetValue("P_" + id.Substring(7), out var n) ? n : (_actorNodes.TryGetValue(id, out var m) ? m : null),
             () => $"player_{Multiplayer.GetUniqueId()}", Wc3Cam.Camera);
@@ -165,7 +170,7 @@ public partial class MainController : Node3D
             if (seconds > 0) _forms.Begin(actor, (float)spec.FlyHeight, spec.FormAnim, seconds);
             else _forms.End(actor);
         };
-        _vfxDirector.ActorJump += (actor, peak, seconds) => _forms.BeginJump(actor, peak, seconds);
+        _vfxDirector.ActorJump += (actor, peak, distance, seconds) => _forms.BeginJump(actor, peak, distance, seconds);
         Net.OnCombatNetEvent += Audio.OnCombatEvent;
         Net.OnAudioEvent += cue => Audio.PlayCue(cue);
         Net.OnLocalTeleported += (zoneId, tx, tz, banner) =>
@@ -238,13 +243,20 @@ public partial class MainController : Node3D
 
         if (OS.GetCmdlineUserArgs().Contains("baseline")) UiCapture.LegacyLook = true;
         var startArgs = OS.GetCmdlineUserArgs();
-        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
+        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("jump-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
         Hud = new GameHud { Name = "GameHud" };
         AddChild(Hud);
         Hud.Initialize(this);
         if (UseFrontEnd) Ui.StartFrontEnd();
 
         var cmdArgs = OS.GetCmdlineUserArgs();
+#if DEBUG
+        if (cmdArgs.Contains("chest-smoke"))
+        {
+            Net.RunChestSmoke(cmdArgs.Contains("server"));
+            return;
+        }
+#endif
         if (cmdArgs.Contains("smoke"))
         {
             StartHostGame("smoke_host", "TieuPhong", "thieu_lam", "tuc_gia");
@@ -255,7 +267,11 @@ public partial class MainController : Node3D
         {
             var cap = new UiCapture { Name = "UiCapture" };
             AddChild(cap);
-            string mode = cmdArgs.Contains("hpbars") ? "hpbars"
+            string mode = cmdArgs.Contains("atmosphere") ? "atmosphere"
+                : cmdArgs.Contains("terrain") ? "terrain"
+                : cmdArgs.Contains("lighting") ? "lighting"
+                : cmdArgs.Contains("weapons") ? "weapons"
+                : cmdArgs.Contains("hpbars") ? "hpbars"
                 : cmdArgs.Contains("render-check") ? "render-check"
                 : cmdArgs.Contains("baseline") ? "baseline" : "after";
             cap.Begin(this, mode);
@@ -267,6 +283,10 @@ public partial class MainController : Node3D
         else if (cmdArgs.Contains("fx-test"))
         {
             RunFxTest(cmdArgs);
+        }
+        else if (cmdArgs.Contains("jump-test"))
+        {
+            RunJumpTest(cmdArgs);
         }
         else if (cmdArgs.Contains("join-smoke"))
         {
@@ -383,7 +403,10 @@ public partial class MainController : Node3D
             if (fpsN > 0) GD.Print($"[CASTALL_FPS] min={fpsMin:F0} avg={fpsSum / fpsN:F0} samples={fpsN} lights<={VLKT.Presentation.Vfx.SkillVfxDirector.MaxActiveLights}");
             GD.Print($"[CASTALL_DONE] passed={r?.Passed ?? 0} total={r?.Total ?? 0} failures={(r?.Failures.Count ?? -1)} timedOut={!done}");
             timer.Stop();
-            GetTree().Quit(cmdArgs.Contains("stress") ? (done ? 0 : 1) : (done && r!.Failures.Count == 0 && _vfxDirector.CastSkillIds.Count >= r.Passed ? 0 : 1));
+            // Common skills occur on multiple branches; verify both the IDs and the number of casts.
+            GetTree().Quit(cmdArgs.Contains("stress") ? (done ? 0 : 1) : (done && r!.Total > 0
+                && r.Failures.Count == 0 && r.Passed == r.Total && _vfxDirector.CastEventsSeen >= r.Total
+                && r.ExpectedCastIds.IsSubsetOf(_vfxDirector.CastSkillIds) ? 0 : 1));
         };
     }
 
@@ -1174,6 +1197,8 @@ public partial class MainController : Node3D
                 realModel.Position = new Vector3(0, -rawMinY * modelScale, 0);
             }
             modelRoot.AddChild(realModel);
+            // Bản gốc vẽ vũ khí bằng model rời gắn vào tay hero; gắn sau khi đo chiều cao để không lệch tỷ lệ.
+            if (kind == "P") HeroWeaponMounter.MountDefault(modelRoot, realModel, glbRel, World.RawDataDir);
         }
         else
         {

@@ -9,6 +9,9 @@ namespace VLKT.Net;
 
 public sealed class GroundLoot
 {
+    public bool IsResourceChest { get; init; }
+    /// <summary>0 = party/world loot; otherwise only this peer may see and pick it.</summary>
+    public long OwnerPeerId { get; init; }
     public string LootId { get; set; } = Guid.NewGuid().ToString("N")[..8];
     public string ZoneId { get; set; } = "bien_kinh";
     public string ItemId { get; set; } = "";
@@ -23,6 +26,9 @@ public sealed class GroundLoot
 
 public sealed class PlayerSession
 {
+    internal string? OpeningChest;
+    internal double ChestSeconds;
+    internal readonly HeroRecovery Recovery = new();
     public long PeerId { get; set; }
     public string PlayerId { get; set; } = "";
     public string ZoneId { get; set; } = "bien_kinh";
@@ -62,8 +68,8 @@ public partial class CoopNetworkManager : Node
     public const int DefaultPort = 7777;
     public const int MaxPlayers = 4;
 
-    [Export] public string SaveRootDir { get; set; } = ProjectPaths.Saves;
-    [Export] public string RawDataDir { get; set; } = ProjectPaths.RawData;
+    [Export] public string SaveRootDir { get; set; } = ProjectPaths.SaveRootDir;
+    [Export] public string RawDataDir { get; set; } = ProjectPaths.RawDataDir;
     [Export] public float SnapshotRateHz { get; set; } = 20f;
     [Export] public float AutoSaveIntervalSeconds { get; set; } = 60f;
     [Export] public double SnapshotRadiusMeters { get; set; } = 135.0;
@@ -74,7 +80,7 @@ public partial class CoopNetworkManager : Node
     public PathingMap? Pathing { get; private set; }
     public CombatWorld? Combat { get; private set; }
     public Dictionary<string, MobCatalogEntry> MobCatalog { get; private set; } = new();
-    public bool IsHost => Multiplayer.MultiplayerPeer != null && Multiplayer.IsServer();
+    public bool IsHost => IsNetworkConnected && Multiplayer.IsServer();
     public bool IsNetworkConnected => Multiplayer.MultiplayerPeer != null &&
                                       Multiplayer.MultiplayerPeer.GetConnectionStatus() == MultiplayerPeer.ConnectionStatus.Connected;
 
@@ -140,6 +146,10 @@ public partial class CoopNetworkManager : Node
                 break;
             }
         };
+        Combat.OnMissileLaunch += launch =>
+            BroadcastCombatEvent(CombatNetEvents.Launch, CombatNetEvents.Serialize(launch));
+        Combat.OnGroundWarning += warning =>
+            BroadcastCombatEvent(CombatNetEvents.Hit, CombatNetEvents.Serialize(warning));
         Combat.OnStrike += strike =>
         {
             BroadcastCombatEvent(CombatNetEvents.Hit, CombatNetEvents.Serialize(CombatNetEvents.ToDto(strike, Combat.FindEntity)));
@@ -244,6 +254,7 @@ public partial class CoopNetworkManager : Node
     {
         port = PortOverride(port);
         var peer = new ENetMultiplayerPeer();
+        _frames = new SnapshotFrames();
         var err = peer.CreateClient(ipAddress, port);
         if (err != Error.Ok)
         {
@@ -263,6 +274,8 @@ public partial class CoopNetworkManager : Node
         Multiplayer.MultiplayerPeer?.Close();
         Multiplayer.MultiplayerPeer = null;
         Sessions.Clear();
+        GroundLoots.Clear();
+        _nextChests = ResourceChests.Period;
         _activityMatchId = Guid.NewGuid();
         _mirrorSession = null;
         _mirrorDungeon = null;
@@ -438,6 +451,7 @@ public partial class CoopNetworkManager : Node
         if (!IsHost) return;
         EnsureCombatWorld();
         Combat?.Tick(delta);
+        TickChestWave(delta);
         TickCastAll(delta);
         TickStress(delta);
 
@@ -446,15 +460,27 @@ public partial class CoopNetworkManager : Node
         {
             s.Entity.Tick(delta);
             if (s.RepathCooldown > 0) s.RepathCooldown = Math.Max(0, s.RepathCooldown - delta);
-            if (TickPlayerDeath(s, delta)) continue;
+            if (TickPlayerDeath(s, delta))
+            {
+                s.OpeningChest = null;
+                s.Recovery.Advance(delta); // Keep the clock running but discard ticks while dead.
+                continue;
+            }
 
             // Passive HP/MP regen
             var curStats = s.Entity.GetEffectiveStats();
-            s.Entity.CurrentHp = Math.Min(curStats.MaxHp, s.Entity.CurrentHp + curStats.MaxHp * 0.015 * delta);
-            s.Entity.CurrentMp = Math.Min(curStats.MaxMp, s.Entity.CurrentMp + curStats.MaxMp * 0.03 * (1.0 + curStats.MpRegenPct) * delta);
+            if (Content.Sandbox is { } sandbox)
+                s.Recovery.Tick(s.Entity, curStats, sandbox, delta);
+            else
+            {
+                // Legacy content packs do not contain branch recovery tables.
+                s.Entity.CurrentHp = Math.Min(curStats.MaxHp, s.Entity.CurrentHp + curStats.MaxHp * 0.015 * delta);
+                s.Entity.CurrentMp = Math.Min(curStats.MaxMp, s.Entity.CurrentMp + curStats.MaxMp * 0.03 * (1.0 + curStats.MpRegenPct) * delta);
+            }
 
             // Đang gồng: đứng yên, không đánh thường, không đi (mọi lệnh mới đã huỷ gồng ở Handle*).
-            bool ordersPaused = s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true;
+            bool ordersPaused = TickChest(s,delta) || s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true;
+            TickPlayerConfuse(s, delta);
 
             // Đánh thường kiểu WC3: đuổi tới tầm vũ khí gốc của nhánh, vung đòn, trúng ở damage point.
             if (!ordersPaused && !string.IsNullOrEmpty(s.AutoAttackTargetMobId))
@@ -797,15 +823,27 @@ public partial class CoopNetworkManager : Node
                 parts.Add(FormattableString.Invariant(
                     $"M|{m.entity.Id}|{m.entity.Name}|{m.entity.Level}|{m.entity.X:F2}|{m.entity.Z:F2}|{m.entity.CurrentHp:F0}|{m.entity.GetEffectiveStats().MaxHp:F0}|{(m.entity.IsBoss ? 1 : 0)}|{m.entity.UnitTypeId}|{m.entity.FacingDeg:F0}|{m.entity.ChuyenSinh}|{m.entity.AnimState}|{m.entity.ActionSeq}"));
             }
-            foreach (var l in GroundLoots.Values.Where(l => l.ZoneId == session.ZoneId))
+            foreach (var l in GroundLoots.Values.Where(l => CanSeeLoot(session,l)))
             {
-                string lootItemKey = !string.IsNullOrEmpty(l.ItemId) ? l.ItemId : "silver";
+                string lootItemKey = l.IsResourceChest ? "I06W" : !string.IsNullOrEmpty(l.ItemId) ? l.ItemId : "silver";
                 parts.Add(FormattableString.Invariant($"L|{l.LootId}|{l.DisplayName}|{(int)l.Rarity}|{l.X:F2}|{l.Z:F2}|0|0|{lootItemKey}"));
             }
 
             string payload = string.Join(";", parts);
             if (peerId == 1) OnStateSnapshotReceived?.Invoke(payload);
-            else RpcId(peerId, MethodName.RpcReceiveSnapshot, payload);
+            else
+            {
+                byte[] bytes = System.Text.Encoding.UTF8.GetBytes(payload);
+                if (bytes.Length > SnapshotFrames.MaxBytes)
+                {
+                    GD.PushError($"[Snapshot] Oversized frame ({bytes.Length} bytes) for peer {peerId}");
+                    continue;
+                }
+                long sequence = ++_frameSequence;
+                int index = 0;
+                foreach (byte[] part in SnapshotFrames.Split(bytes))
+                    RpcId(peerId, MethodName.RpcReceiveSnapshot, sequence, bytes.Length, index++, part);
+            }
         }
     }
 
@@ -1016,7 +1054,7 @@ public partial class CoopNetworkManager : Node
     private void HandleMoveOrder(long peerId, float x, float z)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return;
-        if (s.Death.IsDead) return;
+        if (s.Death.IsDead || s.OpeningChest != null) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = "";
         IssueMoveOrder(s, x, z, forceRecompute: false);
@@ -1056,7 +1094,7 @@ public partial class CoopNetworkManager : Node
     private void HandleAttackMob(long peerId, string mobId)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return;
-        if (s.Death.IsDead) return;
+        if (s.Death.IsDead || s.OpeningChest != null) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = mobId;
     }
@@ -1073,14 +1111,15 @@ public partial class CoopNetworkManager : Node
     private void HandlePickupLoot(long peerId, string lootId)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return;
-        if (s.Death.IsDead) return;
-        if (!GroundLoots.TryGetValue(lootId, out var loot)) return;
+        if (s.Death.IsDead || s.OpeningChest != null) return;
+        if (string.IsNullOrEmpty(lootId) || !GroundLoots.TryGetValue(lootId, out var loot) || !CanSeeLoot(s,loot)) return;
         Combat?.InterruptChannel(s.Entity);
-        if (double.Hypot(loot.X - s.Entity.X, loot.Z - s.Entity.Z) > 6.0)
+        if (!(double.Hypot(loot.X - s.Entity.X, loot.Z - s.Entity.Z) <= 6.0))
         {
             AssignMovePath(s, loot.X, loot.Z, forceRecompute: true);
             return;
         }
+        if (loot.IsResourceChest) { BeginChest(s,loot); return; }
         if (!string.IsNullOrEmpty(loot.ItemId))
         {
             var itemDef = Content.Items.GetValueOrDefault(loot.ItemId);
@@ -1115,7 +1154,7 @@ public partial class CoopNetworkManager : Node
     private void HandleCastSkill(long peerId, string skillId, string targetId, float tx, float tz)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return;
-        if (s.Death.IsDead) return;
+        if (s.Death.IsDead || s.OpeningChest != null) return;
         if (!Content.Skills.TryGetValue(skillId, out var skill)) return;
         EnsureCombatWorld();
 
@@ -1224,6 +1263,7 @@ public partial class CoopNetworkManager : Node
             if (Content.Quests.TryGetValue(q.QuestId, out var qDef))
                 q.RecordEvent("kill", mob.UnitTypeId, qDef);
         }
+        RecordRepeatableKill(killer, mob.UnitTypeId);
 
         if (lvGained > 0)
         {
@@ -1367,12 +1407,25 @@ public partial class CoopNetworkManager : Node
                 member.Progression.AddPoint("hoat_bat", activity);
                 if (Content.Sandbox is { } rewards)
                 {
-                    var ids=rewards.DeliverCheckpoint(ActiveDungeon.Def.Id,ActiveDungeon.CurrentStageIndex+1,member.Inventory,_rng);
+                    var ids=rewards.RollCheckpointRewards(ActiveDungeon.Def.Id,ActiveDungeon.CurrentStageIndex+1,_rng);
                     foreach (var id in ids)
                     {
-                        string status=member.Inventory.PendingStageRewards.ContainsKey(id) ? "Túi đầy, chờ nhận" : "Nhận";
-                        SendSystemMsgToPeer(member.PeerId,$"{status}: {Content.Items[id].Name}");
-                        GD.Print($"[DungeonReward] stage={ActiveDungeon.CurrentStageIndex+1} item={id} {status}");
+                        var itemDef = Content.Items[id];
+                        var loot = new GroundLoot
+                        {
+                            OwnerPeerId = member.PeerId,
+                            ZoneId = ActiveDungeonZoneId,
+                            ItemId = id,
+                            Quantity = 1,
+                            DisplayName = itemDef.Name,
+                            Rarity = itemDef.Rarity,
+                            X = killer.Entity.X,
+                            Z = killer.Entity.Z,
+                            DespawnTimer = 180
+                        };
+                        GroundLoots[loot.LootId] = loot;
+                        SendSystemMsgToPeer(member.PeerId,$"Rơi trên mặt đất: {itemDef.Name}. Hãy nhặt phần thưởng.");
+                        GD.Print($"[StageLoot] dungeon={ActiveDungeon.Def.Id} stage={ActiveDungeon.CurrentStageIndex+1} peer={member.PeerId} item={id} loot={loot.LootId}");
                     }
                 }
                 if (ActiveDungeon.Def.Id == "thai_hu" && Content.Sandbox is { } sandbox)
@@ -1579,6 +1632,7 @@ public partial class CoopNetworkManager : Node
 
     private void MoveSessionTo(PlayerSession s, string zoneId, double x, double z, string bannerText)
     {
+        s.OpeningChest = null;
         (x, z) = ResolveWalkablePos(x, z);
         s.ZoneId = zoneId;
         s.Entity.X = x;
@@ -1638,6 +1692,12 @@ public partial class CoopNetworkManager : Node
         if (s.IsDebugTestMode && startStageIndex > 0 && inst.ActiveStages.Count > 0)
             inst.JumpToStage(Math.Clamp(startStageIndex, 0, inst.ActiveStages.Count - 1));
         if (inst.CurrentStage == null) return $"Phụ bản {def.Name} chưa có dữ liệu ải.";
+        if (dungeonId == "mat_that_su_mon" && !s.IsDebugTestMode)
+        {
+            // zXp: cần nhiệm vụ Sư Môn đang làm + tiêu hao 1 Lệnh Bài Sư Môn
+            var gate = SuMonRules.EnterMatThat(BuildRepeatableEnv(s));
+            if (!gate.Ok) return gate.Message;
+        }
 
         ClearStageAdvanceNpcAndVote();
         ResetDungeonStageRuntime();
@@ -1876,8 +1936,15 @@ public partial class CoopNetworkManager : Node
         BroadcastChatAll(s.Entity.Name, trimmed);
     }
 
-    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
-    private void RpcReceiveSnapshot(string payload) => OnStateSnapshotReceived?.Invoke(payload);
+    private long _frameSequence;
+    private SnapshotFrames _frames = new();
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
+    private void RpcReceiveSnapshot(long sequence, int size, int index, byte[] part)
+    {
+        if (_frames.Receive(sequence,size,index,part) is { } payload)
+            OnStateSnapshotReceived?.Invoke(payload);
+    }
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void RpcCombatVfx(string skillId, float x, float z, float dmg, bool isCrit)

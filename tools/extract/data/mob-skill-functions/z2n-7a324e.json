@@ -1,0 +1,53 @@
+{
+  "functionName": "z2N",
+  "template": "area",
+  "jass": "z2N -> oA2w -> z2b -> z20 -> pDfh9",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Physical",
+    "delay": 1.5,
+    "radius": 3.90625,
+    "hitBuffs": [
+      {
+        "id": "stun_z2N",
+        "name": "Choáng",
+        "control": "Stun",
+        "isDebuff": true,
+        "duration": 5,
+        "controlRatePct": 100
+      },
+      {
+        "id": "wound_z2N",
+        "name": "Thọ thương",
+        "control": "Wounded",
+        "isDebuff": true,
+        "duration": 2,
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "feMult": 1,
+        "delay": 0.5,
+        "waves": 5,
+        "waveInterval": 0.5,
+        "stopWhenTargetDies": true
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_firestone2.mdx",
+      "anchor": "target",
+      "hold": 1.5
+    }
+  ],
+  "sources": {
+    "damage": "jass:z2b VrK fW FE, zzQ 100/5, zzh 100/2; z20/pDfh9 5 x FE every 0.5s until dead",
+    "geometry": "z2N J4 at cast point; oA2w after 1.5s, z2b radius 250"
+  }
+}

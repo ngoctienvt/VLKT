@@ -37,23 +37,121 @@ public sealed partial class CombatWorld
         CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate,
         double dmgMult, double extraStun, BuffDefinition? extraBuff)
     {
-        double travel = ProbeTravel(caster, eff, res.OriginX, res.OriginZ, res.DirX, res.DirZ);
+        if (eff.RandomBranchAngleRangesDeg.Count >= 4 && eff.BranchOriginDistance > 0)
+        {
+            int waves = Math.Max(1, eff.Waves);
+            int pairCount = eff.RandomBranchAngleRangesDeg.Count / 2;
+            for (int wave = 0; wave < waves; wave++)
+            {
+                for (int pair = 0; pair < pairCount; pair++)
+                {
+                    double min = eff.RandomBranchAngleRangesDeg[pair * 2];
+                    double max = eff.RandomBranchAngleRangesDeg[pair * 2 + 1];
+                    double deg = min + Rng.NextDouble() * (max - min);
+                    double a = deg * Math.PI / 180.0;
+                    double outwardX = Math.Cos(a), outwardZ = -Math.Sin(a);
+                    double dirX = eff.BranchDirectionReversed ? -outwardX : outwardX;
+                    double dirZ = eff.BranchDirectionReversed ? -outwardZ : outwardZ;
+                    double ox = res.OriginX + outwardX * eff.BranchOriginDistance;
+                    double oz = res.OriginZ + outwardZ * eff.BranchOriginDistance;
+                    ((res.Geometry ??= new()).Angles ??= new()).Add(deg);
+                    AddStrike(new PendingStrike
+                    {
+                        CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx,
+                        Wave = wave * pairCount + pair, Level = lv,
+                        DueAt = Time + eff.Delay + wave * eff.WaveInterval,
+                        Caster = caster, Skill = skill, Target = target,
+                        OriginX = ox, OriginZ = oz, DirX = dirX, DirZ = dirZ,
+                        CenterX = ox, CenterZ = oz, DashStartX = ox, DashStartZ = oz,
+                        DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
+                    }, res, immediate);
+                }
+            }
+            return;
+        }
+        double travel = eff.BranchWaves ? 0 : ProbeTravel(caster, eff, res.OriginX, res.OriginZ, res.DirX, res.DirZ);
         double ix = res.OriginX + res.DirX * travel, iz = res.OriginZ + res.DirZ * travel;
         double due = Time + eff.Delay + (eff.ProbeSpeed > 0 ? travel / eff.ProbeSpeed : 0);
-        double baseAngle = Math.Atan2(-res.DirZ, res.DirX);
+        double baseAngle = eff.AbsoluteBranchAngles ? 0 : Math.Atan2(-res.DirZ, res.DirX);
         var angles = eff.BranchAnglesDeg.Count > 0 ? eff.BranchAnglesDeg : new List<double> { 0 };
         var offsets = eff.LateralOffsets.Count > 0 ? eff.LateralOffsets : new List<double> { 0 };
         int w = 0;
+        if (eff.LiveFacingVolley)
+        {
+            for (int wave = 0; wave < Math.Max(1, eff.Waves); wave++)
+            foreach (double angle in angles)
+            {
+                int seed = Rng.Next();
+                ((res.Geometry ??= new()).MissileSeeds ??= new()).Add(seed);
+                AddStrike(new PendingStrike
+                {
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx,
+                    Wave = w++, WaveAngleDeg = (eff.LockCastDirection ? baseAngle * 180 / Math.PI : 0) +
+                        (eff.VolleyRotationsDeg.Count > 0 ? eff.VolleyRotationsDeg[wave % eff.VolleyRotationsDeg.Count] : 0) + angle + (eff.RandomBranchRotationMaxDeg > 0
+                        ? Rng.NextDouble() * eff.RandomBranchRotationMaxDeg : 0),
+                    MissileSeed = seed,
+                    Level = lv, DueAt = due + wave * eff.WaveInterval,
+                    Caster = caster, Skill = skill, Target = target,
+                    DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
+                }, res, immediate);
+            }
+            return;
+        }
+        if (eff.LaunchFacingJitterDeg > 0)
+        {
+            for (int wave = 0; wave < eff.Waves; wave++)
+                AddStrike(new PendingStrike
+                {
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx,
+                    Wave = wave, Level = lv, DueAt = due + wave * eff.WaveInterval,
+                    Caster = caster, Skill = skill, Target = target,
+                    DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
+                }, res, immediate);
+            return;
+        }
+        if (eff.VolleyRotationMaxDeg > 0 || eff.VolleyRotationsDeg.Count > 0)
+        {
+            var rotations = (res.Geometry ??= new()).Angles ??= new();
+            for (int wave = 0; wave < eff.Waves; wave++)
+            {
+                double rotation = eff.VolleyRotationsDeg.Count > 0
+                    ? eff.VolleyRotationsDeg[wave % eff.VolleyRotationsDeg.Count]
+                    : Rng.NextDouble() * eff.VolleyRotationMaxDeg;
+                rotations.Add(rotation);
+                foreach (double angle in angles)
+                {
+                    double a = (rotation + angle) * Math.PI / 180;
+                    AddStrike(new PendingStrike
+                    {
+                        CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx,
+                        Wave = w++, Level = lv, DueAt = due + wave * eff.WaveInterval,
+                        Caster = caster, Skill = skill, Target = target, DirX = Math.Cos(a), DirZ = -Math.Sin(a),
+                        DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
+                    }, res, immediate);
+                }
+            }
+            return;
+        }
         foreach (double deg in angles)
         {
             double a = baseAngle + deg * Math.PI / 180.0, dx = Math.Cos(a), dz = -Math.Sin(a);
+            int count = eff.BranchWaves ? Math.Max(1, eff.Waves) : 1;
+            for (int wave = 0; wave < count; wave++)
             foreach (double off in offsets)
             {
-                double ox = ix - dz * off, oz = iz + dx * off; // lệch vuông góc với đường bay
+                double along = eff.BranchWaves ? eff.MissileStartOffset + (wave + 1) * eff.WaveAdvance : 0;
+                double ox = ix + dx * along - dz * off, oz = iz + dz * along + dx * off;
+                WanderingMissile? flight = null;
+                if (eff.TurnPerStepDeg > 0)
+                {
+                    int seed = Rng.Next();
+                    ((res.Geometry ??= new()).MissileSeeds ??= new()).Add(seed);
+                    flight = new(eff, seed, ox, oz, a);
+                }
                 AddStrike(new PendingStrike
                 {
-                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w++, Level = lv,
-                    DueAt = due, Caster = caster, Skill = skill, OriginX = ox, OriginZ = oz,
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = eff.BranchWaves ? wave : w++, Level = lv,
+                    Flight = flight, DueAt = due + (eff.BranchWaves ? wave * eff.WaveInterval : 0), Caster = caster, Skill = skill, OriginX = ox, OriginZ = oz,
                     DirX = dx, DirZ = dz, CenterX = ox, CenterZ = oz, DashStartX = ox, DashStartZ = oz, Target = target,
                     DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
                 }, res, immediate);
@@ -116,13 +214,12 @@ public sealed partial class CombatWorld
         bool first = p.TravelHits == null;
         p.TravelHits ??= new HashSet<string>();
         double from = first ? double.NegativeInfinity : p.TravelFrom;
-        double reach = Math.Max(p.TravelFrom, 0) + eff.TravelSpeed * MissileStep;
-        double to = reach >= eff.Length - eff.MissileStartOffset ? double.PositiveInfinity : reach;
+        double reach = Math.Max(p.TravelFrom, 0) + eff.TravelSpeed * eff.MissileInterval;
+        double to = reach >= eff.Length - eff.MissileStartOffset || p.TravelBlocked ? double.PositiveInfinity : reach;
         var hits = new List<CombatEntity>();
         if (eff.SampleMissileDisc)
         {
-            double head = Math.Min(eff.Length, eff.MissileStartOffset + reach);
-            double x = p.OriginX + p.DirX * head, z = p.OriginZ + p.DirZ * head;
+            double x = p.CenterX, z = p.CenterZ;
             foreach (var v in AllEntities())
             {
                 if (!v.IsAlive || !SkillHitShapeResolver.TeamMatches(p.Caster, v, eff.TargetTeam)) continue;
@@ -149,7 +246,7 @@ public sealed partial class CombatWorld
         else
         {
             p.TravelFrom = to;
-            p.DueAt += MissileStep;
+            p.DueAt += eff.MissileInterval;
             _pending.Add(p);
         }
         return hits;
