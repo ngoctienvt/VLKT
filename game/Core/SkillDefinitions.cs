@@ -234,6 +234,16 @@ public sealed class TagDamageBonusDef
     }
 }
 
+/// <summary>Buff tự thân phản ứng theo sự kiện; không làm mới khi buff còn hiệu lực (map gốc kiểm GetUnitAbilityLevel trước).</summary>
+public sealed class ReactiveBuffDef
+{
+    public bool OnAttacked { get; set; }
+    public List<string> OnCastSkillIds { get; set; } = new();
+    public BuffDefinition Buff { get; set; } = new();
+    /// <summary>Chỉ số theo cấp kỹ năng chứa ReactiveBuff.</summary>
+    public List<PassiveModDef> BuffMods { get; set; } = new();
+}
+
 /// <summary>Hào quang gắn Buff lên đồng minh trong Radius mét quanh người đã học kỹ năng (kể cả bản thân).</summary>
 public sealed class SkillAuraDef
 {
@@ -523,6 +533,8 @@ public sealed class SkillDefinition
     public TagDamageBonusDef? TagDamageBonus { get; set; }
     /// <summary>Hào quang của kỹ năng đã học (vd. A020/A021 Kim Cang Bất Hoại, Endurance Aura 900wc3).</summary>
     public SkillAuraDef? Aura { get; set; }
+    /// <summary>Buff tự thân bật khi bị đánh thường hoặc khi thi triển kỹ năng trong OnCastSkillIds (vd. Khí Hóa Du Long, zdF).</summary>
+    public ReactiveBuffDef? ReactiveBuff { get; set; }
     public List<SkillEffectDef> Effects { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
 

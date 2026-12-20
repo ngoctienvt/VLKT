@@ -283,3 +283,25 @@ public class ManaShieldTests
         Assert.Equal(0.17, b.ManaShieldAbsorbBase, 6); Assert.Equal(1, b.ManaShieldRatioPerLevel, 6); Assert.Equal("vo_dang_06", b.ManaShieldLevelSkillId);
     }
 }
+
+public class ReactiveBuffTests
+{
+    [Fact]
+    public void KhiHoaDuLong_OnAttackedAndOnThienKiepPhan_NoRefreshWhileActive()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = db.Skills };
+        hero.SkillLevels["minh_giao_12"] = 5;
+        double before = hero.GetEffectiveStats().VoCuPct;
+        ReactiveBuffRules.OnCast(hero, "minh_giao_01");
+        Assert.Equal(before, hero.GetEffectiveStats().VoCuPct, 6);
+        var mob = new CombatEntity { Id = "m", Team = 1 };
+        AttackedReactionRules.OnAttacked(mob, hero, new System.Random(1));
+        Assert.Equal(before + 0.2, hero.GetEffectiveStats().VoCuPct, 6);
+        var buff = hero.Buffs.ActiveBuffs.Single(b => b.Def.Id == "khi_hoa_du_long");
+        Assert.Equal(5, buff.Def.Duration, 6);
+        hero.Buffs.Tick(4.0);
+        ReactiveBuffRules.OnCast(hero, "minh_giao_05");
+        Assert.Equal(1, hero.Buffs.ActiveBuffs.Count(b => b.Def.Id == "khi_hoa_du_long"));
+    }
+}

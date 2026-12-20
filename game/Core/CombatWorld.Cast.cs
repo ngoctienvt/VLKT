@@ -53,6 +53,7 @@ public sealed partial class CombatWorld
             if (skill.NoKhiCost > 0) caster.AddNoKhi(-skill.NoKhiCost);
         }
         if (skill.NoKhiGain != 0) caster.AddNoKhi(skill.NoKhiGain);
+        ReactiveBuffRules.OnCast(caster, skill.Id);
         if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
         if (spec != null && spec.Anim != "") PlayClip(caster, spec.Anim, spec.AnimSpeedFor(caster.GetEffectiveStats().TocDoXuatChieuPct), Math.Max(0.58, spec.HoldSeconds));
         else caster.TriggerAction("Spell", 0.58);

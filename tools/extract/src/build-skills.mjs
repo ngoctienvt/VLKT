@@ -64,6 +64,7 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       ...(o.cast ? { cast: o.cast } : {}),
       tags: o.tags ?? [], passiveMods: o.passiveMods ?? [], tagDamageBonus: o.tagDamageBonus ?? null,
       ...(o.aura ? { aura: o.aura } : {}),
+      ...(o.reactiveBuff ? { reactiveBuff: o.reactiveBuff } : {}),
       effects: o.effects ?? [],
       ...(o.audio ? { audio: o.audio } : prevAudio[idOf(slot.slot)] ? { audio: prevAudio[idOf(slot.slot)] } : {}),
       sources: { requirements: 'jass:SKILL_RQ', manaCooldown: 'jass:level-up fn', ...(o.sources ?? {}) }

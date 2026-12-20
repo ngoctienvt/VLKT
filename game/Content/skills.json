@@ -10009,7 +10009,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:pX908 DDp=LargeBuildingFire1.mdl gắn origin mục tiêu mỗi 1s; âm thanh thienkiepphansound.mp3",
-      "unmodeled": "Khí Hóa Du Long (ô 12) kích hoạt +10+2L% Vô Cụ trong 5s khi dùng Thiên Kiếp Phần"
+      "note": "Khí Hóa Du Long kích hoạt khi thi triển: mô hình ở reactiveBuff của minh_giao_12."
     }
   },
   {
@@ -10684,6 +10684,25 @@
       }
     ],
     "tagDamageBonus": null,
+    "reactiveBuff": {
+      "onAttacked": true,
+      "onCastSkillIds": [
+        "minh_giao_05"
+      ],
+      "buff": {
+        "id": "khi_hoa_du_long",
+        "name": "Khí Hóa Du Long",
+        "isDebuff": false,
+        "duration": 5
+      },
+      "buffMods": [
+        {
+          "stat": "VoCuPct",
+          "base": 0.1,
+          "perLevel": 0.02
+        }
+      ]
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -10695,7 +10714,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zwQ A1==12 z8m(OH, 0.1*L) (L1=10%, L10=100%)",
-      "unmodeled": "Tấn công hoặc thi triển Thiên Kiếp Phần kích hoạt buff zdF +10+2L% Vô Cụ (co) trong 5s"
+      "reactiveBuff": "jass:gg0z/bNi93/usea EVENT_PLAYER_UNIT_ATTACKED (khi chính anh hùng bị đánh thường) và MGD05 Thiên Kiếp Phần onSpell L73925 gọi zdF nếu chưa có buff: z8m(co,.1+.02L) trong 5s. Mật tịch W9 (aW/WH) chưa port."
     }
   },
   {
