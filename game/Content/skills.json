@@ -160,10 +160,31 @@
       "anim": "Attack"
     },
     "tags": [
-      "con"
+      "con",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": false,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Radius",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -257,6 +278,13 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StealItemChancePct",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -360,6 +388,22 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].BuffMods[0].Base",
+        "op": "add",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].BuffMods[2].Base",
+        "op": "set"
+      },
+      {
+        "path": "Effects[0].Buff.DamageNegateChancePct",
+        "op": "set",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -411,6 +455,11 @@
             "perStat": "ThanPhap",
             "stepBase": 1,
             "perStep": 1
+          },
+          {
+            "stat": "DodgeCapBonus",
+            "base": 0,
+            "perLevel": 0
           }
         ],
         "buffCleanseChanceBase": 25,
@@ -545,6 +594,13 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].CopyBuff.DurationBase",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -557,7 +613,7 @@
         "sources": {
           "buff": "jass:qhdr/mKp9t/zB0/zBw channel 2s (haste), học trộm buff chủ động đồng đội (r=400wc3) hoặc ngẫu nhiên 1/9 buff môn phái khác trong 10+2L giây.",
           "copyBuff": "jass:mKp9t/zB0 đồng minh anh hùng đầu tiên trong 400wc3 → zBw: B2 1,2,3,4,5,8,10,15,16 → D4i 1..9, không thì GetRandomInt(1,9); zw2 c2=min(L7,8), F9=10+2L: zdY TLVT12, znK TLTT9, zEm DGT8, zEG DGC9, zdv NMK7, zle VDB11, zOy CBQ12, zdS CLTS12, zBr(zBa) TYVT11, tất cả chỉ lên người thi triển",
-          "unmodeledMatTich": "Mật tịch uO/qo ô 7 (+giây)."
+          "matTich": "jass:zw2 uO F9 += qo"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -683,6 +739,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.VictimStatPctMods[0].Pct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Buff.VictimStatPctMods[1].Pct",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -698,11 +766,23 @@
               "value": 100
             }
           ],
-          "tickInterval": 1
+          "tickInterval": 1,
+          "victimStatPctMods": [
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
         },
         "sources": {
           "buff": "jass:lKcp/ukh9 180s: hồi (10+1L)% MaxHP/s + fT +100 (miễn nhiễm trạng thái xấu).",
-          "channel": "jass:lKcp VaE 180s, giữ lệnh fanofknives; ukh9 mỗi 32 nhịp (1s) còn đúng lệnh thì hồi (.1+.01L)×MaxHP, đổi lệnh (đi/đánh/chiêu khác) thì kết thúc và gỡ fT; mật tịch W9/qd (+giáp) chưa port"
+          "channel": "jass:lKcp VaE 180s, giữ lệnh fanofknives; ukh9 mỗi 32 nhịp (1s) còn đúng lệnh thì hồi (.1+.01L)×MaxHP, đổi lệnh (đi/đánh/chiêu khác) thì kết thúc và gỡ fT; W9 Sag/Sal = R2I(qd%×giáp / E2)"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -847,6 +927,24 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+        "op": "add",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].HitBuffs[2].VictimStatPctMods[0].Pct",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -864,7 +962,34 @@
               {
                 "source": "ba_vuong_ta_giap",
                 "stat": "TakeExtraNgoaiPct",
-                "value": 0.12000000000000001
+                "value": 0.1
+              }
+            ],
+            "modifierPerLevel": 0.02
+          },
+          {
+            "id": "ba_vuong_ta_giap_noi",
+            "name": "Bá Vương Tạ Giáp: chịu thêm nội công",
+            "isDebuff": true,
+            "duration": 30,
+            "skipWhenZero": true,
+            "modifiers": [
+              {
+                "source": "ba_vuong_ta_giap_noi",
+                "stat": "TakeExtraNoiPct",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "id": "ba_vuong_ta_giap_bk",
+            "name": "Bá Vương Tạ Giáp: giảm phòng thủ bạo kích",
+            "isDebuff": true,
+            "duration": 30,
+            "victimStatPctMods": [
+              {
+                "stat": "PhongThuBaoKich",
+                "pct": 0
               }
             ]
           }
@@ -891,7 +1016,8 @@
           }
         ],
         "sources": {
-          "buff": "jass:zZ2pa/kM03y/zFn channel 1s (haste), 30s: Og +(10+2L)%; proc EV -30%"
+          "buff": "jass:zZ2pa/kM03y/zFn channel 1s (haste), 30s: Og +(10+2L)%; proc EV -30%",
+          "matTich": "jass:zFn Og .1+.02L+qd%, OF qd%; uO E8 −R2I(qo%×E8)"
         }
       }
     ],
@@ -966,10 +1092,50 @@
       "anim": "Spell Five"
     },
     "tags": [
-      "con"
+      "con",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Seal, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -1095,6 +1261,28 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "CastImmunity.Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].BuffMods[1].Base",
+        "op": "add",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].Enabled",
+        "op": "enable",
+        "caoCap": true
+      }
+    ],
+    "castImmunity": {
+      "enabled": false,
+      "controls": "Slow, Stun, Root, Wounded, Seal, Confuse",
+      "knockback": true
+    },
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -1122,6 +1310,30 @@
             "perLevel": 0.03
           }
         ]
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "enabled": false,
+        "buffDurationCap": 60,
+        "buff": {
+          "id": "thau_thien_hoan_nhat_uo",
+          "name": "Thâu Thiên Hoán Nhật: miễn khống chế",
+          "duration": 20,
+          "immuneControls": "Stun, Root, Seal, Confuse",
+          "modifiers": [
+            {
+              "source": "thau_thien_hoan_nhat_uo",
+              "stat": "KnockbackResistPct",
+              "value": 1
+            }
+          ]
+        },
+        "sources": {
+          "buff": "jass:zBb uO z8d f5/WL/a8/af/Wf"
+        }
       }
     ],
     "audio": {
@@ -1201,10 +1413,30 @@
     },
     "tags": [
       "con",
-      "tran_phai"
+      "tran_phai",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[1].Radius",
+        "op": "add",
+        "scale": 0.03125
+      },
+      {
+        "path": "Effects[1].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",

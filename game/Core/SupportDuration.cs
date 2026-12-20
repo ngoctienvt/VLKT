@@ -11,7 +11,7 @@ internal static class SupportDuration
         // zFc, octh4, sabb, zEs, kTcs8, zdJ, zdQ, zde, yBu3e, zBb, lOs5u
         "buff_nmk_bat_diet" or "buff_dgt_anh_hung_khi" or "buff_dgt_chien_dinh_quyet" or
         "huyen_co" or "buff_mg_kim_lo_ho_the" or "buff_ndcs_linh_co" or "buff_nmk_luu_thuy" or
-        "ne_thu_cong" or "buff_mg_ngung_bich_hoa" or "thau_thien_hoan_nhat" or "buff_tltt_vo_tuong"
+        "ne_thu_cong" or "buff_mg_ngung_bich_hoa" or "thau_thien_hoan_nhat" or "thau_thien_hoan_nhat_uo" or "buff_tltt_vo_tuong"
             => StatKey.DefenseBuffDurationPct,
         _ => null
     };
