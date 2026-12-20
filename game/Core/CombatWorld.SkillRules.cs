@@ -376,7 +376,11 @@ public sealed partial class CombatWorld
     }
 
     /// <summary>Anh hùng bắt đầu vung đòn đánh thường vào target (sự kiện "bị công kích" của map gốc).</summary>
-    public void OnHeroBasicAttackSwing(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, bp => !bp.OnHit && !bp.WhenAttacked);
+    public void OnHeroBasicAttackSwing(CombatEntity hero, CombatEntity target)
+    {
+        hero.Buffs.BreakStealth();
+        FireBasicAttackProcs(hero, target, bp => !bp.OnHit && !bp.WhenAttacked);
+    }
 
     /// <summary>Đòn đánh thường của anh hùng trúng target.</summary>
     public void OnHeroBasicAttackHit(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, bp => bp.OnHit && !bp.WhenAttacked);

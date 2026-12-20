@@ -803,3 +803,29 @@ public class KimChungTraoTests
         Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == id);
     }
 }
+
+public class StealthTests
+{
+    [Fact]
+    public void TanAnhLenh_InvisibleAfterFade_MobsIgnore_BrokenByAttackOrCast()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = db.Skills["minh_giao_tb_09"];
+        var (world, hero, d) = CombatTestKit.Setup(skill);
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        Assert.False(hero.Buffs.IsStealthed);                 // còn đang mờ dần .6s
+        for (int i = 0; i < 20; i++) hero.Tick(1d / 32);
+        Assert.True(hero.Buffs.IsStealthed);
+
+        var mob = CombatTestKit.Dummy("mob", 1, 0); mob.IsStaticDummy = false; mob.BaseStats.NgoaiCong = 500; mob.BaseStats.ChinhXac = 1e6;
+        var ai = new MobAiController { AttackRange = 3 };
+        for (int i = 0; i < 20; i++) ai.Update(mob, new[] { hero }, 0.05, new Random(1));
+        Assert.Equal(100000, hero.CurrentHp, 6);              // quái không thấy để đánh
+
+        world.OnHeroBasicAttackSwing(hero, d[0]);
+        Assert.False(hero.Buffs.IsStealthed);
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "buff_mgtb_tan_anh_lenh");
+        for (int i = 0; i < 60; i++) ai.Update(mob, new[] { hero }, 0.05, new Random(1));
+        Assert.True(hero.CurrentHp < 100000);                  // hiện hình: bị đánh
+    }
+}

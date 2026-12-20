@@ -65,6 +65,9 @@ public sealed class BuffDefinition
     public double CleanseChancePct { get; set; }
     /// <summary>Mỗi nhịp trừ nội lực này; không đủ (≤ chi phí) thì buff tự tắt (TLTG Kim Chung Tráo yid0p: 4L/s).</summary>
     public double TickMpCost { get; set; }
+    /// <summary>Ẩn thân kiểu Wind Walk: sau StealthFadeSeconds thì quái không chọn làm mục tiêu; đánh thường hoặc ra chiêu thì mất buff.</summary>
+    public bool Stealth { get; set; }
+    public double StealthFadeSeconds { get; set; }
     /// <summary>Bị đánh thường trong AttackedReflectRange (m): phản lại kẻ đánh hệ số × Gân cốt (TLTG Kim Chung Tráo mdsy).</summary>
     public double AttackedReflectGanCotScale { get; set; }
     public double AttackedReflectRange { get; set; }
@@ -102,7 +105,7 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
-        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
@@ -153,6 +156,12 @@ public sealed class BuffManager
     }
 
     public bool Remove(string buffId) => _buffs.RemoveAll(b => b.Def.Id == buffId) > 0;
+
+    /// <summary>Đang ẩn thân: có buff Stealth đã qua thời gian mờ dần.</summary>
+    public bool IsStealthed => _buffs.Any(b => b.Def.Stealth && b.Def.Duration - b.Remaining >= b.Def.StealthFadeSeconds - 1e-9);
+
+    /// <summary>WC3 Wind Walk: tấn công hoặc thi triển kỹ năng thì mất trạng thái (cả buff đi kèm).</summary>
+    public bool BreakStealth() => _buffs.RemoveAll(b => b.Def.Stealth) > 0;
 
     public int Dispel(bool debuffsOnly = true)
     {

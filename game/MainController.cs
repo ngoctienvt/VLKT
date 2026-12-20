@@ -850,6 +850,14 @@ public partial class MainController : Node3D
                 st.ActionSeq = actionSeq;
             }
 
+            if (kind == "P")
+            {
+                // Ẩn thân (Tấn Ảnh Lệnh): người khác không thấy, bản thân thấy mờ.
+                bool stealthed = f.Length > 15 && f[15] == "1";
+                if (key == _localPeerKey) SetActorTransparency(node, stealthed ? 0.6f : 0f);
+                else node.Visible = !stealthed;
+            }
+
             if (kind != "L")
             {
                 var ctx = new VLKT.Presentation.OverheadContext(_localPeerKey, _selectedEntityId, HoverKey, _localLevel, _localPos);
@@ -1478,4 +1486,10 @@ public partial class MainController : Node3D
 
     private void SpawnDamageText(float x, float y, float z, float dmg, bool isCrit, bool taken = false)
         => _floatText.Spawn(new Vector3(x, y, z), taken ? VLKT.Presentation.FloatKind.Taken : isCrit ? VLKT.Presentation.FloatKind.Crit : VLKT.Presentation.FloatKind.Damage, dmg);
+
+    private static void SetActorTransparency(Node node, float t)
+    {
+        if (node is GeometryInstance3D g && !Mathf.IsEqualApprox(g.Transparency, t)) g.Transparency = t;
+        foreach (var c in node.GetChildren()) SetActorTransparency(c, t);
+    }
 }

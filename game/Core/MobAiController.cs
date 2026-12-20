@@ -187,7 +187,7 @@ public sealed class MobAiController
     /// </summary>
     private CombatEntity? PickTarget(CombatEntity mob, IReadOnlyList<CombatEntity> players, double aggro)
     {
-        if (_target != null && _target.IsAlive && _target.Team != mob.Team && Contains(players, _target)
+        if (_target != null && _target.IsAlive && _target.Team != mob.Team && !_target.Buffs.IsStealthed && Contains(players, _target)
             && BasicAttackSwing.Distance(mob, _target) <= aggro * 1.4)
             return _target;
 
@@ -195,7 +195,7 @@ public sealed class MobAiController
         double bestDist = double.MaxValue;
         foreach (var p in players)
         {
-            if (!p.IsAlive || p.Team == mob.Team) continue;
+            if (!p.IsAlive || p.Team == mob.Team || p.Buffs.IsStealthed) continue;
             double d = BasicAttackSwing.Distance(mob, p);
             if (d < bestDist) { bestDist = d; _target = p; }
         }

@@ -9090,7 +9090,9 @@
           "name": "Tấn Ảnh Lệnh",
           "isDebuff": false,
           "duration": 20,
-          "modifiers": []
+          "modifiers": [],
+          "stealth": true,
+          "stealthFadeSeconds": 0.6
         },
         "buffMods": [
           {
@@ -9108,7 +9110,7 @@
         "sources": {
           "buffMods": "jass:zBL z8K(70+30L) (L1=100, L10=370), z8m(ED, $1C2+50L = 450+50L; lệch znr $15E+50L=400..850, lấy số JASS thực)",
           "duration": "jass:zBL 20s",
-          "unmodeled": "Trạng thái ẩn thân (WC3 Wind Walk)"
+          "stealth": "w3a:MuOg gốc AOwk (Wind Walk) 20s, dataA thời gian mờ .6s; jass:uUkw khi B04O mất (đánh/ra chiêu phá ẩn thân) thì gỡ tốc chạy + né tránh"
         }
       }
     ],

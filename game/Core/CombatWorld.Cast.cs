@@ -74,6 +74,7 @@ public sealed partial class CombatWorld
             OriginX = ox, OriginZ = oz, DirX = dirX, DirZ = dirZ, TargetX = tx, TargetZ = tz,
             TargetId = target?.Id ?? ""
         };
+        caster.Buffs.BreakStealth();
         if (skill.ToggleBuff && skill.Effects.FirstOrDefault(e => e.Kind == SkillEffectKind.ApplyBuff)?.Buff is { } toggled
             && caster.Buffs.Remove(toggled.Id))
         {
