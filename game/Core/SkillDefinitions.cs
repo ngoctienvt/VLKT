@@ -367,6 +367,21 @@ public sealed class DanceDef
     public int PulseEffectIndex { get; set; }
 }
 
+/// <summary>Tác dụng lên đồng minh mỗi đợt của một vùng (trận pháp), tâm là tâm đợt.</summary>
+public sealed class AllyPulseDef
+{
+    public bool Enabled { get; set; } = true;
+    public double Radius { get; set; }
+    public bool HeroesOnly { get; set; } = true;
+    public int EveryNthWave { get; set; } = 1;
+    /// <summary>Buff gắn lại (làm mới) mỗi đợt; NoRefresh: bỏ qua người đang có buff này (JASS "if not has marker").</summary>
+    public BuffDefinition? Buff { get; set; }
+    public bool NoRefresh { get; set; }
+    public double HealPctMaxHp { get; set; }
+    public double CleanseChancePct { get; set; }
+    public ControlStatus CleanseControls { get; set; } = ControlStatus.None;
+}
+
 public sealed class DanceHitHealDef
 {
     public double ChanceBase { get; set; }
@@ -431,6 +446,7 @@ public sealed partial class SkillEffectDef
     public double WaveGrowthPct { get; set; }
     /// <summary>Đợt thứ k (k ≥ 1) nhân 1 + WaveLinearGrowthPct × k (TYLN hR1f5 uO: Q3 += qo% sau mỗi đợt).</summary>
     public double WaveLinearGrowthPct { get; set; }
+    public List<AllyPulseDef> AllyPulses { get; set; } = new();
     /// <summary>Mỗi đạn / đợt chọn ngẫu nhiên một hệ trong danh sách (Vô Thượng Thái Cực zn1 GetRandomInt(1,5)).</summary>
     public List<ElementType> RandomElements { get; set; } = new();
     /// <summary>Khi gồng bị ngắt (CancelStrikesOnInterrupt): hiệu ứng này phát ngay tại chỗ (vd. Như Lai Thần Chưởng yếu quyết Cao Cấp).</summary>

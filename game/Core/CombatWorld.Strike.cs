@@ -111,6 +111,35 @@ public sealed partial class CombatWorld
         return c;
     }
 
+    /// <summary>
+    /// Mỗi đợt của vùng (trận pháp MGTB eXrx4/jDcrk/qUjo/xTxfu/mOgwc): đồng minh trong Radius quanh tâm vùng nhận buff, hồi máu
+    /// hoặc lăn giải trừ khống chế. EveryNthWave: chỉ đợt thứ N, 2N… (đếm từ 1).
+    /// </summary>
+    private void ApplyAllyPulses(PendingStrike p, SkillEffectDef eff)
+    {
+        foreach (var ap in eff.AllyPulses)
+        {
+            if (!ap.Enabled || ap.EveryNthWave > 1 && (p.Wave + 1) % ap.EveryNthWave != 0) continue;
+            foreach (var a in AllEntities().Where(a => a.IsAlive && a.Team == p.Caster.Team && (!ap.HeroesOnly || a.IsPlayer)
+                && double.Hypot(a.X - p.CenterX, a.Z - p.CenterZ) <= ap.Radius).ToList())
+            {
+                if (ap.Buff is { } b && !(ap.NoRefresh && a.Buffs.ActiveBuffs.Any(x => x.Def.Id == b.Id)))
+                {
+                    a.Buffs.Remove(b.Id);
+                    GiveBuff(p.Caster, a, b, null);
+                }
+                if (ap.HealPctMaxHp > 0)
+                {
+                    double max = a.GetEffectiveStats().MaxHp;
+                    a.CurrentHp = Math.Min(max, a.CurrentHp + ap.HealPctMaxHp * max);
+                }
+                if (ap.CleanseChancePct > 0 && Rng.NextDouble() * 100 <= ap.CleanseChancePct)
+                    foreach (var id in a.Buffs.ActiveBuffs.Where(x => x.Def.IsDebuff && (x.Def.Control & ap.CleanseControls) != 0).Select(x => x.Def.Id).ToList())
+                        a.Buffs.Remove(id);
+            }
+        }
+    }
+
     public void EndDance(CombatEntity e)
     {
         if (!e.IsDancing) return;
@@ -125,6 +154,7 @@ public sealed partial class CombatWorld
     {
         var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
         if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked) return null;
+        if (eff.AllyPulses.Count > 0 && p.Caster.IsAlive) ApplyAllyPulses(p, eff);
 
         if ((eff.LaunchFacingJitterDeg > 0 || eff.LiveFacingVolley || eff.ProcPerWave && eff.Procs.Exists(pr => pr.FanAnglesDeg.Count > 0)) && !p.ScatterLocked)
         {

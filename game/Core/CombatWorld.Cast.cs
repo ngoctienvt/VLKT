@@ -713,7 +713,7 @@ public sealed partial class CombatWorld
     {
         if (def.VictimStatPctMods.Count == 0) return def;
         if (def.VictimStatPctMods.TrueForAll(m => m.Pct == 0))
-            return def.Modifiers.Count == 0 && def.Control == ControlStatus.None && def.TickDamage == 0 && def.TickInterval <= 0 ? null : def;
+            return def.Modifiers.Count == 0 && def.Control == ControlStatus.None && def.TickDamage == 0 && def.TickInterval <= 0 && !def.LocksBossSkills ? null : def;
         var vs = victim.GetEffectiveStats();
         var c = def.CloneDefinition();
         foreach (var m in c.VictimStatPctMods)

@@ -10610,6 +10610,34 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Buff.Modifiers[0].Value",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Buff.Modifiers[1].Value",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -10659,8 +10687,32 @@
           "radius": "jass:eXrx4 $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
           "debuff": "jass:zdA 93*flaj≈2.91s z8m(OF,.15) + z8m(Og,.15)",
           "zoneCap": "jass:Vkx/iFy9b tối đa 2 trận (5 khi có Dy8 Quang Minh Ngũ Hành Trận)",
-          "proc": "jass:zd9 ysdc=L+7 cap80 → *1.5"
-        }
+          "proc": "jass:zd9 ysdc=L+7 cap80 → *1.5",
+          "matTich": "jass:zd9 W9 zdC r1000 anh hùng zdK Bc/Bw +qd% 320 flaj; uO SrW×(1+qo%)"
+        },
+        "allyPulses": [
+          {
+            "enabled": false,
+            "radius": 15.625,
+            "buff": {
+              "id": "mgtb_kim_toa_tran_dong_doi",
+              "name": "Kim Tỏa Trận: tăng sát thương",
+              "duration": 10,
+              "modifiers": [
+                {
+                  "source": "mgtb_kim_toa_tran_dong_doi",
+                  "stat": "TangStNgoaiPct",
+                  "value": 0
+                },
+                {
+                  "source": "mgtb_kim_toa_tran_dong_doi",
+                  "stat": "TangStNoiPct",
+                  "value": 0
+                }
+              ]
+            }
+          }
+        ]
       }
     ],
     "audio": {
@@ -10815,6 +10867,22 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].HealPctMaxHp",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -10849,7 +10917,8 @@
           "damage": "jass:zdH z8y(4.9+2.1L) (L1=700%, L10=2590%), jDcrk VrK(...,WV,SuF,fM=THUY), aS=true (bỏ qua né)",
           "radius": "jass:jDcrk $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
           "slow": "jass:zdL dummy e00N aura -16% tốc chạy (không qua zzT)",
-          "proc": "jass:jDcrk mỗi nhịp 1s ysdc=L+7+KP+qo (tối đa 80) → zdV: địch trong trận chưa có LLHj nhận 15s; zdH SWj=80×(Str+Agi+Int+BH) chụp lúc thi triển; tSfhj (SPELL_EFFECT) mỗi lần mục tiêu ra chiêu mất SWj máu (không xuống dưới mức tối thiểu)"
+          "proc": "jass:jDcrk mỗi nhịp 1s ysdc=L+7+KP+qo (tối đa 80) → zdV: địch trong trận chưa có LLHj nhận 15s; zdH SWj=80×(Str+Agi+Int+BH) chụp lúc thi triển; tSfhj (SPELL_EFFECT) mỗi lần mục tiêu ra chiêu mất SWj máu (không xuống dưới mức tối thiểu)",
+          "matTich": "jass:jDcrk ysdc+qo4; W9 SuE 2 nhịp → zdz hồi qd%×MaxHP"
         },
         "procPerWave": true,
         "preventProcRefresh": true,
@@ -10866,6 +10935,14 @@
               "isDebuff": true,
               "duration": 15
             }
+          }
+        ],
+        "allyPulses": [
+          {
+            "enabled": false,
+            "radius": 15.625,
+            "everyNthWave": 2,
+            "healPctMaxHp": 0
           }
         ]
       }
@@ -10946,6 +11023,22 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Buff.Modifiers[0].Value",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -11007,8 +11100,28 @@
           "damage": "jass:zFL z8y(5.6+2.4L) (L1=800%, L10=2960%), qUjo VrK(...,WV,SBH,fv=MOC), aS=true (bỏ qua né)",
           "radius": "jass:qUjo $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
           "debuff": "jass:dummy SBi aura -25% tốc đánh",
-          "proc": "jass:qUjo/zF8 ysdc=L+7 cap80 mỗi nhịp → z8m(rX,.15) + z8m(TO,.15) trong 10s"
-        }
+          "proc": "jass:qUjo/zF8 ysdc=L+7 cap80 mỗi nhịp → z8m(rX,.15) + z8m(TO,.15) trong 10s",
+          "matTich": "jass:qUjo ysdc+qo5; W9 zFV r1000 zF7 EV+qd% 94 flaj nếu chưa có SBF"
+        },
+        "allyPulses": [
+          {
+            "enabled": false,
+            "radius": 15.625,
+            "noRefresh": true,
+            "buff": {
+              "id": "mgtb_ban_moc_tran_dong_doi",
+              "name": "Bàn Mộc Trận: giảm sát thương bạo kích",
+              "duration": 2.9375,
+              "modifiers": [
+                {
+                  "source": "mgtb_ban_moc_tran_dong_doi",
+                  "stat": "GiamStBaoKichPct",
+                  "value": 0
+                }
+              ]
+            }
+          }
+        ]
       }
     ],
     "audio": {
@@ -11073,6 +11186,14 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].HitBuffs[1].VictimStatPctMods[0].Pct",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -11096,13 +11217,20 @@
             "isDebuff": true,
             "duration": 2,
             "durationPerLevel": 1,
-            "locksBossSkills": true
+            "locksBossSkills": true,
+            "victimStatPctMods": [
+              {
+                "stat": "ChinhXac",
+                "pct": 0
+              }
+            ]
           }
         ],
         "sources": {
           "radius": "jass:zma $C8=200wc3/64=3.125m, không gọi VrK (chỉ khống chế)",
           "seal": "jass:zma Sce=3+.2L: địch thường zzj(100%, Sce) (L1=3.2s, L10=5.0s); Thủ Lĩnh (TAUREN) không bị phong bế",
-          "lock": "jass:zma Scj=2+L → zmu: Thủ Lĩnh ẩn Boss_Instant/Line/Point (EMDl, Wk3J, Ofcs) trong Scj giây; mật tịch uO/qo (giảm E6) chưa port"
+          "lock": "jass:zma Scj=2+L → zmu: Thủ Lĩnh ẩn Boss_Instant/Line/Point (EMDl, Wk3J, Ofcs) trong Scj giây; mật tịch uO/qo (giảm E6) chưa port",
+          "matTich": "jass:zma uO mH=qo% → zmu SUh=mH×E6, z8m(E6,−SUh)"
         }
       }
     ],
@@ -11267,6 +11395,35 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Waves",
+        "op": "divfloor",
+        "base": 1,
+        "scale": -0.01
+      },
+      {
+        "path": "Effects[0].WaveInterval",
+        "op": "set",
+        "base": 1,
+        "scale": -0.01
+      },
+      {
+        "path": "Effects[0].Delay",
+        "op": "set",
+        "base": 1,
+        "scale": -0.01
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Buff.Modifiers[0].Value",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -11296,8 +11453,28 @@
           "damage": "jass:zm7 z8y(6.3+2.7L) (L1=900%, L10=3330%; lệch znr $384+$10E*L=1170%..3600%, lấy số JASS thực), xTxfu VrK(...,WV,SJy,f4=HOA), aS=true",
           "hpBurn": "jass:xTxfu not TAUREN và máu >3% → mất 3% sinh lực hiện có",
           "radius": "jass:xTxfu $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
-          "proc": "jass:zmS ysdc=L+7 cap80 → *1.75"
-        }
+          "proc": "jass:zmS ysdc=L+7 cap80 → *1.75",
+          "matTich": "jass:zmS F9=1−qd8%, SJU=R2I(10/F9), Vfw(F9); xTxfu W9 zmD r1000 zm6 Bu+qd% 94 flaj nếu chưa có SJQ"
+        },
+        "allyPulses": [
+          {
+            "enabled": false,
+            "radius": 15.625,
+            "noRefresh": true,
+            "buff": {
+              "id": "mgtb_nghiep_hoa_tran_dong_doi",
+              "name": "Nghiệp Hỏa Trận: tăng tốc xuất chiêu",
+              "duration": 2.9375,
+              "modifiers": [
+                {
+                  "source": "mgtb_nghiep_hoa_tran_dong_doi",
+                  "stat": "TocDoXuatChieuPct",
+                  "value": 0
+                }
+              ]
+            }
+          }
+        ]
       }
     ],
     "audio": {
@@ -11352,6 +11529,14 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -11363,7 +11548,13 @@
           "name": "Tấn Ảnh Lệnh",
           "isDebuff": false,
           "duration": 20,
-          "modifiers": [],
+          "modifiers": [
+            {
+              "source": "buff_mgtb_tan_anh_lenh",
+              "stat": "MienDichPct",
+              "value": 0
+            }
+          ],
           "stealth": true,
           "stealthFadeSeconds": 0.6
         },
@@ -11383,7 +11574,8 @@
         "sources": {
           "buffMods": "jass:zBL z8K(70+30L) (L1=100, L10=370), z8m(ED, $1C2+50L = 450+50L; lệch znr $15E+50L=400..850, lấy số JASS thực)",
           "duration": "jass:zBL 20s",
-          "stealth": "w3a:MuOg gốc AOwk (Wind Walk) 20s, dataA thời gian mờ .6s; jass:uUkw khi B04O mất (đánh/ra chiêu phá ẩn thân) thì gỡ tốc chạy + né tránh"
+          "stealth": "w3a:MuOg gốc AOwk (Wind Walk) 20s, dataA thời gian mờ .6s; jass:uUkw khi B04O mất (đánh/ra chiêu phá ẩn thân) thì gỡ tốc chạy + né tránh",
+          "matTich": "jass:zBL uO z8m(Ab, qo%)"
         }
       }
     ],
@@ -11463,6 +11655,28 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].AllyPulses[0].CleanseChancePct",
+        "op": "set"
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -11514,8 +11728,18 @@
           "damage": "jass:zOV z8y(7+3L) (L1=1000%, L10=3700%), mOgwc VrK(...,WV,V6Y,ft=THO), aS=true",
           "stun": "jass:mOgwc zzQ(50%,2s) mỗi nhịp",
           "radius": "jass:mOgwc $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
-          "proc": "jass:mOgwc/zOS ysdc=L+7 cap80 mỗi nhịp → z8m(EV,-0.3) trong 10s"
-        }
+          "proc": "jass:mOgwc/zOS ysdc=L+7 cap80 mỗi nhịp → z8m(EV,-0.3) trong 10s",
+          "matTich": "jass:zO8 uO V6Y×(1+qo%); mOgwc W9 zO7 r1000 GetRandomReal ≤ qd → zzZ"
+        },
+        "allyPulses": [
+          {
+            "enabled": false,
+            "radius": 15.625,
+            "heroesOnly": false,
+            "cleanseChancePct": 0,
+            "cleanseControls": "Slow, Stun, Root, Wounded, Seal, Confuse, Knockdown"
+          }
+        ]
       }
     ],
     "audio": {
@@ -11609,6 +11833,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].Procs[0].ChanceBase",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -11630,7 +11866,8 @@
         ],
         "sources": {
           "damage": "jass:uKu10 z8y(7+3L) (L1=1000%, L10=3700%), cwxkr sE==8 (2*flaj=0.0625s) bán kính $FA=250wc3=3.90625m, VrK(...,WV,sd,fZ)",
-          "proc": "jass:zoo ysdc=L+7 cap80 → *1.5 + zzQ(100%,2s)"
+          "proc": "jass:zoo ysdc=L+7 cap80 → *1.5 + zzQ(100%,2s)",
+          "matTich": "jass:zoo ysdc+qo11"
         }
       },
       {
@@ -11723,6 +11960,31 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[1].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[1].Buff.Modifiers[0].Value",
+        "op": "set"
+      },
+      {
+        "path": "Effects[1].Buff.Modifiers[1].Value",
+        "op": "set"
+      },
+      {
+        "path": "Effects[2].Enabled",
+        "op": "enable",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[2].HealPctMaxHp",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Dash",
@@ -11762,7 +12024,46 @@
         "sources": {
           "swap": "jass:zFN/fN9o5 tầm 750wc3=11.71875m; mục tiêu không phải Thủ Lĩnh thì đổi vị trí, ngược lại dịch chuyển tới điểm",
           "cooldown": "jass:zwy A1==12 cd=40-2L (L1=38s, L10=20s; Core dùng cd L1=38s)",
-          "proc": "jass:fN9o5/zF0 ysdc=L+7 cap80 → +30% giáp và nội phòng trong 5s ($A0*flaj)"
+          "proc": "jass:fN9o5/zF0 ysdc=L+7 cap80 → +30% giáp và nội phòng trong 5s ($A0*flaj)",
+          "matTich": "jass:fN9o5 W9 zFb tốc chạy/tốc đánh +qd 6s; uO hồi qo%"
+        }
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "enabled": false,
+        "buff": {
+          "id": "mgtb_can_khon_nghich_chuyen_toc",
+          "name": "Càn Khôn Nghịch Chuyển: tốc độ",
+          "duration": 6,
+          "modifiers": [
+            {
+              "source": "mgtb_can_khon_nghich_chuyen_toc",
+              "stat": "TocChay",
+              "value": 0
+            },
+            {
+              "source": "mgtb_can_khon_nghich_chuyen_toc",
+              "stat": "TocDanh",
+              "value": 0
+            }
+          ]
+        },
+        "sources": {
+          "buff": "jass:zFb S_l=$C0 (192 flaj = 6s) z8K(qd12), z8X(qd12)"
+        }
+      },
+      {
+        "kind": "Heal",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "enabled": false,
+        "healPctMaxHp": 0,
+        "healPctMaxHpPerLevel": 0,
+        "sources": {
+          "heal": "jass:fN9o5 uO ilqu=qo%×MaxHP"
         }
       }
     ],
@@ -11829,6 +12130,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].BuffDurationBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].Buff.ScaledMods[0].Base",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -11848,13 +12161,22 @@
               "stat": "ControlImmunePct",
               "value": 100
             }
+          ],
+          "scaledMods": [
+            {
+              "stat": "BaoKich",
+              "base": 0,
+              "perLevel": 0,
+              "pctOfStat": true
+            }
           ]
         },
         "buffDurationBase": 5,
         "buffDurationPerLevel": 1,
         "sources": {
           "channel": "jass:kO90w VaE 2.0s (64*flaj), SetUnitTimeScale 1.5, fT+100 lúc gồng",
-          "buff": "jass:zmy Dy8 + fT+100 trong 5+L giây (L1=6s, L10=15s); mọi trận pháp/Ngũ Linh si40=0.125s; mở giới hạn 5 trận kỳ"
+          "buff": "jass:zmy Dy8 + fT+100 trong 5+L giây (L1=6s, L10=15s); mọi trận pháp/Ngũ Linh si40=0.125s; mở giới hạn 5 trận kỳ",
+          "matTich": "jass:kO90w SyU=5+L+qd; zmy uO z8m(ES, R2I(qo%×ES))"
         }
       }
     ],
