@@ -75,6 +75,8 @@ public sealed partial class CombatWorld
             TargetId = target?.Id ?? ""
         };
         caster.Buffs.BreakStealth();
+        double castLoss = caster.Buffs.ActiveBuffs.Select(b => b.Def.CastHpLoss).DefaultIfEmpty(0).Max();
+        if (castLoss > 0 && !caster.Invulnerable) caster.CurrentHp -= Math.Min(castLoss, Math.Max(0, caster.CurrentHp - 1));
         if (skill.ToggleBuff && skill.Effects.FirstOrDefault(e => e.Kind == SkillEffectKind.ApplyBuff)?.Buff is { } toggled
             && caster.Buffs.Remove(toggled.Id))
         {

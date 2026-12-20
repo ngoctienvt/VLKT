@@ -69,6 +69,8 @@ public sealed class BuffDefinition
     public bool Stealth { get; set; }
     /// <summary>Thủ Lĩnh mang buff này không dùng được chiêu Boss Instant/Line/Point (MGTB Phong Binh Lệnh zmu ẩn 3 chiêu).</summary>
     public bool LocksBossSkills { get; set; }
+    /// <summary>Người mang mất ngần này máu mỗi lần thi triển kỹ năng, không xuống dưới 1 (MGTB Minh Kính Không Huyền tSfhj).</summary>
+    public double CastHpLoss { get; set; }
     /// <summary>Gắn qua HitBuffs của kỹ năng: thời lượng cộng thêm DurationPerLevel × cấp kỹ năng.</summary>
     public double DurationPerLevel { get; set; }
     public double StealthFadeSeconds { get; set; }
@@ -109,7 +111,7 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
-        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, DurationPerLevel = DurationPerLevel,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,

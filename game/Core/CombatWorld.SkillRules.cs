@@ -14,8 +14,14 @@ public sealed partial class CombatWorld
     /// <summary>Buff phụ hiệu gắn lên mục tiêu, tính sát thương độc theo chỉ số người thi triển lúc phát động.</summary>
     private static BuffDefinition? ProcTargetBuff(CombatEntity caster, SkillDefinition skill, ProcDef proc)
     {
-        if (proc.TargetBuff == null || (proc.TargetDotNoiCongScale <= 0 && !proc.TargetBuffFirstVictimOnly)) return proc.TargetBuff;
+        if (proc.TargetBuff == null || (proc.TargetDotNoiCongScale <= 0 && !proc.TargetBuffFirstVictimOnly && proc.TargetCastHpLossPotentialScale <= 0))
+            return proc.TargetBuff;
         var c = proc.TargetBuff.CloneDefinition();
+        if (proc.TargetCastHpLossPotentialScale > 0)
+        {
+            var st = caster.GetEffectiveStats();
+            c.CastHpLoss = proc.TargetCastHpLossPotentialScale * (st.SucManhTotal + st.NoiCongTotal + st.GanCotTotal + st.ThanPhapTotal);
+        }
         if (proc.TargetDotNoiCongScale > 0)
         {
             int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;

@@ -874,3 +874,42 @@ public class KhatThienThaoDiaTests
         Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "khat_thien_thao_dia");
     }
 }
+
+public class CastHpLossTests
+{
+    [Fact]
+    public void MinhKinhKhongHuyen_VictimLosesEightyTimesCasterPotentialsPerCast()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var real = db.Skills["minh_giao_tb_04"].Effects[0];
+        Assert.True(real.ProcPerWave);
+        var rp = real.Procs.Single();
+        Assert.Equal(80, rp.TargetCastHpLossPotentialScale, 6);
+        Assert.Equal(15, rp.TargetBuff!.Duration, 6);
+
+        var eff = CombatTestKit.Dmg(SkillShape.SelfCircle, radius: 6);
+        eff.ProcPerWave = true;
+        eff.PreventProcRefresh = true;
+        eff.Procs.Add(new ProcDef { Name = "mk", ChanceBase = 100, TargetCastHpLossPotentialScale = 80, TargetBuff = rp.TargetBuff });
+        var skill = CombatTestKit.Skill("mk", eff);
+        var (world, hero, d) = CombatTestKit.Setup(skill);
+        hero.FreeCasting = true;
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        CombatTestKit.Run(world, hero, d, 0.2);
+        var st = hero.GetEffectiveStats();
+        double expected = 80 * (st.SucManhTotal + st.NoiCongTotal + st.GanCotTotal + st.ThanPhapTotal);
+        var mob = d.First(x => x.Id == "front");
+        Assert.Equal(expected, mob.Buffs.ActiveBuffs.Single(b => b.Def.CastHpLoss > 0).Def.CastHpLoss, 6);
+
+        var mobSkill = CombatTestKit.Skill("mob_s", CombatTestKit.Dmg(SkillShape.SelfCircle));
+        ((Dictionary<string, SkillDefinition>)world.Catalog)[mobSkill.Id] = mobSkill;
+        mob.FreeCasting = true;
+        double before = mob.CurrentHp;
+        Assert.True(world.TryMobCast(mob, mobSkill, hero));
+        Assert.Equal(before - expected, mob.CurrentHp, 6);
+        mob.CurrentHp = 10;
+        mob.SkillCooldowns.Clear();
+        Assert.True(world.TryMobCast(mob, mobSkill, hero));
+        Assert.Equal(1, mob.CurrentHp, 6);                     // không xuống dưới 1
+    }
+}

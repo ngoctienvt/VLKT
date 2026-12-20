@@ -248,8 +248,25 @@
             "damage": "jass:zdH z8y(4.9+2.1L) (L1=700%, L10=2590%), jDcrk VrK(...,WV,SuF,fM=THUY), aS=true (bỏ qua né)",
             "radius": "jass:jDcrk $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
             "slow": "jass:zdL dummy e00N aura -16% tốc chạy (không qua zzT)",
-            "unmodeled": "Phụ hiệu Minh Kính Không Huyền (8..17%/nhịp): trong 15s khiến mục tiêu mất 80×tổng tiềm năng mỗi lần ra chiêu"
-          }
+            "proc": "jass:jDcrk mỗi nhịp 1s ysdc=L+7+KP+qo (tối đa 80) → zdV: địch trong trận chưa có LLHj nhận 15s; zdH SWj=80×(Str+Agi+Int+BH) chụp lúc thi triển; tSfhj (SPELL_EFFECT) mỗi lần mục tiêu ra chiêu mất SWj máu (không xuống dưới mức tối thiểu)"
+          },
+          "procPerWave": true,
+          "preventProcRefresh": true,
+          "procs": [
+            {
+              "name": "Minh Kính Không Huyền",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetCastHpLossPotentialScale": 80,
+              "targetBuff": {
+                "id": "debuff_mgtb_minh_kinh_khong_huyen",
+                "name": "Minh Kính Không Huyền",
+                "isDebuff": true,
+                "duration": 15
+              }
+            }
+          ]
         }
       ],
       "cast": {

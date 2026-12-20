@@ -152,6 +152,8 @@ public sealed class ProcDef
     public bool TargetDotUsesTagMult { get; set; }
     /// <summary>TargetBuff chỉ gắn lên mục tiêu đầu tiên trúng đòn của lần phát động (vd. NDCS vasq3: Djv tắt sau lần zFY đầu).</summary>
     public bool TargetBuffFirstVictimOnly { get; set; }
+    /// <summary>TargetBuff.CastHpLoss = hệ số × tổng 4 tiềm năng của người thi triển lúc ra chiêu (zdH SWj = 80 × (Str+Agi+Int+BH)).</summary>
+    public double TargetCastHpLossPotentialScale { get; set; }
     /// <summary>Phụ hiệu gắn thêm buff tự thân lên người thi triển (vd. VDK Kiếm Ảnh Phi Sương).</summary>
     public BuffDefinition? SelfBuff { get; set; }
     /// <summary>Khi phụ hiệu nổ: gắn buff này lên mọi kẻ địch trong AreaBuffRadius (m) quanh người thi triển (CBQ Túy Điệp Cuồng Vũ zOU choáng 3s).</summary>
