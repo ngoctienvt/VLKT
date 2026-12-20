@@ -173,24 +173,33 @@ public static class CoMauRules
     public static string FeedReport(CoMauState st) => $"[ Cổ Hệ ] {LineageText(st)}\nĐộ đói khát: {st.Hunger}";
 
     /// <summary>Tên Cổ Mẫu theo hệ (zFP oK).</summary>
-    public static string Title(CoMauState st)
-    {
-        string t = "Cổ Mẫu";
-        int max = Math.Max(Math.Max(st.Doc, st.Huyet), Math.Max(st.Linh, st.Sa));
-        static string Tier(int lu, string a, string b, string c) => lu >= 4 ? a : lu >= 2 ? b : c;
-        if (max != 0 && max == st.Doc && st.Doc >= 20) t = Tier(st.Doc / 20, "Độc Thanh Cổ Mẫu", "Trạm Thanh Cổ Mẫu", "Thanh Cổ Mẫu");
-        else if (max != 0 && max == st.Huyet && st.Huyet >= 20) t = Tier(st.Huyet / 20, "Dương Xích Cổ Mẫu", "Chu Xích Cổ Mẫu", "Xích Cổ Mẫu");
-        else if (max != 0 && max == st.Linh && st.Linh >= 20) t = Tier(st.Linh / 20, "Âm Tử Cổ Mẫu", "Linh Tử Cổ Mẫu", "Tử Cổ Mẫu");
-        else if (max != 0 && max == st.Sa && st.Sa >= 20) t = Tier(st.Sa / 20, "Cực Bạch Cổ Mẫu", "Ma Bạch Cổ Mẫu", "Bạch Cổ Mẫu");
+    public static string Title(CoMauState st, bool uo2 = false) => Look(st, uo2).Title;
 
-        string? Pair(int lu, string big, string small) => lu >= 5 ? big : lu >= 3 ? small : null;
-        string? p = null;
-        if (st.Doc == st.Huyet && st.Doc >= 20) p = Pair(st.Doc / 20, "Đại Huyết Tôn Cổ Mẫu", "Tiểu Huyết Vương Cổ Mẫu");
-        else if (st.Linh == st.Sa && st.Linh >= 20) p = Pair(st.Linh / 20, "Đại Ma Tôn Cổ Mẫu", "Tiểu Ma Vương Cổ Mẫu");
-        else if (st.Linh == st.Doc && st.Linh >= 20) p = Pair(st.Linh / 20, "Đại Linh Tôn Cổ Mẫu", "Tiểu Linh Vương Cổ Mẫu");
-        else if (st.Doc == st.Sa && st.Doc >= 20) p = Pair(st.Doc / 20, "Đại Độc Tôn Cổ Mẫu", "Tiểu Độc Vương Cổ Mẫu");
-        else if (st.Huyet == st.Sa && st.Sa >= 20) p = Pair(st.Sa / 20, "Hắc Cổ Ma Cổ Mẫu", "Địa Ma Sát Cổ Mẫu");
-        return p ?? t;
+    /// <summary>
+    /// zFP: tên (oK) và chân dung (pM = VLKT_Data\\CoMau_*.blp → khóa không đuôi). uO ô 2: tổng hệ 400 → Cổ Thần, ≥ 300 → Kim Cổ Vương.
+    /// </summary>
+    public static (string Title, string Portrait) Look(CoMauState st, bool uo2 = false)
+    {
+        if (uo2 && st.LineageSum == 400) return ("Cổ Thần", "CoMau_cothan");
+        if (uo2 && st.LineageSum >= 300) return ("Kim Cổ Vương", "CoMau_kimcovuong");
+        (string, string) r = ("Cổ Mẫu", "CoMau_0");
+        int max = Math.Max(Math.Max(st.Doc, st.Huyet), Math.Max(st.Linh, st.Sa));
+        static (string, string) Tier(int lu, string key, string a, string b, string c) =>
+            lu >= 4 ? (a, $"CoMau_{key}3") : lu >= 2 ? (b, $"CoMau_{key}2") : (c, $"CoMau_{key}1");
+        if (max != 0 && max == st.Doc && st.Doc >= 20) r = Tier(st.Doc / 20, "doc", "Độc Thanh Cổ Mẫu", "Trạm Thanh Cổ Mẫu", "Thanh Cổ Mẫu");
+        else if (max != 0 && max == st.Huyet && st.Huyet >= 20) r = Tier(st.Huyet / 20, "huyet", "Dương Xích Cổ Mẫu", "Chu Xích Cổ Mẫu", "Xích Cổ Mẫu");
+        else if (max != 0 && max == st.Linh && st.Linh >= 20) r = Tier(st.Linh / 20, "linh", "Âm Tử Cổ Mẫu", "Linh Tử Cổ Mẫu", "Tử Cổ Mẫu");
+        else if (max != 0 && max == st.Sa && st.Sa >= 20) r = Tier(st.Sa / 20, "ma", "Cực Bạch Cổ Mẫu", "Ma Bạch Cổ Mẫu", "Bạch Cổ Mẫu");
+
+        static (string, string)? Pair(int lu, string key, string big, string small) =>
+            lu >= 5 ? (big, $"CoMau_{key}2") : lu >= 3 ? (small, $"CoMau_{key}1") : null;
+        (string, string)? p = null;
+        if (st.Doc == st.Huyet && st.Doc >= 20) p = Pair(st.Doc / 20, "huyetdoc", "Đại Huyết Tôn Cổ Mẫu", "Tiểu Huyết Vương Cổ Mẫu");
+        else if (st.Linh == st.Sa && st.Linh >= 20) p = Pair(st.Linh / 20, "linhma", "Đại Ma Tôn Cổ Mẫu", "Tiểu Ma Vương Cổ Mẫu");
+        else if (st.Linh == st.Doc && st.Linh >= 20) p = Pair(st.Linh / 20, "doclinh", "Đại Linh Tôn Cổ Mẫu", "Tiểu Linh Vương Cổ Mẫu");
+        else if (st.Doc == st.Sa && st.Doc >= 20) p = Pair(st.Doc / 20, "madoc", "Đại Độc Tôn Cổ Mẫu", "Tiểu Độc Vương Cổ Mẫu");
+        else if (st.Huyet == st.Sa && st.Sa >= 20) p = Pair(st.Sa / 20, "huyetma", "Hắc Cổ Ma Cổ Mẫu", "Địa Ma Sát Cổ Mẫu");
+        return p ?? r;
     }
 
     /// <summary>Dòng "Mỗi N giây sinh sản: ..." của zFP.</summary>

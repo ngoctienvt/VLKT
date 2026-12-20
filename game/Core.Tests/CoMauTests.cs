@@ -165,4 +165,21 @@ public class CoMauTests
         e.SkillLevels["ngu_doc_cs_02"] = 10;
         Assert.Equal(40, CoMauRules.IntervalFor(e, db.Skills));
     }
+
+    [Theory]
+    [InlineData(0, 0, 0, 0, false, "Cổ Mẫu", "CoMau_0")]
+    [InlineData(85, 10, 0, 0, false, "Độc Thanh Cổ Mẫu", "CoMau_doc3")]
+    [InlineData(10, 45, 0, 0, false, "Chu Xích Cổ Mẫu", "CoMau_huyet2")]
+    [InlineData(0, 0, 0, 25, false, "Bạch Cổ Mẫu", "CoMau_ma1")]
+    [InlineData(60, 60, 0, 0, false, "Tiểu Huyết Vương Cổ Mẫu", "CoMau_huyetdoc1")]
+    [InlineData(0, 0, 100, 100, false, "Đại Ma Tôn Cổ Mẫu", "CoMau_linhma2")]
+    [InlineData(100, 100, 100, 100, true, "Cổ Thần", "CoMau_cothan")]
+    [InlineData(100, 100, 100, 0, true, "Kim Cổ Vương", "CoMau_kimcovuong")]
+    [InlineData(100, 100, 100, 0, false, "Đại Huyết Tôn Cổ Mẫu", "CoMau_huyetdoc2")]
+    [InlineData(100, 0, 100, 0, false, "Đại Linh Tôn Cổ Mẫu", "CoMau_doclinh2")]
+    public void Look_TitleAndPortraitFollowZFP(int doc, int huyet, int linh, int sa, bool uo2, string title, string portrait)
+    {
+        var st = new CoMauState { Doc = doc, Huyet = huyet, Linh = linh, Sa = sa };
+        Assert.Equal((title, portrait), CoMauRules.Look(st, uo2));
+    }
 }

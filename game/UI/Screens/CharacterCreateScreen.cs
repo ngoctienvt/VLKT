@@ -110,7 +110,7 @@ public partial class CharacterCreateScreen : UiScreen
         _branchTitle.Text = br.Name;
         string kind = br.PrimaryDamageKind switch { DamageKind.Internal => "Nội công", DamageKind.Poison => "Độc sát", _ => "Ngoại công" };
         _desc.Text = $"Môn phái: {sect.Name}\nNgũ hành: {UiTextFormatter.Element(sect.Element)}\nVũ khí: {br.WeaponType}\nSát thương: {kind}\nKhu khởi đầu: {UiTextFormatter.Zone(sect.HomeZoneId)}";
-        _preview.ShowSect(sectId);
+        _preview.ShowSect($"{sectId}:{branchId}");
     }
 
     private bool ValidateName(bool showEmpty)

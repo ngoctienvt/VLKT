@@ -101,7 +101,8 @@ public partial class CharacterWindow : GameWindow
         _name.Text = e.Name;
         _sub.Text = $"{UiTextFormatter.Sect(_main.Content, e.SectId)} · {UiTextFormatter.Branch(_main.Content, e.SectId, e.Branch)}\nCấp {e.Level} · Chuyển Sinh {s.Progression.ChuyenSinh}";
         _power.Text = $"Lực chiến {UiTextFormatter.Number(CombatPowerCalculator.Calculate(st, s.Progression.ChuyenSinh))}";
-        if (_previewSect != e.SectId) { _previewSect = e.SectId; _preview.ShowSect(e.SectId); }
+        string sectKey = $"{e.SectId}:{e.Branch}";
+        if (_previewSect != sectKey) { _previewSect = sectKey; _preview.ShowSect(sectKey); }
         RefreshEquipment(s);
         RefreshStats(e, st);
         RefreshPotentials(e);

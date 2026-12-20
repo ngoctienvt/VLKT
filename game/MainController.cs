@@ -1024,7 +1024,9 @@ public partial class MainController : Node3D
         if (kind == "P")
         {
             string baseSect = sectId.Contains(':') ? sectId.Split(':', 2)[0] : sectId;
-            glbRel = _sectModelPaths.GetValueOrDefault(sectId)
+            // Model theo nhánh từ hero H000..H00I của map gốc, rồi mới tới sect-models.json.
+            glbRel = HeroModels.For(sectId)
+                ?? _sectModelPaths.GetValueOrDefault(sectId)
                 ?? _sectModelPaths.GetValueOrDefault(baseSect)
                 ?? "war3mapImported/hero_thieulamquyennew6.glb";
         }

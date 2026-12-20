@@ -18,6 +18,7 @@ public partial class CoMauWindow : GameWindow
     private ItemSlot[] _tray = null!;
     private GridContainer _bagGrid = null!;
     private Button _feedBtn = null!;
+    private TextureRect _portrait = null!;
     private readonly List<string> _trayItems = new();
 
     public CoMauWindow(MainController main)
@@ -41,6 +42,13 @@ public partial class CoMauWindow : GameWindow
         _hunger = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.JadeLight, true, HorizontalAlignment.Center);
         _info = ScreenKit.Text("", VlktTheme.FontTiny, UiColors.TextDim);
         _info.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        // zFP: chân dung Cổ Mẫu (VLKT_Data\\CoMau_*.blp, trích bằng tools/extract/src/extract-comau-portraits.mjs).
+        _portrait = new TextureRect
+        {
+            CustomMinimumSize = new Vector2(96, 96), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        };
+        lv.AddChild(_portrait);
         lv.AddChild(_title); lv.AddChild(_hunger); lv.AddChild(_info);
         left.AddChild(lv);
         split.AddChild(left);
@@ -109,7 +117,10 @@ public partial class CoMauWindow : GameWindow
         var s = _main.Net.LocalSession;
         if (s == null || _title == null) return;
         var st = s.Progression.CoMau;
-        _title.Text = CoMauRules.Title(st);
+        var (title, portrait) = CoMauRules.Look(st, s.Entity.MatTich.UO(2));
+        _title.Text = title;
+        _portrait.Texture = UiAssets.Ui($"comau/{portrait}.png");
+        _portrait.Visible = _portrait.Texture != null;
         _hunger.Text = $"Độ đói khát: {st.Hunger}/100";
         string breed = CoMauRules.IntervalFor(s.Entity, _main.Content.Skills) is { } interval
             ? CoMauRules.BreedLine(st, interval)

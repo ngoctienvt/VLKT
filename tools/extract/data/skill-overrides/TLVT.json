@@ -135,7 +135,14 @@
         "archetype": "MultiWaveAoE",
         "element": "Kim",
         "impactModel": "TLVT_lahanquyen.mdl",
-        "attach": "chest"
+        "attach": "chest",
+        "steps": [
+          {
+            "kind": "hit",
+            "model": "TLVT_lahanquyen.mdl",
+            "anchor": "chest"
+          }
+        ]
       },
       "effects": [
         {
@@ -194,7 +201,7 @@
         "animSpeed": 3.5
       },
       "sources": {
-        "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3",
+        "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3; jass:iTqd zVT(Svu) mỗi mục tiêu trúng đòn (SvE 11/6/1)",
         "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port.",
         "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
         "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
@@ -257,7 +264,15 @@
       "vfx": {
         "archetype": "MultiWaveAoE",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "origin",
+        "impactModel": "TLVT_effect3.mdl",
+        "steps": [
+          {
+            "kind": "hit",
+            "model": "TLVT_effect3.mdl",
+            "anchor": "origin"
+          }
+        ]
       },
       "effects": [
         {
@@ -298,7 +313,7 @@
         "animSpeed": 1.5
       },
       "sources": {
-        "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3",
+        "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3; jass:dr8b zVh(SoX) mỗi mục tiêu trúng đòn (SoL 11/6/1)",
         "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
         "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
         "matTich": "jass:zFx W9: GetRandomReal(0,100) ≤ qd thì Sne+1 (sau khi trừ 1); uO: Soi=qo×30 → bán kính $F0+Soi."
@@ -354,7 +369,15 @@
       "vfx": {
         "archetype": "MultiWaveAoE",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "origin",
+        "impactModel": "TLVT_effect1.mdl",
+        "steps": [
+          {
+            "kind": "hit",
+            "model": "TLVT_effect1.mdl",
+            "anchor": "chest"
+          }
+        ]
       },
       "effects": [
         {
@@ -395,7 +418,7 @@
         "animSpeed": 2
       },
       "sources": {
-        "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3",
+        "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3; jass:qNrs zVT(VH6) mỗi mục tiêu trúng đòn (VLt 16/11/6/1)",
         "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
         "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
         "matTich": "jass:zni gọi zn2 → sKc0 3 nhịp rồi znH: SqV bật R2I((4+qd)/flaj) nhịp (W9); uO: VLk×(1+qo%)."
@@ -436,7 +459,15 @@
       "vfx": {
         "archetype": "MultiWaveAoE",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "origin",
+        "impactModel": "TLVT_vanthutargetx.mdl",
+        "steps": [
+          {
+            "kind": "hit",
+            "model": "TLVT_vanthutargetx.mdl",
+            "anchor": "origin"
+          }
+        ]
       },
       "effects": [
         {
@@ -477,7 +508,7 @@
         "animSpeed": 3.5
       },
       "sources": {
-        "vfx": "jass:znV/zVh tại origin",
+        "vfx": "jass:znV/zVh tại origin; jass:znV/tA39u zVh(VLS) mỗi mục tiêu trúng đòn",
         "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
         "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
         "matTich": "jass:znV W9: Vz3=qd×30 cộng vào bán kính; uO: GetRandomReal(0,100) ≤ qo thì không trừ 2 Sne; zn8 → zn7 mở VzQ 4s sau 3 nhịp."
