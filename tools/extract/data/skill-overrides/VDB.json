@@ -111,12 +111,21 @@
       ],
       "passiveMods": [],
       "sources": {
-        "unmodeled": "jass:zxh A1==3 Võ Đang Bút Pháp: mỗi (50-2L) Thân pháp tăng 1% sát thương kỹ năng (zVD)"
+        "tagDamageBonus": "jass:zVD mỗi (50-2L) Thân pháp (BH) +1% sát thương các chiêu VDB04/09/10/12/13 (nhân 1+floor(BH/(50-2L))×0.01, không trần)"
+      },
+      "tagDamageBonus": {
+        "tag": "vdb_but_phap",
+        "base": 0,
+        "perLevel": 0,
+        "perStat": "ThanPhap",
+        "stepBase": 50,
+        "stepPerLevel": -2
       }
     },
     "4": {
       "tags": [
-        "but"
+        "but",
+        "vdb_but_phap"
       ],
       "range": 12.5,
       "vfx": {
@@ -307,7 +316,8 @@
     },
     "9": {
       "tags": [
-        "but"
+        "but",
+        "vdb_but_phap"
       ],
       "range": 7.8125,
       "vfx": {
@@ -369,7 +379,8 @@
     },
     "10": {
       "tags": [
-        "but"
+        "but",
+        "vdb_but_phap"
       ],
       "range": 9.375,
       "vfx": {
@@ -486,7 +497,8 @@
     },
     "12": {
       "tags": [
-        "but"
+        "but",
+        "vdb_but_phap"
       ],
       "range": 4.6875,
       "vfx": {
@@ -569,7 +581,8 @@
     "13": {
       "tags": [
         "tho",
-        "tranphai"
+        "tranphai",
+        "vdb_but_phap"
       ],
       "range": 4.6875,
       "vfx": {

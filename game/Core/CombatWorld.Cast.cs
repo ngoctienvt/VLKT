@@ -152,7 +152,7 @@ public sealed partial class CombatWorld
                     WaveProcResolved = true, ScatterLocked = true
                 };
                 foreach (var proc in RollProcs(caster, eff, lv, res))
-                    strike.DamageMult *= proc.DamageMultiplier;
+                    strike.DamageMult *= proc.DamageMultFor(caster);
                 AddStrike(strike, res, immediate);
                 if (eff.SnapshotDebuff != null) GiveBuff(caster, enemy, eff.SnapshotDebuff, res);
             }
@@ -164,7 +164,7 @@ public sealed partial class CombatWorld
         {
             foreach (var proc in RollProcs(caster, eff, lv, res))
             {
-                dmgMult *= proc.DamageMultiplier;
+                dmgMult *= proc.DamageMultFor(caster);
                 stun += proc.StunSeconds;
                 extraWaves += proc.ExtraWaves;
                 extraBuffDur += proc.ExtraDuration;
@@ -340,7 +340,7 @@ public sealed partial class CombatWorld
         double dmgMult = 1.0;
         if (!eff.ProcPerWave) foreach (var proc in RollProcs(caster, eff, lv))
         {
-            dmgMult *= proc.DamageMultiplier;
+            dmgMult *= proc.DamageMultFor(caster);
             if (proc.NoKhiGain != 0) caster.AddNoKhi(proc.NoKhiGain);
             if (eff.SwapWithTarget && proc.TargetBuff != null) GiveBuff(caster, caster, proc.TargetBuff, res);
         }

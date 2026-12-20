@@ -156,10 +156,13 @@ public sealed class CombatEntity
         double mult = 1.0;
         if (SkillCatalog == null) return mult;
         var tagSet = new HashSet<string>(tags);
+        CombatStats? stats = null;
         foreach (var (id, lv) in SkillLevels)
         {
             if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.TagDamageBonus == null) continue;
-            if (tagSet.Contains(sk.TagDamageBonus.Tag)) mult += sk.TagDamageBonus.At(lv);
+            if (!tagSet.Contains(sk.TagDamageBonus.Tag)) continue;
+            if (sk.TagDamageBonus.PerStat != null) stats ??= GetEffectiveStats();
+            mult += sk.TagDamageBonus.ValueFor(lv, stats);
         }
         return mult;
     }

@@ -164,7 +164,7 @@ public sealed partial class CombatWorld
             p.WaveProcResolved = true;
             foreach (var proc in RollProcs(p.Caster, eff, p.Level))
             {
-                p.DamageMult *= proc.DamageMultiplier;
+                p.DamageMult *= proc.DamageMultFor(p.Caster);
                 p.KnockbackGuaranteed |= proc.KnockbackGuaranteed;
                 p.ExtraStun += proc.StunSeconds;
                 if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);

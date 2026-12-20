@@ -58,7 +58,7 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       manaCostPerLevel: o.manaCostPerLevel ?? (mana ? (mana[1] ?? mana[0]) - mana[0] : 0),
       range: o.range ?? (slot.objectData.range > 0 ? +(slot.objectData.range / 64).toFixed(2) : 5),
       description: o.description ?? clean(slot.descriptionL1),
-      iconPath: `icons/skills/${path.basename(slot.icon).replace(/\.blp$/i, '.png')}`,
+      iconPath: `icons/skills/${path.win32.basename(slot.icon).replace(/\.blp$/i, '.png')}`,
       vfxModelPath: '', branchIndex: 0,
       vfx: o.vfx ?? { archetype: passive ? '' : 'ElementalBurst', element: '' },
       ...(o.cast ? { cast: o.cast } : {}),

@@ -163,6 +163,21 @@ public sealed class CombatStats
     /// <summary>wg của map gốc (thang 0–100), đọc ở bên bị đánh: trúng thì đòn đó không bị né.</summary>
     public double BoQuaNeTranhPct { get; set; }
     internal bool IsStaticDummy { get; set; }
+
+    /// <summary>Tiềm năng hiệu lực (điểm cộng + trang bị/buff + điểm khởi đầu), map gốc: khóa `BI`/`BO`/`BH`/`BN` qua z8o.</summary>
+    public double SucManhTotal { get; set; }
+    public double NoiCongTotal { get; set; }
+    public double ThanPhapTotal { get; set; }
+    public double GanCotTotal { get; set; }
+
+    /// <summary>Giá trị của một chỉ số dùng làm nguồn cho luật "mỗi N điểm" (tiềm năng hoặc sinh lực/nội lực tối đa).</summary>
+    public double SourceValue(StatKey key) => key switch
+    {
+        StatKey.SucManh => SucManhTotal, StatKey.NoiCong => NoiCongTotal,
+        StatKey.ThanPhap => ThanPhapTotal, StatKey.GanCot => GanCotTotal,
+        StatKey.MaxHp => MaxHp, StatKey.MaxMp => MaxMp,
+        _ => 0
+    };
     /// <summary>Nâng trần né Dtc (thang 0–100).</summary>
     public double DodgeCapBonus { get; set; }
 
@@ -335,6 +350,7 @@ public sealed class CombatStats
             AttackSpeedPct = baseStats.AttackSpeedPct,
             Element = baseStats.Element
         };
+        s.SucManhTotal = effSm; s.NoiCongTotal = effNc; s.ThanPhapTotal = effTp; s.GanCotTotal = effGc;
 
         double maxHpPct = 0, maxMpPct = 0;
         double hpPerGanCot = 0, ngoaiPer150Sm = 0, noiPer150Nc = 0, tocChayPct = 0, tocDanhPct = 0;

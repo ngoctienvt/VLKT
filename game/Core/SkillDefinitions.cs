@@ -148,6 +148,22 @@ public sealed class ProcDef
     /// <summary>Phụ hiệu buff tự thân cộng thêm hồi nội lực % theo nhịp (vd. TLTT Vô Niệm Vô Trần: 0.05).</summary>
     public double TickMpPctMaxMp { get; set; }
     public double Chance(int level) => Math.Min(ChanceCap, ChanceBase + ChancePerLevel * level);
+
+    /// <summary>
+    /// Phụ hiệu nhân sát thương theo chỉ số (vd. Thiên Hạ Vô Cẩu, zc1): ×(1 + floor(DamageStat / DamageStatStep) × 0.01),
+    /// trần DamageStatMultCap (0 = không trần), rồi nhân DamageMultiplier.
+    /// </summary>
+    public StatKey? DamageStat { get; set; }
+    public double DamageStatStep { get; set; }
+    public double DamageStatMultCap { get; set; }
+
+    public double DamageMultFor(CombatEntity caster)
+    {
+        if (DamageStat is not { } key || DamageStatStep <= 0) return DamageMultiplier;
+        double m = 1.0 + Math.Floor(caster.GetEffectiveStats().SourceValue(key) / DamageStatStep) * 0.01;
+        if (DamageStatMultCap > 0) m = Math.Min(m, DamageStatMultCap);
+        return DamageMultiplier * m;
+    }
 }
 
 /// <summary>Chỉ số cộng thêm của kỹ năng bị động: Value = Base + PerLevel*cấp.</summary>
@@ -166,6 +182,30 @@ public sealed class TagDamageBonusDef
     public double Base { get; set; }
     public double PerLevel { get; set; }
     public double At(int level) => Base + PerLevel * level;
+
+    /// <summary>
+    /// Thưởng theo chỉ số (map gốc: zVD, zVS, zxZ, zc1): mỗi (StepBase + StepPerLevel×L) điểm của PerStat
+    /// cộng PctPerStep, tối đa CapBase + CapPerLevel×L (cả hai bằng 0 = không trần). Khi PerStat có giá trị,
+    /// Base/PerLevel cộng thêm như bình thường (thường để 0).
+    /// </summary>
+    public StatKey? PerStat { get; set; }
+    public double StepBase { get; set; }
+    public double StepPerLevel { get; set; }
+    public double PctPerStep { get; set; } = 0.01;
+    public double CapBase { get; set; }
+    public double CapPerLevel { get; set; }
+
+    public double ValueFor(int level, CombatStats? stats)
+    {
+        double v = At(level);
+        if (PerStat is not { } key || stats == null) return v;
+        double step = StepBase + StepPerLevel * level;
+        if (step <= 0) return v;
+        double bonus = Math.Floor(stats.SourceValue(key) / step) * PctPerStep;
+        double cap = CapBase + CapPerLevel * level;
+        if (cap > 0) bonus = Math.Min(bonus, cap);
+        return v + bonus;
+    }
 }
 
 /// <summary>Thưởng tầng Mật Tịch Cao Cấp (map gốc qL == 2, rl[lk] = 1..10) của kỹ năng ô 14.</summary>

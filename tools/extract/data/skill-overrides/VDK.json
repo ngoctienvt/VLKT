@@ -127,7 +127,8 @@
     },
     "3": {
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ],
       "range": 9.375,
       "vfx": {
@@ -198,7 +199,8 @@
     },
     "4": {
       "tags": [
-        "hoa"
+        "hoa",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -274,7 +276,8 @@
     },
     "5": {
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ],
       "range": 9.375,
       "vfx": {
@@ -347,7 +350,8 @@
     },
     "7": {
       "tags": [
-        "moc"
+        "moc",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -473,7 +477,8 @@
     },
     "9": {
       "tags": [
-        "thuy"
+        "thuy",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -539,7 +544,8 @@
     },
     "10": {
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ],
       "range": 11.71875,
       "vfx": {
@@ -752,7 +758,8 @@
     },
     "11": {
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -845,13 +852,24 @@
       ],
       "sources": {
         "passiveMods": "jass:zxt A1==12 z8m(Bw,.17+.03L)",
-        "unmodeled": "Mỗi 700 nội lực tối đa tăng 1% sát thương chiêu thức, tối đa 20+4L% (VuA)"
+        "tagDamageBonus": "jass:zxZ (VuA/DtK) mỗi 700 nội lực tối đa +1%, trần .2+.04L (+.05×Xg trang bị, chưa port), nhân sát thương VDK03/04/05/07/09/10/11/13/14"
+      },
+      "tagDamageBonus": {
+        "tag": "vdk_chan_vu",
+        "base": 0,
+        "perLevel": 0,
+        "perStat": "MaxMp",
+        "stepBase": 700,
+        "stepPerLevel": 0,
+        "capBase": 0.2,
+        "capPerLevel": 0.04
       }
     },
     "13": {
       "tags": [
         "kiem",
-        "tranphai"
+        "tranphai",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -937,7 +955,8 @@
     },
     "14": {
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "manaCost": 100,

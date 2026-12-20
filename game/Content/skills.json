@@ -917,12 +917,16 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "damageMultiplier": 1
+            "damageMultiplier": 1,
+            "damageStat": "ThanPhap",
+            "damageStatStep": 15,
+            "damageStatMultCap": 2.5
           }
         ],
         "sources": {
           "damage": "jass:aaqjk/ft9k8 thức 1: 4 đợt 0.24s, r=280wc3 (4.375m), z8U(5.6+2.4L) (L1=800%), zzQ(30, 1.0s) (mô tả ghi 2s — theo JASS)",
-          "unmodeled": "Thiên Hạ Vô Cẩu: mỗi 15 Thân pháp tăng +1% lực tấn công, tối đa +250% (hàm zc1)."
+          "unresolved": "Thiên Hạ Vô Cẩu trong JASS lăn một lần và nhân cả thức 1 lẫn thức 2 (SCP, SCM); port mới gắn hệ số zc1 vào thức 1.",
+          "thienHaVoCau": "jass:aaqjk/zc1 khi phát động Thiên Hạ Vô Cẩu (7+L% , trần 80%) sát thương ×(1+floor(BH/15)×0.01), trần ×2.5"
         },
         "hitBuffs": [
           {
@@ -11093,7 +11097,8 @@
     },
     "tags": [
       "co_thuat",
-      "doc"
+      "doc",
+      "ndcs_huyet_dinh"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -11182,7 +11187,8 @@
     },
     "tags": [
       "co_thuat",
-      "doc"
+      "doc",
+      "ndcs_huyet_dinh"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -11449,7 +11455,8 @@
     },
     "tags": [
       "debuff",
-      "co_thuat"
+      "co_thuat",
+      "ndcs_huyet_dinh"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -11626,7 +11633,8 @@
     },
     "tags": [
       "co_thuat",
-      "doc"
+      "doc",
+      "ndcs_huyet_dinh"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -11807,7 +11815,8 @@
     },
     "tags": [
       "debuff",
-      "co_thuat"
+      "co_thuat",
+      "ndcs_huyet_dinh"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -11903,7 +11912,16 @@
         "perLevel": 6
       }
     ],
-    "tagDamageBonus": null,
+    "tagDamageBonus": {
+      "tag": "ndcs_huyet_dinh",
+      "base": 0,
+      "perLevel": 0,
+      "perStat": "ThanPhap",
+      "stepBase": 30,
+      "stepPerLevel": 0,
+      "capBase": 0.24,
+      "capPerLevel": 0.02
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -11915,7 +11933,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zwd A1==12 z8m(Ot,500+400L), z8m(OO,.1+.02L), z8K(30+6L)",
-      "unmodeled": "Mỗi 30 Thân pháp tăng +1% lực tấn công và độc sát trùng độc, tối đa (24+2L)% (26..44%, hàm zVS)."
+      "tagDamageBonus": "jass:zVS mỗi 30 Thân pháp (BH) +1%, trần .24+.02L, nhân sát thương các chiêu NDCS03/04/07/09/11"
     }
   },
   {
@@ -22766,7 +22784,14 @@
       "passive"
     ],
     "passiveMods": [],
-    "tagDamageBonus": null,
+    "tagDamageBonus": {
+      "tag": "vdb_but_phap",
+      "base": 0,
+      "perLevel": 0,
+      "perStat": "ThanPhap",
+      "stepBase": 50,
+      "stepPerLevel": -2
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -22777,7 +22802,7 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "unmodeled": "jass:zxh A1==3 Võ Đang Bút Pháp: mỗi (50-2L) Thân pháp tăng 1% sát thương kỹ năng (zVD)"
+      "tagDamageBonus": "jass:zVD mỗi (50-2L) Thân pháp (BH) +1% sát thương các chiêu VDB04/09/10/12/13 (nhân 1+floor(BH/(50-2L))×0.01, không trần)"
     }
   },
   {
@@ -22838,7 +22863,8 @@
       "barLabel": "Thiếu Dương Quyết"
     },
     "tags": [
-      "but"
+      "but",
+      "vdb_but_phap"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -23193,7 +23219,8 @@
       "anim": "Spell Three"
     },
     "tags": [
-      "but"
+      "but",
+      "vdb_but_phap"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -23282,7 +23309,8 @@
       "animSpeed": 2
     },
     "tags": [
-      "but"
+      "but",
+      "vdb_but_phap"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -23485,7 +23513,8 @@
       "animSpeed": 1.5
     },
     "tags": [
-      "but"
+      "but",
+      "vdb_but_phap"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -23604,7 +23633,8 @@
     },
     "tags": [
       "tho",
-      "tranphai"
+      "tranphai",
+      "vdb_but_phap"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -23993,7 +24023,8 @@
       "animSpeed": 1.5
     },
     "tags": [
-      "kim"
+      "kim",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -24114,7 +24145,8 @@
       "barLabel": "Tích Dương Kiếm Khí"
     },
     "tags": [
-      "hoa"
+      "hoa",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -24209,7 +24241,8 @@
       "animSpeed": 1.5
     },
     "tags": [
-      "tho"
+      "tho",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -24352,7 +24385,8 @@
       "anim": "Spell Two"
     },
     "tags": [
-      "moc"
+      "moc",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -24546,7 +24580,8 @@
       "anim": "Spell Two"
     },
     "tags": [
-      "thuy"
+      "thuy",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -24701,7 +24736,8 @@
       "barLabel": "Bát Quái Kiếm Khí"
     },
     "tags": [
-      "tho"
+      "tho",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -24912,7 +24948,8 @@
       "barLabel": "Thái Ất Tam Thanh"
     },
     "tags": [
-      "kim"
+      "kim",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -25003,7 +25040,16 @@
         "perLevel": 0.03
       }
     ],
-    "tagDamageBonus": null,
+    "tagDamageBonus": {
+      "tag": "vdk_chan_vu",
+      "base": 0,
+      "perLevel": 0,
+      "perStat": "MaxMp",
+      "stepBase": 700,
+      "stepPerLevel": 0,
+      "capBase": 0.2,
+      "capPerLevel": 0.04
+    },
     "effects": [],
     "audio": {
       "castSound": "",
@@ -25015,7 +25061,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zxt A1==12 z8m(Bw,.17+.03L)",
-      "unmodeled": "Mỗi 700 nội lực tối đa tăng 1% sát thương chiêu thức, tối đa 20+4L% (VuA)"
+      "tagDamageBonus": "jass:zxZ (VuA/DtK) mỗi 700 nội lực tối đa +1%, trần .2+.04L (+.05×Xg trang bị, chưa port), nhân sát thương VDK03/04/05/07/09/10/11/13/14"
     }
   },
   {
@@ -25081,7 +25127,8 @@
     },
     "tags": [
       "kiem",
-      "tranphai"
+      "tranphai",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -25184,7 +25231,8 @@
       "pointRange": 12.5
     },
     "tags": [
-      "mat_tich"
+      "mat_tich",
+      "vdk_chan_vu"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,

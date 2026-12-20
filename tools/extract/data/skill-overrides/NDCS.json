@@ -54,7 +54,8 @@
     "3": {
       "tags": [
         "co_thuat",
-        "doc"
+        "doc",
+        "ndcs_huyet_dinh"
       ],
       "range": 7.8125,
       "vfx": {
@@ -106,7 +107,8 @@
     "4": {
       "tags": [
         "co_thuat",
-        "doc"
+        "doc",
+        "ndcs_huyet_dinh"
       ],
       "range": 10,
       "vfx": {
@@ -274,7 +276,8 @@
     "7": {
       "tags": [
         "debuff",
-        "co_thuat"
+        "co_thuat",
+        "ndcs_huyet_dinh"
       ],
       "range": 7.8125,
       "vfx": {
@@ -385,7 +388,8 @@
     "9": {
       "tags": [
         "co_thuat",
-        "doc"
+        "doc",
+        "ndcs_huyet_dinh"
       ],
       "range": 6.25,
       "vfx": {
@@ -496,7 +500,8 @@
     "11": {
       "tags": [
         "debuff",
-        "co_thuat"
+        "co_thuat",
+        "ndcs_huyet_dinh"
       ],
       "range": 7.8125,
       "vfx": {
@@ -581,7 +586,17 @@
       ],
       "sources": {
         "passiveMods": "jass:zwd A1==12 z8m(Ot,500+400L), z8m(OO,.1+.02L), z8K(30+6L)",
-        "unmodeled": "Mỗi 30 Thân pháp tăng +1% lực tấn công và độc sát trùng độc, tối đa (24+2L)% (26..44%, hàm zVS)."
+        "tagDamageBonus": "jass:zVS mỗi 30 Thân pháp (BH) +1%, trần .24+.02L, nhân sát thương các chiêu NDCS03/04/07/09/11"
+      },
+      "tagDamageBonus": {
+        "tag": "ndcs_huyet_dinh",
+        "base": 0,
+        "perLevel": 0,
+        "perStat": "ThanPhap",
+        "stepBase": 30,
+        "stepPerLevel": 0,
+        "capBase": 0.24,
+        "capPerLevel": 0.02
       }
     },
     "13": {
