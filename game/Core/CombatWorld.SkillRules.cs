@@ -52,7 +52,9 @@ public sealed partial class CombatWorld
         foreach (var proc in eff.Procs)
         {
             int procLv = proc.ChanceLevelSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(proc.ChanceLevelSkillId, 0) : lv;
-            double chance = Math.Clamp(proc.Chance(procLv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 0.80);
+            double chance = proc.NoCap
+                ? Math.Clamp((proc.ChanceBase + proc.ChancePerLevel * procLv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 1.0)
+                : Math.Clamp(proc.Chance(procLv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 0.80);
             double roll;
             if (cast != null && eff.SharedProcKey.Length > 0)
             {

@@ -12,6 +12,7 @@ public static partial class YeuQuyetData
     {
         [1] = new YeuQuyetEquip[]
         {
+            new(2, false, default, 0) { MaxNoKhi = true }, // tjtpe / gyvv / ofq32: Sne < 10 + qd (không nằm trong hàm khảm)
             new(6, false, StatKey.BoQuaNeTranhPct, 1), // wg
             new(9, false, StatKey.NgoaiPhong, 1), // z8C
             new(9, false, StatKey.NoiPhong, 1), // z8A

@@ -112,10 +112,18 @@
       },
       "sources": {
         "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3",
-        "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff."
+        "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff.",
+        "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80)."
       },
       "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
-      "controlImmuneSeconds": 15
+      "controlImmuneSeconds": 15,
+      "matTich": [
+        {
+          "caoCap": true,
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        }
+      ]
     },
     "3": {
       "tags": [
@@ -163,7 +171,21 @@
             "damage": "jass:rvet FE=z8y(1.4+.6L) (L1=200%); zdu tâm cách 80wc3 (1.25m) theo hướng chuột zL7, iTqd đánh khi SvE=11/6/1 (tick 1, 6, 11 × flaj), r=$78=120wc3=1.875m, VrK(WV, fZ)",
             "proc": "jass:zdu ysdc=L+7+KP+z8Q (tối đa 80) → ×1.5 + zz5(100%,2s) tê liệt",
             "cost": "jass:rvet/nBol cần Sne>=1, zdu Sne−1"
-          }
+          },
+          "hitBuffs": [
+            {
+              "id": "tlvt_la_han_giam_noi_phong",
+              "name": "Giảm nội phòng",
+              "isDebuff": true,
+              "duration": 5,
+              "victimStatPctMods": [
+                {
+                  "stat": "NoiPhong",
+                  "pct": 0
+                }
+              ]
+            }
+          ]
         }
       ],
       "cast": {
@@ -175,11 +197,30 @@
         "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3",
         "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port.",
         "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
-        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
+        "matTich": "jass:rvet W9: FE×(1+qd%); zdu uO: SvB=qo% → njqi zdp: mục tiêu chưa có Svw thì z8A(−R2I(SvB×E2)) 5s."
       },
       "comboOpenSeconds": 4,
       "comboOpenDelay": 0.09375,
-      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].HitBuffs[0].VictimStatPctMods[0].Pct",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "4": {
       "passive": true,
@@ -259,11 +300,26 @@
       "sources": {
         "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3",
         "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
-        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
+        "matTich": "jass:zFx W9: GetRandomReal(0,100) ≤ qd thì Sne+1 (sau khi trừ 1); uO: Soi=qo×30 → bán kính $F0+Soi."
       },
       "comboOpenSeconds": 4,
       "comboOpenDelay": 0.09375,
-      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
+      "matTich": [
+        {
+          "path": "NoKhiGain",
+          "op": "const",
+          "base": 1,
+          "chance": true
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Radius",
+          "op": "add",
+          "scale": 0.46875
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -341,14 +397,35 @@
       "sources": {
         "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3",
         "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
-        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
+        "matTich": "jass:zni gọi zn2 → sKc0 3 nhịp rồi znH: SqV bật R2I((4+qd)/flaj) nhịp (W9); uO: VLk×(1+qo%)."
       },
       "requiresComboFrom": [
         "thieu_lam_vt_03",
         "thieu_lam_vt_05"
       ],
       "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
-      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
+      "comboOpenSeconds": 4,
+      "comboOpenDelay": 0.09375,
+      "matTich": [
+        {
+          "path": "ComboOpenSeconds",
+          "op": "add"
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -402,14 +479,32 @@
       "sources": {
         "vfx": "jass:znV/zVh tại origin",
         "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
-        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
+        "matTich": "jass:znV W9: Vz3=qd×30 cộng vào bán kính; uO: GetRandomReal(0,100) ≤ qo thì không trừ 2 Sne; zn8 → zn7 mở VzQ 4s sau 3 nhịp."
       },
       "requiresComboFrom": [
         "thieu_lam_vt_03",
         "thieu_lam_vt_05"
       ],
       "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
-      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
+      "comboOpenSeconds": 4,
+      "comboOpenDelay": 0.09375,
+      "matTich": [
+        {
+          "path": "Effects[0].Radius",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "caoCap": true,
+          "path": "NoKhiCost",
+          "op": "set",
+          "base": 0,
+          "scale": 0,
+          "chance": true
+        }
+      ]
     },
     "9": {
       "passive": true,
@@ -471,11 +566,9 @@
           "kind": "AoE",
           "damageKind": "Internal",
           "shape": "TargetCircle",
-          "statScale": 2.1,
-          "statScalePerLevel": 0.9,
-          "radius": 3.125,
-          "waves": 4,
-          "waveInterval": 0.125,
+          "radius": 5.9375,
+          "centerForward": 2.96875,
+          "sharedProcKey": "tlvt_vo_anh",
           "procs": [
             {
               "name": "Phi Ảnh Như Hoan",
@@ -493,32 +586,75 @@
               }
             }
           ],
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "waves": 4,
+          "waveInterval": 0.15625,
           "sources": {
-            "damage": "jass:iq2o thức 1: 4 cước z8y(2.1+0.9L) (L1=300%)"
+            "damage": "jass:zng cước đầu ngay khi ra chiêu + vspv VH1=7,6,5: z8y(2.1+.9L); tâm To/2=190wc3 trước mặt, r=To=380wc3, mỗi R2I(.17/flaj)=5 nhịp",
+            "proc": "jass:zng ysdc=L+7+KP+z8Q (tối đa 80): VHo → mọi cước ×2 và zzj(100%,2s)"
           }
         },
         {
           "kind": "AoE",
           "damageKind": "Internal",
           "shape": "TargetCircle",
+          "radius": 5.9375,
+          "centerForward": 2.96875,
+          "sharedProcKey": "tlvt_vo_anh",
+          "procs": [
+            {
+              "name": "Phi Ảnh Như Hoan",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "seal_tlvt_vo_anh_cuoc_proc",
+                "name": "Phong bế",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Seal",
+                "controlRatePct": 100
+              }
+            }
+          ],
           "statScale": 2.8,
           "statScalePerLevel": 1.2,
-          "radius": 3.125,
           "waves": 3,
-          "waveInterval": 0.125,
-          "delay": 0.5,
+          "waveInterval": 0.15625,
+          "delay": 0.625,
           "sources": {
-            "damage": "jass:iq2o thức 2: 3 cước z8y(2.8+1.2L) (L1=400%)"
+            "damage": "jass:vspv VH1=4,3,2: z8y(2.8+1.2L)"
           }
         },
         {
           "kind": "AoE",
           "damageKind": "Internal",
           "shape": "TargetCircle",
+          "radius": 5.9375,
+          "centerForward": 2.96875,
+          "sharedProcKey": "tlvt_vo_anh",
+          "procs": [
+            {
+              "name": "Phi Ảnh Như Hoan",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "seal_tlvt_vo_anh_cuoc_proc",
+                "name": "Phong bế",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Seal",
+                "controlRatePct": 100
+              }
+            }
+          ],
           "statScale": 6.3,
           "statScalePerLevel": 2.7,
-          "radius": 3.125,
-          "delay": 0.9,
+          "delay": 1.09375,
           "hitBuffs": [
             {
               "id": "seal_tlvt_vo_anh_cuoc",
@@ -530,7 +666,7 @@
             }
           ],
           "sources": {
-            "damage": "jass:iq2o thức 3: 1 cước cuối z8y(6.3+2.7L) (L1=900%), zzj(40%,1s)"
+            "damage": "jass:vspv VH1=1: z8y(6.3+2.7L), zzj(40%,1s)"
           }
         }
       ],
@@ -541,8 +677,112 @@
         "animSpeed": 3
       },
       "sources": {
-        "vfx": "jass:zng/vspv TLVT_caster.mdl + TLVT_vac.mdl"
-      }
+        "vfx": "jass:zng/vspv TLVT_caster.mdl + TLVT_vac.mdl",
+        "matTich": "jass:zng W9: To += qd×30 (tâm To/2, bán kính To), VHE = .17 − qd×.01 (số nhịp R2I(VHE/flaj)); uO: VHX/VHK/VHC ×(1+qo%)."
+      },
+      "requiresComboFrom": [
+        "thieu_lam_vt_07",
+        "thieu_lam_vt_08"
+      ],
+      "requiresComboMessage": "Cần phải phát động Văn Thù Xuất Vân Thối hoặc Vi Đà Quyền trước đó!",
+      "matTich": [
+        {
+          "path": "Effects[0].Radius",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "path": "Effects[0].CenterForward",
+          "op": "add",
+          "scale": 0.234375
+        },
+        {
+          "path": "Effects[1].Radius",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "path": "Effects[1].CenterForward",
+          "op": "add",
+          "scale": 0.234375
+        },
+        {
+          "path": "Effects[2].Radius",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "path": "Effects[2].CenterForward",
+          "op": "add",
+          "scale": 0.234375
+        },
+        {
+          "path": "Effects[0].WaveInterval",
+          "op": "set",
+          "base": 0.17,
+          "scale": -0.01,
+          "floor": 0.03125
+        },
+        {
+          "path": "Effects[1].WaveInterval",
+          "op": "set",
+          "base": 0.17,
+          "scale": -0.01,
+          "floor": 0.03125
+        },
+        {
+          "path": "Effects[1].Delay",
+          "op": "set",
+          "base": 0.17,
+          "scale": -0.01,
+          "floor": 0.03125,
+          "mult": 4
+        },
+        {
+          "path": "Effects[2].Delay",
+          "op": "set",
+          "base": 0.17,
+          "scale": -0.01,
+          "floor": 0.03125,
+          "mult": 7
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[2].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -614,9 +854,31 @@
       },
       "sources": {
         "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl",
-        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
+        "matTich": "jass:zcN W9: GetRandomReal(0,100) ≤ qd thì Sq1 → ac → Dh0 bạo kích chắc chắn; uO: ysdc += qo và không kẹp 80. hQqbv/oc2vw: cần SqV (Vi Đà Quyền)."
       },
-      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
+      "requiresComboFrom": [
+        "thieu_lam_vt_07"
+      ],
+      "requiresComboMessage": "Cần phải phát động Vi Đà Quyền trước đó!",
+      "matTich": [
+        {
+          "path": "Effects[0].ForceCrit",
+          "op": "enable",
+          "chance": true
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -652,6 +914,16 @@
               "stat": "TangStNoiPct",
               "base": 0.1,
               "perLevel": 0.04
+            },
+            {
+              "stat": "TiLePhatDongPhuPct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "BaoKich",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 30,
@@ -699,7 +971,8 @@
       "sources": {
         "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl",
         "basicAttackProc": "jass:gyzeo/swkx0 EVENT_PLAYER_UNIT_ATTACKED khi có D4n (A01Q, gắn trong thời gian Long Trảo Thủ), kẻ địch: zdZ",
-        "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port."
+        "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port.",
+        "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo)."
       },
       "basicAttackProc": {
         "chanceBase": 100,
@@ -707,7 +980,24 @@
         "effectIndices": [
           1
         ]
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[1].Base",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "add"
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -808,11 +1098,42 @@
         "channelSeconds": 3.45,
         "anim": "Spell Five",
         "animSpeed": 4,
-        "barLabel": "Như Lai Thần Chưởng"
+        "barLabel": "Như Lai Thần Chưởng",
+        "cancelStrikesOnInterrupt": true
       },
       "sources": {
-        "vfx": "jass:lUanf TLVT_tranphaibuddha.mdl + TLVT_mattichbuff.mdl + TLVT_tranphaichuong.mdl"
-      }
+        "vfx": "jass:lUanf TLVT_tranphaibuddha.mdl + TLVT_mattichbuff.mdl + TLVT_tranphaichuong.mdl",
+        "matTich": "jass:lUanf W9: SYz×(1+qd%) (Vạn Phật Triều Tôn); uO: SYV×(1+qo%) (19 chưởng); iNreb: lệnh đổi thì dừng (SYL=23), có uO thì zmX phát ngay."
+      },
+      "matTich": [
+        {
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[2].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[2].FireOnInterrupt",
+          "op": "enable"
+        }
+      ]
     },
     "14": {
       "tags": [

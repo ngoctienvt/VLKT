@@ -45,7 +45,9 @@ public sealed class CombatEntity
     public const double StaminaRegenSeconds = 3.0;
     /// <summary>Nộ Khí (Minh Giáo Thánh Chiến DyD, mặc định tối đa 10 ô).</summary>
     public int NoKhi { get; set; }
-    public int MaxNoKhi { get; set; } = 10;
+    private int _maxNoKhi = 10;
+    /// <summary>Ô tụ khí tối đa: gốc 10 cộng yếu quyết (MatTich.NoKhiCapBonus).</summary>
+    public int MaxNoKhi { get => _maxNoKhi + MatTich.NoKhiCapBonus; set => _maxNoKhi = value; }
     public void AddNoKhi(int delta) => NoKhi = Math.Clamp(NoKhi + delta, 0, MaxNoKhi);
 
     public int Level { get; set; } = 1;

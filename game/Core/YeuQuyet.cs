@@ -19,6 +19,8 @@ public sealed record YeuQuyetEquip(int Slot, bool CaoCap, StatKey Stat, double S
 {
     public int CooldownSkillSlot { get; init; }
     public double CooldownBase { get; init; }
+    /// <summary>Giới hạn ô Tụ Khí / Nộ Khí cộng thêm giá trị (TLVT Thất Bảo Chiếu Quyết: Sne &lt; 10 + qd).</summary>
+    public bool MaxNoKhi { get; init; }
     public static YeuQuyetEquip Cooldown(int slot, bool caoCap, int skillSlot, double baseSeconds) =>
         new(slot, caoCap, default, 0) { CooldownSkillSlot = skillSlot, CooldownBase = baseSeconds };
 }
@@ -43,12 +45,15 @@ public sealed class MatTichMods
     /// <summary>Giãn cách mới của ô kỹ năng (BlzSetUnitAbilityCooldown lúc khảm), null nếu không đổi.</summary>
     public double? CooldownOf(int skillSlot) => _cooldowns.TryGetValue(skillSlot, out var c) ? c : null;
     public bool Any => _w9.Any(b => b);
+    /// <summary>Ô tụ khí tối đa cộng thêm.</summary>
+    public int NoKhiCapBonus { get; private set; }
 
     internal void AddEquip(YeuQuyetEquip e)
     {
         if (e.CaoCap ? !UO(e.Slot) : !W9(e.Slot)) return;
         int v = e.CaoCap ? Qo(e.Slot) : Qd(e.Slot);
-        if (e.CooldownSkillSlot > 0) _cooldowns[e.CooldownSkillSlot] = e.CooldownBase - v;
+        if (e.MaxNoKhi) NoKhiCapBonus += v;
+        else if (e.CooldownSkillSlot > 0) _cooldowns[e.CooldownSkillSlot] = e.CooldownBase - v;
         else _stats.Add(new StatModifier($"yeu_quyet:{e.Slot}{(e.CaoCap ? "cc" : "")}", e.Stat, v * e.Scale));
     }
 

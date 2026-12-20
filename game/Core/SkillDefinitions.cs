@@ -128,6 +128,8 @@ public sealed class ProcDef
     public double ChanceBase { get; set; }
     public double ChancePerLevel { get; set; }
     public double ChanceCap { get; set; } = 100;
+    /// <summary>Bỏ trần 80% của tỉ lệ phát động (vd. TLVT Đại Tu Di Chưởng khi có yếu quyết Cao Cấp: không kẹp ysdc).</summary>
+    public bool NoCap { get; set; }
     public double DamageMultiplier { get; set; } = 1.0;
     public double BonusHealPctMaxHp { get; set; }
     public double StunSeconds { get; set; }
@@ -388,6 +390,12 @@ public sealed class CaoCapBonusDef
 
 public sealed partial class SkillEffectDef
 {
+    /// <summary>false: hiệu ứng chỉ chạy khi một yếu quyết bật nó (MatTichModDef Op enable).</summary>
+    public bool Enabled { get; set; } = true;
+    /// <summary>Đòn chắc chắn bạo kích (map gốc ac → Dh0, vd. TLVT Đại Tu Di Chưởng yếu quyết).</summary>
+    public bool ForceCrit { get; set; }
+    /// <summary>Khi gồng bị ngắt (CancelStrikesOnInterrupt): hiệu ứng này phát ngay tại chỗ (vd. Như Lai Thần Chưởng yếu quyết Cao Cấp).</summary>
+    public bool FireOnInterrupt { get; set; }
     public SkillEffectKind Kind { get; set; }
     public DamageKind DamageKind { get; set; } = DamageKind.Physical;
     public SkillShape Shape { get; set; } = SkillShape.TargetCircle;
@@ -733,6 +741,8 @@ public sealed class SkillDefinition
     /// <summary>Bị động: mỗi kẻ địch trúng nhịp vũ đạo có xác suất hồi % sinh lực (VWA/chory).</summary>
     public DanceHitHealDef? DanceHitHeal { get; set; }
     public List<SkillEffectDef> Effects { get; set; } = new();
+    /// <summary>Hiệu lực yếu quyết đọc trong hàm của chiêu (áp lên bản sao kỹ năng lúc thi triển).</summary>
+    public List<MatTichModDef> MatTich { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
 
     public double ManaAtLevel(int level) => ManaCost + ManaCostPerLevel * Math.Max(0, level - 1);

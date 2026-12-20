@@ -45,7 +45,24 @@ public sealed partial class CombatWorld
         e.ActionSeq++;
         EndChannelBuffs(ch);
         RaiseChannel(ch, "interrupt");
+        if (ch.Skill.Cast!.CancelStrikesOnInterrupt) CancelCastOnInterrupt(ch);
         return true;
+    }
+
+    /// <summary>Huỷ đòn chưa tới của lần gồng bị ngắt; hiệu ứng FireOnInterrupt (đang bật) phát ngay, bỏ độ trễ gốc.</summary>
+    private void CancelCastOnInterrupt(ActiveChannel ch)
+    {
+        int castId = ch.Result.CastId;
+        _pending.RemoveAll(p => p.CastId == castId);
+        var immediate = new List<PendingStrike>();
+        for (int i = 0; i < ch.Skill.Effects.Count; i++)
+        {
+            var eff = ch.Skill.Effects[i];
+            if (!eff.FireOnInterrupt || !eff.Enabled) continue;
+            var now = eff.CloneWithDelay(0);
+            BuildEffect(ch.Caster, ch.Skill, now, i, ch.Level, ch.Target, ch.Result, immediate);
+        }
+        foreach (var p in immediate) ExecuteStrike(p);
     }
 
     private void StartChannel(CombatEntity caster, SkillDefinition skill, SkillCastResult res, CombatEntity? target, int lv)

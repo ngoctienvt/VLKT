@@ -22,6 +22,8 @@ public static class SkillTargeting
 public sealed class SkillCastSpec
 {
     public bool RequiresMount { get; set; }
+    /// <summary>Ngắt gồng thì huỷ mọi đòn chưa tới của lần thi triển (map gốc: vòng lặp kiểm tra GetUnitCurrentOrder rồi dừng).</summary>
+    public bool CancelStrikesOnInterrupt { get; set; }
     public string Targeting { get; set; } = SkillTargeting.Point;
     /// <summary>Bán kính tối đa của điểm chuột (m); 0 = không giới hạn.</summary>
     public double PointRange { get; set; }

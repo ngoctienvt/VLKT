@@ -18,6 +18,12 @@ public enum ControlStatus
     Knockdown = 1 << 7  // Đánh ngã
 }
 
+public sealed class VictimStatPctDef
+{
+    public StatKey Stat { get; set; }
+    public double Pct { get; set; }
+}
+
 public sealed class BuffDefinition
 {
     public string Id { get; set; } = "";
@@ -121,6 +127,11 @@ public sealed class BuffDefinition
     /// </summary>
     public double AllyAuraRadius { get; set; }
     public List<StatKey> AllyAuraStats { get; set; } = new();
+    /// <summary>
+    /// Giảm chỉ số của chính người trúng theo % giá trị hiện có lúc trúng: −floor(Pct × chỉ số) (map gốc zdp: z8A(−R2I(mH × E2)) 5s).
+    /// Người trúng đang mang buff này thì không gắn lại; mọi Pct = 0 thì bỏ qua.
+    /// </summary>
+    public List<VictimStatPctDef> VictimStatPctMods { get; set; } = new();
 
     public BuffDefinition CloneDefinition() => new()
     {
@@ -139,6 +150,7 @@ public sealed class BuffDefinition
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
+        VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods),
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,

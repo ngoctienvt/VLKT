@@ -25,6 +25,7 @@ public sealed partial class CombatWorld
         }
         int lv = caster.SkillLevels.GetValueOrDefault(skill.Id, 0);
         if (lv <= 0) { error = "Chưa học kỹ năng này."; return false; }
+        skill = MatTichSkillMods.Apply(skill, caster.MatTich, () => Rng.NextDouble() * 100);
         if (skill.Cast?.RequiresMount == true && !caster.GetEffectiveStats().IsMounted)
         { error = "Kỹ năng chỉ có thể thi triển khi cưỡi ngựa!"; return false; }
         if (!caster.FreeCasting)
@@ -123,6 +124,7 @@ public sealed partial class CombatWorld
     private void BuildEffect(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv,
         CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
     {
+        if (!eff.Enabled) return;
         if (eff.ResetCooldownSkillIds.Count > 0)
             foreach (var sid in eff.ResetCooldownSkillIds) caster.SkillCooldowns.Remove(sid);
         if (eff.ZoneGroup == "tran_ky" && eff.Element is { } zEl)
@@ -655,6 +657,14 @@ public sealed partial class CombatWorld
 
     private void GiveBuff(CombatEntity source, CombatEntity victim, BuffDefinition def, SkillCastResult? res)
     {
+        if (def.VictimStatPctMods.Count > 0)
+        {
+            if (def.VictimStatPctMods.TrueForAll(m => m.Pct == 0) || victim.Buffs.ActiveBuffs.Any(b => b.Def.Id == def.Id)) return;
+            var vs = victim.GetEffectiveStats();
+            def = def.CloneDefinition();
+            foreach (var m in def.VictimStatPctMods)
+                def.Modifiers.Add(new StatModifier(def.Id, m.Stat, -Math.Floor(m.Pct * StatValue(vs, m.Stat))));
+        }
         var resolved = ControlResistRules.Resolve(victim, def, Rng);
         if (resolved == null) return;
         victim.Buffs.Apply(resolved, source.Id);
