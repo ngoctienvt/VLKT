@@ -526,6 +526,13 @@ public sealed partial class SkillEffectDef
     /// <summary>Xác suất (%) gỡ khống chế mỗi nhịp của buff theo cấp: Base + PerLevel × cấp (CBB Nê Thu Công 25+5L).</summary>
     public double BuffCleanseChanceBase { get; set; }
     public double BuffCleanseChancePerLevel { get; set; }
+    /// <summary>Nội lực trừ mỗi nhịp buff theo cấp: Base + PerLevel × cấp (TLTG Kim Chung Tráo 4L).</summary>
+    public double BuffTickMpCostBase { get; set; }
+    public double BuffTickMpCostPerLevel { get; set; }
+    /// <summary>Phản đòn khi bị đánh thường: (Base + PerLevel × cấp) × Factor × Gân cốt (mdsy: (30+12L) × eKg3 .6).</summary>
+    public double BuffAttackedReflectBase { get; set; }
+    public double BuffAttackedReflectPerLevel { get; set; }
+    public double BuffAttackedReflectFactor { get; set; } = 1.0;
     /// <summary>Xoá hồi chiêu các kỹ năng này khi thi triển (vd. DGT Trấn Quân Phi Long Thương).</summary>
     public List<string> ResetCooldownSkillIds { get; set; } = new();
     /// <summary>Hệ số tăng sát thương tối đa theo ngoại phòng mục tiêu (vd. CBB Quỳ Thiên Du Long Côn: trần 3.0).</summary>
@@ -599,6 +606,8 @@ public sealed class SkillDefinition
     public bool PassiveThanPhapCritDiv18MinusL { get; set; }
     /// <summary>Bị động bật OnSeconds trong mỗi PeriodSeconds (VDB Quân Tử Công zmT/zmh: $120/$140 nhịp = 9s/10s).</summary>
     public PassiveCycleDef? PassiveCycle { get; set; }
+    /// <summary>Thi triển lại khi đang có buff của hiệu ứng ApplyBuff đầu tiên thì tắt buff đó (vd. Kim Chung Tráo).</summary>
+    public bool ToggleBuff { get; set; }
     /// <summary>Bị động VDB Cao Cấp (rl > 0): cộng (0.10 + 0.05×rl) × Thân pháp vào Ngoại công.</summary>
     public bool PassiveCaoCapThanPhapToNgoaiCong { get; set; }
     public bool IsPassive { get; set; }

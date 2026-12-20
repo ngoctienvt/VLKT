@@ -74,6 +74,15 @@ public sealed partial class CombatWorld
             OriginX = ox, OriginZ = oz, DirX = dirX, DirZ = dirZ, TargetX = tx, TargetZ = tz,
             TargetId = target?.Id ?? ""
         };
+        if (skill.ToggleBuff && skill.Effects.FirstOrDefault(e => e.Kind == SkillEffectKind.ApplyBuff)?.Buff is { } toggled
+            && caster.Buffs.Remove(toggled.Id))
+        {
+            // fUvv: đang bật thì lần thi triển này chỉ gỡ buff.
+            OnCast?.Invoke(res);
+            result = res;
+            error = "";
+            return true;
+        }
         var immediate = new List<PendingStrike>();
         bool gated = spec != null && spec.Gated;
         if (!gated)
@@ -477,6 +486,8 @@ public sealed partial class CombatWorld
             && eff.BuffDurationBase == 0 && eff.BuffDurationPerLevel == 0
             && eff.BuffTickHealPctBase == 0 && eff.BuffTickHealPctPerLevel == 0
             && eff.BuffCleanseChanceBase == 0 && eff.BuffCleanseChancePerLevel == 0
+            && eff.BuffTickMpCostBase == 0 && eff.BuffTickMpCostPerLevel == 0
+            && eff.BuffAttackedReflectBase == 0 && eff.BuffAttackedReflectPerLevel == 0
             && eff.DotScaleBase == 0 && eff.DotScalePerLevel == 0
             && eff.DamageNegateBase == 0 && eff.DamageNegatePerLevel == 0
             && eff.DamageHalveBase == 0 && eff.DamageHalvePerLevel == 0
@@ -496,6 +507,10 @@ public sealed partial class CombatWorld
             c.TickHealPctMaxHp = eff.BuffTickHealPctBase + eff.BuffTickHealPctPerLevel * lv;
         if (eff.BuffCleanseChanceBase != 0 || eff.BuffCleanseChancePerLevel != 0)
             c.CleanseChancePct = eff.BuffCleanseChanceBase + eff.BuffCleanseChancePerLevel * lv;
+        if (eff.BuffTickMpCostBase != 0 || eff.BuffTickMpCostPerLevel != 0)
+            c.TickMpCost = eff.BuffTickMpCostBase + eff.BuffTickMpCostPerLevel * lv;
+        if (eff.BuffAttackedReflectBase != 0 || eff.BuffAttackedReflectPerLevel != 0)
+            c.AttackedReflectGanCotScale = (eff.BuffAttackedReflectBase + eff.BuffAttackedReflectPerLevel * lv) * eff.BuffAttackedReflectFactor;
         CombatStats? casterStats = eff.BuffMods.Any(m => m.PerStat != null) ? caster.GetEffectiveStats() : null;
         foreach (var m in eff.BuffMods) c.Modifiers.Add(new StatModifier(b.Id, m.Stat, m.ValueFor(lv, casterStats)));
         int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;

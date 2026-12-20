@@ -32,7 +32,7 @@ public partial class BuffRow : HBoxContainer
             if (GetChild(i).GetNodeOrNull<Label>("Time") is { } t) t.Text = Format(buffs[i].Remaining);
     }
 
-    private static string Format(double s) => s >= 60 ? $"{(int)(s / 60)}p" : $"{(int)System.Math.Ceiling(s)}";
+    private static string Format(double s) => s >= 3600 ? "∞" : s >= 60 ? $"{(int)(s / 60)}p" : $"{(int)System.Math.Ceiling(s)}";
 
     private static Control MakeIcon(BuffInstance b)
     {
@@ -54,7 +54,7 @@ public partial class BuffRow : HBoxContainer
         var sb = new StringBuilder();
         sb.Append($"[b]{b.Def.Name}[/b]  [color=#{UiColors.Hex(col)}]{(b.Def.IsDebuff ? "Bất lợi" : "Có lợi")}[/color]");
         if (b.Stacks > 1) sb.Append($"\nChồng: {b.Stacks}");
-        sb.Append($"\nCòn: {b.Remaining:F0} giây");
+        if (b.Remaining < 3600) sb.Append($"\nCòn: {b.Remaining:F0} giây");
         TooltipService.Attach(tile, sb.ToString());
         return tile;
     }

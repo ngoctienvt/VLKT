@@ -132,8 +132,10 @@
             "id": "buff_thieu_lam_kim_chung_trao",
             "name": "Kim Chung Tráo",
             "isDebuff": false,
-            "duration": 300,
-            "modifiers": []
+            "duration": 86400,
+            "modifiers": [],
+            "tickInterval": 1,
+            "attackedReflectRange": 4.6875
           },
           "buffMods": [
             {
@@ -142,11 +144,17 @@
               "perLevel": 3
             }
           ],
-          "buffDurationBase": 300,
+          "buffDurationBase": 86400,
           "sources": {
             "buffMods": "jass:zdB z8C(24+3L) (L1=27, L10=54)",
-            "unmodeled": "Bật/tắt tiêu hao 4L nội lực/s và phản đòn cận chiến (30+12L)×Gân Cốt"
-          }
+            "toggle": "jass:fUvv đang có SaY thì gỡ, không thì zdB; zdB không giới hạn thời gian (dùng 86400s), yid0p mỗi 32 nhịp (1s) nội lực > SaT=4L thì trừ, không thì tự tắt",
+            "reflect": "jass:mdsy (EVENT attacked, buff SaY): kẻ đánh trong $12C=300wc3 (4.6875m) → Vrq phản (30+12×SaQ)×GetHeroStr(Gân cốt)×lQpff(1)×eKg3(.6); bonus Xg và mật tịch qo (hồi 5%) chưa port"
+          },
+          "buffTickMpCostBase": 0,
+          "buffTickMpCostPerLevel": 4,
+          "buffAttackedReflectBase": 30,
+          "buffAttackedReflectPerLevel": 12,
+          "buffAttackedReflectFactor": 0.6
         }
       ],
       "cast": {
@@ -155,7 +163,8 @@
       },
       "sources": {
         "vfx": "jass:zdB không có model riêng (ability ẩn SaY)"
-      }
+      },
+      "toggleBuff": true
     },
     "5": {
       "passive": true,

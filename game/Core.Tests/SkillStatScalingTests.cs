@@ -767,3 +767,39 @@ public class PassiveCycleTests
         Assert.Equal(on, hero.GetEffectiveStats().BaoKich, 6);
     }
 }
+
+public class KimChungTraoTests
+{
+    [Fact]
+    public void Toggle_DrainsFourLManaPerSecond_ReflectsMelee_TurnsOffWhenOutOfMana()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = db.Skills["thieu_lam_04"];
+        var (world, hero, d) = CombatTestKit.Setup(skill, level: 2);
+        hero.CurrentMp = 100;
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        const string id = "buff_thieu_lam_kim_chung_trao";
+        Assert.Contains(hero.Buffs.ActiveBuffs, b => b.Def.Id == id);
+        double mp0 = hero.CurrentMp;
+        for (int i = 0; i < 32; i++) hero.Tick(1d / 32);
+        Assert.Equal(mp0 - 8, hero.CurrentMp, 6);             // 4L
+
+        var near = d.First(x => x.Id == "front"); near.X = 4.5; near.Z = 0;   // trong 4.6875m
+        var far = d.First(x => x.Id == "front_far");
+        double gc = hero.GetEffectiveStats().GanCotTotal;
+        world.ReactToBasicAttack(near, hero);
+        world.ReactToBasicAttack(far, hero);
+        Assert.Equal((30 + 12 * 2) * 0.6 * gc, 1_000_000 - near.CurrentHp, 6);
+        Assert.Equal(1_000_000, far.CurrentHp, 6);
+
+        hero.SkillCooldowns.Clear();
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out err), err);   // bấm lần nữa để tắt
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == id);
+
+        hero.SkillCooldowns.Clear();
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out err), err);
+        hero.CurrentMp = 8;                                    // không > 8 thì tắt
+        for (int i = 0; i < 32; i++) hero.Tick(1d / 32);
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == id);
+    }
+}

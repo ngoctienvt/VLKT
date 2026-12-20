@@ -422,6 +422,9 @@ public sealed partial class CombatWorld
                     attacker.AddNoKhi(sk.BasicAttackNoKhiGain);
         }
         if (victim.IsPlayer) FireBasicAttackProcs(victim, attacker, bp => bp.WhenAttacked);
+        foreach (var b in victim.Buffs.ActiveBuffs.Where(b => b.Def.AttackedReflectGanCotScale > 0).ToList())
+            if (victim.IsAlive && attacker.IsAlive && double.Hypot(attacker.X - victim.X, attacker.Z - victim.Z) <= b.Def.AttackedReflectRange + 1e-9)
+                Sink.Apply(victim, attacker, b.Def.AttackedReflectGanCotScale * victim.GetEffectiveStats().GanCotTotal, "reflect");
         var stun = AttackedReactionRules.OnAttacked(attacker, victim, Rng);
         if (stun != null) RaiseBuffGiven(attacker, stun, null);
     }

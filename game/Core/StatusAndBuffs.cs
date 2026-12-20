@@ -63,6 +63,11 @@ public sealed class BuffDefinition
     /// <summary>Mỗi nhịp TickInterval lăn CleanseChancePct (%) để gỡ các khống chế này khỏi người mang (CBB Nê Thu Công pF57).</summary>
     public ControlStatus CleanseControls { get; set; } = ControlStatus.None;
     public double CleanseChancePct { get; set; }
+    /// <summary>Mỗi nhịp trừ nội lực này; không đủ (≤ chi phí) thì buff tự tắt (TLTG Kim Chung Tráo yid0p: 4L/s).</summary>
+    public double TickMpCost { get; set; }
+    /// <summary>Bị đánh thường trong AttackedReflectRange (m): phản lại kẻ đánh hệ số × Gân cốt (TLTG Kim Chung Tráo mdsy).</summary>
+    public double AttackedReflectGanCotScale { get; set; }
+    public double AttackedReflectRange { get; set; }
     /// <summary>Xác suất (0–100) giảm một nửa sát thương nhận vào (map gốc NDCS Linh Cổ S6V = 5 + L).</summary>
     public double DamageHalveChancePct { get; set; }
     /// <summary>Chỉ số tính theo chỉ số của chính người mang buff (vd. B00J: min(floor(Nội công/15), 9+3L)%),
@@ -97,7 +102,8 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
-        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost,
+        AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,

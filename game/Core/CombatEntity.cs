@@ -293,6 +293,7 @@ public sealed class CombatEntity
             if (SkillCooldowns[k] <= 0) SkillCooldowns.Remove(k);
         }
         var pendingCleanse = ControlStatus.None;
+        List<string>? expired = null;
         Buffs.Tick(dt, buff =>
         {
             if (!IsAlive) return;
@@ -307,6 +308,11 @@ public sealed class CombatEntity
             if (buff.Def.TickMpPctMaxMp > 0)
                 CurrentMp = Math.Min(effStats!.MaxMp, CurrentMp + buff.Def.TickMpPctMaxMp * effStats.MaxMp);
             if (buff.Def.TickNoKhiGain != 0) AddNoKhi(buff.Def.TickNoKhiGain);
+            if (buff.Def.TickMpCost > 0)
+            {
+                if (CurrentMp > buff.Def.TickMpCost) CurrentMp -= buff.Def.TickMpCost;
+                else (expired ??= new()).Add(buff.Def.Id);
+            }
             if (buff.Def.CleanseControls != ControlStatus.None
                 && (DamageSink?.Roll?.Invoke() ?? Random.Shared.NextDouble()) * 100 <= buff.Def.CleanseChancePct)
                 pendingCleanse |= buff.Def.CleanseControls;
@@ -316,6 +322,7 @@ public sealed class CombatEntity
                 else CurrentHp = Math.Max(0, CurrentHp - buff.Def.TickDamage);
             }
         });
+        if (expired != null) foreach (var id in expired) Buffs.Remove(id);
         if (pendingCleanse != ControlStatus.None)
             foreach (var id in Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && (b.Def.Control & pendingCleanse) != 0).Select(b => b.Def.Id).ToList())
                 Buffs.Remove(id);
