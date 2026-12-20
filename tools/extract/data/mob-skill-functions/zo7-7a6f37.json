@@ -1,0 +1,52 @@
+{
+  "functionName": "zo7",
+  "template": "branch",
+  "jass": "zo7 = Dương Gia Bôn Lang Thương (DGT ô 4) bản boss: lướt theo cS 7 nhịp × 50wc3 (boss đi theo, dừng nếu chỗ không đi được), quét r300 mỗi nhịp, mỗi mục tiêu một lần: FE ngoại × (1 + 0.2 × số mục tiêu trúng trước); Trường Khu Trực Nhập 7%: zoS 5 nhịp 0.8FE ngoại hệ Thủy mỗi 1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "length": 5.46875,
+    "travelSpeed": 25.0,
+    "lineWidth": 9.375,
+    "sampleMissileDisc": true,
+    "missileCarriesCaster": true,
+    "damagePerPreviousTarget": 0.2,
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "delay": 1.0,
+        "waves": 5,
+        "waveInterval": 1.0,
+        "feMult": 0.8,
+        "element": "Thuy",
+        "onHitChancePct": 7
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "DGT_bonlangthuong.mdl",
+      "from": "caster",
+      "distance": 5.46875,
+      "speed": 25.0,
+      "scale": 3.5,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zo7 Dob=7, iekxp aAz1=50wc3/flaj, SetUnitX/Y khi Dob>=2 và Vel, r300 nhóm Doa",
+    "damage": "jass:iekxp VrK fW FE×Dor, Dor+=.2 mỗi mục tiêu",
+    "proc": "jass:zo7 ysdc=WG(0)+7+KP(0); zoS/dpf4 5 lần mỗi 32 flaj VrK fW .8FE fM",
+    "vfx": "jass:zo7 DoW=DGT_bonlangthuong.mdl scale 3.5; iekxp DoI=DGT_slide.mdl"
+  }
+}

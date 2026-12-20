@@ -1,0 +1,67 @@
+{
+  "functionName": "zLr",
+  "template": "branch",
+  "jass": "zLr: 9 đạn cùng lúc từ boss theo cS 0/±15/±30/±45/±60; zLa 15wc3/flaj, 66 nhịp (1000/15), r100 mỗi mục tiêu một lần: FE ngoại, Choáng 100%/1s, đẩy lùi 50wc3/0.2s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "branchAnglesDeg": [
+      0,
+      -15,
+      15,
+      -30,
+      30,
+      -45,
+      45,
+      -60,
+      60
+    ],
+    "length": 15.46875,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zLr",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "knockbackDistance": 0.78125,
+    "knockbackSeconds": 0.2,
+    "knockbackDirection": "cast"
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "AncientProtectorMissile.mdl",
+      "from": "caster",
+      "distance": 15.46875,
+      "speed": 7.5,
+      "heightOffset": 1.5625,
+      "scale": 1,
+      "angles": [
+        0,
+        -15,
+        15,
+        -30,
+        30,
+        -45,
+        45,
+        -60,
+        60
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zLr 9× zLa(cS+k), DL6=R2I(1000/15)=66, sEsfs r100 nhóm DL8",
+    "hit": "jass:sEsfs VrK fW FE, zzQ 100/1, zzy(50,.2,Dzs)"
+  }
+}

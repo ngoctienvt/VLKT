@@ -30,13 +30,18 @@
   },
   "vfx": [
     {
-      "kind": "launch",
+      "kind": "sweep",
       "model": "NDTH_attack_thuongthan.mdl",
       "from": "caster",
       "distance": 9.375,
       "speed": 15.0,
       "heightOffset": 0.78125,
-      "scale": 1
+      "scale": 1,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.1
     }
   ],
   "sources": {

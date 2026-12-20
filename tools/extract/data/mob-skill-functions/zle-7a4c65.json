@@ -1,0 +1,74 @@
+{
+  "functionName": "zLe",
+  "template": "branch",
+  "jass": "zLe → cSba: 3 đạn cách 0.2s từ chỗ boss hiện tại, góc cS+10, cS, cS−10; zLj +100wc3, 50wc3/flaj, 18 nhịp (900/50), r150 mỗi mục tiêu một lần: FE nội, MP ×0.65, Phong bế 100%/2s, Làm chậm 100%/3s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 3,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "branchAnglesDeg": [
+      0
+    ],
+    "volleyRotationsDeg": [
+      10,
+      0,
+      -10
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "missileStartOffset": 1.5625,
+    "length": 15.625,
+    "travelSpeed": 25.0,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "targetManaLossPct": 0.35,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zLe",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 2
+      },
+      {
+        "id": "slow_boss_zLe",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLe",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLe",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_tuhacong.mdl",
+      "from": "caster",
+      "distance": 15.625,
+      "speed": 25.0,
+      "scale": 0.7
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLe V5a .2 → cSba, DKC=3, zLj(GetUnitX/Y, DKK−20+10·DKC)",
+    "missile": "jass:zLj +100, j4=R2I(900/50)=18, zHgl r150 nhóm j3",
+    "hit": "jass:zHgl VrK WV FE, MANA×.65, zzj 100/2, zzT 100/3"
+  }
+}

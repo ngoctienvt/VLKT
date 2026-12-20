@@ -1,0 +1,353 @@
+{
+  "functionName": "z_O",
+  "template": "branch",
+  "jass": "z_O: 3 tượng Thiên Điện theo cS, cS±18; ở nhịp .4s đầu tiên gọi znY (Bạo Vũ Lê Hoa Châm, DMAK ô 9) 3 hướng từ chỗ boss: 14 nhịp cách 3 flaj; nhịp D_8=14..7 bắn kim FE, 5..3 kim 2FE (lệch ±4°), 1 kim 3FE×2 (lệch 0); kim bắn kiểu znk: +50wc3, 25wc3/flaj 40 nhịp, r100 mỗi mục tiêu một lần, ngoại công; Vũ Đả Lê Hoa 7% ×1.75 (kim cuối ×3.5/2) và đẩy lùi 150wc3/0.3s",
+  "effects": [
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 8,
+      "delay": 0.49375,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        0
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 8,
+      "launchFacingJitterStepDeg": 4,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 1,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 3,
+      "delay": 1.3375,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        0
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 4,
+      "launchFacingJitterStepDeg": 2,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 2,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 1,
+      "delay": 1.7125,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        0
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 0,
+      "launchFacingJitterStepDeg": 0,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 6,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 8,
+      "delay": 0.49375,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        -18
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 8,
+      "launchFacingJitterStepDeg": 4,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 1,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 3,
+      "delay": 1.3375,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        -18
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 4,
+      "launchFacingJitterStepDeg": 2,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 2,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 1,
+      "delay": 1.7125,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        -18
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 0,
+      "launchFacingJitterStepDeg": 0,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 6,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 8,
+      "delay": 0.49375,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        18
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 8,
+      "launchFacingJitterStepDeg": 4,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 1,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 3,
+      "delay": 1.3375,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        18
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 4,
+      "launchFacingJitterStepDeg": 2,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 2,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 1,
+      "delay": 1.7125,
+      "waveInterval": 0.09375,
+      "branchAnglesDeg": [
+        18
+      ],
+      "liveFacingVolley": true,
+      "lockCastDirection": true,
+      "launchFacingJitterDeg": 0,
+      "launchFacingJitterStepDeg": 0,
+      "missileStartOffset": 0.78125,
+      "length": 16.40625,
+      "travelSpeed": 12.5,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "feMult": 6,
+      "procPerWave": true,
+      "procs": [
+        {
+          "name": "Vũ Đả Lê Hoa",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 1.75,
+          "knockbackGuaranteed": true
+        }
+      ],
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.3,
+      "knockbackDirection": "cast",
+      "knockbackChancePct": 0
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "DMB_baovu4.mdl",
+      "from": "caster",
+      "distance": 16.40625,
+      "speed": 12.5,
+      "heightOffset": 1.25,
+      "scale": 0.32
+    },
+    {
+      "kind": "hit",
+      "model": "DMB_truytamtien2.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:z_O V5a .4 → yS36, chỉ DXs==4 gọi znY ×3 (cS, cS-18, cS+18)",
+    "volley": "jass:znY D_8=14, D_L=.08 đếm theo flaj → 3 flaj/nhịp; D_7=3FE (mH 2 → 3.5), D_S=2FE và D_D=FE (mH 1.75 khi phát động), lệch mZ×2 / mZ×4 với mZ ∈ [-2,2]",
+    "missile": "jass:znk +50, DiB=R2I(1000/25)=40, xvfu r100 VrK fW; zzy(150,.3) chỉ khi lx (phát động)",
+    "proc": "jass:jQzce ysdc=WG(0)+7+KP(0)+qd(0)"
+  }
+}

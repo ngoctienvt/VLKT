@@ -38,5 +38,9 @@ public sealed partial class SkillEffectDef
     public ElementType? OnlyVsElement { get; set; }
     /// <summary>Đạn phóng theo đợt xuất phát từ chỗ người thi triển đứng lúc thi triển, không theo vị trí hiện tại
     /// (z2F: D_X/D_K chốt trong z2F rồi mọi đợt z2l dùng lại).</summary>
+    /// <summary>Đạo hội tụ: mỗi đợt lấy góc ngẫu nhiên 0..360° trên vòng (map gốc ziT GetRandomReal(0,360)).</summary>
+    public bool RingRandomAngle { get; set; }
+    /// <summary>Mỗi đạn xuất phát ở điểm ngẫu nhiên trong hình vuông cạnh 2×giá trị quanh caster, hướng ngẫu nhiên 0..360° (map gốc zLN ±800wc3).</summary>
+    public double RandomOriginSquareHalf { get; set; }
     public bool LaunchFromCastOrigin { get; set; }
 }

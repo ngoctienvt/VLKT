@@ -1,0 +1,55 @@
+{
+  "functionName": "zLo",
+  "template": "area",
+  "jass": "zLo: một chưởng Phật từ boss theo cS, +80wc3, 20wc3/flaj, 40 nhịp (800wc3), r200 mỗi mục tiêu một lần: Thọ thương 100%/2s, FE ngoại, đẩy lùi 200wc3/0.5s theo hướng chưởng",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "missileStartOffset": 1.25,
+    "length": 13.75,
+    "travelSpeed": 10.0,
+    "lineWidth": 6.25,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zLo",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ],
+    "knockbackDistance": 3.125,
+    "knockbackSeconds": 0.5,
+    "knockbackDirection": "cast",
+    "delay": 0.03125
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_buddhahand.mdl",
+      "from": "caster",
+      "distance": 12.5,
+      "speed": 10.0,
+      "heightOffset": 1.5625,
+      "scale": 2.7,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    },
+    {
+      "kind": "hit",
+      "model": "TLTT_targeteffect1.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "missile": "jass:zLo +80 theo cS, DLE=R2I(800/20)=40, sjr6 r200 nhóm DL1",
+    "hit": "jass:sjr6 zzh 100/2, VrK fW FE, zzy(200,.5,DLl)",
+    "vfx": "jass:zLo DLO=EFF_buddhahand.mdl 2.7; DLX=TLTT_targeteffect1.mdl"
+  }
+}

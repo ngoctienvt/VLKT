@@ -26,12 +26,17 @@
   },
   "vfx": [
     {
-      "kind": "launch",
+      "kind": "sweep",
       "model": "EFF_daotram.mdl",
       "from": "caster",
       "distance": 18.75,
       "speed": 25.0,
-      "scale": 1
+      "scale": 1,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
     }
   ],
   "sources": {

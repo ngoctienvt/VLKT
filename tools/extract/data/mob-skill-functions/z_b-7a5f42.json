@@ -1,0 +1,51 @@
+{
+  "functionName": "z_B",
+  "template": "branch",
+  "jass": "z_B → ax1w: 12 kim cách 0.15s từ chỗ boss đứng lúc thi triển, góc cS ± ngẫu nhiên 8°; znk bắt đầu +50wc3, 25wc3/flaj, 40 nhịp, r100 mỗi mục tiêu một lần: FE ngoại, đẩy lùi 150wc3/0.3s theo hướng kim",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 12,
+    "delay": 0.15,
+    "waveInterval": 0.15,
+    "branchAnglesDeg": [
+      0
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "launchFromCastOrigin": true,
+    "launchFacingJitterDeg": 8,
+    "missileStartOffset": 0.78125,
+    "length": 16.40625,
+    "travelSpeed": 12.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "knockbackDistance": 2.34375,
+    "knockbackSeconds": 0.3,
+    "knockbackDirection": "cast"
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "DMB_baovu4.mdl",
+      "from": "caster",
+      "distance": 16.40625,
+      "speed": 12.5,
+      "heightOffset": 1.25,
+      "scale": 0.32
+    },
+    {
+      "kind": "hit",
+      "model": "DMB_truytamtien2.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:z_B V5a .15 → ax1w, DiL=12, Di2/Dii = vị trí boss lúc thi triển",
+    "geometry": "jass:znk +50 theo cS, DiB=R2I(1000/25)=40, xvfu r100 nhóm Diq",
+    "damage": "jass:xvfu VrK fW FE (boss không có uO/WG nên không VrA/znt)",
+    "knockback": "jass:xvfu zzy(150,.3,DiX) khi không phải TAUREN",
+    "vfx": "jass:znk DiC=DMB_baovu4.mdl .32; Dix=DMB_truytamtien2.mdl chest"
+  }
+}

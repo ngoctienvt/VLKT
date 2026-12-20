@@ -105,6 +105,27 @@ public sealed partial class CombatWorld
             }
             return;
         }
+        if (eff.RandomOriginSquareHalf > 0)
+        {
+            // zLN: mỗi đạn xuất phát ở điểm ngẫu nhiên trong hình vuông quanh caster, bay theo góc ngẫu nhiên 0..360°.
+            double h = eff.RandomOriginSquareHalf;
+            for (int wave = 0; wave < Math.Max(1, eff.Waves); wave++)
+            {
+                double ox = res.OriginX + (2 * Rng.NextDouble() - 1) * h, oz = res.OriginZ + (2 * Rng.NextDouble() - 1) * h;
+                double deg = Rng.NextDouble() * 360, a = deg * Math.PI / 180.0;
+                ((res.Geometry ??= new()).Angles ??= new()).Add(deg);
+                (res.Geometry.MissileOrigins ??= new()).Add(new(ox, oz));
+                AddStrike(new PendingStrike
+                {
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = wave, Level = lv,
+                    DueAt = Time + eff.Delay + wave * eff.WaveInterval, Caster = caster, Skill = skill, Target = target,
+                    OriginX = ox, OriginZ = oz, DirX = Math.Cos(a), DirZ = -Math.Sin(a),
+                    CenterX = ox, CenterZ = oz, DashStartX = ox, DashStartZ = oz,
+                    DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
+                }, res, immediate);
+            }
+            return;
+        }
         double travel = eff.BranchWaves ? 0 : ProbeTravel(caster, eff, res.OriginX, res.OriginZ, res.DirX, res.DirZ);
         double ix = res.OriginX + res.DirX * travel, iz = res.OriginZ + res.DirZ * travel;
         double due = Time + eff.Delay + (eff.ProbeSpeed > 0 ? travel / eff.ProbeSpeed : 0);
@@ -224,9 +245,10 @@ public sealed partial class CombatWorld
         int waves = Math.Max(1, eff.Waves);
         for (int w = 0; w < waves; w++)
         {
-            double a = (eff.RingStartDeg + eff.RingStepDeg * w) * Math.PI / 180.0;
+            double a = (eff.RingRandomAngle ? Rng.NextDouble() * 360 : eff.RingStartDeg + eff.RingStepDeg * w) * Math.PI / 180.0;
             double ox = res.TargetX + Math.Cos(a) * eff.RingRadius, oz = res.TargetZ - Math.Sin(a) * eff.RingRadius;
             double dx = res.TargetX - ox, dz = res.TargetZ - oz, d = Math.Max(1e-6, double.Hypot(dx, dz));
+            if (eff.RingRandomAngle) ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(ox, oz));
             AddStrike(new PendingStrike
             {
                 CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, Level = lv,

@@ -1,0 +1,18 @@
+{
+  "functionName": "zoo",
+  "template": "sect",
+  "sectSkill": "minh_giao_tb_11",
+  "skipChannel": true,
+  "jass": "zoo = Ngũ Linh Tán Nguyên (MGTB ô 11) bản boss zoo(lA,FE,FE,hướng mặt,c7,cZ): nổ r250 tại điểm đích sau 3 flaj, rồi 5 đạn từ điểm đích theo hướng mặt +0/72/144/216/286, 12wc3/flaj 66 nhịp r160: FE nội; Hóa Thực Thành Hư 7% ×1.5 và choáng 2s",
+  "effects": [
+    {
+      "delay": 0.09375
+    },
+    {}
+  ],
+  "sources": {
+    "reuse": "jass:zoo là handler MGTB ô 11; dùng lại minh_giao_tb_11",
+    "timing": "jass:cwxkr sE=10, nổ khi sE==8 (nhịp 3), đạn khi sE<=0 (nhịp 10)",
+    "damage": "jass:124950 zoo(lA,FE,FE,GetUnitFacing(lA),c7,cZ); WG=0 nên ysdc=7"
+  }
+}

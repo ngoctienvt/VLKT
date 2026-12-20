@@ -6,6 +6,11 @@
       "fn": "zq8",
       "feCoef": 5,
       "feSource": "jass:tUknf n07P: FE = BaseDamage*OV(=1)*nI0o8*5 → zq8(lA,BL,WV,FE,z8c(lA))"
+    },
+    "line": {
+      "fn": "zHl",
+      "feCoef": 20,
+      "feSource": "jass:z0K n07P: FE = BaseDamage*OV*nI0o8*20 → zHl(lA,FE)"
     }
   }
 }

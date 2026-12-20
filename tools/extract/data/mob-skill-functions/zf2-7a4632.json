@@ -16,9 +16,13 @@
   },
   "vfx": [
     {
-      "kind": "launch",
+      "kind": "sweep",
       "model": "CLTS_monsoonbolt.mdl",
       "from": "target",
+      "distance": 14.0625,
+      "speed": 15.0,
+      "scale": 1,
+      "timeScale": 5,
       "angles": [
         30,
         60,
@@ -34,10 +38,7 @@
         360
       ],
       "anglesRelative": false,
-      "distance": 14.0625,
-      "speed": 15.0,
-      "scale": 1,
-      "timeScale": 5
+      "at": 0.03125
     }
   ],
   "sources": {

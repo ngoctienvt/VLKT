@@ -1,0 +1,57 @@
+{
+  "functionName": "zie",
+  "template": "area",
+  "jass": "zie: vùng tại chỗ boss đứng lúc thi triển, 10 nhịp mỗi 1s r1000: Làm chậm 100%/4s, Thọ thương 100%/2s, FE nội; dừng khi boss chết",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 15.625,
+    "damageKind": "Internal",
+    "waves": 10,
+    "delay": 1,
+    "waveInterval": 1,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zie",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 4,
+        "modifiers": [
+          {
+            "source": "slow_boss_zie",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zie",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "wounded_boss_zie",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_battrando.mdl",
+      "anchor": "caster",
+      "at": 0,
+      "scale": 8
+    }
+  ],
+  "sources": {
+    "timer": "jass:zie V5a 1 → cWhtl, Dfa=10, Dfr/Dfv = vị trí boss lúc thi triển",
+    "hit": "jass:cWhtl r1000 zzT 100/4, zzh 100/2, VrK WV FE",
+    "vfx": "jass:zie DfM=EFF_battrando.mdl scale 8"
+  }
+}

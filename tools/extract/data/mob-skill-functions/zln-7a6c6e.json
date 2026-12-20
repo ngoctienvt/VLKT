@@ -1,0 +1,58 @@
+{
+  "functionName": "zln",
+  "template": "area",
+  "jass": "zln: vòng từ chỗ boss theo cS, 20wc3/flaj, 35 nhịp (700/20), r100 mỗi mục tiêu một lần: FE ngoại; hết tầm zlO tại điểm cuối: 6 nhịp mỗi 1s r400: FE ngoại, Phong bế 100%/1.5s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "length": 10.9375,
+    "travelSpeed": 10.0,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "onEnd": [
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 6.25,
+        "damageKind": "Physical",
+        "feMult": 1,
+        "waves": 6,
+        "delay": 1,
+        "waveInterval": 1,
+        "hitBuffs": [
+          {
+            "id": "seal_boss_zln",
+            "name": "Phong bế",
+            "isDebuff": true,
+            "control": "Seal",
+            "controlRatePct": 100,
+            "duration": 1.5
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_thering.mdl",
+      "from": "caster",
+      "distance": 10.9375,
+      "speed": 10.0,
+      "heightOffset": 1.5625,
+      "scale": 1,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    }
+  ],
+  "sources": {
+    "missile": "jass:zln DmU=R2I(700/20)=35, zKl19 r100 nhóm DmY, VrK fW FE",
+    "zone": "jass:zlO DB6=6, eTjp mỗi 1s r400 VrK fW FE, zzj 100/1.5",
+    "vfx": "jass:zln Dm3=EFF_thering.mdl; zlO DB7=EFF_lightningring.mdl"
+  }
+}

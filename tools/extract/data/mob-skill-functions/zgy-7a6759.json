@@ -1,0 +1,49 @@
+{
+  "functionName": "zgY",
+  "template": "area",
+  "jass": "zgY: 12 lốc xoáy trên vòng 400wc3 quanh điểm đích ở góc 30k, cùng lúc bay vào tâm (hướng 30k+180) 15wc3/flaj, 60 nhịp (900wc3), r150 mỗi mục tiêu một lần: FE ngoại, Phong bế 100%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "ringRadius": 6.25,
+    "ringStartDeg": 30,
+    "ringStepDeg": 30,
+    "waves": 12,
+    "waveInterval": 0,
+    "delay": 0.03125,
+    "length": 14.0625,
+    "travelSpeed": 7.5,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zgY",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "converge",
+      "model": "EFF_gioloc2.mdl",
+      "radius": 6.25,
+      "startDeg": 30,
+      "stepDeg": 30,
+      "repeat": 12,
+      "every": 0,
+      "at": 0,
+      "speed": 7.5,
+      "distance": 14.0625
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zgY lk=1..12 zgk(c7+400cos(30lk), cZ+400sin(30lk), 30lk+180); wqft 15wc3/nhịp, ha=60, r150 nhóm hv",
+    "damage": "jass:wqft VrK fW FE, zzj 100/1",
+    "vfx": "jass:zgk hu=EFF_gioloc2.mdl"
+  }
+}

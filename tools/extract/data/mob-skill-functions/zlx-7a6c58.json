@@ -1,0 +1,40 @@
+{
+  "functionName": "zlX",
+  "template": "area",
+  "jass": "zlX → sxqa: 30 lần cách 0.2s, mỗi lần zl1 quét từ điểm 200wc3 sau lưng boss (chốt lúc thi triển) theo hướng mặt lúc thi triển, 100wc3/flaj, 12 nhịp (1200/100), r300 mỗi mục tiêu một lần: MP ×0.8, FE ngoại, Phong bế 100%/1.5s",
+  "effect": {
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 30,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "length": 20.3125,
+    "lineWidth": 9.375,
+    "targetManaLossPct": 0.2,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zlX",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "VDK_vothuongthaicuckiem.mdl",
+      "anchor": "caster",
+      "face": true,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlX V5a .2 → sxqa, Dpl=30; Dpc/DpE = boss −200 theo hướng mặt, DpF chốt lúc thi triển",
+    "sweep": "jass:zl1 Dpq=R2I(1200/100)=12, ewet 100wc3/flaj r300 nhóm DpA (quét 0.375s, mô phỏng thành đường thẳng tức thời)",
+    "hit": "jass:ewet MANA×.8, VrK fW FE, zzj 100/1.5",
+    "vfx": "jass:zlX Dpm=VDK_vothuongthaicuckiem.mdl"
+  }
+}

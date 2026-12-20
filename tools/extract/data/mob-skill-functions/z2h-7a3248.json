@@ -58,13 +58,18 @@
   ],
   "vfx": [
     {
-      "kind": "launch",
+      "kind": "sweep",
       "model": "AvengerMissile.mdl",
       "from": "caster",
       "distance": 13.75,
       "speed": 10.0,
       "heightOffset": 1.5625,
-      "scale": 1
+      "scale": 1,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.58
     },
     {
       "kind": "hit",

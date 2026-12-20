@@ -176,7 +176,7 @@ public sealed partial class CombatWorld
                 }
                 LaunchMissile(p, eff, face + fan[0]);
             }
-            else LaunchMissile(p, eff, face + (eff.LiveFacingVolley ? p.WaveAngleDeg : JitterDeg(eff)));
+            else LaunchMissile(p, eff, face + (eff.LiveFacingVolley ? p.WaveAngleDeg + (eff.LaunchFacingJitterDeg > 0 ? JitterDeg(eff) : 0) : JitterDeg(eff)));
             if (p.DueAt > Time + 1e-9) { _pending.Add(p); return null; }
         }
         if (!eff.LiveFacingVolley && (eff.VolleyRotationMaxDeg > 0 || eff.VolleyRotationsDeg.Count > 0 || eff.UsePreviousFacing))

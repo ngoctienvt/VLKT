@@ -1,0 +1,55 @@
+{
+  "functionName": "znf",
+  "template": "branch",
+  "jass": "znf → tIxb: 15 đạn cách 0.2s từ chỗ boss hiện tại theo hướng mặt; zm1 +50wc3, 30wc3/flaj, 30 nhịp (900/30), chạm r100 thì dừng; zmo nổ r350 (cả khi hết tầm): FE ngoại hệ Kim; Nghiệp Hỏa Phần Ma 7% ×2 mỗi đạn",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "element": "Kim",
+    "waves": 15,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "branchAnglesDeg": [
+      0
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 0.78125,
+    "length": 14.84375,
+    "travelSpeed": 15.0,
+    "lineWidth": 3.125,
+    "burstRadius": 5.46875,
+    "procPerWave": true,
+    "procs": [
+      {
+        "name": "Nghiệp Hỏa Phần Ma",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "damageMultiplier": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "TLTG_nhienmocdp3.mdl",
+      "from": "caster",
+      "distance": 14.84375,
+      "speed": 15.0,
+      "heightOffset": 1.5625,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "TLVT_effect1.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "timer": "jass:znf V5a .2 → tIxb, Dfz=15, zm1(GetUnitFacing)",
+    "missile": "jass:zm1 +50, Dfc=R2I(900/30)=30, sGu1 r100 chạm thì dừng rồi zmo",
+    "impact": "jass:zmo r350 VrK fW FE fa; boss không có W9/uO",
+    "proc": "jass:zm1 ysdc=WG(0)+7+KP(0), Dfm×2"
+  }
+}

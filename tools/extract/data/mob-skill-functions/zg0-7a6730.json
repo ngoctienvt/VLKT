@@ -33,9 +33,12 @@
   },
   "vfx": [
     {
-      "kind": "launch",
+      "kind": "sweep",
       "model": "EFF_rockmissile.mdl",
       "from": "caster",
+      "distance": 15.625,
+      "speed": 12.5,
+      "scale": 1,
       "angles": [
         0,
         -15,
@@ -45,9 +48,8 @@
         -45,
         45
       ],
-      "distance": 15.625,
-      "speed": 12.5,
-      "scale": 1
+      "anglesRelative": true,
+      "at": 0.03125
     },
     {
       "kind": "hit",

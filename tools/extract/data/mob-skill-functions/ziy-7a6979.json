@@ -1,0 +1,81 @@
+{
+  "functionName": "ziy",
+  "template": "branch",
+  "jass": "ziy → vEmqb: 30 đạn cách 0.15s từ chỗ boss hiện tại theo hướng mặt ± ngẫu nhiên 15°; ziU 25wc3/flaj, 50 nhịp, r150 mỗi mục tiêu một lần: FE nội, Làm chậm 100%/3s, Thọ thương 100%/3s, Phong bế 30%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "length": 19.53125,
+    "travelSpeed": 12.5,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_ziy",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_ziy",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_ziy",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "wounded_boss_ziy",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 3
+      },
+      {
+        "id": "seal_boss_ziy",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 30,
+        "duration": 1
+      }
+    ],
+    "waves": 30,
+    "delay": 0.15,
+    "waveInterval": 0.15,
+    "branchAnglesDeg": [
+      0
+    ],
+    "liveFacingVolley": true,
+    "launchFacingJitterDeg": 15
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "DruidoftheTalonMissile.mdl",
+      "from": "caster",
+      "distance": 19.53125,
+      "speed": 12.5,
+      "heightOffset": 0.78125,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "DruidoftheTalonMissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:ziy V5a .15 → vEmqb, DWh=30, ziU(GetUnitX/Y, GetUnitFacing ± 15)",
+    "missile": "jass:ziU ys=50, xO117 25wc3/nhịp r150",
+    "hit": "jass:xO117 VrK WV FE, zzT 100/3, zzh 100/3, zzj 30/1"
+  }
+}

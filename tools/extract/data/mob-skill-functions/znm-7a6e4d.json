@@ -64,13 +64,18 @@
   ],
   "vfx": [
     {
-      "kind": "launch",
+      "kind": "sweep",
       "model": "NMK_ngocnukiem.mdl",
       "from": "caster",
       "distance": 23.4375,
       "speed": 10.0,
       "heightOffset": 1.5625,
-      "scale": 1.5
+      "scale": 1.5,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.55
     }
   ],
   "sources": {

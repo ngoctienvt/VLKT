@@ -1,0 +1,231 @@
+{
+  "functionName": "zOK",
+  "template": "area",
+  "jass": "zOK = Toái Kim Tiễn (DGC ô 8) bản boss, gọi 3 lần cS−30/cS/cS+30 từ chỗ boss: tên 30wc3/flaj, 33 nhịp (1000/30); không phát động: chạm r100 thì dừng, zOX nổ r300 FE ngoại, đẩy lùi 300wc3/0.5s; Bách Bộ Xuyên Dương 7%: xuyên r150 mỗi mục tiêu một lần, FE×2, đẩy lùi 300wc3/0.5s",
+  "effects": [
+    {
+      "kind": "Projectile",
+      "damageKind": "Physical",
+      "shape": "Line",
+      "length": 15.46875,
+      "travelSpeed": 15.0,
+      "delay": 0.03125,
+      "branchAnglesDeg": [
+        -30
+      ],
+      "sharedProcKey": "boss_zOK",
+      "sampleMissileDisc": true,
+      "feMult": 0,
+      "lineWidth": 3.125,
+      "stopOnFirstHit": true,
+      "onHitOnDodge": true,
+      "procGate": "miss",
+      "procs": [
+        {
+          "name": "Bách Bộ Xuyên Dương",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "feMult": 1,
+          "radius": 4.6875,
+          "knockbackDistance": 4.6875,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast"
+        }
+      ]
+    },
+    {
+      "kind": "Projectile",
+      "damageKind": "Physical",
+      "shape": "Line",
+      "length": 15.46875,
+      "travelSpeed": 15.0,
+      "delay": 0.03125,
+      "branchAnglesDeg": [
+        -30
+      ],
+      "sharedProcKey": "boss_zOK",
+      "sampleMissileDisc": true,
+      "lineWidth": 4.6875,
+      "procGate": "hit",
+      "knockbackDistance": 4.6875,
+      "knockbackSeconds": 0.5,
+      "knockbackDirection": "cast",
+      "procs": [
+        {
+          "name": "Bách Bộ Xuyên Dương",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 2
+        }
+      ]
+    },
+    {
+      "kind": "Projectile",
+      "damageKind": "Physical",
+      "shape": "Line",
+      "length": 15.46875,
+      "travelSpeed": 15.0,
+      "delay": 0.03125,
+      "branchAnglesDeg": [
+        0
+      ],
+      "sharedProcKey": "boss_zOK",
+      "sampleMissileDisc": true,
+      "feMult": 0,
+      "lineWidth": 3.125,
+      "stopOnFirstHit": true,
+      "onHitOnDodge": true,
+      "procGate": "miss",
+      "procs": [
+        {
+          "name": "Bách Bộ Xuyên Dương",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "feMult": 1,
+          "radius": 4.6875,
+          "knockbackDistance": 4.6875,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast"
+        }
+      ]
+    },
+    {
+      "kind": "Projectile",
+      "damageKind": "Physical",
+      "shape": "Line",
+      "length": 15.46875,
+      "travelSpeed": 15.0,
+      "delay": 0.03125,
+      "branchAnglesDeg": [
+        0
+      ],
+      "sharedProcKey": "boss_zOK",
+      "sampleMissileDisc": true,
+      "lineWidth": 4.6875,
+      "procGate": "hit",
+      "knockbackDistance": 4.6875,
+      "knockbackSeconds": 0.5,
+      "knockbackDirection": "cast",
+      "procs": [
+        {
+          "name": "Bách Bộ Xuyên Dương",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 2
+        }
+      ]
+    },
+    {
+      "kind": "Projectile",
+      "damageKind": "Physical",
+      "shape": "Line",
+      "length": 15.46875,
+      "travelSpeed": 15.0,
+      "delay": 0.03125,
+      "branchAnglesDeg": [
+        30
+      ],
+      "sharedProcKey": "boss_zOK",
+      "sampleMissileDisc": true,
+      "feMult": 0,
+      "lineWidth": 3.125,
+      "stopOnFirstHit": true,
+      "onHitOnDodge": true,
+      "procGate": "miss",
+      "procs": [
+        {
+          "name": "Bách Bộ Xuyên Dương",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80
+        }
+      ],
+      "onHit": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "feMult": 1,
+          "radius": 4.6875,
+          "knockbackDistance": 4.6875,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast"
+        }
+      ]
+    },
+    {
+      "kind": "Projectile",
+      "damageKind": "Physical",
+      "shape": "Line",
+      "length": 15.46875,
+      "travelSpeed": 15.0,
+      "delay": 0.03125,
+      "branchAnglesDeg": [
+        30
+      ],
+      "sharedProcKey": "boss_zOK",
+      "sampleMissileDisc": true,
+      "lineWidth": 4.6875,
+      "procGate": "hit",
+      "knockbackDistance": 4.6875,
+      "knockbackSeconds": 0.5,
+      "knockbackDirection": "cast",
+      "procs": [
+        {
+          "name": "Bách Bộ Xuyên Dương",
+          "chanceBase": 7,
+          "chancePerLevel": 0,
+          "chanceCap": 80,
+          "damageMultiplier": 2
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "DGC_toaikimtien.mdl",
+      "from": "caster",
+      "distance": 15.46875,
+      "speed": 15.0,
+      "heightOffset": 1.5625,
+      "scale": 1,
+      "angles": [
+        -30,
+        0,
+        30
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    },
+    {
+      "kind": "hit",
+      "model": "SpiritOfVengeanceMissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "reuse": "jass:zOK là handler DGC ô 8 (duong_gia_ck_08); n06G gọi zOK(f9,fx,ilqu−30 / ilqu / ilqu+30)",
+    "missile": "jass:zOK Dzl=R2I(1000/30)=33, DzO=100 (150 khi phát động)",
+    "damage": "jass:wwrqv phát động: VrK fW 2FE + zzy(300,.5); không: zOX r300 VrK fW FE + zzy(300,.5)",
+    "proc": "jass:zOK ysdc=WG(0)+7+KP(0)"
+  }
+}

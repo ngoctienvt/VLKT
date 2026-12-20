@@ -1,0 +1,20 @@
+{
+  "functionName": "zcv",
+  "template": "sect",
+  "sectSkill": "thieu_lam_11",
+  "skipChannel": true,
+  "jass": "zcv = Đạt Ma Võ Kinh (TLTG ô 11) bản boss zcv(lA,FE,FE,cS): tâm +200wc3 theo cS, r240; thức 1 ngay, thức 2 sau 13 flaj; mỗi thức FE ngoại, Choáng 30%/2s; Đạt Ma Vô Lượng Kình 7%: ×2 và choáng 100%",
+  "effects": [
+    {
+      "centerForward": 3.125
+    },
+    {
+      "centerForward": 3.125
+    }
+  ],
+  "sources": {
+    "reuse": "jass:zcv là handler TLTG ô 11; dùng lại thieu_lam_11",
+    "damage": "jass:124269 call zcv(lA,FE,FE,cS); WG=0 nên ysdc=7",
+    "geometry": "jass:zcv U2/Ui = boss +200 theo cS, r240; fwup Ug=13 flaj"
+  }
+}
