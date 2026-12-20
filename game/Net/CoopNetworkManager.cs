@@ -1060,28 +1060,6 @@ public partial class CoopNetworkManager : Node
         IssueMoveOrder(s, x, z, forceRecompute: false);
     }
 
-    /// <summary>Đi theo hướng (WASD): đích là một điểm ngay trước mặt, chỉ tìm đường tại chỗ, không dẫn qua cổng dịch chuyển.</summary>
-    public void SendSteer(float x, float z)
-    {
-        if (IsHost) HandleSteer(1, x, z);
-        else RpcId(1, MethodName.RpcRequestSteer, x, z);
-    }
-
-    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
-    private void RpcRequestSteer(float x, float z) { if (IsHost) HandleSteer(Multiplayer.GetRemoteSenderId(), x, z); }
-
-    private void HandleSteer(long peerId, float x, float z)
-    {
-        if (!Sessions.TryGetValue(peerId, out var s)) return;
-        if (s.Death.IsDead) return;
-        // Chống gửi đích xa: lệnh lái chỉ được cách nhân vật vài mét.
-        if (double.Hypot(x - s.Entity.X, z - s.Entity.Z) > 8.0) return;
-        Combat?.InterruptChannel(s.Entity);
-        s.AutoAttackTargetMobId = "";
-        _portalPendingGoal.Remove(s.PeerId);
-        AssignMovePath(s, x, z, forceRecompute: false);
-    }
-
     public void SendAttackMob(string mobId)
     {
         if (IsHost) HandleAttackMob(1, mobId);

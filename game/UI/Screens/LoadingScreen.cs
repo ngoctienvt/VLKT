@@ -15,7 +15,7 @@ public partial class LoadingScreen : UiScreen
         "Nhấn Enter để chat. Gõ /help để xem các lệnh.",
         "Nhấn M để mở bản đồ và dịch chuyển giữa các khu vực.",
         "Nhấn U để mở Chuyển Sinh, Hoá Cảnh, Kinh Mạch và Kim Xà.",
-        "Đi bằng W A S D, ngắm bằng chuột, Space để né. Các phím Q 3 E R 4 F Z X C T dùng để tung chiêu thức.",
+        "Các phím Q W E R D F Z X C T dùng để tung chiêu thức.",
         "Giữ Shift khi nhấp vào vật phẩm để dùng hoặc trang bị nhanh.",
         "Chơi co-op: bạn bè vào phòng bằng IP Radmin hiện ở màn sảnh.",
     };
