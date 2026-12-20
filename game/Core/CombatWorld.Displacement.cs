@@ -134,8 +134,11 @@ public sealed partial class CombatWorld
                     Level = parent.Level, DueAt = Time + kid.Delay + w * kid.WaveInterval, Caster = parent.Caster, Skill = parent.Skill,
                     Effect = kid, OriginX = cx, OriginZ = cz, DirX = parent.DirX, DirZ = parent.DirZ, CenterX = cx, CenterZ = cz,
                     PoisonSourceStrike = parent.StrikeIndex,
-                    DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = kid.OwnDamageMult ? 1.0 : parent.DamageMult
+                    DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = kid.OwnDamageMult ? 1.0 : parent.DamageMult,
+                    TotalWaves = Math.Max(1, kid.Waves)
                 };
+                if (kid.WaveAdvance > 0)
+                    (c.CenterX, c.CenterZ) = SkillHitShapeResolver.WaveCenter(kid, w, cx, cz, parent.DirX, parent.DirZ);
                 if (kid.ReverseFlight)
                 {
                     c.Wave = parent.Wave;

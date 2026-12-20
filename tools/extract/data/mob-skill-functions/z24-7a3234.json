@@ -1,0 +1,161 @@
+{
+  "functionName": "z24",
+  "template": "area",
+  "jass": "z24 → z2I ×7 (cS, ±10, ±20, ±30) → zr6j: từ boss mỗi 0.3s tiến 150wc3, 10 bước (1500/150), r150: FE ngoại, Choáng 100%/3s",
+  "advanceModel": "EFF_spear.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z24",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 10,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z24",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 20,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z24",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 30,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z24",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -10,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z24",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -20,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z24",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -30,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z24",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "geometry": "jass:z24 z2I(cS+{0,10,20,30,-10,-20,-30}); R2I(bmjy 1500/eUiw 150)=10, V5a .3",
+    "damage": "jass:zr6j r150 VrK fW FE",
+    "control": "jass:zr6j zzQ 100/3",
+    "vfx": "jass:zr6j DBE=EFF_spear.mdl"
+  }
+}

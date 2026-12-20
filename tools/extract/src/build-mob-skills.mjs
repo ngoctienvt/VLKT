@@ -72,7 +72,7 @@ function effectPart(spec, part, i) {
 // zHh → kGuqn → zHy: a zero-damage area can start independent FE-scaled timers.
 function childEffects(part, spec) {
   const children = {};
-  for (const key of ['onHit', 'onEnd']) {
+  for (const key of ['onHit', 'onEnd', 'onWave']) {
     if (!part[key]) continue;
     children[key] = part[key].map(({ feMult, ...kid }) => ({
       ...kid,

@@ -1,0 +1,11 @@
+{
+  "unitId": "n083",
+  "name": "Cá Sấu Chúa",
+  "abilities": {
+    "line": {
+      "fn": "zLW",
+      "feCoef": 16,
+      "feSource": "jass:z0K n083: FE = BaseDamage*OV*nI0o8*16 → zLW(lA,FE,cS)"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "functionName": "z2Z",
+  "template": "area",
+  "jass": "z2Z → aj6h1: 5 nhịp cách 2.5s quanh boss r1200: FE nội, Làm chậm 100%/1.5s, trúng độc z2Y FE/5 ×2 mỗi 1s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 18.75,
+    "damageKind": "Internal",
+    "waves": 5,
+    "delay": 2.5,
+    "waveInterval": 2.5,
+    "followCaster": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_z2Z",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 1.5,
+        "modifiers": [
+          {
+            "source": "slow_boss_z2Z",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z2Z",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "ignoreDodge": true,
+        "cleansablePoison": true,
+        "delay": 1.0,
+        "waves": 2,
+        "waveInterval": 1.0,
+        "feMult": 0.2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "NDTH_khoidoc.mdl",
+      "anchor": "caster",
+      "repeat": 5,
+      "at": 2.5,
+      "every": 2.5
+    },
+    {
+      "kind": "hit",
+      "model": "NDCS_vanco1.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2Z V5a 2.5 → aj6h1, D0I=5",
+    "area": "jass:aj6h1 r1200 quanh vị trí boss hiện tại",
+    "damage": "jass:aj6h1 VrK WV FE; z2Y(FE/5, 2) → mb5x6 VrK WV ur mỗi 1s",
+    "control": "jass:aj6h1 zzT 100/1.5"
+  }
+}

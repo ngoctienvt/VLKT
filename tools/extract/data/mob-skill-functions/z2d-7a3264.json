@@ -1,0 +1,625 @@
+{
+  "functionName": "z2d",
+  "template": "area",
+  "jass": "z2d → hdddk: 2 lần cách 0.5s, mỗi lần 9 vệt z2E góc tuyệt đối 40k+20n (n=2 rồi 1); z2E → xRzi: từ boss mỗi 0.3s tiến 150wc3, 10 bước, r200: FE nội, Phong bế 100%/2s, z2c 3 nhịp FE nội mỗi 1s",
+  "advanceModel": "EFF_darklightning.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 80,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 120,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 160,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 200,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 240,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 280,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 320,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 360,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 0.8,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 400,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 60,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 100,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 140,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 180,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 220,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 260,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 300,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 340,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.3,
+      "waveInterval": 0.3,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "waveAngleDeg": 380,
+      "waveAngleAbsolute": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2d",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2d V5a .5 → hdddk, DPW=2",
+    "geometry": "jass:hdddk z2E(40*lk+20*DPW) lk=1..9; z2E gốc = vị trí boss lúc gọi (port: lúc thi triển), R2I(elug 1500/gUkhq 150)=10, V5a .3",
+    "damage": "jass:xRzi r200 VrK WV FE, zzj 100/2, z2c → ja8h 3× VrK WV FE mỗi 1s"
+  }
+}

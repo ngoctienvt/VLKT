@@ -1,0 +1,88 @@
+{
+  "functionName": "zHv",
+  "template": "area",
+  "jass": "zHv: mọi địch trong r1000 quanh boss: Tê liệt 100%/2.5s, Làm chậm 100%/4s, trúng độc zHr FE ×8 mỗi 1s; boss +500 nội phòng (E2) trong 8s",
+  "effects": [
+    {
+      "shape": "SelfCircle",
+      "radius": 15.625,
+      "damageKind": "Internal",
+      "feMult": 0,
+      "hitBuffs": [
+        {
+          "id": "root_boss_zHv",
+          "name": "Tê liệt",
+          "isDebuff": true,
+          "control": "Root",
+          "controlRatePct": 100,
+          "duration": 2.5
+        },
+        {
+          "id": "slow_boss_zHv",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "slow_boss_zHv",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zHv",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Poison",
+          "ignoreDodge": true,
+          "cleansablePoison": true,
+          "delay": 1.0,
+          "waves": 8,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "kind": "ApplyBuff",
+      "shape": "SelfCircle",
+      "targetTeam": "Self",
+      "feMult": 0,
+      "buff": {
+        "id": "boss_zHv_hldc",
+        "name": "Hộ Linh",
+        "duration": 8,
+        "modifiers": [
+          {
+            "source": "boss_zHv_hldc",
+            "stat": "NoiPhong",
+            "value": 500
+          }
+        ]
+      }
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "EFF_frosteffect2.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "area": "jass:zHv GroupEnumUnitsInRange r1000 quanh boss",
+    "control": "jass:zHv zz5 100/2.5, zzT 100/4",
+    "damage": "jass:zHv zHr(FE, 8) → grr4o VrK WV ur mỗi 1s (không VrK trực tiếp)",
+    "buff": "jass:zHv VeU HLDC_Abi, z8A(+500) = E2 nội phòng; pEb8p R2I(8/flaj) nhịp rồi z8A(-500)"
+  }
+}

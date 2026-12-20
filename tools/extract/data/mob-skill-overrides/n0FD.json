@@ -11,6 +11,11 @@
       "fn": "zo9",
       "feCoef": 5,
       "feSource": "jass:tUknf n0FD: fw*OV*nI0o8*5 → zo9(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "z22",
+      "feCoef": 36,
+      "feSource": "jass:z0C n0FD: FE = BaseDamage*OV*nI0o8*36 → z22(lA,FE,c7,cZ)"
     }
   }
 }

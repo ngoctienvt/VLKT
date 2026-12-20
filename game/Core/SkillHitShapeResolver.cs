@@ -14,6 +14,7 @@ public static class SkillHitShapeResolver
             double radius = effect.MissileStartOffset + wave * effect.WaveAdvance;
             return (x + radius * Math.Cos(angle), z - radius * Math.Sin(angle));
         }
+        if (effect.WaveAngleAbsolute) (dx, dz) = (1, 0);
         double a = effect.WaveAngleDeg * Math.PI / 180;
         double distance = effect.MissileStartOffset + (wave + 1) * effect.WaveAdvance;
         return (x + distance * (dx * Math.Cos(a) + dz * Math.Sin(a)),

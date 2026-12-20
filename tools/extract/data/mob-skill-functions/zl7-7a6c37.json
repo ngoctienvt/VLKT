@@ -1,0 +1,70 @@
+{
+  "functionName": "zl7",
+  "template": "branch",
+  "jass": "zl7 → iVwq: 3 đợt cách 1s (dừng nếu boss chết), mỗi đợt 9 đạn facing 0,±10..±40 từ boss; zlS → yL30i: +50wc3, 15wc3/flaj, 50 nhịp (750/15), r100, mỗi mục tiêu một lần: FE nội, Làm chậm 100%/2.5s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 3,
+    "waveInterval": 1,
+    "delay": 1,
+    "branchAnglesDeg": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      -10,
+      -20,
+      -30,
+      -40
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 0.78125,
+    "length": 12.5,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zl7",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2.5,
+        "modifiers": [
+          {
+            "source": "slow_boss_zl7",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zl7",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_icedragonhead.mdl",
+      "from": "caster",
+      "distance": 12.5,
+      "speed": 7.5,
+      "heightOffset": 1.5625,
+      "scale": 0.6
+    }
+  ],
+  "sources": {
+    "timer": "jass:zl7 V5a 1 → iVwq, DK0=3",
+    "geometry": "jass:iVwq zlS(facing+0,10,20,30,40,-10,-20,-30,-40); zlS +50wc3, R2I(dycx 750/kFgas 15)=50, r100 DKt",
+    "damage": "jass:yL30i VrK WV FE",
+    "control": "jass:yL30i zzT 100/2.5",
+    "vfx": "jass:zlS DKI=EFF_icedragonhead.mdl scale .6 Z+100"
+  }
+}

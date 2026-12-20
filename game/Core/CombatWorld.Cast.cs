@@ -309,6 +309,11 @@ public sealed partial class CombatWorld
                 cx -= res.DirZ * lateral;
                 cz += res.DirX * lateral;
             }
+            if (eff.ScatterRect.Count == 4)
+            {
+                cx = eff.ScatterRect[0] + Rng.NextDouble() * (eff.ScatterRect[2] - eff.ScatterRect[0]);
+                cz = eff.ScatterRect[1] + Rng.NextDouble() * (eff.ScatterRect[3] - eff.ScatterRect[1]);
+            }
             if (!eff.FollowCaster && eff.ScatterRadius > 0)
             {
                 double a = Rng.NextDouble() * Math.PI * 2, r = Math.Sqrt(Rng.NextDouble()) * eff.ScatterRadius;
@@ -340,7 +345,7 @@ public sealed partial class CombatWorld
                 cx += res.DirX * eff.RandomOriginBaseAlong + dx * along;
                 cz += res.DirZ * eff.RandomOriginBaseAlong + dz * along;
             }
-            if (!eff.FollowCaster && (eff.AbsoluteWaveStepDeg != 0 && eff.WaveAdvance > 0 ||
+            if (!eff.FollowCaster && (eff.AbsoluteWaveStepDeg != 0 && eff.WaveAdvance > 0 || eff.ScatterRect.Count == 4 ||
                 eff.ScatterSquareHalf > 0 || eff.ScatterRadius > 0 ||
                 eff.RandomOriginAlongStep > 0 && eff.RandomOriginAnglesDeg.Count > 0))
                 ((res.Geometry ??= new()).Scatter ??= new(waves)).Add(new(cx, cz));

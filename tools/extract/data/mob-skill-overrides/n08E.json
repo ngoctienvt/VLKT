@@ -16,6 +16,11 @@
       "fn": "zOj",
       "feCoef": 16,
       "feSource": "jass:z0C n08E: fw*OV*nI0o8*16 → zOj(lA,FE,FE/2,c7,cZ,cY,GetUnitFacing(lA))"
+    },
+    "instant": {
+      "fn": "z2Z",
+      "feCoef": 16,
+      "feSource": "jass:z0X n08E: FE = BaseDamage*OV*nI0o8*16 → z2Z(lA,FE)"
     }
   }
 }

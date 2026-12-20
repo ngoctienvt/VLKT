@@ -45,6 +45,55 @@ public sealed partial class CombatWorld
         }
     }
 
+    /// <summary>OnWave tại tâm mỗi đợt; StopAdvanceOnContact: gặp địch thì bỏ các bước sau và chạy OnEnd tại đây.</summary>
+    private void ApplyWaveChildren(PendingStrike p, SkillEffectDef eff, List<CombatEntity> victims)
+    {
+        if (eff.OnWave.Count > 0) ScheduleChildren(p, eff.OnWave, p.CenterX, p.CenterZ, null);
+        if (!eff.StopAdvanceOnContact) return;
+        bool contact = victims.Any(v => v.IsAlive), last = p.Wave >= p.TotalWaves - 1;
+        if (contact && !last)
+            _pending.RemoveAll(q => q.CastId == p.CastId && q.EffectIndex == p.EffectIndex &&
+                ReferenceEquals(q.Effect, p.Effect) && q.Wave > p.Wave);
+        if ((contact || last) && eff.OnEnd.Count > 0) ScheduleChildren(p, eff.OnEnd, p.CenterX, p.CenterZ, null);
+    }
+
+    /// <summary>Một bước của đạn đuổi (HomingSpeed): khởi tạo ở bước đầu, bay, quét chạm rồi hẹn bước sau.</summary>
+    private void StepHoming(PendingStrike p, SkillEffectDef eff)
+    {
+        if (!p.RepeatLocked)
+        {
+            if (!p.Caster.IsAlive) return;
+            p.Target ??= AllEntities().Where(v => v.IsAlive && v.IsPlayer &&
+                    SkillHitShapeResolver.TeamMatches(p.Caster, v, TargetTeam.Enemy))
+                .OrderBy(v => double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ)).FirstOrDefault();
+            double a = (p.Caster.FacingDeg + eff.HomingStartAngleDeg) * Math.PI / 180;
+            p.CenterX = p.Caster.X + Math.Cos(a) * eff.MissileStartOffset;
+            p.CenterZ = p.Caster.Z - Math.Sin(a) * eff.MissileStartOffset;
+            p.RepeatLocked = p.ScatterLocked = true;
+        }
+        if (p.Target is { IsAlive: true } t)
+        {
+            double dx = t.X - p.CenterX, dz = t.Z - p.CenterZ, d = double.Hypot(dx, dz);
+            if (d > 1e-9)
+            {
+                double step = eff.HomingSpeed * MissileStep;
+                p.CenterX += dx / d * step;
+                p.CenterZ += dz / d * step;
+                (p.DirX, p.DirZ) = (dx / d, dz / d);
+            }
+        }
+        bool contact = AllEntities().Any(v => v.IsAlive && SkillHitShapeResolver.TeamMatches(p.Caster, v, eff.TargetTeam) &&
+            double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) <= eff.HomingContactRadius);
+        if (contact)
+        {
+            ScheduleChildren(p, eff.OnEnd, p.CenterX, p.CenterZ, null);
+            return;
+        }
+        if (++p.RepeatIndex >= eff.HomingSteps) return;
+        p.DueAt += MissileStep;
+        _pending.Add(p);
+    }
+
     private void TickRelocations()
     {
         for (int i = _relocations.Count - 1; i >= 0; i--)

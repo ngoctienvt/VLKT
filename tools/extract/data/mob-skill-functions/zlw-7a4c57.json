@@ -1,0 +1,45 @@
+{
+  "functionName": "zLW",
+  "template": "area",
+  "jass": "zLW → rL6el: từ boss mỗi 0.2s tiến 150wc3 theo cS, 8 bước (1200/150), r300, mỗi mục tiêu một lần: FE ngoại, Choáng 100%/2s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.2,
+    "sampleMissileDisc": true,
+    "missileInterval": 0.2,
+    "travelSpeed": 11.71875,
+    "length": 18.75,
+    "lineWidth": 9.375,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zLW",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "ThunderClapCaster.mdl",
+      "anchor": "caster",
+      "face": true,
+      "at": 0.2,
+      "repeat": 8,
+      "every": 0.2,
+      "forwardOffset": 2.34375,
+      "stepForward": 2.34375
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLW V5a .2 → rL6el, DSp=R2I(il92g 1200/qffr 150)=8",
+    "area": "jass:rL6el r300, nhóm DSu mỗi mục tiêu một lần",
+    "damage": "jass:rL6el VrK fW FE",
+    "control": "jass:rL6el zzQ 100/2"
+  }
+}

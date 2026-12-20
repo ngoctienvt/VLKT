@@ -1,0 +1,69 @@
+{
+  "functionName": "zi3",
+  "template": "area",
+  "jass": "zi3 → kJfl9: 15 lần cách 0.5s, điểm ngẫu nhiên trong vùng gA (-1408..320, 19072..20768 wc3); ziZ → pwaq: 10 nhịp mỗi 1s r160: Tê liệt 100%/1s, Làm chậm 100%/2s, sinh lực ×0.85, FE nội hệ Hỏa",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.5,
+    "damageKind": "Internal",
+    "element": "Hoa",
+    "waves": 15,
+    "delay": 1.5,
+    "waveInterval": 0.5,
+    "scatterRect": [
+      -22.0,
+      -324.5,
+      5.0,
+      -298.0
+    ],
+    "repeatTicks": 9,
+    "repeatInterval": 1,
+    "targetHpLossPct": 0.15,
+    "applyHpLossBeforeRoll": true,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zi3",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 1
+      },
+      {
+        "id": "slow_boss_zi3",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_zi3",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zi3",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_luachay2.mdl",
+      "effectIndex": 0,
+      "hold": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zi3 V5a .5 → kJfl9, Dr5=15",
+    "geometry": "jass:kJfl9 GetRandomReal(GetRectMinX(gA),GetRectMaxX(gA)); gA=Rect(-1408,19072,320,20768); game X=x/64, Z=-y/64",
+    "zone": "jass:ziZ V5a 1 → pwaq, DvS=10, r160",
+    "damage": "jass:pwaq SetUnitState LIFE ×.85 rồi VrK WV FE f4 (Hỏa)",
+    "control": "jass:pwaq zz5 100/1, zzT 100/2"
+  }
+}

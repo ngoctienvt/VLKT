@@ -1,0 +1,42 @@
+{
+  "functionName": "zl2",
+  "template": "area",
+  "jass": "zl2 → kdve: 15 lần cách 0.3s (bỏ nếu boss chết), điểm ngẫu nhiên ±200wc3 quanh điểm đích; zlH nổ ngay r200: FE ngoại, Choáng 100%/0.5s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Physical",
+    "waves": 15,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "scatterSquareHalf": 3.125,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zl2",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 0.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "NMD_tuyykhuc2.mdl",
+      "effectIndex": 0
+    },
+    {
+      "kind": "hit",
+      "model": "NMD_tuyykhuc2.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zl2 V5a .3 → kdve, yl=15",
+    "geometry": "jass:kdve GetRandomReal(yi±200, yg±200)",
+    "damage": "jass:zlH r200 VrK fW FE",
+    "control": "jass:zlH zzQ 100/.5"
+  }
+}

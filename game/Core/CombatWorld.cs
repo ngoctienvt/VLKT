@@ -150,7 +150,8 @@ public sealed partial class CombatWorld
             PendingStrike? next = null;
             foreach (var p in _pending)
                 if (p.DueAt <= Time + schedulingTolerance && (next == null || p.DueAt < next.DueAt) &&
-                    (p.Flight != null || p.TravelFrom > 0 && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).BurstOnContactOnly ||
+                    (p.Flight != null || p.RepeatLocked && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).HomingSpeed > 0 ||
+                        p.TravelFrom > 0 && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).BurstOnContactOnly ||
                         p.ScatterLocked && p.TravelFrom > 0 &&
                         ((p.Effect ?? p.Skill.Effects[p.EffectIndex]).LaunchFacingJitterDeg > 0 ||
                          (p.Effect ?? p.Skill.Effects[p.EffectIndex]).LiveFacingVolley) || p.TravelHits != null &&

@@ -153,6 +153,7 @@ public sealed partial class CombatWorld
     private StrikeRecord? ExecuteStrikeCore(PendingStrike p)
     {
         var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
+        if (eff.HomingSpeed > 0) { StepHoming(p, eff); return null; }
         if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked) return null;
         if (eff.AllyPulses.Count > 0 && p.Caster.IsAlive) ApplyAllyPulses(p, eff);
 
@@ -293,6 +294,7 @@ public sealed partial class CombatWorld
         if (eff.FirstPlayerOnly) victims = victims.Where(v => v.IsPlayer).Take(1).ToList();
         if (eff.MaxTargets > 0 && victims.Count > eff.MaxTargets)
             victims = victims.OrderBy(_ => Rng.Next()).Take(eff.MaxTargets).ToList();
+        ApplyWaveChildren(p, eff, victims);
 
         double scale = eff.ScaleAt(p.Level);
         double flat = eff.FlatBase + eff.FlatPerLevel * (p.Level - 1);

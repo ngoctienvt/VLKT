@@ -17,4 +17,21 @@ public sealed partial class SkillEffectDef
     /// <summary>Số lần đánh thêm tại đúng tâm đã chốt của mỗi đợt (vùng tồn tại nhiều nhịp, vd. zHU zH3: 6 nhịp mỗi 1s → 5).</summary>
     public int RepeatTicks { get; set; }
     public double RepeatInterval { get; set; }
+    /// <summary>WaveAngleDeg tính theo trục X thế giới thay vì hướng thi triển (map gốc z2E(cS = 40k + 20n) góc tuyệt đối).</summary>
+    public bool WaveAngleAbsolute { get; set; }
+    /// <summary>[minX, minZ, maxX, maxZ] (mét): mỗi đợt chọn tâm ngẫu nhiên trong hình chữ nhật cố định của bản đồ
+    /// (map gốc GetRandomReal(GetRectMinX(gA), GetRectMaxX(gA)), vd. zi3).</summary>
+    public List<double> ScatterRect { get; set; } = new();
+    /// <summary>Hiệu ứng con đặt tại tâm của mọi đợt, kể cả không trúng ai (map gốc mỗi bước tạo một vùng zlp).</summary>
+    public List<SkillEffectDef> OnWave { get; set; } = new();
+    /// <summary>Bước tiến (WaveAdvance) gặp kẻ địch trong Radius thì dừng: bỏ các đợt sau, chạy OnEnd tại tâm này
+    /// (không gặp thì OnEnd tại tâm đợt cuối) (zlu gSyv: GroupClear + Dli = 0 rồi zlW).</summary>
+    public bool StopAdvanceOnContact { get; set; }
+    /// <summary>&gt; 0: đạn đuổi (m/s): xuất phát cách người thi triển MissileStartOffset theo hướng mặt + HomingStartAngleDeg,
+    /// mỗi MissileStep bay về phía mục tiêu (đứng yên khi mục tiêu chết), chạm địch trong HomingContactRadius thì chạy OnEnd
+    /// tại đó; quá HomingSteps bước thì tan (ziS → ziD/bP2i).</summary>
+    public double HomingSpeed { get; set; }
+    public int HomingSteps { get; set; }
+    public double HomingContactRadius { get; set; }
+    public double HomingStartAngleDeg { get; set; }
 }

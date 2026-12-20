@@ -1,0 +1,48 @@
+{
+  "functionName": "zF2",
+  "template": "area",
+  "jass": "zF2 → zFH ×12 (30..360°) từ điểm đích; mNw8: 30wc3/flaj, 30 nhịp (900/30), r180, mỗi mục tiêu một lần, FE nội Quang",
+  "effect": {
+    "shape": "Line",
+    "damageKind": "Internal",
+    "quang": true,
+    "spreadEven": true,
+    "waves": 12,
+    "delay": 0.03125,
+    "length": 14.0625,
+    "travelSpeed": 15.0,
+    "lineWidth": 5.625,
+    "sampleMissileDisc": true
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "CLTS_monsoonbolt.mdl",
+      "from": "target",
+      "angles": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330,
+        360
+      ],
+      "anglesRelative": false,
+      "distance": 14.0625,
+      "speed": 15.0,
+      "scale": 1,
+      "timeScale": 5
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zF2 zFH(c7,cZ,lk*30) lk=1..12; R2I(pD9r 900/ksr0 30)=30, r180 sY",
+    "damage": "jass:mNw8 VrK WV FE T7 (Quang)",
+    "vfx": "jass:zFH sU=CLTS_monsoonbolt.mdl timescale 5"
+  }
+}
