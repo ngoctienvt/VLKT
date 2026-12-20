@@ -25,6 +25,7 @@ public sealed record ChannelRecord(int CastId, string CasterId, string SkillId, 
 public sealed partial class CombatWorld
 {
     private readonly List<ActiveChannel> _channels = new();
+    private bool _firingInterrupt;
 
     public event Action<ChannelRecord>? OnChannel;
 
@@ -45,7 +46,7 @@ public sealed partial class CombatWorld
         e.ActionSeq++;
         EndChannelBuffs(ch);
         RaiseChannel(ch, "interrupt");
-        if (ch.Skill.Cast!.CancelStrikesOnInterrupt) CancelCastOnInterrupt(ch);
+        CancelCastOnInterrupt(ch);
         return true;
     }
 
@@ -53,14 +54,18 @@ public sealed partial class CombatWorld
     private void CancelCastOnInterrupt(ActiveChannel ch)
     {
         int castId = ch.Result.CastId;
-        _pending.RemoveAll(p => p.CastId == castId);
+        if (ch.Skill.Cast!.CancelStrikesOnInterrupt) _pending.RemoveAll(p => p.CastId == castId);
+        // Chiêu có cổng: chỉ khi bị ngắt trước lúc bùng phát (qjkd: đổi lệnh trong lúc gồng).
+        if (ch.Skill.Cast.Gated && ch.Released) return;
         var immediate = new List<PendingStrike>();
         for (int i = 0; i < ch.Skill.Effects.Count; i++)
         {
             var eff = ch.Skill.Effects[i];
             if (!eff.FireOnInterrupt || !eff.Enabled) continue;
             var now = eff.CloneWithDelay(0);
-            BuildEffect(ch.Caster, ch.Skill, now, i, ch.Level, ch.Target, ch.Result, immediate);
+            _firingInterrupt = true;
+            try { BuildEffect(ch.Caster, ch.Skill, now, i, ch.Level, ch.Target, ch.Result, immediate); }
+            finally { _firingInterrupt = false; }
         }
         foreach (var p in immediate) ExecuteStrike(p);
     }

@@ -25,7 +25,7 @@ public sealed partial class CombatWorld
         }
         int lv = caster.SkillLevels.GetValueOrDefault(skill.Id, 0);
         if (lv <= 0) { error = "Chưa học kỹ năng này."; return false; }
-        skill = MatTichSkillMods.Apply(skill, caster.MatTich, () => Rng.NextDouble() * 100);
+        skill = MatTichSkillMods.Apply(skill, caster, () => Rng.NextDouble() * 100);
         if (skill.Cast?.RequiresMount == true && !caster.GetEffectiveStats().IsMounted)
         { error = "Kỹ năng chỉ có thể thi triển khi cưỡi ngựa!"; return false; }
         if (!caster.FreeCasting)
@@ -124,7 +124,7 @@ public sealed partial class CombatWorld
     private void BuildEffect(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv,
         CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
     {
-        if (!eff.Enabled) return;
+        if (!eff.Enabled || (eff.InterruptOnly && !_firingInterrupt)) return;
         if (eff.ResetCooldownSkillIds.Count > 0)
             foreach (var sid in eff.ResetCooldownSkillIds) caster.SkillCooldowns.Remove(sid);
         if (eff.ZoneGroup == "tran_ky" && eff.Element is { } zEl)
@@ -534,6 +534,9 @@ public sealed partial class CombatWorld
             if (eff.PullToCenter && eff.Buff.IsDebuff && !r.IsBoss)
                 Displace(r, res.TargetX - r.X, res.TargetZ - r.Z, 0.1);
             GiveBuff(caster, r, def, res);
+            if (eff.BuffStacksFromEnemiesRadius > 0 && r.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == def.Id) is { } inst)
+                inst.Stacks = AllEntities().Count(x => x.IsAlive && x.Team != caster.Team
+                    && double.Hypot(x.X - res.TargetX, x.Z - res.TargetZ) <= eff.BuffStacksFromEnemiesRadius);
         }
     }
 
@@ -657,9 +660,14 @@ public sealed partial class CombatWorld
 
     private void GiveBuff(CombatEntity source, CombatEntity victim, BuffDefinition def, SkillCastResult? res)
     {
-        if (def.VictimStatPctMods.Count > 0)
+        if (def.VictimStatPctMods.Count > 0 && def.VictimStatPctMods.TrueForAll(m => m.Pct == 0))
         {
-            if (def.VictimStatPctMods.TrueForAll(m => m.Pct == 0) || victim.Buffs.ActiveBuffs.Any(b => b.Def.Id == def.Id)) return;
+            // Chưa có giá trị (yếu quyết chưa khảm): buff chỉ dùng để giảm chỉ số thì bỏ, còn lại gắn như thường.
+            if (def.Modifiers.Count == 0 && def.Control == ControlStatus.None && def.TickDamage == 0) return;
+        }
+        else if (def.VictimStatPctMods.Count > 0)
+        {
+            if (victim.Buffs.ActiveBuffs.Any(b => b.Def.Id == def.Id)) return;
             var vs = victim.GetEffectiveStats();
             def = def.CloneDefinition();
             foreach (var m in def.VictimStatPctMods)

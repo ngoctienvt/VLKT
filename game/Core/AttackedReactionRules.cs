@@ -13,7 +13,7 @@ public static class AttackedReactionRules
     {
         if (!attacker.IsAlive || !victim.IsAlive || ReferenceEquals(attacker, victim)) return null;
         // EVENT_PLAYER_UNIT_ATTACKED của bên bị đánh (vd. Khí Hóa Du Long gg0z/usea).
-        ReactiveBuffRules.OnAttacked(victim);
+        ReactiveBuffRules.OnAttacked(victim, rng);
         // 1. Phản ứng tăng Nộ Khí của bên bị đánh (vd. Kim Lô Hộ Thể 30% +1 Nộ Khí, kể cả khi bị boss đánh).
         foreach (var b in victim.Buffs.ActiveBuffs)
         {

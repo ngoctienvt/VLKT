@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace VLKT.Core;
 
@@ -273,6 +274,12 @@ public sealed class ReactiveBuffDef
     public List<string> OnCastSkillIds { get; set; } = new();
     /// <summary>Chỉ bật khi sinh lực hiện tại ≤ HpPctAtMost% sinh lực tối đa (0 = không điều kiện).</summary>
     public double HpPctAtMost { get; set; }
+    /// <summary>&gt; 0: chỉ bật khi yếu quyết ô này đang khảm (W9), xác suất GetRandomReal(0,100) ≤ qd (TLTT kLq1).</summary>
+    public int YeuQuyetSlot { get; set; }
+    /// <summary>Chỉ bật khi đang mang buff này (vd. A020 hào quang Kim Cang Bất Hoại).</summary>
+    public string RequireBuffId { get; set; } = "";
+    /// <summary>Cộng floor(Pct × chỉ số hiện có của chính mình) vào buff (znC: z8A(R2I(.3 × E2)) 10s).</summary>
+    public List<VictimStatPctDef> OwnStatPctMods { get; set; } = new();
     /// <summary>Thời gian chờ sau khi bật: CooldownBase + CooldownPerLevel × cấp (giây), ghi vào SkillCooldowns của kỹ năng.</summary>
     public double CooldownBase { get; set; }
     public double CooldownPerLevel { get; set; }
@@ -423,6 +430,8 @@ public sealed partial class SkillEffectDef
 
     public int BaseWavesFor(CombatEntity caster, int level)
     {
+        if (WavesFromCasterBuff is { } wb && caster.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == wb.BuffId) is { } held)
+            return 1 + Math.Min(wb.Cap, wb.Base + held.Stacks / Math.Max(1, wb.StacksDiv));
         if (DurationWavesSeconds <= 0 || WaveInterval <= 0) return Waves + WavesPerLevel * level;
         int bonusLv = DurationBonusSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(DurationBonusSkillId, 0) : 0;
         return (int)Math.Floor((DurationWavesSeconds + DurationBonusPerLevel * bonusLv) / WaveInterval + 1e-9);

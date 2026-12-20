@@ -64,11 +64,12 @@ public class YeuQuyetThieuLamVoTongTests
         hero.MatTich = Equip((2, true));
         hero.SkillLevels["thieu_lam_vt_03"] = 1;
         hero.NoKhi = 5;
+        mob.BaseStats.NoiPhong = 205;
         double np = mob.GetEffectiveStats().NoiPhong;
         Assert.True(w.TryCast(hero, Db.Skills["thieu_lam_vt_03"], mob, mob.X, mob.Z, out _, out var err), err);
         CombatTestKit.Run(w, hero, all.Skip(1), 0.5);
         // qo = 10 + 5 × 2 = 20 → z8A(−R2I(.2 × E2)).
-        Assert.Equal(np - Math.Floor(0.2 * np), mob.GetEffectiveStats().NoiPhong, 6);
+        Assert.Equal(205 - 41, mob.GetEffectiveStats().NoiPhong, 6);
     }
 
     [Fact]

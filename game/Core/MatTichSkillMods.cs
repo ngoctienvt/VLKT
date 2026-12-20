@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Reflection;
 
 namespace VLKT.Core;
@@ -29,6 +30,8 @@ public sealed class MatTichModDef
     public double Mult { get; set; } = 1;
     /// <summary>Giá trị dùng cho phép tính lấy từ ô / bậc khác với cờ điều kiện (vd. điều kiện uO nhưng giá trị qd), rỗng = cùng ô.</summary>
     public string ValueFrom { get; set; } = "";
+    /// <summary>Chỉ áp dụng khi người thi triển đang mang buff này (vd. Cà Sa Phục Ma trong cửa sổ phối hợp của Bất Động Minh Vương).</summary>
+    public string RequireCasterBuff { get; set; } = "";
 }
 
 public static class MatTichSkillMods
@@ -37,7 +40,10 @@ public static class MatTichSkillMods
         typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic)!;
 
     /// <summary>Bản sao kỹ năng đã áp các yếu quyết đang khảm; trả lại chính nó nếu không có gì đổi.</summary>
-    public static SkillDefinition Apply(SkillDefinition skill, MatTichMods m, Func<double> roll100)
+    public static SkillDefinition Apply(SkillDefinition skill, CombatEntity caster, Func<double> roll100)
+        => Apply(skill, caster.MatTich, roll100, id => caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == id));
+
+    public static SkillDefinition Apply(SkillDefinition skill, MatTichMods m, Func<double> roll100, Func<string, bool>? hasBuff = null)
     {
         if (skill.MatTich.Count == 0 || !m.Any) return skill;
         SkillDefinition? copy = null;
@@ -45,6 +51,7 @@ public static class MatTichSkillMods
         {
             int slot = mod.Slot > 0 ? mod.Slot : skill.Slot;
             if (mod.CaoCap ? !m.UO(slot) : !m.W9(slot)) continue;
+            if (mod.RequireCasterBuff.Length > 0 && (hasBuff == null || !hasBuff(mod.RequireCasterBuff))) continue;
             double v = ValueOf(mod, slot, m);
             if (mod.Chance && roll100() > v * mod.ChanceScale) continue;
             copy ??= (SkillDefinition)Clone.Invoke(skill, null)!;
@@ -62,55 +69,65 @@ public static class MatTichSkillMods
         return parts[0] == "qo" ? m.Qo(s) : m.Qd(s);
     }
 
-    private static void ApplyPath(object root, MatTichModDef mod, double v)
+    private static void ApplyPath(object root, MatTichModDef mod, double v) => ApplyAt(root, mod.Path.Split('.'), 0, mod, v);
+
+    private static void ApplyAt(object cur, string[] tokens, int i, MatTichModDef mod, double v)
     {
-        object cur = root;
-        var tokens = mod.Path.Split('.');
-        for (int i = 0; i < tokens.Length; i++)
+        string tok = tokens[i];
+        string? index = null;
+        int br = tok.IndexOf('[');
+        if (br >= 0) { index = tok[(br + 1)..^1]; tok = tok[..br]; }
+        var prop = cur.GetType().GetProperty(tok, BindingFlags.Public | BindingFlags.Instance)
+            ?? throw new InvalidOperationException($"Yếu quyết: không có trường '{tok}' trong {cur.GetType().Name} ({mod.Path}).");
+        bool last = i == tokens.Length - 1;
+        if (index != null)
         {
-            string tok = tokens[i];
-            int idx = -1;
-            int br = tok.IndexOf('[');
-            if (br >= 0) { idx = int.Parse(tok[(br + 1)..^1], CultureInfo.InvariantCulture); tok = tok[..br]; }
-            var prop = cur.GetType().GetProperty(tok, BindingFlags.Public | BindingFlags.Instance)
-                ?? throw new InvalidOperationException($"Yếu quyết: không có trường '{tok}' trong {cur.GetType().Name} ({mod.Path}).");
-            bool last = i == tokens.Length - 1;
-            if (idx >= 0)
+            var list = (IList)prop.GetValue(cur)!;
+            var copyList = (IList)Activator.CreateInstance(list.GetType(), list)!;
+            prop.SetValue(cur, copyList);
+            var idxs = index == "*" ? Enumerable.Range(0, copyList.Count) : new[] { int.Parse(index, CultureInfo.InvariantCulture) };
+            foreach (int k in idxs)
             {
-                var list = (IList)prop.GetValue(cur)!;
-                var copyList = (IList)Activator.CreateInstance(list.GetType(), list)!;
-                prop.SetValue(cur, copyList);
-                var el = Clone.Invoke(copyList[idx]!, null)!;
-                copyList[idx] = el;
-                if (last) throw new InvalidOperationException($"Yếu quyết: đường dẫn kết thúc ở phần tử danh sách ({mod.Path}).");
-                cur = el;
-                continue;
+                var el = copyList[k]!;
+                if (last)
+                {
+                    copyList[k] = Convert.ChangeType(Compute(Convert.ToDouble(el, CultureInfo.InvariantCulture), mod, v), el.GetType(), CultureInfo.InvariantCulture);
+                    continue;
+                }
+                el = Clone.Invoke(el, null)!;
+                copyList[k] = el;
+                ApplyAt(el, tokens, i + 1, mod, v);
             }
-            if (!last)
-            {
-                var child = prop.GetValue(cur) ?? throw new InvalidOperationException($"Yếu quyết: '{tok}' rỗng ({mod.Path}).");
-                child = Clone.Invoke(child, null)!;
-                prop.SetValue(cur, child);
-                cur = child;
-                continue;
-            }
-            var t = prop.PropertyType;
-            if (t == typeof(bool)) { prop.SetValue(cur, mod.Op != "disable"); return; }
-            double x = Convert.ToDouble(prop.GetValue(cur), CultureInfo.InvariantCulture);
-            double nx = mod.Op switch
-            {
-                "add" => x + v * mod.Scale,
-                "mul" => x * (1 + v * mod.Scale),
-                "set" => mod.Base + v * mod.Scale,
-                "enable" => 1,
-                "const" => x + mod.Base,
-                _ => throw new InvalidOperationException($"Yếu quyết: phép '{mod.Op}' không hỗ trợ.")
-            };
-            if (mod.Floor > 0) nx = Math.Floor(nx / mod.Floor + 1e-9) * mod.Floor;
-            nx *= mod.Mult;
-            if (t == typeof(int)) prop.SetValue(cur, (int)Math.Round(nx));
-            else if (t == typeof(double)) prop.SetValue(cur, nx);
-            else throw new InvalidOperationException($"Yếu quyết: trường '{tok}' kiểu {t.Name} không hỗ trợ.");
+            return;
         }
+        if (!last)
+        {
+            var child = prop.GetValue(cur) ?? throw new InvalidOperationException($"Yếu quyết: '{tok}' rỗng ({mod.Path}).");
+            child = Clone.Invoke(child, null)!;
+            prop.SetValue(cur, child);
+            ApplyAt(child, tokens, i + 1, mod, v);
+            return;
+        }
+        var t = prop.PropertyType;
+        if (t == typeof(bool)) { prop.SetValue(cur, mod.Op != "disable"); return; }
+        double nx = Compute(Convert.ToDouble(prop.GetValue(cur), CultureInfo.InvariantCulture), mod, v);
+        if (t == typeof(int)) prop.SetValue(cur, (int)Math.Round(nx));
+        else if (t == typeof(double)) prop.SetValue(cur, nx);
+        else throw new InvalidOperationException($"Yếu quyết: trường '{tok}' kiểu {t.Name} không hỗ trợ.");
+    }
+
+    private static double Compute(double x, MatTichModDef mod, double v)
+    {
+        double nx = mod.Op switch
+        {
+            "add" => x + v * mod.Scale,
+            "mul" => x * (1 + v * mod.Scale),
+            "set" => mod.Base + v * mod.Scale,
+            "enable" => 1,
+            "const" => x + mod.Base,
+            _ => throw new InvalidOperationException($"Yếu quyết: phép '{mod.Op}' không hỗ trợ.")
+        };
+        if (mod.Floor > 0) nx = Math.Floor(nx / mod.Floor + 1e-9) * mod.Floor;
+        return nx * mod.Mult;
     }
 }

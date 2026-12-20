@@ -1,7 +1,26 @@
 namespace VLKT.Core;
 
+/// <summary>Số đợt theo buff của người thi triển: có buff thì đợt = 1 + min(Cap, Base + Stacks / StacksDiv).</summary>
+public sealed class WavesFromCasterBuffDef
+{
+    public string BuffId { get; set; } = "";
+    public int Base { get; set; }
+    public int StacksDiv { get; set; } = 1;
+    public int Cap { get; set; } = 10;
+}
+
 public sealed partial class SkillEffectDef
 {
+    /// <summary>Buff tự thân: số tầng = số kẻ địch trong bán kính này (m) quanh điểm thi triển (zFE đếm mục tiêu cho zFd).</summary>
+    public double BuffStacksFromEnemiesRadius { get; set; }
+    /// <summary>Số đợt đổi theo buff của người thi triển (Cà Sa Phục Ma trong cửa sổ DSd: Fj = 3 + DSm/4 + 2, trần 10).</summary>
+    public WavesFromCasterBuffDef? WavesFromCasterBuff { get; set; }
+    /// <summary>Mục tiêu mang ngũ hành này thì sát thương × BonusVsElementMult (vd. TLTT Minh Chú Quyết: mục tiêu Âm ×1.5).</summary>
+    public ElementType? BonusVsElement { get; set; }
+    /// <summary>Chỉ phát khi gồng bị ngắt (cùng FireOnInterrupt), không phát khi thi triển bình thường.</summary>
+    public bool InterruptOnly { get; set; }
+    public double BonusVsElementMult { get; set; } = 1;
+
     /// <summary>Bản sao nông với Delay mới (đòn phát ngay khi gồng bị ngắt).</summary>
     public SkillEffectDef CloneWithDelay(double delay)
     {
