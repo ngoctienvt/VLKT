@@ -130,7 +130,12 @@ function loadObjectNames() {
   return names;
 }
 
-export function createWC3Runtime() {
+/**
+ * @param {object} [options]
+ * @param {(api: object) => object} [options.extend] returns extra/overriding natives (used by tools/jass-analyzer cast tracing)
+ * @param {(name: string, args: any[], result: any) => void} [options.onNativeCall] observer for every native call
+ */
+export function createWC3Runtime(options = {}) {
   const objNames = loadObjectNames();
   const tips = loadTips(path.join(MAP_DIR, 'Units/CampaignAbilityStrings.txt'));
 
@@ -656,6 +661,9 @@ export function createWC3Runtime() {
     BlzGetFrameByName: (name, ctx) => allocHandle('frame', { name, ctx }),
     BlzGetOriginFrame: (t, idx) => allocHandle('frame', { originType: t, idx }),
   };
+  if (options.extend) {
+    Object.assign(natives, options.extend({ natives, allocHandle, players, units, extGlobals, objNames, getRunner: () => runnerRef }));
+  }
 
   function makeTrackedArray(name, jassType, defaultVal, trackGlobal = true) {
     const store = new Map();
@@ -685,10 +693,15 @@ export function createWC3Runtime() {
     _arr: (name, type, defVal) => makeTrackedArray(name, type, defVal, true),
     _localArr: (defVal) => makeTrackedArray(null, null, defVal, false),
     _fn: (name) => {
-      if (natives[name]) return natives[name];
-      return (...args) => {
+      const impl = natives[name] || ((...args) => {
         missingNatives.set(name, (missingNatives.get(name) || 0) + 1);
         return 0;
+      });
+      if (!options.onNativeCall) return impl;
+      return (...args) => {
+        const result = impl(...args);
+        options.onNativeCall(name, args, result);
+        return result;
       };
     },
     _g: (name) => {
@@ -887,4 +900,4 @@ async function main() {
   console.log(JSON.stringify(summary, null, 2));
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
