@@ -24,6 +24,8 @@ public static class ManaShieldRules
             if (cost > mana) { cost = mana; absorb = mana * ratio; }
             if (cost > maxMana * 0.3) { cost -= maxMana * 0.3; absorb = cost * ratio; }
             if (absorb <= 0) return damage;
+            // uO ô 6 của chính người chịu đòn (Vô Ngã Pháp Quyết): nội lực tiêu hao × (1 − qo%).
+            if (victim.MatTich.UO(6)) cost *= 1 - victim.MatTich.Qo(6) * 0.01;
             victim.CurrentMp = mana - cost;
             return damage - absorb;
         }

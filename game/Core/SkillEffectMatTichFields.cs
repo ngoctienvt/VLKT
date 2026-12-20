@@ -44,6 +44,8 @@ public sealed partial class SkillEffectDef
     /// <summary>ApplyBuff: mỗi người nhận lăn (Base + PerLevel × cấp)% để gỡ mọi trạng thái xấu (UnitRemoveBuffs(u,false,true)).</summary>
     public double CleanseDebuffChanceBase { get; set; }
     public double CleanseDebuffChancePerLevel { get; set; }
+    /// <summary>Chỉ gỡ debuff độc (TickDamage hệ Poison), như UnitRemoveAbility(uW) của Lục Khí Hóa Ngọc Công.</summary>
+    public bool CleansePoisonOnly { get; set; }
 
     /// <summary>Bản sao nông với Delay mới (đòn phát ngay khi gồng bị ngắt).</summary>
     public SkillEffectDef CloneWithDelay(double delay)

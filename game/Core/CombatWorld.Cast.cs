@@ -501,7 +501,8 @@ public sealed partial class CombatWorld
             double ch = eff.CleanseDebuffChanceBase + eff.CleanseDebuffChancePerLevel * lvB;
             foreach (var r in recipients)
                 if (Rng.NextDouble() * 100 <= ch)
-                    foreach (var id in r.Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && b.Def.Dispellable).Select(b => b.Def.Id).ToList())
+                    foreach (var id in r.Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && b.Def.Dispellable
+                        && (!eff.CleansePoisonOnly || b.Def.TickDamage > 0 && b.Def.TickDamageKind == DamageKind.Poison)).Select(b => b.Def.Id).ToList())
                         r.Buffs.Remove(id);
         }
         var def = LeveledBuff(caster, eff, lvB);

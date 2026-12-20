@@ -26076,6 +26076,33 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].WaveGrowthPct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].Enabled",
+        "op": "enable",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].BuffMods[0].Base",
+        "op": "set",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "Damage",
@@ -26107,6 +26134,31 @@
           "timing": "jass:zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s"
         },
         "delay": 0.1875
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "enabled": false,
+        "buff": {
+          "id": "vdb_that_tinh_bo_qua_ne",
+          "name": "Thất Tinh: bỏ qua né tránh",
+          "isDebuff": false,
+          "duration": 0.6,
+          "modifiers": []
+        },
+        "buffMods": [
+          {
+            "stat": "BoQuaNeTranhPct",
+            "base": 0,
+            "perLevel": 0
+          }
+        ],
+        "buffDurationBase": 0.6,
+        "sources": {
+          "buff": "jass:zBx uO z8m(lA,wg,qo) tới khi hết 3 nhát"
+        }
       }
     ],
     "audio": {
@@ -26239,6 +26291,28 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -26255,12 +26329,17 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "extraWaves": 2
+            "fanAnglesDeg": [
+              0,
+              10,
+              -10
+            ]
           }
         ],
         "sources": {
           "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường"
-        }
+        },
+        "procPerWave": true
       }
     ],
     "audio": {
@@ -26324,6 +26403,23 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[1].Enabled",
+        "op": "enable",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].BuffMods[0].Base",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Heal",
@@ -26333,6 +26429,60 @@
         "healPctMaxHp": 0.15,
         "sources": {
           "heal": "jass:hpjb giải độc 25+5L%; proc Khí Thông Lục Mạch hồi 15% máu & giải trạng thái xấu"
+        },
+        "procs": [
+          {
+            "name": "Khí Thông Lục Mạch",
+            "chanceBase": 7,
+            "chancePerLevel": 1,
+            "chanceCap": 80
+          }
+        ],
+        "procGate": "hit"
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Ally",
+        "radius": 6.25,
+        "enabled": false,
+        "buff": {
+          "id": "vdb_luc_hoa_giai_doc",
+          "name": "Lục Hóa: hóa giải độc sát",
+          "isDebuff": false,
+          "duration": 3,
+          "noRefresh": true,
+          "modifiers": []
+        },
+        "buffMods": [
+          {
+            "stat": "PoisonTakenReducePct",
+            "base": 0,
+            "perLevel": 0
+          }
+        ],
+        "buffDurationBase": 3,
+        "sources": {
+          "buff": "jass:hpjb uO zdU DsW=qo% 3s, bỏ qua nếu đã có SMP"
+        }
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Ally",
+        "radius": 6.25,
+        "buff": {
+          "id": "vdb_luc_khi_giai_doc",
+          "name": "Lục Khí Hóa Ngọc: giải độc",
+          "isDebuff": false,
+          "duration": 0.1,
+          "modifiers": []
+        },
+        "cleanseDebuffChanceBase": 25,
+        "cleanseDebuffChancePerLevel": 5,
+        "cleansePoisonOnly": true,
+        "sources": {
+          "cleanse": "jass:hpjb GetRandomReal(0,100) ≤ 25+5L → UnitRemoveAbility(BL,uW)"
         }
       }
     ],
@@ -26345,7 +26495,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:hpjb SMv=VDB_buff.mdl"
+      "vfx": "jass:hpjb SMv=VDB_buff.mdl",
+      "matTich": "jass:hpjb proc ysdc=L+7+KP+qd (W9) cap 80 → hồi 15%; uO zdU DsW=qo% 3s (tốn 30% nội lực khi ≥30%)"
     }
   },
   {
@@ -26389,6 +26540,20 @@
       "chanceBase": 10,
       "chancePerLevel": 2
     },
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Damage",
@@ -26527,6 +26692,26 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.VictimStatPctMods[1].Pct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].BuffMods[1].Base",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].BuffMods[2].Base",
+        "op": "set",
+        "caoCap": true,
+        "base": 100,
+        "scale": 0
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -26541,13 +26726,25 @@
           "modifiers": [
             {
               "source": "buff_vdb_tan_anh",
-              "stat": "ChinhXacPct",
-              "value": 10
+              "stat": "BaoKich",
+              "value": 999
             },
             {
               "source": "buff_vdb_tan_anh",
+              "stat": "CritCapBonus",
+              "value": 50
+            }
+          ],
+          "victimStatPctMods": [
+            {
+              "stat": "ChinhXac",
+              "pct": 9,
+              "add": true
+            },
+            {
               "stat": "BaoKich",
-              "value": 999
+              "pct": 0,
+              "add": true
             }
           ]
         },
@@ -26556,6 +26753,16 @@
             "stat": "TangStNgoaiPct",
             "base": 0.5,
             "perLevel": 0.08
+          },
+          {
+            "stat": "StBaoKichPct",
+            "base": 0,
+            "perLevel": 0
+          },
+          {
+            "stat": "ControlImmunePct",
+            "base": 0,
+            "perLevel": 0
           }
         ],
         "buffDurationBase": 6,
@@ -26626,6 +26833,19 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Radius",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -26642,6 +26862,21 @@
             "duration": 2,
             "control": "Root",
             "controlRatePct": 100
+          },
+          {
+            "id": "vdb_thieu_am_suy_phong",
+            "name": "Thiếu Âm: tăng sát thương ngoại công nhận vào",
+            "isDebuff": true,
+            "duration": 3,
+            "skipWhenZero": true,
+            "noRefresh": true,
+            "modifiers": [
+              {
+                "source": "vdb_thieu_am_suy_phong",
+                "stat": "TakeExtraNgoaiPct",
+                "value": 0
+              }
+            ]
           }
         ],
         "procs": [
@@ -26716,6 +26951,41 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].Enabled",
+        "op": "enable",
+        "slot": 3,
+        "caoCap": true
+      },
+      {
+        "path": "Effects[1].BuffMods[0].Base",
+        "op": "set",
+        "slot": 3,
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Dash",
@@ -26751,6 +27021,38 @@
         ],
         "sources": {
           "damage": "jass:bmlk9/qcz2b lướt $258=600wc3, 3 đòn z8U(5.6+2.4L) (L1=800%); proc znQ miễn sát thương 3s"
+        }
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "enabled": false,
+        "buff": {
+          "id": "vdb_can_khon_but_phap",
+          "name": "Bút Pháp: Càn Khôn",
+          "isDebuff": false,
+          "duration": 4,
+          "modifiers": [
+            {
+              "source": "vdb_can_khon_but_phap",
+              "stat": "TakeExtraNgoaiPct",
+              "value": 0.2
+            }
+          ]
+        },
+        "buffMods": [
+          {
+            "stat": "TangStNgoaiPct",
+            "base": 0,
+            "perLevel": 0
+          }
+        ],
+        "buffDurationBase": 4,
+        "delay": 0.2,
+        "sources": {
+          "buff": "jass:zne uO ô 3 VFk=qo% → zn5 4s: Og +.2, Bc +VFk"
         }
       }
     ],
@@ -26920,6 +27222,42 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].LifeStealPct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].LifeStealPct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -27040,6 +27378,53 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[4].Enabled",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[4].BuffMods[0].Base",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[1].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[2].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[2].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[3].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[3].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -27050,7 +27435,7 @@
           "id": "buff_vdb_diem_mac_thanh_long",
           "name": "Điểm Mặc Thành Long",
           "isDebuff": false,
-          "duration": 20,
+          "duration": 18,
           "modifiers": [
             {
               "source": "buff_vdb_diem_mac_thanh_long",
@@ -27061,6 +27446,11 @@
               "source": "buff_vdb_diem_mac_thanh_long",
               "stat": "BoQuaNeTranhPct",
               "value": 100
+            },
+            {
+              "source": "buff_vdb_diem_mac_thanh_long",
+              "stat": "DodgeCapBonus",
+              "value": 30
             }
           ]
         },
@@ -27116,6 +27506,38 @@
         "nonBossDamageMult": 1.5,
         "sources": {
           "damage": "jass:kXsz/aXxdh thức 3 (Bát Quái): 8 đợt z8U(4.9+2.1L) (L1=700%) r=$12C=300wc3, hệ Thổ"
+        }
+      },
+      {
+        "kind": "ApplyBuff",
+        "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
+        "enabled": false,
+        "buff": {
+          "id": "vdb_diem_mac_w9",
+          "name": "Điểm Mặc Thành Long: miễn khống chế",
+          "isDebuff": false,
+          "duration": 18,
+          "modifiers": [
+            {
+              "source": "vdb_diem_mac_w9",
+              "stat": "KnockbackResistPct",
+              "value": 1
+            }
+          ],
+          "immuneControls": "Slow, Seal, Confuse"
+        },
+        "buffMods": [
+          {
+            "stat": "TangStNgoaiPct",
+            "base": 0,
+            "perLevel": 0
+          }
+        ],
+        "buffDurationBase": 18,
+        "sources": {
+          "buff": "jass:zo1 W9 Bc +qd%, z8d Wf/vm/af/WL"
         }
       }
     ],

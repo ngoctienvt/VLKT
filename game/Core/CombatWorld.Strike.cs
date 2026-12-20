@@ -125,7 +125,7 @@ public sealed partial class CombatWorld
         var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
         if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked) return null;
 
-        if ((eff.LaunchFacingJitterDeg > 0 || eff.LiveFacingVolley) && !p.ScatterLocked)
+        if ((eff.LaunchFacingJitterDeg > 0 || eff.LiveFacingVolley || eff.ProcPerWave && eff.Procs.Exists(pr => pr.FanAnglesDeg.Count > 0)) && !p.ScatterLocked)
         {
             List<double>? fan = null;
             if (!eff.LiveFacingVolley && eff.ProcPerWave && !p.WaveProcResolved)
@@ -396,6 +396,8 @@ public sealed partial class CombatWorld
                 if (dealt > 0 && def.ReflectDamagePct > 0 && p.Caster.IsAlive && !ReferenceEquals(p.Caster, v))
                     Sink.Apply(v, p.Caster, dealt * def.ReflectDamagePct, "reflect");
                 rec.Hits.Add(new HitEntry(v.Id, dealt, dr.IsCrit, dr.IsDodged, killed) { DirectHpLoss = directLoss });
+                if (eff.LifeStealPct > 0 && dealt > 0 && !dr.IsDodged && !noDamage && p.Caster.IsAlive)
+                    p.Caster.CurrentHp = Math.Min(p.Caster.GetEffectiveStats().MaxHp, p.Caster.CurrentHp + dealt * eff.LifeStealPct);
                 if (!v.IsAlive) continue;
                 // Né: không sát thương, không mất sinh lực / nội lực, buff có lợi không áp; debuff (khống chế) vẫn dính
                 // vì trong JASS các zz? gọi độc lập với VrK.

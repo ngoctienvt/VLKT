@@ -407,6 +407,8 @@ public sealed partial class SkillEffectDef
     public bool ForceCrit { get; set; }
     /// <summary>Mỗi nạn nhân lăn (0–100) &lt; tỉ lệ này thì chắc chắn bạo kích (Vô Thượng Kiếm Quyết W9: ac theo qd).</summary>
     public double ForceCritChancePct { get; set; }
+    /// <summary>Người thi triển hồi tỉ lệ này của sát thương thực gây ra (map gốc yNpl → Dhf, z89(DhM, Dhf × Dh9)).</summary>
+    public double LifeStealPct { get; set; }
     /// <summary>Các đợt sau đợt đầu (Wave ≥ 1) nhân LaterWavesMult × (1 + WaveGrowthPct)^Wave (Võ Đang Kiếm Pháp: uO sau nhát đầu, W9 dồn mỗi nhát).</summary>
     public double LaterWavesMult { get; set; } = 1;
     public double WaveGrowthPct { get; set; }
