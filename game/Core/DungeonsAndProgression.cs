@@ -178,6 +178,10 @@ public sealed class ProgressionState
     /// <summary>Tầng phụ Mật Tịch Cao Cấp theo JASS oJ0mi: rl[lk] = qV / 10 khi qL == 2 (0..10).</summary>
     public int MatTichCaoCapLevel => MatTichTier >= 2 ? Math.Clamp(MatTichLevel / 10, 0, 10) : 0;
     public HashSet<string> ClaimedRewards { get; set; } = new();
+    /// <summary>Yếu quyết đã nâng Cao Cấp (map gốc qn == 2), theo chỉ số 1..12.</summary>
+    public List<int> YeuQuyetCaoCap { get; set; } = new();
+    /// <summary>Yếu quyết đang khảm vào 5 ô mật tịch (map gốc ql[1..5]; 0 = trống).</summary>
+    public List<int> YeuQuyetSlots { get; set; } = new();
 
     public static long ExpRequiredForLevel(int level) => 100L * level * level;
 

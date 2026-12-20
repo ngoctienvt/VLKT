@@ -100,6 +100,12 @@ public static class DebugLoadout
         entity.MatTichCaoCapLevel = 10;
         progression.MatTichTier = 2;
         progression.MatTichLevel = 100;
+        // Debug: sở hữu đủ 12 yếu quyết Cao Cấp (khảm vào ô qua cửa sổ Mật Tịch).
+        for (int yq = 1; yq <= 12; yq++)
+        {
+            if (!progression.Repeatable.YeuQuyet.Contains(yq)) progression.Repeatable.YeuQuyet.Add(yq);
+            if (!progression.YeuQuyetCaoCap.Contains(yq)) progression.YeuQuyetCaoCap.Add(yq);
+        }
 
         if (branch != null && branch.SkillIds.Count > 0)
         {

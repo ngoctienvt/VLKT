@@ -19,6 +19,7 @@ public partial class MatTichWindow : GameWindow
     private Label _trainLabel = null!;
     private Button _trainBtn = null!;
     private ItemSlot[] _yeuQuyetSlots = null!;
+    private Label _yqHeader = null!;
     private (ItemSlot icon, Label title, Label desc)[] _skillRows = null!;
 
     public MatTichWindow(MainController main)
@@ -63,7 +64,8 @@ public partial class MatTichWindow : GameWindow
         leftV.AddChild(_trainBtn);
 
         leftV.AddChild(new ColorRect { Color = new Color(UiColors.Jade, 0.4f), CustomMinimumSize = new Vector2(0, 1) });
-        leftV.AddChild(ScreenKit.Text("Yếu Quyết / Phụ Lục (0/12)", VlktTheme.FontTiny, UiColors.Accent, true, HorizontalAlignment.Center));
+        _yqHeader = ScreenKit.Text("Yếu Quyết (0/0 ô khảm)", VlktTheme.FontTiny, UiColors.Accent, true, HorizontalAlignment.Center);
+        leftV.AddChild(_yqHeader);
 
         var yqGrid = new GridContainer { Columns = 3, SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
         yqGrid.AddThemeConstantOverride("h_separation", 6);
@@ -72,8 +74,10 @@ public partial class MatTichWindow : GameWindow
         for (int i = 0; i < 12; i++)
         {
             _yeuQuyetSlots[i] = new ItemSlot(46);
-            int slotNum = i + 1;
-            _yeuQuyetSlots[i].TooltipProvider = () => $"[b]Ô Yếu Quyết #{slotNum}[/b]\n[color=#9fb5b0]Trống. Khảm Yếu Quyết môn phái để tăng hiệu quả chiêu thức.[/color]";
+            int idx = i + 1;
+            _yeuQuyetSlots[i].LeftClicked = () => _main.Net.DoUiAction("yeuquyet_toggle", "", "", idx);
+            _yeuQuyetSlots[i].RightClicked = () => _main.Net.DoUiAction("yeuquyet_upgrade", "", "", idx);
+            _yeuQuyetSlots[i].TooltipProvider = () => YeuQuyetTooltip(idx);
             yqGrid.AddChild(_yeuQuyetSlots[i]);
         }
         leftV.AddChild(yqGrid);
@@ -130,6 +134,7 @@ public partial class MatTichWindow : GameWindow
     {
         var s = _main.Net.LocalSession;
         if (s == null || _mainBookSlot == null) return;
+        RefreshYeuQuyet(s);
 
         int mtTier = s.Progression.MatTichTier;
         int mtLv = s.Progression.MatTichLevel;
@@ -233,5 +238,53 @@ public partial class MatTichWindow : GameWindow
                 d.AddThemeColorOverride("font_color", UiColors.TextDim);
             }
         }
+    }
+
+    private int B2Of(VLKT.Net.PlayerSession s) => KinhMachCatalog.ResolveWc3SectIndex(s.Entity.SectId, s.Entity.Branch);
+
+    private void RefreshYeuQuyet(VLKT.Net.PlayerSession s)
+    {
+        var p = s.Progression;
+        int open = YeuQuyetRules.Tier(p), b2 = B2Of(s);
+        int used = YeuQuyetRules.Slots(p).Take(open).Count(x => x != 0);
+        _yqHeader.Text = $"Yếu Quyết (đã khảm {used}/{open} ô)";
+        for (int i = 0; i < 12; i++)
+        {
+            int idx = i + 1;
+            var slot = _yeuQuyetSlots[i];
+            var row = YeuQuyetRules.Row(b2, idx);
+            bool owned = YeuQuyetRules.Owns(p, idx), cc = YeuQuyetRules.IsCaoCap(p, idx), on = YeuQuyetRules.IsEquipped(p, idx);
+            var icon = UiAssets.Load($"icons/shop/war3mapImported_BTNyq{idx + 1}{(cc ? "_2" : "")}.png")
+                ?? UiAssets.Load($"icons/shop/war3mapImported_BTNyq{idx + 1}_2.png");
+            slot.SetContent(icon, row?.Name[..1] ?? "?", on ? UiColors.GoldBright : cc ? UiColors.Accent : UiColors.JadeDark, 0, 0, !owned);
+            slot.SetLocked(!owned);
+            slot.SetSelected(on);
+        }
+    }
+
+    private string YeuQuyetTooltip(int idx)
+    {
+        var s = _main.Net.LocalSession;
+        if (s == null) return "";
+        var p = s.Progression;
+        var row = YeuQuyetRules.Row(B2Of(s), idx);
+        if (row == null) return $"[b]Yếu Quyết #{idx}[/b]";
+        bool owned = YeuQuyetRules.Owns(p, idx), cc = YeuQuyetRules.IsCaoCap(p, idx), on = YeuQuyetRules.IsEquipped(p, idx);
+        int c2 = YeuQuyetRules.Tier(p);
+        var sb = new System.Text.StringBuilder();
+        sb.Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{row.Name}{(cc ? " - Cao Cấp" : "")}[/color][/b]  [color=#9fb5b0](ô kỹ năng {row.SkillSlot})[/color]\n");
+        sb.Append($"{row.Desc}: {row.QdBase + c2 * row.QdPer}\n");
+        if (cc || p.MatTichTier >= 2) sb.Append($"[color=#{UiColors.Hex(cc ? UiColors.Good : UiColors.TextDim)}]Cao Cấp: {row.CaoCapDesc}: {row.QoBase + c2 * row.QoPer}[/color]\n");
+        if (!owned) sb.Append("[color=#9fb5b0]Chưa sở hữu (nhận từ mốc nhiệm vụ Sư Môn).[/color]");
+        else
+        {
+            sb.Append(on ? "[color=#9fb5b0]Chuột trái: tháo khỏi mật tịch[/color]" : "[color=#9fb5b0]Chuột trái: khảm vào mật tịch[/color]");
+            if (!cc)
+            {
+                var (bac, pieces) = YeuQuyetRules.UpgradeCost(idx);
+                sb.Append($"\n[color=#9fb5b0]Chuột phải: nâng Cao Cấp ({bac / RepeatableQuestConst.Fh} vàng, {pieces} Yếu Quyết Tàn Quyển; cần Mật Tịch Cao Cấp)[/color]");
+            }
+        }
+        return sb.ToString();
     }
 }

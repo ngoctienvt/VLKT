@@ -76,6 +76,8 @@ public sealed class CombatEntity
     /// <summary>Bậc Mật Tịch (0/1/2 = qL) và tầng phụ Mật Tịch Cao Cấp (0..10 = rl[lk]).</summary>
     public int MatTichTier { get; set; }
     public int MatTichCaoCapLevel { get; set; }
+    /// <summary>Yếu quyết đang khảm (W9/uO/qd/qo theo ô kỹ năng) do host đồng bộ từ tiến trình.</summary>
+    public MatTichMods MatTich { get; set; } = MatTichMods.None;
     /// <summary>Hệ ngũ hành của Trận Kỳ đặt gần nhất (MGTB Phụ Kỳ Lệnh Dyz[DyL[lk]]).</summary>
     public ElementType? LastZoneElement { get; set; }
     /// <summary>Chế độ test: không tốn nội lực, không hồi chiêu.</summary>

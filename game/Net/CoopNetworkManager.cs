@@ -1044,6 +1044,7 @@ public partial class CoopNetworkManager : Node
     /// <summary>Đồng bộ cấp kỹ năng ô 14 (DMp) và tầng Mật Tịch Cao Cấp (rl) theo JASS oJ0mi.</summary>
     private void SyncMatTichSkill(PlayerSession s)
     {
+        SyncYeuQuyet(s);
         s.Entity.MatTichTier = s.Progression.MatTichTier;
         s.Entity.MatTichCaoCapLevel = s.Progression.MatTichCaoCapLevel;
         if (!Content.Sects.TryGetValue(s.Entity.SectId, out var sect)) return;

@@ -143,6 +143,8 @@ public partial class CoopNetworkManager
             case "mattich_claim": msg = ActionMatTichClaim(s); break;
             case "mattich_train": msg = ActionMatTichTrain(s, Math.Max(1, n)); break;
             case "mattich_breakthrough": msg = ActionMatTichBreakthrough(s); break;
+            case "yeuquyet_toggle": msg = ActionYeuQuyetToggle(s, n); break;
+            case "yeuquyet_upgrade": msg = ActionYeuQuyetUpgrade(s, n); break;
             case "buy": msg = ActionBuyItemQty(peerId, a, Math.Max(1, n)); break;
             case "use": msg = ActionUseOrEquipItem(peerId, a); break;
             case "enhance":
