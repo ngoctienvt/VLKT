@@ -163,6 +163,13 @@ public sealed class BuffDefinition
     public bool SkipWhenZero { get; set; }
     /// <summary>Người trúng đang mang buff này thì không gắn lại, không làm mới (map gốc: not GetUnitAbilityLevel(u, mốc) &gt; 0).</summary>
     public bool NoRefresh { get; set; }
+    /// <summary>Gỡ khi điệu múa của người mang kết thúc (TYVT: Ab/YeC2 gỡ khi hết vũ đạo).</summary>
+    public bool EndsWithDance { get; set; }
+    /// <summary>Mỗi khống chế thuộc NegateControls lăn riêng (0–100) ≤ NegateControlsChancePct thì hóa giải (TYVT zwb: choáng, phong bế khi nhảy múa).</summary>
+    public ControlStatus NegateControls { get; set; } = ControlStatus.None;
+    public double NegateControlsChancePct { get; set; }
+    /// <summary>Lăn riêng (0–100) ≤ giá trị này thì hóa giải đẩy lùi / kéo lại (TYVT zwN).</summary>
+    public double NegateKnockbackChancePct { get; set; }
     /// <summary>Sát thương mỗi nhịp ×hệ số này lên mục tiêu không phải anh hùng/Thủ Lĩnh (map gốc zz3: ×1.5).</summary>
     public double NonBossTickMult { get; set; } = 1.0;
     /// <summary>Mỗi nhịp người mang (nếu là người chơi) mất tỉ lệ này nội lực tối đa (DMAK Hấp Tinh gUtir: 20%).</summary>
@@ -200,6 +207,7 @@ public sealed class BuffDefinition
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
         VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods), SkipWhenZero = SkipWhenZero, NoRefresh = NoRefresh,
+        EndsWithDance = EndsWithDance, NegateControls = NegateControls, NegateControlsChancePct = NegateControlsChancePct, NegateKnockbackChancePct = NegateKnockbackChancePct,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,

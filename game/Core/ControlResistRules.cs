@@ -60,6 +60,9 @@ public static class ControlResistRules
             _ => 0
         };
         if (ownImmune > 0 && rng.NextDouble() * 100 < ownImmune) return WithoutControl(def);
+        foreach (var nb in victim.Buffs.ActiveBuffs)
+            if ((nb.Def.NegateControls & kind) != 0 && nb.Def.NegateControlsChancePct > 0 && rng.NextDouble() * 100 <= nb.Def.NegateControlsChancePct)
+                return WithoutControl(def);
 
         double rate = def.ControlRatePct / (1 + st.ControlRateReducePct + RateReduce(st, kind));
         if (rng.NextDouble() * 100 >= rate) return WithoutControl(def);

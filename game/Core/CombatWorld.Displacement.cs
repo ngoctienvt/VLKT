@@ -100,6 +100,8 @@ public sealed partial class CombatWorld
         if (chance <= 0 || chance < 100.0 && Rng.NextDouble() * 100.0 > chance) return;
         var st = v.GetEffectiveStats();
         if (Rng.NextDouble() * 100 < st.ControlImmunePct || Rng.NextDouble() < st.KnockbackResistPct) return;
+        foreach (var nb in v.Buffs.ActiveBuffs)
+            if (nb.Def.NegateKnockbackChancePct > 0 && Rng.NextDouble() * 100 <= nb.Def.NegateKnockbackChancePct) return;
         double dx, dz;
         if (eff.KnockbackDirection == "cast") { dx = p.DirX; dz = p.DirZ; }
         else

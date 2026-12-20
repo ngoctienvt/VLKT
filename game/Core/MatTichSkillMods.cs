@@ -44,6 +44,24 @@ public static class MatTichSkillMods
     private static readonly MethodInfo Clone =
         typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic)!;
 
+    /// <summary>
+    /// DI9 (TYVT ô 6): nhịp vũ đạo F9 = 1 − giá trị; nhịp đầu và giãn cách × F9, số nhịp = R2I(số nhịp gốc / F9)
+    /// (map gốc qym9f/gmav0/vw0et/mnb9/hI1j5/wI8kd), thời gian múa giữ nguyên.
+    /// </summary>
+    public static SkillDefinition WithDanceTime(SkillDefinition skill, double reduce)
+    {
+        if (skill.Dance is not { } d || reduce <= 0 || d.PulseEffectIndex < 0 || d.PulseEffectIndex >= skill.Effects.Count) return skill;
+        double f9 = Math.Max(0.05, 1 - reduce);
+        var copy = (SkillDefinition)Clone.Invoke(skill, null)!;
+        copy.Effects = new List<SkillEffectDef>(skill.Effects);
+        var e = (SkillEffectDef)Clone.Invoke(skill.Effects[d.PulseEffectIndex], null)!;
+        e.Waves = (int)Math.Floor(e.Waves / f9 + 1e-9);
+        e.Delay *= f9;
+        e.WaveInterval *= f9;
+        copy.Effects[d.PulseEffectIndex] = e;
+        return copy;
+    }
+
     /// <summary>Bản sao kỹ năng đã áp các yếu quyết đang khảm; trả lại chính nó nếu không có gì đổi.</summary>
     public static SkillDefinition Apply(SkillDefinition skill, CombatEntity caster, Func<double> roll100)
         => Apply(skill, caster.MatTich, roll100, id => caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == id));

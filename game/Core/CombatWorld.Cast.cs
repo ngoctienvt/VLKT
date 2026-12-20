@@ -26,6 +26,7 @@ public sealed partial class CombatWorld
         int lv = caster.SkillLevels.GetValueOrDefault(skill.Id, 0);
         if (lv <= 0) { error = "Chưa học kỹ năng này."; return false; }
         skill = MatTichSkillMods.Apply(skill, caster, () => Rng.NextDouble() * 100);
+        if (skill.Dance != null) skill = MatTichSkillMods.WithDanceTime(skill, caster.GetEffectiveStats().DanceTimeReducePct);
         if (skill.Cast?.RequiresMount == true && !caster.GetEffectiveStats().IsMounted)
         { error = "Kỹ năng chỉ có thể thi triển khi cưỡi ngựa!"; return false; }
         if (skill.Cast is { BlockedByCasterBuffs.Count: > 0 } bspec && caster.Buffs.ActiveBuffs.Any(b => bspec.BlockedByCasterBuffs.Contains(b.Def.Id)))

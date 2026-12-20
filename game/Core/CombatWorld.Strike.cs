@@ -117,6 +117,7 @@ public sealed partial class CombatWorld
         string sid = e.DanceSkillId;
         e.DanceSkillId = "";
         e.DanceCastId = 0;
+        foreach (var id in e.Buffs.ActiveBuffs.Where(b => b.Def.EndsWithDance).Select(b => b.Def.Id).ToList()) e.Buffs.Remove(id);
         if (Catalog.TryGetValue(sid, out var sk) && sk.Dance is { EndHealPctMaxHp: > 0 } d) HealPct(e, d.EndHealPctMaxHp);
     }
 
@@ -437,6 +438,9 @@ public sealed partial class CombatWorld
                     v.CurrentHp *= 1.0 - hpLoss;
                 if (h == 0 && eff.CasterHealPerHitChancePct > 0 && Rng.NextDouble() * 100 < eff.CasterHealPerHitChancePct)
                     HealPct(p.Caster, eff.CasterHealPerHitPctMaxHp);
+                if (h == 0 && eff.CasterBuffPerHit is { } cbh && eff.CasterBuffPerHitChancePct > 0
+                    && !p.Caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == cbh.Id) && Rng.NextDouble() * 100 < eff.CasterBuffPerHitChancePct)
+                    GiveBuff(p.Caster, p.Caster, cbh, null);
                 if (h == 0)
                 {
                     foreach (var hb in eff.HitBuffs)

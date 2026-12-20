@@ -636,6 +636,9 @@ public sealed partial class SkillEffectDef
     /// <summary>Mỗi kẻ địch trong đòn: lăn (0–100) &lt; tỉ lệ này thì người thi triển hồi CasterHealPerHitPctMaxHp sinh lực tối đa (Mê Tâm W9).</summary>
     public double CasterHealPerHitChancePct { get; set; }
     public double CasterHealPerHitPctMaxHp { get; set; }
+    /// <summary>Mỗi kẻ địch trong đòn: lăn (0–100) &lt; tỉ lệ thì người thi triển nhận CasterBuffPerHit, trừ khi đang có buff đó (TYVT wDie → zOH).</summary>
+    public double CasterBuffPerHitChancePct { get; set; }
+    public BuffDefinition? CasterBuffPerHit { get; set; }
     /// <summary>Nhóm vùng trận pháp (vd. "tran_ky"): giới hạn tối đa ZoneMaxActive vùng đồng thời; đặt thêm sẽ huỷ vùng cũ nhất.</summary>
     public string? ZoneGroup { get; set; }
     public int ZoneMaxActive { get; set; }
