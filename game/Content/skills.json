@@ -1528,6 +1528,41 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "const",
+        "chance": true,
+        "chanceGroup": "bv",
+        "mult": 1.5
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "const",
+        "chance": true,
+        "chanceGroup": "bv",
+        "mult": 1.5
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].SecondStrikeScale",
+        "op": "add",
+        "slot": 5,
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -1636,6 +1671,13 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StealItemChancePct",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -1670,7 +1712,6 @@
         ],
         "sources": {
           "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-          "unmodeled": "Mật tịch uO/qo ô 4.",
           "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
         },
         "stealItemChancePct": 25
@@ -1884,6 +1925,20 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -2008,6 +2063,18 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.VictimStatPctMods[0].Pct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].Buff.VictimStatPctMods[1].Pct",
+        "op": "set",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -2023,11 +2090,23 @@
               "value": 100
             }
           ],
-          "tickInterval": 1
+          "tickInterval": 1,
+          "victimStatPctMods": [
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
         },
         "sources": {
           "buff": "jass:lKcp/ukh9 180s: hồi (10+1L)% MaxHP/s + fT +100.",
-          "channel": "jass:lKcp VaE 180s, giữ lệnh fanofknives; ukh9 mỗi 32 nhịp (1s) còn đúng lệnh thì hồi (.1+.01L)×MaxHP, đổi lệnh (đi/đánh/chiêu khác) thì kết thúc và gỡ fT; mật tịch W9/qd (+giáp) chưa port"
+          "channel": "jass:lKcp VaE 180s, giữ lệnh fanofknives; ukh9 mỗi 32 nhịp (1s) còn đúng lệnh thì hồi (.1+.01L)×MaxHP, đổi lệnh (đi/đánh/chiêu khác) thì kết thúc và gỡ fT; W9 Sag/Sal = R2I(qd%×giáp / E2)"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -2172,6 +2251,24 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].LifeStealPct",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].ArmorCompensationChancePct",
+        "op": "set",
+        "caoCap": true
+      },
+      {
+        "path": "Effects[0].ArmorCompensationCap",
+        "op": "const",
+        "caoCap": true,
+        "base": 3
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -2202,7 +2299,8 @@
             "control": "Stun",
             "controlRatePct": 30
           }
-        ]
+        ],
+        "armorCompensationFactor": 0.5
       }
     ],
     "audio": {
@@ -2268,6 +2366,28 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add"
+      },
+      {
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable"
+      },
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "AoE",
@@ -2375,6 +2495,19 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[0].Buff.TagDamageBonus.LowHpBonus",
+        "op": "set",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].BuffMods[0].Base",
+        "op": "set",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -2423,12 +2556,20 @@
         ],
         "sources": {
           "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-          "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) và mật tịch uO/qo (B2==10) chưa port.",
+          "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
           "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))",
-          "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng"
+          "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng",
+          "matTich": "jass:zV6 1-B3<=.5 and B2==10 → +qd%; zOy uO cn +qo%"
         },
         "targetTeam": "Self",
-        "radius": 0.1
+        "radius": 0.1,
+        "buffMods": [
+          {
+            "stat": "PhaDichPct",
+            "base": 0,
+            "perLevel": 0
+          }
+        ]
       }
     ],
     "audio": {
@@ -2523,6 +2664,36 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "matTich": [
+      {
+        "path": "Effects[1].Buff.Duration",
+        "op": "add"
+      },
+      {
+        "path": "Effects[2].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[2].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[3].StatScale",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[3].StatScalePerLevel",
+        "op": "mul",
+        "caoCap": true,
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "ApplyBuff",
