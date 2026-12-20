@@ -1028,6 +1028,8 @@ public partial class MainController : Node3D
             // Standard VLKT companion/pet model (Linh Nhi), or specific pet unitTypeId if provided
             if (!string.IsNullOrEmpty(unitTypeId) && _unitModels.TryGetValue(unitTypeId, out var petMeta) && !string.IsNullOrWhiteSpace(petMeta.Glb))
                 glbRel = petMeta.Glb;
+            else if (CuongThiData.ByUnit(unitTypeId) is { } petType)
+                glbRel = petType.Glb;
             else
                 glbRel = "war3mapImported/pet_linhnhi.glb";
         }
@@ -1051,6 +1053,11 @@ public partial class MainController : Node3D
                 ringRadius = isBoss
                     ? Mathf.Clamp(Mathf.Max(0.85f, meta.CollisionRadius * 1.15f), 0.85f, 1.35f)
                     : Mathf.Clamp(Mathf.Max(0.46f, meta.CollisionRadius * 0.95f), 0.46f, 0.78f);
+            }
+            else if (CuongThiData.ByUnit(unitTypeId) is { } corpseType)
+            {
+                glbRel = corpseType.Glb;
+                modelScale = (float)corpseType.ModelScale;
             }
             else
             {

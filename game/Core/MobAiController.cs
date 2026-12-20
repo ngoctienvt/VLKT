@@ -23,6 +23,13 @@ public sealed class MobAiController
     /// <summary>Chu kỳ đánh thường WC3 (damage point, backswing, đệm tầm) của quái này.</summary>
     public BasicAttackSwing Swing { get; } = new();
 
+    /// <summary>Về tới nhà thì hồi đầy máu (quái thường); thú triệu hồi của người chơi không hồi.</summary>
+    public bool HealOnReturnHome { get; set; } = true;
+
+    /// <summary>Mục tiêu bị chỉ định (vd. Dẫn Hồn Tà Chú): đuổi đánh bất kể tầm phát hiện và không bị kéo về nhà.</summary>
+    public CombatEntity? ForcedTarget { get; set; }
+    private bool HasForcedTarget => ForcedTarget is { IsAlive: true };
+
     /// <summary>Bộ kỹ năng của quái (null = chỉ đánh thường).</summary>
     public MobSkillBrain? Skills { get; set; }
 
@@ -102,8 +109,9 @@ public sealed class MobAiController
 
         bool canMove = mob.Buffs.CanMove;
         double distHome = double.Hypot(mob.X - mob.HomeX, mob.Z - mob.HomeZ);
-        if (!mob.IsBoss && distHome > LeashRange && !Swing.IsWindingUp) { State = MobAiState.ReturnHome; _target = null; }
+        if (!mob.IsBoss && !HasForcedTarget && distHome > LeashRange && !Swing.IsWindingUp) { State = MobAiState.ReturnHome; _target = null; }
 
+        if (HasForcedTarget && State == MobAiState.ReturnHome) State = MobAiState.Idle;
         if (State == MobAiState.ReturnHome)
         {
             Swing.Cancel();
@@ -111,7 +119,7 @@ public sealed class MobAiController
             MoveTowards(mob, mob.HomeX, mob.HomeZ, dt, pathing);
             if (double.Hypot(mob.X - mob.HomeX, mob.Z - mob.HomeZ) < HomeArrivalTolerance(mob))
             {
-                mob.CurrentHp = mob.GetEffectiveStats().MaxHp;
+                if (HealOnReturnHome) mob.CurrentHp = mob.GetEffectiveStats().MaxHp;
                 BossRageRules.OnLeashReset(mob);
                 _waypoints.Clear();
                 State = MobAiState.Idle;
@@ -159,7 +167,7 @@ public sealed class MobAiController
 
         // Mục tiêu rời tầm: bỏ backswing, đuổi theo (AI WC3 ra lệnh đánh mới, cắt hoạt ảnh thu đòn).
         Swing.SkipBackswing();
-        if (dist <= aggro * 1.4 && canMove)
+        if ((dist <= aggro * 1.4 || HasForcedTarget) && canMove)
         {
             State = MobAiState.Chase;
             if (mob.AnimState == "Attack") mob.ActionLockTimer = 0;
@@ -187,6 +195,7 @@ public sealed class MobAiController
     /// </summary>
     private CombatEntity? PickTarget(CombatEntity mob, IReadOnlyList<CombatEntity> players, double aggro)
     {
+        if (ForcedTarget is { IsAlive: true } forced && forced.Team != mob.Team) return _target = forced;
         if (_target != null && _target.IsAlive && _target.Team != mob.Team && !_target.Buffs.IsStealthed && Contains(players, _target)
             && BasicAttackSwing.Distance(mob, _target) <= aggro * 1.4)
             return _target;

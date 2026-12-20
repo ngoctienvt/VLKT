@@ -21,6 +21,8 @@ public sealed class CombatEntity
     /// <summary>Chủ sở hữu (triệu hồi thú); sát thương/EXP quy về chủ.</summary>
     public string OwnerId { get; set; } = "";
     public bool IsSummon { get; set; }
+    /// <summary>Loại thú triệu hồi của người chơi (vd. "cuong_thi"); rỗng nếu không phải.</summary>
+    public string PetKind { get; set; } = "";
     /// <summary>Thời gian sống còn lại của triệu hồi thú (giây); &lt;=0 khi không phải triệu hồi.</summary>
     public double LifetimeRemaining { get; set; }
 

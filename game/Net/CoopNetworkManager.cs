@@ -139,6 +139,7 @@ public partial class CoopNetworkManager : Node
         Combat.OnBuff += b => BroadcastCombatEvent(CombatNetEvents.Buff, CombatNetEvents.Serialize(CombatNetEvents.ToDto(b)));
         Combat.OnTrap += (t, phase) => BroadcastCombatEvent(CombatNetEvents.Trap, CombatNetEvents.Serialize(CombatNetEvents.ToDto(t, phase)));
         Combat.OnSummon += (t, phase) => BroadcastCombatEvent(CombatNetEvents.Summon, CombatNetEvents.Serialize(CombatNetEvents.ToDto(t, phase)));
+        Combat.OnNotice += (e, msg) => { if (SessionOfEntity(e.Id) is { } ns) SendSystemMsgToPeer(ns.PeerId, msg); };
         Combat.OnChannel += c => BroadcastCombatEvent(CombatNetEvents.Channel, CombatNetEvents.Serialize(CombatNetEvents.ToDto(c)));
         Combat.OnStopOrder += entity =>
         {
@@ -664,10 +665,12 @@ public partial class CoopNetworkManager : Node
             }
         }
 
+        TickPets(delta);
         TickEliteEvents(delta);
 
         // 2. Mobs AI & Respawn (spatially culled for 60 FPS with 1,192+ world mobs)
         var allPlayers = Sessions.Values.Select(p => p.Entity).ToList();
+        allPlayers.AddRange(PlayerPets());
         double aiRadiusSq = AiActiveRadiusMeters * AiActiveRadiusMeters;
         _activeMobs.Clear();
         foreach (var mobId in Mobs.Keys.ToList())
@@ -722,7 +725,7 @@ public partial class CoopNetworkManager : Node
             {
                 var zonePlayers = zId == "world"
                     ? allPlayers
-                    : Sessions.Values.Where(p => p.ZoneId == zId).Select(p => p.Entity).ToList();
+                    : Sessions.Values.Where(p => p.ZoneId == zId).Select(p => p.Entity).Concat(PetsInZone(zId)).ToList();
                 if (zId == ActiveDungeonZoneId && _dgEscortEntity != null && _dgEscortEntity.IsAlive)
                     zonePlayers.Add(_dgEscortEntity);
                 if (zonePlayers.Count > 0)
@@ -803,6 +806,7 @@ public partial class CoopNetworkManager : Node
                     parts.Add(FormattableString.Invariant($"C|{p.Companion.Id}|{p.Companion.Name}|{p.Entity.Level}|{p.Companion.X:F2}|{p.Companion.Z:F2}|{p.Companion.CurrentHp:F0}|{p.Companion.GetEffectiveStats().MaxHp:F0}|{p.Companion.FacingDeg:F0}|{p.Companion.AnimState}|{p.Companion.ActionSeq}"));
                 }
             }
+            AppendPetSnapshot(parts, session.ZoneId);
             if (session.ZoneId == ActiveDungeonZoneId && _dgEscortEntity != null && _dgEscortEntity.IsAlive)
             {
                 parts.Add(FormattableString.Invariant($"C|{_dgEscortEntity.Id}|{_dgEscortEntity.Name}|{_dgEscortEntity.Level}|{_dgEscortEntity.X:F2}|{_dgEscortEntity.Z:F2}|{_dgEscortEntity.CurrentHp:F0}|{_dgEscortEntity.GetEffectiveStats().MaxHp:F0}|{_dgEscortEntity.FacingDeg:F0}|{_dgEscortEntity.AnimState}|{_dgEscortEntity.ActionSeq}|{_dgEscortEntity.UnitTypeId}"));
@@ -1148,11 +1152,13 @@ public partial class CoopNetworkManager : Node
 
         CombatEntity? target = null;
         if (!string.IsNullOrEmpty(targetId) && Mobs.TryGetValue(targetId, out var mt)) target = mt.entity;
+        else if (!string.IsNullOrEmpty(targetId)) target = Combat?.Summons.FirstOrDefault(p => p.Id == targetId && p.IsAlive);
 
         string err = "";
         if (Combat != null && Combat.TryCast(s.Entity, skill, target, tx, tz, out var castRes, out err) && castRes != null)
         {
             s.AttackSwing.Cancel(); // lệnh ra chiêu cắt đòn đánh thường đang vung, như WC3
+            if (skill.CommandsPet.Length > 0) CommandPet(s, skill.CommandsPet, target, tx, tz);
 
             if (Combat.IsChanneling(s.Entity) || s.Entity.IsDancing)
             {
@@ -1528,6 +1534,7 @@ public partial class CoopNetworkManager : Node
         if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
         var inst = s.Inventory.Bag.FirstOrDefault(i => i.InstanceId == instanceId);
         if (inst == null || !Content.Items.TryGetValue(inst.ItemId, out var def)) return "Không tìm thấy vật phẩm.";
+        if (TryUseThiPhu(s, def) is { } thiPhu) return thiPhu;
 
         if (def.Potion is { } potion)
             return s.Entity.Potions.Use(s.Entity, s.Inventory, inst, potion);

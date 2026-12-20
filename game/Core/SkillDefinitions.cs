@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace VLKT.Core;
 
-public enum SkillEffectKind { Damage, Heal, ApplyBuff, Projectile, AoE, Dash, Summon, Aura, Trap, ClearTraps }
+public enum SkillEffectKind { Damage, Heal, ApplyBuff, Projectile, AoE, Dash, Summon, Aura, Trap, ClearTraps, RaiseCorpse }
 
 /// <summary>Dạng vùng trúng của một effect.</summary>
 public enum SkillShape { TargetCircle, SelfCircle, Cone, Line, Single }
@@ -589,6 +589,7 @@ public sealed partial class SkillEffectDef
     public double CenterForward { get; set; }
     public TrapDef? Trap { get; set; }
     public SummonDef? Summon { get; set; }
+    public RaiseCorpseDef? RaiseCorpse { get; set; }
     public string? SummonUnitId { get; set; }
     public List<ProcDef> Procs { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
@@ -622,6 +623,12 @@ public sealed class SkillDefinition
     public CoCostDef? CoCost { get; set; }
     /// <summary>Bị động nuôi Cổ Mẫu: học rồi thì Cổ Mẫu sinh sản theo chu kỳ.</summary>
     public CoMauBreederDef? CoMauBreeder { get; set; }
+    /// <summary>Bị động tạo Trị Tà Linh (Vạn Độc Tâm Pháp) để hồi sinh Cương Thi.</summary>
+    public TaLinhDef? TaLinh { get; set; }
+    /// <summary>Thi triển xong thì ra lệnh cho thú loại này (Dẫn Hồn Tà Chú: chỉ định mục tiêu / điểm đến cho Cương Thi).</summary>
+    public string CommandsPet { get; set; } = "";
+    /// <summary>Chỉ số bị động cộng cho thú triệu hồi của bản thân.</summary>
+    public List<PetModDef> PetMods { get; set; } = new();
     /// <summary>Điều kiện mục tiêu (ngũ hành, không mang buff) kèm thông báo khi không đạt.</summary>
     public List<TargetRequirementDef> TargetRequirements { get; set; } = new();
     /// <summary>Bị động VDB Cao Cấp (rl > 0): cộng (0.10 + 0.05×rl) × Thân pháp vào Ngoại công.</summary>
@@ -726,11 +733,14 @@ public sealed class TargetRequirementDef
     public string LacksBuffId { get; set; } = "";
     /// <summary>Mục tiêu cao hơn người thi triển từ chừng này cấp chuyển sinh trở lên thì không được (Thi Cổ: 2).</summary>
     public int ChuyenSinhAboveCasterBlocks { get; set; }
+    /// <summary>Chỉ thi triển lên thú triệu hồi loại này của chính mình (vd. "cuong_thi").</summary>
+    public string OwnPetKind { get; set; } = "";
     public string Message { get; set; } = "";
 
     public bool IsMet(CombatEntity target, CombatEntity? caster = null)
     {
         if (ChuyenSinhAboveCasterBlocks > 0 && caster != null && target.ChuyenSinh - caster.ChuyenSinh >= ChuyenSinhAboveCasterBlocks) return false;
+        if (OwnPetKind.Length > 0 && (caster == null || target.OwnerId != caster.Id || target.PetKind != OwnPetKind)) return false;
         var el = target.GetEffectiveStats().Element;
         if (ElementIs is { } must && el != must) return false;
         if (ElementNot is { } not && el == not) return false;

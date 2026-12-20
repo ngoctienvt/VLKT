@@ -151,6 +151,7 @@ public sealed partial class CombatWorld
         TickForms(dt);
         TickTraps(dt);
         TickSummons(dt);
+        TickCorpses(dt);
     }
 
     private void TickTraps(double dt)

@@ -156,6 +156,7 @@ public sealed partial class CombatWorld
             case SkillEffectKind.Heal: ApplyHeal(caster, eff, lv, res); break;
             case SkillEffectKind.ApplyBuff: ApplyBuffEffect(caster, eff, res, target); break;
             case SkillEffectKind.Summon: SpawnSummons(caster, skill, eff, res); break;
+            case SkillEffectKind.RaiseCorpse: RaiseCorpseAt(caster, eff, lv, res); break;
             case SkillEffectKind.Trap: PlaceTrap(caster, skill, eff, idx, lv, res); break;
             case SkillEffectKind.ClearTraps: ClearTraps(caster, eff, res); break;
             case SkillEffectKind.Dash: DashAndStrike(caster, skill, eff, idx, lv, target, res, immediate); break;

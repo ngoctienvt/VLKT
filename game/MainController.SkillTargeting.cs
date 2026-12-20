@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using VLKT.Core;
 
@@ -30,12 +31,16 @@ public partial class MainController
                 return true;
             case SkillTargeting.Unit:
                 string near = mouse.HasValue ? FindNearestActorKey(mouse.Value, 3.5f, includePlayer: false) : "";
-                string key = near.StartsWith("M_") ? near : _selectedEntityId;
-                if (key.StartsWith("M_")) mobId = key[2..];
+                bool petTarget = skill.TargetRequirements.Any(r => r.OwnPetKind.Length > 0);
+                string key = near.StartsWith("M_") || (petTarget && near.StartsWith("C_")) ? near : _selectedEntityId;
+                if (key.StartsWith("M_") || (petTarget && key.StartsWith("C_"))) mobId = key[2..];
                 if (_actorNodes.TryGetValue(key, out var node)) point = node.GlobalPosition;
                 return true;
             default:
                 if (mouse.HasValue) point = mouse.Value;
+                // Lệnh cho thú (Dẫn Hồn Tà Chú): trỏ vào quái thì chỉ định mục tiêu, ra khoảng trống thì đi tới điểm.
+                if (skill.CommandsPet.Length > 0 && mouse.HasValue && FindNearestActorKey(mouse.Value, 1.5f, includePlayer: false) is { } hk && hk.StartsWith("M_"))
+                    mobId = hk[2..];
                 return true;
         }
     }

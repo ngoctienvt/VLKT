@@ -46,7 +46,11 @@
       ],
       "sources": {
         "passiveMods": "jass:zwl A1==1 z8m(Oz,.17+.03L), z8m(OL,.17+.03L), z8m(Ot,500+100L)",
-        "unmodeled": "Tạo ra Tà Linh = (5+L) * Thân pháp để triệu hồi Cương Thi."
+        "taLinh": "jass:cHwm/zmm Tà Linh=(5+L1)*z8o(BH) so với SkG của loại Cương Thi (Vek)"
+      },
+      "taLinh": {
+        "base": 5,
+        "perLevel": 1
       }
     },
     "2": {
@@ -71,26 +75,30 @@
       },
       "effects": [
         {
-          "kind": "ApplyBuff",
-          "shape": "SelfCircle",
-          "buff": {
-            "id": "ngu_thi_thuat",
-            "name": "Ngự Thi Thuật",
-            "duration": 180
+          "kind": "RaiseCorpse",
+          "shape": "TargetCircle",
+          "targetTeam": "Self",
+          "radius": 3.125,
+          "raiseCorpse": {
+            "radius": 3.125,
+            "statBase": 0.9,
+            "statPerLevel": 0.1,
+            "petKind": "cuong_thi"
           },
           "sources": {
-            "buff": "jass:cHwm/vtkaq/zmO channel 1.5s (haste), r=200wc3 hồi sinh thi thể thành Cương Thi (tối đa 1, HP/ATK/DEF 90+10L%).",
-            "unmodeled": "Hệ thống Thi Phù và AI triệu hồi Cương Thi từ thi thể."
-          },
-          "targetTeam": "Self",
-          "radius": 0.1
+            "all": "jass:cHwm/vtkaq gồng 1.5s/(1+Bu); zmO tìm thi thể của mình trong 200wc3, tối đa 1 Cương Thi; zmm Tà Linh>=SkG; zmB máu/sát thương/phòng theo Vek x(.9+.1L)",
+            "unmodeled": "Mật tịch ô 2/6 (qo/qd) chưa cộng vào chỉ số Cương Thi."
+          }
         }
       ],
       "cast": {
         "targeting": "point",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Ngự Thi Thuật",
+        "pointRange": 4.69
       },
       "sources": {
         "vfx": "jass:cHwm/zmO"
@@ -182,8 +190,8 @@
             "duration": 3
           },
           "sources": {
-            "buff": "jass:zwl A1==4 passive ED(30+20L), z8K(35+5L); active chỉ định mục tiêu/vị trí cho Cương Thi trong 800wc3.",
-            "unmodeled": "Điều khiển mục tiêu/di chuyển Cương Thi."
+            "buff": "jass:zwl A1==4 passive ED(30+20L), z8K(35+5L).",
+            "command": "jass:qy8qe: trỏ quái thì Cương Thi đánh quái đó (DkK), ra khoảng trống trong 800wc3 thì bỏ mục tiêu và đi tới điểm; xey1 mỗi 2s."
           },
           "targetTeam": "Self",
           "radius": 0.1
@@ -195,7 +203,8 @@
       },
       "sources": {
         "vfx": "jass:OHe6"
-      }
+      },
+      "commandsPet": "cuong_thi"
     },
     "5": {
       "tags": [
@@ -253,8 +262,16 @@
       "passiveMods": [],
       "sources": {
         "passiveMods": "jass:zBS z8m(ST7, Ab, .08+.02L)",
-        "unmodeled": "Cương Thi nhận hiệu quả triệt tiêu (8+2L)% sát thương (10..28%)."
-      }
+        "petMods": "jass:zmB WG6>0 z8m(Cương Thi, Ab, .08+.02L)"
+      },
+      "petMods": [
+        {
+          "petKind": "cuong_thi",
+          "stat": "MienDichPct",
+          "base": 0.08,
+          "perLevel": 0.02
+        }
+      ]
     },
     "7": {
       "tags": [

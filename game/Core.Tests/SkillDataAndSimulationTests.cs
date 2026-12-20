@@ -228,7 +228,7 @@ public class SkillDataAndSimulationTests
         if (s.IsPassive)
         {
             // Passive phải có chỉ số mô hình hoá, hoặc nói rõ phần chưa mô hình hoá trong nguồn.
-            Assert.True(s.PassiveMods.Count > 0 || s.TagDamageBonus != null || s.Aura != null || s.CoMauBreeder != null || s.Sources.ContainsKey("unmodeled") || s.Sources.ContainsKey("note"), s.Id);
+            Assert.True(s.PassiveMods.Count > 0 || s.TagDamageBonus != null || s.Aura != null || s.CoMauBreeder != null || s.TaLinh != null || s.PetMods.Count > 0 || s.Sources.ContainsKey("unmodeled") || s.Sources.ContainsKey("note"), s.Id);
             return;
         }
         Assert.NotEmpty(s.Effects);
@@ -266,7 +266,8 @@ public class SkillDataAndSimulationTests
         else
         {
             bool anyControlOrDebuff = dummies.Any(d => d.Buffs.ActiveBuffs.Count > 0) || s.Effects.Any(e => e.HitBuffs.Count > 0 || (e.Buff != null && e.Buff.IsDebuff));
-            Assert.True(res!.Buffs.Count > 0 || res.Summons.Count > 0 || res.Traps.Count > 0 || res.Dashed || res.Heals.Count > 0 || anyControlOrDebuff,
+            Assert.True(res!.Buffs.Count > 0 || res.Summons.Count > 0 || res.Traps.Count > 0 || res.Dashed || res.Heals.Count > 0 || anyControlOrDebuff
+                || s.Effects.Any(e => e.Kind == SkillEffectKind.RaiseCorpse), // hồi sinh thi thể: xem CuongThiTests
                 $"{id} không có hiệu lực");
         }
     }
