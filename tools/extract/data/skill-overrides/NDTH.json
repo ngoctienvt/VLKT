@@ -471,7 +471,11 @@
           "buff": {
             "id": "thoi_thi_ta_khi",
             "name": "Thôi Thi Tà Khí",
-            "duration": 300
+            "duration": 300,
+            "allyAuraRadius": 14.0625,
+            "allyAuraStats": [
+              "TocDanhPct"
+            ]
           },
           "procs": [
             {
@@ -496,7 +500,8 @@
           "sources": {
             "buff": "jass:vTmo chỉ định Cương Thi của mình, zOD gồng 2s/(1+Bu), zO6/zBe 300s (zV7): công kích gốc Cương Thi +R2I((.13+.02L+floor(Thân pháp chủ/65)×.01)×công kích gốc); lại thi triển thì gỡ rồi gắn lại (zBs).",
             "proc": "jass:zBe tỉ lệ L9+7+KP (trần 80) Tam Âm Nghịch Nguyên: FHIe/WPFf hào quang +20% tốc đánh (thường Z3Gc/YEL5 +0).",
-            "unmodeled": "Hào quang AOae 900wc3 cũng áp cho đồng minh quanh Cương Thi; Oán Hồn dùng SKX; mật tịch qo/qd ô 9."
+            "unmodeled": "Oán Hồn dùng SKX; mật tịch qo/qd ô 9.",
+            "aura": "jass:FHIe/WPFf AOae 900wc3: hào quang tốc đánh cho đồng minh quanh Cương Thi."
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -667,7 +672,12 @@
           "buff": {
             "id": "thi_liet_ma_cong",
             "name": "Thi Liệt Ma Công",
-            "duration": 30
+            "duration": 30,
+            "allyAuraRadius": 14.0625,
+            "allyAuraStats": [
+              "TocChayPct",
+              "TocDanhPct"
+            ]
           },
           "procs": [
             {
@@ -692,7 +702,8 @@
           "sources": {
             "buff": "jass:vpsa8 chỉ định Cương Thi của mình, zBj gồng 2s/(1+Bu), zB5 30s (zV7): EE/Ed/Em/EB/wB/wE +(.17+.03L), ngoại/nội phòng +10L, Gvxy/Rv3J hào quang +50% tốc chạy +40% tốc đánh; lại thi triển thì gỡ rồi gắn lại (zBQ).",
             "proc": "jass:zB5 tỉ lệ L9+7+KP (trần 80) Ngũ Thể Bất Tề Xz +.9",
-            "unmodeled": "Hào quang AOae 900wc3 cũng áp cho đồng minh quanh Cương Thi; mật tịch uO/qo ô 12 (+công kích gốc)."
+            "unmodeledMatTich": "Mật tịch uO/qo ô 12 (+công kích gốc).",
+            "aura": "jass:Gvxy/Rv3J AOae 900wc3: +50% tốc chạy, +40% tốc đánh cho đồng minh quanh Cương Thi."
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -774,12 +785,14 @@
             "forwardWc3": 150,
             "lifetime": 15,
             "invulnerable": true,
-            "hpFlat": 10000
+            "hpFlat": 10000,
+            "diesWithOwner": true
           },
           "sources": {
             "summon": "jass:hBhrt/sKc3 gồng 3s/(1+Bu); znB tạo Địa Ngục Thi Vương n08Y (Aloc, Avul) cách 150wc3 trước mặt, 15s rồi biến mất (ihs3)",
             "attack": "jass:tB0c mỗi đòn (0.5s, tầm tìm 1500wc3): (40+10L)×(SM+TP+NC+Gân cốt)+Ot độc sát r=150wc3 quanh mục tiêu, zz3 ×1.5 với không phải boss/anh hùng",
-            "unmodeled": "Mật tịch W9/qd/qo/uO ô 13; chủ chết thì Thi Vương chưa biến mất sớm."
+            "unmodeledMatTich": "Mật tịch W9/qd/qo/uO ô 13.",
+            "owner": "jass:ihs3 VjQ(V2J): chủ chết thì RemoveUnit Thi Vương."
           }
         }
       ],

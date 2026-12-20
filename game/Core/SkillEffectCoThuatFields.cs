@@ -34,6 +34,9 @@ public sealed partial class SkillEffectDef
     /// <summary>Số lần triệt tiêu khống chế của Buff theo cấp (Yêu Cổ: 13 + 2L).</summary>
     public int BuffControlChargesBase { get; set; }
     public int BuffControlChargesPerLevel { get; set; }
+
+    /// <summary>ApplyBuff tính thời gian / chỉ số / phụ hiệu theo cấp của kỹ năng này thay vì cấp chiêu đang thi triển (0 nếu chưa học).</summary>
+    public string LevelFromSkillId { get; set; } = "";
 }
 
 public sealed class ConditionalHitBuffDef

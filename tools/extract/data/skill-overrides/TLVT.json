@@ -111,8 +111,11 @@
         "animSpeed": 2
       },
       "sources": {
-        "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3"
-      }
+        "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3",
+        "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff."
+      },
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
+      "controlImmuneSeconds": 15
     },
     "3": {
       "tags": [
@@ -170,11 +173,13 @@
       },
       "sources": {
         "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3",
-        "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port; Ea5F (+100 kháng khống chế khi đánh) chưa port.",
-        "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối"
+        "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port.",
+        "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
       },
       "comboOpenSeconds": 4,
-      "comboOpenDelay": 0.09375
+      "comboOpenDelay": 0.09375,
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
     },
     "4": {
       "passive": true,
@@ -253,10 +258,12 @@
       },
       "sources": {
         "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3",
-        "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối"
+        "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
       },
       "comboOpenSeconds": 4,
-      "comboOpenDelay": 0.09375
+      "comboOpenDelay": 0.09375,
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
     },
     "6": {
       "passive": true,
@@ -333,13 +340,15 @@
       },
       "sources": {
         "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3",
-        "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ"
+        "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
       },
       "requiresComboFrom": [
         "thieu_lam_vt_03",
         "thieu_lam_vt_05"
       ],
-      "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!"
+      "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
     },
     "8": {
       "tags": [
@@ -392,13 +401,15 @@
       },
       "sources": {
         "vfx": "jass:znV/zVh tại origin",
-        "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ"
+        "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
       },
       "requiresComboFrom": [
         "thieu_lam_vt_03",
         "thieu_lam_vt_05"
       ],
-      "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!"
+      "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
     },
     "9": {
       "passive": true,
@@ -602,8 +613,10 @@
         "anim": "Spell Four"
       },
       "sources": {
-        "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl"
-      }
+        "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl",
+        "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
+      },
+      "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long"
     },
     "12": {
       "tags": [

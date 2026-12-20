@@ -115,6 +115,12 @@ public sealed class BuffDefinition
     public int ControlCharges { get; set; }
     /// <summary>Mỗi lần người mang gây sát thương lên ai thì tự nhận chừng này sát thương phản (S6H của Thi Cổ, ×eKg3 khi bên bị đánh là nhân vật).</summary>
     public double DealtDamageReflectFlat { get; set; }
+    /// <summary>
+    /// Hào quang AOae của map gốc: các chỉ số AllyAuraStats trong Modifiers cũng áp cho đồng minh trong AllyAuraRadius quanh người mang
+    /// (vd. Thi Liệt Ma Công trên Cương Thi: +50% tốc chạy, +40% tốc đánh cho đồng đội trong 900wc3).
+    /// </summary>
+    public double AllyAuraRadius { get; set; }
+    public List<StatKey> AllyAuraStats { get; set; } = new();
 
     public BuffDefinition CloneDefinition() => new()
     {
@@ -132,6 +138,7 @@ public sealed class BuffDefinition
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
+        AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,

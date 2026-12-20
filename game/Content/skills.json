@@ -13495,7 +13495,11 @@
         "buff": {
           "id": "thoi_thi_ta_khi",
           "name": "Thôi Thi Tà Khí",
-          "duration": 300
+          "duration": 300,
+          "allyAuraRadius": 14.0625,
+          "allyAuraStats": [
+            "TocDanhPct"
+          ]
         },
         "procs": [
           {
@@ -13520,7 +13524,8 @@
         "sources": {
           "buff": "jass:vTmo chỉ định Cương Thi của mình, zOD gồng 2s/(1+Bu), zO6/zBe 300s (zV7): công kích gốc Cương Thi +R2I((.13+.02L+floor(Thân pháp chủ/65)×.01)×công kích gốc); lại thi triển thì gỡ rồi gắn lại (zBs).",
           "proc": "jass:zBe tỉ lệ L9+7+KP (trần 80) Tam Âm Nghịch Nguyên: FHIe/WPFf hào quang +20% tốc đánh (thường Z3Gc/YEL5 +0).",
-          "unmodeled": "Hào quang AOae 900wc3 cũng áp cho đồng minh quanh Cương Thi; Oán Hồn dùng SKX; mật tịch qo/qd ô 9."
+          "unmodeled": "Oán Hồn dùng SKX; mật tịch qo/qd ô 9.",
+          "aura": "jass:FHIe/WPFf AOae 900wc3: hào quang tốc đánh cho đồng minh quanh Cương Thi."
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -13793,7 +13798,12 @@
         "buff": {
           "id": "thi_liet_ma_cong",
           "name": "Thi Liệt Ma Công",
-          "duration": 30
+          "duration": 30,
+          "allyAuraRadius": 14.0625,
+          "allyAuraStats": [
+            "TocChayPct",
+            "TocDanhPct"
+          ]
         },
         "procs": [
           {
@@ -13818,7 +13828,8 @@
         "sources": {
           "buff": "jass:vpsa8 chỉ định Cương Thi của mình, zBj gồng 2s/(1+Bu), zB5 30s (zV7): EE/Ed/Em/EB/wB/wE +(.17+.03L), ngoại/nội phòng +10L, Gvxy/Rv3J hào quang +50% tốc chạy +40% tốc đánh; lại thi triển thì gỡ rồi gắn lại (zBQ).",
           "proc": "jass:zB5 tỉ lệ L9+7+KP (trần 80) Ngũ Thể Bất Tề Xz +.9",
-          "unmodeled": "Hào quang AOae 900wc3 cũng áp cho đồng minh quanh Cương Thi; mật tịch uO/qo ô 12 (+công kích gốc)."
+          "unmodeledMatTich": "Mật tịch uO/qo ô 12 (+công kích gốc).",
+          "aura": "jass:Gvxy/Rv3J AOae 900wc3: +50% tốc chạy, +40% tốc đánh cho đồng minh quanh Cương Thi."
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -13933,12 +13944,14 @@
           "forwardWc3": 150,
           "lifetime": 15,
           "invulnerable": true,
-          "hpFlat": 10000
+          "hpFlat": 10000,
+          "diesWithOwner": true
         },
         "sources": {
           "summon": "jass:hBhrt/sKc3 gồng 3s/(1+Bu); znB tạo Địa Ngục Thi Vương n08Y (Aloc, Avul) cách 150wc3 trước mặt, 15s rồi biến mất (ihs3)",
           "attack": "jass:tB0c mỗi đòn (0.5s, tầm tìm 1500wc3): (40+10L)×(SM+TP+NC+Gân cốt)+Ot độc sát r=150wc3 quanh mục tiêu, zz3 ×1.5 với không phải boss/anh hùng",
-          "unmodeled": "Mật tịch W9/qd/qo/uO ô 13; chủ chết thì Thi Vương chưa biến mất sớm."
+          "unmodeledMatTich": "Mật tịch W9/qd/qo/uO ô 13.",
+          "owner": "jass:ihs3 VjQ(V2J): chủ chết thì RemoveUnit Thi Vương."
         }
       }
     ],
@@ -18853,9 +18866,11 @@
         ],
         "sources": {
           "debuff": "jass:tnidv/zmx 18+2L giây giảm 20% tốc chạy; proc Kim Chử Trấn Ma zzj(100%,5s) + duy trì 60s",
-          "unmodeled": "Thời gian (18+2L) và xác suất Kim Chử Trấn Ma trong JASS lấy cấp ô 4 (Ngũ Chuyển Chỉ) chứ không phải ô 6; ở đây dùng cấp ô 6. Mục tiêu đã có Phá Ma Chú thì JASS báo Trượt. Mật tịch W9/qd chưa port.",
-          "element": "jass:tnidv chỉ lên mục tiêu Âm (z8c==fY); zmx gỡ GH[6] (Âm thành Vô thuộc tính) trong thời gian hiệu lực; bP>=2 (1 Phá Ma Chú), Thủ Lĩnh cần 20 (10 Phá Ma Chú)"
-        }
+          "element": "jass:tnidv chỉ lên mục tiêu Âm (z8c==fY); zmx gỡ GH[6] (Âm thành Vô thuộc tính) trong thời gian hiệu lực; bP>=2 (1 Phá Ma Chú), Thủ Lĩnh cần 20 (10 Phá Ma Chú)",
+          "level": "jass:tnidv F9=18+2×cấp ô 4, ysdc=cấp ô 4+7+KP; mục tiêu đã có A027 thì \"Trượt!\" (không lặp lại được vì zmx gỡ GH[6] nên mục tiêu hết là Âm).",
+          "unmodeledMatTich": "Mật tịch W9/qd ô 6 (giảm E2)."
+        },
+        "levelFromSkillId": "thieu_lam_tt_04"
       }
     ],
     "audio": {
@@ -19827,6 +19842,8 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
+    "controlImmuneSeconds": 15,
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -19882,7 +19899,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3"
+      "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3",
+      "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff."
     }
   },
   {
@@ -19930,6 +19948,7 @@
     "tagDamageBonus": null,
     "comboOpenSeconds": 4,
     "comboOpenDelay": 0.09375,
+    "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
     "effects": [
       {
         "kind": "AoE",
@@ -19971,8 +19990,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3",
-      "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port; Ea5F (+100 kháng khống chế khi đánh) chưa port.",
-      "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối"
+      "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port.",
+      "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
+      "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
     }
   },
   {
@@ -20083,6 +20103,7 @@
     "tagDamageBonus": null,
     "comboOpenSeconds": 4,
     "comboOpenDelay": 0.09375,
+    "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
     "effects": [
       {
         "kind": "AoE",
@@ -20126,7 +20147,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3",
-      "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối"
+      "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
+      "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
     }
   },
   {
@@ -20238,6 +20260,7 @@
       "thieu_lam_vt_05"
     ],
     "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
+    "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
     "effects": [
       {
         "kind": "AoE",
@@ -20281,7 +20304,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3",
-      "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ"
+      "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
+      "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
     }
   },
   {
@@ -20331,6 +20355,7 @@
       "thieu_lam_vt_05"
     ],
     "requiresComboMessage": "Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!",
+    "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
     "effects": [
       {
         "kind": "AoE",
@@ -20374,7 +20399,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:znV/zVh tại origin",
-      "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ"
+      "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
+      "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
     }
   },
   {
@@ -20638,6 +20664,7 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
     "effects": [
       {
         "kind": "Projectile",
@@ -20685,7 +20712,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl"
+      "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl",
+      "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy."
     }
   },
   {
@@ -22323,7 +22351,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "handler": "jass:RxG0/zmI + oJ0mi B2==17",
-      "unmodeled": "Linh Điêu đánh mục tiêu trúng trạng thái có 20% gây tê liệt"
+      "noJass": "Dòng mô tả \"Linh Điêu đánh mục tiêu trúng trạng thái 20% tê liệt\" không có mã JASS (B043 chỉ dùng ở zwv), nên không port."
     }
   },
   {

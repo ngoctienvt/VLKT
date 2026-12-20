@@ -121,6 +121,7 @@ public sealed partial class CombatWorld
         foreach (var e in EntitySource()) if (e.DamageSink == null) Register(e);
         TickRingWalls();
         TickBoundDetonations();
+        TickAllyAuras(dt);
 
         // Đòn trễ đến hạn (theo thứ tự thời gian)
         // Cộng dồn dt và tính delay + wave * interval có thể lệch vài ulp ở cùng nhịp.
@@ -191,6 +192,7 @@ public sealed partial class CombatWorld
         {
             var s = Summons[i];
             s.LifetimeRemaining -= dt;
+            if (s.DiesWithOwner && AllEntities().FirstOrDefault(e => e.Id == s.OwnerId) is not { IsAlive: true }) s.LifetimeRemaining = 0;
             if (s.IsAlive && s.LifetimeRemaining > 0) continue;
             Summons.RemoveAt(i);
             // Cương Thi chết để lại xác của chủ: Ngự Thi Thuật gọi lại được, Phong Ma Tà Chú phong ấn được.

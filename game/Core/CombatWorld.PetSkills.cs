@@ -118,7 +118,7 @@ public sealed partial class CombatWorld
         {
             Id = NewSpawnId("pet"), Name = type.Name, UnitTypeId = type.UnitId, Team = caster.Team, OwnerId = caster.Id, IsSummon = true,
             PetKind = def.PetKind, LifetimeRemaining = def.Lifetime > 0 ? def.Lifetime : double.PositiveInfinity, Level = caster.Level,
-            CollisionRadius = type.CollisionRadius, Invulnerable = def.Invulnerable,
+            CollisionRadius = type.CollisionRadius, Invulnerable = def.Invulnerable, DiesWithOwner = def.DiesWithOwner,
             X = caster.X + Math.Cos(fr) * d, Z = caster.Z - Math.Sin(fr) * d, FacingDeg = caster.FacingDeg,
             BaseStats = new CombatStats
             {

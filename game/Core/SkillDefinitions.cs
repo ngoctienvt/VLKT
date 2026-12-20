@@ -625,6 +625,14 @@ public sealed partial class SkillEffectDef
 
 public sealed class SkillDefinition
 {
+    /// <summary>
+    /// Người thi triển đang có buff này thì trong lúc chiêu chạy được miễn khống chế (fT +100; TLVT: Ea5F của Tiềm Long Túc Diệt Công
+    /// làm La Hán Quyền, Ca Diệp Thối, Vi Đà Quyền, Văn Thù Xuất Vân Thối, Đại Tu Di Chưởng, Thất Bảo Thần Chiếu miễn khống chế).
+    /// </summary>
+    public string ControlImmuneIfCasterBuff { get; set; } = "";
+    /// <summary>Thời gian miễn khống chế cố định (0 = đến khi đòn cuối của lần thi triển xong).</summary>
+    public double ControlImmuneSeconds { get; set; }
+
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
     public string SectId { get; set; } = "";

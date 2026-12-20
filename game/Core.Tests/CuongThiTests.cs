@@ -398,4 +398,39 @@ public class CuongThiTests
         Assert.Contains("Hành trang không đủ chỗ trống.", notes);
         Assert.Equal(2, granted.Count);
     }
+
+    [Fact]
+    public void ThiLietMaCong_AuraSpeedsAlliesNearPet_NotFarOnes()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_12"] = 1;
+        var pet = RaisedPet(w, hero, all);
+        var near = CombatTestKit.Caster(pet.X + 5, pet.Z); near.Id = "ally_near"; all.Add(near); w.Register(near);
+        var far = CombatTestKit.Caster(pet.X + 30, pet.Z); far.Id = "ally_far"; all.Add(far); w.Register(far);
+        Cast(w, hero, "ngu_doc_12");
+        CombatTestKit.Run(w, hero, new[] { pet, near, far }, 2.6);
+        Assert.Contains(pet.Buffs.ActiveBuffs, b => b.Def.Id == "thi_liet_ma_cong");
+        var aura = near.Buffs.ActiveBuffs.Single(b => b.Def.Id == "aura_thi_liet_ma_cong").Def.Modifiers;
+        Assert.Equal(2, aura.Count);
+        Assert.Contains(aura, m => m.Stat == StatKey.TocChayPct && Math.Abs(m.Value - 0.5) < 1e-9);
+        Assert.Contains(aura, m => m.Stat == StatKey.TocDanhPct && Math.Abs(m.Value - 0.4) < 1e-9);
+        Assert.DoesNotContain(far.Buffs.ActiveBuffs, b => b.Def.Id.StartsWith("aura_"));
+        // Ra khỏi 900wc3 thì mất sau một nhịp làm mới.
+        near.X = pet.X + 20;
+        CombatTestKit.Run(w, hero, new[] { pet, near, far }, 0.6);
+        Assert.DoesNotContain(near.Buffs.ActiveBuffs, b => b.Def.Id.StartsWith("aura_"));
+    }
+
+    [Fact]
+    public void VoThienMaCong_ThiVuongVanishesWhenOwnerDies()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_13"] = 1;
+        Cast(w, hero, "ngu_doc_13");
+        CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 3.1);
+        Assert.NotNull(w.PetOf(hero, "quy_vuong"));
+        hero.CurrentHp = 0;
+        CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 0.1);
+        Assert.Null(w.PetOf(hero, "quy_vuong"));
+    }
 }

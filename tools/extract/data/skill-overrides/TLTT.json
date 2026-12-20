@@ -351,9 +351,11 @@
           ],
           "sources": {
             "debuff": "jass:tnidv/zmx 18+2L giây giảm 20% tốc chạy; proc Kim Chử Trấn Ma zzj(100%,5s) + duy trì 60s",
-            "unmodeled": "Thời gian (18+2L) và xác suất Kim Chử Trấn Ma trong JASS lấy cấp ô 4 (Ngũ Chuyển Chỉ) chứ không phải ô 6; ở đây dùng cấp ô 6. Mục tiêu đã có Phá Ma Chú thì JASS báo Trượt. Mật tịch W9/qd chưa port.",
-            "element": "jass:tnidv chỉ lên mục tiêu Âm (z8c==fY); zmx gỡ GH[6] (Âm thành Vô thuộc tính) trong thời gian hiệu lực; bP>=2 (1 Phá Ma Chú), Thủ Lĩnh cần 20 (10 Phá Ma Chú)"
-          }
+            "element": "jass:tnidv chỉ lên mục tiêu Âm (z8c==fY); zmx gỡ GH[6] (Âm thành Vô thuộc tính) trong thời gian hiệu lực; bP>=2 (1 Phá Ma Chú), Thủ Lĩnh cần 20 (10 Phá Ma Chú)",
+            "level": "jass:tnidv F9=18+2×cấp ô 4, ysdc=cấp ô 4+7+KP; mục tiêu đã có A027 thì \"Trượt!\" (không lặp lại được vì zmx gỡ GH[6] nên mục tiêu hết là Âm).",
+            "unmodeledMatTich": "Mật tịch W9/qd ô 6 (giảm E2)."
+          },
+          "levelFromSkillId": "thieu_lam_tt_04"
         }
       ],
       "cast": {

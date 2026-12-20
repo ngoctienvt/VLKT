@@ -109,6 +109,8 @@ public sealed partial class CombatWorld
         if (spec != null && spec.HoldSeconds > 0) StartChannel(caster, skill, res, target, lv);
         if (spec != null && spec.FormSeconds > 0) StartForm(caster, skill, res.CastId);
         foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
+        if (skill.ControlImmuneIfCasterBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == skill.ControlImmuneIfCasterBuff))
+            GrantCastControlImmunity(caster, skill, res, spec);
 
         if (!string.IsNullOrEmpty(skill.HookName) && hooks != null && hooks.TryGetValue(skill.HookName, out var hook))
             hook.OnCast(caster, target, skill, lv, tx, tz);
@@ -450,6 +452,8 @@ public sealed partial class CombatWorld
 
     private void ApplyBuffEffect(CombatEntity caster, SkillEffectDef eff, SkillCastResult res, CombatEntity? target)
     {
+        // tnidv: thời gian và xác suất phụ hiệu của Phá Ma Chú lấy cấp ô 4 chứ không phải ô của chính chiêu.
+        int lvB = eff.LevelFromSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(eff.LevelFromSkillId, 0) : res.Level;
         if (eff.CopyBuff is { } copy) { ApplyCopiedBuff(caster, copy, res); return; }
         if (eff.Buff == null) return;
         if (eff.MatchLastZoneElement && caster.LastZoneElement == null)
@@ -464,9 +468,9 @@ public sealed partial class CombatWorld
             {
                 // Thi triển lại (zBs/zBQ/zms): gỡ rồi gắn lại, tính theo chỉ số gốc của thú.
                 pet.Buffs.Remove(eff.Buff.Id);
-                var pd = LeveledBuff(caster, eff, res.Level);
-                if (eff.Procs.Count > 0) pd = WithBuffProcs(caster, eff, res.Level, pd);
-                pd = WithPetPctMods(caster, pet, eff, res.Level, pd);
+                var pd = LeveledBuff(caster, eff, lvB);
+                if (eff.Procs.Count > 0) pd = WithBuffProcs(caster, eff, lvB, pd);
+                pd = WithPetPctMods(caster, pet, eff, lvB, pd);
                 pet.Buffs.Replace(pd, caster.Id);
                 RaiseBuffGiven(pet, pd, res);
             }
@@ -485,7 +489,7 @@ public sealed partial class CombatWorld
             foreach (var r in recipients)
                 foreach (var id in eff.RemoveTargetBuffIds) r.Buffs.Remove(id);
         }
-        var def = LeveledBuff(caster, eff, res.Level);
+        var def = LeveledBuff(caster, eff, lvB);
         if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el)
         {
             def = CloneBuff(def);
@@ -496,9 +500,9 @@ public sealed partial class CombatWorld
             // Thi triển lại: bỏ buff cũ trước để phụ hiệu tính theo chỉ số gốc của bản thân.
             var list = recipients.ToList();
             foreach (var r in list) r.Buffs.Remove(def.Id);
-            def = LeveledBuff(caster, eff, res.Level);
+            def = LeveledBuff(caster, eff, lvB);
             if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el2) { def = CloneBuff(def); def.OverrideElement = el2; }
-            def = WithBuffProcs(caster, eff, res.Level, def);
+            def = WithBuffProcs(caster, eff, lvB, def);
             foreach (var r in list) { r.Buffs.Replace(def, caster.Id); RaiseBuffGiven(r, def, res); }
             return;
         }
@@ -506,7 +510,7 @@ public sealed partial class CombatWorld
         {
             var list = recipients.ToList();
             foreach (var r in list) r.Buffs.Remove(def.Id);
-            def = LeveledBuff(caster, eff, res.Level);
+            def = LeveledBuff(caster, eff, lvB);
             if (eff.MatchLastZoneElement && caster.LastZoneElement is { } el3) { def = CloneBuff(def); def.OverrideElement = el3; }
             foreach (var r in list) { r.Buffs.Replace(def, caster.Id); RaiseBuffGiven(r, def, res); }
             return;
@@ -709,5 +713,23 @@ public sealed partial class CombatWorld
             Traps.Remove(t);
             OnTrap?.Invoke(ToRecord(t), "cleared");
         }
+    }
+
+    private void GrantCastControlImmunity(CombatEntity caster, SkillDefinition skill, SkillCastResult res, SkillCastSpec? spec)
+    {
+        double seconds = skill.ControlImmuneSeconds;
+        if (seconds <= 0)
+        {
+            double last = _pending.Where(p => p.CastId == res.CastId).Select(p => p.DueAt).DefaultIfEmpty(Time).Max();
+            seconds = Math.Max(Math.Max(last - Time, res.DashSeconds), spec?.HoldSeconds ?? 0);
+            seconds = Math.Max(seconds, 0.1);
+        }
+        var b = new BuffDefinition
+        {
+            Id = "cast_immune_" + skill.Id, Name = skill.Name + " (Miễn khống chế)", Duration = seconds, Dispellable = false,
+            Modifiers = { new StatModifier("cast_immune_" + skill.Id, StatKey.ControlImmunePct, 100) }
+        };
+        caster.Buffs.Replace(b, caster.Id);
+        RaiseBuffGiven(caster, b, res);
     }
 }

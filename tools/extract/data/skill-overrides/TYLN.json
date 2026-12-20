@@ -721,7 +721,7 @@
       ],
       "sources": {
         "handler": "jass:RxG0/zmI + oJ0mi B2==17",
-        "unmodeled": "Linh Điêu đánh mục tiêu trúng trạng thái có 20% gây tê liệt"
+        "noJass": "Dòng mô tả \"Linh Điêu đánh mục tiêu trúng trạng thái 20% tê liệt\" không có mã JASS (B043 chỉ dùng ở zwv), nên không port."
       }
     }
   }

@@ -90,6 +90,8 @@ public sealed class SummonPetDef
     public double Lifetime { get; set; }
     public bool Invulnerable { get; set; }
     public bool ControlImmune { get; set; }
+    /// <summary>Chủ chết thì thú biến mất ngay (ihs3 của Địa Ngục Thi Vương: VjQ(V2J)).</summary>
+    public bool DiesWithOwner { get; set; }
 }
 
 /// <summary>Phong Ma Tà Chú (qCemb/z1d): phong ấn xác trong bán kính thành Thi Phù.</summary>
