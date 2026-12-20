@@ -111,8 +111,6 @@ public partial class MainController : Node3D
         World = new WorldManager { Name = "WorldManager" };
         AddChild(World);
 
-        if (Content.Arenas.Count > 0) World.AddChild(VLKT.World.ArenaVisuals.Build(Content.Arenas, World));
-
         var jsonOpts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         string sectModelsFile = Path.Combine(World.RawDataDir, "sect-models.json");
         if (File.Exists(sectModelsFile))
@@ -302,15 +300,6 @@ public partial class MainController : Node3D
         {
             if (step < 8 || !Net.Sessions.TryGetValue(1, out var s)) { step++; return; }
             timer.Stop();
-            // dg=<mã phụ bản>: vào thẳng phụ bản (bỏ điều kiện) trước khi chụp, để kiểm tra đấu trường riêng.
-            string dgArg = Arg("dg", "");
-            if (dgArg.Length > 0)
-            {
-                s.IsDebugTestMode = true;
-                GD.Print("[FXTEST] dg: " + Net.ActionStartDungeon(1, dgArg, DungeonDifficulty.Normal));
-                await ToSignal(GetTree().CreateTimer(1.5), SceneTreeTimer.SignalName.Timeout);
-                GD.Print($"[FXTEST] hero at {s.Entity.X:F1},{s.Entity.Z:F1} zone={s.ZoneId}");
-            }
             foreach (var m in models)
             {
                 var fx = _vfxDirector.DebugSpawn(m, s.Entity.X, s.Entity.Z + 0.01 * 0, hold);

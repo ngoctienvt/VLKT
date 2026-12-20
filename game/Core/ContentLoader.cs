@@ -54,7 +54,6 @@ public sealed class ContentDatabase
     public Dictionary<string, ItemDefinition> Items { get; } = new();
     public Dictionary<string, EquipmentSetDef> Sets { get; } = new();
     public Dictionary<string, DropTable> DropTables { get; } = new();
-    public List<ArenaDef> Arenas { get; } = new();
     public Dictionary<string, MobDefinition> Mobs { get; } = new();
     public Dictionary<string, NpcDefinition> Npcs { get; } = new();
     public Dictionary<string, QuestDefinition> Quests { get; } = new();
@@ -109,12 +108,6 @@ public sealed class ContentDatabase
         LoadList<NpcDefinition>("npcs.json", x => db.Npcs[x.Id] = x);
         LoadList<QuestDefinition>("quests.json", x => db.Quests[x.Id] = x);
         LoadList<DungeonDefinition>("dungeons.json", x => db.Dungeons[x.Id] = x);
-        // Đấu trường riêng: dời các ải của phụ bản tương ứng vào sân tự thiết kế.
-        LoadList<ArenaDef>("arenas.json", a =>
-        {
-            db.Arenas.Add(a);
-            if (db.Dungeons.TryGetValue(a.DungeonId, out var dg)) ArenaCatalog.ApplyToDungeon(a, dg);
-        });
 
         string npcCatPath = Path.Combine(contentDir, "npc-catalog.json");
         if (File.Exists(npcCatPath))

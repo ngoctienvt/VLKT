@@ -108,9 +108,6 @@ public partial class CoopNetworkManager : Node
         if (Pathing != null)
         {
             GD.Print($"[VLKT] PathingMap loaded: {Pathing.Width}x{Pathing.Height} ({Pathing.CellMeters:F2}m/cell)");
-            var arenas = ArenaCatalog.Load(ProjectSettings.GlobalizePath("res://Content"));
-            foreach (var arena in arenas) ArenaCatalog.Carve(Pathing, arena);
-            if (arenas.Count > 0) GD.Print($"[VLKT] Đấu trường riêng: {arenas.Count} sân đã khoét vào bản đồ đường đi");
             Pathing.RegionSize(0); // dựng vùng liên thông ngay lúc nạp, tránh khựng ở lần sinh quái phụ bản đầu tiên
         }
         else
