@@ -281,7 +281,7 @@ public class ShopResourceTests
         state.ChuyenSinh=4;
         state.SuMonPoints=90000;
         Assert.True(Buy(582));
-        Assert.Equal("map_item_418",Assert.Single(inv.Bag).ItemId);
+        Assert.Equal("map_item_417",Assert.Single(inv.Bag).ItemId);
         Assert.Equal(0,state.HiepNghia);
         Assert.True(AdvanceBook(true));
         Assert.Empty(inv.Bag);
@@ -352,9 +352,9 @@ public class ShopResourceTests
     [InlineData("thieu_lam","vo_tong",4901)]
     [InlineData("vo_dang","dao_gia",4907)]
     [InlineData("con_lon","kiem_ton",4907)]
-    [InlineData("cai_bang","tinh_y",4914)]
-    [InlineData("thuy_yen","linh_nu",4915)]
-    [InlineData("thuy_yen","vu_tien",4916)]
+    [InlineData("cai_bang","tinh_y",4910)]
+    [InlineData("thuy_yen","linh_nu",4916)]
+    [InlineData("thuy_yen","vu_tien",4915)]
     [InlineData("minh_giao","tran_binh",4917)]
     [InlineData("minh_giao","thanh_chien",4914)]
     public void AssassinWeaponUsesBranchAndOnlyEnhancesAttack(string sect,string branch,int code)
@@ -385,8 +385,8 @@ public class ShopResourceTests
     [Theory]
     [InlineData("thieu_lam","vo_tong",226)]
     [InlineData("con_lon","kiem_ton",240)]
-    [InlineData("thuy_yen","linh_nu",417)]
-    [InlineData("thuy_yen","vu_tien",418)]
+    [InlineData("thuy_yen","linh_nu",418)]
+    [InlineData("thuy_yen","vu_tien",417)]
     [InlineData("minh_giao","tran_binh",479)]
     [InlineData("minh_giao","thanh_chien",480)]
     public void BookUsesBranchItemAndChargesOncePerLevel(string sect,string branch,int id)

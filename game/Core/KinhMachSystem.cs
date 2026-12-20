@@ -249,6 +249,10 @@ public static class KinhMachCatalog
         new(19, "- Dương Viêm Bạo: lực tấn công kỹ năng tăng ", 13, "%"),
     };
 
+    /// <summary>
+    /// B2 của map gốc (set B2[lk]=… khi chọn nhánh): 10 = Cái Bang Tịnh Y, 14 = Thiếu Lâm Tục Gia, 16 = Thúy Yên Vũ Tiên, 17 = Thúy Yên Linh Nữ
+    /// (khớp qO/qK yeuquyet10_caibangtinhy, yeuquyet14_thieulamtucgia, yeuquyet16_thuyyenvutien, yeuquyet17_thuyyenlinhnu).
+    /// </summary>
     public static int ResolveWc3SectIndex(string? sectId, string? branchId)
     {
         string s = (sectId ?? "").ToLowerInvariant();
@@ -264,23 +268,23 @@ public static class KinhMachCatalog
             ("vo_dang", "dao_gia") => 7,
             ("vo_dang", "tuc_gia") => 8,
             ("duong_mon", _) => 9,
-            ("thieu_lam", "tuc_gia") => 10,
+            ("thieu_lam", "tuc_gia") => 14,
             ("cai_bang", "o_y") => 11,
             ("ngu_doc", "ta_hiep") => 12,
             ("ngu_doc", "co_su") => 13,
-            ("cai_bang", "tinh_y") => 14,
+            ("cai_bang", "tinh_y") => 10,
             ("con_lon", _) => 15,
-            ("thuy_yen", "linh_nu") => 16,
-            ("thuy_yen", "vu_tien") => 17,
+            ("thuy_yen", "linh_nu") => 17,
+            ("thuy_yen", "vu_tien") => 16,
             ("minh_giao", "tran_binh") => 18,
             ("minh_giao", _) => 19,
-            ("thieu_lam", _) => 10,
+            ("thieu_lam", _) => 14,
             ("duong_gia", _) => 3,
             ("nga_my", _) => 5,
             ("vo_dang", _) => 7,
-            ("cai_bang", _) => 14,
+            ("cai_bang", _) => 10,
             ("ngu_doc", _) => 12,
-            ("thuy_yen", _) => 17,
+            ("thuy_yen", _) => 16,
             _ => 1
         };
     }
