@@ -112,6 +112,18 @@ public partial class CoopNetworkManager
         PushPlayerState(s.PeerId);
     }
 
+    /// <summary>Trao 1 vật phẩm theo chỉ số JASS (vd. Diệu Thủ Quyết trộm đồ); trả tên vật phẩm.</summary>
+    private string? GiveJassItem(CombatEntity e, int jassItem)
+    {
+        if (SessionOfEntity(e.Id) is not { } s) return null;
+        _jassToRuntimeItem ??= (Content.Sandbox?.Links ?? Array.Empty<MapItemLink>())
+            .Where(l => l.RuntimeId != null).GroupBy(l => l.ItemId).ToDictionary(g => g.Key, g => g.First().RuntimeId!);
+        if (!_jassToRuntimeItem.TryGetValue(jassItem, out var id) || !Content.Items.TryGetValue(id, out var def)) return null;
+        if (!s.Inventory.AddItem(id, 1, stackable: def.Slot == EquipSlot.None)) return null;
+        PushPlayerState(s.PeerId);
+        return def.Name;
+    }
+
     /// <summary>Dùng Thi Phù (zpD loại 3): gọi thi thể đã phong ấn ra tại chỗ.</summary>
     private string? TryUseThiPhu(PlayerSession s, ItemDefinition def)
     {

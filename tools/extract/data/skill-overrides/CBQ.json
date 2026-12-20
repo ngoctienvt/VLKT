@@ -183,8 +183,10 @@
           ],
           "sources": {
             "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-            "unmodeled": "Xác suất 25% trộm 1 vật phẩm thu thập từ quái khu luyện công."
-          }
+            "unmodeled": "Mật tịch uO/qo ô 4.",
+            "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
+          },
+          "stealItemChancePct": 25
         }
       ],
       "cast": {

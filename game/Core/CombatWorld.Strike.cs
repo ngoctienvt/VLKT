@@ -363,6 +363,7 @@ public sealed partial class CombatWorld
                         Give(rdb);
                     }
                 }
+                if (h == 0 && !dodged && eff.StealItemChancePct > 0) TrySteal(p.Caster, v, eff.StealItemChancePct);
                 if (h == 0 && !dodged && eff.NonBossTargetHpLossPct > 0 && !v.IsBoss && !v.Invulnerable
                     && v.CurrentHp / Math.Max(1.0, def.MaxHp) > eff.NonBossTargetHpLossPct)
                     v.CurrentHp *= 1.0 - eff.NonBossTargetHpLossPct;

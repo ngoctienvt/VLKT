@@ -755,7 +755,19 @@
           "quang": true,
           "sources": {
             "damage": "jass:zc0/pJzz Kim Đan Hiển Thánh: 10 nhịp mỗi 1s z8y(9.1+3.9L) (L1=1300%), r=$C8=200wc3=3.125m, Quang",
-            "unmodeled": "Hồi sinh đồng đội đã tử vong (40+4L% máu/nội lực, tiêu hao Xá Lợi Kim Đơn)"
+            "revive": "jass:zc0 B3=40+4L, phụ hiệu Cửu Khí Quy Chân (7+L+KP, tối đa 80) → B3=100; đồng minh anh hùng đã chết đầu tiên trong 200wc3 quanh điểm đích, SDO==0; b4>=2 (1 Xá Lợi Kim Đơn) thì zcw: SDO=B3 trong 30s, hiện nút S6o[4]; yjty XC==3 → zqK(…, SDO) \"Đại Bi Chú phục sinh!\"",
+            "unmodeledMatTich": "Mật tịch uO/qo ô 12 (mH: thêm % khi hồi sinh)."
+          },
+          "reviveAlly": {
+            "radius": 3.125,
+            "pctBase": 40,
+            "pctPerLevel": 4,
+            "procName": "Cửu Khí Quy Chân",
+            "fullChanceBase": 7,
+            "fullChancePerLevel": 1,
+            "fullChanceCap": 80,
+            "costItemId": "orig_391_xa_loi_kim_don",
+            "costMessage": "Cần 1 Xá Lợi Kim Đơn để hồi sinh mục tiêu!"
           }
         }
       ],

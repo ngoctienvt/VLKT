@@ -79,6 +79,8 @@ public sealed partial class SkillEffectDef
     public List<SkillEffectDef> OnHit { get; set; } = new();
     /// <summary>Hiệu ứng con OnHit chỉ gắn một lần cho mỗi nạn nhân trong một lần thi triển (vd. Vô Ảnh Ma Cổ znl).</summary>
     public bool OnHitOncePerTarget { get; set; }
+    /// <summary>Xác suất (%) trộm vật phẩm thu thập của quái khu luyện công (Diệu Thủ Quyết z1H: 25).</summary>
+    public double StealItemChancePct { get; set; }
 
     /// <summary>Hiệu ứng con chạy tại điểm cuối của đạn bay dần (điểm dừng hoặc hết tầm).</summary>
     public List<SkillEffectDef> OnEnd { get; set; } = new();

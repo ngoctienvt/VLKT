@@ -153,6 +153,7 @@ public partial class CoopNetworkManager
             case "drop": msg = ActionDropItem(peerId, a); break;
             case "respawn_town": msg = ActionRespawn(s, false); break;
             case "respawn_here": msg = ActionRespawn(s, true); break;
+            case "respawn_daibi": msg = ActionAcceptDaiBi(s); break;
             case "move": msg = s.Inventory.TryMoveBagItem(a, n, out var mvErr) ? "" : mvErr; break;
             case "split": msg = s.Inventory.TrySplitStack(a, n, out var spErr) ? "Đã tách chồng vật phẩm." : spErr; break;
             case "sort": s.Inventory.SortBag(Content.Items); msg = "Đã sắp xếp túi."; break;

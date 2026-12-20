@@ -94,6 +94,18 @@ public sealed partial class CombatWorld
     public Action<CombatEntity, int>? GrantThiPhu { get; set; }
     /// <summary>Mã đơn vị gốc của quái (n082…); mặc định UnitTypeId.</summary>
     public Func<CombatEntity, string>? RawUnitIdOf { get; set; }
+    /// <summary>Host trao vật phẩm theo chỉ số JASS vào hành trang người chơi; trả tên vật phẩm, null nếu không trao được.</summary>
+    public Func<CombatEntity, int, string?>? GiveJassItem { get; set; }
+
+    /// <summary>z1H: quái khu luyện công có vật phẩm thu thập → xác suất chancePct trộm 1 cái.</summary>
+    private void TrySteal(CombatEntity caster, CombatEntity victim, double chancePct)
+    {
+        if (!caster.IsPlayer || GiveJassItem == null) return;
+        string raw = RawUnitIdOf?.Invoke(victim) ?? victim.UnitTypeId;
+        if (!StealData.ItemByUnit.TryGetValue(raw, out int item)) return;
+        if (Rng.NextDouble() * 100 > chancePct) return;
+        if (GiveJassItem(caster, item) is { } name) Notify(caster, $"Từ trên người {victim.Name} trộm được {name}");
+    }
 
     /// <summary>zB7/zBS (Oán Hồn), znB (Địa Ngục Thi Vương).</summary>
     private void SummonPetAt(CombatEntity caster, SkillEffectDef eff, int lv, SkillCastResult res)

@@ -144,6 +144,8 @@ public partial class CoopNetworkManager : Node
         Combat.OnNotice += (e, msg) => { if (SessionOfEntity(e.Id) is { } ns) SendSystemMsgToPeer(ns.PeerId, msg); };
         Combat.HasBagSpace = e => SessionOfEntity(e.Id) is not { } bs || bs.Inventory.Bag.Count < bs.Inventory.MaxBagSlots;
         Combat.GrantThiPhu = GrantThiPhu;
+        Combat.GiveJassItem = GiveJassItem;
+        Combat.OfferRevive = OfferReviveNear;
         Combat.RawUnitIdOf = e => Content.Mobs.TryGetValue(e.UnitTypeId, out var md) && !string.IsNullOrEmpty(md.RawUnitId) ? md.RawUnitId! : e.UnitTypeId;
         Combat.OnChannel += c => BroadcastCombatEvent(CombatNetEvents.Channel, CombatNetEvents.Serialize(CombatNetEvents.ToDto(c)));
         Combat.OnStopOrder += entity =>

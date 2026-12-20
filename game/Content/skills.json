@@ -291,8 +291,10 @@
         ],
         "sources": {
           "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-          "unmodeled": "Xác suất 25% trộm 1 vật phẩm thu thập từ quái khu luyện công. Bonus trang bị Xg>0 (z1L): gây độc sát 99*Thân pháp + Độc sát trong 15s."
-        }
+          "unmodeled": "Bonus trang bị Xg>0 (z1L): gây độc sát 99*Thân pháp + Độc sát trong 15s. Mật tịch uO/qo ô 4.",
+          "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
+        },
+        "stealItemChancePct": 25
       }
     ],
     "audio": {
@@ -554,12 +556,66 @@
         },
         "sources": {
           "buff": "jass:qhdr/mKp9t/zB0/zBw channel 2s (haste), học trộm buff chủ động đồng đội (r=400wc3) hoặc ngẫu nhiên 1/9 buff môn phái khác trong 10+2L giây.",
-          "unmodeled": "Sao chép buff chủ động của 9 môn phái khác (VW5)."
+          "copyBuff": "jass:mKp9t/zB0 đồng minh anh hùng đầu tiên trong 400wc3 → zBw: B2 1,2,3,4,5,8,10,15,16 → D4i 1..9, không thì GetRandomInt(1,9); zw2 c2=min(L7,8), F9=10+2L: zdY TLVT12, znK TLTT9, zEm DGT8, zEG DGC9, zdv NMK7, zle VDB11, zOy CBQ12, zdS CLTS12, zBr(zBa) TYVT11, tất cả chỉ lên người thi triển",
+          "unmodeledMatTich": "Mật tịch uO/qo ô 7 (+giây)."
         },
         "targetTeam": "Self",
         "radius": 0.1,
         "buffDurationBase": 10,
-        "buffDurationPerLevel": 2
+        "buffDurationPerLevel": 2,
+        "copyBuff": {
+          "radius": 6.25,
+          "levelCap": 8,
+          "durationBase": 10,
+          "durationPerLevel": 2,
+          "sources": [
+            {
+              "sectId": "thieu_lam",
+              "branch": "vo_tong",
+              "skillId": "thieu_lam_vt_12"
+            },
+            {
+              "sectId": "thieu_lam",
+              "branch": "thien_tong",
+              "skillId": "thieu_lam_tt_09"
+            },
+            {
+              "sectId": "duong_gia",
+              "branch": "thuong_ky",
+              "skillId": "duong_gia_08"
+            },
+            {
+              "sectId": "duong_gia",
+              "branch": "cung_ky",
+              "skillId": "duong_gia_ck_09"
+            },
+            {
+              "sectId": "nga_my",
+              "branch": "phat_gia",
+              "skillId": "nga_my_07"
+            },
+            {
+              "sectId": "vo_dang",
+              "branch": "tuc_gia",
+              "skillId": "vo_dang_tg_11"
+            },
+            {
+              "sectId": "cai_bang",
+              "branch": "tinh_y",
+              "skillId": "cai_bang_ty_12"
+            },
+            {
+              "sectId": "con_lon",
+              "branch": "thien_su",
+              "skillId": "con_lon_12"
+            },
+            {
+              "sectId": "thuy_yen",
+              "branch": "vu_tien",
+              "skillId": "thuy_yen_11"
+            }
+          ]
+        }
       }
     ],
     "audio": {
@@ -1614,8 +1670,10 @@
         ],
         "sources": {
           "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-          "unmodeled": "Xác suất 25% trộm 1 vật phẩm thu thập từ quái khu luyện công."
-        }
+          "unmodeled": "Mật tịch uO/qo ô 4.",
+          "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
+        },
+        "stealItemChancePct": 25
       }
     ],
     "audio": {
@@ -16418,7 +16476,19 @@
         "quang": true,
         "sources": {
           "damage": "jass:zc0/pJzz Kim Đan Hiển Thánh: 10 nhịp mỗi 1s z8y(9.1+3.9L) (L1=1300%), r=$C8=200wc3=3.125m, Quang",
-          "unmodeled": "Hồi sinh đồng đội đã tử vong (40+4L% máu/nội lực, tiêu hao Xá Lợi Kim Đơn)"
+          "revive": "jass:zc0 B3=40+4L, phụ hiệu Cửu Khí Quy Chân (7+L+KP, tối đa 80) → B3=100; đồng minh anh hùng đã chết đầu tiên trong 200wc3 quanh điểm đích, SDO==0; b4>=2 (1 Xá Lợi Kim Đơn) thì zcw: SDO=B3 trong 30s, hiện nút S6o[4]; yjty XC==3 → zqK(…, SDO) \"Đại Bi Chú phục sinh!\"",
+          "unmodeledMatTich": "Mật tịch uO/qo ô 12 (mH: thêm % khi hồi sinh)."
+        },
+        "reviveAlly": {
+          "radius": 3.125,
+          "pctBase": 40,
+          "pctPerLevel": 4,
+          "procName": "Cửu Khí Quy Chân",
+          "fullChanceBase": 7,
+          "fullChancePerLevel": 1,
+          "fullChanceCap": 80,
+          "costItemId": "orig_391_xa_loi_kim_don",
+          "costMessage": "Cần 1 Xá Lợi Kim Đơn để hồi sinh mục tiêu!"
         }
       }
     ],

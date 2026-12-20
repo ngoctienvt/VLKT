@@ -167,6 +167,7 @@ public sealed partial class CombatWorld
             default: ScheduleDamage(caster, skill, eff, idx, lv, target, res, immediate); break;
         }
         if (eff.RingWall is { } ring) CreateRingWall(caster, ring, lv, res.TargetX, res.TargetZ);
+        if (eff.ReviveAlly is { } revive) TryOfferRevive(caster, revive, lv, res.TargetX, res.TargetZ);
     }
 
     private void ScheduleDamage(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv,
@@ -449,6 +450,7 @@ public sealed partial class CombatWorld
 
     private void ApplyBuffEffect(CombatEntity caster, SkillEffectDef eff, SkillCastResult res, CombatEntity? target)
     {
+        if (eff.CopyBuff is { } copy) { ApplyCopiedBuff(caster, copy, res); return; }
         if (eff.Buff == null) return;
         if (eff.MatchLastZoneElement && caster.LastZoneElement == null)
         {
