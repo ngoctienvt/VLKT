@@ -345,7 +345,23 @@
       ],
       "passiveMods": [],
       "sources": {
-        "unmodeled": "jass:L105952 M9Ct Vô Ngã Tâm Pháp: khi nội lực >30%, triệt tiêu tối đa 17+3L% sát thương (mỗi điểm nội lực triệt tiêu 2+L sát thương)"
+        "aura": "jass:L119678 học ô 6 thêm M9Ct (Aspb chứa BHZA Endurance Aura 900wc3, buff B017). zqd L105952: anh hùng mang B017 khi nội lực >30% hút (.17+.03L) sát thương, tốn 1 nội lực mỗi (2+L) sát thương; L là cấp ô 6 của người bị đánh. Giảm tiêu hao theo mật tịch (uO/qo) chưa port."
+      },
+      "aura": {
+        "radius": 14.0625,
+        "heroesOnly": true,
+        "buff": {
+          "id": "vo_nga_tam_phap",
+          "name": "Vô Ngã Tâm Pháp",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 1000000000,
+          "manaShieldAbsorbBase": 0.17,
+          "manaShieldAbsorbPerLevel": 0.03,
+          "manaShieldRatioBase": 2,
+          "manaShieldRatioPerLevel": 1,
+          "manaShieldLevelSkillId": "vo_dang_06"
+        }
       }
     },
     "7": {

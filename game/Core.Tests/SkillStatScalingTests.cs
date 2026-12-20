@@ -245,3 +245,41 @@ public class CamKhucDurationTests
         Assert.Equal(expected, eff.BaseWavesFor(hero, 1));
     }
 }
+
+public class ManaShieldTests
+{
+    private static CombatEntity Hero(int lv, double mp)
+    {
+        var h = new CombatEntity { Id = "h", IsPlayer = true };
+        if (lv > 0) h.SkillLevels["vn"] = lv;
+        h.CurrentMp = mp;
+        h.Buffs.Apply(new BuffDefinition { Id = "vn", Duration = 1e9, ManaShieldAbsorbBase = 0.17, ManaShieldAbsorbPerLevel = 0.03,
+            ManaShieldRatioBase = 2, ManaShieldRatioPerLevel = 1, ManaShieldLevelSkillId = "vn" }, "h");
+        return h;
+    }
+
+    [Fact]
+    public void AbsorbsPctAndSpendsManaPerRatio()
+    {
+        var h = Hero(10, 0); double max = h.GetEffectiveStats().MaxMp; h.CurrentMp = max;
+        // L10: hút 47%, 1 nội lực / 12 sát thương. 1200 → hút 564, tốn 47.
+        double left = ManaShieldRules.Apply(h, 1200);
+        Assert.Equal(636, left, 6);
+        Assert.Equal(max - 47, h.CurrentMp, 6);
+    }
+
+    [Fact]
+    public void NoEffectAtOrBelow30PctMana()
+    {
+        var h = Hero(10, 0); double max = h.GetEffectiveStats().MaxMp; h.CurrentMp = max * 0.3;
+        Assert.Equal(1000, ManaShieldRules.Apply(h, 1000), 6);
+    }
+
+    [Fact]
+    public void Content_VoNgaAura()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var b = db.Skills["vo_dang_06"].Aura!.Buff;
+        Assert.Equal(0.17, b.ManaShieldAbsorbBase, 6); Assert.Equal(1, b.ManaShieldRatioPerLevel, 6); Assert.Equal("vo_dang_06", b.ManaShieldLevelSkillId);
+    }
+}

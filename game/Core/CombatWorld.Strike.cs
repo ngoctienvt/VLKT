@@ -252,6 +252,7 @@ public sealed partial class CombatWorld
                             dealt *= 0.5;
                     }
                 }
+                if (dealt > 0 && !oneHit) dealt = Math.Max(0, ManaShieldRules.Apply(v, dealt));
                 // Đòn không có hệ số (map gốc không gọi VrK, chỉ khống chế / trừ % sinh lực) thì không gây sát thương.
                 bool noDamage = flat == 0 && scale == 0;
                 if (noDamage) dealt = 0;
