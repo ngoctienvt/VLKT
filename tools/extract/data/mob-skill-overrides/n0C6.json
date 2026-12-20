@@ -1,0 +1,21 @@
+{
+  "unitId": "n0C6",
+  "name": "Thi Hoàng",
+  "abilities": {
+    "attack": {
+      "fn": "zFZ",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0C6: FE = BaseDamage*OV(=1)*nI0o8*5 → zFZ(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zid",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0C6: fw*OV*nI0o8*16 → zid(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zij",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0C6: FE = BaseDamage*OV*nI0o8*16 → zij(lA,FE)"
+    }
+  }
+}

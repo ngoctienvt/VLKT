@@ -1,0 +1,45 @@
+{
+  "functionName": "zd8",
+  "template": "area",
+  "jass": "zd8 → rvz5: 10 nhịp tại tọa độ cố định r800",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 12.5,
+    "damageKind": "Internal",
+    "waves": 10,
+    "waveInterval": 1,
+    "delay": 1
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "MGB_trankythuy.mdl",
+      "anchor": "target",
+      "scale": 0.6,
+      "heightOffset": -0.15625,
+      "hold": 10
+    }
+  ],
+  "perUnit": {
+    "n0EZ": {
+      "effect": {
+        "shape": "SelfCircle"
+      },
+      "vfx": [
+        {
+          "kind": "point",
+          "model": "MGB_trankythuy.mdl",
+          "anchor": "caster",
+          "scale": 0.6,
+          "heightOffset": -0.15625,
+          "hold": 10
+        }
+      ]
+    }
+  },
+  "sources": {
+    "geometry": "jass:zd8 sQ/sj; z0X f9,fx; z0C c7,cZ",
+    "damage": "jass:rvz5 VrK WV se=10 every 1s",
+    "vfx": "jass:zd8 DD8 scale .6 z-10; DDD=e00N"
+  }
+}

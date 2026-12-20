@@ -25,6 +25,9 @@ public sealed class ProgressionState
     public Dictionary<string, int> CraftResources { get; set; } = new();
     public int MilitaryRank { get; set; }
     public int MilitaryExchanges { get; set; }
+    public RepeatableQuestState Repeatable { get; set; } = new();
+    public Dictionary<string,int> GatherLevels { get; set; } = new();
+    public Dictionary<string,int> GatherExperience { get; set; } = new();
     public Dictionary<int, int> MilitarySupplies { get; set; } = new();
     public int CongTrang { get; set; } = 0;      // Công trạng Chiến Trường (Đô Thống = 50000...)
     public int QuanCong { get; set; } = 0;       // Quân công
@@ -44,6 +47,7 @@ public sealed class ProgressionState
         HoatBat = MatchKills = MatchMedalsClaimed = 0;
         ClaimedRewards.RemoveWhere(key => key.StartsWith("hoatbat_", StringComparison.Ordinal));
         ActivityMatchId = matchId;
+        Repeatable.EnterMatch(matchId);
     }
 
     public string ClaimHeroMedal()
@@ -86,7 +90,13 @@ public sealed class ProgressionState
         {
             case "tang_kiem": TichLuy = Math.Max(0, TichLuy + delta); break;
             case "tu_quang": TuQuangPoints = Math.Max(0, TuQuangPoints + delta); break;
-            case "cong_trang": CongTrang = Math.Max(0, CongTrang + delta); break;
+            case "cong_trang":
+                CongTrang = (int)Math.Clamp((long)CongTrang + delta, 0, 450000);
+                MilitaryRank = CongTrang switch {
+                    >= 450000 => 6, >= 300000 => 5, >= 150000 => 4,
+                    >= 50000 => 3, >= 20000 => 2, >= 10000 => 1, _ => 0
+                };
+                break;
             case "quan_cong": QuanCong = Math.Max(0, QuanCong + delta); break;
             case "su_mon": SuMonPoints = Math.Max(0, SuMonPoints + delta); break;
             case "hiep_nghia": HiepNghia = Math.Max(0, HiepNghia + delta); break;
@@ -143,6 +153,11 @@ public sealed class ProgressionState
     public string GuildName { get; set; } = "";
     public Dictionary<string,DateTimeOffset> GuildBoostUntil { get; set; } = new();
     public int GuildLevel { get; set; } = 1;
+    // wAkg: all 99 K2 rows sum to 10 at offsets 13/14; zlx gives 18 - 10.
+    public int? GuildDaTauFactor { get; set; } = 8;
+    public int GuildMemberBonus { get; set; } = 8;
+    public int GuildMemberWeight { get; set; }
+    public int GuildMemberDivisor { get; set; } = 10;
     public long GuildFund { get; set; } = 0;
 
     // Mật Tịch & Danh Hiệu

@@ -1,0 +1,26 @@
+{
+  "unitId": "n0FF",
+  "name": "Hạo Hãn Kiếm Tôn",
+  "abilities": {
+    "attack": {
+      "fn": "znm",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0FF: fw*OV*nI0o8*5 → znm(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zLP",
+      "feCoef": 24,
+      "feSource": "jass:z0C n0FF: FE = BaseDamage*OV*nI0o8*24 → zLP(lA,FE,c7,cZ,2)"
+    },
+    "instant": {
+      "fn": "zL4",
+      "feCoef": 20,
+      "feSource": "jass:z0B n0FF: BaseDamage*OV*nI0o8*20 → zL4(lA,FE)"
+    },
+    "line": {
+      "fn": "zLI",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0FF: BaseDamage*OV*nI0o8*20 → zLI(lA,FE)"
+    }
+  }
+}

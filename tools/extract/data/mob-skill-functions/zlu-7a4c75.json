@@ -1,0 +1,84 @@
+{
+  "functionName": "zLu",
+  "template": "area",
+  "jass": "zLu → Ven: nhảy cao 300wc3 trong 1s, nuqja nổ tại điểm cố định 350wc3, choáng 3s",
+  "effects": [
+    {
+      "kind": "Dash",
+      "dashDistance": 21.875,
+      "dashSeconds": 1,
+      "dashJumpHeight": 4.6875,
+      "dashDamages": false,
+      "statScale": 0
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "delay": 1,
+      "radius": 5.46875,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zLu",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "duration": 3
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "CBB_effect1.mdl",
+      "at": 1,
+      "anchor": "target"
+    }
+  ],
+  "sources": {
+    "move": "jass:Ven(lA,c7,cZ,$12C,1)",
+    "damage": "jass:nuqja VrK fW ML=FE, zzQ 100% 3s",
+    "area": "jass:nuqja M2/Mi cố định, $15E",
+    "vfx": "jass:nuqja Mg=CBB_effect1.mdl"
+  },
+  "perUnit": {
+    "n0DO.line": {
+      "effects": [
+        {
+          "kind": "Dash",
+          "dashDistance": 0,
+          "dashSeconds": 1,
+          "dashJumpHeight": 4.6875,
+          "dashDamages": false,
+          "statScale": 0
+        },
+        {
+          "shape": "SelfCircle",
+          "damageKind": "Physical",
+          "delay": 1,
+          "radius": 5.46875,
+          "hitBuffs": [
+            {
+              "id": "stun_boss_zLu",
+              "name": "Choáng",
+              "isDebuff": true,
+              "control": "Stun",
+              "duration": 3
+            }
+          ]
+        }
+      ],
+      "vfx": [
+        {
+          "kind": "point",
+          "model": "CBB_effect1.mdl",
+          "at": 1,
+          "anchor": "caster"
+        }
+      ],
+      "sources": {
+        "move": "jass:z0K gọi zLu tại f9,fx của boss"
+      }
+    }
+  }
+}

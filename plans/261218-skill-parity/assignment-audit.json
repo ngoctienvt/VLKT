@@ -1,0 +1,5813 @@
+{
+  "summary": {
+    "bySlot": {
+      "instant": {
+        "rows": 183,
+        "slots": 139,
+        "generated": 108,
+        "missing": 31
+      },
+      "line": {
+        "rows": 163,
+        "slots": 133,
+        "generated": 100,
+        "missing": 33
+      },
+      "attack": {
+        "rows": 93,
+        "slots": 93,
+        "generated": 93,
+        "missing": 0
+      },
+      "point": {
+        "rows": 136,
+        "slots": 136,
+        "generated": 105,
+        "missing": 31
+      }
+    },
+    "repeatedSlots": 13,
+    "additionalCalls": 74,
+    "rows": 575,
+    "slots": 501,
+    "generated": 406,
+    "extra": 12,
+    "counts": {
+      "missing": 97,
+      "inline-review": 3
+    },
+    "comparisons": {
+      "hex-only": 71,
+      "color-and-number-format": 28,
+      "same": 150,
+      "rawcode-label-and-format": 9
+    }
+  },
+  "extra": [
+    "n039.attack",
+    "n04A.attack",
+    "n04D.attack",
+    "n04O.attack",
+    "n04Q.attack",
+    "n04U.attack",
+    "n06W.attack",
+    "n07O.attack",
+    "n07P.attack",
+    "n07Z.attack",
+    "n08E.attack",
+    "n0FA.attack"
+  ],
+  "rawOnly": [],
+  "assignments": [
+    {
+      "id": "n02K.instant",
+      "fn": "zmQ",
+      "args": "$64,f9,fx",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zmQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n02K.line",
+      "fn": "zFf",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zFf",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n02M.attack",
+      "fn": "zdE",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "zdE",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n02M.instant",
+      "fn": "zOT",
+      "args": "GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n02M.line",
+      "fn": "zgj",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgj",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n02M.point",
+      "fn": "zm5",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zm5",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n02Z.instant",
+      "fn": "ziz",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "ziz",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n02Z.line",
+      "fn": "ziV",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "ziV",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n030.instant",
+      "fn": "znp",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "znp",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n030.point",
+      "fn": "zn3",
+      "args": "FE,FE,c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zn3",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n032.instant",
+      "fn": "zmQ",
+      "args": "$64,f9,fx",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zmQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n032.line",
+      "fn": "zd3",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zd3",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n032.point",
+      "fn": "zET",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zET",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n033.instant",
+      "fn": "zgn",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgn",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n033.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n033.point",
+      "fn": "zcq",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zcq",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n039.line",
+      "fn": "zi9",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zi9",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n039.point",
+      "fn": "ziw",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "ziw",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03A.attack",
+      "fn": "zLX",
+      "args": "",
+      "fe": 10,
+      "comparison": "hex-only",
+      "override": "zLX",
+      "overrideFe": 10,
+      "issues": []
+    },
+    {
+      "id": "n03A.instant",
+      "fn": "zOu",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zOu",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03A.line",
+      "fn": "z2y",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2y",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03A.point",
+      "fn": "zOf",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n03H.instant",
+      "fn": "zOT",
+      "args": "GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03H.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03S.attack",
+      "fn": "zFZ",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zFZ",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n03S.line",
+      "fn": "ziQ",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "ziQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03S.point",
+      "fn": "zET",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zET",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03X.instant",
+      "fn": "zOT",
+      "args": "GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n03X.point",
+      "fn": "zHu",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHu",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n043.instant",
+      "fn": "zgK",
+      "args": "24",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgK",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n043.point",
+      "fn": "znT",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "znT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04A.instant",
+      "fn": "zlP",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlP",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04A.point",
+      "fn": "zlM",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlM",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04D.instant",
+      "fn": "zH5",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zH5",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04D.line",
+      "fn": "zHT",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04E.instant",
+      "fn": "ziB",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "ziB",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n04E.point",
+      "fn": "zid",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zid",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04G.instant",
+      "fn": "z2Q",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2Q",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04G.line",
+      "fn": "z2y",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2y",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04G.point",
+      "fn": "zm5",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zm5",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04H.instant",
+      "fn": "z2e",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2e",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04H.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04H.point",
+      "fn": "z2s",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2s",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04J.instant",
+      "fn": "zi8",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zi8",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04J.point",
+      "fn": "ziS",
+      "args": "BL",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n04M.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n04M.instant",
+      "fn": "ziv",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "ziv",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04M.line",
+      "fn": "ziM",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "ziM",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04O.instant",
+      "fn": "zlN",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlN",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04O.line",
+      "fn": "zlu",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n04O.point",
+      "fn": "zlb",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlb",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04P.instant",
+      "fn": "zLZ",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLZ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04P.line",
+      "fn": "zL3",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zL3",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04P.point",
+      "fn": "zLU",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLU",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04Q.instant",
+      "fn": "zlr",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlr",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04Q.line",
+      "fn": "zgg",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgg",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04Q.point",
+      "fn": "z2U",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2U",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04S.instant",
+      "fn": "z2k",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2k",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04S.line",
+      "fn": "z2t",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2t",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04S.point",
+      "fn": "zid",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zid",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04T.attack",
+      "fn": "zm3",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zm3",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n04T.instant",
+      "fn": "zgn",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgn",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04T.line",
+      "fn": "zLE",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04U.instant",
+      "fn": "zHz",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHz",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04U.line",
+      "fn": "zHL",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHL",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04U.point",
+      "fn": "zOB",
+      "args": "$64,c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n04W.attack",
+      "fn": "z26",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "z26",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n04W.instant",
+      "fn": "z2S",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2S",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04X.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n04X.instant",
+      "fn": "zgL",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgL",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04X.line",
+      "fn": "zg8",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zg8",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n04X.point",
+      "fn": "zgG",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgG",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n050.instant",
+      "fn": "z2i",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "inline-review"
+      ]
+    },
+    {
+      "id": "n050.line",
+      "fn": "z2g",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "inline-review"
+      ]
+    },
+    {
+      "id": "n050.point",
+      "fn": "z22",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "inline-review"
+      ]
+    },
+    {
+      "id": "n054.attack",
+      "fn": "zi2",
+      "args": "BL",
+      "fe": 4,
+      "comparison": "same",
+      "override": "zi2",
+      "overrideFe": 4,
+      "issues": []
+    },
+    {
+      "id": "n054.instant",
+      "fn": "ziF",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "ziF",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n054.line",
+      "fn": "zBT",
+      "args": "f9,fx,cY,ilqu",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n054.line",
+      "fn": "zBT",
+      "args": "f9,fx,cY,ilqu-10",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n054.line",
+      "fn": "zBT",
+      "args": "f9,fx,cY,ilqu-20",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n054.line",
+      "fn": "zBT",
+      "args": "f9,fx,cY,ilqu+10",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n054.line",
+      "fn": "zBT",
+      "args": "f9,fx,cY,ilqu+20",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n054.point",
+      "fn": "zig",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zig",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05S.attack",
+      "fn": "zm2",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zm2",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n05S.line",
+      "fn": "zgy",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgy",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05T.instant",
+      "fn": "zgT",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05T.point",
+      "fn": "zgh",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgh",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05U.line",
+      "fn": "zFA",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zFA",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05U.point",
+      "fn": "zoB",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zoB",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+30,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+60,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+90,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$78,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$96,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$B4,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$D2,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$F0,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$10E,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$12C,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$14A,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.line",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu-15,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.line",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.line",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+15,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05V.point",
+      "fn": "znT",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "znT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05W.instant",
+      "fn": "zgl",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgl",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05W.line",
+      "fn": "zgg",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgg",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05X.instant",
+      "fn": "zLI",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zLI",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05X.line",
+      "fn": "zLt",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLt",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n05X.point",
+      "fn": "zLP",
+      "args": "c7,cZ,1",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLP",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06G.instant",
+      "fn": "z21",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z21",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06G.line",
+      "fn": "zOK",
+      "args": "f9,fx,ilqu-30",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06G.line",
+      "fn": "zOK",
+      "args": "f9,fx,ilqu",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06G.line",
+      "fn": "zOK",
+      "args": "f9,fx,ilqu+30",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06G.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 16,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06H.instant",
+      "fn": "zL1",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06H.line",
+      "fn": "zLo",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06H.point",
+      "fn": "zcq",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zcq",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06I.attack",
+      "fn": "znm",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "znm",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n06I.point",
+      "fn": "zBB",
+      "args": "c7,cZ,GetUnitFacing(lA),true",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zBB",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06J.attack",
+      "fn": "znm",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "znm",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n06J.point",
+      "fn": "zBB",
+      "args": "c7,cZ,GetUnitFacing(lA),true",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zBB",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06K.instant",
+      "fn": "zgn",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgn",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06K.point",
+      "fn": "z2U",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2U",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06L.instant",
+      "fn": "zgW",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zgW",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n06L.point",
+      "fn": "zOB",
+      "args": "$64,c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06M.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06N.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06U.instant",
+      "fn": "zHI",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHI",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06U.line",
+      "fn": "zH4",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06V.instant",
+      "fn": "zia",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06V.line",
+      "fn": "z_B",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06V.point",
+      "fn": "zoB",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zoB",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06W.instant",
+      "fn": "z2f",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n06W.line",
+      "fn": "z2w",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2w",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n06W.point",
+      "fn": "z2N",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2N",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n071.attack",
+      "fn": "zFZ",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zFZ",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n071.line",
+      "fn": "ziQ",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "ziQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n071.point",
+      "fn": "zET",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zET",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n072.instant",
+      "fn": "z2A",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2A",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n072.line",
+      "fn": "z2G",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2G",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n072.point",
+      "fn": "z2C",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2C",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n073.instant",
+      "fn": "zg4",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zg4",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n073.line",
+      "fn": "zgI",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgI",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n073.point",
+      "fn": "zgJ",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgJ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n074.instant",
+      "fn": "zLQ",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zLQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n074.line",
+      "fn": "zLT",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n074.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 16,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n075.attack",
+      "fn": "znm",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "znm",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n075.instant",
+      "fn": "zHw",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHw",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n075.line",
+      "fn": "zHG",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHG",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n075.point",
+      "fn": "zH9",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n07N.instant",
+      "fn": "zgr",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgr",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07N.line",
+      "fn": "zgg",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgg",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07N.point",
+      "fn": "zga",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zga",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07O.instant",
+      "fn": "zHO",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n07O.line",
+      "fn": "zLq",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLq",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07O.point",
+      "fn": "zHn",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHn",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07P.line",
+      "fn": "zHl",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n07Q.attack",
+      "fn": "zBx",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zBx",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n07Q.instant",
+      "fn": "zn4",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zn4",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07Q.line",
+      "fn": "znJ",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "znJ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07Q.point",
+      "fn": "zn3",
+      "args": "FE,FE,c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zn3",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07R.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n07R.instant",
+      "fn": "zgB",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgB",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07R.line",
+      "fn": "zgc",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgc",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07R.point",
+      "fn": "zgd",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n07W.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n07W.line",
+      "fn": "z24",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n07W.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 16,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07X.line",
+      "fn": "ziA",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "ziA",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07X.point",
+      "fn": "ziq",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "ziq",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07Y.instant",
+      "fn": "zll",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n07Y.line",
+      "fn": "zlg",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlg",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07Z.instant",
+      "fn": "zgW",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zgW",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n07Z.line",
+      "fn": "zFA",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zFA",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n07Z.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 16,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n080.attack",
+      "fn": "zOa",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zOa",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n080.instant",
+      "fn": "zgn",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgn",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n080.line",
+      "fn": "zLE",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n080.point",
+      "fn": "zHp",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zHp",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n081.attack",
+      "fn": "zLw",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "zLw",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n081.instant",
+      "fn": "zgS",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgS",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n081.line",
+      "fn": "zis",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n081.point",
+      "fn": "zg6",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n082.instant",
+      "fn": "zHd",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHd",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n083.line",
+      "fn": "zLW",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n084.line",
+      "fn": "zFA",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zFA",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n084.point",
+      "fn": "z2U",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2U",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n085.instant",
+      "fn": "zHc",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHc",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n085.line",
+      "fn": "zHF",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHF",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n085.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 16,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n086.instant",
+      "fn": "ziX",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "ziX",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n086.line",
+      "fn": "zin",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zin",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n086.point",
+      "fn": "zio",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zio",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n087.instant",
+      "fn": "zl3",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zl3",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n087.line",
+      "fn": "zly",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n087.point",
+      "fn": "zoB",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zoB",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n088.instant",
+      "fn": "zOj",
+      "args": "FE/2,f9,fx,cY,GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zOj",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n088.line",
+      "fn": "zLr",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n088.point",
+      "fn": "zLu",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zLu",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n089.instant",
+      "fn": "zge",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n089.line",
+      "fn": "zlD",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n089.point",
+      "fn": "zgs",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgs",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08A.instant",
+      "fn": "zL9",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08A.line",
+      "fn": "zLq",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLq",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08A.point",
+      "fn": "zLC",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zLC",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08B.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n08B.instant",
+      "fn": "zHf",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHf",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08B.line",
+      "fn": "zHb",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHb",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08B.point",
+      "fn": "zHp",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHp",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08C.attack",
+      "fn": "zLw",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "zLw",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n08C.instant",
+      "fn": "zLN",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08C.line",
+      "fn": "zLx",
+      "args": "ilqu",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLx",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08C.line",
+      "fn": "zLx",
+      "args": "ilqu+30",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLx",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08C.line",
+      "fn": "zLx",
+      "args": "ilqu-30",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLx",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08C.point",
+      "fn": "zLu",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zLu",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08D.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n08D.instant",
+      "fn": "z2o",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08D.line",
+      "fn": "z2E",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2E",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08D.point",
+      "fn": "z2B",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2B",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08E.instant",
+      "fn": "z2Z",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08E.line",
+      "fn": "zHT",
+      "args": "ilqu",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08E.line",
+      "fn": "zHT",
+      "args": "ilqu+15",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08E.line",
+      "fn": "zHT",
+      "args": "ilqu+30",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08E.point",
+      "fn": "zOj",
+      "args": "FE/2,c7,cZ,cY,GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zOj",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08F.attack",
+      "fn": "zHt",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHt",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n08F.instant",
+      "fn": "zHU",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08F.line",
+      "fn": "zHZ",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08F.point",
+      "fn": "zHk",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08G.attack",
+      "fn": "zlI",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zlI",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n08G.instant",
+      "fn": "zHA",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08G.line",
+      "fn": "zlJ",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlJ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08G.point",
+      "fn": "zlk",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlk",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n08V.attack",
+      "fn": "zo9",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zo9",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n08V.instant",
+      "fn": "zlX",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08V.line",
+      "fn": "zln",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n08V.point",
+      "fn": "zlo",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlo",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0AT.instant",
+      "fn": "zlZ",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0AT.line",
+      "fn": "zOF",
+      "args": "f9,fx,cS",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0AT.point",
+      "fn": "zHX",
+      "args": "BL",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0AY.attack",
+      "fn": "zdE",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "zdE",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0AY.instant",
+      "fn": "zOT",
+      "args": "GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0AY.line",
+      "fn": "zlK",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlK",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0AZ.attack",
+      "fn": "zFO",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zFO",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0AZ.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0AZ.point",
+      "fn": "zHD",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHD",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B3.instant",
+      "fn": "ziJ",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "ziJ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B3.line",
+      "fn": "ziY",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0B3.point",
+      "fn": "zi4",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zi4",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B4.attack",
+      "fn": "zHS",
+      "args": "",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "zHS",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0B4.instant",
+      "fn": "z2A",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2A",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B4.line",
+      "fn": "zg8",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zg8",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B4.point",
+      "fn": "zH7",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zH7",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B5.instant",
+      "fn": "zib",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zib",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B5.line",
+      "fn": "zip",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zip",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B5.point",
+      "fn": "zif",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zif",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B7.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0B7.instant",
+      "fn": "ziX",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "ziX",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B7.line",
+      "fn": "ziM",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "ziM",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B7.point",
+      "fn": "zlM",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlM",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0B8.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0B8.instant",
+      "fn": "z2A",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2A",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BB.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BB.line",
+      "fn": "zlg",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlg",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BB.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 16,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BE.attack",
+      "fn": "zOa",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zOa",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BE.instant",
+      "fn": "zlz",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlz",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BE.line",
+      "fn": "zlL",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlL",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BE.point",
+      "fn": "zl2",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BF.attack",
+      "fn": "zm4",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zm4",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BF.instant",
+      "fn": "zLK",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLK",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BF.line",
+      "fn": "zLq",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLq",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BF.point",
+      "fn": "zgh",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zgh",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BG.attack",
+      "fn": "zBU",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zBU",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BG.instant",
+      "fn": "zg2",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zg2",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BG.point",
+      "fn": "zgi",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgi",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BH.instant",
+      "fn": "zgw",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BH.line",
+      "fn": "zg0",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BH.point",
+      "fn": "zgG",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgG",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BI.instant",
+      "fn": "ziB",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "ziB",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0BI.line",
+      "fn": "zHT",
+      "args": "ilqu",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.line",
+      "fn": "zHT",
+      "args": "ilqu+15",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.line",
+      "fn": "zHT",
+      "args": "ilqu+30",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.line",
+      "fn": "zHT",
+      "args": "ilqu-15",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.line",
+      "fn": "zHT",
+      "args": "ilqu-30",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.line",
+      "fn": "zHT",
+      "args": "ilqu-45",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.line",
+      "fn": "zHT",
+      "args": "ilqu+45",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BI.point",
+      "fn": "zlk",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlk",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BJ.instant",
+      "fn": "zg5",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zg5",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0BJ.line",
+      "fn": "zFA",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zFA",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BJ.point",
+      "fn": "z2U",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "z2U",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BO.instant",
+      "fn": "zHQ",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BO.line",
+      "fn": "zHe",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHe",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BO.point",
+      "fn": "zHs",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BP.attack",
+      "fn": "z26",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "z26",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BP.instant",
+      "fn": "z2S",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2S",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BP.line",
+      "fn": "z27",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z27",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BP.point",
+      "fn": "zLk",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLk",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BQ.attack",
+      "fn": "zi2",
+      "args": "BL",
+      "fe": 4,
+      "comparison": "same",
+      "override": "zi2",
+      "overrideFe": 4,
+      "issues": []
+    },
+    {
+      "id": "n0BQ.instant",
+      "fn": "ziy",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BQ.line",
+      "fn": "zih",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zih",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BQ.point",
+      "fn": "ziT",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BR.attack",
+      "fn": "zOa",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zOa",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BR.instant",
+      "fn": "zlm",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BR.line",
+      "fn": "zHe",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zHe",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BR.point",
+      "fn": "zlB",
+      "args": "BL",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BS.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BS.instant",
+      "fn": "zBl",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BS.line",
+      "fn": "z2E",
+      "args": "ilqu",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2E",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BS.line",
+      "fn": "z2E",
+      "args": "ilqu-15",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2E",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BS.line",
+      "fn": "z2E",
+      "args": "ilqu+15",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2E",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BS.point",
+      "fn": "z2z",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BV.attack",
+      "fn": "zFO",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zFO",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BV.instant",
+      "fn": "zOT",
+      "args": "GetUnitFacing(lA)",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "override": "zOT",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0BV.point",
+      "fn": "zET",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zET",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BW.attack",
+      "fn": "zm4",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zm4",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BW.instant",
+      "fn": "znf",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BW.line",
+      "fn": "zcv",
+      "args": "FE,cS",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BW.point",
+      "fn": "zow",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 20,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BX.attack",
+      "fn": "zm3",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zm3",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BX.instant",
+      "fn": "zlr",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlr",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BX.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0BY.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0BY.instant",
+      "fn": "z2A",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "z2A",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0BY.line",
+      "fn": "zlu",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BY.point",
+      "fn": "zgG",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zgG",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0BZ.instant",
+      "fn": "zie",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0BZ.line",
+      "fn": "zLt",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLt",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0BZ.point",
+      "fn": "zn3",
+      "args": "FE,FE,c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zn3",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0C4.attack",
+      "fn": "zgb",
+      "args": "BL",
+      "fe": 6,
+      "comparison": "hex-only",
+      "override": "zgb",
+      "overrideFe": 6,
+      "issues": []
+    },
+    {
+      "id": "n0C4.instant",
+      "fn": "zgf",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0C4.line",
+      "fn": "zgp",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgp",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0C4.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 50,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 50,
+      "issues": []
+    },
+    {
+      "id": "n0C5.attack",
+      "fn": "zgv",
+      "args": "",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zgv",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0C5.instant",
+      "fn": "zgt",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgt",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0C5.line",
+      "fn": "zgI",
+      "args": "ilqu",
+      "fe": 32,
+      "comparison": "same",
+      "override": "zgI",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0C5.line",
+      "fn": "zgI",
+      "args": "ilqu-15",
+      "fe": 32,
+      "comparison": "same",
+      "override": "zgI",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0C5.line",
+      "fn": "zgI",
+      "args": "ilqu+15",
+      "fe": 32,
+      "comparison": "same",
+      "override": "zgI",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0C5.line",
+      "fn": "zgI",
+      "args": "ilqu-30",
+      "fe": 32,
+      "comparison": "same",
+      "override": "zgI",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0C5.line",
+      "fn": "zgI",
+      "args": "ilqu+30",
+      "fe": 32,
+      "comparison": "same",
+      "override": "zgI",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0C5.point",
+      "fn": "zgY",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0C6.attack",
+      "fn": "zFZ",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zFZ",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0C6.instant",
+      "fn": "zgX",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0C6.line",
+      "fn": "zij",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zij",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0C6.point",
+      "fn": "zid",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zid",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0C7.attack",
+      "fn": "zm3",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zm3",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0C7.instant",
+      "fn": "zFm",
+      "args": "f9,fx",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0C7.line",
+      "fn": "zFf",
+      "args": "cS",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "override": "zFf",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0C7.point",
+      "fn": "zcq",
+      "args": "c7,cZ",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "override": "zcq",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0C8.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0C8.line",
+      "fn": "zo7",
+      "args": "cS",
+      "fe": 32,
+      "comparison": "rawcode-label-and-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0C8.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 32,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0C9.attack",
+      "fn": "zm2",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zm2",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0C9.instant",
+      "fn": "zmk",
+      "args": ".05*GetUnitState(lA,UNIT_STATE_MAX_LIFE),f9,fx",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0C9.line",
+      "fn": "zFA",
+      "args": "cS",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zFA",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0C9.point",
+      "fn": "zBX",
+      "args": "0,c7,cZ,.5",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0CA.attack",
+      "fn": "znm",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "znm",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+30,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+60,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+90,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$78,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$96,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$B4,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$D2,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$F0,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$10E,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$12C,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$14A,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CA.line",
+      "fn": "zOF",
+      "args": "f9,fx,cS",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0CA.point",
+      "fn": "zn3",
+      "args": "FE,FE,c7,cZ",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "override": "zn3",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0CB.attack",
+      "fn": "zo9",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zo9",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0CB.instant",
+      "fn": "zgn",
+      "args": "",
+      "fe": 32,
+      "comparison": "hex-only",
+      "override": "zgn",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0CB.point",
+      "fn": "zoB",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "override": "zoB",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CC.attack",
+      "fn": "zFO",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zFO",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0CC.instant",
+      "fn": "zOT",
+      "args": "GetUnitFacing(lA)",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "override": "zOT",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0CC.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0CC.point",
+      "fn": "zd3",
+      "args": "GetUnitFacing(lA)",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "override": "zd3",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0CD.attack",
+      "fn": "zFZ",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zFZ",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0CD.instant",
+      "fn": "zOj",
+      "args": "FE,f9,fx,cY,GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zOj",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CE.attack",
+      "fn": "zBU",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zBU",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0CE.point",
+      "fn": "zmF",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0CO.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0CO.instant",
+      "fn": "z2v",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0CO.line",
+      "fn": "zlz",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlz",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0CO.point",
+      "fn": "z2u",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DD.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DD.line",
+      "fn": "zis",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DD.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 32,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0DE.attack",
+      "fn": "zm4",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zm4",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DE.line",
+      "fn": "zin",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zin",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DE.point",
+      "fn": "zLu",
+      "args": "c7,cZ",
+      "fe": 40,
+      "comparison": "hex-only",
+      "override": "zLu",
+      "overrideFe": 40,
+      "issues": []
+    },
+    {
+      "id": "n0DF.attack",
+      "fn": "zi2",
+      "args": "BL",
+      "fe": 4,
+      "comparison": "same",
+      "override": "zi2",
+      "overrideFe": 4,
+      "issues": []
+    },
+    {
+      "id": "n0DF.instant",
+      "fn": "zLZ",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zLZ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0DF.line",
+      "fn": "zL3",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zL3",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DF.point",
+      "fn": "ziS",
+      "args": "BL",
+      "fe": 20,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DG.attack",
+      "fn": "zgv",
+      "args": "",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zgv",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DG.instant",
+      "fn": "zHz",
+      "args": "",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zHz",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0DG.line",
+      "fn": "zLm",
+      "args": "cS",
+      "fe": 50,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DG.point",
+      "fn": "z2B",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2B",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0DH.attack",
+      "fn": "zFO",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zFO",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DH.instant",
+      "fn": "zOT",
+      "args": "GetUnitFacing(lA)",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "override": "zOT",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0DH.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 66,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 66,
+      "issues": []
+    },
+    {
+      "id": "n0DH.point",
+      "fn": "zET",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 40,
+      "comparison": "same",
+      "override": "zET",
+      "overrideFe": 40,
+      "issues": []
+    },
+    {
+      "id": "n0DI.attack",
+      "fn": "zOa",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zOa",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DI.line",
+      "fn": "z2P",
+      "args": "cS",
+      "fe": 77,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DM.instant",
+      "fn": "zOu",
+      "args": "",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zOu",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0DM.line",
+      "fn": "z2y",
+      "args": "cS",
+      "fe": 24,
+      "comparison": "same",
+      "override": "z2y",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0DN.instant",
+      "fn": "zmQ",
+      "args": "$64,f9,fx",
+      "fe": 36,
+      "comparison": "hex-only",
+      "override": "zmQ",
+      "overrideFe": 36,
+      "issues": []
+    },
+    {
+      "id": "n0DN.line",
+      "fn": "z2w",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "z2w",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0DN.point",
+      "fn": "zoV",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64",
+      "fe": 32,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoV",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0DO.instant",
+      "fn": "zgS",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgS",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0DO.line",
+      "fn": "zLu",
+      "args": "f9,fx",
+      "fe": 24,
+      "comparison": "hex-only",
+      "override": "zLu",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0DO.point",
+      "fn": "zOf",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DP.instant",
+      "fn": "zgK",
+      "args": "36",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zgK",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0DP.line",
+      "fn": "z2F",
+      "args": "cS",
+      "fe": 32,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DP.point",
+      "fn": "znT",
+      "args": "c7,cZ",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "override": "znT",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.attack",
+      "fn": "zo9",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zo9",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.instant",
+      "fn": "zH5",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zH5",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.line",
+      "fn": "zHT",
+      "args": "ilqu",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.line",
+      "fn": "zHT",
+      "args": "ilqu+15",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.line",
+      "fn": "zHT",
+      "args": "ilqu+30",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.line",
+      "fn": "zHT",
+      "args": "ilqu-15",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.line",
+      "fn": "zHT",
+      "args": "ilqu-30",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.line",
+      "fn": "zHT",
+      "args": "ilqu-45",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.line",
+      "fn": "zHT",
+      "args": "ilqu+45",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DQ.point",
+      "fn": "zid",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zid",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DR.instant",
+      "fn": "zlN",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlN",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0DR.line",
+      "fn": "ziX",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "ziX",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DR.point",
+      "fn": "z2N",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "override": "z2N",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DS.attack",
+      "fn": "zFZ",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zFZ",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DS.instant",
+      "fn": "zLQ",
+      "args": "",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zLQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0DS.line",
+      "fn": "zLT",
+      "args": "cS",
+      "fe": 32,
+      "comparison": "same",
+      "override": "zLT",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0DS.point",
+      "fn": "zlk",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlk",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0DT.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DT.instant",
+      "fn": "zi3",
+      "args": "",
+      "fe": 32,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DT.line",
+      "fn": "zlJ",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zlJ",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DT.point",
+      "fn": "zHp",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zHp",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DU.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 10,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 10,
+      "issues": []
+    },
+    {
+      "id": "n0DU.instant",
+      "fn": "z2A",
+      "args": "",
+      "fe": 32,
+      "comparison": "hex-only",
+      "override": "z2A",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0DU.line",
+      "fn": "zlQ",
+      "args": "cS",
+      "fe": 40,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DU.point",
+      "fn": "zHp",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zHp",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.attack",
+      "fn": "zHa",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHa",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+30",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+60",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+90",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$78",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$96",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$B4",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$D2",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$F0",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$10E",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$12C",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.instant",
+      "fn": "zm8",
+      "args": "ilqu+$14A",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DW.line",
+      "fn": "zm8",
+      "args": "cS",
+      "fe": 30,
+      "comparison": "color-and-number-format",
+      "override": "zm8",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0DW.point",
+      "fn": "zF6",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DY.attack",
+      "fn": "zoi",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zoi",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DY.instant",
+      "fn": "znM",
+      "args": "",
+      "fe": 20,
+      "comparison": "rawcode-label-and-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DY.line",
+      "fn": "z_O",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "rawcode-label-and-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DY.point",
+      "fn": "znI",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "rawcode-label-and-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0DZ.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0DZ.instant",
+      "fn": "zHf",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zHf",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DZ.line",
+      "fn": "zHb",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zHb",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0DZ.point",
+      "fn": "zHp",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zHp",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0E0.attack",
+      "fn": "zo9",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zo9",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E0.line",
+      "fn": "zLn",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E0.point",
+      "fn": "zgs",
+      "args": "c7,cZ",
+      "fe": 50,
+      "comparison": "hex-only",
+      "override": "zgs",
+      "overrideFe": 50,
+      "issues": []
+    },
+    {
+      "id": "n0E1.attack",
+      "fn": "zm4",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zm4",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E1.instant",
+      "fn": "zmQ",
+      "args": "$64,f9,fx",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zmQ",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0E1.point",
+      "fn": "zET",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zET",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0E2.instant",
+      "fn": "zi8",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zi8",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0E2.point",
+      "fn": "zOj",
+      "args": "FE,c7,cZ,cY,GetUnitFacing(lA)",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zOj",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0E3.instant",
+      "fn": "zgS",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zgS",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0E3.line",
+      "fn": "ziA",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "ziA",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0E3.point",
+      "fn": "zlg",
+      "args": "VQr(f9,fx,c7,cZ)",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zlg",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0E4.attack",
+      "fn": "zFZ",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zFZ",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E4.instant",
+      "fn": "zlE",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zlE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0E4.point",
+      "fn": "zlF",
+      "args": "BL",
+      "fe": 20,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E5.attack",
+      "fn": "zBx",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zBx",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E5.instant",
+      "fn": "zgC",
+      "args": "",
+      "fe": 24,
+      "comparison": "hex-only",
+      "override": "zgC",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0E5.point",
+      "fn": "zgs",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zgs",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0E6.attack",
+      "fn": "zHa",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHa",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E6.instant",
+      "fn": "zHv",
+      "args": "",
+      "fe": 32,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E6.line",
+      "fn": "znW",
+      "args": "cS",
+      "fe": 36,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E6.point",
+      "fn": "zoB",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zoB",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0E7.attack",
+      "fn": "z26",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "hex-only",
+      "override": "z26",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E7.instant",
+      "fn": "z28",
+      "args": "",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E7.line",
+      "fn": "zFA",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zFA",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0E7.point",
+      "fn": "zLf",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E8.attack",
+      "fn": "znm",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "znm",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E8.instant",
+      "fn": "zH6",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E8.line",
+      "fn": "zLe",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E8.point",
+      "fn": "zLs",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0E9.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0E9.instant",
+      "fn": "zi9",
+      "args": "",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zi9",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0E9.line",
+      "fn": "z2G",
+      "args": "cS",
+      "fe": 30,
+      "comparison": "same",
+      "override": "z2G",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0E9.point",
+      "fn": "zlN",
+      "args": "",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zlN",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0ES.instant",
+      "fn": "zmQ",
+      "args": "$64,f9,fx",
+      "fe": 60,
+      "comparison": "hex-only",
+      "override": "zmQ",
+      "overrideFe": 60,
+      "issues": []
+    },
+    {
+      "id": "n0ES.line",
+      "fn": "zLE",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zLE",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0ES.point",
+      "fn": "zOo",
+      "args": "VQr(f9,fx,c7,cZ)",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0ET.attack",
+      "fn": "znm",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "znm",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+30,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+60,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+90,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$78,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$96,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$B4,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$D2,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$F0,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$10E,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$12C,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.instant",
+      "fn": "zBE",
+      "args": "f9,fx,ilqu+$14A,true",
+      "fe": 16,
+      "comparison": "hex-only",
+      "override": "zBE",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0ET.line",
+      "fn": "zLt",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zLt",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0EU.instant",
+      "fn": "zFq",
+      "args": "",
+      "fe": 30,
+      "comparison": "hex-only",
+      "override": "zFq",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0EU.line",
+      "fn": "zFA",
+      "args": "cS",
+      "fe": 44,
+      "comparison": "same",
+      "override": "zFA",
+      "overrideFe": 44,
+      "issues": []
+    },
+    {
+      "id": "n0EU.point",
+      "fn": "zgT",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zgT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0EV.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0EV.line",
+      "fn": "z2G",
+      "args": "cS",
+      "fe": 44,
+      "comparison": "same",
+      "override": "z2G",
+      "overrideFe": 44,
+      "issues": []
+    },
+    {
+      "id": "n0EV.point",
+      "fn": "zlb",
+      "args": "c7,cZ",
+      "fe": 60,
+      "comparison": "same",
+      "override": "zlb",
+      "overrideFe": 60,
+      "issues": []
+    },
+    {
+      "id": "n0EW.attack",
+      "fn": "zFZ",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zFZ",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0EW.instant",
+      "fn": "zlE",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zlE",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0EW.line",
+      "fn": "z2k",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "z2k",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0EW.point",
+      "fn": "zid",
+      "args": "c7,cZ",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zid",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0EX.attack",
+      "fn": "zdM",
+      "args": "BL",
+      "fe": 8,
+      "comparison": "color-and-number-format",
+      "override": "zdM",
+      "overrideFe": 8,
+      "issues": []
+    },
+    {
+      "id": "n0EX.instant",
+      "fn": "z2A",
+      "args": "",
+      "fe": 24,
+      "comparison": "hex-only",
+      "override": "z2A",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0EX.line",
+      "fn": "zo7",
+      "args": "cS",
+      "fe": 44,
+      "comparison": "rawcode-label-and-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0EX.point",
+      "fn": "zgs",
+      "args": "c7,cZ",
+      "fe": 40,
+      "comparison": "hex-only",
+      "override": "zgs",
+      "overrideFe": 40,
+      "issues": []
+    },
+    {
+      "id": "n0EY.attack",
+      "fn": "zFO",
+      "args": "BL",
+      "fe": 16,
+      "comparison": "rawcode-label-and-format",
+      "override": "zFO",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0EY.instant",
+      "fn": "zgW",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zgW",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0EY.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 32,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 32,
+      "issues": []
+    },
+    {
+      "id": "n0EY.point",
+      "fn": "zd3",
+      "args": "GetUnitFacing(lA)",
+      "fe": 99,
+      "comparison": "color-and-number-format",
+      "override": "zd3",
+      "overrideFe": 99,
+      "issues": []
+    },
+    {
+      "id": "n0EZ.attack",
+      "fn": "zm2",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zm2",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0EZ.instant",
+      "fn": "zd8",
+      "args": "f9,fx",
+      "fe": 30,
+      "comparison": "hex-only",
+      "override": "zd8",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0EZ.line",
+      "fn": "zLq",
+      "args": "cS",
+      "fe": 30,
+      "comparison": "same",
+      "override": "zLq",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0EZ.point",
+      "fn": "zoo",
+      "args": "FE,GetUnitFacing(lA),c7,cZ",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0F0.attack",
+      "fn": "zBU",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "zBU",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0F0.instant",
+      "fn": "zgB",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zgB",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0F0.line",
+      "fn": "zl7",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0F0.point",
+      "fn": "zF2",
+      "args": "c7,cZ",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0F1.attack",
+      "fn": "zBx",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zBx",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0F1.instant",
+      "fn": "zgW",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zgW",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0F1.line",
+      "fn": "zHF",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "override": "zHF",
+      "overrideFe": 16,
+      "issues": []
+    },
+    {
+      "id": "n0F1.point",
+      "fn": "zd8",
+      "args": "c7,cZ",
+      "fe": 30,
+      "comparison": "hex-only",
+      "override": "zd8",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0F2.attack",
+      "fn": "zdM",
+      "args": "BL",
+      "fe": 8,
+      "comparison": "color-and-number-format",
+      "override": "zdM",
+      "overrideFe": 8,
+      "issues": []
+    },
+    {
+      "id": "n0F2.instant",
+      "fn": "zFv",
+      "args": "",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zFv",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0F2.point",
+      "fn": "zFt",
+      "args": "VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ)",
+      "fe": 20,
+      "comparison": "hex-only",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0F3.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0F3.instant",
+      "fn": "zn4",
+      "args": "",
+      "fe": 30,
+      "comparison": "hex-only",
+      "override": "zn4",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0F3.point",
+      "fn": "zn3",
+      "args": "FE,FE,c7,cZ",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "override": "zn3",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0FA.instant",
+      "fn": "ziL",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "override": "ziL",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0FA.point",
+      "fn": "zLu",
+      "args": "c7,cZ",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zLu",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0FB.attack",
+      "fn": "zHW",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zHW",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0FB.instant",
+      "fn": "ziX",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "ziX",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0FB.line",
+      "fn": "zLT",
+      "args": "cS",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zLT",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0FC.attack",
+      "fn": "zFO",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "rawcode-label-and-format",
+      "override": "zFO",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0FC.instant",
+      "fn": "zgl",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zgl",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0FC.line",
+      "fn": "zOo",
+      "args": "cS",
+      "fe": 24,
+      "comparison": "color-and-number-format",
+      "override": "zOo",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0FD.attack",
+      "fn": "zo9",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "same",
+      "override": "zo9",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0FD.instant",
+      "fn": "zg2",
+      "args": "",
+      "fe": 30,
+      "comparison": "hex-only",
+      "override": "zg2",
+      "overrideFe": 30,
+      "issues": []
+    },
+    {
+      "id": "n0FD.line",
+      "fn": "z2H",
+      "args": "cS",
+      "fe": 16,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0FD.point",
+      "fn": "z22",
+      "args": "c7,cZ",
+      "fe": 36,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0FE.attack",
+      "fn": "zdM",
+      "args": "BL",
+      "fe": 8,
+      "comparison": "color-and-number-format",
+      "override": "zdM",
+      "overrideFe": 8,
+      "issues": []
+    },
+    {
+      "id": "n0FE.instant",
+      "fn": "z2d",
+      "args": "",
+      "fe": 36,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0FE.line",
+      "fn": "z2X",
+      "args": "cS",
+      "fe": 150,
+      "comparison": "hex-only",
+      "override": "z2X",
+      "overrideFe": 150,
+      "issues": []
+    },
+    {
+      "id": "n0FE.point",
+      "fn": "zHx",
+      "args": "c7,cZ",
+      "fe": 24,
+      "comparison": "same",
+      "issues": [
+        "missing"
+      ]
+    },
+    {
+      "id": "n0FF.attack",
+      "fn": "znm",
+      "args": "BL",
+      "fe": 5,
+      "comparison": "color-and-number-format",
+      "override": "znm",
+      "overrideFe": 5,
+      "issues": []
+    },
+    {
+      "id": "n0FF.instant",
+      "fn": "zL4",
+      "args": "",
+      "fe": 20,
+      "comparison": "same",
+      "override": "zL4",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0FF.line",
+      "fn": "zLI",
+      "args": "",
+      "fe": 20,
+      "comparison": "hex-only",
+      "override": "zLI",
+      "overrideFe": 20,
+      "issues": []
+    },
+    {
+      "id": "n0FF.point",
+      "fn": "zLP",
+      "args": "c7,cZ,2",
+      "fe": 24,
+      "comparison": "same",
+      "override": "zLP",
+      "overrideFe": 24,
+      "issues": []
+    },
+    {
+      "id": "n0FH.attack",
+      "fn": "zdM",
+      "args": "BL",
+      "fe": 8,
+      "comparison": "color-and-number-format",
+      "override": "zdM",
+      "overrideFe": 8,
+      "issues": []
+    },
+    {
+      "id": "n0FH.instant",
+      "fn": "zFv",
+      "args": "",
+      "fe": 20,
+      "comparison": "color-and-number-format",
+      "override": "zFv",
+      "overrideFe": 20,
+      "issues": []
+    }
+  ]
+}

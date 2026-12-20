@@ -187,7 +187,7 @@ public partial class AudioManager : Node
                 case CombatNetEvents.Hit:
                 {
                     var dto = CombatNetEvents.Deserialize<HitEventDto>(json);
-                    if (dto != null) HandleSkillHit(dto);
+                    if (dto != null && !dto.GroundWarning) HandleSkillHit(dto);
                     break;
                 }
             }

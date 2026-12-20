@@ -1,0 +1,54 @@
+{
+  "functionName": "zg5",
+  "template": "area",
+  "jass": "zg5 → zyqv: 20 nhịp cách 0.2s, bán kính 150wc3, Làm chậm 100% 3s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Internal",
+    "waves": 20,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zg5",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zg5",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zg5",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "followCaster": true,
+    "scatterSquareHalf": 7.8125
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "EFF_frosteffect2.mdl",
+      "anchor": "caster",
+      "repeat": 20,
+      "at": 0.2,
+      "every": 0.2
+    }
+  ],
+  "sources": {
+    "timer": "jass:zg5 V5a .2 → zyqv",
+    "area": "jass:zyqv call GroupEnumUnitsInRange(mi,c7,cZ,$96,mg)",
+    "damage": "jass:zyqv call VrK(DWf[lr],lu,WV,DWW[lr],z8c(DWf[lr]))",
+    "control": "jass:zyqv call zzT(DWf[lr],lu,$64,3.)",
+    "vfx": "jass:zg5/zyqv EFF_frosteffect2.mdl"
+  }
+}

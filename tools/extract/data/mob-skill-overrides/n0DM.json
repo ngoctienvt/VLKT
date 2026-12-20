@@ -1,0 +1,16 @@
+{
+  "unitId": "n0DM",
+  "name": "Thần Ngạc",
+  "abilities": {
+    "line": {
+      "fn": "z2y",
+      "feCoef": 24,
+      "feSource": "jass:z0K n0DM: FE = BaseDamage*OV*nI0o8*24 → z2y(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zOu",
+      "feCoef": 24,
+      "feSource": "jass:z0X n0DM: FE = BaseDamage*OV*nI0o8*24 → zOu(lA,FE)"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "unitId": "n0EV",
+  "name": "Lãnh Diện Tiên Sinh",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0EV: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zlb",
+      "feCoef": 60,
+      "feSource": "jass:z0C n0EV: FE = BaseDamage*OV*nI0o8*60 → zlb(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "z2G",
+      "feCoef": 44,
+      "feSource": "jass:z0K n0EV: fw*OV*nI0o8*44 -> z2G(lA,FE,cS)"
+    }
+  }
+}

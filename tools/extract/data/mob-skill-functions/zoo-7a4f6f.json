@@ -1,0 +1,11 @@
+{
+  "functionName": "zOo",
+  "template": "sect",
+  "sectSkill": "cai_bang_ty_07",
+  "jass": "zOo → jZuf8: Tỏa Hầu Cầm Nã Thủ, 7 bước, 180wc3, kéo ngược hướng đánh",
+  "sources": {
+    "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s",
+    "damage": "jass:zOo ex=FE; VrK fW",
+    "vfx": "jass:zOo eb tại eK,eC, yaw ep scale 0.4"
+  }
+}

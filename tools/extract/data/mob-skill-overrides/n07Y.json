@@ -1,0 +1,11 @@
+{
+  "unitId": "n07Y",
+  "name": "Hắc Toàn Phong Lý Quỳ",
+  "abilities": {
+    "line": {
+      "fn": "zlg",
+      "feCoef": 16,
+      "feSource": "jass:z0K n07Y: fw*OV*nI0o8*16 -> zlg(lA,FE,cS)"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "unitId": "n0EY",
+  "name": "Kim Mao Sư Vương",
+  "abilities": {
+    "instant": {
+      "fn": "zgW",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0EY: FE = BaseDamage*OV*nI0o8*20 → zgW(lA,FE,)"
+    },
+    "line": {
+      "fn": "zOo",
+      "feCoef": 32,
+      "feSource": "jass:z0K n0EY: FE = BaseDamage*OV*nI0o8*32 → zOo(lA,FE,cS)"
+    },
+    "attack": {
+      "fn": "zFO",
+      "feCoef": 16,
+      "feSource": "jass:tUknf n0EY: fw*OV*nI0o8*16 → zFO(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zd3",
+      "feCoef": 99,
+      "feSource": "jass:zd3 n0EY: FE = BaseDamage*OV*nI0o8*99 → zd3(lA,FE,...)"
+    }
+  }
+}

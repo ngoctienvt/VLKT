@@ -1,0 +1,51 @@
+{
+  "functionName": "znp",
+  "template": "area",
+  "jass": "znp → zBh → qZtc",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Physical",
+    "snapshotEnemyRadius": 15.625,
+    "snapshotDebuff": {
+      "id": "stun_znp",
+      "name": "Choáng",
+      "control": "Stun",
+      "isDebuff": true,
+      "duration": 2,
+      "controlRatePct": 100
+    },
+    "delay": 0.3125,
+    "radius": 2.34375,
+    "armorCompensationCap": 3,
+    "hitBuffs": [
+      {
+        "id": "root_vdb_thieu_am",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Root",
+        "controlRatePct": 100
+      }
+    ],
+    "procs": [
+      {
+        "name": "Minh Âm Phá Nguyên",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "damageMultiplier": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "effectIndex": 0,
+      "model": "VDB_thieuameffect2.mdl"
+    }
+  ],
+  "sources": {
+    "damage": "jass:znp FE, zzQ 100/2; zBh 7% ×2 per target, qZtc VrA 1/3, zz5 100/2",
+    "geometry": "znp snapshot r1000; qZtc r150 after 10 × flaj"
+  }
+}

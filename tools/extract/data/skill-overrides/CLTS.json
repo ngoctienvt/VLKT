@@ -1,0 +1,890 @@
+{
+  "sectId": "con_lon",
+  "prefix": "CLTS",
+  "branchId": "thien_su",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxMp",
+          "base": 700,
+          "perLevel": 300
+        },
+        {
+          "stat": "MpRegenPct",
+          "base": 0.12,
+          "perLevel": 0.03
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:z8v(700+300L)",
+        "unmodeled": "hồi nội lực +%: khóa OL .12+.03L; +1 công nội/điểm thân pháp",
+        "mpRegen": "jass:z8m(OL,.12+.03L)"
+      }
+    },
+    "2": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "tagDamageBonus": {
+        "tag": "loi",
+        "base": 0.15,
+        "perLevel": 0.02
+      },
+      "sources": {
+        "tagDamageBonus": "jass:1.15+.02L (nhân sát thương hệ lôi)"
+      }
+    },
+    "3": {
+      "tags": [
+        "loi",
+        "quang"
+      ],
+      "range": 7.8,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Loi",
+        "missileModel": "CLTS_tiaset4.mdl",
+        "impactModel": "CLTS_tiaset4.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "CLTS_tiaset4.mdl",
+            "anchor": "target",
+            "at": 0.2,
+            "every": 0.2,
+            "repeat": 2
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 1.875,
+          "waves": 2,
+          "waveInterval": 0.2,
+          "skillTag": "loi",
+          "procs": [
+            {
+              "name": "Ngõa Phù Lôi Minh",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5
+            }
+          ],
+          "sources": {
+            "damage": "jass:zBU z8y(2.1+.9L)",
+            "radius": "jass:zB3 120wc3/64",
+            "waves": "jass:zBU counter 2 @0.2s",
+            "proc": "jass:ysdc 7+L cap80",
+            "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang"
+          },
+          "quang": true
+        }
+      ],
+      "sources": {
+        "vfx": "jass: zBU/lmdhj 2 lần tiaset4 cách 0.2s tại điểm đích",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
+      },
+      "cast": {
+        "targeting": "unit",
+        "anim": "Attack 1"
+      }
+    },
+    "4": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TocDanh",
+          "base": 43,
+          "perLevel": 7
+        },
+        {
+          "stat": "TocDoXuatChieuPct",
+          "base": 0.08,
+          "perLevel": 0.02
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:z8X(43+7L), Bu(.08+.02L)"
+      }
+    },
+    "5": {
+      "tags": [
+        "loi"
+      ],
+      "range": 7.8,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Loi",
+        "missileModel": "CLTS_vanloi.mdl",
+        "impactModel": "CLTS_tiaset4.mdl",
+        "attach": "ground",
+        "channel": {
+          "seconds": 0.5,
+          "model": "CLTS_vanloi.mdl",
+          "attach": "chest"
+        },
+        "steps": [
+          {
+            "kind": "scatter",
+            "model": "CLTS_tiaset4.mdl",
+            "anchor": "target",
+            "radius": 4.6875,
+            "at": 0,
+            "every": 0.03125,
+            "repeat": 9
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 4.2,
+          "statScalePerLevel": 1.8,
+          "radius": 2.58,
+          "waves": 9,
+          "waveInterval": 0.03125,
+          "scatterRadius": 4.69,
+          "skillTag": "loi",
+          "procs": [
+            {
+              "name": "Tinh Không Tịch Lịch",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7,
+              "stunSeconds": 1
+            }
+          ],
+          "sources": {
+            "damage": "jass:ks5q z8y(4.2+1.8L)",
+            "radius": "jass:165wc3/64",
+            "scatter": "jass:300wc3/64",
+            "waves": "jass:zFk 9 lạc lôi/flaj",
+            "proc": "jass+description"
+          },
+          "delay": 0
+        }
+      ],
+      "sources": {
+        "vfx": "jass: vanloi gắn ngực 0.5s; 9 tiaset4 rơi ngẫu nhiên trong 300wc3 quanh đích",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
+      },
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "channelSeconds": 0.6,
+        "anim": "Spell Three",
+        "animSpeed": 1.5
+      }
+    },
+    "6": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Phong",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_con_lon_ngu_phong",
+            "name": "Ngự Phong Quyết",
+            "isDebuff": false,
+            "duration": 60,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "TocChay",
+              "base": 30,
+              "perLevel": 12
+            },
+            {
+              "stat": "NeTranh",
+              "base": 40,
+              "perLevel": 30
+            }
+          ],
+          "buffDurationBase": 60,
+          "sources": {
+            "buffMods": "jass:z8K(30+12L), ED(40+30L)",
+            "duration": "jass:zV8(60)",
+            "proc": "jass:zmE SkV += .2*ED, ysdc=L+7 (≤80)"
+          },
+          "procs": [
+            {
+              "name": "Băng Hư Ngự Phong",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "ownStat": "NeTranh",
+              "ownStatPct": 0.2
+            }
+          ]
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "channelSeconds": 1,
+        "anim": "Spell One"
+      },
+      "sources": {
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
+      }
+    },
+    "7": {
+      "tags": [
+        "loi"
+      ],
+      "range": 7.8,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Loi",
+        "missileModel": "CLTS_tiaset5.mdl",
+        "impactModel": "CLTS_vanloi.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "CLTS_vanloi.mdl",
+            "anchor": "chest",
+            "hold": 0.5
+          },
+          {
+            "kind": "point",
+            "model": "CLTS_tiaset5.mdl",
+            "anchor": "target"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 4.2,
+          "statScalePerLevel": 1.8,
+          "radius": 3.125,
+          "skillTag": "loi",
+          "stunSeconds": 1.5,
+          "procs": [
+            {
+              "name": "Cổn Lôi Diên Miên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "slow_con_lon_oanh_loi",
+                "name": "Cổn Lôi Diên Miên",
+                "isDebuff": true,
+                "duration": 5,
+                "modifiers": [
+                  {
+                    "source": "slow_con_lon_oanh_loi",
+                    "stat": "TocChayPct",
+                    "value": -0.3
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:zmG 600% L1",
+            "radius": "jass:200wc3/64",
+            "stun": "jass:zzQ 1.5s",
+            "proc": "jass:zmq lx → SZO(NEL6/KTrb -30% tốc chạy) suốt 5 tick thiêu đốt"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "buff": {
+            "id": "dot_con_lon_oanh_loi",
+            "name": "Oanh Lôi Phù (thiêu đốt)",
+            "isDebuff": true,
+            "duration": 5,
+            "tickInterval": 1,
+            "tickDamageKind": "Internal"
+          },
+          "dotScaleBase": 1.4,
+          "dotScalePerLevel": 0.6,
+          "sources": {
+            "dot": "jass:zmq 5 tick x32 frame, 200%@L1 (1.4+.6L)"
+          }
+        }
+      ],
+      "sources": {
+        "vfx": "jass: uOrc7 vanloi ngực 16 nhịp; zmG tiaset5 tại điểm đích",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
+      },
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "channelSeconds": 0.6,
+        "anim": "Spell One",
+        "animSpeed": 1.5
+      }
+    },
+    "8": {
+      "tags": [
+        "loi",
+        "quang"
+      ],
+      "range": 7.8,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Loi",
+        "missileModel": "CLTS_tiaset6.mdl",
+        "impactModel": "CLTS_setnova.mdl",
+        "attach": "ground",
+        "channel": {
+          "seconds": 1,
+          "model": "CLTS_vanloi.mdl",
+          "attach": "chest"
+        },
+        "steps": [
+          {
+            "kind": "ring",
+            "model": "CLTS_tiaset6.mdl",
+            "centreModel": "CLTS_setnova.mdl",
+            "anchor": "target",
+            "count": 5,
+            "radius": 2.8125,
+            "startDeg": 72,
+            "stepDeg": 72,
+            "at": 1,
+            "every": 1,
+            "repeat": 7
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "radius": 6.25,
+          "waves": 7,
+          "waveInterval": 1,
+          "skillTag": "loi",
+          "procs": [
+            {
+              "name": "Ngũ Lôi Oanh Đỉnh",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7,
+              "extraWaves": 3
+            }
+          ],
+          "sources": {
+            "damage": "jass:znr $118+$78L (2.8+1.2L)",
+            "radius": "jass:400wc3/64",
+            "duration": "description 7s",
+            "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang"
+          },
+          "delay": 1,
+          "quang": true
+        }
+      ],
+      "sources": {
+        "vfx": "jass: bciq gồng 1/(1+tốc) giây vanloi ngực; iAhdj mỗi F9 giây 5 tiaset6 vòng 180wc3 + setnova tâm, 7s",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
+        "haste": "jass:si40 = t/(1+Bu)"
+      },
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "channelSeconds": 1.2,
+        "gated": true,
+        "gateSeconds": 1,
+        "anim": "Attack Slam",
+        "endAnim": "Spell Two",
+        "barLabel": "Ngũ Lôi Chính Pháp",
+        "hasteScaled": true
+      }
+    },
+    "9": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxHp",
+          "base": 800,
+          "perLevel": 400
+        },
+        {
+          "stat": "SlowDurationReducePct",
+          "base": 0.18,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "RootDurationReducePct",
+          "base": 0.18,
+          "perLevel": 0.02
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:z8W(800+400L)",
+        "unmodeled": "giảm thời gian chậm/tê liệt 20%",
+        "durationReduce": "jass:z8m(Ed/Em,.18+.02L); zzy: thời gian/(1+Ed)"
+      }
+    },
+    "10": {
+      "tags": [
+        "loi",
+        "quang"
+      ],
+      "range": 7.8,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Loi",
+        "missileModel": "CLTS_set1.mdl",
+        "impactModel": "CLTS_monsoonbolt.mdl",
+        "attach": "ground",
+        "channel": {
+          "seconds": 3,
+          "model": "CLTS_vanloi.mdl",
+          "attach": "chest"
+        },
+        "steps": [
+          {
+            "kind": "point",
+            "model": "CLTS_set1.mdl",
+            "anchor": "target"
+          },
+          {
+            "kind": "sweep",
+            "model": "CLTS_monsoonbolt.mdl",
+            "from": "target",
+            "angles": [
+              75,
+              120,
+              165,
+              210,
+              255,
+              300,
+              345,
+              30
+            ],
+            "speed": 15,
+            "distance": 14.0625,
+            "timeScale": 5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "waves": 8,
+          "waveInterval": 0,
+          "skillTag": "loi",
+          "procs": [
+            {
+              "name": "Nộ Lôi Phát Nguyên",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraWaves": 4
+            }
+          ],
+          "sources": {
+            "damage": "jass:znr $230+$F0L",
+            "waves": "jass:rj14n SBr=8 (Nộ Lôi: 12), zFH góc A5*(360/SBr)+30",
+            "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang",
+            "missile": "jass:zFH/mNw8 30wc3/nhịp 0.03125s (15 m/s), pD9r 900wc3, bán kính 180wc3, mỗi đạn trúng mỗi địch 1 lần"
+          },
+          "delay": 0,
+          "quang": true,
+          "lineWidth": 5.625,
+          "length": 14.0625,
+          "spreadEven": true,
+          "spreadOffsetDeg": 30,
+          "travelSpeed": 15
+        }
+      ],
+      "sources": {
+        "vfx": "jass: uws6 gồng 3s; set1 tại đích rồi 8 monsoonbolt lao 30wc3/nhịp ra 8 hướng",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
+        "haste": "jass:si40 = t/(1+Bu)",
+        "animHaste": "jass:Bp=1.2*(1+Bu/2); Bu>=2 → Bp*(1+Bu/8)"
+      },
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "channelSeconds": 3,
+        "gated": true,
+        "anim": "Spell Six",
+        "animSpeed": 1.2,
+        "barLabel": "Bạo Lôi Phù",
+        "hasteScaled": true,
+        "animHasteFactor": 0.5,
+        "animHasteHighFactor": 0.125
+      }
+    },
+    "11": {
+      "tags": [
+        "loi"
+      ],
+      "range": 12,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Loi",
+        "missileModel": "CLTS_vanloitiaset.mdl",
+        "impactModel": "CLTS_effect3.mdl",
+        "attach": "weapon",
+        "channel": {
+          "seconds": 2,
+          "model": "CLTS_vanloi.mdl",
+          "attach": "chest"
+        },
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "CLTS_vanloitiaset.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 12.5,
+            "distance": 14.0625,
+            "stopRadius": 1.5625,
+            "endModel": "CLTS_effect3.mdl",
+            "branchAngles": [
+              10,
+              30,
+              50,
+              70,
+              -10,
+              -30,
+              -50,
+              -70
+            ],
+            "branchScale": 1.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "lineWidth": 5,
+          "length": 14.0625,
+          "waves": 1,
+          "waveInterval": 0,
+          "skillTag": "loi",
+          "procs": [
+            {
+              "name": "Vẫn Toái Thương Khung",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:znr $15E+$96L",
+            "line": "jass:ir9v bán kính 160wc3 → rộng 5",
+            "waves": "jass:bUj74 → 8 znD ±10/30/50/70°",
+            "probe": "jass:bUj74 900wc3, dừng ở địch trong 100wc3"
+          },
+          "delay": 0,
+          "branchAnglesDeg": [
+            10,
+            30,
+            50,
+            70,
+            -10,
+            -30,
+            -50,
+            -70
+          ],
+          "probeRange": 14.0625,
+          "probeRadius": 1.5625,
+          "probeSpeed": 12.5
+        }
+      ],
+      "sources": {
+        "vfx": "jass: lnoq gồng 2s; vanloitiaset 25wc3/nhịp, tới đích nổ effect3 rồi tách 8 nhánh ±10..70°",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
+        "haste": "jass:si40 = t/(1+Bu)",
+        "animHaste": "jass:SetUnitTimeScale(1.5*(1+Bu/2))"
+      },
+      "cast": {
+        "targeting": "facing",
+        "channelSeconds": 2,
+        "gated": true,
+        "anim": "Spell Five",
+        "animSpeed": 1.5,
+        "barLabel": "Vạn Lôi Toái Tinh",
+        "hasteScaled": true,
+        "animHasteFactor": 0.5
+      }
+    },
+    "12": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Phong",
+        "buffModel": "CLTS_effect1.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "CLTS_effect1.mdl",
+            "anchor": "origin",
+            "hold": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_con_lon_huyen_phong",
+            "name": "Huyền Phong Triền Ý",
+            "isDebuff": false,
+            "duration": 180,
+            "modifiers": [],
+            "attackerStunChance": 0.3,
+            "attackerStunSeconds": 2
+          },
+          "sources": {
+            "duration": "description 180s",
+            "reduce": "jass:zdS DJu=.08+.02L → DJv",
+            "stun": "jass:br6w9 zzQ(30%,2s) khi bị công kích"
+          },
+          "buffMods": [
+            {
+              "stat": "HoaGiaiNguHanhPct",
+              "base": 0.08,
+              "perLevel": 0.02
+            }
+          ],
+          "buffDurationBase": 180
+        }
+      ],
+      "sources": {
+        "vfx": "jass: zdS effect1 tại origin rồi huỷ",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
+      },
+      "cast": {
+        "targeting": "self",
+        "channelSeconds": 2,
+        "anim": "Spell Five"
+      }
+    },
+    "13": {
+      "tags": [
+        "loi",
+        "quang",
+        "tranphai"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Loi",
+        "castModel": "CLTS_vocucbuff.mdl",
+        "missileModel": "CLTS_vanloi.mdl",
+        "impactModel": "CLTS_effect3.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "CLTS_vocucbuff.mdl",
+            "anchor": "origin",
+            "hold": 10
+          },
+          {
+            "kind": "attach",
+            "model": "CLTS_vanloi.mdl",
+            "anchor": "chest",
+            "hold": 0.5,
+            "every": 0.5,
+            "repeat": 20
+          },
+          {
+            "kind": "attach",
+            "model": "CLTS_effect3.mdl",
+            "anchor": "origin",
+            "at": 0.5,
+            "every": 0.5,
+            "repeat": 20,
+            "hold": 0
+          },
+          {
+            "kind": "hit",
+            "model": "CLTS_tiaset4.mdl",
+            "count": 7,
+            "at": 0.5,
+            "every": 0.5,
+            "repeat": 20
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 12.5,
+          "waves": 20,
+          "waveInterval": 0.5,
+          "ignoreDefensePct": 0.5,
+          "ignoreDodge": true,
+          "skillTag": "loi",
+          "sources": {
+            "damage": "jass:znr $230+$F0L",
+            "radius": "jass:tm7i9 800wc3/64",
+            "waves": "10s / 0.5s = 20 đợt; tm7i9 lấy GetUnitX/Y người thi triển mỗi đợt, dừng ở mục tiêu thứ 7 (c8==7)",
+            "ignore": "description 50% phòng thủ nội, bỏ qua né",
+            "element": "jass:zz3(...,T7) DAMAGE_TYPE_MIND = Quang",
+            "nonBoss": "jass:zz3 ×1.5 nếu không TAUREN/HERO"
+          },
+          "followCaster": true,
+          "maxTargets": 7,
+          "quang": true,
+          "nonBossDamageMult": 1.5
+        }
+      ],
+      "sources": {
+        "vfx": "jass: znE vocucbuff origin 10s; mỗi 0.5s vanloi ngực + effect3 origin, tiaset4 tại tối đa 7 kẻ trúng",
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
+        "form": "jass znE: SetUnitFlyHeight 225, AddUnitAnimationProperties Alternate, z8K +300 tốc chạy, z8j khoá kỹ năng ô 2-14, VaE 10s; tm7i9 hạ xuống sau 20 nhịp 0.5s; z8m(Ab,+1) = miễn dịch sát thương 100% (trần 99,9% ở hàm tính sát thương), khớp mô tả \"miễn dịch 100%\". z8m(fT,+1) chỉ là 1% kháng khống chế và mô tả không nhắc, nên không làm"
+      },
+      "cast": {
+        "targeting": "self",
+        "channelSeconds": 1,
+        "anim": "Spell Five",
+        "barLabel": "Vô Cực Phong Lôi",
+        "barSeconds": 10,
+        "formSeconds": 10,
+        "flyHeight": 3.515625,
+        "formAnim": "Stand Walk Alternate",
+        "formMoveSpeed": 300,
+        "formLocksSkills": true,
+        "formDamageImmunity": 1
+      }
+    },
+    "14": {
+      "tags": [
+        "buff",
+        "mat_tich"
+      ],
+      "range": 0,
+      "manaCost": 300,
+      "manaCostPerLevel": 100,
+      "cooldown": 70,
+      "description": "Hỗ trợ chủ động (Mật Tịch) - Dùng bùa tế trời, phá vỡ giới hạn tốc độ thi triển.\n- Khi đang gồng thi triển kỹ năng không bị khống chế\n- Tốc độ xuất chiêu tăng 300%\n- Sát thương nội công tăng (16 + 2×cấp)%\n- Hiệu quả duy trì (14 + cấp) giây · Giãn cách 70 giây\n\n[Mật Tịch Cao Cấp] Tỉ lệ bỏ qua né tránh tăng (8×tầng)%",
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Loi",
+        "attach": "origin"
+      },
+      "cast": {
+        "targeting": "self"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_clts_cuu_thien",
+            "name": "Cửu Thiên Phong Lôi Quyết",
+            "isDebuff": false,
+            "duration": 15,
+            "controlImmuneWhileChanneling": true,
+            "modifiers": [
+              {
+                "source": "buff_clts_cuu_thien",
+                "stat": "TocDoXuatChieuPct",
+                "value": 3
+              }
+            ]
+          },
+          "buffDurationBase": 14,
+          "buffDurationPerLevel": 1,
+          "buffMods": [
+            {
+              "stat": "TangStNoiPct",
+              "base": 0.16,
+              "perLevel": 0.02
+            }
+          ],
+          "sources": {
+            "all": "jass:zcm + oJ0mi B2==15 (mana 200+100L, cd 70s, dur 14+L s, Bw +(16+2L)%, Bu +3.0, SBP miễn khống chế khi gồng)"
+          },
+          "caoCap": {
+            "selfBuffMods": [
+              {
+                "stat": "BoQuaNeTranhPct",
+                "base": 0,
+                "perLevel": 8
+              }
+            ]
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:F9SH/zcm + oJ0mi B2==15"
+      }
+    }
+  },
+  "potentialRules": [
+    {
+      "potential": "ThanPhap",
+      "stat": "NoiKich",
+      "perPoint": 1
+    }
+  ],
+  "potentialRulesSource": "jass:B2[lk]==15 trong z8t/z8k/z8Y/z8Z; chênh lệch so với nhánh mặc định"
+}

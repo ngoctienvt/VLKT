@@ -1,0 +1,11 @@
+{
+  "functionName": "zOa",
+  "template": "sect",
+  "sectSkill": "thieu_lam_03",
+  "jass": "zOa: Trảm Ma Đao Pháp, cQ63g DeS=6,1 trước giảm, flaj=1/32s",
+  "sources": {
+    "reuse": "jass:zOa TLTG ô 3",
+    "timing": "jass:cQ63g DeS=6,1 trước giảm, flaj=1/32s",
+    "damage": "jass:zOa FE thay sát thương theo cấp"
+  }
+}

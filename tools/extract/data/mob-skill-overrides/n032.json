@@ -1,0 +1,21 @@
+{
+  "unitId": "n032",
+  "name": "Tướng Lĩnh Tây Hạ",
+  "abilities": {
+    "instant": {
+      "fn": "zmQ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n032: FE = BaseDamage*OV*nI0o8*16 → zmQ(lA,FE,$64,f9,fx)"
+    },
+    "point": {
+      "fn": "zET",
+      "feCoef": 16,
+      "feSource": "jass:z0C n032: fw*OV*nI0o8*16 → zET(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ) )"
+    },
+    "line": {
+      "fn": "zd3",
+      "feCoef": 16,
+      "feSource": "jass:z0K n032: fw*OV*nI0o8*16 → zd3(lA,FE,cS)"
+    }
+  }
+}

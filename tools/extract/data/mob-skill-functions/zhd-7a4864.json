@@ -1,0 +1,41 @@
+{
+  "functionName": "zHd",
+  "template": "area",
+  "jass": "zHd: r600 fW zz5 2s zHE -> cPiy WV ur FE/2 5x1s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 9.375,
+    "damageKind": "Physical",
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "ignoreDodge": true,
+        "cleansablePoison": true,
+        "delay": 1,
+        "waves": 5,
+        "waveInterval": 1,
+        "feMult": 0.5
+      }
+    ],
+    "hitBuffs": [
+      {
+        "id": "root_boss_zHd",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Root",
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "hit",
+      "anchor": "origin",
+      "model": "NDTH_tadoccong.mdl",
+      "count": 1
+    }
+  ]
+}

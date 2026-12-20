@@ -1,0 +1,36 @@
+{
+  "functionName": "zlI",
+  "template": "area",
+  "jass": "zlI → vvla: 3 nhịp, 0.3s, 250wc3, Choáng 30% 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.90625,
+    "damageKind": "Internal",
+    "waves": 3,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zlI",
+        "name": "Choáng",
+        "control": "Stun",
+        "isDebuff": true,
+        "duration": 1,
+        "controlRatePct": 30
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_earth111.mdl",
+      "anchor": "target"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlI → vvla",
+    "area": "jass:vvla GroupEnumUnitsInRange 250wc3",
+    "damage": "jass:vvla VrK Internal FE",
+    "vfx": "jass:zlI/vvla EFF_earth111"
+  }
+}

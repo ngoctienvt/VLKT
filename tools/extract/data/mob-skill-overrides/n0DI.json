@@ -1,0 +1,11 @@
+{
+  "unitId": "n0DI",
+  "name": "Lý Thăng Dương",
+  "abilities": {
+    "attack": {
+      "fn": "zOa",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DI: FE = BaseDamage*OV(=1)*nI0o8*5 → zOa(lA,FE,BL)"
+    }
+  }
+}

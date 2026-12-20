@@ -1,0 +1,21 @@
+{
+  "unitId": "n07N",
+  "name": "Tiêu Dao Thư Sinh",
+  "abilities": {
+    "line": {
+      "fn": "zgg",
+      "feCoef": 16,
+      "feSource": "jass:z0K n07N: FE = BaseDamage*OV*nI0o8*16 → zgg(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zga",
+      "feCoef": 16,
+      "feSource": "jass:z0C n07N: fw*OV*nI0o8*16 -> zga"
+    },
+    "instant": {
+      "fn": "zgr",
+      "feCoef": 16,
+      "feSource": "jass:z0X n07N fw*OV*nI0o8*16 -> zgr"
+    }
+  }
+}

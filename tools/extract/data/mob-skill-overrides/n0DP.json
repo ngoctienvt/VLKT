@@ -1,0 +1,16 @@
+{
+  "unitId": "n0DP",
+  "name": "Lam Điểu",
+  "abilities": {
+    "instant": {
+      "fn": "zgK",
+      "feCoef": 24,
+      "feSource": "jass:z0X n0DP: FE = BaseDamage*OV*nI0o8*24 → zgK(lA,FE,36)"
+    },
+    "point": {
+      "fn": "znT",
+      "feCoef": 32,
+      "feSource": "jass:znT n0DP: FE = BaseDamage*OV*nI0o8*32 → znT(lA,FE,...)"
+    }
+  }
+}

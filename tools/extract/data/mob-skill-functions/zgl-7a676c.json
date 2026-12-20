@@ -1,0 +1,51 @@
+{
+  "functionName": "zgl",
+  "template": "area",
+  "jass": "zgl → tKqz: 8 nhịp, 1s, 500wc3, Làm chậm 100% 2s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 7.8125,
+    "damageKind": "Internal",
+    "waves": 8,
+    "delay": 1,
+    "waveInterval": 1,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zgl",
+        "name": "Làm chậm",
+        "control": "Slow",
+        "isDebuff": true,
+        "duration": 2,
+        "controlRatePct": 100,
+        "modifiers": [
+          {
+            "source": "slow_boss_zgl",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zgl",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "CBB_dacaubong5.mdl",
+      "anchor": "caster",
+      "at": 1,
+      "repeat": 8,
+      "every": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgl → tKqz",
+    "area": "jass:tKqz GroupEnumUnitsInRange 500wc3",
+    "damage": "jass:tKqz VrK Internal FE",
+    "vfx": "jass:zgl/tKqz CBB_dacaubong5"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "functionName": "zoV",
+  "jass": "z0C → zoV → nI8b: lướt đến điểm chọn, 50wc3/flaj, nổ 300wc3, dừng lệnh 100%",
+  "template": "sect",
+  "sectSkill": "duong_gia_09",
+  "effect": {
+    "dashDistance": 21.875,
+    "stopOrderPct": 100,
+    "stopOrderPerLevel": 0
+  },
+  "sources": {
+    "distance": "z0C VQv(f9,fx,c7,cZ), giới hạn tầm Ofcs 1400wc3, không qua hpi2p",
+    "stop": "zoV vD=$64, nI8b IssueImmediateOrder stop"
+  }
+}

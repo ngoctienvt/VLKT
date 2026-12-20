@@ -1,0 +1,63 @@
+{
+  "functionName": "zg2",
+  "jass": "zg2: NMD_thienam2.mdl, 800wc3, FE Internal, Làm chậm 3s, Hỗn loạn 5s, jass:zgH → uZ66: 10 × FE, mỗi 0.5s",
+  "template": "area",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 12.5,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zg2",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zg2",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zg2",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "confuse_boss_zg2",
+        "name": "Hỗn loạn",
+        "isDebuff": true,
+        "control": "Confuse",
+        "duration": 5
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "waves": 10,
+        "delay": 0.5,
+        "waveInterval": 0.5,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "NMD_thienam2.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zg2 800wc3",
+    "damage": "jass:zg2 call VrK(lA,lu,WV,FE,z8c(lA))",
+    "control": "call zzT(lA,lu,$64,3.); call zzs(lA,lu,$64,5.)",
+    "vfx": "jass:zg2 AddSpecialEffect NMD_thienam2.mdl",
+    "onHit": "jass:zgH → uZ66: 10 × FE, mỗi 0.5s"
+  }
+}

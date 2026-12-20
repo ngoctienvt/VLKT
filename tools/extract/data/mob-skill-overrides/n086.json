@@ -1,0 +1,21 @@
+{
+  "unitId": "n086",
+  "name": "Như Hoa",
+  "abilities": {
+    "instant": {
+      "fn": "ziX",
+      "feCoef": 16,
+      "feSource": "jass:z0X n086: fw*OV*nI0o8*16 → ziX(lA,FE,)"
+    },
+    "point": {
+      "fn": "zio",
+      "feCoef": 16,
+      "feSource": "jass:z0C n086: fw*OV*nI0o8*16 -> zio"
+    },
+    "line": {
+      "fn": "zin",
+      "feCoef": 16,
+      "feSource": "jass:z0K n086: FE = BaseDamage*OV*nI0o8*16 → zin(lA,FE,cS)"
+    }
+  }
+}

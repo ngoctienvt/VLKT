@@ -1,0 +1,43 @@
+{
+  "functionName": "zH7",
+  "template": "area",
+  "jass": "zH7 → dslx7: 6 nhịp cách 0.3s, bán kính 150wc3, Phong bế 100% 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Physical",
+    "waves": 6,
+    "waveInterval": 0.3,
+    "delay": 0.3,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zH7",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "scatterSquareHalf": 3.125
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "EFF_earth111.mdl",
+      "anchor": "target",
+      "repeat": 6,
+      "at": 0.3,
+      "every": 0.3,
+      "radius": 3.125,
+      "square": true
+    }
+  ],
+  "sources": {
+    "timer": "jass:zH7 V5a .3 → dslx7",
+    "area": "jass:dslx7 call GroupEnumUnitsInRange(mi,c7,cZ,$96,mg)",
+    "damage": "jass:dslx7 call VrK(UZ[lr],lu,fW,Uy[lr],z8c(UZ[lr]))",
+    "control": "jass:dslx7 call zzj(UZ[lr],lu,$64,1.)",
+    "vfx": "jass:zH7/dslx7 EFF_earth111.mdl"
+  }
+}

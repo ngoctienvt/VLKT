@@ -1,0 +1,11 @@
+{
+  "unitId": "n06H",
+  "name": "Bá Kiều",
+  "abilities": {
+    "point": {
+      "fn": "zcq",
+      "feCoef": 16,
+      "feSource": "jass:z0C n06H: FE = BaseDamage*OV*nI0o8*16 → zcq(lA,FE,c7,cZ)"
+    }
+  }
+}

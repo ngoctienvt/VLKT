@@ -1,0 +1,232 @@
+{
+  "functionName": "zlg",
+  "template": "area",
+  "jass": "zlg -> zli -> xT1k: bpvap=100 qk8w=1500 fW zzT 100%, -40 twice",
+  "advanceModel": "EFF_sand3.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 0,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zlg",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "duration": 4,
+          "control": "Slow",
+          "modifiers": [
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 15,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zlg",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "duration": 4,
+          "control": "Slow",
+          "modifiers": [
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": 30,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zlg",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "duration": 4,
+          "control": "Slow",
+          "modifiers": [
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -15,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zlg",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "duration": 4,
+          "control": "Slow",
+          "modifiers": [
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -30,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zlg",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "duration": 4,
+          "control": "Slow",
+          "modifiers": [
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -40,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zlg",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "duration": 4,
+          "control": "Slow",
+          "modifiers": [
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 15,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "waveAngleDeg": -40,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zlg",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "duration": 4,
+          "control": "Slow",
+          "modifiers": [
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlg",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "functionName": "zgc",
+  "template": "area",
+  "jass": "zgc -> knjr fW zzj -> zgF cj1ma WV 4x1s; 50+30*30 wc3, flaj, r200",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "length": 14.84375,
+    "missileStartOffset": 0.78125,
+    "travelSpeed": 15,
+    "lineWidth": 6.25,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zgc",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Seal",
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waves": 4,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_slash.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "speed": 15,
+      "distance": 14.0625,
+      "heightOffset": 1.5625
+    }
+  ]
+}

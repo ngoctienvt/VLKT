@@ -1,0 +1,95 @@
+{
+  "functionName": "zHL",
+  "template": "branch",
+  "jass": "zHL → zHV → ju6to → zH8 → unckl: 5 simultaneous returning rings",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "travelSpeed": 16,
+    "sampleMissileDisc": true,
+    "delay": 0.03125,
+    "waves": 1,
+    "branchAnglesDeg": [
+      0,
+      -20,
+      20,
+      -40,
+      40
+    ],
+    "missileStartOffset": 0.78125,
+    "length": 15.78125,
+    "lineWidth": 4.6875,
+    "hitBuffs": [
+      {
+        "id": "boss_zHL_Seal",
+        "control": "Seal",
+        "duration": 1.5,
+        "name": "Phong bế",
+        "isDebuff": true,
+        "controlRatePct": 100
+      }
+    ],
+    "onEnd": [
+      {
+        "kind": "Projectile",
+        "shape": "Line",
+        "damageKind": "Physical",
+        "travelSpeed": 16,
+        "sampleMissileDisc": true,
+        "reverseFlight": true,
+        "feMult": 1,
+        "delay": 0.03125,
+        "length": 15,
+        "lineWidth": 5,
+        "hitBuffs": [
+          {
+            "id": "boss_zHL_Wounded",
+            "control": "Wounded",
+            "duration": 3.5,
+            "name": "Thọ thương",
+            "isDebuff": true,
+            "controlRatePct": 100
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "from": "caster",
+      "model": "EFF_firering1.mdl",
+      "at": 0,
+      "repeat": 1,
+      "scale": 0.6,
+      "heightOffset": 1.5625,
+      "branchHeightOffset": 0.9375,
+      "speed": 16,
+      "distance": 15,
+      "branchAngles": [
+        180
+      ],
+      "branchScale": 0.6,
+      "angles": [
+        0,
+        -20,
+        20,
+        -40,
+        40
+      ],
+      "anglesRelative": true,
+      "forwardOffset": 0.78125
+    },
+    {
+      "kind": "hit",
+      "anchor": "chest",
+      "model": "HydraliskImpact.mdl"
+    }
+  ],
+  "sources": {
+    "damage": "jass:ju6to/unckl VrK fW FE; separate groups DEL/DEo; zzj 100/1.5 out, zzh 100/3.5 back",
+    "geometry": "jass:zHL cS+{0,-20,20,-40,40}; zHV +50; zH8 +180 degrees; 30 x 32 WC3 each way, r150/160",
+    "vfx": "DES Z+100/60 scale .6; DEH chest"
+  }
+}

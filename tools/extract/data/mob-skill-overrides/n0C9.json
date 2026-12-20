@@ -1,0 +1,16 @@
+{
+  "unitId": "n0C9",
+  "name": "Diệp Tử Hinh",
+  "abilities": {
+    "line": {
+      "fn": "zFA",
+      "feCoef": 24,
+      "feSource": "jass:z0K n0C9: FE = BaseDamage*OV*nI0o8*24 → zFA(lA,FE,cS)"
+    },
+    "attack": {
+      "fn": "zm2",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0C9 fw*OV*nI0o8*5 → zm2(lA,FE,BL)"
+    }
+  }
+}

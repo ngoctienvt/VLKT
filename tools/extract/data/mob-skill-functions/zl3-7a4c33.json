@@ -1,0 +1,57 @@
+{
+  "functionName": "zL3",
+  "template": "area",
+  "jass": "zL3 → be5cs: 150 nhịp × 10wc3, bán kính 200wc3, mỗi mục tiêu một lần",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "length": 23.4375,
+    "travelSpeed": 5,
+    "lineWidth": 6.25,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zL3",
+        "control": "Slow",
+        "duration": 3,
+        "isDebuff": true,
+        "name": "Làm chậm",
+        "modifiers": [
+          {
+            "source": "slow_boss_zL3",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zL3",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "model": "CarrionSwarmMissile.mdl",
+      "heightOffset": 0,
+      "scale": 1,
+      "distance": 23.4375,
+      "speed": 5
+    }
+  ],
+  "sources": {
+    "travel": "jass:zL3 R2I(1500/10), V5a flaj=1/32",
+    "damage": "jass:be5cs VrK WV, FE, GroupAddUnit",
+    "control": "jass:be5cs zzT 100% 3s",
+    "vfx": "jass:zL3 CarrionSwarmMissile, Z +0wc3"
+  }
+}

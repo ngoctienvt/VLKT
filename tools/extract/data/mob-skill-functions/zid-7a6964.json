@@ -1,0 +1,45 @@
+{
+  "functionName": "zid",
+  "template": "area",
+  "jass": "zid → qko1k → ziE → fhlo: 18 đạn rơi; zic → mW5m: 2 lần FE/3",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Internal",
+    "radius": 2.5,
+    "scatterSquareHalf": 3.125,
+    "waves": 18,
+    "delay": 0.7625,
+    "waveInterval": 0.2,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waveInterval": 1,
+        "waves": 2,
+        "feMult": 0.3333333333333333
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "anchor": "target",
+      "model": "EFF_Poimissile.mdl",
+      "at": 0.2,
+      "every": 0.2,
+      "repeat": 18,
+      "square": true,
+      "radius": 3.125,
+      "heightOffset": 14.0625,
+      "fallSeconds": 0.5625,
+      "scale": 0.5
+    }
+  ],
+  "sources": {
+    "area": "qko1k ±200wc3 mỗi trục, fhlo r=160wc3 WV",
+    "flight": "ziE 900wc3, pitch 90 yaw 270, fhlo IS=50 mỗi flaj",
+    "dot": "zic(M5/3,2) → mW5m WV ur mỗi 1s"
+  }
+}

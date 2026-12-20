@@ -1,0 +1,54 @@
+{
+  "functionName": "zHt",
+  "template": "area",
+  "jass": "zHt → pGwn → zHJ → gshf",
+  "effect": {
+    "kind": "AoE",
+    "shape": "TargetCircle",
+    "damageKind": "Internal",
+    "radius": 3.90625,
+    "delay": 0.5,
+    "waves": 3,
+    "waveInterval": 0.5,
+    "hitBuffs": [
+      {
+        "id": "seal_zHt",
+        "name": "Phong bế",
+        "control": "Seal",
+        "isDebuff": true,
+        "controlRatePct": 15,
+        "duration": 2
+      }
+    ],
+    "onHitChancePct": 10,
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waves": 3,
+        "waveInterval": 1,
+        "feMult": 0.2,
+        "cleansablePoison": true
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "EFF_poinova.mdl"
+    },
+    {
+      "kind": "hit",
+      "anchor": "chest",
+      "model": "Abilities\\Weapons\\HydraliskImpact\\HydraliskImpact.mdl"
+    }
+  ],
+  "sources": {
+    "damage": "jass:pGwn 3 × .5 at VKb/VKN r250 WV fv, zzj(15,2); 10% per victim zHJ FE/5 ×3 every 1s WV ur; gshf checks uW after damage",
+    "visual": "jass:zHt EFF_poinova, pGwn VKW chest"
+  }
+}

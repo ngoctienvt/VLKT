@@ -1,0 +1,59 @@
+{
+  "functionName": "zgK",
+  "template": "area",
+  "jass": "zgK → yD30r: 24 nhịp, 0.15s, 150wc3, Choáng 100% 1.5s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Internal",
+    "waves": 24,
+    "delay": 0.15,
+    "waveInterval": 0.15,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgK",
+        "name": "Choáng",
+        "control": "Stun",
+        "isDebuff": true,
+        "duration": 1.5,
+        "controlRatePct": 100
+      }
+    ],
+    "followCaster": true,
+    "scatterSquareHalf": 12.5
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "EFF_lightningslong.mdl",
+      "anchor": "caster",
+      "at": 0.15,
+      "repeat": 24,
+      "every": 0.15
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgK → yD30r",
+    "area": "jass:yD30r GroupEnumUnitsInRange 150wc3",
+    "damage": "jass:yD30r VrK Internal FE",
+    "vfx": "jass:zgK/yD30r EFF_lightningslong"
+  },
+  "perUnit": {
+    "n0DP": {
+      "effect": {
+        "waves": 36
+      },
+      "vfx": [
+        {
+          "kind": "pulse",
+          "model": "EFF_lightningslong.mdl",
+          "anchor": "caster",
+          "at": 0.15,
+          "repeat": 36,
+          "every": 0.15
+        }
+      ],
+      "jass": "zgK → yD30r: 36 nhịp, 0.15s, 150wc3, Choáng 100% 1.5s"
+    }
+  }
+}

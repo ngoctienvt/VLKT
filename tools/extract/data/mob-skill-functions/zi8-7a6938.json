@@ -1,0 +1,56 @@
+{
+  "functionName": "zi8",
+  "template": "area",
+  "jass": "zi8 → zi7 → gf59f: 12 independent groups, 200 samples per missile",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Internal",
+    "shape": "Line",
+    "branchAnglesDeg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "missileStartOffset": 1.5625,
+    "length": 32.8125,
+    "lineWidth": 3.125,
+    "travelSpeed": 5,
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "turnPerStepDeg": 45,
+    "hitBuffs": [
+      {
+        "id": "paralysis_zi8",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "Abilities\\Spells\\Undead\\Possession\\PossessionMissile.mdl",
+      "from": "caster",
+      "anglesRelative": true,
+      "heightOffset": 1.5625,
+      "speed": 5,
+      "distance": 31.25
+    }
+  ],
+  "sources": {
+    "damage": "jass:gf59f VrK WV, zz5(100,1), DGP per missile",
+    "geometry": "jass:zi8 facing + 30*i, zi7 offset/Z 100 DGa scale 1, gf59f turn ±45 then step dJ6fp=10 every flaj=0.03125, radius 100, R2I(eTol/dJ6fp)=200; 64 wc3/m"
+  }
+}

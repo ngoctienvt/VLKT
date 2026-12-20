@@ -1,0 +1,58 @@
+{
+  "functionName": "zgp",
+  "template": "area",
+  "jass": "zgp -> zgN wk2x; 0+30*20 wc3, flaj, r150, Physical",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "length": 9.375,
+    "missileStartOffset": 0,
+    "travelSpeed": 15,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "branchAnglesDeg": [
+      0,
+      -15,
+      15,
+      -30,
+      30,
+      -45,
+      45
+    ],
+    "absoluteBranchAngles": false,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zgp",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 1,
+        "control": "Root",
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "NDTH_attack_thuongthan.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        -15,
+        15,
+        -30,
+        30,
+        -45,
+        45
+      ],
+      "anglesRelative": true,
+      "speed": 15,
+      "distance": 9.375,
+      "heightOffset": 0.78125,
+      "scale": 1
+    }
+  ]
+}

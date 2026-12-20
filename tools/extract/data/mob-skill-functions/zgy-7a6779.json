@@ -1,0 +1,52 @@
+{
+  "functionName": "zgy",
+  "template": "branch",
+  "jass": "zgy → zgU → wZ5p: 3 đạn 0/−45/+45°, 40 × 20 WC3, r100, nội phòng, choáng 1s, đẩy 200 WC3 trong 0.5s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 1,
+    "branchAnglesDeg": [
+      0,
+      -45,
+      45
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "length": 12.5,
+    "travelSpeed": 10,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "knockbackDistance": 3.125,
+    "knockbackSeconds": 0.5,
+    "knockbackDirection": "cast",
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgy",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "NMD_tuyykhuc.mdl",
+      "heightOffset": 0.78125,
+      "from": "caster",
+      "distance": 12.5,
+      "speed": 10,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zgy cS,cS-45,cS+45; zgU R2I(pA1e/ypj5)=40",
+    "damage": "jass:wZ5p VrK WV FE, r100, D7V per missile",
+    "control": "jass:wZ5p zzQ 100/1; zzy 200/.5 D76",
+    "vfx": "jass:zgU D7L Z+50"
+  }
+}

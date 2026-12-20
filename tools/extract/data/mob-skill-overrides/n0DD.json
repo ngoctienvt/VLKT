@@ -1,0 +1,21 @@
+{
+  "unitId": "n0DD",
+  "name": "Cùng Hung Cực Ác",
+  "abilities": {
+    "attack": {
+      "fn": "zoi",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DD: FE = BaseDamage*OV(=1)*nI0o8*5 → zoi(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zoV",
+      "feCoef": 32,
+      "feSource": "jass:z0C n0DD: fw*OV*nI0o8*32 → zoV(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64)"
+    },
+    "line": {
+      "fn": "zis",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0DD: FE = BaseDamage*OV*nI0o8*16 → zis(lA,FE,cS)"
+    }
+  }
+}

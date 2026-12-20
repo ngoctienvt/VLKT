@@ -6,6 +6,31 @@ public sealed record GrantContext(string? UnitId = null, int? Branch = null,
 
 public sealed partial record SandboxData
 {
+    public List<string> RollCheckpointRewards(string dungeon, int stage, Random rng)
+    {
+        string? handler = (dungeon,stage) switch
+        {
+            ("luong_son_bac",9) => "zXm",
+            ("sat_thu_duong",18) => "zXr",
+            ("tang_kiem",6) => "zX5",
+            ("nhat_pham_duong",4) => "zKm",
+            ("thai_hu",10) => "zKC",
+            ("thien_mon_tran",5) => "zKJ",
+            ("thu_vien_thach_co",5) => "zC8",
+            _ => null
+        };
+        var result = new List<string>();
+        if (handler != null)
+        {
+            var draw = Grants.Single(g=>g.Function==handler && g.ItemIdExpression=="GetRandomInt($1F1,$1F5)");
+            var flame = ResolveGrant(draw.Line,new GrantContext(),rng) ?? throw new InvalidDataException(handler);
+            result.Add(flame.ItemId);
+        }
+        if (dungeon=="thai_hu" && stage is 10 or 15)
+            result.Add(Links.Single(x=>x.ItemId==187).RuntimeId!);
+        return result;
+    }
+
     public string AwardThaiHuRing(ProgressionState player, int stage, string unitId, Random rng)
     {
         int index = stage switch
@@ -25,27 +50,7 @@ public sealed partial record SandboxData
 
     public List<string> DeliverCheckpoint(string dungeon, int stage, Inventory inv, Random rng)
     {
-        string? handler = (dungeon,stage) switch
-        {
-            ("luong_son_bac",9) => "zXm", // Four separate wave stages before the second boss.
-            ("sat_thu_duong",18) => "zXr",
-            ("tang_kiem",6) => "zX5",
-            ("nhat_pham_duong",4) => "zKm",
-            ("thai_hu",10) => "zKC",
-            ("thien_mon_tran",5) => "zKJ",
-            ("thu_vien_thach_co",5) => "zC8",
-            _ => null
-        };
-        var result = new List<string>();
-        if (handler != null)
-        {
-            var draw = Grants.Single(g=>g.Function==handler && g.ItemIdExpression=="GetRandomInt($1F1,$1F5)");
-            var flame = ResolveGrant(draw.Line,new GrantContext(),rng) ?? throw new InvalidDataException(handler);
-            result.Add(flame.ItemId);
-        }
-        // Guaranteed grants are independent of the existing 8% stage drop.
-        if (dungeon=="thai_hu" && stage is 10 or 15)
-            result.Add(Links.Single(x=>x.ItemId==187).RuntimeId!);
+        var result = RollCheckpointRewards(dungeon, stage, rng);
         foreach (string id in result)
             inv.PendingStageRewards[id]=checked(inv.PendingStageRewards.GetValueOrDefault(id)+1);
         inv.DeliverStageRewards();

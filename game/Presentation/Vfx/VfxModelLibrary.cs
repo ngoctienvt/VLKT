@@ -57,6 +57,14 @@ public sealed class VfxModelLibrary
         return tmpl?.Duplicate() as Node3D;
     }
 
+    // Only duplicates enter the scene tree. The library owns the detached originals.
+    internal void ClearTemplates()
+    {
+        foreach (var template in _templates.Values)
+            if (template != null && GodotObject.IsInstanceValid(template)) template.Free();
+        _templates.Clear();
+    }
+
     public static void PlayFirstAnimation(Node3D n)
     {
         var ap = ActorAnimator.FindAnimationPlayer(n);

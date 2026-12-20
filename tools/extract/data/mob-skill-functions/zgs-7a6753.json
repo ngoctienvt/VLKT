@@ -1,0 +1,54 @@
+{
+  "functionName": "zgS",
+  "template": "area",
+  "jass": "zgS → gf6rk → zgD → sLz6l",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Physical",
+    "shape": "Line",
+    "branchAnglesDeg": [
+      0,
+      60,
+      120,
+      180,
+      240,
+      300
+    ],
+    "volleyRotationMaxDeg": 180,
+    "waves": 15,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "length": 19.6875,
+    "lineWidth": 3.125,
+    "travelSpeed": 15,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgS",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_rockmissile.mdl",
+      "from": "caster",
+      "heightOffset": 1.5625,
+      "speed": 15,
+      "distance": 19.6875,
+      "scale": 2,
+      "repeat": 15,
+      "at": 0.2,
+      "every": 0.2
+    }
+  ],
+  "sources": {
+    "damage": "jass:sLz6l VrK fW FE, zzQ(100,1.5), DpD per stone",
+    "geometry": "jass:gf6rk random 0..180 + 60*i; zgD 42 ticks x 30 wc3, r100; Dp7 scale 2 Z+100"
+  }
+}

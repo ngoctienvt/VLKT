@@ -1,0 +1,21 @@
+{
+  "unitId": "n0EX",
+  "name": "Chu Điên",
+  "abilities": {
+    "instant": {
+      "fn": "z2A",
+      "feCoef": 24,
+      "feSource": "jass:z0X n0EX: FE = BaseDamage*OV*nI0o8*24 → z2A(lA,FE,)"
+    },
+    "point": {
+      "fn": "zgs",
+      "feCoef": 40,
+      "feSource": "jass:z0C n0EX: FE = BaseDamage*OV*nI0o8*40 → zgs(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zdM",
+      "feCoef": 8,
+      "feSource": "jass:tUknf n0EX: FE = BaseDamage*OV(=1)*nI0o8*8 → zdM(lA,FE,BL)"
+    }
+  }
+}

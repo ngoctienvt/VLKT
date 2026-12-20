@@ -1,0 +1,12 @@
+{
+  "functionName": "zFO",
+  "template": "sect",
+  "sectSkill": "cai_bang_ty_03",
+  "jass": "zFO → hm7bt: TAUREN Dji=2, WG[5]=0, OV=.5; FE trước proc Bá Vương Giáng Thế",
+  "effect": {
+    "waves": 2,
+    "secondStrikeBuff": "",
+    "secondStrikeSkill": "",
+    "secondStrikePerLevel": 0
+  }
+}

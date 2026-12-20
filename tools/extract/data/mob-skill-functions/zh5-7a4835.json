@@ -1,0 +1,100 @@
+{
+  "functionName": "zH5",
+  "template": "area",
+  "jass": "zH5 -> zHT → lIha: 80 + 26×24wc3; zHy/gpdqu, zHh/kGuqn",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Internal",
+    "shape": "Line",
+    "length": 11,
+    "missileStartOffset": 1.25,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": true,
+    "lineWidth": 2.8125,
+    "travelSpeed": 12,
+    "delay": 0.03125,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "ignoreDodge": true,
+        "delay": 1,
+        "waves": 3,
+        "waveInterval": 1,
+        "feMult": 0.2
+      }
+    ],
+    "onEnd": [
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 4.6875,
+        "statScale": 0,
+        "delay": 1,
+        "waves": 3,
+        "waveInterval": 1,
+        "ignoreDodge": true,
+        "onHit": [
+          {
+            "kind": "Damage",
+            "shape": "Single",
+            "damageKind": "Poison",
+            "ignoreDodge": true,
+            "delay": 1,
+            "waves": 3,
+            "waveInterval": 1,
+            "feMult": 0.2
+          }
+        ]
+      }
+    ],
+    "branchAnglesDeg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "absoluteBranchAngles": true,
+    "lateralOffsets": []
+  },
+  "sources": {
+    "poison": "zHy: 3×FE/5 ur; zHh: 3 lần quét r300 mỗi 1s, mỗi lần áp zHy",
+    "flight": "zHT DLN Z=120, R2I(640/24), lIha r90 GroupClear"
+  },
+  "targeting": "self",
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_Poimissile.mdl",
+      "angles": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "anglesRelative": false,
+      "speed": 12,
+      "distance": 9.75,
+      "heightOffset": 1.875,
+      "from": "caster",
+      "offsets": []
+    }
+  ]
+}

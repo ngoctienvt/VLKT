@@ -1,0 +1,16 @@
+{
+  "functionName": "zcq",
+  "template": "sect",
+  "sectSkill": "thieu_lam_tt_12",
+  "effect": {
+    "radius": 4.6875,
+    "delay": 0.3125
+  },
+  "jass": "zcq → Đại Lực Kim Cang Chỉ: trễ 10 nhịp flaj, tâm mục tiêu, r300wc3, một đợt; Toái Thiết Đoạn Kim ×2 + choáng 2s",
+  "sources": {
+    "timer": "jass:zcq Vfw flaj, rp=10 → lJez",
+    "area": "jass:lJez GroupEnumUnitsInRange r=$12C=300wc3",
+    "damage": "jass:lJez VrK WV rf",
+    "control": "jass:zcq/lJez zzQ 100%,2s khi proc"
+  }
+}

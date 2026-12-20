@@ -1,0 +1,26 @@
+{
+  "unitId": "n0B4",
+  "name": "Địa Sát Cuồng Thi",
+  "abilities": {
+    "instant": {
+      "fn": "z2A",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0B4: FE = BaseDamage*OV*nI0o8*16 → z2A(lA,FE,)"
+    },
+    "attack": {
+      "fn": "zHS",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0B4: FE = BaseDamage*OV(=1)*nI0o8*5 → zHS(lA,FE,)"
+    },
+    "point": {
+      "fn": "zH7",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0B4: FE = BaseDamage*OV*nI0o8*16 → zH7(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zg8",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0B4: fw*OV*nI0o8*16 -> zg8"
+    }
+  }
+}

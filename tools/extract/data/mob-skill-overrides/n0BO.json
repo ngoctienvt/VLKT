@@ -1,0 +1,16 @@
+{
+  "unitId": "n0BO",
+  "name": "Huyết Liên Thánh Tử",
+  "abilities": {
+    "instant": {
+      "fn": "zHQ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0BO: FE = BaseDamage*OV*nI0o8*16 → zHQ(lA,FE,)"
+    },
+    "line": {
+      "fn": "zHe",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0BO: fw*OV*nI0o8*16 -> zHe"
+    }
+  }
+}

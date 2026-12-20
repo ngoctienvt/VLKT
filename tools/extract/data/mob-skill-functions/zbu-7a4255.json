@@ -1,0 +1,17 @@
+{
+  "functionName": "zBU",
+  "jass": "zBU = Côn Lôn Thiên Lôi Phù (con_lon_03): 2 nhịp sét mỗi 0.2s tại chỗ mục tiêu, bán kính 120wc3, Quang; boss truyền DhY=FE nên thay sát thương theo cấp và bỏ phụ hiệu",
+  "template": "sect",
+  "sectSkill": "con_lon_03",
+  "effect": {
+    "statScalePerLevel": 0,
+    "procs": [],
+    "delay": 0.2
+  },
+  "sources": {
+    "reuse": "jass:zBU là handler Thiên Lôi Phù (CLTS ô 3); dùng lại con_lon_03",
+    "damage": "jass:zBU if DhY>0 then Dew=DhY (sau phụ hiệu Ngõa Phù Lôi Minh) → chỉ còn FE",
+    "timing": "jass:zBU Dex=.2, De9=2; lmdhj trừ flaj → nhịp đầu ở 0.2s, nhịp 2 ở 0.4s",
+    "root": "jass:zB3 tê liệt chỉ khi LoadBoolean(uO,lk,3) của chủ boss: quái không có → bỏ"
+  }
+}

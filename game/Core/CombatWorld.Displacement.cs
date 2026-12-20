@@ -64,6 +64,30 @@ public sealed partial class CombatWorld
         e.X = tx; e.Z = tz;
     }
 
+    // zLD runs after zzy. Unlike zzQ, it checks u7, not TAUREN, and uses 1/32s ticks.
+    private void TryAdvancedKnockdown(PendingStrike p, CombatEntity victim, CaoCapBonusDef bonus, int tier)
+    {
+        if (!victim.IsAlive || victim.Invulnerable ||
+            (victim.Buffs.GetActiveControl() & ControlStatus.Knockdown) != 0) return;
+        foreach (var buff in victim.Buffs.ActiveBuffs)
+            if ((buff.Def.ImmuneControls & ControlStatus.Knockdown) != 0 ||
+                (victim.IsChanneling && buff.Def.ControlImmuneWhileChanneling)) return;
+
+        var stats = victim.GetEffectiveStats();
+        if (Rng.NextDouble() * 100 < stats.ControlImmunePct) return;
+        double chance = (bonus.TargetKnockdownChanceBase + bonus.TargetKnockdownChancePerRl * tier)
+            / (1 + stats.ControlRateReducePct);
+        if (Rng.NextDouble() * 100 > chance) return;
+        double seconds = bonus.TargetKnockdownSeconds / (1 + stats.ControlDurationReducePct);
+        double duration = Math.Max(1, Math.Truncate(seconds / MissileStep)) * MissileStep;
+        PlayClip(victim, "death", 1.5, duration);
+        GiveBuff(p.Caster, victim, new BuffDefinition
+        {
+            Id = $"kd_cc_{p.Skill.Id}", Name = "Đánh Ngã", IsDebuff = true,
+            Duration = duration, Control = ControlStatus.Knockdown
+        }, null);
+    }
+
     /// <summary>Đẩy lùi / kéo nạn nhân theo eff (zzy): boss không bị đẩy; miễn theo fT (ControlImmunePct) và Wp (KnockbackResistPct).</summary>
     private void ApplyKnockback(PendingStrike p, SkillEffectDef eff, CombatEntity v)
     {
@@ -102,8 +126,16 @@ public sealed partial class CombatWorld
                     CastId = parent.CastId, StrikeIndex = NextStrikeIndex(parent.CastId), EffectIndex = parent.EffectIndex, Wave = w,
                     Level = parent.Level, DueAt = Time + kid.Delay + w * kid.WaveInterval, Caster = parent.Caster, Skill = parent.Skill,
                     Effect = kid, OriginX = cx, OriginZ = cz, DirX = parent.DirX, DirZ = parent.DirZ, CenterX = cx, CenterZ = cz,
+                    PoisonSourceStrike = parent.StrikeIndex,
                     DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = parent.DamageMult
                 };
+                if (kid.ReverseFlight)
+                {
+                    c.Wave = parent.Wave;
+                    c.ScatterLocked = true;
+                    c.DueAt = parent.DueAt + kid.Delay + w * kid.WaveInterval;
+                    (c.DirX, c.DirZ) = (-parent.DirX, -parent.DirZ);
+                }
                 if (c.DueAt <= Time) ExecuteStrike(c);
                 else _pending.Add(c);
             }

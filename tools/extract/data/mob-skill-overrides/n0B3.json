@@ -1,0 +1,16 @@
+{
+  "unitId": "n0B3",
+  "name": "Quỷ Hồn",
+  "abilities": {
+    "instant": {
+      "fn": "ziJ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0B3: fw*OV*nI0o8*16 -> ziJ"
+    },
+    "point": {
+      "fn": "zi4",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0B3: fw*OV*nI0o8*16 -> zi4"
+    }
+  }
+}

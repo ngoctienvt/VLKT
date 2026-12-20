@@ -1,0 +1,16 @@
+{
+  "unitId": "n087",
+  "name": "Lam Ngọc Châu",
+  "abilities": {
+    "instant": {
+      "fn": "zl3",
+      "feCoef": 16,
+      "feSource": "jass:z0X n087: FE = BaseDamage*OV*nI0o8*16 → zl3(lA,FE,)"
+    },
+    "point": {
+      "fn": "zoB",
+      "feCoef": 16,
+      "feSource": "jass:z0C n087: fw*OV*nI0o8*16 → zoB(lA,FE,c7,cZ)"
+    }
+  }
+}

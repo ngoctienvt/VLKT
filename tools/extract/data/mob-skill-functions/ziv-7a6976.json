@@ -1,0 +1,80 @@
+{
+  "functionName": "ziv",
+  "template": "area",
+  "jass": "ziv -> zir kPgf9; 80+20*50 wc3, flaj, r120, Internal",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "length": 16.875,
+    "missileStartOffset": 1.25,
+    "travelSpeed": 10,
+    "lineWidth": 3.75,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "branchAnglesDeg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "absoluteBranchAngles": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_ziv",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_ziv",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_ziv",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_fire1.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "anglesRelative": false,
+      "speed": 10,
+      "distance": 15.625,
+      "heightOffset": 1.5625,
+      "scale": 0.8
+    }
+  ]
+}

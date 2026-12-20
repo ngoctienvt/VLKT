@@ -1,0 +1,21 @@
+{
+  "unitId": "n0E1",
+  "name": "Đỗ Bá Vương",
+  "abilities": {
+    "instant": {
+      "fn": "zmQ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0E1: FE = BaseDamage*OV*nI0o8*16 → zmQ(lA,FE,$64,f9,fx)"
+    },
+    "attack": {
+      "fn": "zm4",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0E1: FE = BaseDamage*OV(=1)*nI0o8*5 → zm4(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zET",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0E1: fw*OV*nI0o8*16 → zET(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ))"
+    }
+  }
+}

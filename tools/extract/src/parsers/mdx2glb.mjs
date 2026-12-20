@@ -307,6 +307,9 @@ export function convertMdxToGlb(mdxBuffer, resolver, { modelName = 'model', scal
 
   for (const b of (model.bones || [])) allObjects.push({ kind: 'bone', obj: b });
   for (const h of (model.helpers || [])) allObjects.push({ kind: 'helper', obj: h });
+  // Attachment points ("Hand Right Ref", "Weapon Ref"...) become joints too, so the game can
+  // mount separate models (weapons, buff art) on them the way WC3 does with Targetattach.
+  for (const a of (model.attachments || [])) allObjects.push({ kind: 'attachment', obj: a });
   allObjects.sort((a, b) => a.obj.objectId - b.obj.objectId);
 
   const nodes = [];

@@ -1,0 +1,21 @@
+{
+  "unitId": "n0CA",
+  "name": "Mạc Thu Phong",
+  "abilities": {
+    "attack": {
+      "fn": "znm",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0CA: fw*OV*nI0o8*5 → znm(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zn3",
+      "feCoef": 24,
+      "feSource": "jass:z0C n0CA: fw*OV*nI0o8*24 → zn3(lA,FE,FE,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zBE",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0CA: fw*OV*nI0o8*16, GetUnitFacing + 0..330 step 30, lx=true"
+    }
+  }
+}

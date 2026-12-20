@@ -1,0 +1,26 @@
+{
+  "unitId": "n02M",
+  "name": "Trần Phi Dương",
+  "abilities": {
+    "instant": {
+      "fn": "zOT",
+      "feCoef": 16,
+      "feSource": "jass:z0X n02M: fw*OV*nI0o8*16 → zOT(lA,FE,GetUnitFacing(lA))"
+    },
+    "attack": {
+      "fn": "zdE",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n02M fw*OV*nI0o8*5 → zdE(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zm5",
+      "feCoef": 16,
+      "feSource": "jass:zm5 n02M/n04G: FE = BaseDamage*OV*nI0o8*16"
+    },
+    "line": {
+      "fn": "zgj",
+      "feCoef": 16,
+      "feSource": "jass:z0K n02M: fw*OV*nI0o8*16 → zgj(lA,FE,cS)"
+    }
+  }
+}

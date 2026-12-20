@@ -1,0 +1,57 @@
+{
+  "functionName": "zgC",
+  "template": "area",
+  "jass": "zgC: FirstOfGroup HERO r2000 -> zzy stop 100/.5s; xdthl 8x1s r400 fW MP=0 zzT 100% 3s",
+  "effects": [
+    {
+      "shape": "SelfCircle",
+      "radius": 31.25,
+      "firstPlayerOnly": true,
+      "statScale": 0,
+      "ignoreDodge": true,
+      "pullStopDistance": 1.5625,
+      "knockbackSeconds": 0.5
+    },
+    {
+      "shape": "SelfCircle",
+      "radius": 6.25,
+      "damageKind": "Physical",
+      "targetManaLossPct": 1,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zgC",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zgC",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zgC",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "waves": 8,
+      "delay": 1,
+      "waveInterval": 1
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "VDB_thattinhcast.mdl",
+      "repeat": 9,
+      "every": 1,
+      "at": 0
+    }
+  ]
+}

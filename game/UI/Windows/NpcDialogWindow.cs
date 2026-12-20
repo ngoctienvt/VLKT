@@ -71,6 +71,8 @@ public partial class NpcDialogWindow : GameWindow
             _activePointLabel = "";
             _activePointKey = "";
         }
+        // Chuỗi Tân Thủ: NPC đúng bước hiện tại sẽ tự tiến nhiệm vụ khi mở hội thoại (JASS z_y)
+        if (_rawUnitId != null) _main.Net.DoUiAction("npc_talk", _rawUnitId);
         Refresh();
     }
 
@@ -449,6 +451,15 @@ public partial class NpcDialogWindow : GameWindow
 
         // Hiển thị nhanh tình trạng đáp ứng điều kiện của nhân vật
         var checks = new List<string>();
+        if (slot.CraftMinRebirth > 0)
+        {
+            bool ok = s.Progression.ChuyenSinh >= slot.CraftMinRebirth;
+            checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Chuyển sinh: {s.Progression.ChuyenSinh}/{slot.CraftMinRebirth}[/color]");
+        }
+        if (slot.RequireFreeSlot && s.Inventory.Bag.Count >= s.Inventory.MaxBagSlots)
+            checks.Add($"[color=#{UiColors.Hex(UiColors.Error)}]Cần 1 ô trống trong hành trang.[/color]");
+        if (slot.ResourceOutput.Length > 0)
+            checks.Add($"Trong kho: {NpcShopLogic.ResourceCount(s.Progression, slot.ResourceOutput):N0} {slot.Title}");
         if (slot.PriceGold > 0)
         {
             bool ok = s.Inventory.Gold >= slot.PriceGold;
@@ -487,7 +498,9 @@ public partial class NpcDialogWindow : GameWindow
         {
             sb.Append("\n\n[color=#9fb5b0]Hiện có:[/color]\n").Append(string.Join("\n", checks));
         }
-        sb.Append("\n[color=#9fb5b0]Bấm chuột: thực hiện · Shift+Bấm: mua x10[/color]");
+        sb.Append(slot.ActionKind == "craft_upgrade"
+            ? "\n[color=#9fb5b0]Bấm chuột: thực hiện một lần[/color]"
+            : "\n[color=#9fb5b0]Bấm chuột: thực hiện · Shift+Bấm: mua x10[/color]");
         return sb.ToString();
     }
 

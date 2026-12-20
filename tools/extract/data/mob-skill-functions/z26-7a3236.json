@@ -1,0 +1,56 @@
+{
+  "functionName": "z26",
+  "jass": "z26: 1 đạn FrostWyrmMissile từ boss hướng mục tiêu, xuất phát cách 50wc3, bay 15wc3/nhịp (7.5 m/s) 60 nhịp, bán kính 100wc3, mỗi địch trúng 1 lần: FE hệ Thủy, làm chậm 50%/2s",
+  "template": "area",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "travelSpeed": 7.5,
+    "missileStartOffset": 0.78125,
+    "length": 14.84375,
+    "lineWidth": 3.125,
+    "element": "Thuy",
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zzT",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_zzT",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zzT",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 50
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "FrostWyrmMissile.mdl",
+      "from": "caster",
+      "anglesRelative": true,
+      "angles": [
+        0
+      ],
+      "speed": 7.5,
+      "distance": 14.0625,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "missile": "jass:z26 VKo=VQr(boss,BL), VK1/VKX = x+50·cos; VKK=60 nhịp; V5a(flaj) → bGdi +15wc3/nhịp",
+    "hit": "jass:bGdi GroupEnumUnitsInRange(…,$64) 100wc3, IsUnitInGroup(VKq) mỗi địch 1 lần",
+    "damage": "jass:bGdi VrK(VKn,lu,WV,VKC,fM): phòng thủ nội, hệ Thủy",
+    "slow": "jass:bGdi zzT(VKn,lu,50,2); zzT → VaO(…,Mu=Tc5i effect_cham) Aslo dataA 0.9 (tốc chạy −90%), dataB 0.75 (tốc đánh −75%)"
+  }
+}

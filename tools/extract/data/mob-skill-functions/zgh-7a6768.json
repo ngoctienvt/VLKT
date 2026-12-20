@@ -1,0 +1,32 @@
+{
+  "functionName": "zgh",
+  "jass": "zgh: NMD_effect1.mdl, 400wc3, FE Internal, Hỗn loạn 3s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "confuse_boss_zgh",
+        "name": "Hỗn loạn",
+        "isDebuff": true,
+        "control": "Confuse",
+        "duration": 3
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "NMD_effect1.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zgh 400wc3",
+    "damage": "jass:zgh call VrK(lA,lu,WV,FE,z8c(lA))",
+    "control": "call zzs(lA,lu,$64,3)",
+    "vfx": "jass:zgh AddSpecialEffect NMD_effect1.mdl"
+  }
+}

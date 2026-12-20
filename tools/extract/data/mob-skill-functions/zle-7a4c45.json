@@ -1,0 +1,55 @@
+{
+  "functionName": "zLE",
+  "template": "area",
+  "jass": "zLE -> zLc -> nHnz: 50 + floor(1000/30)*30 wc3, flaj=1/32, r100, fW, zzh 100% 5s",
+  "effect": {
+    "kind": "AoE",
+    "damageKind": "Physical",
+    "shape": "TargetCircle",
+    "radius": 1.5625,
+    "missileStartOffset": 0.78125,
+    "length": 16.25,
+    "branchAnglesDeg": [
+      0,
+      -10,
+      -20,
+      10,
+      20,
+      30,
+      -30
+    ],
+    "branchWaves": true,
+    "waveAdvance": 0.46875,
+    "waves": 33,
+    "waveInterval": 0.03125,
+    "delay": 0.03125,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zLE",
+        "control": "Wounded",
+        "duration": 5,
+        "isDebuff": true,
+        "name": "Thọ thương"
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_pttx460.mdx",
+      "from": "caster",
+      "angles": [
+        0,
+        -10,
+        -20,
+        10,
+        20,
+        30,
+        -30
+      ],
+      "anglesRelative": true,
+      "speed": 15,
+      "distance": 15.46875
+    }
+  ]
+}

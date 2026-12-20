@@ -1,0 +1,62 @@
+{
+  "functionName": "zBE",
+  "template": "sect",
+  "sectSkill": "vo_dang_11",
+  "skipChannel": true,
+  "jass": "zBE → jE7u: 70wc3 origin, 20wc3/flaj, 900wc3, r120wc3, mỗi mục tiêu một lần, zzy 200wc3 .5s",
+  "effect": {
+    "length": 14.0625,
+    "travelSpeed": 20,
+    "lineWidth": 3.75,
+    "shape": "Line",
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "missileStartOffset": 1.09375,
+    "branchAnglesDeg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "procs": [],
+    "knockbackChancePct": 100
+  },
+  "targeting": "self",
+  "range": 14.0625,
+  "perUnit": {
+    "n05V.line": {
+      "targeting": "point",
+      "effect": {
+        "branchAnglesDeg": [
+          -15,
+          0,
+          15
+        ]
+      }
+    }
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "VDK_tamthanhkiem.mdl",
+      "from": "caster",
+      "anglesRelative": true,
+      "speed": 20,
+      "distance": 14.0625
+    },
+    {
+      "kind": "hit",
+      "model": "VDK_thaithanhkiemtarget.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ]
+}

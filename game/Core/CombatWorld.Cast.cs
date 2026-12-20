@@ -136,6 +136,28 @@ public sealed partial class CombatWorld
         int extraWaves = 0;
         bool kbGuaranteed = false;
         BuffDefinition? extraBuff = null;
+        if (eff.SnapshotEnemyRadius > 0)
+        {
+            int wave = 0;
+            foreach (var enemy in AllEntities().Where(e => e.IsAlive &&
+                SkillHitShapeResolver.TeamMatches(caster, e, eff.TargetTeam) &&
+                double.Hypot(e.X - res.OriginX, e.Z - res.OriginZ) <= eff.SnapshotEnemyRadius).ToArray())
+            {
+                // znp: mỗi mục tiêu tạo một zBh riêng, không gộp các vùng chồng nhau.
+                var strike = new PendingStrike
+                {
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx,
+                    Wave = wave++, Level = lv, Caster = caster, Skill = skill, DueAt = Time + eff.Delay,
+                    OriginX = res.OriginX, OriginZ = res.OriginZ, CenterX = enemy.X, CenterZ = enemy.Z,
+                    WaveProcResolved = true, ScatterLocked = true
+                };
+                foreach (var proc in RollProcs(caster, eff, lv, res))
+                    strike.DamageMult *= proc.DamageMultiplier;
+                AddStrike(strike, res, immediate);
+                if (eff.SnapshotDebuff != null) GiveBuff(caster, enemy, eff.SnapshotDebuff, res);
+            }
+            return;
+        }
         if (eff.CaoCap is { } ccDmg && caster.MatTichCaoCapLevel > 0 && ccDmg.DamageMultBase > 0)
             dmgMult *= ccDmg.DamageMultBase + ccDmg.DamageMultPerRl * caster.MatTichCaoCapLevel;
         if (!eff.ProcPerWave)
@@ -178,17 +200,21 @@ public sealed partial class CombatWorld
             ScheduleRing(caster, skill, eff, idx, lv, target, res, immediate, dmgMult, stun - eff.StunSeconds, extraBuff);
             return;
         }
-        if (eff.BranchAnglesDeg.Count > 0 || eff.LateralOffsets.Count > 0)
+        if (eff.BranchAnglesDeg.Count > 0 || eff.LateralOffsets.Count > 0 ||
+            eff.RandomBranchAngleRangesDeg.Count >= 4 && eff.BranchOriginDistance > 0)
         {
             ScheduleBranches(caster, skill, eff, idx, lv, target, res, immediate, dmgMult, stun - eff.StunSeconds, extraBuff);
             return;
         }
-        int waves = Math.Max(1, eff.Waves + extraWaves);
+        int waves = Math.Max(1, eff.Waves + eff.WavesPerLevel * lv + extraWaves);
         if (eff.SecondStrikeBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.SecondStrikeBuff))
             waves = 2;
+        if (skill.Vfx.Steps.Any(step => step.RepeatFromCast && step.EffectIndex == idx))
+            (res.Geometry ??= new()).ProjectileWaves = waves;
         double secondScale = eff.SecondStrikeScale;
         if (eff.SecondStrikeSkill.Length > 0)
             secondScale += eff.SecondStrikePerLevel * caster.SkillLevels.GetValueOrDefault(eff.SecondStrikeSkill);
+        PendingStrike? previousLaunch = null;
         for (int w = 0; w < waves; w++)
         {
             double ox = res.OriginX, oz = res.OriginZ;
@@ -203,6 +229,11 @@ public sealed partial class CombatWorld
                 ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(ox, oz));
             }
             double cx = res.TargetX, cz = res.TargetZ;
+            if (eff.RandomOriginFromCaster)
+            {
+                cx = caster.X;
+                cz = caster.Z;
+            }
             if (eff.AfterDash && res.Dashed)
             {
                 cx = res.DashEndX + res.DirX * eff.DashForwardOffset;
@@ -210,6 +241,13 @@ public sealed partial class CombatWorld
             }
             if (eff.WaveAdvance > 0)
                 (cx, cz) = SkillHitShapeResolver.WaveCenter(eff, w, res.OriginX, res.OriginZ, res.DirX, res.DirZ);
+            if (eff.WaveLateralStep != 0)
+            {
+                // Sweep perpendicular to the locked aim, centered on the selected point.
+                double lateral = (w - (waves - 1) * 0.5) * eff.WaveLateralStep;
+                cx -= res.DirZ * lateral;
+                cz += res.DirX * lateral;
+            }
             if (!eff.FollowCaster && eff.ScatterRadius > 0)
             {
                 double a = Rng.NextDouble() * Math.PI * 2, r = Math.Sqrt(Rng.NextDouble()) * eff.ScatterRadius;
@@ -217,20 +255,52 @@ public sealed partial class CombatWorld
             }
             if (!eff.FollowCaster && eff.ScatterSquareHalf > 0)
             {
-                cx += (Rng.NextDouble() * 2 - 1) * eff.ScatterSquareHalf;
-                cz += (Rng.NextDouble() * 2 - 1) * eff.ScatterSquareHalf;
+                double side = (Rng.NextDouble() * 2 - 1) * eff.ScatterSquareHalf;
+                double along = (Rng.NextDouble() * 2 - 1) * eff.ScatterSquareHalf;
+                if (eff.ScatterOriginOffset == 0) // gvds samples world X and Z independently.
+                {
+                    cx += side;
+                    cz += along;
+                }
+                else
+                {
+                    cx += res.DirX * (eff.ScatterOriginOffset + along) - res.DirZ * side;
+                    cz += res.DirZ * (eff.ScatterOriginOffset + along) + res.DirX * side;
+                }
             }
-            if (!eff.FollowCaster && (eff.ScatterSquareHalf > 0 || eff.ScatterRadius > 0))
+            if (eff.RandomOriginAlongStep > 0 && eff.RandomOriginAnglesDeg.Count > 0)
+            {
+                int steps = (int)Math.Round((eff.RandomOriginAlongMax - eff.RandomOriginAlongMin) / eff.RandomOriginAlongStep);
+                int pick = Rng.Next(Math.Max(1, steps + 1));
+                double along = eff.RandomOriginAlongMin + pick * eff.RandomOriginAlongStep;
+                double angle = eff.RandomOriginAnglesDeg[Rng.Next(eff.RandomOriginAnglesDeg.Count)] * Math.PI / 180.0;
+                double dx = res.DirX * Math.Cos(angle) - res.DirZ * Math.Sin(angle);
+                double dz = res.DirZ * Math.Cos(angle) + res.DirX * Math.Sin(angle);
+                cx += res.DirX * eff.RandomOriginBaseAlong + dx * along;
+                cz += res.DirZ * eff.RandomOriginBaseAlong + dz * along;
+            }
+            if (!eff.FollowCaster && (eff.AbsoluteWaveStepDeg != 0 && eff.WaveAdvance > 0 ||
+                eff.ScatterSquareHalf > 0 || eff.ScatterRadius > 0 ||
+                eff.RandomOriginAlongStep > 0 && eff.RandomOriginAnglesDeg.Count > 0))
                 ((res.Geometry ??= new()).Scatter ??= new(waves)).Add(new(cx, cz));
+            bool randomOrigin = eff.RandomOriginFromCaster && eff.RandomOriginAlongStep > 0 &&
+                eff.RandomOriginAnglesDeg.Count > 0;
+            if (randomOrigin)
+                ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(cx, cz));
             var p = new PendingStrike
             {
                 CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, Level = lv,
                 DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + eff.Delay + w * eff.WaveInterval, Caster = caster, Skill = skill,
-                OriginX = ox, OriginZ = oz, DirX = res.DirX, DirZ = res.DirZ,
+                OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
                 CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
                 Target = target, DamageMult = w == 1 ? dmgMult * secondScale : dmgMult, ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,
                 KnockbackGuaranteed = kbGuaranteed, ZoneGroup = eff.ZoneGroup, ZoneInstanceId = zoneId
             };
+            if (eff.UsePreviousFacing)
+            {
+                if (previousLaunch != null) previousLaunch.NextLaunch = p;
+                previousLaunch = p;
+            }
             if (p.DueAt <= Time) immediate.Add(p);
             else { _pending.Add(p); res.ScheduledStrikes++; }
         }
@@ -305,9 +375,19 @@ public sealed partial class CombatWorld
             amount += (eff.HealScaleBase + eff.HealScalePerLevel * lv) * healer.NoiKich;
         if (eff.CaoCap is { } cc && caster.MatTichCaoCapLevel > 0 && cc.DamageMultBase > 0)
             amount *= cc.DamageMultBase + cc.DamageMultPerRl * caster.MatTichCaoCapLevel;
+        double pct = eff.HealPctMaxHp + eff.HealPctMaxHpPerLevel * (lv - 1);
+        if (eff.Procs.Any(p => p.BonusHealPctMaxHp > 0))
+            pct += RollProcs(caster, eff, lv, res).Sum(p => p.BonusHealPctMaxHp);
         foreach (var e in HealTargets(caster, eff, res))
         {
-            double a = amount + eff.HealPctMaxHp * e.GetEffectiveStats().MaxHp;
+            if (eff.CleansesPoison)
+            {
+                // vrblr applies the next tick before checking whether zEY removed uW.
+                var stacks = new HashSet<(int, int)>();
+                _pending.RemoveAll(p => p.Target == e && p.Effect?.CleansablePoison == true
+                    && !stacks.Add((p.CastId, p.PoisonSourceStrike)));
+            }
+            double a = amount + pct * e.GetEffectiveStats().MaxHp;
             e.CurrentHp = Math.Min(e.GetEffectiveStats().MaxHp, e.CurrentHp + a);
             res.Heals.Add(new HealRecord(e.Id, a));
         }
@@ -370,6 +450,8 @@ public sealed partial class CombatWorld
     private static BuffDefinition LeveledBuff(CombatEntity caster, SkillEffectDef eff, int lv)
     {
         var b = eff.Buff!;
+        // JASS zV7 / zV8 scale only designated support effects, not every positive buff.
+        var durationStat = b.IsDebuff ? null : SupportDuration.Stat(b.Id);
         bool hasRl = eff.CaoCap != null && caster.MatTichCaoCapLevel > 0;
         if (eff.BuffMods.Count == 0 && eff.BuffOwnStatMods.Count == 0
             && eff.BuffDurationBase == 0 && eff.BuffDurationPerLevel == 0
@@ -377,15 +459,12 @@ public sealed partial class CombatWorld
             && eff.DotScaleBase == 0 && eff.DotScalePerLevel == 0
             && eff.DamageNegateBase == 0 && eff.DamageNegatePerLevel == 0
             && eff.DamageHalveBase == 0 && eff.DamageHalvePerLevel == 0
-            && !hasRl)
+            && !hasRl && durationStat == null && eff.BuffDurationCap <= 0)
             return b;
         var c = CloneBuff(b);
         if (eff.BuffDurationBase != 0 || eff.BuffDurationPerLevel != 0)
         {
-            double dur = eff.BuffDurationBase + eff.BuffDurationPerLevel * lv;
-            if (!b.IsDebuff && eff.BuffDurationCap > 0)
-                dur = Math.Min(eff.BuffDurationCap, dur * (1.0 + Math.Max(0.0, caster.GetEffectiveStats().DefenseBuffDurationPct)));
-            c.Duration = dur;
+            c.Duration = eff.BuffDurationBase + eff.BuffDurationPerLevel * lv;
         }
         if (eff.DamageNegateBase != 0 || eff.DamageNegatePerLevel != 0)
             c.DamageNegateChancePct = eff.DamageNegateBase + eff.DamageNegatePerLevel * lv;
@@ -452,6 +531,10 @@ public sealed partial class CombatWorld
                 foreach (var m in cc.TargetDebuffMods) c.Modifiers.Add(new StatModifier(b.Id + ":rl", m.Stat, m.At(rl)));
             }
         }
+        if (durationStat != null)
+            c.Duration = SupportDuration.Scale(b.Id, c.Duration, durationStat.Value, caster.GetEffectiveStats());
+        if (!b.IsDebuff && eff.BuffDurationCap > 0)
+            c.Duration = Math.Min(eff.BuffDurationCap, c.Duration);
         return c;
     }
 

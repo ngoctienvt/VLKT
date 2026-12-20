@@ -1,0 +1,66 @@
+{
+  "functionName": "zlz",
+  "template": "branch",
+  "jass": "zlz → rRfg → zlV → rXwe: 18 lần, 1 tia ±15°, 40 × 25 WC3, r150",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 18,
+    "waveInterval": 0.15,
+    "delay": 0.15,
+    "branchAnglesDeg": [
+      -15
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 0,
+    "length": 15.625,
+    "travelSpeed": 12.5,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zlz",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_zlz",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zlz",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "randomBranchRotationMaxDeg": 30
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "NMD_tuyykhuc.mdl",
+      "from": "caster",
+      "distance": 15.625,
+      "heightOffset": 0.78125,
+      "speed": 12.5
+    },
+    {
+      "kind": "hit",
+      "model": "NMD_tuyykhuc.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "geometry": "jass:rRfg .15s GetUnitFacing + GetRandomReal(-15,15)",
+    "damage": "jass:rXwe WV DOY",
+    "control": "jass:rXwe zzT 100/2",
+    "vfx": "jass:zlV DO4=DOJ; rXwe DOJ chest"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "unitId": "n08F",
+  "name": "Huyền Giác",
+  "abilities": {
+    "attack": {
+      "fn": "zHt",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n08F fw*OV*nI0o8*5 → zHt(lA,FE,BL)"
+    }
+  }
+}

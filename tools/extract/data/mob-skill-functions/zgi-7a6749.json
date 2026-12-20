@@ -1,0 +1,32 @@
+{
+  "functionName": "zgI",
+  "template": "area",
+  "jass": "zgI → zIyrm: khởi đầu 80wc3, tốc 10wc3/flaj, tồn 100 nhịp, r160wc3, mỗi mục tiêu một lần, phong bế 3s",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Physical",
+    "shape": "Line",
+    "length": 15.625,
+    "travelSpeed": 5,
+    "lineWidth": 5,
+    "missileStartOffset": 1.25,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_gioloc2.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "speed": 5,
+      "distance": 15.625
+    }
+  ],
+  "sources": {
+    "damage": "jass:zIyrm fW r160wc3 + zzj 100%,3s; zgM"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "functionName": "zq8",
+  "template": "area",
+  "jass": "tUknf → zq8: một đòn trực tiếp lên BL, OV=1",
+  "effect": {
+    "kind": "Damage",
+    "shape": "Single",
+    "damageKind": "Internal"
+  },
+  "noVisual": true,
+  "uses": [
+    {
+      "unitId": "n039",
+      "name": "Pháp Sư Tây Hạ",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n04A",
+      "name": "Xi Hỏa Yêu Nữ",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n04D",
+      "name": "Huyết Lân Độc Xà",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n04O",
+      "name": "Xi Hỏa Ác Tăng",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n04Q",
+      "name": "Xi Hỏa Đại Trưởng Lão",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n07O",
+      "name": "Đông Quách Dật Trần",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n08E",
+      "name": "Mãng Cổ Chu Cáp",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n07P",
+      "name": "Độc Cô Nhược Lan",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,WV,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n06W",
+      "name": "Nhân Đồ Phủ Lý Đại Chủy",
+      "slot": "attack",
+      "feCoef": 5,
+      "args": "lA,BL,fW,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n04U",
+      "name": "Đoàn Thừa Ân",
+      "slot": "attack",
+      "feCoef": 10,
+      "args": "lA,BL,fW,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n07Z",
+      "name": "Hoa Hòa Thượng Lỗ Trí Thâm",
+      "slot": "attack",
+      "feCoef": 10,
+      "args": "lA,BL,fW,FE,z8c(lA)"
+    },
+    {
+      "unitId": "n0FA",
+      "name": "Bạch Hổ",
+      "slot": "attack",
+      "feCoef": 10,
+      "args": "lA,BL,fW,FE,z8c(lA)"
+    }
+  ],
+  "perUnit": {
+    "n06W": {
+      "noVisual": false,
+      "effect": {
+        "damageKind": "Physical"
+      },
+      "vfx": [
+        {
+          "kind": "hit",
+          "model": "AncientProtectorMissile.mdl",
+          "anchor": "origin"
+        }
+      ],
+      "sources": {
+        "damage": "jass:tUknf zq8(lA,BL,fW,FE,z8c(lA))",
+        "vfx": "AddSpecialEffectTarget AncientProtectorMissile.mdl BL origin"
+      }
+    },
+    "n04U": {
+      "noVisual": false,
+      "effect": {
+        "damageKind": "Physical"
+      },
+      "vfx": [
+        {
+          "kind": "hit",
+          "model": "GyroCopterMissile.mdl",
+          "anchor": "chest"
+        }
+      ],
+      "sources": {
+        "damage": "jass:tUknf zq8(lA,BL,fW,FE,z8c(lA))",
+        "vfx": "AddSpecialEffectTarget GyroCopterMissile.mdl BL chest"
+      }
+    },
+    "n07Z": {
+      "noVisual": false,
+      "effect": {
+        "damageKind": "Physical"
+      },
+      "vfx": [
+        {
+          "kind": "hit",
+          "model": "GyroCopterMissile.mdl",
+          "anchor": "chest"
+        }
+      ],
+      "sources": {
+        "damage": "jass:tUknf zq8(lA,BL,fW,FE,z8c(lA))",
+        "vfx": "AddSpecialEffectTarget GyroCopterMissile.mdl BL chest"
+      }
+    },
+    "n0FA": {
+      "noVisual": false,
+      "effect": {
+        "damageKind": "Physical"
+      },
+      "vfx": [
+        {
+          "kind": "hit",
+          "model": "GyroCopterMissile.mdl",
+          "anchor": "chest"
+        }
+      ],
+      "sources": {
+        "damage": "jass:tUknf zq8(lA,BL,fW,FE,z8c(lA))",
+        "vfx": "AddSpecialEffectTarget GyroCopterMissile.mdl BL chest"
+      }
+    }
+  },
+  "sources": {
+    "damage": "jass:tUknf zq8(lA,BL,WV,FE,z8c(lA))",
+    "vfx": "Không gọi AddSpecialEffect"
+  }
+}

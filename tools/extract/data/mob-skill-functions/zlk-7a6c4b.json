@@ -1,0 +1,33 @@
+{
+  "functionName": "zlK",
+  "template": "area",
+  "jass": "zlK → bAok4: 9 vụ nổ mỗi 0.15s, tiến 100wc3, bán kính 100wc3, choáng 1s",
+  "advanceModel": "EFF_spear.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 9,
+      "delay": 0.15,
+      "waveInterval": 0.15,
+      "waveAngleDeg": 0,
+      "waveAdvance": 1.5625,
+      "radius": 1.5625,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zlK",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "duration": 1
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "area": "jass:bAok4 GroupEnumUnitsInRange 100wc3, bước trước khi nổ",
+    "damage": "jass:bAok4 VrK fW FE, zzQ 100% 1s",
+    "angles": "jass:z0K cS + [0]",
+    "vfx": "jass:bAok4 AddSpecialEffect EFF_spear.mdl"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "unitId": "n050",
+  "name": "Lam Dã Quỷ",
+  "reactDelay": 0.5,
+  "lineAfterPointSeconds": 2,
+  "lineAfterPointMaxRange": 15.625,
+  "sources": {
+    "trigger": "jass:qsjz (EVENT_PLAYER_UNIT_ATTACKED, TAUREN) → z0n 0.5s → iMchd: chainlightning(Point) → breathoffrost(Line) → fanofknives(Instant)",
+    "followUp": "jass:z0O sau Boss_Point 2s, breathoffrost nếu mục tiêu < 1000wc3",
+    "damage": "jass:z0X/z0K/z0C FE = BaseDamage*OV*nI0o8(0.051)*16 = 0.816 × công kích",
+    "missile": "jass:z2L AvengerMissile, chờ 16 nhịp 0.03125s, 20wc3/nhịp (10 m/s), đi 1200wc3, bán kính 100wc3, mỗi đạn trúng mỗi địch 1 lần",
+    "seal": "jass:oDg91 zzj(…,100,2.) phong bế 2s",
+    "damageType": "jass:VrK WV=true → ATTACK_TYPE_MAGIC → bIfx8 zqz (khóa E2 = nội phòng); ATTACK_TYPE_HERO → zqV (giáp = ngoại phòng)",
+    "rage": "jass:zqd nhánh TAUREN: máu ≤50% → UnitAddAbility M2Ar (BOSS_CUONG_BAO, Endurance Aura 900: +50% tốc chạy/tốc đánh); kH7x OV=1.5",
+    "pointOnDamage": "jass:zqd nhánh TAUREN: GetRandomReal(0,100)<=3 → IssueTargetOrder chainlightning nguồn sát thương"
+  },
+  "abilities": {
+    "instant": {
+      "jass": "z2i: 12 đạn từ người thi triển, hướng mặt +30°×k",
+      "ability": "EMDl Boss_Instant 15s",
+      "cooldown": 15,
+      "range": 7.8125,
+      "targeting": "self",
+      "warning": {
+        "model": "BossCastPoint.mdl",
+        "anchor": "caster"
+      },
+      "effect": {
+        "branchAnglesDeg": [
+          0,
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300,
+          330
+        ]
+      },
+      "sweep": {
+        "angles": [
+          0,
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300,
+          330
+        ]
+      }
+    },
+    "line": {
+      "jass": "z2g: 7 đạn song song hướng mục tiêu, lệch 0, ±100, ±200, ±300 wc3",
+      "ability": "Wk3J Boss_Line 8s",
+      "cooldown": 8,
+      "range": 31.25,
+      "targeting": "point",
+      "warning": {
+        "model": "BossCastLine.mdl",
+        "anchor": "caster",
+        "face": true
+      },
+      "effect": {
+        "lateralOffsets": [
+          0,
+          1.5625,
+          3.125,
+          4.6875,
+          -1.5625,
+          -3.125,
+          -4.6875
+        ]
+      },
+      "sweep": {
+        "angles": [
+          0
+        ],
+        "offsets": [
+          0,
+          1.5625,
+          3.125,
+          4.6875,
+          -1.5625,
+          -3.125,
+          -4.6875
+        ]
+      }
+    },
+    "point": {
+      "jass": "z22/pLi8: 15 đạn, mỗi 0.2s, xuất phát trên vòng 800wc3 quanh mục tiêu ở góc 30°×Ir (Ir 15→1), bay về tâm",
+      "ability": "Ofcs Boss_Point 8s",
+      "cooldown": 8,
+      "range": 21.875,
+      "targeting": "point",
+      "warning": {
+        "model": "BossCastPoint.mdl",
+        "anchor": "target"
+      },
+      "effect": {
+        "ringRadius": 12.5,
+        "ringStartDeg": 450,
+        "ringStepDeg": -30,
+        "waves": 15,
+        "waveInterval": 0.2,
+        "delay": 0.7
+      },
+      "converge": true
+    }
+  }
+}

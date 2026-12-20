@@ -1,0 +1,170 @@
+{
+  "functionName": "z2e",
+  "template": "area",
+  "jass": "z2e → Ven + z2j/kveyj: nhảy tại chỗ cao 300 WC3 trong 1s, sau đó 5 nhịp cách 0.5s tại điểm cuối, r300/400/500/600/700, Physical FE, Choáng 100%/1s",
+  "effects": [
+    {
+      "kind": "Dash",
+      "dashDistance": 0,
+      "dashSeconds": 1,
+      "dashJumpHeight": 4.6875,
+      "dashDamages": false,
+      "statScale": 0
+    },
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Physical",
+      "radius": 4.6875,
+      "waves": 1,
+      "delay": 0.5,
+      "waveInterval": 0.5,
+      "afterDash": true,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z2e",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Physical",
+      "radius": 6.25,
+      "waves": 1,
+      "delay": 1,
+      "waveInterval": 1,
+      "afterDash": true,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z2e",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Physical",
+      "radius": 7.8125,
+      "waves": 1,
+      "delay": 1.5,
+      "waveInterval": 1.5,
+      "afterDash": true,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z2e",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Physical",
+      "radius": 9.375,
+      "waves": 1,
+      "delay": 2,
+      "waveInterval": 2,
+      "afterDash": true,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z2e",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Physical",
+      "radius": 10.9375,
+      "waves": 1,
+      "delay": 2.5,
+      "waveInterval": 2.5,
+      "afterDash": true,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z2e",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 100,
+          "duration": 1
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "ring",
+      "anchor": "origin",
+      "model": "EFF_HelGate.mdx",
+      "at": 1.5,
+      "count": 8,
+      "radius": 3.125,
+      "startDeg": 45,
+      "stepDeg": 45
+    },
+    {
+      "kind": "ring",
+      "anchor": "origin",
+      "model": "EFF_HelGate.mdx",
+      "at": 2,
+      "count": 10,
+      "radius": 4.6875,
+      "startDeg": 36,
+      "stepDeg": 36
+    },
+    {
+      "kind": "ring",
+      "anchor": "origin",
+      "model": "EFF_HelGate.mdx",
+      "at": 2.5,
+      "count": 12,
+      "radius": 6.25,
+      "startDeg": 30,
+      "stepDeg": 30
+    },
+    {
+      "kind": "ring",
+      "anchor": "origin",
+      "model": "EFF_HelGate.mdx",
+      "at": 3,
+      "count": 14,
+      "radius": 7.8125,
+      "startDeg": 25,
+      "stepDeg": 25
+    },
+    {
+      "kind": "ring",
+      "anchor": "origin",
+      "model": "EFF_HelGate.mdx",
+      "at": 3.5,
+      "count": 16,
+      "radius": 9.375,
+      "startDeg": 22,
+      "stepDeg": 22
+    }
+  ],
+  "sources": {
+    "dash": "jass:z2e Ven(lA,GetUnitX(lA),GetUnitY(lA),300,1)",
+    "timer": "jass:z2j V5a .5 → kveyj, 5 waves",
+    "area": "jass:kveyj r=300+100*DGA",
+    "damage": "jass:kveyj VrK fW FE",
+    "control": "jass:kveyj zzQ 100/1",
+    "vfx": "jass:kveyj JV, lk=1..8+2*i, 360/c8 integer, r200+100*i"
+  }
+}

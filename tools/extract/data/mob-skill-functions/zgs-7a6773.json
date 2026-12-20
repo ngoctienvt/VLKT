@@ -1,0 +1,32 @@
+{
+  "functionName": "zgs",
+  "jass": "zgs: DGT_effect1.mdl, 500wc3, FE Physical, Hỗn loạn 3s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 7.8125,
+    "damageKind": "Physical",
+    "hitBuffs": [
+      {
+        "id": "confuse_boss_zgs",
+        "name": "Hỗn loạn",
+        "isDebuff": true,
+        "control": "Confuse",
+        "duration": 3
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "DGT_effect1.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zgs 500wc3",
+    "damage": "jass:zgs call VrK(lA,lu,fW,FE,z8c(lA))",
+    "control": "call zzs(lA,lu,$64,3)",
+    "vfx": "jass:zgs AddSpecialEffect DGT_effect1.mdl"
+  }
+}

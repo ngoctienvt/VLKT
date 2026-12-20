@@ -1,0 +1,10 @@
+{
+  "unitId": "n06U",
+  "abilities": {
+    "instant": {
+      "fn": "zHI",
+      "feCoef": 16,
+      "feSource": "jass:zHI n06U: FE = BaseDamage*OV*nI0o8*16"
+    }
+  }
+}

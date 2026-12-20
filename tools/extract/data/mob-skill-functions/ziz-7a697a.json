@@ -1,0 +1,78 @@
+{
+  "functionName": "ziz",
+  "template": "area",
+  "jass": "ziz -> ziV → xe0rx: 40 nhịp × 20wc3, bán kính 150wc3, mỗi mục tiêu một lần",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "length": 12.5,
+    "travelSpeed": 10,
+    "lineWidth": 4.6875,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_ziV",
+        "control": "Slow",
+        "duration": 3,
+        "isDebuff": true,
+        "name": "Làm chậm",
+        "modifiers": [
+          {
+            "source": "slow_boss_ziV",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_ziV",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "branchAnglesDeg": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "absoluteBranchAngles": false,
+    "lateralOffsets": []
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "from": "caster",
+      "angles": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "anglesRelative": true,
+      "model": "EFF_pttx446.mdl",
+      "heightOffset": 0,
+      "scale": 1.3,
+      "distance": 12.5,
+      "speed": 10,
+      "offsets": []
+    }
+  ],
+  "sources": {
+    "travel": "jass:ziV R2I(800/20), V5a flaj=1/32",
+    "damage": "jass:xe0rx VrK fW, FE, GroupAddUnit",
+    "control": "jass:xe0rx zzT 100% 3s",
+    "vfx": "jass:ziV EFF_pttx446, Z +0wc3"
+  },
+  "targeting": "self"
+}

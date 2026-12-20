@@ -1,0 +1,21 @@
+{
+  "unitId": "n0BE",
+  "name": "Tượng Binh Mã Thủ Lĩnh",
+  "abilities": {
+    "attack": {
+      "fn": "zOa",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0BE: FE = BaseDamage*OV(=1)*nI0o8*5 → zOa(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zlL",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0BE: fw*OV*nI0o8*16 -> zlL"
+    },
+    "instant": {
+      "fn": "zlz",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0BE: FE = BaseDamage*OV*nI0o8*16 → zlz(lA,FE)"
+    }
+  }
+}

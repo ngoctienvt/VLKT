@@ -1,0 +1,785 @@
+{
+  "sectId": "duong_gia",
+  "prefix": "DGC",
+  "branchId": "cung_ky",
+  "branchIds": [
+    "cung_ky"
+  ],
+  "idPrefix": "duong_gia_ck",
+  "potentialRules": [
+    {
+      "potential": "ThanPhap",
+      "stat": "ChinhXac",
+      "perPoint": 2,
+      "step": 1
+    },
+    {
+      "potential": "ThanPhap",
+      "stat": "NgoaiCong",
+      "perPoint": 1,
+      "step": 1
+    }
+  ],
+  "potentialRulesSource": "jass:z8Z nhánh B2[lk]==4 → E6 +3*F6 (chênh +2) và z8M(+1*F6)",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TocDanh",
+          "base": 13,
+          "perLevel": 2
+        },
+        {
+          "stat": "BaoKich",
+          "base": 35,
+          "perLevel": 5
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxp A1==1 z8X(13+2L), z8m(ES,35+5L)"
+      }
+    },
+    "2": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "NeTranh",
+          "base": 30,
+          "perLevel": 10
+        },
+        {
+          "stat": "NgoaiCong",
+          "base": 60,
+          "perLevel": 40
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxp A1==2 z8m(ED,30+10L), z8M(60+40L)"
+      }
+    },
+    "3": {
+      "tags": [
+        "cung"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Hoa",
+        "missileModel": "DGC_arrow2.mdl",
+        "impactModel": "DGC_arrow2.mdl",
+        "attach": "weapon",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "DGC_arrow2.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "at": 0,
+            "every": 0.12,
+            "repeat": 3,
+            "speed": 20,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 1.05,
+          "statScalePerLevel": 0.45,
+          "lineWidth": 2.5,
+          "length": 12.5,
+          "waves": 3,
+          "waveInterval": 0.12,
+          "travelSpeed": 20,
+          "procs": [
+            {
+              "name": "Tiễn Tẩu Liên Hoàn",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraWaves": 4
+            }
+          ],
+          "sources": {
+            "damage": "jass:zEb/dyh9w 3 mũi tên z8U(1.05+0.45L) (L1=150%), r=80wc3 (rộng 2.5m); proc Tiễn Tẩu Liên Hoàn +4 mũi tên (tổng 7)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Attack 1",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:zE0 D5V=DGC_arrow2.mdl"
+      }
+    },
+    "4": {
+      "tags": [
+        "cung"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Hoa",
+        "missileModel": "DGC_hoilongtien.mdl",
+        "impactModel": "DGC_hoilongtien.mdl",
+        "attach": "weapon",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "DGC_hoilongtien.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 18,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 4,
+          "statScalePerLevel": 2,
+          "lineWidth": 3.125,
+          "length": 12.5,
+          "travelSpeed": 18,
+          "knockbackDistance": 5.46875,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "procs": [
+            {
+              "name": "Long Hồi Đầu",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "dot_dgc_hoi_long",
+                "name": "Long Hồi Đầu",
+                "isDebuff": true,
+                "duration": 5,
+                "tickInterval": 0.5,
+                "tickDamageKind": "Physical"
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:zEA z8U(4+2L) (L1=600%), aVfqk r=$64=100wc3 (rộng 3.125m), zzy($15E=350wc3=5.46875m, 0.5s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Spell One",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:zEA S0F=DGC_hoilongtien.mdl"
+      }
+    },
+    "5": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "unmodeled": "jass:zxp A1==5 A033 Trận Liệu Thuật: khi máu <50% bị đánh hồi 10%/s trong L giây, CD 190-10L giây"
+      }
+    },
+    "6": {
+      "tags": [
+        "cung"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Hoa",
+        "impactModel": "DGC_trienvantien.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "DGC_trienvantien.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 5.6,
+          "statScalePerLevel": 2.4,
+          "radius": 3.90625,
+          "hitBuffs": [
+            {
+              "id": "debuff_dgc_trien_van",
+              "name": "Triền Vân Tiễn",
+              "isDebuff": true,
+              "duration": 8,
+              "modifiers": [
+                {
+                  "source": "debuff_dgc_trien_van",
+                  "stat": "TocChayPct",
+                  "value": -0.3
+                },
+                {
+                  "source": "debuff_dgc_trien_van",
+                  "stat": "NeTranhPct",
+                  "value": -0.12
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Vân Hải Mê Mang",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7
+            }
+          ],
+          "sources": {
+            "damage": "jass:zEf z8U(5.6+2.4L) (L1=800%), qGklb r=$FA=250wc3=3.90625m, debuff 8s -30% tốc chạy & -9+3L% né tránh"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5,
+        "anim": "Spell Two",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:qGklb SbA=DGC_trienvantien.mdl"
+      }
+    },
+    "7": {
+      "tags": [
+        "cung"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Hoa",
+        "missileModel": "DGC_hoilongtien.mdl",
+        "impactModel": "DGC_chinhkhitien.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "DGC_hoilongtien.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 18,
+            "distance": 12.5,
+            "endModel": "DGC_chinhkhitien.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 2.5,
+          "waves": 8,
+          "waveInterval": 1,
+          "procs": [
+            {
+              "name": "Khu Yêu Tản Ma",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraWaves": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:zEo/zEn 8 nhịp mỗi 1s z8U(2.1+0.9L) (L1=300%); proc Khu Yêu Tản Ma +2s (2 nhịp)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5,
+        "anim": "Spell One",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:zEo/zEn DGC_hoilongtien.mdl + DGC_chinhkhitien.mdl"
+      }
+    },
+    "8": {
+      "tags": [
+        "cung"
+      ],
+      "range": 14.0625,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Hoa",
+        "missileModel": "DGC_toaikimtien.mdl",
+        "impactModel": "DGC_arrow1.mdl",
+        "attach": "weapon",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "DGC_toaikimtien.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 22,
+            "distance": 14.0625
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 11.2,
+          "statScalePerLevel": 4.8,
+          "lineWidth": 3.125,
+          "length": 14.0625,
+          "travelSpeed": 22,
+          "knockbackDistance": 4.6875,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "procs": [
+            {
+              "name": "Bách Bộ Xuyên Dương",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:zOC z8U(11.2+4.8L) (L1=1600%), gồng 2/(1+Bu)s, wwrqv zzy($12C=300wc3=4.6875m, 0.5s)",
+            "proc": "jass:zOK ysdc=L+7 cap80 → *2.0"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "channelSeconds": 2,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Three",
+        "animSpeed": 0.32,
+        "animHasteFactor": 0.5,
+        "barLabel": "Toái Kim Tiễn"
+      },
+      "sources": {
+        "vfx": "jass:zOK DGC_toaikimtien.mdl + DGC_arrow1.mdl"
+      }
+    },
+    "9": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Hoa",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_dgc_huyen_than_quyet",
+            "name": "Huyễn Thần Quyết",
+            "isDebuff": false,
+            "duration": 30,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "NeTranhPct",
+              "base": 0.18,
+              "perLevel": 0.02
+            },
+            {
+              "stat": "ChinhXacPct",
+              "base": 0.18,
+              "perLevel": 0.02
+            },
+            {
+              "stat": "BaoKichPct",
+              "base": 0.15,
+              "perLevel": 0.01
+            }
+          ],
+          "buffDurationBase": 30,
+          "sources": {
+            "buff": "jass:zEG/zxp 30s +18+2L% né & chính xác, +15+1L% bạo kích; unmodeled +2 ngoại công/thân pháp trong lúc buff"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:zEG không có model riêng"
+      }
+    },
+    "10": {
+      "tags": [
+        "cung"
+      ],
+      "range": 10.9375,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Hoa",
+        "castModel": "DGC_kymonthuan_buf.mdl",
+        "impactModel": "DGT_effect14.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DGC_kymonthuan_buf.mdl",
+            "anchor": "origin",
+            "hold": 5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_dgc_ky_mon_thuan",
+            "name": "Kỳ Môn Thuẫn",
+            "isDebuff": false,
+            "duration": 5,
+            "modifiers": [
+              {
+                "source": "buff_dgc_ky_mon_thuan",
+                "stat": "MienDichPct",
+                "value": 0.99
+              },
+              {
+                "source": "buff_dgc_ky_mon_thuan",
+                "stat": "ChinhXacPct",
+                "value": 1
+              },
+              {
+                "source": "buff_dgc_ky_mon_thuan",
+                "stat": "TocChayPct",
+                "value": -0.9
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:zEx 5s z8m(Ab,.99), +100% chính xác, -90% tốc chạy"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "SelfCircle",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "radius": 10.9375,
+          "waves": 10,
+          "waveInterval": 0.5,
+          "followCaster": true,
+          "sources": {
+            "damage": "jass:dJ6l z8U(3.5+1.5L) (L1=500%) trong 5s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Four"
+      },
+      "sources": {
+        "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl"
+      }
+    },
+    "11": {
+      "tags": [
+        "cung"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Hoa",
+        "castModel": "DGC_tuyetanhcast.mdl",
+        "missileModel": "DGC_arrow2.mdl",
+        "attach": "weapon",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "DGC_tuyetanhcast.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "sweep",
+            "model": "DGC_arrow2.mdl",
+            "from": "caster",
+            "angles": [
+              -15,
+              0,
+              15
+            ],
+            "anglesRelative": true,
+            "at": 0,
+            "every": 0.12,
+            "repeat": 6,
+            "speed": 20,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "lineWidth": 4.6875,
+          "length": 12.5,
+          "waves": 13,
+          "waveInterval": 0.1,
+          "travelSpeed": 20,
+          "procs": [
+            {
+              "name": "Lưu Quang Tứ Tán",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7,
+              "targetBuff": {
+                "id": "wound_dgc_tuyet_anh",
+                "name": "Thọ thương",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Wounded",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:zdh/uOil z8U(2.1+0.9L) (L1=300%), r=$96=150wc3 (rộng 4.6875m); proc Lưu Quang Tứ Tán *1.7 + zzh(100%,2s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Spell Five",
+        "animSpeed": 1.5
+      },
+      "sources": {
+        "vfx": "jass:zdh/zdy DGC_tuyetanhcast.mdl + DGC_arrow2.mdl"
+      }
+    },
+    "12": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "unmodeled": "jass:zxp A1==12 F21o Tục Mệnh Quyết: khi còn <=20% máu bị đánh, miễn sát thương L giây & giải hiệu ứng xấu, CD 185-5L giây"
+      }
+    },
+    "13": {
+      "tags": [
+        "hoa",
+        "tranphai"
+      ],
+      "range": 14.0625,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Hoa",
+        "missileModel": "DGC_phuonghoang5.mdl",
+        "impactModel": "DGC_bavuongtieneffect2.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "DGC_phuonghoang5.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 14.0625
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "element": "Hoa",
+          "statScale": 14,
+          "statScalePerLevel": 6,
+          "lineWidth": 6.25,
+          "length": 14.0625,
+          "travelSpeed": 15,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "onHit": [
+            {
+              "kind": "Damage",
+              "damageKind": "Physical",
+              "shape": "Single",
+              "element": "Hoa",
+              "statScale": 7,
+              "statScalePerLevel": 3,
+              "waves": 10,
+              "waveInterval": 1,
+              "delay": 1,
+              "ignoreDodge": true,
+              "nonBossDamageMult": 1.5,
+              "sources": {
+                "damage": "jass:iCip thức 2: thiêu đốt 10s mỗi 1s z8U(7+3L) (L1=1000%), hệ Hỏa, bỏ qua né"
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:iCip/zFX thức 1: z8U(14+6L) (L1=2000%), hệ Hỏa, bỏ qua né, ×1.5 quái thường"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Spell Five"
+      },
+      "sources": {
+        "vfx": "jass:zFX DGC_phuonghoang5.mdl + DGC_bavuongtieneffect2.mdl"
+      }
+    },
+    "14": {
+      "tags": [
+        "mat_tich"
+      ],
+      "range": 12.5,
+      "manaCost": 40,
+      "manaCostPerLevel": 10,
+      "cooldown": 12,
+      "description": "Chủ động tấn công (Mật Tịch) - Xuyên vân thần tiễn quét sạch mọi thứ xung quanh.\n- Công kích ngoại công (700 + 300×cấp)% · Choáng 3 giây\n- Mỗi giây gây độc sát bằng (10 + 5×cấp) × (Sức mạnh + Thân pháp), kéo dài 10 giây\n- Giãn cách 12 giây\n\nLâm Uyên Trụy Hồng: (7 + cấp)% phát động\n- Giảm 20% tốc độ di chuyển mục tiêu trong 10 giây\n\n[Mật Tịch Cao Cấp] Sát thương và độc sát tăng thêm (10 + 3×tầng)%",
+      "vfx": {
+        "archetype": "GroundBurst",
+        "element": "Hoa",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "vfx/DGC_xuyenvanlachongtien2.glb",
+            "anchor": "target",
+            "at": 0.25,
+            "hold": 1.2
+          }
+        ]
+      },
+      "audio": {
+        "castSound": "skills/trienvansound.mp3",
+        "volume": 1
+      },
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5,
+        "animSpeed": 3
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "targetTeam": "Enemy",
+          "radius": 4.69,
+          "delay": 0.5,
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "stunSeconds": 3,
+          "buff": {
+            "id": "dot_dgc_xuyen_van",
+            "name": "Xuyên Vân Độc",
+            "isDebuff": true,
+            "duration": 10,
+            "tickInterval": 1,
+            "tickDamageKind": "Poison"
+          },
+          "dotScaleBase": 10,
+          "dotScalePerLevel": 5,
+          "dotPotentialKind": "SmTp",
+          "procs": [
+            {
+              "name": "Lâm Uyên Trụy Hồng",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "slow_dgc_lam_uyen",
+                "name": "Lâm Uyên Trụy Hồng",
+                "isDebuff": true,
+                "duration": 10,
+                "modifiers": [
+                  {
+                    "source": "slow_dgc_lam_uyen",
+                    "stat": "TocChayPct",
+                    "value": -0.2
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "all": "jass:znw/aV0ci/znx + oJ0mi B2==4 (mana 30+10L, cd 12s, range 800wc3, r=300wc3, delay 0.5s, z8U(7+3L), stun 3s, DoT (10+5L)*(SM+TP) 10s, proc slow -20% 10s)"
+          },
+          "caoCap": {
+            "damageMultBase": 1.1,
+            "damageMultPerRl": 0.03
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:Jm6y/znw + oJ0mi B2==4",
+        "unmodeled": "Điều kiện chỉ thi triển khi cưỡi ngựa (KW) chưa ép để tiện kiểm thử"
+      }
+    }
+  }
+}

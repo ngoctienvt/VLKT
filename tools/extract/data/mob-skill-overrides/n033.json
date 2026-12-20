@@ -1,0 +1,21 @@
+{
+  "unitId": "n033",
+  "name": "Thác Bạc Kỳ",
+  "abilities": {
+    "instant": {
+      "fn": "zgn",
+      "feCoef": 16,
+      "feSource": "jass:z0X n033: FE = BaseDamage*OV*nI0o8*16 → zgn(lA,FE,)"
+    },
+    "line": {
+      "fn": "zOo",
+      "feCoef": 16,
+      "feSource": "jass:z0K n033: FE = BaseDamage*OV*nI0o8*16 → zOo(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zcq",
+      "feCoef": 16,
+      "feSource": "jass:zcq n033: FE = BaseDamage*OV*nI0o8*16 → zcq(lA,FE,...)"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "functionName": "zFv",
+  "template": "sect",
+  "sectSkill": "minh_giao_07",
+  "jass": "zFv -> hM1ig",
+  "effect": {
+    "damageKind": "Physical",
+    "element": "Hoa"
+  },
+  "sources": {
+    "damage": "jass:z0X FE x20, hM1ig VrK fW FE fZ; zFv 7% x2",
+    "geometry": "zFv DrF/Drc snapshot, r280; hM1ig 5 x 4 ticks, final wave zzy 200/0.3 80% or guaranteed on proc",
+    "vfx": "zFv Dro, hM1ig zVT Dr1 chest"
+  }
+}

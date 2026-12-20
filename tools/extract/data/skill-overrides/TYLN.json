@@ -1,0 +1,653 @@
+{
+  "sectId": "thuy_yen",
+  "prefix": "TYLN",
+  "branchId": "linh_nu",
+  "branchIds": [
+    "linh_nu"
+  ],
+  "idPrefix": "thuy_yen_ln",
+  "potentialRules": [
+    {
+      "potential": "GanCot",
+      "stat": "NoiKich",
+      "perPoint": 1,
+      "step": 1
+    }
+  ],
+  "potentialRulesSource": "jass:z8k nhánh B2[lk]==17 (z8I +1 NoiKich/Gân cốt)",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxHp",
+          "base": 500,
+          "perLevel": 500
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zwf A1==1 z8W(500+500L)"
+      }
+    },
+    "2": {
+      "tags": [
+        "linh_dieu",
+        "doc"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "GroundZone",
+        "element": "Moc",
+        "impactModel": "TYLN_effect1.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TYLN_effect1.mdl",
+            "anchor": "target",
+            "at": 0,
+            "every": 1,
+            "repeat": 10
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Poison",
+          "element": "Moc",
+          "shape": "TargetCircle",
+          "statScale": 3,
+          "statScalePerLevel": 0.5,
+          "radius": 3.91,
+          "waves": 10,
+          "waveInterval": 1,
+          "procs": [
+            {
+              "name": "Thất Lý Phiêu Hương",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.3
+            }
+          ],
+          "sources": {
+            "damage": "jass:zcu/zcW/ruq8f channel 1.5s (haste), r=250wc3 (3.91m), 10 đợt 1.0s độc sát (30+5L)*Nội công + Ot + VWL(lk); proc *1.3",
+            "unmodeled": "Cộng thêm điểm độc sát VWL(lk) từ cấp độ Linh Điêu."
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell",
+        "channelSeconds": 1.5,
+        "hasteScaled": true
+      },
+      "sources": {
+        "vfx": "jass:zcW SGD=TYLN_effect1.mdl"
+      }
+    },
+    "3": {
+      "tags": [
+        "linh_dieu"
+      ],
+      "range": 7.8125,
+      "cooldown": 1,
+      "vfx": {
+        "archetype": "MeleeStrike",
+        "element": "Thuy",
+        "impactModel": "TYLN_effect14.mdl",
+        "attach": "chest",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TYLN_effect14.mdl",
+            "anchor": "target",
+            "at": 0,
+            "every": 0.25,
+            "repeat": 3
+          },
+          {
+            "kind": "hit",
+            "model": "TYLN_effect14.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Damage",
+          "damageKind": "Internal",
+          "shape": "Single",
+          "statScale": 1.4,
+          "statScalePerLevel": 0.6,
+          "waves": 3,
+          "waveInterval": 0.25,
+          "procs": [
+            {
+              "name": "Lưu Thủy Vô Tình",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:xmn7 3 đòn z8y(1.4+0.6L) (L1=200%); đòn cuối proc *2.0",
+            "unmodeled": "Ngũ hành sát thương thay đổi theo loại Linh Điêu đang triệu hồi (VWH)."
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Attack"
+      },
+      "sources": {
+        "vfx": "jass:xmn7 De3=TYLN_effect14.mdl"
+      }
+    },
+    "4": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "passiveMods": "jass:W3bi",
+        "unmodeled": "Bị động phản kích: khi bị đánh có (8+2L)% (10..28%) phản kích (3.5+1.5L)*Nội kích (500..1850%), Tử Kim Điêu +30%."
+      }
+    },
+    "5": {
+      "tags": [
+        "buff"
+      ],
+      "range": 5,
+      "vfx": {
+        "archetype": "SelfBuff",
+        "element": "Thuy",
+        "impactModel": "TYLN_effect11.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "TYLN_effect11.mdl",
+            "anchor": "origin",
+            "at": 0,
+            "hold": 4
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "buff": {
+            "id": "tien_lu_huong",
+            "name": "Tiên Lư Hương",
+            "duration": 20
+          },
+          "procs": [
+            {
+              "name": "Tử Yên Oanh Nhiễu",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1
+            }
+          ],
+          "sources": {
+            "buff": "jass:zOE/rwwd 20s: Bw +(7+3L)% (10..37%), vm miễn làm chậm.",
+            "unmodeled": "Proc Tử Yên Oanh Nhiễu: tăng thêm 5 giây duy trì (20s -> 25s)."
+          },
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buffMods": [
+            {
+              "stat": "TangStNoiPct",
+              "base": 0.07,
+              "perLevel": 0.03
+            },
+            {
+              "stat": "SlowImmunePct",
+              "base": 100,
+              "perLevel": 0
+            }
+          ]
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell"
+      },
+      "sources": {
+        "vfx": "jass:zOE"
+      }
+    },
+    "6": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "ChinhXacPct",
+          "base": 0.09,
+          "perLevel": 0.03
+        },
+        {
+          "stat": "NeTranhPct",
+          "base": 0.09,
+          "perLevel": 0.03
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zwf A1==6 z8m(Od,.09+.03L), z8m(Oc,.09+.03L)"
+      }
+    },
+    "7": {
+      "tags": [
+        "linh_dieu",
+        "doc"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Moc",
+        "impactModel": "TYLN_effect16.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TYLN_effect16.mdl",
+            "anchor": "target",
+            "at": 0
+          },
+          {
+            "kind": "hit",
+            "model": "TYLN_effect16.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "radius": 3.91,
+          "procs": [
+            {
+              "name": "Tâm Loạn Sầu Sinh",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "tam_loan_sau_sinh",
+                "name": "Tâm Loạn Sầu Sinh",
+                "isDebuff": true,
+                "duration": 10,
+                "modifiers": [
+                  {
+                    "source": "tam_loan_sau_sinh",
+                    "stat": "ChinhXacPct",
+                    "value": -0.3
+                  },
+                  {
+                    "source": "tam_loan_sau_sinh",
+                    "stat": "NeTranhPct",
+                    "value": -0.3
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:zOb r=250wc3 (3.91m), z8y(7+3L) (L1=1000%); proc giảm 30% chính xác & né tránh 10s",
+            "unmodeled": "Kèm độc sát 10s (35+5L)*Nội công + Ot + VWL(lk) (zO0). Thanh Mộc Điêu tăng 30% sát thương và độc sát."
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "unit",
+        "anim": "Spell"
+      },
+      "sources": {
+        "vfx": "jass:zOb V8c=TYLN_effect16.mdl"
+      }
+    },
+    "8": {
+      "tags": [
+        "heal"
+      ],
+      "range": 5,
+      "vfx": {
+        "archetype": "SelfBuff",
+        "element": "Thuy",
+        "impactModel": "TYLN_effect11.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "TYLN_effect11.mdl",
+            "anchor": "origin",
+            "at": 0,
+            "hold": 1.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Heal",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "procs": [
+            {
+              "name": "Hoa Hương Ngưng Thần",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1,
+              "bonusHealPctMaxHp": 0.1
+            }
+          ],
+          "sources": {
+            "heal": "jass:zEZ/zEY giải độc uW + hồi (12+3L)% MaxHP (15..42%); proc hồi thêm +10% MaxHP."
+          },
+          "healPctMaxHp": 0.15,
+          "healPctMaxHpPerLevel": 0.03,
+          "cleansesPoison": true
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell",
+        "channelSeconds": 1.2,
+        "hasteScaled": true
+      },
+      "sources": {
+        "vfx": "jass:zEZ Sfd=TYLN_effect11.mdl"
+      }
+    },
+    "9": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "passiveMods": "jass:zwf A1==9 z8m(DIB,5+1L), z8m(DIO,.08+.04L)",
+        "unmodeled": "Tỉ lệ (5+1L)% (6..15%) hóa giải (8+4L)% (12..48%) sát thương phải chịu."
+      }
+    },
+    "10": {
+      "tags": [
+        "linh_dieu"
+      ],
+      "range": 14.0625,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Thuy",
+        "missileModel": "TYLN_effect6.mdl",
+        "impactModel": "TYLN_effect7.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "TYLN_effect6.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "at": 0,
+            "speed": 18,
+            "distance": 14.0625
+          },
+          {
+            "kind": "hit",
+            "model": "TYLN_effect7.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 9.1,
+          "statScalePerLevel": 3.9,
+          "lineWidth": 6.25,
+          "length": 14.0625,
+          "travelSpeed": 18,
+          "procs": [
+            {
+              "name": "Tật Phong Tiêu Âm",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5,
+              "stunSeconds": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5",
+            "unmodeled": "Thiểm Điện Điêu tăng thêm 30% sát thương."
+          },
+          "firstTargetDamageMult": 1.5
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Attack",
+        "channelSeconds": 1,
+        "hasteScaled": true
+      },
+      "sources": {
+        "vfx": "jass:zm8 DXM=TYLN_effect6.mdl, DXk=TYLN_effect7.mdl"
+      }
+    },
+    "11": {
+      "tags": [
+        "linh_dieu"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "GroundSlam",
+        "element": "Hoa",
+        "impactModel": "TYLN_effect13.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TYLN_effect13.mdl",
+            "anchor": "target",
+            "at": 0,
+            "every": 0.1667,
+            "repeat": 6
+          },
+          {
+            "kind": "hit",
+            "model": "TYLN_effect14.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "radius": 3.28,
+          "waves": 6,
+          "waveInterval": 0.1667,
+          "procs": [
+            {
+              "name": "Thanh Tuyền Điệp Phi",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:zFD/zF6/hR1f5 channel 0.6s (haste), 6 đợt 0.1667s, r=210wc3 (3.28m), z8y(2.8+1.2L) (L1=400%); proc *2.0",
+            "unmodeled": "Hỏa Diễm Điêu tăng thêm 30% sát thương."
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "anim": "Spell",
+        "channelSeconds": 0.6,
+        "hasteScaled": true
+      },
+      "sources": {
+        "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl"
+      }
+    },
+    "12": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "passiveMods": "jass:zwf A1==12 VWB",
+        "unmodeled": "Mỗi !.@ giây hồi phục 3% sinh lực bản thân (Huyền Sương Điêu +2%)."
+      }
+    },
+    "13": {
+      "tags": [
+        "buff",
+        "tran_phai"
+      ],
+      "range": 5,
+      "vfx": {
+        "archetype": "SelfBuff",
+        "element": "Hoa",
+        "impactModel": "TYLN_buffcuuvy.mdx",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "TYLN_buffcuuvy.mdx",
+            "anchor": "origin",
+            "at": 0,
+            "hold": 15
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "buff": {
+            "id": "cuu_vy_hoa_tien_quyet",
+            "name": "Cửu Vỹ Hoa Tiên Quyết",
+            "duration": 15,
+            "modifiers": [
+              {
+                "source": "cuu_vy_hoa_tien_quyet",
+                "stat": "ControlImmunePct",
+                "value": 100
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: Bw +(10+10L)% (20..110%), miễn sát thương (15+5L)% (20..65%), miễn trạng thái xấu.",
+            "unmodeled": "Tăng 50% sát thương lên kẻ địch không phải Thủ Lĩnh trong thời gian hiệu lực."
+          },
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "damageNegateBase": 15,
+          "damageNegatePerLevel": 5,
+          "buffMods": [
+            {
+              "stat": "TangStNoiPct",
+              "base": 0.1,
+              "perLevel": 0.1
+            }
+          ]
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Attack",
+        "channelSeconds": 3,
+        "hasteScaled": true
+      },
+      "sources": {
+        "vfx": "jass:zco SCX=TYLN_buffcuuvy.mdx"
+      }
+    },
+    "14": {
+      "tags": [
+        "control",
+        "mat_tich"
+      ],
+      "range": 0,
+      "manaCost": 150,
+      "manaCostPerLevel": 50,
+      "cooldown": 60,
+      "description": "Hỗ trợ chủ động (Mật Tịch) - Mật tịch Thúy Yên Linh Nữ, khiến kẻ địch suy giảm năng lực chiến đấu.\n- Kẻ địch xung quanh giảm 30% tốc độ di chuyển và 30% tốc độ tấn công\n- Kẻ địch chịu thêm (10 + 2×cấp)% sát thương nội công\n- Hiệu quả duy trì 10 giây · Giãn cách 60 giây\n\n[Mật Tịch Cao Cấp] Thời gian duy trì kéo dài thêm (1×tầng) giây",
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Thuy",
+        "attach": "origin"
+      },
+      "cast": {
+        "targeting": "self"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "targetTeam": "Enemy",
+          "radius": 9.375,
+          "statScale": 0,
+          "flatBase": 0,
+          "buff": {
+            "id": "debuff_tyln_phong_hoa",
+            "name": "Phong Hoa Thiên Diệp",
+            "isDebuff": true,
+            "duration": 10,
+            "modifiers": [
+              {
+                "source": "debuff_tyln_phong_hoa",
+                "stat": "TocChayPct",
+                "value": -0.3
+              },
+              {
+                "source": "debuff_tyln_phong_hoa",
+                "stat": "TocDanhPct",
+                "value": -0.3
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "TakeExtraNoiPct",
+              "base": 0.1,
+              "perLevel": 0.02
+            }
+          ],
+          "sources": {
+            "all": "jass:zmI + oJ0mi B2==17 + line 121981 (mana 100+50L, cd 60s, dur 10s, -30% move/atk speed, +10+2L% TakeExtraNoiPct)"
+          },
+          "caoCap": {
+            "extraDurationPerRl": 1
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:RxG0/zmI + oJ0mi B2==17",
+        "unmodeled": "Linh Điêu đánh mục tiêu trúng trạng thái có 20% gây tê liệt"
+      }
+    }
+  }
+}

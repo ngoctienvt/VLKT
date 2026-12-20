@@ -1,0 +1,26 @@
+{
+  "unitId": "n080",
+  "name": "Báo Tử Đầu Lâm Xung",
+  "abilities": {
+    "point": {
+      "fn": "zHp",
+      "feCoef": 20,
+      "feSource": "jass:z0C n080: FE = BaseDamage*OV*nI0o8*20 → zHp(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zgn",
+      "feCoef": 16,
+      "feSource": "jass:z0X n080: FE = BaseDamage*OV*nI0o8*16 → zgn(lA,FE,)"
+    },
+    "attack": {
+      "fn": "zOa",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n080: FE = BaseDamage*OV(=1)*nI0o8*5 → zOa(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zLE",
+      "feCoef": 16,
+      "feSource": "jass:z0K n080: fw*OV*nI0o8*16 -> zLE(lA,FE,cS)"
+    }
+  }
+}

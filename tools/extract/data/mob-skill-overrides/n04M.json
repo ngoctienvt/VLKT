@@ -1,0 +1,21 @@
+{
+  "unitId": "n04M",
+  "name": "Phụng Hoàng",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n04M: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "ziM",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04M: fw*OV*nI0o8*16 -> ziM"
+    },
+    "instant": {
+      "fn": "ziv",
+      "feCoef": 16,
+      "feSource": "jass:z0X n04M: fw*OV*nI0o8*16 -> ziv"
+    }
+  }
+}

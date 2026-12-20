@@ -41,16 +41,41 @@ public sealed partial class SkillEffectDef
     public double StopOrderPerLevel { get; set; }
     /// <summary>Dash: độ cao đỉnh cung nhảy parabol (m); Khinh Công map gốc: 1280×0.25 wc3 = 320 wc3 = 5.0m.</summary>
     public double DashJumpHeight { get; set; }
+    /// <summary>Đạn lấy mẫu đĩa kéo người thi triển theo đầu đạn mỗi nhịp (JASS SetUnitX/Y nếu Vel);
+    /// điểm không đi được thì vẫn quét nhịp đó rồi dừng đạn.</summary>
+    public bool MissileCarriesCaster { get; set; }
 
     /// <summary>Đạn bay dần dừng ngay ở lượt trúng đầu tiên (map gốc GroupClear + đặt bộ đếm về 0).</summary>
     public double CoatingChancePct { get; set; }
     public string SharedProcKey { get; set; } = "";
     public double BurstRadius { get; set; }
+    public bool BurstOnVictimOnly { get; set; }
+    // Trigger on contact without snapping the explosion to the victim.
+    public bool BurstOnContactOnly { get; set; }
     public double RepeatOriginRadius { get; set; }
+    public double FirstTargetDamageMult { get; set; }
+    public bool BranchWaves { get; set; }
+    public double ScatterOriginOffset { get; set; }
+    /// <summary>Discrete JASS origin sampling: along value and a discrete angle offset.</summary>
+    public double RandomOriginAlongMin { get; set; }
+    public double RandomOriginAlongMax { get; set; }
+    public double RandomOriginAlongStep { get; set; }
+    public List<double> RandomOriginAnglesDeg { get; set; } = new();
+    public bool RandomOriginFromCaster { get; set; }
+    public double RandomOriginBaseAlong { get; set; }
+    /// <summary>Absolute JASS angle ranges, stored as min/max pairs.</summary>
+    public List<double> RandomBranchAngleRangesDeg { get; set; } = new();
+    /// <summary>Distance from the caster at which a random branch is spawned.</summary>
+    public double BranchOriginDistance { get; set; }
+    /// <summary>Reverse the branch direction after spawning at BranchOriginDistance.</summary>
+    public bool BranchDirectionReversed { get; set; }
+    public bool LockCastDirection { get; set; }
     public bool StopOnFirstHit { get; set; }
 
     /// <summary>Hiệu ứng con chạy riêng trên từng nạn nhân trúng đòn (không bị né): tâm và mục tiêu là nạn nhân,
     /// dùng cho DoT qua phòng thủ (shape Single, Waves/WaveInterval) hoặc nổ quanh nạn nhân.</summary>
+    public double OnHitChancePct { get; set; } = 100;
+    public bool OnHitOnDodge { get; set; }
     public List<SkillEffectDef> OnHit { get; set; } = new();
 
     /// <summary>Hiệu ứng con chạy tại điểm cuối của đạn bay dần (điểm dừng hoặc hết tầm).</summary>

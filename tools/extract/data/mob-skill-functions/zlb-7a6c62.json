@@ -1,0 +1,36 @@
+{
+  "functionName": "zlb",
+  "template": "area",
+  "jass": "zlb → lhq6b: 1 nhịp, 0.5s, 200wc3, Thọ thương 100% 1.5s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Internal",
+    "waves": 1,
+    "delay": 0.5,
+    "waveInterval": 0.5,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zlb",
+        "name": "Thọ thương",
+        "control": "Wounded",
+        "isDebuff": true,
+        "duration": 1.5,
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_firestone.mdl",
+      "anchor": "target"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlb → lhq6b",
+    "area": "jass:lhq6b GroupEnumUnitsInRange 200wc3",
+    "damage": "jass:lhq6b VrK Internal FE",
+    "vfx": "jass:zlb/lhq6b EFF_firestone"
+  }
+}

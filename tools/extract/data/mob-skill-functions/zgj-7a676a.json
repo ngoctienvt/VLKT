@@ -1,0 +1,55 @@
+{
+  "functionName": "zgj",
+  "template": "branch",
+  "jass": "zgj → zgQ/khs6v: 3 đạn cách 0.25s, mỗi đạn lệch góc ngẫu nhiên ±10°, bay 900 WC3 với 30 WC3/tick, r100, Internal FE, Wounded 100%/3s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 3,
+    "delay": 0.25,
+    "waveInterval": 0.25,
+    "branchAnglesDeg": [
+      -10
+    ],
+    "randomBranchRotationMaxDeg": 20,
+    "length": 14.0625,
+    "travelSpeed": 15,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zgj",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 3
+      }
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_FireworksDragonHead.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "distance": 14.0625,
+      "speed": 15,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgj V5a .25 → pytl6, 3 launches",
+    "geometry": "jass:pytl6 GetRandomReal(-10,10) around cS",
+    "travel": "jass:zgQ R2I(900/30)=30 ticks, +30wc3/tick, r100",
+    "damage": "jass:khs6v VrK WV, FE; per-missile group",
+    "control": "jass:khs6v zzh 100%/3s",
+    "vfx": "jass:zgQ D8V=EFF_FireworksDragonHead.mdl"
+  }
+}

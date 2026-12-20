@@ -1,0 +1,26 @@
+{
+  "functionName": "zgT",
+  "template": "area",
+  "jass": "zgT -> mox1 16x .2s +/-600 r250 WV mana=0",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Internal",
+    "radius": 3.90625,
+    "waves": 16,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "followCaster": true,
+    "scatterSquareHalf": 9.375,
+    "targetManaLossPct": 1
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "EFF_TidalEruption.mdl",
+      "anchor": "caster",
+      "repeat": 16,
+      "at": 0.2,
+      "every": 0.2
+    }
+  ]
+}

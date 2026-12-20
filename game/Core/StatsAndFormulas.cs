@@ -56,7 +56,7 @@ public enum StatKey
     // Giải mã thêm từ JASS: Oz (85), DtJ (93), Og (56), OF (57), TO (55), rX (54), DPZ (35), Dtc (30).
     HpRegenPct, ReflectDamagePct, TakeExtraNgoaiPct, TakeExtraNoiPct, ReduceNgoaiDmgOutPct, ReduceNoiDmgOutPct,
     CritCapBonus, DodgeCapBonus,
-    DamageAmplificationPct
+    DamageAmplificationPct, TrapSpeedPct
 }
 
 public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
@@ -105,6 +105,7 @@ public sealed class CombatStats
     public double GiamStNgoaiPct { get; set; }
     public double GiamStNoiPct { get; set; }
 
+    public double TrapSpeedPct { get; set; }
     public double DamageAmplificationPct { get; set; }
     public double PhaDichPct { get; set; }
     public double VoCuPct { get; set; }
@@ -161,6 +162,7 @@ public sealed class CombatStats
     public double ChinhXacPct { get; set; }
     /// <summary>wg của map gốc (thang 0–100), đọc ở bên bị đánh: trúng thì đòn đó không bị né.</summary>
     public double BoQuaNeTranhPct { get; set; }
+    internal bool IsStaticDummy { get; set; }
     /// <summary>Nâng trần né Dtc (thang 0–100).</summary>
     public double DodgeCapBonus { get; set; }
 
@@ -268,12 +270,14 @@ public sealed class CombatStats
             TangStNoiPct = baseStats.TangStNoiPct,
             GiamStNgoaiPct = baseStats.GiamStNgoaiPct,
             GiamStNoiPct = baseStats.GiamStNoiPct,
+            TrapSpeedPct = baseStats.TrapSpeedPct,
             DamageAmplificationPct = baseStats.DamageAmplificationPct,
             PhaDichPct = baseStats.PhaDichPct,
             VoCuPct = baseStats.VoCuPct,
             GiamStPhaiChiuPct = baseStats.GiamStPhaiChiuPct + 0.01 * Math.Floor(effGc / 24),
             MienDichPct = baseStats.MienDichPct,
             HoaGiaiNguHanhPct = baseStats.HoaGiaiNguHanhPct,
+            HpRegenPct = baseStats.HpRegenPct,
             MpRegenPct = baseStats.MpRegenPct,
             SlowDurationReducePct = baseStats.SlowDurationReducePct,
             RootDurationReducePct = baseStats.RootDurationReducePct,
@@ -365,6 +369,7 @@ public sealed class CombatStats
                 case StatKey.TangStNoiPct: s.TangStNoiPct += m.Value; break;
                 case StatKey.GiamStNgoaiPct: s.GiamStNgoaiPct += m.Value; break;
                 case StatKey.GiamStNoiPct: s.GiamStNoiPct += m.Value; break;
+                case StatKey.TrapSpeedPct: s.TrapSpeedPct += m.Value; break;
                 case StatKey.DamageAmplificationPct: s.DamageAmplificationPct += m.Value; break;
                 case StatKey.PhaDichPct: s.PhaDichPct += m.Value; break;
                 case StatKey.VoCuPct: s.VoCuPct += m.Value; break;

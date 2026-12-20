@@ -1,0 +1,15 @@
+{
+  "functionName": "zoB",
+  "template": "sect",
+  "sectSkill": "duong_mon_12",
+  "jass": "z0C → zoB → aftvq: 10 hoặc 15 đợt, WG[6]=0, không gồng zoO",
+  "audio": {
+    "castSound": "skills/manthiensound2.mp3",
+    "impactSound": "",
+    "isChannel2D": false,
+    "volume": 1
+  },
+  "sources": {
+    "audio": "jass:zoB V5Z manthiensound2.mp3, không qua zoO"
+  }
+}

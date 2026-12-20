@@ -150,6 +150,15 @@ public class ShopResourceTests
                 Assert.Equal(8,state.CraftResources.Values.Sum());
             }
             state.ChuyenSinh=cs;
+            inv.Gold--;
+            Assert.False(Buy(id));
+            Assert.Equal(id<533?8:6,state.CraftResources.Values.Sum());
+            inv.Gold=price;
+            state.CraftResources[$"KjFc:{first}"]--;
+            Assert.False(Buy(id));
+            Assert.Equal(price,inv.Gold);
+            Assert.Empty(inv.Bag);
+            state.CraftResources[$"KjFc:{first}"]++;
             Assert.True(Buy(id));
             Assert.Equal(0,inv.Gold);
             Assert.Equal(0,state.CraftResources.Values.Sum());
@@ -158,18 +167,30 @@ public class ShopResourceTests
         }
     }
 
-    [Fact]
-    public void FruitUsesBothHerbsOnlyWhenBagHasSpace()
+    [Theory]
+    [InlineData(0)] [InlineData(1)] [InlineData(2)] [InlineData(3)] [InlineData(4)]
+    public void FruitUsesBothHerbsOnlyWhenBagHasSpace(int tier)
     {
+        int first=2*tier+1, fruit=592+tier;
         state.MilitarySupplies[3]=10;
-        for(int i=0;i<5;i++) { Assert.True(Buy(684)); Assert.True(Buy(685)); }
+        inv.Silver=500*first-1;
+        Assert.False(Buy(683+first));
+        Assert.Equal(10,state.MilitarySupplies[3]);
+        inv.Silver=5*500*(2*first+1);
+        for(int herb=first;herb<=first+1;herb++)
+        {
+            for(int i=0;i<5;i++) Assert.True(Buy(683+herb));
+            Assert.Equal(5,state.CraftResources[$"KjFc:{herb}"]);
+        }
+        Assert.Equal(0,inv.Silver);
+        Assert.Equal(0,state.MilitarySupplies[3]);
         inv.MaxBagSlots=0;
-        Assert.False(Buy(592));
+        Assert.False(Buy(fruit));
         Assert.Equal(10,state.CraftResources.Values.Sum());
         inv.MaxBagSlots=1;
-        Assert.True(Buy(592));
+        Assert.True(Buy(fruit));
         Assert.Equal(0,state.CraftResources.Values.Sum());
-        Assert.Equal(Db.Sandbox!.Links.Single(x=>x.ItemId==384).RuntimeId,Assert.Single(inv.Bag).ItemId);
+        Assert.Equal(Db.Sandbox!.Links.Single(x=>x.ItemId==384+tier).RuntimeId,Assert.Single(inv.Bag).ItemId);
     }
 
     [Fact]

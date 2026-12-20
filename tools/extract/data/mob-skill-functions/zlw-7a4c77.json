@@ -1,0 +1,34 @@
+{
+  "functionName": "zLw",
+  "jass": "zLw: VrK fW, FE, 200wc3, zzQ 50% 1s",
+  "template": "area",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Physical",
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zLw",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 50,
+          "duration": 1
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "EFF_Slam.mdx"
+    }
+  ],
+  "sources": {
+    "damage": "jass:zLw VrK(...,lu,fW,FE,z8c(...))",
+    "area": "jass:zLw GroupEnumUnitsInRange 200wc3",
+    "vfx": "jass:zLw AddSpecialEffect EFF_Slam.mdx"
+  }
+}

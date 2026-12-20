@@ -1,0 +1,108 @@
+{
+  "functionName": "zLt",
+  "template": "area",
+  "jass": "zLt -> zLJ -> mX5u3: jhynu=100 xgsd=1000 fW zzj 100%",
+  "advanceModel": "VDK_thaithanhkiemtarget.mdl",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": 0,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0.625,
+      "radius": 1.5625,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zLt",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "duration": 1,
+          "control": "Seal"
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": 15,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0.625,
+      "radius": 1.5625,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zLt",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "duration": 1,
+          "control": "Seal"
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": -15,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0.625,
+      "radius": 1.5625,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zLt",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "duration": 1,
+          "control": "Seal"
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": 30,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0.625,
+      "radius": 1.5625,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zLt",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "duration": 1,
+          "control": "Seal"
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 10,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": -30,
+      "waveAdvance": 1.5625,
+      "missileStartOffset": 0.625,
+      "radius": 1.5625,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zLt",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "duration": 1,
+          "control": "Seal"
+        }
+      ]
+    }
+  ]
+}

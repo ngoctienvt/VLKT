@@ -1,0 +1,31 @@
+{
+  "functionName": "zg4",
+  "template": "area",
+  "jass": "zg4: r1000 fW zgP -> sUxfe WV ur FE/3 10x1s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 15.625,
+    "damageKind": "Physical",
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "ignoreDodge": true,
+        "cleansablePoison": true,
+        "delay": 1,
+        "waves": 10,
+        "waveInterval": 1,
+        "feMult": 0.3333333333333333
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "hit",
+      "anchor": "chest",
+      "model": "NDTH_burst.mdl",
+      "count": 1
+    }
+  ]
+}

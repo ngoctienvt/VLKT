@@ -1,0 +1,47 @@
+{
+  "functionName": "z2w",
+  "template": "area",
+  "jass": "z2w -> wT5yg -> z2x -> jgmni -> z29",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 15,
+    "delay": 0.1,
+    "waveInterval": 0.1,
+    "branchAnglesDeg": [
+      0
+    ],
+    "launchFacingJitterDeg": 10,
+    "missileStartOffset": 1.5625,
+    "length": 15.46875,
+    "lineWidth": 3.125,
+    "burstRadius": 2.34375,
+    "travelSpeed": 15,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_z2w",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "AncientProtectorMissile.mdl",
+      "from": "caster",
+      "distance": 15.46875,
+      "heightOffset": 1.5625,
+      "speed": 15,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "damage": "jass:z29 VrK fW FE r150, zzQ 100/2",
+    "geometry": "z2w/wT5yg 15 x 0.1s live facing +/-10; z2x DiQ offset/Z 100; jgmni r100 or R2I(1000/30) x 30"
+  }
+}

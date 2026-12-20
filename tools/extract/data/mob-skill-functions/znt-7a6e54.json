@@ -1,0 +1,16 @@
+{
+  "functionName": "znT",
+  "template": "sect",
+  "sectSkill": "vo_dang_05",
+  "effect": {
+    "radius": 2.34375,
+    "delay": 0.125
+  },
+  "jass": "znT → Bôn Lôi Kiếm Quyết: trễ 4 nhịp flaj, tâm mục tiêu, r150wc3, đẩy theo hướng caster 300wc3 trong 0.5s; phát động phụ ×2 + ngã 1.5s",
+  "sources": {
+    "timer": "jass:znT Vfw flaj, W1=4 → yFpk6",
+    "area": "jass:yFpk6 GroupEnumUnitsInRange r=$96=150wc3",
+    "damage": "jass:yFpk6 VrK WV WX",
+    "knockback": "jass:yFpk6 zzy(lu,$12C,.5,WK,false,false)"
+  }
+}

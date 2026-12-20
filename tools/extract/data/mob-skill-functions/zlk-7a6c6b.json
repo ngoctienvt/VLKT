@@ -1,0 +1,58 @@
+{
+  "functionName": "zlk",
+  "template": "area",
+  "jass": "zlk -> xv47 5x1s r400 WV zzT 2s; zlt -> vrblr 3x FE/5 ur, uW",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Internal",
+    "waves": 5,
+    "delay": 1,
+    "waveInterval": 1,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zlk",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_zlk",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zlk",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "ignoreDodge": true,
+        "cleansablePoison": true,
+        "delay": 1,
+        "waves": 3,
+        "waveInterval": 1,
+        "feMult": 0.2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "EFF_poieffect1.mdl",
+      "at": 1,
+      "repeat": 5,
+      "every": 1
+    }
+  ]
+}

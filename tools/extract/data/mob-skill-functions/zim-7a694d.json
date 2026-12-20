@@ -1,0 +1,52 @@
+{
+  "functionName": "ziM",
+  "template": "area",
+  "jass": "ziM -> oi7ir WV zzh -> ziP vPjn0 WV 5x1s; 80+10*100 wc3, flaj, r160",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "length": 16.875,
+    "missileStartOffset": 1.25,
+    "travelSpeed": 5,
+    "lineWidth": 5,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_ziM",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Wounded",
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waves": 5,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_firestone3.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "speed": 5,
+      "distance": 15.625,
+      "heightOffset": 0
+    }
+  ]
+}

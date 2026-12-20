@@ -7,6 +7,30 @@ public class SandboxImportTests
     private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(
         Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Content")));
 
+    [Fact]
+    public void DynamicGrantsRequireContextAndResolveExactItemsAndCounts()
+    {
+        var data=Db.Sandbox!;
+        var rng=new Random(23);
+        var context=new GrantContext("n00I", 3, new Dictionary<string,int> {
+            ["XA"]=325,["lv"]=7,["lu"]=4,["cS"]=2,["Fg"]=164,["XC"]=3,
+            ["lx"]=1,["Op"]=384,["Ao"]=9,["c8"]=6 });
+        (int Line,int Item,int Count)[] expected = {
+            (85756,7,1),(86502,325,1),(86715,7,20),(89998,325,10),(90007,325,4),
+            (90227,12,1),(90315,228,1),(90417,2,1),(90422,2,1),(90427,2,1),
+            (95993,325,1),(98394,164,1),(115902,237,1),(115908,364,1),(122031,384,1),
+            (127325,7,9),(139340,384,6),(139396,244,1),(144771,431,1),(144775,431,1)
+        };
+        Assert.Equal(expected.Select(x=>x.Line),data.Grants.Where(x=>x.ItemResolution.Status=="dynamic_item_expression").Select(x=>x.Line).Order());
+        foreach(var (line,item,count) in expected)
+        {
+            Assert.Null(data.ResolveGrant(line,new(),rng));
+            var result=data.ResolveGrant(line,context,rng);
+            Assert.Equal(data.Links.Single(x=>x.ItemId==item).RuntimeId,result?.ItemId);
+            Assert.Equal(count,result?.Quantity);
+        }
+    }
+
     [Theory]
     [InlineData("luong_son_bac",9)] [InlineData("sat_thu_duong",18)]
     [InlineData("tang_kiem",6)] [InlineData("nhat_pham_duong",4)]
@@ -30,6 +54,17 @@ public class SandboxImportTests
             Assert.Single(data.DeliverCheckpoint(dungeon,15,inv,rng));
             Assert.Equal(2,inv.Bag.Single(x=>x.ItemId=="dg_bb_bo_kobe").Quantity);
         }
+    }
+
+    [Fact]
+    public void CheckpointRollDoesNotMutateInventoryBeforeGroundPickup()
+    {
+        var data = Db.Sandbox!;
+        var inv = new Inventory { MaxBagSlots = 48 };
+        var before = System.Text.Json.JsonSerializer.Serialize(inv);
+        var rolled = data.RollCheckpointRewards("thai_hu", 10, new Random(1));
+        Assert.Equal(2, rolled.Count);
+        Assert.Equal(before, System.Text.Json.JsonSerializer.Serialize(inv));
     }
 
     [Theory]
@@ -149,5 +184,27 @@ public class SandboxImportTests
             if (site.ItemResolution.CandidateIds.Length > 0)
                 Assert.Contains(data.Links.Single(x => x.RuntimeId == result.Value.ItemId).ItemId,site.ItemResolution.CandidateIds);
         }
+    }
+
+    [Fact]
+    public void Quest_equipment_has_real_modifiers_and_delivers_old_debt_once()
+    {
+        foreach (int code in Enumerable.Range(1001,19).Concat(Enumerable.Range(5101,5)).Concat(Enumerable.Range(8001,5)))
+        {
+            var item=Db.Items[$"map_equip_{code}"];
+            Assert.NotEmpty(item.BaseModifiers);
+            Assert.False(string.IsNullOrWhiteSpace(item.Name));
+            Assert.Equal(code is >=1006 and <=1019,item.Slot==EquipSlot.Weapon);
+        }
+        var env=new RepeatableQuestEnv { Prog=new(), Inv=new(), Hero=new(),
+            ResolveItem=code=>Db.Items.ContainsKey($"map_equip_{code}") ? $"map_equip_{code}" : null,
+            IsStackable=_=>false };
+        env.State.PendingGear.Add(5101);
+        env.State.DaTauMilestone=4;
+        env.State.DaTauPoints=1000;
+        for (int i=0;i<9;i++) Assert.True(DaTauRules.ClaimMilestone(env).Ok);
+        DaTauRules.DeliverPendingGear(env);
+        Assert.Empty(env.State.PendingGear);
+        foreach (int code in DaTauRules.MilestoneGear.Where(x=>x>0)) Assert.Equal(1,env.CountItem(code));
     }
 }

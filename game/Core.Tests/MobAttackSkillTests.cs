@@ -524,6 +524,7 @@ public sealed class MobAttackSkillTests
         skill.Cooldown = 0;
         var (world, hero, dummies) = CombatTestKit.Setup(skill);
         var front = dummies.Single(d => d.Id == "front");
+        front.IsStaticDummy = false;
         front.BaseStats.NeTranh = 1e6;
         int dodged = 0, landed = 0;
         for (int i = 0; i < 300; i++)

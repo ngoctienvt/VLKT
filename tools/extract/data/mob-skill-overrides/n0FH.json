@@ -1,0 +1,16 @@
+{
+  "unitId": "n0FH",
+  "name": "Lệ Thiên Nhuận",
+  "abilities": {
+    "attack": {
+      "fn": "zdM",
+      "feCoef": 8,
+      "feSource": "jass:tUknf n0FH: FE = BaseDamage*OV(=1)*nI0o8*8 → zdM(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zFv",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0FH: FE = BaseDamage*OV*nI0o8*20 → zFv(lA,FE)"
+    }
+  }
+}

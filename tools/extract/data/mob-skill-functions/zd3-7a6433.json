@@ -1,0 +1,11 @@
+{
+  "functionName": "zd3",
+  "template": "sect",
+  "sectSkill": "cai_bang_ty_10",
+  "jass": "zd3 → Lục Hợp Quyền Pháp: tâm trước caster 100wc3, r200wc3, một đợt; zzQ 30% 1s; phát động phụ ×1.7 + choáng 2s",
+  "sources": {
+    "geometry": "jass:zd3 c7/cZ = caster + 100wc3 theo cS; GroupEnum r=$C8=200wc3",
+    "damage": "jass:zd3 VrK fW FE*OV; FE được truyền từ dispatcher",
+    "control": "jass:zd3 zzQ(lA,lu,30,1)"
+  }
+}

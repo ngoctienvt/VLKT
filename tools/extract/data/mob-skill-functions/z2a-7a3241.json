@@ -1,0 +1,62 @@
+{
+  "functionName": "z2A",
+  "jass": "z2A: EFF_effect1 tại boss; mọi địch trong 600wc3: phong bế 100%/3s, làm chậm 100%/5s, thọ thương 100%/5s, sinh lực còn 30% (−70% HP hiện có); không gây sát thương",
+  "template": "area",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 9.375,
+    "statScale": 0,
+    "ignoreDodge": true,
+    "targetHpLossPct": 0.7,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_z2A",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Seal"
+      },
+      {
+        "id": "slow_boss_z2A",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 5,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_z2A",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z2A",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "wounded_boss_z2A",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "duration": 5,
+        "control": "Wounded"
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_effect1.mdl",
+      "anchor": "caster",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "timing": "jass:kH7x EMDl → z0o cảnh báo rồi Vfa → TriggerEvaluate(DCb) → z0X ngay",
+    "area": "jass:z2A GroupEnumUnitsInRange(mi,boss X/Y,$258) 600wc3",
+    "controls": "jass:z2A zzj(lA,lu,$64,3), zzT(lA,lu,$64,5), zzh(lA,lu,$64,5); zzT → Tc5i Aslo −90% tốc chạy, −75% tốc đánh",
+    "hp": "jass:z2A SetUnitState(lu,LIFE,life*.3) (chữ nổi \"-70% HP\"); không có VrK nên không sát thương, không né",
+    "vfx": "jass:z2A AddSpecialEffect(Dxg=\"war3mapImported\\\\EFF_effect1.mdl\", boss)"
+  }
+}

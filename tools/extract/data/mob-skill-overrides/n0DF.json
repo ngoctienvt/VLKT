@@ -1,0 +1,21 @@
+{
+  "unitId": "n0DF",
+  "name": "Vô Ác Bất Tác",
+  "abilities": {
+    "attack": {
+      "fn": "zi2",
+      "feCoef": 4,
+      "feSource": "jass:tUknf n0DF: FE = BaseDamage*OV(=1)*nI0o8*4 → zi2(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zL3",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0DF: FE = BaseDamage*OV*nI0o8*20 → zL3(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zLZ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0DF: FE = BaseDamage*OV*nI0o8*16 → zLZ(lA,FE)"
+    }
+  }
+}

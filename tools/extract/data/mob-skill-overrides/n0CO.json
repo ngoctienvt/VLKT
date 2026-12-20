@@ -1,0 +1,16 @@
+{
+  "unitId": "n0CO",
+  "name": "Lý Nguyên Khánh",
+  "abilities": {
+    "attack": {
+      "fn": "zoi",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0CO: FE = BaseDamage*OV(=1)*nI0o8*5 → zoi(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zlz",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0CO: FE = BaseDamage*OV*nI0o8*16 → zlz(lA,FE)"
+    }
+  }
+}

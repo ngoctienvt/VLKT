@@ -1,0 +1,16 @@
+{
+  "functionName": "zET",
+  "template": "sect",
+  "sectSkill": "cai_bang_ty_14",
+  "jass": "z0C → zET → ysc9 → zEh → nT64: FE × 5, 150wc3, 7 flaj",
+  "effects": [
+    {
+      "dashDistance": 21.875,
+      "feMult": 0
+    },
+    {
+      "allPotentialBonusDivisor": 0,
+      "caoCap": null
+    }
+  ]
+}

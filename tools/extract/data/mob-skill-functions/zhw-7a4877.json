@@ -1,0 +1,52 @@
+{
+  "functionName": "zHw",
+  "template": "area",
+  "jass": "zHw -> oRkcz WV zzT HP x.95 after VrK, r1200, 1s, 8 ticks",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 18.75,
+    "damageKind": "Internal",
+    "delay": 1,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zHw",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 3,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_zHw",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zHw",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      }
+    ],
+    "postDamageHpLossPct": 0.05,
+    "waves": 8,
+    "waveInterval": 1
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "EFF_blackhole.mdl",
+      "at": 0,
+      "heightOffset": 6.25,
+      "hold": 8
+    },
+    {
+      "kind": "hit",
+      "model": "AvengerMissile.mdl",
+      "anchor": "chest",
+      "count": 1
+    }
+  ]
+}

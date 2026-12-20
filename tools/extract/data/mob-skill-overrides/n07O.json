@@ -1,0 +1,21 @@
+{
+  "unitId": "n07O",
+  "name": "Đông Quách Dật Trần",
+  "abilities": {
+    "point": {
+      "fn": "zHn",
+      "feCoef": 16,
+      "feSource": "jass:z0C n07O: FE = BaseDamage*OV*nI0o8*16 → zHn(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zq8",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n07O: FE = BaseDamage*OV(=1)*nI0o8*5 → zq8(lA,BL,WV,FE,z8c(lA))"
+    },
+    "line": {
+      "fn": "zLq",
+      "feCoef": 16,
+      "feSource": "jass:z0K n07O: fw*OV*nI0o8*16 → zLq(lA,FE,cS)"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "functionName": "zgt",
+  "template": "area",
+  "jass": "zgt → oG276: 20 nhịp cách 0.3s, bán kính 400wc3, Thọ thương 100% 1s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 6.25,
+    "damageKind": "Physical",
+    "waves": 20,
+    "waveInterval": 0.3,
+    "delay": 0.3,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zgt",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "followCaster": true
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "DGT_caster.mdl",
+      "anchor": "caster",
+      "repeat": 20,
+      "at": 0.3,
+      "every": 0.3
+    },
+    {
+      "kind": "hit",
+      "model": "DGT_targeteffect.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgt V5a .3 → oG276",
+    "area": "jass:oG276 call GroupEnumUnitsInRange(mi,Du5[lr],DuQ[lr],$190,mg)",
+    "damage": "jass:oG276 call VrK(DuT[lr],lu,fW,Duy[lr],z8c(DuT[lr]))",
+    "control": "jass:oG276 call zzh(DuT[lr],lu,$64,1)",
+    "vfx": "jass:zgt/oG276 DGT_caster.mdl, DGT_targeteffect.mdl"
+  }
+}

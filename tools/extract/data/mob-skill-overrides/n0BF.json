@@ -1,0 +1,26 @@
+{
+  "unitId": "n0BF",
+  "name": "Bạch Khởi",
+  "abilities": {
+    "point": {
+      "fn": "zgh",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0BF: FE = BaseDamage*OV*nI0o8*16 → zgh(lA,FE,c7,cZ)"
+    },
+    "attack": {
+      "fn": "zm4",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0BF: FE = BaseDamage*OV(=1)*nI0o8*5 → zm4(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zLK",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0BF: FE = BaseDamage*OV*nI0o8*16 → zLK(lA,FE,)"
+    },
+    "line": {
+      "fn": "zLq",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0BF: fw*OV*nI0o8*16 → zLq(lA,FE,cS)"
+    }
+  }
+}

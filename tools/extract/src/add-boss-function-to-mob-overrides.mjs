@@ -1,8 +1,9 @@
-// Gắn một hàm boss đã định nghĩa trong mob-skill-functions/<fn>.json vào file override của mọi unit dùng nó
+// Gắn một hàm boss đã định nghĩa trong mob-skill-functions/<lower>-<hex>.json vào file override của mọi unit dùng nó
 // (theo data/raw/boss-skill-functions.json). Mỗi unit chỉ ghi { fn, feCoef, feSource }; ô đã có cùng hàm (hoặc viết tay) thì giữ,
 // ô đã có hàm khác thì báo lỗi.
 // Dùng: node tools/extract/src/add-boss-function-to-mob-overrides.mjs <fn> [<fn> ...]
 import fs from 'node:fs';
+import { saveDefinition } from './save-definition.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,8 +24,11 @@ for (const name of names) {
   if (!entry) throw new Error(`Không thấy ${name} trong boss-skill-functions.json`);
   let added = 0, kept = 0;
   for (const u of entry.uses) {
-    const file = path.join(DIR, `${u.unitId}.json`);
-    const o = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { unitId: u.unitId, name: u.name, abilities: {} };
+    if (!/^[A-Za-z0-9]{4}$/.test(u.unitId) || !Object.hasOwn(CALLER, u.slot)) throw new Error('Sai unit/slot');
+    const file = path.join(DIR, u.unitId + '.json');
+    const previous = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    const o = previous !== null ? JSON.parse(previous) : { unitId: u.unitId, name: u.name, abilities: {} };
+    if (o.unitId !== u.unitId) throw new Error('Sai unitId: ' + u.unitId);
     o.abilities ??= {};
     const cur = o.abilities[u.slot];
     if (cur && cur.fn && cur.fn !== name) throw new Error(`${u.unitId}.${u.slot} đã dùng ${cur.fn}, không ghép được ${name}: viết tay`);
@@ -33,7 +37,7 @@ for (const name of names) {
       fn: name, feCoef: u.feCoef,
       feSource: `jass:${CALLER[u.slot]} ${u.unitId}: FE = BaseDamage*${OV[u.slot]}*nI0o8*${u.feCoef} → ${name}(${name === 'zq8' ? u.args : ['lA', 'FE', u.args].filter(Boolean).join(',')})`,
     };
-    fs.writeFileSync(file, JSON.stringify(o, null, 2) + '\n', 'utf8');
+    saveDefinition(DIR, path.basename(file), 'unitId', u.unitId, o, previous);
     added++;
   }
   console.log(`${name}: thêm ${added}, giữ ${kept}`);

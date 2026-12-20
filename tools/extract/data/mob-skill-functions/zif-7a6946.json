@@ -1,0 +1,70 @@
+{
+  "functionName": "ziF",
+  "template": "area",
+  "jass": "ziF → oR0bw → zil → zprug: 32 điểm xoắn ốc, sau 0.3s làm chậm 3s, mất 20% HP hiện tại rồi nhận sát thương nội",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "waves": 32,
+    "delay": 0.45,
+    "waveInterval": 0.15,
+    "missileStartOffset": 1.5625,
+    "waveAdvance": 0.46875,
+    "waveAngleDeg": 270,
+    "absoluteWaveStepDeg": 45,
+    "damageKind": "Internal",
+    "targetHpLossPct": 0.2,
+    "applyHpLossBeforeRoll": true,
+    "preDamageDebuffs": [
+      {
+        "id": "slow_boss_ziF",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "duration": 3,
+        "controlRatePct": 100,
+        "modifiers": [
+          {
+            "source": "slow_boss_ziF",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_ziF",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "EFF_magic.mdl",
+      "anchor": "caster",
+      "scale": 1,
+      "repeat": 32,
+      "at": 0.15,
+      "every": 0.15,
+      "destroyAfter": 0
+    },
+    {
+      "kind": "scatter",
+      "model": "EFF_magic.mdl",
+      "anchor": "caster",
+      "scale": 0.6,
+      "repeat": 32,
+      "at": 0.15,
+      "every": 0.15,
+      "destroyAfter": 0.3
+    }
+  ],
+  "sources": {
+    "timer": "jass:ziF 32 × .15, zil .3",
+    "area": "jass:oR0bw fixed origin r100+30*i, 270+45*i; zprug r200",
+    "damage": "jass:zprug life × .8 before VrK WV FE",
+    "control": "jass:zprug zzT 100/3 before life loss",
+    "vfx": "jass:oR0bw Dwf immediate; zil Dwf scale .6 until zprug; V5y -20% HP"
+  }
+}

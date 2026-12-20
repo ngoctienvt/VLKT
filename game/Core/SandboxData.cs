@@ -6,12 +6,12 @@ public sealed record MapJournal(int Id, string Title, int Level, int Cs, string?
 public sealed record RewardResolution(string Status, int[] CandidateIds);
 public sealed record MapGrant(int Line, string Function, string ItemIdExpression, string QuantityExpression, RewardResolution ItemResolution);
 public sealed record WorldItemSite(int Line, string Function, string ItemCodeExpression, string XExpression, string YExpression);
-public sealed partial record SandboxData(int Version, Dictionary<string,string[]> LegacyGear, ItemDefinition[] TierGear, ItemDefinition[] AssassinWeapons, ItemDefinition[] ThaiHu, ItemDefinition[] Rings, PotionRule[] Potions, Dictionary<string, int> StealItems, ItemDefinition[] Additions, Dictionary<string, MobCatalogEntry> Units, NpcCatalogData Npc,
+public sealed partial record SandboxData(int Version, RecoveryRate[] Recovery, Dictionary<string,string> MaterialNames, ItemDefinition[] CraftedGear, GearPool[] GearPools, Dictionary<string,string[]> LegacyGear, ItemDefinition[] TierGear, ItemDefinition[] AssassinWeapons, ItemDefinition[] ThaiHu, ItemDefinition[] Rings, PotionRule[] Potions, Dictionary<string, int> StealItems, ItemDefinition[] Additions, Dictionary<string, MobCatalogEntry> Units, NpcCatalogData Npc,
     MapItemLink[] Links, MapJournal[] Quests, MapGrant[] Grants, WorldItemSite[] WorldItems)
 {
     public void Apply(ContentDatabase db)
     {
-        if (Version != 6 || ThaiHu is not { Length: 6 } || Npc.ShopSlots.Values.Count(s => s.KimXa != null) != 21 || Rings.Length != 9 || Potions.Length != 20 || Units.Count != 358 || Links.Length != 501 || Npc.ShopSlots.Count != 753 ||
+        if (Version != 8 || Recovery is not { Length: 19 } || Recovery.Any(r=>r is null || r.Hp<=0 || r.Mp<=0 || r.Hp+r.Mp!=1) || ThaiHu is not { Length: 6 } || Npc.ShopSlots.Values.Count(s => s.KimXa != null) != 21 || Rings.Length != 9 || Potions.Length != 20 || Units.Count != 358 || Links.Length != 501 || Npc.ShopSlots.Count != 753 ||
             Quests.Length != 19 || Grants.Length != 216 || WorldItems.Length != 10)
             throw new InvalidDataException("Unsupported or incomplete sandbox data");
         var ids = Links.ToDictionary(i => i.ItemId);
@@ -27,7 +27,8 @@ public sealed partial record SandboxData(int Version, Dictionary<string,string[]
             if (weapon.Id!=$"map_equip_{4901+i}" || weapon.Slot!=EquipSlot.Weapon || weapon.BaseModifiers.Count!=5 || !db.Items.TryAdd(weapon.Id,weapon))
                 throw new InvalidDataException($"Invalid assassin weapon {weapon.Id}");
         }
-        if (TierGear is not { Length: 134 }) throw new InvalidDataException("Missing tier gear");
+        RegisterCraftGear(db);
+        if (TierGear is not { Length: 163 }) throw new InvalidDataException("Missing tier gear");
         foreach (var gear in TierGear)
             if (gear.Slot==EquipSlot.None || !db.Items.TryAdd(gear.Id,gear))
                 throw new InvalidDataException($"Invalid tier gear {gear.Id}");

@@ -1,0 +1,53 @@
+{
+  "functionName": "zLK",
+  "template": "area",
+  "jass": "zLK → oJ7q: 8 nhịp cách 1s, bán kính 600wc3, Làm chậm 100% 5s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 9.375,
+    "damageKind": "Internal",
+    "waves": 8,
+    "waveInterval": 1,
+    "delay": 1,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zLK",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 5,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLK",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLK",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "followCaster": true
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "EFF_frost.mdl",
+      "anchor": "caster",
+      "repeat": 8,
+      "at": 1,
+      "every": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLK V5a 1. → oJ7q",
+    "area": "jass:oJ7q call GroupEnumUnitsInRange(mi,c7,cZ,$258,mg)",
+    "damage": "jass:oJ7q call VrK(DWE[lr],lu,WV,DWd[lr],z8c(DWE[lr]))",
+    "control": "jass:oJ7q call zzT(DWE[lr],lu,$64,5.)",
+    "vfx": "jass:zLK/oJ7q EFF_frost.mdl"
+  }
+}

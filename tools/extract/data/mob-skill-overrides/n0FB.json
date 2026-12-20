@@ -1,0 +1,21 @@
+{
+  "unitId": "n0FB",
+  "name": "Cùng Kỳ",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0FB: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "ziX",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0FB: fw*OV*nI0o8*20 → ziX(lA,FE,)"
+    },
+    "line": {
+      "fn": "zLT",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0FB: FE = BaseDamage*OV*nI0o8*20 → zLT(lA,FE,cS)"
+    }
+  }
+}

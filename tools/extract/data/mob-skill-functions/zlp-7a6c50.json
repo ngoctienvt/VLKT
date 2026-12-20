@@ -1,0 +1,43 @@
+{
+  "functionName": "zlP",
+  "template": "area",
+  "jass": "zlP → iok5s → zlv → smsf: 18 điểm ±500 WC3 mỗi 0.3s; sau 0.5s r200 Root 1.5s trước FE nội",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Internal",
+    "waves": 18,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "followCaster": true,
+    "scatterSquareHalf": 7.8125,
+    "scatterImpactDelay": 0.5,
+    "preDamageDebuffs": [
+      {
+        "id": "root_boss_zlP",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "duration": 1.5,
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "pulse",
+      "model": "EFF_firestone.mdx",
+      "anchor": "caster",
+      "at": 0.3,
+      "every": 0.3,
+      "repeat": 18
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlP 18 × .3; zlv .5 once",
+    "area": "jass:iok5s live caster ±500 each axis; smsf r200 fixed",
+    "damage": "jass:smsf VrK WV FE",
+    "control": "jass:smsf zz5 100/1.5 before VrK",
+    "vfx": "jass:iok5s DAj at warning"
+  }
+}

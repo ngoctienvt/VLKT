@@ -1,0 +1,38 @@
+{
+  "functionName": "zBB",
+  "template": "sect",
+  "sectSkill": "vo_dang_03",
+  "jass": "zBB -> wUvhq",
+  "effect": {
+    "hitBuffs": [
+      {
+        "id": "slow_vdk_thai_thanh",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 4,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "modifiers": [
+          {
+            "source": "slow_vdk_thai_thanh",
+            "stat": "TocChayPct",
+            "value": -0.3
+          }
+        ]
+      }
+    ],
+    "procs": [
+      {
+        "name": "Bạch Hồng Kinh Thiên",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "damageMultiplier": 2
+      }
+    ]
+  },
+  "sources": {
+    "geometry": "jass:zBB +400 left, wUvhq advances 100 before scan, M9 1..8, MN 120, .12 rounded to 4 flaj",
+    "damage": "jass:z0C lx=true; zBB 7% x2; wUvhq WV FE fa zzT 100/4 on each hit"
+  }
+}

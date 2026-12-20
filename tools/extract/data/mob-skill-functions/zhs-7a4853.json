@@ -1,0 +1,24 @@
+{
+  "functionName": "zHS",
+  "jass": "zHS: VrK fW, FE, 400wc3",
+  "template": "area",
+  "effects": [
+    {
+      "shape": "SelfCircle",
+      "radius": 6.25,
+      "damageKind": "Physical"
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "caster",
+      "model": "DGT_effect12.mdl"
+    }
+  ],
+  "sources": {
+    "damage": "jass:zHS VrK(...,lu,fW,FE,z8c(...))",
+    "area": "jass:zHS GroupEnumUnitsInRange 400wc3",
+    "vfx": "jass:zHS AddSpecialEffect DGT_effect12.mdl"
+  }
+}

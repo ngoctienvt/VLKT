@@ -1,0 +1,35 @@
+{
+  "functionName": "zio",
+  "template": "area",
+  "jass": "zio -> aqbk fW zz5 zzy -150/.3, r300, 5 x 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 4.6875,
+    "damageKind": "Physical",
+    "waves": 5,
+    "delay": 1,
+    "waveInterval": 1,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zio",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Root",
+        "controlRatePct": 100
+      }
+    ],
+    "knockbackDistance": -2.34375,
+    "knockbackSeconds": 0.3
+  },
+  "vfx": [
+    {
+      "model": "EFF_firering1.mdl",
+      "anchor": "target",
+      "kind": "point",
+      "hold": 5,
+      "scale": 1,
+      "heightOffset": 0
+    }
+  ]
+}

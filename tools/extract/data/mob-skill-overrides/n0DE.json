@@ -1,0 +1,21 @@
+{
+  "unitId": "n0DE",
+  "name": "Hung Thần Ác Sát",
+  "abilities": {
+    "attack": {
+      "fn": "zm4",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DE: FE = BaseDamage*OV(=1)*nI0o8*5 → zm4(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zLu",
+      "feCoef": 40,
+      "feSource": "jass:z0C n0DE: FE = BaseDamage*OV*nI0o8*40 → zLu(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zin",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0DE: FE = BaseDamage*OV*nI0o8*20 → zin(lA,FE,cS)"
+    }
+  }
+}

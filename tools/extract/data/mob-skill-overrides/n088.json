@@ -1,0 +1,16 @@
+{
+  "unitId": "n088",
+  "name": "Cự Hùng Vương",
+  "abilities": {
+    "point": {
+      "fn": "zLu",
+      "feCoef": 16,
+      "feSource": "jass:z0C n088: FE = BaseDamage*OV*nI0o8*16 → zLu(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zOj",
+      "feCoef": 16,
+      "feSource": "jass:z0X n088: fw*OV*nI0o8*16 → zOj(lA,FE,FE/2,f9,fx,cY,GetUnitFacing(lA))"
+    }
+  }
+}

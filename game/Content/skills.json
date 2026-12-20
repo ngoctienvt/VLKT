@@ -150,14 +150,6 @@
       "attach": "chest",
       "steps": [
         {
-          "kind": "point",
-          "model": "CBB_targeteffect41.mdl",
-          "anchor": "target",
-          "at": 0,
-          "every": 0.16,
-          "repeat": 3
-        },
-        {
           "kind": "hit",
           "model": "CBB_targeteffect41.mdl"
         }
@@ -179,9 +171,11 @@
         "shape": "TargetCircle",
         "statScale": 1.68,
         "statScalePerLevel": 0.72,
-        "radius": 2.34,
+        "radius": 2.34375,
         "waves": 3,
-        "waveInterval": 0.16,
+        "delay": 0.1875,
+        "waveInterval": 0.1875,
+        "procPerWave": true,
         "procs": [
           {
             "name": "Bát Thảo Tầm Xà",
@@ -192,7 +186,7 @@
           }
         ],
         "sources": {
-          "damage": "jass:zdE/kD6cg 3 đợt 0.16s, r=150wc3 (2.34m), z8U(1.68+0.72L) (L1=240%); proc *1.5"
+          "damage": "jass:zdE/kD6cg 3 đợt ceil(.16/flaj)=6 tick, r=150wc3 (2.34375m), z8U(1.68+0.72L) (L1=240%); proc *1.5"
         }
       }
     ],
@@ -6256,9 +6250,10 @@
             "perLevel": 5
           }
         ],
-        "buffDurationBase": 60,
+        "buffDurationBase": 50,
+        "buffDurationPerLevel": 10,
         "sources": {
-          "buff": "jass:zxw A1==10 60s giảm thời gian chậm/tê/hỗn/choáng 16+4L%, phòng thủ bạo kích 15+5L"
+          "buff": "jass:zxw A1==10 znr (50+10*DMp)s giảm thời gian chậm/tê/hỗn/choáng 16+4L%, phòng thủ bạo kích 15+5L"
         }
       }
     ],
@@ -10127,7 +10122,8 @@
           "model": "MGD_target1.mdl",
           "at": 0.125,
           "every": 0.125,
-          "repeat": 5
+          "repeat": 5,
+          "anchor": "chest"
         }
       ]
     },
@@ -14778,7 +14774,7 @@
       "archetype": "LinearProjectile",
       "element": "Thuy",
       "missileModel": "NMK_missile.mdl",
-      "impactModel": "NMK_missile.mdl",
+      "impactModel": "NMK_targetdmg.mdl",
       "attach": "weapon",
       "steps": [
         {
@@ -14789,11 +14785,16 @@
             0
           ],
           "anglesRelative": true,
-          "at": 0,
-          "every": 0.2,
+          "at": 0.21875,
+          "heightOffset": 1.5625,
+          "every": 0.21875,
           "repeat": 2,
-          "speed": 16,
-          "distance": 10.9375
+          "speed": 20,
+          "distance": 13.75
+        },
+        {
+          "kind": "wave",
+          "model": "NMK_targetdmg.mdl"
         }
       ]
     },
@@ -14814,10 +14815,13 @@
         "statScale": 3.5,
         "statScalePerLevel": 1.5,
         "lineWidth": 3.125,
-        "length": 10.9375,
+        "length": 13.75,
+        "burstRadius": 2.1875,
+        "burstOnVictimOnly": true,
+        "delay": 0.25,
         "waves": 2,
-        "waveInterval": 0.2,
-        "travelSpeed": 16,
+        "waveInterval": 0.21875,
+        "travelSpeed": 20,
         "procs": [
           {
             "name": "Phiêu Tuyết Xuyên Vân",
@@ -14828,6 +14832,7 @@
           }
         ],
         "sources": {
+          "timing": "jass:rZf4 7 ticks between launches, zmH Z+100, wC5a 22 steps × 40wc3 first collision r100, zmL D5P r140 on victim without W9",
           "damage": "jass:zm2 z8y(3.5+1.5L) (L1=500%), 2 đợt r=$64=100wc3 (rộng 3.125m), zmz +30 tốc đánh 5s; proc *2.0"
         }
       },
@@ -17581,7 +17586,12 @@
             0
           ],
           "anglesRelative": true,
-          "speed": 15,
+          "speed": 10,
+          "scale": 1.1,
+          "heightOffset": 0.78125,
+          "at": 0.3125,
+          "every": 0.3125,
+          "repeatFromCast": true,
           "distance": 12.5
         }
       ]
@@ -17605,9 +17615,11 @@
         "statScalePerLevel": 1.05,
         "lineWidth": 3.125,
         "length": 12.5,
-        "travelSpeed": 15,
+        "travelSpeed": 10,
+        "delay": 0.34375,
+        "sampleMissileDisc": true,
         "waves": 1,
-        "waveInterval": 0.2,
+        "waveInterval": 0.3125,
         "procs": [
           {
             "name": "La Hán Phục Hổ",
@@ -17619,6 +17631,7 @@
         ],
         "sources": {
           "damage": "jass:zm3 z8y(2.45+1.05L) (L1=350%, L10=1295%), hệ Kim",
+          "timing": "jass:mRz8 10 ticks before each zmY (DTc scale 1.1, Z+50); dgs2b 40 steps of 20, r100 every flaj, first scan tick 11",
           "proc": "jass:zm3 ysdc=L+7 cap80 → bắn thêm 1 đợt"
         }
       }
@@ -18470,7 +18483,14 @@
           "kind": "point",
           "model": "TLVT_daitudichuong2.mdl",
           "anchor": "target",
-          "at": 0
+          "at": 0,
+          "face": true,
+          "yawOffsetDeg": 180
+        },
+        {
+          "kind": "hit",
+          "anchor": "chest",
+          "model": "TLTT_targeteffect1.mdl"
         }
       ]
     },
@@ -18511,8 +18531,10 @@
         ],
         "sources": {
           "damage": "jass:dOhzy z8y(9.1+3.9L) (L1=1300%, L10=4810%), lJez r=$12C=300wc3=4.6875m, VrK(...,WV,rf,fa=KIM)",
-          "proc": "jass:zcq/lJez ysdc=L+7 cap80 → *2.0 + zzQ(100%,2s)"
-        }
+          "proc": "jass:zcq/lJez ysdc=L+7 cap80 → *2.0 + zzQ(100%,2s)",
+          "timing": "jass:zcq rp=10, lJez --rp every flaj"
+        },
+        "delay": 0.3125
       }
     ],
     "audio": {
@@ -18524,7 +18546,7 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3"
+      "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl"
     }
   },
   {
@@ -20664,14 +20686,16 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "damageMultiplier": 1
+            "damageMultiplier": 1,
+            "bonusHealPctMaxHp": 0.1
           }
         ],
         "sources": {
-          "heal": "jass:zEZ/zEY giải độc uW + hồi (12+3L)% MaxHP (15..42%); proc hồi thêm +10% MaxHP.",
-          "unmodeled": "Giải trừ trạng thái trúng độc và proc +10% hồi sinh lực."
+          "heal": "jass:zEZ/zEY giải độc uW + hồi (12+3L)% MaxHP (15..42%); proc hồi thêm +10% MaxHP."
         },
-        "healPctMaxHp": 0.15
+        "healPctMaxHp": 0.15,
+        "healPctMaxHpPerLevel": 0.03,
+        "cleansesPoison": true
       }
     ],
     "audio": {
@@ -20818,9 +20842,10 @@
           }
         ],
         "sources": {
-          "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s",
-          "unmodeled": "Mục tiêu đầu tiên chịu 150% sát thương; Thiểm Điện Điêu tăng thêm 30% sát thương."
-        }
+          "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5",
+          "unmodeled": "Thiểm Điện Điêu tăng thêm 30% sát thương."
+        },
+        "firstTargetDamageMult": 1.5
       }
     ],
     "audio": {
@@ -23156,10 +23181,9 @@
       "attach": "ground",
       "steps": [
         {
-          "kind": "point",
-          "model": "VDB_thieuameffect2.mdl",
-          "anchor": "target",
-          "at": 0
+          "kind": "wave",
+          "effectIndex": 0,
+          "model": "VDB_thieuameffect2.mdl"
         }
       ]
     },
@@ -23180,8 +23204,7 @@
         "shape": "TargetCircle",
         "statScale": 7,
         "statScalePerLevel": 3,
-        "radius": 3.90625,
-        "ignoreDefensePct": 1,
+        "radius": 2.34375,
         "hitBuffs": [
           {
             "id": "root_vdb_thieu_am",
@@ -23202,8 +23225,11 @@
           }
         ],
         "sources": {
-          "damage": "jass:aixo/qZtc z8U(7+3L) (L1=1000%), bỏ qua ngoại phòng, zz5(100%,2s); proc *2.0"
-        }
+          "damage": "jass:aixo 7+3L; zBh → qZtc 10 × flaj, 150 wc3, VrA(1,3), zz5 2s"
+        },
+        "delay": 0.3125,
+        "waveAdvance": 2.34375,
+        "armorCompensationCap": 3
       }
     ],
     "audio": {
@@ -23954,10 +23980,9 @@
       "attach": "ground",
       "steps": [
         {
-          "kind": "point",
+          "kind": "wave",
           "model": "VDK_thaithanhkiem.mdl",
-          "anchor": "target",
-          "at": 0
+          "effectIndex": 0
         }
       ]
     },
@@ -23980,7 +24005,7 @@
         "element": "Kim",
         "statScale": 5.6,
         "statScalePerLevel": 2.4,
-        "radius": 4.6875,
+        "radius": 1.875,
         "procs": [
           {
             "name": "Bạch Hồng Kinh Thiên",
@@ -24006,8 +24031,13 @@
           }
         ],
         "sources": {
-          "damage": "jass:hHejm/wUvhq z8y(5.6+2.4L) (L1=800%), hệ Kim; proc *2.0 + zzT(100%,4s)"
-        }
+          "damage": "jass:hHejm/wUvhq z8y(5.6+2.4L) (L1=800%), hệ Kim; proc *2.0 + zzT(100%,4s)",
+          "geometry": "jass:zBB +400 left, wUvhq advances 100 before scan, M9 1..8, MN 120, .12 rounded to 4 flaj"
+        },
+        "delay": 0.125,
+        "waves": 7,
+        "waveInterval": 0.125,
+        "waveLateralStep": 1.5625
       }
     ],
     "audio": {

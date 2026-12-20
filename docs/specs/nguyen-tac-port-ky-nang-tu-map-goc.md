@@ -189,7 +189,8 @@ Khi gặp `z8m(u, KHÓA, v)` trong handler mới: tra bảng này trước; chư
 
 Mọi hàm khống chế `zz?(nguồn, đích, tỉ lệ, giây)` cùng một khuôn:
 
-- **Thời gian thật:** `giây / (1 + giảm_thời_gian_riêng + OH)`, tính theo đơn vị 0,1s rồi kẹp: choáng, tê liệt, chậm trong 0,1–10s; điểm huyệt, thọ thương trong 0,1–5s. Riêng `zzs` (hỗn loạn) không nhân ×10 và không kẹp.
+- **Thời gian thật:** `giây / (1 + giảm_thời_gian_riêng + OH)`, tính theo đơn vị 0,1s rồi kẹp: choáng, tê liệt, chậm trong 0,1–10s; điểm huyệt, thọ thương trong 0,1–5s. Riêng `zzs` (hỗn loạn) không nhân ×10 và không kẹp; `zze` chạy `R2I(giây/0,3)` nhịp 0,3s (tối thiểu 1) nên thời gian thật làm tròn xuống bội 0,3s. Mỗi nhịp ra lệnh đi tới điểm ngẫu nhiên ±400 wc3 quanh vị trí hiện tại; lúc dính có lệnh "stop" và hero bị bỏ chọn. Hỗn loạn không cấm đánh hay ra chiêu (`W2xb` là spellbook rỗng): người chơi vẫn ra lệnh được, nhưng mỗi nhịp lệnh "move" đè lên và cắt đòn đánh / vận công. Quái đang theo lệnh "move" thì không tự đánh, kỹ năng theo nhịp vẫn chạy (game: `ConfuseWander`).
+- **Làm chậm `zzT`:** dummy Aslo `Tc5i` giảm 90% tốc chạy và 75% tốc đánh; buff chậm từ `zzT` phải mang đủ hai chỉ số này.
 - **Tỉ lệ thật:** `tỉ lệ / (1 + giảm_tỉ_lệ_riêng + Xz)`.
 - **Miễn khi:** `random < fT`, có bộ đếm miễn riêng (`z8o`), mục tiêu là boss (`UNIT_TYPE_TAUREN`) hoặc có `MIEN_NHIEM_TRANG_THAI`. Một số loại còn có `%` miễn riêng: chậm `MW`, điểm huyệt `aW`, hỗn loạn `WH`.
 - **Thực hiện:** dummy ability bắn lên mục tiêu: `WS` choáng "thunderbolt", `au` phong bế "silence", `aV` tê liệt "ensnare", `Mu` chậm "slow", `JY` thọ thương "drunkenhaze". Hiệu ứng buff mặc định của các ability này là VFX gốc.

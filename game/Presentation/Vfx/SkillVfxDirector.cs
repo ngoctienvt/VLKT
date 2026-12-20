@@ -31,9 +31,12 @@ public partial class SkillVfxDirector : Node3D
     public VfxModelLibrary Library => _lib;
     private SkillVfxPlayer? _player;
 
+    public override void _ExitTree() => _lib?.ClearTemplates();
+
     public void Setup(IReadOnlyDictionary<string, SkillDefinition> skills, string rawDir, Func<float, float, float> height,
         Func<string, Node3D?> findActor, Func<string> localEntityId, Camera3D? camera)
     {
+        _lib?.ClearTemplates();
         _skills = skills; _lib = new VfxModelLibrary(rawDir); _height = height;
         _findActor = findActor; _localEntityId = localEntityId; _camera = camera;
     }
@@ -44,6 +47,13 @@ public partial class SkillVfxDirector : Node3D
         {
             switch (kind)
             {
+                case CombatNetEvents.Launch:
+                    if (CombatNetEvents.Deserialize<MissileLaunchDto>(json) is { } launch &&
+                        _skills.TryGetValue(launch.SkillId, out var skill) &&
+                        (uint)launch.EffectIndex < (uint)skill.Effects.Count &&
+                        skill.Vfx.Steps.FirstOrDefault(s => s.Kind == "launch" && s.EffectIndex == launch.EffectIndex) is { } step)
+                        (_player ??= new SkillVfxPlayer(this, _lib)).LaunchFromHost(launch, step, Ground(launch.X, launch.Z), skill.Effects[launch.EffectIndex]);
+                    break;
                 case CombatNetEvents.Cast: OnCast(CombatNetEvents.Deserialize<CastEventDto>(json)!); break;
                 case CombatNetEvents.Hit: OnHit(CombatNetEvents.Deserialize<HitEventDto>(json)!); break;
                 case CombatNetEvents.Buff: OnBuff(CombatNetEvents.Deserialize<BuffEventDto>(json)!); break;
@@ -61,8 +71,8 @@ public partial class SkillVfxDirector : Node3D
     /// <summary>Biến thân của một actor: (actor, cách thi triển, số giây; 0 = kết thúc).</summary>
     public event Action<Node3D, SkillCastSpec, double>? ActorForm;
 
-    /// <summary>Nhảy parabol Khinh Công của một actor: (actor, độ cao đỉnh m, thời gian s).</summary>
-    public event Action<Node3D, float, double>? ActorJump;
+    /// <summary>Nhảy Khinh Công của một actor: (actor, độ cao đỉnh gốc m, cự li lướt m, thời gian lướt host s).</summary>
+    public event Action<Node3D, float, float, double>? ActorJump;
 
     private void OnChannel(ChannelEventDto c)
     {
@@ -90,8 +100,8 @@ public partial class SkillVfxDirector : Node3D
         if (c.Dashed && c.DashJumpHeight > 0 && c.DashSeconds > 0)
         {
             var jumper = FindActorForEntity(c.CasterId);
-            if (jumper != null) ActorJump?.Invoke(jumper, (float)c.DashJumpHeight, c.DashSeconds);
-        }
+            float distance = (float)Math.Sqrt((c.DashEx - c.Ox) * (c.DashEx - c.Ox) + (c.DashEz - c.Oz) * (c.DashEz - c.Oz));
+            if (jumper != null) ActorJump?.Invoke(jumper, (float)c.DashJumpHeight, distance, c.DashSeconds);        }
         if (!_skills.TryGetValue(c.SkillId, out var skill)) return;
         var v = skill.Vfx;
         if (v.Archetype == "NoVisual") return;
@@ -144,16 +154,33 @@ public partial class SkillVfxDirector : Node3D
         }
     }
 
+    public event Action<Vector3, float>? DirectHpLoss;
+
     private void OnHit(HitEventDto h)
     {
         if (h.EffectIndex < 0 || !_skills.TryGetValue(h.SkillId, out var skill)) return;
         if (skill.Vfx.Archetype == "NoVisual") return;
+        // Piercing missiles emit hit events without ending their flight.
+        if (!h.GroundWarning && (uint)h.EffectIndex < (uint)skill.Effects.Count &&
+            skill.Effects[h.EffectIndex] is { BurstRadius: > 0 } or { StopOnFirstHit: true })
+            _player?.EndContactFlight(h);
+        foreach (var victim in h.Hits)
+            if (victim.DirectHpLoss is > 0 and < 1)
+                DirectHpLoss?.Invoke(Ground(victim.Vx, victim.Vz), (float)(100 * victim.DirectHpLoss));
         var pos = Ground(h.X, h.Z);
         if (SkillVfxPlayer.Handles(skill) && (skill.Effects.FirstOrDefault()?.DashStep is not > 0 || string.IsNullOrEmpty(skill.Vfx.CastModel)))
         {
             foreach (var step in skill.Vfx.Steps)
-                if (step.MatchesWave(h.EffectIndex, h.Wave) && _lib.SpawnEffect(step.Model, (float)step.Hold) is { } pulse)
+                if (step.MatchesWave(h.EffectIndex, h.Wave)
+                    && (uint)h.EffectIndex < (uint)skill.Effects.Count
+                    && h.GroundWarning == (skill.Effects[h.EffectIndex].ScatterImpactDelay > 0))
                 {
+                    if (step.FallSeconds > 0)
+                    {
+                        (_player ??= new SkillVfxPlayer(this, _lib)).PlaceScatter(step, pos);
+                        continue;
+                    }
+                    if (_lib.SpawnEffect(step.Model, (float)step.Hold) is not { } pulse) continue;
                     AddChild(pulse);
                     pulse.GlobalPosition = pos + Vector3.Up * (float)step.HeightOffset;
                     pulse.Scale = Vector3.One * (float)step.Scale;

@@ -22,6 +22,7 @@ const placeholders = [];
 
 for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort()) {
   const ovr = JSON.parse(fs.readFileSync(path.join(OVR_DIR, file), 'utf8'));
+  if (file !== ovr.prefix + '.json') throw new Error('Sai prefix: ' + file);
   const sect = SRC.sects.find(s => s.prefix === ovr.prefix);
   // Phái nhiều bộ kỹ năng (vd. Minh Giáo: MGTC / MGTB): override ghi idPrefix + branchIds để không đè nhau.
   const idPrefix = ovr.idPrefix ?? ovr.sectId;

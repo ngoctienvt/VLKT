@@ -1,0 +1,21 @@
+{
+  "unitId": "n0E3",
+  "name": "Trịnh Thiên Đức",
+  "abilities": {
+    "point": {
+      "fn": "zlg",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0E3: fw*OV*nI0o8*20 -> zlg(lA,FE,VQr(f9,fx,c7,cZ))"
+    },
+    "instant": {
+      "fn": "zgS",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0E3: FE = BaseDamage*OV*nI0o8*16 → zgS(lA,FE)"
+    },
+    "line": {
+      "fn": "ziA",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0E3: FE = BaseDamage*OV*nI0o8*20 → ziA(lA,FE,cS)"
+    }
+  }
+}

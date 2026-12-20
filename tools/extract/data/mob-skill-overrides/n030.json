@@ -1,0 +1,16 @@
+{
+  "unitId": "n030",
+  "name": "Cửu Đầu Kim Phụng",
+  "abilities": {
+    "point": {
+      "fn": "zn3",
+      "feCoef": 16,
+      "feSource": "jass:z0C n030: fw*OV*nI0o8*16 → zn3(lA,FE,FE,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "znp",
+      "feCoef": 16,
+      "feSource": "jass:z0X n030: FE = BaseDamage*OV*nI0o8*16 → znp(lA,FE)"
+    }
+  }
+}

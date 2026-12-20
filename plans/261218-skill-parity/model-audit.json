@@ -1,0 +1,5667 @@
+{
+  "archiveNames": [
+    "VLKT v2.396.w3x",
+    "VLKT v2.396_decoded.w3x"
+  ],
+  "files": [
+    {
+      "name": "cbb_targeteffect41.mdx",
+      "ids": [
+        "cai_bang_03",
+        "cai_bang_11",
+        "boss_n02M_attack",
+        "boss_n0AY_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_targeteffect41.mdx",
+          "sha256": "ece2c81c3e4e7bc24d60f11fdb27c60c0933b4be52bf48d1fb5bdd7c834a23b2"
+        },
+        {
+          "path": "war3mapImported\\cbb_targeteffect41.mdx",
+          "sha256": "ece2c81c3e4e7bc24d60f11fdb27c60c0933b4be52bf48d1fb5bdd7c834a23b2"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_effect4.mdx",
+      "ids": [
+        "cai_bang_04",
+        "cai_bang_ty_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_effect4.mdx",
+          "sha256": "b04518070d4a5faacee0b8bba0a005d9ba901b20edf9e6428b0def895c55a133"
+        },
+        {
+          "path": "war3mapImported\\cbq_effect4.mdx",
+          "sha256": "b04518070d4a5faacee0b8bba0a005d9ba901b20edf9e6428b0def895c55a133"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_buff7.mdx",
+      "ids": [
+        "cai_bang_05",
+        "cai_bang_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_buff7.mdx",
+          "sha256": "e3acea584aef37a10c1b170e758447f2c6e1f81fa076e8db6380ebe1ea3886ba"
+        },
+        {
+          "path": "war3mapImported\\cbb_buff7.mdx",
+          "sha256": "e3acea584aef37a10c1b170e758447f2c6e1f81fa076e8db6380ebe1ea3886ba"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_thaulong.mdx",
+      "ids": [
+        "cai_bang_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_thaulong.mdx",
+          "sha256": "b3697aee62d1340ba5e90452550f82577860b5283cfce02b145d3b6d2e9fca7f"
+        },
+        {
+          "path": "war3mapImported\\cbb_thaulong.mdx",
+          "sha256": "b3697aee62d1340ba5e90452550f82577860b5283cfce02b145d3b6d2e9fca7f"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "draintarget.mdx",
+      "ids": [
+        "cai_bang_08",
+        "cai_bang_ty_08"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "cbb_effect3.mdx",
+      "ids": [
+        "cai_bang_10",
+        "boss_n039_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_effect3.mdx",
+          "sha256": "ad7ed09a2919202b5a53439a91c53d112f6ea0823c88aee81b85eb67583d20c5"
+        },
+        {
+          "path": "war3mapImported\\cbb_effect3.mdx",
+          "sha256": "ad7ed09a2919202b5a53439a91c53d112f6ea0823c88aee81b85eb67583d20c5"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_dacaubong.mdx",
+      "ids": [
+        "cai_bang_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_dacaubong.mdx",
+          "sha256": "29249a9fc3df532698ecccfbbc8fe276b93b32b058cc0a6fcf23d6825d43b3ef"
+        },
+        {
+          "path": "war3mapImported\\cbb_dacaubong.mdx",
+          "sha256": "29249a9fc3df532698ecccfbbc8fe276b93b32b058cc0a6fcf23d6825d43b3ef"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_tuydiepcv.mdx",
+      "ids": [
+        "cai_bang_11",
+        "cai_bang_ty_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_tuydiepcv.mdx",
+          "sha256": "5e063458dca3d39dc7ba51c2a3c4c93150f49e691dadf21d7fe717b58c24de00"
+        },
+        {
+          "path": "war3mapImported\\cbq_tuydiepcv.mdx",
+          "sha256": "5e063458dca3d39dc7ba51c2a3c4c93150f49e691dadf21d7fe717b58c24de00"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_thienhavc3.mdx",
+      "ids": [
+        "cai_bang_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_thienhavc3.mdx",
+          "sha256": "3869fe906728092468da7920b37a3a0895d9a6e684ab0a2ff168117faff5a3ee"
+        },
+        {
+          "path": "war3mapImported\\cbb_thienhavc3.mdx",
+          "sha256": "3869fe906728092468da7920b37a3a0895d9a6e684ab0a2ff168117faff5a3ee"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_thienhavc1.mdx",
+      "ids": [
+        "cai_bang_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_thienhavc1.mdx",
+          "sha256": "72e9bb15ffe56ab1d7a724139a1b2f777a76532a510639c3fcca23e4232ac1a1"
+        },
+        {
+          "path": "war3mapImported\\cbb_thienhavc1.mdx",
+          "sha256": "72e9bb15ffe56ab1d7a724139a1b2f777a76532a510639c3fcca23e4232ac1a1"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_targeteffect.mdx",
+      "ids": [
+        "cai_bang_ty_03",
+        "cai_bang_ty_05",
+        "boss_n0AZ_attack",
+        "boss_n0BV_attack",
+        "boss_n0CC_attack",
+        "boss_n0DH_attack",
+        "boss_n0EY_attack",
+        "boss_n0FC_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_targeteffect.mdx",
+          "sha256": "e73876d842e5cd907a76c5703bb60270c1bf40c6caa43a82a55df8805b007cff"
+        },
+        {
+          "path": "war3mapImported\\cbq_targeteffect.mdx",
+          "sha256": "e73876d842e5cd907a76c5703bb60270c1bf40c6caa43a82a55df8805b007cff"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_toahaucam.mdx",
+      "ids": [
+        "cai_bang_ty_07",
+        "boss_n033_line",
+        "boss_n03H_line",
+        "boss_n04H_line",
+        "boss_n0AZ_line",
+        "boss_n0BX_line",
+        "boss_n0CC_line",
+        "boss_n0DH_line",
+        "boss_n0ES_point",
+        "boss_n0EY_line",
+        "boss_n0FC_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_toahaucam.mdx",
+          "sha256": "d27af8db8c0fa13af2dc50a10d3b393625b0b5b59f1ce2164391663c3dd0580c"
+        },
+        {
+          "path": "war3mapImported\\cbq_toahaucam.mdx",
+          "sha256": "d27af8db8c0fa13af2dc50a10d3b393625b0b5b59f1ce2164391663c3dd0580c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_luchopquyenphap.mdx",
+      "ids": [
+        "cai_bang_ty_10",
+        "boss_n032_line",
+        "boss_n0CC_point",
+        "boss_n0EY_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_luchopquyenphap.mdx",
+          "sha256": "ecb679d3c12aaacbbc4a84099fbcdb5b5e61dc577387c570b0466a04bda44655"
+        },
+        {
+          "path": "war3mapImported\\cbq_luchopquyenphap.mdx",
+          "sha256": "ecb679d3c12aaacbbc4a84099fbcdb5b5e61dc577387c570b0466a04bda44655"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_caster1.mdx",
+      "ids": [
+        "cai_bang_ty_10",
+        "boss_n032_line",
+        "boss_n0CC_point",
+        "boss_n0EY_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_caster1.mdx",
+          "sha256": "00630b47e9827dfadc3df308bf0c5332235f95c9eb2a9e88ec46ca07522113e4"
+        },
+        {
+          "path": "war3mapImported\\cbq_caster1.mdx",
+          "sha256": "00630b47e9827dfadc3df308bf0c5332235f95c9eb2a9e88ec46ca07522113e4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_tuyquyen2.mdx",
+      "ids": [
+        "cai_bang_ty_11",
+        "boss_n02M_instant",
+        "boss_n03H_instant",
+        "boss_n03X_instant",
+        "boss_n0AY_instant",
+        "boss_n0BV_instant",
+        "boss_n0CC_instant",
+        "boss_n0DH_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_tuyquyen2.mdx",
+          "sha256": "c8874e76ec71b52c7283d63fc9d69962a104614a9b936e2b199e279fba43f946"
+        },
+        {
+          "path": "war3mapImported\\cbq_tuyquyen2.mdx",
+          "sha256": "c8874e76ec71b52c7283d63fc9d69962a104614a9b936e2b199e279fba43f946"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_gianglong.mdx",
+      "ids": [
+        "cai_bang_ty_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_gianglong.mdx",
+          "sha256": "5a24f390016fb4bffb29f5f9986350c9121d6ac37db046f685e5fc669cf1beb7"
+        },
+        {
+          "path": "war3mapImported\\cbq_gianglong.mdx",
+          "sha256": "5a24f390016fb4bffb29f5f9986350c9121d6ac37db046f685e5fc669cf1beb7"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_hoalong2.mdx",
+      "ids": [
+        "cai_bang_ty_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_hoalong2.mdx",
+          "sha256": "6cb4ca4819c98b723a59ff0752c6c131fdea2ec5b9830c6f2f287239e4cfb4a8"
+        },
+        {
+          "path": "war3mapImported\\eff_hoalong2.mdx",
+          "sha256": "6cb4ca4819c98b723a59ff0752c6c131fdea2ec5b9830c6f2f287239e4cfb4a8"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_khatthien.mdx",
+      "ids": [
+        "cai_bang_ty_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_khatthien.mdx",
+          "sha256": "5bf90f147a9fa13158f809fc4cd16ff425f04f1a1f03d58d870b15f580c2c2c6"
+        },
+        {
+          "path": "war3mapImported\\cbq_khatthien.mdx",
+          "sha256": "5bf90f147a9fa13158f809fc4cd16ff425f04f1a1f03d58d870b15f580c2c2c6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_bavuongquyen.mdx",
+      "ids": [
+        "cai_bang_ty_14",
+        "boss_n032_point",
+        "boss_n03S_point",
+        "boss_n071_point",
+        "boss_n0BV_point",
+        "boss_n0DH_point",
+        "boss_n0E1_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_bavuongquyen.mdx",
+          "sha256": "3869fe906728092468da7920b37a3a0895d9a6e684ab0a2ff168117faff5a3ee"
+        },
+        {
+          "path": "war3mapImported\\cbq_bavuongquyen.mdx",
+          "sha256": "3869fe906728092468da7920b37a3a0895d9a6e684ab0a2ff168117faff5a3ee"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_tiaset4.mdx",
+      "ids": [
+        "con_lon_03",
+        "con_lon_05",
+        "con_lon_13",
+        "boss_n0BG_attack",
+        "boss_n0CE_attack",
+        "boss_n0F0_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_tiaset4.mdx",
+          "sha256": "086508c4acdd4c4c7b4d23797749c174ff474fef49d39b351cdaa4965d34f1a0"
+        },
+        {
+          "path": "war3mapImported\\clts_tiaset4.mdx",
+          "sha256": "086508c4acdd4c4c7b4d23797749c174ff474fef49d39b351cdaa4965d34f1a0"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_vanloi.mdx",
+      "ids": [
+        "con_lon_05",
+        "con_lon_07",
+        "con_lon_08",
+        "con_lon_10",
+        "con_lon_11",
+        "con_lon_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_vanloi.mdx",
+          "sha256": "2ff44c452964d14165ca08dcde01e5110a681ebcde7e40b263edbff757a7cd10"
+        },
+        {
+          "path": "war3mapImported\\clts_vanloi.mdx",
+          "sha256": "2ff44c452964d14165ca08dcde01e5110a681ebcde7e40b263edbff757a7cd10"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_tiaset5.mdx",
+      "ids": [
+        "con_lon_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_tiaset5.mdx",
+          "sha256": "492a4a185ad5a5fcd3b826dfc03c6f7f32258adf4443c590ae407bee05d3ed90"
+        },
+        {
+          "path": "war3mapImported\\clts_tiaset5.mdx",
+          "sha256": "492a4a185ad5a5fcd3b826dfc03c6f7f32258adf4443c590ae407bee05d3ed90"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_tiaset6.mdx",
+      "ids": [
+        "con_lon_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_tiaset6.mdx",
+          "sha256": "edbf5c30b37f2f7d006f66f556778e928870e513d4d7f1110883d4246c75cc9b"
+        },
+        {
+          "path": "war3mapImported\\clts_tiaset6.mdx",
+          "sha256": "edbf5c30b37f2f7d006f66f556778e928870e513d4d7f1110883d4246c75cc9b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_setnova.mdx",
+      "ids": [
+        "con_lon_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_setnova.mdx",
+          "sha256": "cdf71e26c82689bc594b02567ac6ace0e86662f22040f47a3800c052d8021fdc"
+        },
+        {
+          "path": "war3mapImported\\clts_setnova.mdx",
+          "sha256": "cdf71e26c82689bc594b02567ac6ace0e86662f22040f47a3800c052d8021fdc"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_set1.mdx",
+      "ids": [
+        "con_lon_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_set1.mdx",
+          "sha256": "53f3da0cc5b5a9d9077b3b277e4de7b9618e37fc145865ca0623a57fde63d0c6"
+        },
+        {
+          "path": "war3mapImported\\clts_set1.mdx",
+          "sha256": "53f3da0cc5b5a9d9077b3b277e4de7b9618e37fc145865ca0623a57fde63d0c6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_monsoonbolt.mdx",
+      "ids": [
+        "con_lon_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_monsoonbolt.mdx",
+          "sha256": "89dcab3ccde6c425278927dd213e2c9c8f8097261e8ee4d9f92a768d1451667b"
+        },
+        {
+          "path": "war3mapImported\\clts_monsoonbolt.mdx",
+          "sha256": "89dcab3ccde6c425278927dd213e2c9c8f8097261e8ee4d9f92a768d1451667b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_vanloitiaset.mdx",
+      "ids": [
+        "con_lon_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_vanloitiaset.mdx",
+          "sha256": "949e77e90b6bb072d558039472bc9952e39f70c146708cc6548a9e8f67953b9e"
+        },
+        {
+          "path": "war3mapImported\\clts_vanloitiaset.mdx",
+          "sha256": "949e77e90b6bb072d558039472bc9952e39f70c146708cc6548a9e8f67953b9e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_effect3.mdx",
+      "ids": [
+        "con_lon_11",
+        "con_lon_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_effect3.mdx",
+          "sha256": "af18a26dc410dedfc10ea51734ff86c16bc1b44845f450b2d5370b843b4de06b"
+        },
+        {
+          "path": "war3mapImported\\clts_effect3.mdx",
+          "sha256": "af18a26dc410dedfc10ea51734ff86c16bc1b44845f450b2d5370b843b4de06b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_effect1.mdx",
+      "ids": [
+        "con_lon_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_effect1.mdx",
+          "sha256": "3cac49966553f2322197366ff312f21ce6fe3d3d36b1621ac3d463fad933fb7d"
+        },
+        {
+          "path": "war3mapImported\\clts_effect1.mdx",
+          "sha256": "3cac49966553f2322197366ff312f21ce6fe3d3d36b1621ac3d463fad933fb7d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "clts_vocucbuff.mdx",
+      "ids": [
+        "con_lon_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\clts_vocucbuff.mdx",
+          "sha256": "d1d26549d5b278f7300da9c417ced83dcc55570ae725b96773c55617a221d90f"
+        },
+        {
+          "path": "war3mapImported\\clts_vocucbuff.mdx",
+          "sha256": "d1d26549d5b278f7300da9c417ced83dcc55570ae725b96773c55617a221d90f"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_arrow2.mdx",
+      "ids": [
+        "duong_gia_ck_03",
+        "duong_gia_ck_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_arrow2.mdx",
+          "sha256": "f57424196728a35a13f3c5c81be3bb22746478d4ff529e2b53a7f09ef61d143e"
+        },
+        {
+          "path": "war3mapImported\\dgc_arrow2.mdx",
+          "sha256": "f57424196728a35a13f3c5c81be3bb22746478d4ff529e2b53a7f09ef61d143e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_hoilongtien.mdx",
+      "ids": [
+        "duong_gia_ck_04",
+        "duong_gia_ck_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_hoilongtien.mdx",
+          "sha256": "b729c9acb6f4c3f64a8385982100242a1c1d8ef7140319510f38dbf6c5dcbd28"
+        },
+        {
+          "path": "war3mapImported\\dgc_hoilongtien.mdx",
+          "sha256": "b729c9acb6f4c3f64a8385982100242a1c1d8ef7140319510f38dbf6c5dcbd28"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_trienvantien.mdx",
+      "ids": [
+        "duong_gia_ck_06"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_trienvantien.mdx",
+          "sha256": "5dffcc0ad0884019a4ea3df01351f03ac22929670fb1fbb2ef4adc755beb9e06"
+        },
+        {
+          "path": "war3mapImported\\dgc_trienvantien.mdx",
+          "sha256": "5dffcc0ad0884019a4ea3df01351f03ac22929670fb1fbb2ef4adc755beb9e06"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_chinhkhitien.mdx",
+      "ids": [
+        "duong_gia_ck_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_chinhkhitien.mdx",
+          "sha256": "d2beeb3ed860925916e518a8e8ce5ac2dffffb7f86a522d94cb0cb2d3fe5f539"
+        },
+        {
+          "path": "war3mapImported\\dgc_chinhkhitien.mdx",
+          "sha256": "d2beeb3ed860925916e518a8e8ce5ac2dffffb7f86a522d94cb0cb2d3fe5f539"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_toaikimtien.mdx",
+      "ids": [
+        "duong_gia_ck_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_toaikimtien.mdx",
+          "sha256": "5bc14cd16c50c237671b5213ac6dc4675aa74b5508362ed982b6384958346a21"
+        },
+        {
+          "path": "war3mapImported\\dgc_toaikimtien.mdx",
+          "sha256": "5bc14cd16c50c237671b5213ac6dc4675aa74b5508362ed982b6384958346a21"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_arrow1.mdx",
+      "ids": [
+        "duong_gia_ck_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_arrow1.mdx",
+          "sha256": "c8d6a97310fc313f19740638ce96af568e868c86be3bf0d5c8b4d375870862b3"
+        },
+        {
+          "path": "war3mapImported\\dgc_arrow1.mdx",
+          "sha256": "c8d6a97310fc313f19740638ce96af568e868c86be3bf0d5c8b4d375870862b3"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_kymonthuan_buf.mdx",
+      "ids": [
+        "duong_gia_ck_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_kymonthuan_buf.mdx",
+          "sha256": "3a427c5d00e58b38e8bea65fd0f64c34ecd0d416292f0734b7fdcac7beebaec5"
+        },
+        {
+          "path": "war3mapImported\\dgc_kymonthuan_buf.mdx",
+          "sha256": "3a427c5d00e58b38e8bea65fd0f64c34ecd0d416292f0734b7fdcac7beebaec5"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_effect14.mdx",
+      "ids": [
+        "duong_gia_ck_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_effect14.mdx",
+          "sha256": "4bd6e300bb410753756ff550fef95de35657690827c892906a7c74b310829cca"
+        },
+        {
+          "path": "war3mapImported\\dgt_effect14.mdx",
+          "sha256": "4bd6e300bb410753756ff550fef95de35657690827c892906a7c74b310829cca"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_tuyetanhcast.mdx",
+      "ids": [
+        "duong_gia_ck_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_tuyetanhcast.mdx",
+          "sha256": "0d9e8689816998d6023d8348dd46511824c8322db257ee1c934490cefd6eb0b3"
+        },
+        {
+          "path": "war3mapImported\\dgc_tuyetanhcast.mdx",
+          "sha256": "0d9e8689816998d6023d8348dd46511824c8322db257ee1c934490cefd6eb0b3"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_phuonghoang5.mdx",
+      "ids": [
+        "duong_gia_ck_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_phuonghoang5.mdx",
+          "sha256": "1c0448fd711badc3f8ea4d0278e14cf0146f133f9a7c7f130fb2c06621f5eea5"
+        },
+        {
+          "path": "war3mapImported\\dgc_phuonghoang5.mdx",
+          "sha256": "1c0448fd711badc3f8ea4d0278e14cf0146f133f9a7c7f130fb2c06621f5eea5"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgc_bavuongtieneffect2.mdx",
+      "ids": [
+        "duong_gia_ck_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgc_bavuongtieneffect2.mdx",
+          "sha256": "79e6cdc236d7b04100b3504a82bf03013b771dda72b819fb9f177dbe8c66de4d"
+        },
+        {
+          "path": "war3mapImported\\dgc_bavuongtieneffect2.mdx",
+          "sha256": "79e6cdc236d7b04100b3504a82bf03013b771dda72b819fb9f177dbe8c66de4d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_phaphongthuong.mdx",
+      "ids": [
+        "duong_gia_03",
+        "boss_n04X_attack",
+        "boss_n07R_attack",
+        "boss_n07W_attack",
+        "boss_n0BB_attack",
+        "boss_n0C8_attack",
+        "boss_n0CO_attack",
+        "boss_n0DD_attack",
+        "boss_n0DY_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_phaphongthuong.mdx",
+          "sha256": "b050cb77687c514f9479201fd20aa893547bc600f730f988fec04918887104cf"
+        },
+        {
+          "path": "war3mapImported\\dgt_phaphongthuong.mdx",
+          "sha256": "b050cb77687c514f9479201fd20aa893547bc600f730f988fec04918887104cf"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_targeteffect.mdx",
+      "ids": [
+        "duong_gia_03",
+        "boss_n04X_attack",
+        "boss_n07R_attack",
+        "boss_n07W_attack",
+        "boss_n0BB_attack",
+        "boss_n0C5_attack",
+        "boss_n0C5_instant",
+        "boss_n0C8_attack",
+        "boss_n0CO_attack",
+        "boss_n0DD_attack",
+        "boss_n0DG_attack",
+        "boss_n0DY_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_targeteffect.mdx",
+          "sha256": "4752d05a053b11768f5ff504cc75f3ef0953e26952422ef3a3149c9e0803039c"
+        },
+        {
+          "path": "war3mapImported\\dgt_targeteffect.mdx",
+          "sha256": "4752d05a053b11768f5ff504cc75f3ef0953e26952422ef3a3149c9e0803039c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_slide.mdx",
+      "ids": [
+        "duong_gia_04",
+        "duong_gia_09",
+        "duong_gia_13",
+        "boss_n06G_point",
+        "boss_n074_point",
+        "boss_n07W_point",
+        "boss_n07Z_point",
+        "boss_n085_point",
+        "boss_n0BB_point",
+        "boss_n0C4_point",
+        "boss_n0C8_point",
+        "boss_n0DD_point",
+        "boss_n0DN_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_slide.mdx",
+          "sha256": "15650efb137eb1e2ab9fff8c8731bc3c369bb3edcbd8cbc93c1f14fece2392c9"
+        },
+        {
+          "path": "war3mapImported\\dgt_slide.mdx",
+          "sha256": "15650efb137eb1e2ab9fff8c8731bc3c369bb3edcbd8cbc93c1f14fece2392c9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_bonlangthuong.mdx",
+      "ids": [
+        "duong_gia_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_bonlangthuong.mdx",
+          "sha256": "f83bbd0511d23727eaba0a4c5e3324e8c00b32cc22330493f82aa57d2c2c8a56"
+        },
+        {
+          "path": "war3mapImported\\dgt_bonlangthuong.mdx",
+          "sha256": "f83bbd0511d23727eaba0a4c5e3324e8c00b32cc22330493f82aa57d2c2c8a56"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_effect4.mdx",
+      "ids": [
+        "duong_gia_06"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_effect4.mdx",
+          "sha256": "b19bd8b022660c22ab03b4d7d661e862823a4164c151157558099ad35e4b6271"
+        },
+        {
+          "path": "war3mapImported\\dgt_effect4.mdx",
+          "sha256": "b19bd8b022660c22ab03b4d7d661e862823a4164c151157558099ad35e4b6271"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_effect12.mdx",
+      "ids": [
+        "duong_gia_06",
+        "boss_n0B4_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_effect12.mdx",
+          "sha256": "60b08446c3472c79e42f2e02ad6f5a63d3cfbfa7b216a50ed0a62495b4d64233"
+        },
+        {
+          "path": "war3mapImported\\dgt_effect12.mdx",
+          "sha256": "60b08446c3472c79e42f2e02ad6f5a63d3cfbfa7b216a50ed0a62495b4d64233"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_effect16.mdx",
+      "ids": [
+        "duong_gia_09",
+        "boss_n06G_point",
+        "boss_n074_point",
+        "boss_n07W_point",
+        "boss_n07Z_point",
+        "boss_n085_point",
+        "boss_n0BB_point",
+        "boss_n0C4_point",
+        "boss_n0C8_point",
+        "boss_n0DD_point",
+        "boss_n0DN_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_effect16.mdx",
+          "sha256": "ae1c10934fddb647ca5743f02d51bf1170dfe767a8d09c7988fab98a4e5e12cb"
+        },
+        {
+          "path": "war3mapImported\\dgt_effect16.mdx",
+          "sha256": "ae1c10934fddb647ca5743f02d51bf1170dfe767a8d09c7988fab98a4e5e12cb"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_effect17.mdx",
+      "ids": [
+        "duong_gia_11",
+        "boss_n06G_instant",
+        "boss_n06L_instant",
+        "boss_n07Z_instant",
+        "boss_n0EY_instant",
+        "boss_n0F1_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_effect17.mdx",
+          "sha256": "f4735b7751aa16ba3597cef2437253f85fbc419ca7e70619a0ce5d64301e23f9"
+        },
+        {
+          "path": "war3mapImported\\dgt_effect17.mdx",
+          "sha256": "f4735b7751aa16ba3597cef2437253f85fbc419ca7e70619a0ce5d64301e23f9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_caster.mdx",
+      "ids": [
+        "duong_gia_12",
+        "duong_gia_13",
+        "boss_n0C5_attack",
+        "boss_n0C5_instant",
+        "boss_n0DG_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_caster.mdx",
+          "sha256": "ec92ad1da0d809d5638bb86ec4977da658f27fbbfc895c1b5a559b4f085bb3df"
+        },
+        {
+          "path": "war3mapImported\\dgt_caster.mdx",
+          "sha256": "ec92ad1da0d809d5638bb86ec4977da658f27fbbfc895c1b5a559b4f085bb3df"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_target1.mdx",
+      "ids": [
+        "duong_gia_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_target1.mdx",
+          "sha256": "74b7acc82448639d1fc018cabc9dbf9a60858806865d360884afd3c91c8562b4"
+        },
+        {
+          "path": "war3mapImported\\tlvt_target1.mdx",
+          "sha256": "74b7acc82448639d1fc018cabc9dbf9a60858806865d360884afd3c91c8562b4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmb_truytamtien2.mdx",
+      "ids": [
+        "duong_mon_04",
+        "boss_n08V_attack",
+        "boss_n0CB_attack",
+        "boss_n0DQ_attack",
+        "boss_n0E0_attack",
+        "boss_n0FD_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmb_truytamtien2.mdx",
+          "sha256": "89100916beb9cedfc6a2014db77596883e39edd48fe3c2eadfba58d83c1abcf8"
+        },
+        {
+          "path": "war3mapImported\\dmb_truytamtien2.mdx",
+          "sha256": "89100916beb9cedfc6a2014db77596883e39edd48fe3c2eadfba58d83c1abcf8"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "poisonarrowmissile.mdx",
+      "ids": [
+        "duong_mon_04",
+        "boss_n08V_attack",
+        "boss_n0CB_attack",
+        "boss_n0DQ_attack",
+        "boss_n0E0_attack",
+        "boss_n0FD_attack"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "dmb_baovu4.mdx",
+      "ids": [
+        "duong_mon_09"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmb_baovu4.mdx",
+          "sha256": "a931b631bab09f216460653c610a13e3d877453369f3dd39dba54a3e6e6ca7b9"
+        },
+        {
+          "path": "war3mapImported\\dmb_baovu4.mdx",
+          "sha256": "a931b631bab09f216460653c610a13e3d877453369f3dd39dba54a3e6e6ca7b9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmb_targeteffect3.mdx",
+      "ids": [
+        "duong_mon_09"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmb_targeteffect3.mdx",
+          "sha256": "c395ae2fec88ab9ac11eb6ef6d0eccb2777a9ad8ce59657be58b417957708079"
+        },
+        {
+          "path": "war3mapImported\\dmb_targeteffect3.mdx",
+          "sha256": "c395ae2fec88ab9ac11eb6ef6d0eccb2777a9ad8ce59657be58b417957708079"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmb_manthienhoavu322.mdx",
+      "ids": [
+        "duong_mon_12",
+        "boss_n05U_point",
+        "boss_n06V_point",
+        "boss_n087_point",
+        "boss_n0CB_point",
+        "boss_n0E6_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmb_manthienhoavu322.mdx",
+          "sha256": "ddf46f66ebf287295ccb213e312781fa5d04ee4a37621962947712ff438f5f4e"
+        },
+        {
+          "path": "war3mapImported\\dmb_manthienhoavu322.mdx",
+          "sha256": "ddf46f66ebf287295ccb213e312781fa5d04ee4a37621962947712ff438f5f4e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmb_manthieneffect1.mdx",
+      "ids": [
+        "duong_mon_12",
+        "boss_n05U_point",
+        "boss_n06V_point",
+        "boss_n087_point",
+        "boss_n0CB_point",
+        "boss_n0E6_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmb_manthieneffect1.mdx",
+          "sha256": "ce04cb4f7a185eb0f65639f56cc5b4442f94a5dd158863af5bba8f5d520fb114"
+        },
+        {
+          "path": "war3mapImported\\dmb_manthieneffect1.mdx",
+          "sha256": "ce04cb4f7a185eb0f65639f56cc5b4442f94a5dd158863af5bba8f5d520fb114"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmak_hoasen.mdx",
+      "ids": [
+        "duong_mon_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmak_hoasen.mdx",
+          "sha256": "fbb5feb292ef86ef65c5d74d01fdd1d6ad4fd1e11f9cda4830a7247b714a45ac"
+        },
+        {
+          "path": "war3mapImported\\dmak_hoasen.mdx",
+          "sha256": "fbb5feb292ef86ef65c5d74d01fdd1d6ad4fd1e11f9cda4830a7247b714a45ac"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmak_haptinh2.mdx",
+      "ids": [
+        "duong_mon_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmak_haptinh2.mdx",
+          "sha256": "2c451e44a0e469686d4b43d34df18b3d5a4d7f307cb8d186d25ff03d9c7adf52"
+        },
+        {
+          "path": "war3mapImported\\dmak_haptinh2.mdx",
+          "sha256": "2c451e44a0e469686d4b43d34df18b3d5a4d7f307cb8d186d25ff03d9c7adf52"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_trankykim.mdx",
+      "ids": [
+        "minh_giao_tb_02"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_trankykim.mdx",
+          "sha256": "2c4ab4c532bdfd238df5b1d79a60e52f5c5cd7a82bcbe3c6db4b57a0c6c0a48e"
+        },
+        {
+          "path": "war3mapImported\\mgb_trankykim.mdx",
+          "sha256": "2c4ab4c532bdfd238df5b1d79a60e52f5c5cd7a82bcbe3c6db4b57a0c6c0a48e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_cokim.mdx",
+      "ids": [
+        "minh_giao_tb_02"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_cokim.mdx",
+          "sha256": "5f447efae16fe48ab2f2945fea9078476b53d32a03cab627a2ee14d8ee82329a"
+        },
+        {
+          "path": "war3mapImported\\mgb_cokim.mdx",
+          "sha256": "5f447efae16fe48ab2f2945fea9078476b53d32a03cab627a2ee14d8ee82329a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_trankythuy.mdx",
+      "ids": [
+        "minh_giao_tb_04",
+        "boss_n0EZ_instant",
+        "boss_n0F1_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_trankythuy.mdx",
+          "sha256": "85861f735da621ce73548c39d1070a0f99f673edb21987a759f8c8f67a0d4269"
+        },
+        {
+          "path": "war3mapImported\\mgb_trankythuy.mdx",
+          "sha256": "85861f735da621ce73548c39d1070a0f99f673edb21987a759f8c8f67a0d4269"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_cothuy.mdx",
+      "ids": [
+        "minh_giao_tb_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_cothuy.mdx",
+          "sha256": "1eb825d8490be2c33e7d70487a75ea29870abfcb43d500a2e560c4eb26ee4f9d"
+        },
+        {
+          "path": "war3mapImported\\mgb_cothuy.mdx",
+          "sha256": "1eb825d8490be2c33e7d70487a75ea29870abfcb43d500a2e560c4eb26ee4f9d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_trankymoc.mdx",
+      "ids": [
+        "minh_giao_tb_05"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_trankymoc.mdx",
+          "sha256": "f63ded21d946f9436cf27c14a26d7624312874666ccca4473990a77268a09888"
+        },
+        {
+          "path": "war3mapImported\\mgb_trankymoc.mdx",
+          "sha256": "f63ded21d946f9436cf27c14a26d7624312874666ccca4473990a77268a09888"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_phongbinhlenh.mdx",
+      "ids": [
+        "minh_giao_tb_06"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_phongbinhlenh.mdx",
+          "sha256": "e35ef754ec1578fc45d06294dec1534b15add1e906ac6a74117956f689f154f8"
+        },
+        {
+          "path": "war3mapImported\\mgb_phongbinhlenh.mdx",
+          "sha256": "e35ef754ec1578fc45d06294dec1534b15add1e906ac6a74117956f689f154f8"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_trankyhoa.mdx",
+      "ids": [
+        "minh_giao_tb_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_trankyhoa.mdx",
+          "sha256": "1afe2a02f5b8497fc52924e2bfda0ddb681627bd95723889daa9a9e8af8cb7f2"
+        },
+        {
+          "path": "war3mapImported\\mgb_trankyhoa.mdx",
+          "sha256": "1afe2a02f5b8497fc52924e2bfda0ddb681627bd95723889daa9a9e8af8cb7f2"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_cohoa.mdx",
+      "ids": [
+        "minh_giao_tb_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_cohoa.mdx",
+          "sha256": "589be3cb60be74f1ec1ffc7a3869dec2fcd933fe781b01ed01dc39753aaf4030"
+        },
+        {
+          "path": "war3mapImported\\mgb_cohoa.mdx",
+          "sha256": "589be3cb60be74f1ec1ffc7a3869dec2fcd933fe781b01ed01dc39753aaf4030"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_trankytho.mdx",
+      "ids": [
+        "minh_giao_tb_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_trankytho.mdx",
+          "sha256": "7937ae4fb7be307e32341c8d04638e46f6375295fd283e793c64aee945936d43"
+        },
+        {
+          "path": "war3mapImported\\mgb_trankytho.mdx",
+          "sha256": "7937ae4fb7be307e32341c8d04638e46f6375295fd283e793c64aee945936d43"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_ngulinhcast.mdx",
+      "ids": [
+        "minh_giao_tb_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_ngulinhcast.mdx",
+          "sha256": "10273da06d0999764af596e4ef185cb10c0b93f3988d15eb7246e8451382d5ca"
+        },
+        {
+          "path": "war3mapImported\\mgb_ngulinhcast.mdx",
+          "sha256": "10273da06d0999764af596e4ef185cb10c0b93f3988d15eb7246e8451382d5ca"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_ngulinhmissile7.mdx",
+      "ids": [
+        "minh_giao_tb_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_ngulinhmissile7.mdx",
+          "sha256": "94a77d4de327061afceafd7a82e155fd2a5f26cd56ac796721516ae7fd52b2fb"
+        },
+        {
+          "path": "war3mapImported\\mgb_ngulinhmissile7.mdx",
+          "sha256": "94a77d4de327061afceafd7a82e155fd2a5f26cd56ac796721516ae7fd52b2fb"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgb_ngulinhfirst.mdx",
+      "ids": [
+        "minh_giao_tb_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_ngulinhfirst.mdx",
+          "sha256": "17389e890bc77d287b0c212daf598d90f12b8a38f6e47ccf92445f8bc39d44e0"
+        },
+        {
+          "path": "war3mapImported\\mgb_ngulinhfirst.mdx",
+          "sha256": "17389e890bc77d287b0c212daf598d90f12b8a38f6e47ccf92445f8bc39d44e0"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "aiiltarget.mdx",
+      "ids": [
+        "minh_giao_tb_12"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "mgb_nguhanhaura2.mdx",
+      "ids": [
+        "minh_giao_tb_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgb_nguhanhaura2.mdx",
+          "sha256": "1f16efc5048bbe46c5fc5feaa572db13de972ab3c0a527aaa0903d1491a4e4f2"
+        },
+        {
+          "path": "war3mapImported\\mgb_nguhanhaura2.mdx",
+          "sha256": "1f16efc5048bbe46c5fc5feaa572db13de972ab3c0a527aaa0903d1491a4e4f2"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_lietdiemtram.mdx",
+      "ids": [
+        "minh_giao_03",
+        "boss_n0EX_attack",
+        "boss_n0F2_attack",
+        "boss_n0FE_attack",
+        "boss_n0FH_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_lietdiemtram.mdx",
+          "sha256": "dc9c8c727c057645decaf5e29547c4cd4980beccf325322b8c7912f1a583b969"
+        },
+        {
+          "path": "war3mapImported\\mgd_lietdiemtram.mdx",
+          "sha256": "dc9c8c727c057645decaf5e29547c4cd4980beccf325322b8c7912f1a583b969"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "largebuildingfire1.mdx",
+      "ids": [
+        "minh_giao_05",
+        "minh_giao_09"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "mgd_chichphongtuyen2.mdx",
+      "ids": [
+        "minh_giao_07",
+        "boss_n0F2_instant",
+        "boss_n0FH_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_chichphongtuyen2.mdx",
+          "sha256": "4e39025a934a3ecca17581a9533df90b34ee536c194738e09870089352dc7821"
+        },
+        {
+          "path": "war3mapImported\\mgd_chichphongtuyen2.mdx",
+          "sha256": "4e39025a934a3ecca17581a9533df90b34ee536c194738e09870089352dc7821"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_target1.mdx",
+      "ids": [
+        "minh_giao_07",
+        "boss_n0F2_instant",
+        "boss_n0FH_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_target1.mdx",
+          "sha256": "61cc5c7999694f4efcce876bdca6b6beac61d9b3d695bc4fb5b1139d1a6a73f4"
+        },
+        {
+          "path": "war3mapImported\\mgd_target1.mdx",
+          "sha256": "61cc5c7999694f4efcce876bdca6b6beac61d9b3d695bc4fb5b1139d1a6a73f4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_bahoangdoan.mdx",
+      "ids": [
+        "minh_giao_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_bahoangdoan.mdx",
+          "sha256": "98fd6f5c8cd1c92345994162966f1ea0117f6e26cde2785913f8ab9eef60d20c"
+        },
+        {
+          "path": "war3mapImported\\mgd_bahoangdoan.mdx",
+          "sha256": "98fd6f5c8cd1c92345994162966f1ea0117f6e26cde2785913f8ab9eef60d20c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_target2.mdx",
+      "ids": [
+        "minh_giao_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_target2.mdx",
+          "sha256": "4b82d7e992aebc766b76ddeed5c85731ca8817d733f1573f6769574143f599c4"
+        },
+        {
+          "path": "war3mapImported\\mgd_target2.mdx",
+          "sha256": "4b82d7e992aebc766b76ddeed5c85731ca8817d733f1573f6769574143f599c4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_bahoangfire.mdx",
+      "ids": [
+        "minh_giao_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_bahoangfire.mdx",
+          "sha256": "727e511f211e9ac9d92262acf51c6525aec1a61c2a0ac49a3f6cf1d6f12fa8ba"
+        },
+        {
+          "path": "war3mapImported\\mgd_bahoangfire.mdx",
+          "sha256": "727e511f211e9ac9d92262acf51c6525aec1a61c2a0ac49a3f6cf1d6f12fa8ba"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_effect2.mdx",
+      "ids": [
+        "minh_giao_09"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_effect2.mdx",
+          "sha256": "a14da40faf69b86dce4496fd7976f225744bef6ffa8633a6a02deeee075e90fc"
+        },
+        {
+          "path": "war3mapImported\\mgd_effect2.mdx",
+          "sha256": "a14da40faf69b86dce4496fd7976f225744bef6ffa8633a6a02deeee075e90fc"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_baosatkinh.mdx",
+      "ids": [
+        "minh_giao_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_baosatkinh.mdx",
+          "sha256": "739e95e896f64fbe64f7819a62d2c356157015f105bf92c0ec412bd2daa27d4b"
+        },
+        {
+          "path": "war3mapImported\\mgd_baosatkinh.mdx",
+          "sha256": "739e95e896f64fbe64f7819a62d2c356157015f105bf92c0ec412bd2daa27d4b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_duongviembao.mdx",
+      "ids": [
+        "minh_giao_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_duongviembao.mdx",
+          "sha256": "cc65ed58bd8d065dc75f63aa7c862d33852cd099a3095a1eeede4824b61aebb4"
+        },
+        {
+          "path": "war3mapImported\\mgd_duongviembao.mdx",
+          "sha256": "cc65ed58bd8d065dc75f63aa7c862d33852cd099a3095a1eeede4824b61aebb4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "mgd_duongviemeffect.mdx",
+      "ids": [
+        "minh_giao_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\mgd_duongviemeffect.mdx",
+          "sha256": "4d0d2d43dc17ed07be20e71f8ffda8ac0d3da428df94159a32f88e070c535e08"
+        },
+        {
+          "path": "war3mapImported\\mgd_duongviemeffect.mdx",
+          "sha256": "4d0d2d43dc17ed07be20e71f8ffda8ac0d3da428df94159a32f88e070c535e08"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndth_thoithitakhi.mdx",
+      "ids": [
+        "ngu_doc_cs_03",
+        "ngu_doc_cs_04",
+        "ngu_doc_cs_05",
+        "ngu_doc_cs_07",
+        "ngu_doc_cs_08",
+        "ngu_doc_cs_10",
+        "ngu_doc_09",
+        "ngu_doc_11",
+        "ngu_doc_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndth_thoithitakhi.mdx",
+          "sha256": "970c85e656463f8104e643ae8ac1af0173e98fa15d8f5aae9dc2981f0f9eec7b"
+        },
+        {
+          "path": "war3mapImported\\ndth_thoithitakhi.mdx",
+          "sha256": "970c85e656463f8104e643ae8ac1af0173e98fa15d8f5aae9dc2981f0f9eec7b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndcs_sau7.mdx",
+      "ids": [
+        "ngu_doc_cs_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndcs_sau7.mdx",
+          "sha256": "ebfc224291f2a74258194c0d6dc8819c2e0a2130d0c5f2aa6c6916d601de085f"
+        },
+        {
+          "path": "war3mapImported\\ndcs_sau7.mdx",
+          "sha256": "ebfc224291f2a74258194c0d6dc8819c2e0a2130d0c5f2aa6c6916d601de085f"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndcs_cuongphongtrao5.mdx",
+      "ids": [
+        "ngu_doc_cs_06",
+        "boss_n03S_attack",
+        "boss_n071_attack",
+        "boss_n0C6_attack",
+        "boss_n0CD_attack",
+        "boss_n0DS_attack",
+        "boss_n0E4_attack",
+        "boss_n0EW_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndcs_cuongphongtrao5.mdx",
+          "sha256": "7e0c8c5ea421a0bc546186d9e42b49c2788e6157f65f8db37d3f20b8290006fb"
+        },
+        {
+          "path": "war3mapImported\\ndcs_cuongphongtrao5.mdx",
+          "sha256": "7e0c8c5ea421a0bc546186d9e42b49c2788e6157f65f8db37d3f20b8290006fb"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndcs_vanco2.mdx",
+      "ids": [
+        "ngu_doc_cs_09",
+        "ngu_doc_cs_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndcs_vanco2.mdx",
+          "sha256": "635e97a2c21713daea210f16a17fb5a7fab1aead067c0c1f82002982317472f5"
+        },
+        {
+          "path": "war3mapImported\\ndcs_vanco2.mdx",
+          "sha256": "635e97a2c21713daea210f16a17fb5a7fab1aead067c0c1f82002982317472f5"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndcs_voanhco3.mdx",
+      "ids": [
+        "ngu_doc_cs_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndcs_voanhco3.mdx",
+          "sha256": "4470409ff4861e2778e3db22bdec62a14ff5d070049e973c5a0084f7de5c4d7a"
+        },
+        {
+          "path": "war3mapImported\\ndcs_voanhco3.mdx",
+          "sha256": "4470409ff4861e2778e3db22bdec62a14ff5d070049e973c5a0084f7de5c4d7a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndcs_voanhco2.mdx",
+      "ids": [
+        "ngu_doc_cs_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndcs_voanhco2.mdx",
+          "sha256": "f8c1f48b9108cde397c080ddb9f6b0acacfd57db19dda8f6dd8cfca923a9fbdf"
+        },
+        {
+          "path": "war3mapImported\\ndcs_voanhco2.mdx",
+          "sha256": "f8c1f48b9108cde397c080ddb9f6b0acacfd57db19dda8f6dd8cfca923a9fbdf"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndth_cast.mdx",
+      "ids": [
+        "ngu_doc_02",
+        "ngu_doc_04",
+        "ngu_doc_08",
+        "ngu_doc_14"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndth_cast.mdx",
+          "sha256": "c10f5bbfe4ad4f799089d6720c9e5d1f0e570e00003bb08e33eca04af7e29f35"
+        },
+        {
+          "path": "war3mapImported\\ndth_cast.mdx",
+          "sha256": "c10f5bbfe4ad4f799089d6720c9e5d1f0e570e00003bb08e33eca04af7e29f35"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndth_vothieneffect.mdx",
+      "ids": [
+        "ngu_doc_05",
+        "ngu_doc_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndth_vothieneffect.mdx",
+          "sha256": "2fb31ee8e7f1be8d022c7ab0a53c1540c8e4fae6866c28a7b5374328f4c06b98"
+        },
+        {
+          "path": "war3mapImported\\ndth_vothieneffect.mdx",
+          "sha256": "2fb31ee8e7f1be8d022c7ab0a53c1540c8e4fae6866c28a7b5374328f4c06b98"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndth_vandocdao2.mdx",
+      "ids": [
+        "ngu_doc_07",
+        "boss_n03S_line",
+        "boss_n071_line",
+        "boss_n0C6_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndth_vandocdao2.mdx",
+          "sha256": "ddb820df1f563f6d1535dfee674eac172f1e61da6b4b3e0fc0388f33060df80e"
+        },
+        {
+          "path": "war3mapImported\\ndth_vandocdao2.mdx",
+          "sha256": "ddb820df1f563f6d1535dfee674eac172f1e61da6b4b3e0fc0388f33060df80e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmb_targeteffect4.mdx",
+      "ids": [
+        "ngu_doc_07",
+        "boss_n03S_line",
+        "boss_n071_line",
+        "boss_n0C6_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmb_targeteffect4.mdx",
+          "sha256": "fa82b5b2bed7fe7400ec3eb833961020de61d8ca32e6cb245b7be77a310aeeb8"
+        },
+        {
+          "path": "war3mapImported\\dmb_targeteffect4.mdx",
+          "sha256": "fa82b5b2bed7fe7400ec3eb833961020de61d8ca32e6cb245b7be77a310aeeb8"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_luckhihoangoc.mdx",
+      "ids": [
+        "ngu_doc_10",
+        "boss_n054_point",
+        "boss_n0B5_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_luckhihoangoc.mdx",
+          "sha256": "2aca3d71936c1edd0196994aa4ba2c95d29317cd1e40761f885a4eb5af6559fd"
+        },
+        {
+          "path": "war3mapImported\\vdb_luckhihoangoc.mdx",
+          "sha256": "2aca3d71936c1edd0196994aa4ba2c95d29317cd1e40761f885a4eb5af6559fd"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_tuyycaster.mdx",
+      "ids": [
+        "nga_my_tg_02"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_tuyycaster.mdx",
+          "sha256": "8572e6310163ec488d9ef5414a94c91fd44bd41c47b0ee4035893f3195bfe9e8"
+        },
+        {
+          "path": "war3mapImported\\nmd_tuyycaster.mdx",
+          "sha256": "8572e6310163ec488d9ef5414a94c91fd44bd41c47b0ee4035893f3195bfe9e8"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_tuyykhuc.mdx",
+      "ids": [
+        "nga_my_tg_02",
+        "boss_n05S_line",
+        "boss_n0BE_line",
+        "boss_n0BE_instant",
+        "boss_n0CO_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_tuyykhuc.mdx",
+          "sha256": "21765d3e8880c4dfd8fe2c9f80e40ab5cdb9ea017b80528fae94a1cab5641f02"
+        },
+        {
+          "path": "war3mapImported\\nmd_tuyykhuc.mdx",
+          "sha256": "21765d3e8880c4dfd8fe2c9f80e40ab5cdb9ea017b80528fae94a1cab5641f02"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_vongnguyet2.mdx",
+      "ids": [
+        "nga_my_tg_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_vongnguyet2.mdx",
+          "sha256": "e6d2120df38777a0e526280d6763f33be0787d94a596ba3ec3347aa3e37e2637"
+        },
+        {
+          "path": "war3mapImported\\nmd_vongnguyet2.mdx",
+          "sha256": "e6d2120df38777a0e526280d6763f33be0787d94a596ba3ec3347aa3e37e2637"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_nguyetthuckhuc.mdx",
+      "ids": [
+        "nga_my_tg_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_nguyetthuckhuc.mdx",
+          "sha256": "b72d02c37fbe274d209a0c8d4822ebf1caf3864247755766ab0c6ae19d8c4e4c"
+        },
+        {
+          "path": "war3mapImported\\nmd_nguyetthuckhuc.mdx",
+          "sha256": "b72d02c37fbe274d209a0c8d4822ebf1caf3864247755766ab0c6ae19d8c4e4c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_effectdan3.mdx",
+      "ids": [
+        "nga_my_tg_06"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_effectdan3.mdx",
+          "sha256": "d2b556d46c9d009bb056a7df0e1bd294a720362118e4387dcb227602d0ca0d27"
+        },
+        {
+          "path": "war3mapImported\\nmd_effectdan3.mdx",
+          "sha256": "d2b556d46c9d009bb056a7df0e1bd294a720362118e4387dcb227602d0ca0d27"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_soundeffect.mdx",
+      "ids": [
+        "nga_my_tg_06"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_soundeffect.mdx",
+          "sha256": "68ca4e823da2fd83d43a7d8c3d7fd422d147ddb6474d1b09ad8888ef2d194b81"
+        },
+        {
+          "path": "war3mapImported\\nmd_soundeffect.mdx",
+          "sha256": "68ca4e823da2fd83d43a7d8c3d7fd422d147ddb6474d1b09ad8888ef2d194b81"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_duongquantamdiep6.mdx",
+      "ids": [
+        "nga_my_tg_09",
+        "boss_n087_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_duongquantamdiep6.mdx",
+          "sha256": "f71fc27ac64ad9be032aa7512a89e6595f3c4e8966dc75458069644e2fe2118c"
+        },
+        {
+          "path": "war3mapImported\\nmd_duongquantamdiep6.mdx",
+          "sha256": "f71fc27ac64ad9be032aa7512a89e6595f3c4e8966dc75458069644e2fe2118c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_dancam1.mdx",
+      "ids": [
+        "nga_my_tg_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_dancam1.mdx",
+          "sha256": "bdf2cd6ca2f4938ba546d5abefa5d08a64f27184d64f68307e86b3924ee6f32a"
+        },
+        {
+          "path": "war3mapImported\\nmd_dancam1.mdx",
+          "sha256": "bdf2cd6ca2f4938ba546d5abefa5d08a64f27184d64f68307e86b3924ee6f32a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_targeteffect1.mdx",
+      "ids": [
+        "nga_my_tg_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_targeteffect1.mdx",
+          "sha256": "f92e0e8b687a8739f51c0ec91dd86b090bf9a1e7f9ee59910870dd77875efa16"
+        },
+        {
+          "path": "war3mapImported\\nmd_targeteffect1.mdx",
+          "sha256": "f92e0e8b687a8739f51c0ec91dd86b090bf9a1e7f9ee59910870dd77875efa16"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_odade.mdx",
+      "ids": [
+        "nga_my_tg_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_odade.mdx",
+          "sha256": "667e7d85f0225b7a78639afb27a5bd3e01ee637d1125d30f2b7f95094d4f7882"
+        },
+        {
+          "path": "war3mapImported\\nmd_odade.mdx",
+          "sha256": "667e7d85f0225b7a78639afb27a5bd3e01ee637d1125d30f2b7f95094d4f7882"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_metamphieuhuong_new2.mdx",
+      "ids": [
+        "nga_my_tg_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_metamphieuhuong_new2.mdx",
+          "sha256": "3b92c44d2ba9e022e18b810b8bb7ab9ea2525755e1edae0cf9a08912ca5bb03a"
+        },
+        {
+          "path": "war3mapImported\\nmd_metamphieuhuong_new2.mdx",
+          "sha256": "3b92c44d2ba9e022e18b810b8bb7ab9ea2525755e1edae0cf9a08912ca5bb03a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buff1.mdx",
+      "ids": [
+        "nga_my_tg_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buff1.mdx",
+          "sha256": "f85b5e09c3af38c4e09223d0a238753625773420654c6b7990488fc19cbcaded"
+        },
+        {
+          "path": "war3mapImported\\nmk_buff1.mdx",
+          "sha256": "f85b5e09c3af38c4e09223d0a238753625773420654c6b7990488fc19cbcaded"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_thienamcaster.mdx",
+      "ids": [
+        "nga_my_tg_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_thienamcaster.mdx",
+          "sha256": "7fadf7fa8f4ea8d621ef5e58b4b9daa675ce9cbd30306b1cf8d1576253bce900"
+        },
+        {
+          "path": "war3mapImported\\nmd_thienamcaster.mdx",
+          "sha256": "7fadf7fa8f4ea8d621ef5e58b4b9daa675ce9cbd30306b1cf8d1576253bce900"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_thienam2.mdx",
+      "ids": [
+        "nga_my_tg_13",
+        "boss_n0BG_instant",
+        "boss_n0FD_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_thienam2.mdx",
+          "sha256": "ccb48b094e785205a9eed34f9e9a8c08d586bf3c19ae6df59266ef226d2d1bda"
+        },
+        {
+          "path": "war3mapImported\\nmd_thienam2.mdx",
+          "sha256": "ccb48b094e785205a9eed34f9e9a8c08d586bf3c19ae6df59266ef226d2d1bda"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_missile.mdx",
+      "ids": [
+        "nga_my_02",
+        "boss_n05S_attack",
+        "boss_n0C9_attack",
+        "boss_n0EZ_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_missile.mdx",
+          "sha256": "c9051995ae74604ecdb1eb956f12124f022e17a4b3e35d93a8c3456f2cdd01e9"
+        },
+        {
+          "path": "war3mapImported\\nmk_missile.mdx",
+          "sha256": "c9051995ae74604ecdb1eb956f12124f022e17a4b3e35d93a8c3456f2cdd01e9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_targetdmg.mdx",
+      "ids": [
+        "nga_my_02",
+        "boss_n05S_attack",
+        "boss_n0C9_attack",
+        "boss_n0EZ_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_targetdmg.mdx",
+          "sha256": "52854d7e98c04466311570dbe07f91d291c95b18a9f6fd91f719d13bcb533e2c"
+        },
+        {
+          "path": "war3mapImported\\nmk_targetdmg.mdx",
+          "sha256": "52854d7e98c04466311570dbe07f91d291c95b18a9f6fd91f719d13bcb533e2c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buffcast11.mdx",
+      "ids": [
+        "nga_my_03"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buffcast11.mdx",
+          "sha256": "4fdedd665f8f75fdaf9c3a6b9397d04d6d96d46158dd6159a3f97d033386d39c"
+        },
+        {
+          "path": "war3mapImported\\nmk_buffcast11.mdx",
+          "sha256": "4fdedd665f8f75fdaf9c3a6b9397d04d6d96d46158dd6159a3f97d033386d39c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "manadraintarget.mdx",
+      "ids": [
+        "nga_my_03"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "nmk_buffcast4.mdx",
+      "ids": [
+        "nga_my_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buffcast4.mdx",
+          "sha256": "fb4fd97b507327e04a006015a907c834fcd18f0627f382553972ac1baf200ce0"
+        },
+        {
+          "path": "war3mapImported\\nmk_buffcast4.mdx",
+          "sha256": "fb4fd97b507327e04a006015a907c834fcd18f0627f382553972ac1baf200ce0"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buff7.mdx",
+      "ids": [
+        "nga_my_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buff7.mdx",
+          "sha256": "b826cced3d1233f1b42d2dbb1381bc328056be7d63a8384c13df2efcced4f79d"
+        },
+        {
+          "path": "war3mapImported\\nmk_buff7.mdx",
+          "sha256": "b826cced3d1233f1b42d2dbb1381bc328056be7d63a8384c13df2efcced4f79d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buffcast2.mdx",
+      "ids": [
+        "nga_my_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buffcast2.mdx",
+          "sha256": "34638abfd093574ae6b1bc65f38d663c656a59a10097e39f800c45692b6f6652"
+        },
+        {
+          "path": "war3mapImported\\nmk_buffcast2.mdx",
+          "sha256": "34638abfd093574ae6b1bc65f38d663c656a59a10097e39f800c45692b6f6652"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buffcast8.mdx",
+      "ids": [
+        "nga_my_08",
+        "nga_my_09"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buffcast8.mdx",
+          "sha256": "10d42ad91b9a94d742ecc19aa47b777f1564a944e15d43559e573d2a887bf2a2"
+        },
+        {
+          "path": "war3mapImported\\nmk_buffcast8.mdx",
+          "sha256": "10d42ad91b9a94d742ecc19aa47b777f1564a944e15d43559e573d2a887bf2a2"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_cast1.mdx",
+      "ids": [
+        "nga_my_09",
+        "boss_n0EU_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_cast1.mdx",
+          "sha256": "1ede1332d5535ba4f5cef2772486d8f2c49a683f4408d1dfe45ff9f614b149ef"
+        },
+        {
+          "path": "war3mapImported\\nmk_cast1.mdx",
+          "sha256": "1ede1332d5535ba4f5cef2772486d8f2c49a683f4408d1dfe45ff9f614b149ef"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buffcast5.mdx",
+      "ids": [
+        "nga_my_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buffcast5.mdx",
+          "sha256": "a9aef5088f027aa48d7f13eb6cc09d7f9449d4bb319fe4d4ee38033e1142e584"
+        },
+        {
+          "path": "war3mapImported\\nmk_buffcast5.mdx",
+          "sha256": "a9aef5088f027aa48d7f13eb6cc09d7f9449d4bb319fe4d4ee38033e1142e584"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buff2.mdx",
+      "ids": [
+        "nga_my_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buff2.mdx",
+          "sha256": "7588a1895c30155c21e0b559a7953d77570c45f5c88e69dab53aadc2ef0bf2ed"
+        },
+        {
+          "path": "war3mapImported\\nmk_buff2.mdx",
+          "sha256": "7588a1895c30155c21e0b559a7953d77570c45f5c88e69dab53aadc2ef0bf2ed"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buffcast10.mdx",
+      "ids": [
+        "nga_my_11",
+        "nga_my_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buffcast10.mdx",
+          "sha256": "f0ad14f2ea4768006ef2f4b1a3833adce147cb5deb5debc3edc4e9c10ccd6bb6"
+        },
+        {
+          "path": "war3mapImported\\nmk_buffcast10.mdx",
+          "sha256": "f0ad14f2ea4768006ef2f4b1a3833adce147cb5deb5debc3edc4e9c10ccd6bb6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_buffcast9.mdx",
+      "ids": [
+        "nga_my_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_buffcast9.mdx",
+          "sha256": "d9fc0285713584c4a7a1751eb119e672126e4d32e043912ca44537c59531fb86"
+        },
+        {
+          "path": "war3mapImported\\nmk_buffcast9.mdx",
+          "sha256": "d9fc0285713584c4a7a1751eb119e672126e4d32e043912ca44537c59531fb86"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_vantuongthancong3.mdx",
+      "ids": [
+        "nga_my_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_vantuongthancong3.mdx",
+          "sha256": "cb1f26e33202358fd3dd68193b3373e74cdbfa028bcea9c7c5c70430f825d4db"
+        },
+        {
+          "path": "war3mapImported\\nmk_vantuongthancong3.mdx",
+          "sha256": "cb1f26e33202358fd3dd68193b3373e74cdbfa028bcea9c7c5c70430f825d4db"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_vantuonghoasen2.mdx",
+      "ids": [
+        "nga_my_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_vantuonghoasen2.mdx",
+          "sha256": "0b9c2cb213c1873ed481a2719cae6b08d6788367b0a633f5b0ce6d464657f322"
+        },
+        {
+          "path": "war3mapImported\\nmk_vantuonghoasen2.mdx",
+          "sha256": "0b9c2cb213c1873ed481a2719cae6b08d6788367b0a633f5b0ce6d464657f322"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_target2.mdx",
+      "ids": [
+        "thieu_lam_03",
+        "thieu_lam_08",
+        "thieu_lam_10",
+        "thieu_lam_11",
+        "boss_n080_attack",
+        "boss_n0BE_attack",
+        "boss_n0BF_attack",
+        "boss_n0BR_attack",
+        "boss_n0BW_attack",
+        "boss_n0DE_attack",
+        "boss_n0DI_attack",
+        "boss_n0E1_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_target2.mdx",
+          "sha256": "fe60c5fe79de6f1b13f91aa64bc8589a528ce0bfe0129fe6ac99507d7bcef883"
+        },
+        {
+          "path": "war3mapImported\\tltg_target2.mdx",
+          "sha256": "fe60c5fe79de6f1b13f91aa64bc8589a528ce0bfe0129fe6ac99507d7bcef883"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_buddhaspirit.mdx",
+      "ids": [
+        "thieu_lam_06",
+        "thieu_lam_07",
+        "thieu_lam_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_buddhaspirit.mdx",
+          "sha256": "6cdc9079ac109269c4ece7180b1b05a78e49f16a8f475cf98db60f1e4d3c42b0"
+        },
+        {
+          "path": "war3mapImported\\tltg_buddhaspirit.mdx",
+          "sha256": "6cdc9079ac109269c4ece7180b1b05a78e49f16a8f475cf98db60f1e4d3c42b0"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_buffcast1.mdx",
+      "ids": [
+        "thieu_lam_06"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_buffcast1.mdx",
+          "sha256": "ed01ac36cde7b3aa3606e9a1ddf1bb6006800e219b1df834dda097a19f657c57"
+        },
+        {
+          "path": "war3mapImported\\tltg_buffcast1.mdx",
+          "sha256": "ed01ac36cde7b3aa3606e9a1ddf1bb6006800e219b1df834dda097a19f657c57"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_nhienmocdp3.mdx",
+      "ids": [
+        "thieu_lam_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_nhienmocdp3.mdx",
+          "sha256": "b0ca6ba877be8df060a6d392e123462b05d70bd4c9c8ab281e8d7e2171ce0d9a"
+        },
+        {
+          "path": "war3mapImported\\tltg_nhienmocdp3.mdx",
+          "sha256": "b0ca6ba877be8df060a6d392e123462b05d70bd4c9c8ab281e8d7e2171ce0d9a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_buddhistroar.mdx",
+      "ids": [
+        "thieu_lam_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_buddhistroar.mdx",
+          "sha256": "c00e623ab1d5be8de0b5446ea56b91e8aa9be8c776c28051d8609c3a16185f86"
+        },
+        {
+          "path": "war3mapImported\\tltg_buddhistroar.mdx",
+          "sha256": "c00e623ab1d5be8de0b5446ea56b91e8aa9be8c776c28051d8609c3a16185f86"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_datmavk1.mdx",
+      "ids": [
+        "thieu_lam_08",
+        "boss_n0BF_attack",
+        "boss_n0BW_attack",
+        "boss_n0DE_attack",
+        "boss_n0E1_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_datmavk1.mdx",
+          "sha256": "ea1739783dbcba899adbfb43c3295c06c4b990a1263509f1741f311f84219401"
+        },
+        {
+          "path": "war3mapImported\\tltg_datmavk1.mdx",
+          "sha256": "ea1739783dbcba899adbfb43c3295c06c4b990a1263509f1741f311f84219401"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_phongmaconeffect.mdx",
+      "ids": [
+        "thieu_lam_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_phongmaconeffect.mdx",
+          "sha256": "e30eb5eb5c6573bfc4e0fd60c7e2095f92538d2813b789019dc130e1a764b7c2"
+        },
+        {
+          "path": "war3mapImported\\tltg_phongmaconeffect.mdx",
+          "sha256": "e30eb5eb5c6573bfc4e0fd60c7e2095f92538d2813b789019dc130e1a764b7c2"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_datmavk2.mdx",
+      "ids": [
+        "thieu_lam_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_datmavk2.mdx",
+          "sha256": "b0ff1d7343661bfccf83b9c5ee2bd302ceeac25c04b407b526fbe6b5b06cdadc"
+        },
+        {
+          "path": "war3mapImported\\tltg_datmavk2.mdx",
+          "sha256": "b0ff1d7343661bfccf83b9c5ee2bd302ceeac25c04b407b526fbe6b5b06cdadc"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_tranphai.mdx",
+      "ids": [
+        "thieu_lam_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_tranphai.mdx",
+          "sha256": "47dbbca024161eae9d6fa1c90196546799b4a2cc15dcde248c22130df7c16275"
+        },
+        {
+          "path": "war3mapImported\\tltg_tranphai.mdx",
+          "sha256": "47dbbca024161eae9d6fa1c90196546799b4a2cc15dcde248c22130df7c16275"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltg_tranphai4.mdx",
+      "ids": [
+        "thieu_lam_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltg_tranphai4.mdx",
+          "sha256": "cf855e70261fd776cec69db5e6c7b3a40d5c4a4cfe518c0f47c62c2de484e010"
+        },
+        {
+          "path": "war3mapImported\\tltg_tranphai4.mdx",
+          "sha256": "cf855e70261fd776cec69db5e6c7b3a40d5c4a4cfe518c0f47c62c2de484e010"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_phuhokhicong.mdx",
+      "ids": [
+        "thieu_lam_tt_02",
+        "boss_n04T_attack",
+        "boss_n0BX_attack",
+        "boss_n0C7_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_phuhokhicong.mdx",
+          "sha256": "6ca6af817ab4f8b091d9b704141ccad80a34020b411b39e4581f76be2b2324e6"
+        },
+        {
+          "path": "war3mapImported\\tltt_phuhokhicong.mdx",
+          "sha256": "6ca6af817ab4f8b091d9b704141ccad80a34020b411b39e4581f76be2b2324e6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_nguchuyenchi.mdx",
+      "ids": [
+        "thieu_lam_tt_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_nguchuyenchi.mdx",
+          "sha256": "f77f40cbb2989a01c0d8f050ebc1fb8b2c064c51a45f2681a7e1f60ed2ee975f"
+        },
+        {
+          "path": "war3mapImported\\tltt_nguchuyenchi.mdx",
+          "sha256": "f77f40cbb2989a01c0d8f050ebc1fb8b2c064c51a45f2681a7e1f60ed2ee975f"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_phuchokccaster.mdx",
+      "ids": [
+        "thieu_lam_tt_05"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_phuchokccaster.mdx",
+          "sha256": "8d4975c7ec113f9d243e5429358e9ca9e3f51da3c0362ed5904b367f5a051b65"
+        },
+        {
+          "path": "war3mapImported\\tltt_phuchokccaster.mdx",
+          "sha256": "8d4975c7ec113f9d243e5429358e9ca9e3f51da3c0362ed5904b367f5a051b65"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_loianpha.mdx",
+      "ids": [
+        "thieu_lam_tt_05"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_loianpha.mdx",
+          "sha256": "c617ba731fd58f5032ef87beced81c6b4a4ddd95288728d37bbe46078fe40190"
+        },
+        {
+          "path": "war3mapImported\\tltt_loianpha.mdx",
+          "sha256": "c617ba731fd58f5032ef87beced81c6b4a4ddd95288728d37bbe46078fe40190"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_phamachu.mdx",
+      "ids": [
+        "thieu_lam_tt_06"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_phamachu.mdx",
+          "sha256": "76e0df15210b495e15e93e2e2c5b01ebd123bda945f834f1f03d96a86cee0d9c"
+        },
+        {
+          "path": "war3mapImported\\tltt_phamachu.mdx",
+          "sha256": "76e0df15210b495e15e93e2e2c5b01ebd123bda945f834f1f03d96a86cee0d9c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_casanew.mdx",
+      "ids": [
+        "thieu_lam_tt_08",
+        "boss_n02K_line",
+        "boss_n0C7_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_casanew.mdx",
+          "sha256": "3129855417b72c63c60379181d1c52aba556a627e5a3ed71e61cec06e9d773b3"
+        },
+        {
+          "path": "war3mapImported\\tltt_casanew.mdx",
+          "sha256": "3129855417b72c63c60379181d1c52aba556a627e5a3ed71e61cec06e9d773b3"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_targeteffect1.mdx",
+      "ids": [
+        "thieu_lam_tt_08",
+        "thieu_lam_tt_12",
+        "boss_n02K_instant",
+        "boss_n032_instant",
+        "boss_n033_point",
+        "boss_n06H_point",
+        "boss_n0C7_point",
+        "boss_n0DN_instant",
+        "boss_n0E1_instant",
+        "boss_n0ES_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_targeteffect1.mdx",
+          "sha256": "02a43e11da023866aebe21592f1d5b62e79835e8ca84e1bdac9b8c5f5a9eab92"
+        },
+        {
+          "path": "war3mapImported\\tltt_targeteffect1.mdx",
+          "sha256": "02a43e11da023866aebe21592f1d5b62e79835e8ca84e1bdac9b8c5f5a9eab92"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_stheffect.mdx",
+      "ids": [
+        "thieu_lam_tt_10",
+        "boss_n02K_instant",
+        "boss_n032_instant",
+        "boss_n0DN_instant",
+        "boss_n0E1_instant",
+        "boss_n0ES_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_stheffect.mdx",
+          "sha256": "7db0f639a1e14857ae89a4f9e9315cffcdc341f3c77435cd7c6e954d514fe7a0"
+        },
+        {
+          "path": "war3mapImported\\tltt_stheffect.mdx",
+          "sha256": "7db0f639a1e14857ae89a4f9e9315cffcdc341f3c77435cd7c6e954d514fe7a0"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_batdongminhvuong.mdx",
+      "ids": [
+        "thieu_lam_tt_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_batdongminhvuong.mdx",
+          "sha256": "852e1c5581dc0c819695ba6d607da4f35ce88f240fa6752bc1ba3cf34cdfcd56"
+        },
+        {
+          "path": "war3mapImported\\tltt_batdongminhvuong.mdx",
+          "sha256": "852e1c5581dc0c819695ba6d607da4f35ce88f240fa6752bc1ba3cf34cdfcd56"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_daloipha.mdx",
+      "ids": [
+        "thieu_lam_tt_12",
+        "boss_n033_point",
+        "boss_n06H_point",
+        "boss_n0C7_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_daloipha.mdx",
+          "sha256": "6ce4fd9da411fe5172f97583460cb9e8a741e10b14889302bc60747e6e081e73"
+        },
+        {
+          "path": "war3mapImported\\tltt_daloipha.mdx",
+          "sha256": "6ce4fd9da411fe5172f97583460cb9e8a741e10b14889302bc60747e6e081e73"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_daitudichuong2.mdx",
+      "ids": [
+        "thieu_lam_tt_12",
+        "boss_n033_point",
+        "boss_n06H_point",
+        "boss_n0C7_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_daitudichuong2.mdx",
+          "sha256": "9898e4004f28564b21e730622ad7df4405aeed2e6a29e29c88debed2a7eb19c6"
+        },
+        {
+          "path": "war3mapImported\\tlvt_daitudichuong2.mdx",
+          "sha256": "9898e4004f28564b21e730622ad7df4405aeed2e6a29e29c88debed2a7eb19c6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_taytuykinh.mdx",
+      "ids": [
+        "thieu_lam_tt_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_taytuykinh.mdx",
+          "sha256": "53074b36733ffdc5a181066b4fb0958a54929cd82b3873cc2a5d7a4f6c9caac9"
+        },
+        {
+          "path": "war3mapImported\\tltt_taytuykinh.mdx",
+          "sha256": "53074b36733ffdc5a181066b4fb0958a54929cd82b3873cc2a5d7a4f6c9caac9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_tranphaieffect.mdx",
+      "ids": [
+        "thieu_lam_tt_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_tranphaieffect.mdx",
+          "sha256": "faa9dcbaa14202fdd6c3dee179b7882ac94b2170140eb7fb86b49d8b978d70a2"
+        },
+        {
+          "path": "war3mapImported\\tltt_tranphaieffect.mdx",
+          "sha256": "faa9dcbaa14202fdd6c3dee179b7882ac94b2170140eb7fb86b49d8b978d70a2"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_tranphaiphat.mdx",
+      "ids": [
+        "thieu_lam_tt_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_tranphaiphat.mdx",
+          "sha256": "4dcc492df6f166c60b1795dc1fc5109de0a573a5902c291d31b43769dd440742"
+        },
+        {
+          "path": "war3mapImported\\tltt_tranphaiphat.mdx",
+          "sha256": "4dcc492df6f166c60b1795dc1fc5109de0a573a5902c291d31b43769dd440742"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tltt_targeteffect5.mdx",
+      "ids": [
+        "thieu_lam_tt_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tltt_targeteffect5.mdx",
+          "sha256": "d38a29155292dfda8affdf3a35b587c19ea3cb7dd91e955da762f10c275543e8"
+        },
+        {
+          "path": "war3mapImported\\tltt_targeteffect5.mdx",
+          "sha256": "d38a29155292dfda8affdf3a35b587c19ea3cb7dd91e955da762f10c275543e8"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_caster.mdx",
+      "ids": [
+        "thieu_lam_vt_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_caster.mdx",
+          "sha256": "3487b613641ab90a31d82ee7efaee7d919fff66ba9410947ad9f4f8e2ee30927"
+        },
+        {
+          "path": "war3mapImported\\tlvt_caster.mdx",
+          "sha256": "3487b613641ab90a31d82ee7efaee7d919fff66ba9410947ad9f4f8e2ee30927"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_vac.mdx",
+      "ids": [
+        "thieu_lam_vt_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_vac.mdx",
+          "sha256": "22bfd77c68ec2dff090530966ba9e693dcc660a1c130989c1721b356cdfb9eb9"
+        },
+        {
+          "path": "war3mapImported\\tlvt_vac.mdx",
+          "sha256": "22bfd77c68ec2dff090530966ba9e693dcc660a1c130989c1721b356cdfb9eb9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_daitudichuong.mdx",
+      "ids": [
+        "thieu_lam_vt_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_daitudichuong.mdx",
+          "sha256": "edb05c2722e3018b3ded659f44854b6f9a38b8164dc8608c5fd86433dfd8e3a4"
+        },
+        {
+          "path": "war3mapImported\\tlvt_daitudichuong.mdx",
+          "sha256": "edb05c2722e3018b3ded659f44854b6f9a38b8164dc8608c5fd86433dfd8e3a4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_lahanquyen.mdx",
+      "ids": [
+        "thieu_lam_vt_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_lahanquyen.mdx",
+          "sha256": "89687c7dc64c1517d3b8864f221a278a9d4a04349b750c9d23d2a9eb43dab818"
+        },
+        {
+          "path": "war3mapImported\\tlvt_lahanquyen.mdx",
+          "sha256": "89687c7dc64c1517d3b8864f221a278a9d4a04349b750c9d23d2a9eb43dab818"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_tranphaibuddha.mdx",
+      "ids": [
+        "thieu_lam_vt_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_tranphaibuddha.mdx",
+          "sha256": "4b52b9956bb05db3aff610a0612f18379ae1d7e9183f5d2209657fefc841979c"
+        },
+        {
+          "path": "war3mapImported\\tlvt_tranphaibuddha.mdx",
+          "sha256": "4b52b9956bb05db3aff610a0612f18379ae1d7e9183f5d2209657fefc841979c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_tranphaichuong.mdx",
+      "ids": [
+        "thieu_lam_vt_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_tranphaichuong.mdx",
+          "sha256": "4900966bba37e3a398f2765e012a755a125554292ae6117f9296af7fc3ed3340"
+        },
+        {
+          "path": "war3mapImported\\tlvt_tranphaichuong.mdx",
+          "sha256": "4900966bba37e3a398f2765e012a755a125554292ae6117f9296af7fc3ed3340"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tlvt_mattichbuff.mdx",
+      "ids": [
+        "thieu_lam_vt_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tlvt_mattichbuff.mdx",
+          "sha256": "2a0770470822537838ba7eb18db995b824d44f1a3d300ddcb2898dec67cd1719"
+        },
+        {
+          "path": "war3mapImported\\tlvt_mattichbuff.mdx",
+          "sha256": "2a0770470822537838ba7eb18db995b824d44f1a3d300ddcb2898dec67cd1719"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_effect1.mdx",
+      "ids": [
+        "thuy_yen_ln_02"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_effect1.mdx",
+          "sha256": "fd792c8d35eb8096fe0f0de5acc10abc65af05b2e8583bb7a36f3a852d3e462a"
+        },
+        {
+          "path": "war3mapImported\\tyln_effect1.mdx",
+          "sha256": "fd792c8d35eb8096fe0f0de5acc10abc65af05b2e8583bb7a36f3a852d3e462a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_effect14.mdx",
+      "ids": [
+        "thuy_yen_ln_03",
+        "thuy_yen_ln_11",
+        "boss_n0DW_attack",
+        "boss_n0E6_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_effect14.mdx",
+          "sha256": "885965b68fb7fd2dbc905984adadbdcc27f1c1d0a1df8f4361f0df5d9753c3b9"
+        },
+        {
+          "path": "war3mapImported\\tyln_effect14.mdx",
+          "sha256": "885965b68fb7fd2dbc905984adadbdcc27f1c1d0a1df8f4361f0df5d9753c3b9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_effect11.mdx",
+      "ids": [
+        "thuy_yen_ln_05",
+        "thuy_yen_ln_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_effect11.mdx",
+          "sha256": "a363aa141622522638d7ab5b8e3cba5438c9b9fa1f8acc322da88f53dfec7c1c"
+        },
+        {
+          "path": "war3mapImported\\tyln_effect11.mdx",
+          "sha256": "a363aa141622522638d7ab5b8e3cba5438c9b9fa1f8acc322da88f53dfec7c1c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_effect16.mdx",
+      "ids": [
+        "thuy_yen_ln_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_effect16.mdx",
+          "sha256": "49afbbb010fbf91c7db62a7bca9daa5e50ca1a863ab90bde7391b2792dfb769c"
+        },
+        {
+          "path": "war3mapImported\\tyln_effect16.mdx",
+          "sha256": "49afbbb010fbf91c7db62a7bca9daa5e50ca1a863ab90bde7391b2792dfb769c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_effect6.mdx",
+      "ids": [
+        "thuy_yen_ln_10",
+        "boss_n0DW_line",
+        "boss_n0DW_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_effect6.mdx",
+          "sha256": "1705381889638b175f28856329c313c76bc451224066cc7b45c4320795bb443e"
+        },
+        {
+          "path": "war3mapImported\\tyln_effect6.mdx",
+          "sha256": "1705381889638b175f28856329c313c76bc451224066cc7b45c4320795bb443e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_effect7.mdx",
+      "ids": [
+        "thuy_yen_ln_10",
+        "boss_n0DW_line",
+        "boss_n0DW_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_effect7.mdx",
+          "sha256": "0b096ffe6b001226cc10edc2910c5e2353a97114819a35ba5622ed656f53e90b"
+        },
+        {
+          "path": "war3mapImported\\tyln_effect7.mdx",
+          "sha256": "0b096ffe6b001226cc10edc2910c5e2353a97114819a35ba5622ed656f53e90b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_effect13.mdx",
+      "ids": [
+        "thuy_yen_ln_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_effect13.mdx",
+          "sha256": "6977ddcae40df36ae2ebe65b4cd87b701502e5fec1561973d60eb184a4dd8655"
+        },
+        {
+          "path": "war3mapImported\\tyln_effect13.mdx",
+          "sha256": "6977ddcae40df36ae2ebe65b4cd87b701502e5fec1561973d60eb184a4dd8655"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_buffcuuvy.mdx",
+      "ids": [
+        "thuy_yen_ln_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_buffcuuvy.mdx",
+          "sha256": "aa5b51939fdb9def4196bbfaebb833c15f2462520a2b25873d2b8975c31787be"
+        },
+        {
+          "path": "war3mapImported\\tyln_buffcuuvy.mdx",
+          "sha256": "aa5b51939fdb9def4196bbfaebb833c15f2462520a2b25873d2b8975c31787be"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_effect11.mdx",
+      "ids": [
+        "thuy_yen_03"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_effect11.mdx",
+          "sha256": "91ec7df95321729fb893e3a11ecabfed8d6d9ee4cd6cb025ef7e62ffc8a68478"
+        },
+        {
+          "path": "war3mapImported\\tyvt_effect11.mdx",
+          "sha256": "91ec7df95321729fb893e3a11ecabfed8d6d9ee4cd6cb025ef7e62ffc8a68478"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_effect1.mdx",
+      "ids": [
+        "thuy_yen_05"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_effect1.mdx",
+          "sha256": "0dec941bcda3599e110b1f0a4c1829f0f04bab5a9eee9d8a0c1f01c32d8d067a"
+        },
+        {
+          "path": "war3mapImported\\tyvt_effect1.mdx",
+          "sha256": "0dec941bcda3599e110b1f0a4c1829f0f04bab5a9eee9d8a0c1f01c32d8d067a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_target1.mdx",
+      "ids": [
+        "thuy_yen_05",
+        "thuy_yen_06",
+        "thuy_yen_07",
+        "thuy_yen_08",
+        "thuy_yen_10",
+        "thuy_yen_11",
+        "thuy_yen_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_target1.mdx",
+          "sha256": "c74aa8f9148fd4285dc499943bd236fc8be810c0c84ffb47fc1cb0b2b3943457"
+        },
+        {
+          "path": "war3mapImported\\tyvt_target1.mdx",
+          "sha256": "c74aa8f9148fd4285dc499943bd236fc8be810c0c84ffb47fc1cb0b2b3943457"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_effect14_2.mdx",
+      "ids": [
+        "thuy_yen_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_effect14_2.mdx",
+          "sha256": "a31c953dc949adf1025dbf96761d378a58da3aa7173f39371b47291746cd6bf9"
+        },
+        {
+          "path": "war3mapImported\\tyvt_effect14_2.mdx",
+          "sha256": "a31c953dc949adf1025dbf96761d378a58da3aa7173f39371b47291746cd6bf9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_effect5.mdx",
+      "ids": [
+        "thuy_yen_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_effect5.mdx",
+          "sha256": "be92f2990c7192a2b7fdd8839feb705fb2899ebb65d074d4f585e0b5f8563f19"
+        },
+        {
+          "path": "war3mapImported\\tyvt_effect5.mdx",
+          "sha256": "be92f2990c7192a2b7fdd8839feb705fb2899ebb65d074d4f585e0b5f8563f19"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_effect18.mdx",
+      "ids": [
+        "thuy_yen_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_effect18.mdx",
+          "sha256": "06a9a12ce4e295949e53959dbb5dc40ac5146ced2cd8e1f688dfbcd1a7bea2e3"
+        },
+        {
+          "path": "war3mapImported\\tyvt_effect18.mdx",
+          "sha256": "06a9a12ce4e295949e53959dbb5dc40ac5146ced2cd8e1f688dfbcd1a7bea2e3"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_thienhoa5.mdx",
+      "ids": [
+        "thuy_yen_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_thienhoa5.mdx",
+          "sha256": "47e56b3de3d70d9f675c0d3301b6dccc024e1b3e43269c63b3f9f8b662323827"
+        },
+        {
+          "path": "war3mapImported\\tyvt_thienhoa5.mdx",
+          "sha256": "47e56b3de3d70d9f675c0d3301b6dccc024e1b3e43269c63b3f9f8b662323827"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_effect19.mdx",
+      "ids": [
+        "thuy_yen_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_effect19.mdx",
+          "sha256": "934b204433376e2a92e1fe2d8c1c842688c14055afbd30c1e84cedfaffd4dd2e"
+        },
+        {
+          "path": "war3mapImported\\tyvt_effect19.mdx",
+          "sha256": "934b204433376e2a92e1fe2d8c1c842688c14055afbd30c1e84cedfaffd4dd2e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyvt_tranphai.mdx",
+      "ids": [
+        "thuy_yen_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyvt_tranphai.mdx",
+          "sha256": "1d92301613c0b7b87f964847678715d1742b2e5f60c83139d0ad21600c05b79b"
+        },
+        {
+          "path": "war3mapImported\\tyvt_tranphai.mdx",
+          "sha256": "1d92301613c0b7b87f964847678715d1742b2e5f60c83139d0ad21600c05b79b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "tyln_loanphuongcuuthien.mdx",
+      "ids": [
+        "thuy_yen_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\tyln_loanphuongcuuthien.mdx",
+          "sha256": "9211e919e1f54249866394b579b06132d456273b074379ac81a9977c34c75506"
+        },
+        {
+          "path": "war3mapImported\\tyln_loanphuongcuuthien.mdx",
+          "sha256": "9211e919e1f54249866394b579b06132d456273b074379ac81a9977c34c75506"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thattinhquyet5.mdx",
+      "ids": [
+        "vo_dang_tg_02",
+        "boss_n07Q_attack",
+        "boss_n0E5_attack",
+        "boss_n0F1_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thattinhquyet5.mdx",
+          "sha256": "fa4f8c29701d755f785b7a241aa70b71b90f13cf3d06df56cc25188f1bc39a9f"
+        },
+        {
+          "path": "war3mapImported\\vdb_thattinhquyet5.mdx",
+          "sha256": "fa4f8c29701d755f785b7a241aa70b71b90f13cf3d06df56cc25188f1bc39a9f"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thattinhtarget.mdx",
+      "ids": [
+        "vo_dang_tg_02",
+        "boss_n07Q_attack",
+        "boss_n0E5_attack",
+        "boss_n0F1_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thattinhtarget.mdx",
+          "sha256": "55f5e6b607fe95d2c50428c98bd6d4952c0f13b58457c2944111919d48c4034c"
+        },
+        {
+          "path": "war3mapImported\\vdb_thattinhtarget.mdx",
+          "sha256": "55f5e6b607fe95d2c50428c98bd6d4952c0f13b58457c2944111919d48c4034c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thieuduongcaster21.mdx",
+      "ids": [
+        "vo_dang_tg_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thieuduongcaster21.mdx",
+          "sha256": "199a97526cb828e860217412588b421d420d311078033b22504f555963d95f98"
+        },
+        {
+          "path": "war3mapImported\\vdb_thieuduongcaster21.mdx",
+          "sha256": "199a97526cb828e860217412588b421d420d311078033b22504f555963d95f98"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thieuduongwave.mdx",
+      "ids": [
+        "vo_dang_tg_04",
+        "boss_n054_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thieuduongwave.mdx",
+          "sha256": "93780336c2749a95b350e43aacbf2854343efe0c4791e9fbd18b5916fbd18c4b"
+        },
+        {
+          "path": "war3mapImported\\vdb_thieuduongwave.mdx",
+          "sha256": "93780336c2749a95b350e43aacbf2854343efe0c4791e9fbd18b5916fbd18c4b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_labua.mdx",
+      "ids": [
+        "vo_dang_tg_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_labua.mdx",
+          "sha256": "fef5f384635772bd64413b2562d4fb38e770f01c70ee49326b4088a63b3e1339"
+        },
+        {
+          "path": "war3mapImported\\vdb_labua.mdx",
+          "sha256": "fef5f384635772bd64413b2562d4fb38e770f01c70ee49326b4088a63b3e1339"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_buff.mdx",
+      "ids": [
+        "vo_dang_tg_05"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_buff.mdx",
+          "sha256": "c2d99d53cbcaeaeee09e70d3bd0e0f25d424c4cfdab98db1d263b979b91f5292"
+        },
+        {
+          "path": "war3mapImported\\vdb_buff.mdx",
+          "sha256": "c2d99d53cbcaeaeee09e70d3bd0e0f25d424c4cfdab98db1d263b979b91f5292"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thieuameffect2.mdx",
+      "ids": [
+        "vo_dang_tg_09",
+        "boss_n030_instant",
+        "boss_n0B5_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thieuameffect2.mdx",
+          "sha256": "32414330c834087cd84c4336827e52b2857a7ed68696abc146b64f64c3fd8aa6"
+        },
+        {
+          "path": "war3mapImported\\vdb_thieuameffect2.mdx",
+          "sha256": "32414330c834087cd84c4336827e52b2857a7ed68696abc146b64f64c3fd8aa6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thuongthanhbut.mdx",
+      "ids": [
+        "vo_dang_tg_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thuongthanhbut.mdx",
+          "sha256": "76123142d3aaafd162f76013d3a05b00d577e025a5e56a91556b693a5c51c53a"
+        },
+        {
+          "path": "war3mapImported\\vdb_thuongthanhbut.mdx",
+          "sha256": "76123142d3aaafd162f76013d3a05b00d577e025a5e56a91556b693a5c51c53a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thuongthanhvocuc2.mdx",
+      "ids": [
+        "vo_dang_tg_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thuongthanhvocuc2.mdx",
+          "sha256": "dbf691487a77d442a3044ed65c1ecf22c9111530ee3c616840e4e81c4821c55e"
+        },
+        {
+          "path": "war3mapImported\\vdb_thuongthanhvocuc2.mdx",
+          "sha256": "dbf691487a77d442a3044ed65c1ecf22c9111530ee3c616840e4e81c4821c55e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thuongthanhvocuc3.mdx",
+      "ids": [
+        "vo_dang_tg_12"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thuongthanhvocuc3.mdx",
+          "sha256": "c48022c12d7c31876e981364d86bfa29e854206dd83a2fa10de2579778838641"
+        },
+        {
+          "path": "war3mapImported\\vdb_thuongthanhvocuc3.mdx",
+          "sha256": "c48022c12d7c31876e981364d86bfa29e854206dd83a2fa10de2579778838641"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thaicucdragon.mdx",
+      "ids": [
+        "vo_dang_tg_13",
+        "boss_n0B5_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thaicucdragon.mdx",
+          "sha256": "c301e417fb23a740bbcef8b9a2d01ea6a9cd309592ed1bf87af5a370656c55d7"
+        },
+        {
+          "path": "war3mapImported\\vdb_thaicucdragon.mdx",
+          "sha256": "c301e417fb23a740bbcef8b9a2d01ea6a9cd309592ed1bf87af5a370656c55d7"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thaicucthancong.mdx",
+      "ids": [
+        "vo_dang_tg_13",
+        "boss_n0B5_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thaicucthancong.mdx",
+          "sha256": "c2b9cd7249f89740943b60685c35d79a7d9e7dc83f21245a57ad55f92bf7ab8c"
+        },
+        {
+          "path": "war3mapImported\\vdb_thaicucthancong.mdx",
+          "sha256": "c2b9cd7249f89740943b60685c35d79a7d9e7dc83f21245a57ad55f92bf7ab8c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_batquaieffect1.mdx",
+      "ids": [
+        "vo_dang_tg_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_batquaieffect1.mdx",
+          "sha256": "cbddfc8c653df4e2706875d9edd6f972804e2875d2d052a60eeda28dd8bbbc87"
+        },
+        {
+          "path": "war3mapImported\\vdb_batquaieffect1.mdx",
+          "sha256": "cbddfc8c653df4e2706875d9edd6f972804e2875d2d052a60eeda28dd8bbbc87"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_vodangkp.mdx",
+      "ids": [
+        "vo_dang_02",
+        "boss_n05X_instant",
+        "boss_n06I_attack",
+        "boss_n06J_attack",
+        "boss_n075_attack",
+        "boss_n0CA_attack",
+        "boss_n0E8_attack",
+        "boss_n0ET_attack",
+        "boss_n0FF_attack",
+        "boss_n0FF_line",
+        "boss_n0FF_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_vodangkp.mdx",
+          "sha256": "ed1f56a91cd376ddadce11e67c0b94300e987c0a26b7f590bdf48690007b6c47"
+        },
+        {
+          "path": "war3mapImported\\vdk_vodangkp.mdx",
+          "sha256": "ed1f56a91cd376ddadce11e67c0b94300e987c0a26b7f590bdf48690007b6c47"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "spiritofvengeancemissile.mdx",
+      "ids": [
+        "vo_dang_02",
+        "boss_n06I_attack",
+        "boss_n06J_attack",
+        "boss_n075_attack",
+        "boss_n0CA_attack",
+        "boss_n0E8_attack",
+        "boss_n0ET_attack",
+        "boss_n0FF_attack"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "vdk_thaithanhkiem.mdx",
+      "ids": [
+        "vo_dang_03",
+        "boss_n06I_point",
+        "boss_n06J_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_thaithanhkiem.mdx",
+          "sha256": "1a2b6ba1f14750f344f9733e5118283d84813a2b28d5e69718d516f31df4a8eb"
+        },
+        {
+          "path": "war3mapImported\\vdk_thaithanhkiem.mdx",
+          "sha256": "1a2b6ba1f14750f344f9733e5118283d84813a2b28d5e69718d516f31df4a8eb"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_caster3.mdx",
+      "ids": [
+        "vo_dang_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_caster3.mdx",
+          "sha256": "856aecc432d524a85badd28f0984710430ed4cfce48bfdef355d023c57b6a700"
+        },
+        {
+          "path": "war3mapImported\\vdk_caster3.mdx",
+          "sha256": "856aecc432d524a85badd28f0984710430ed4cfce48bfdef355d023c57b6a700"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_tichduongkiem1.mdx",
+      "ids": [
+        "vo_dang_04"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_tichduongkiem1.mdx",
+          "sha256": "80543564b6e35c8113a54c61738e12aa598a85de10b9a1ad2265b8af5498d545"
+        },
+        {
+          "path": "war3mapImported\\vdk_tichduongkiem1.mdx",
+          "sha256": "80543564b6e35c8113a54c61738e12aa598a85de10b9a1ad2265b8af5498d545"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_bonloikiem2.mdx",
+      "ids": [
+        "vo_dang_05",
+        "boss_n043_point",
+        "boss_n05V_point",
+        "boss_n0DP_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_bonloikiem2.mdx",
+          "sha256": "8b595ee51f2fc347e727e0b951d16b440dbe430786a8f2061d940d986a1cae37"
+        },
+        {
+          "path": "war3mapImported\\vdk_bonloikiem2.mdx",
+          "sha256": "8b595ee51f2fc347e727e0b951d16b440dbe430786a8f2061d940d986a1cae37"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_lacsuongkiem2.mdx",
+      "ids": [
+        "vo_dang_07"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_lacsuongkiem2.mdx",
+          "sha256": "6a0fc19c641273de1fa07ffcbb1db26e5d62718779ebd6a86b1805bb0f38f972"
+        },
+        {
+          "path": "war3mapImported\\vdk_lacsuongkiem2.mdx",
+          "sha256": "6a0fc19c641273de1fa07ffcbb1db26e5d62718779ebd6a86b1805bb0f38f972"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_chanvuthattiet.mdx",
+      "ids": [
+        "vo_dang_08"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_chanvuthattiet.mdx",
+          "sha256": "deb8809a31baeccafdea23dd61de2444cfdb6ee8de39b732d15349f947dc6a14"
+        },
+        {
+          "path": "war3mapImported\\vdk_chanvuthattiet.mdx",
+          "sha256": "deb8809a31baeccafdea23dd61de2444cfdb6ee8de39b732d15349f947dc6a14"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_huyenanhmtk.mdx",
+      "ids": [
+        "vo_dang_09"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_huyenanhmtk.mdx",
+          "sha256": "feeccb3cae439c371083d5e730621e10ed50a8e0501edd18b6c6d859980866d7"
+        },
+        {
+          "path": "war3mapImported\\vdk_huyenanhmtk.mdx",
+          "sha256": "feeccb3cae439c371083d5e730621e10ed50a8e0501edd18b6c6d859980866d7"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_batquaicaster2.mdx",
+      "ids": [
+        "vo_dang_10"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_batquaicaster2.mdx",
+          "sha256": "e5530d73702a9520d6f9b4f6fed77a1141ecd35a8af8a3d64a40417a7af80ed6"
+        },
+        {
+          "path": "war3mapImported\\vdk_batquaicaster2.mdx",
+          "sha256": "e5530d73702a9520d6f9b4f6fed77a1141ecd35a8af8a3d64a40417a7af80ed6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_batquai7.mdx",
+      "ids": [
+        "vo_dang_10",
+        "boss_n030_point",
+        "boss_n07Q_point",
+        "boss_n0BZ_point",
+        "boss_n0CA_point",
+        "boss_n0F3_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_batquai7.mdx",
+          "sha256": "deb8809a31baeccafdea23dd61de2444cfdb6ee8de39b732d15349f947dc6a14"
+        },
+        {
+          "path": "war3mapImported\\vdk_batquai7.mdx",
+          "sha256": "deb8809a31baeccafdea23dd61de2444cfdb6ee8de39b732d15349f947dc6a14"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_batquai2.mdx",
+      "ids": [
+        "vo_dang_10",
+        "boss_n030_point",
+        "boss_n07O_line",
+        "boss_n07Q_point",
+        "boss_n086_instant",
+        "boss_n08A_line",
+        "boss_n0B7_instant",
+        "boss_n0BF_line",
+        "boss_n0BZ_point",
+        "boss_n0CA_point",
+        "boss_n0DR_line",
+        "boss_n0EZ_line",
+        "boss_n0F3_point",
+        "boss_n0FB_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_batquai2.mdx",
+          "sha256": "b66b886c94369fd10e6507dc6ad6a5ae09e9a3abbb75fdcad79fb7c440f6437b"
+        },
+        {
+          "path": "war3mapImported\\vdk_batquai2.mdx",
+          "sha256": "b66b886c94369fd10e6507dc6ad6a5ae09e9a3abbb75fdcad79fb7c440f6437b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_batquai4.mdx",
+      "ids": [
+        "vo_dang_10",
+        "boss_n030_point",
+        "boss_n07Q_point",
+        "boss_n0BZ_point",
+        "boss_n0CA_point",
+        "boss_n0F3_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_batquai4.mdx",
+          "sha256": "5c14bd150102e250ce813f2716234c90716e0f18b27f2779381d49b4baf67d6b"
+        },
+        {
+          "path": "war3mapImported\\vdk_batquai4.mdx",
+          "sha256": "5c14bd150102e250ce813f2716234c90716e0f18b27f2779381d49b4baf67d6b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_batquai5.mdx",
+      "ids": [
+        "vo_dang_10",
+        "boss_n030_point",
+        "boss_n07Q_point",
+        "boss_n0BZ_point",
+        "boss_n0CA_point",
+        "boss_n0F3_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_batquai5.mdx",
+          "sha256": "a0bda83e8b27145600560f1a05e1ac13a6a8106a3582b1c6f2a9243f0409b145"
+        },
+        {
+          "path": "war3mapImported\\vdk_batquai5.mdx",
+          "sha256": "a0bda83e8b27145600560f1a05e1ac13a6a8106a3582b1c6f2a9243f0409b145"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_thaiatcaster.mdx",
+      "ids": [
+        "vo_dang_11"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_thaiatcaster.mdx",
+          "sha256": "c0434eac80f2f40a5dd0e04aa6815ad7e79dd47151972a7014c01e4fad825930"
+        },
+        {
+          "path": "war3mapImported\\vdk_thaiatcaster.mdx",
+          "sha256": "c0434eac80f2f40a5dd0e04aa6815ad7e79dd47151972a7014c01e4fad825930"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_tamthanhkiem.mdx",
+      "ids": [
+        "vo_dang_11",
+        "boss_n05V_line",
+        "boss_n05V_instant",
+        "boss_n07Q_line",
+        "boss_n0CA_instant",
+        "boss_n0ET_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_tamthanhkiem.mdx",
+          "sha256": "f321a8e0ab4b95482b4680d7539c3ca0e6ee1f151c17a842eac42a74ce2f1b5e"
+        },
+        {
+          "path": "war3mapImported\\vdk_tamthanhkiem.mdx",
+          "sha256": "f321a8e0ab4b95482b4680d7539c3ca0e6ee1f151c17a842eac42a74ce2f1b5e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_vothuongkiemcast.mdx",
+      "ids": [
+        "vo_dang_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_vothuongkiemcast.mdx",
+          "sha256": "ff12594c2e536c9db5282f7bb9f64ae939892cb4e09354df1689718ac849fc9d"
+        },
+        {
+          "path": "war3mapImported\\vdk_vothuongkiemcast.mdx",
+          "sha256": "ff12594c2e536c9db5282f7bb9f64ae939892cb4e09354df1689718ac849fc9d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_vothuongthaicuckiem.mdx",
+      "ids": [
+        "vo_dang_13"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_vothuongthaicuckiem.mdx",
+          "sha256": "d90b49ed2396c5b75dad309704c0f47cb3d87a721aba44af691de50627c88743"
+        },
+        {
+          "path": "war3mapImported\\vdk_vothuongthaicuckiem.mdx",
+          "sha256": "d90b49ed2396c5b75dad309704c0f47cb3d87a721aba44af691de50627c88743"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "bosscastline.mdx",
+      "ids": [
+        "boss_n02K_line",
+        "boss_n02M_line",
+        "boss_n02Z_line",
+        "boss_n032_line",
+        "boss_n033_line",
+        "boss_n039_line",
+        "boss_n03A_line",
+        "boss_n03H_line",
+        "boss_n03S_line",
+        "boss_n04D_line",
+        "boss_n04G_line",
+        "boss_n04H_line",
+        "boss_n04M_line",
+        "boss_n04P_line",
+        "boss_n04Q_line",
+        "boss_n04S_line",
+        "boss_n04T_line",
+        "boss_n04U_line",
+        "boss_n04X_line",
+        "boss_n050_line",
+        "boss_n054_line",
+        "boss_n05S_line",
+        "boss_n05U_line",
+        "boss_n05V_line",
+        "boss_n05W_line",
+        "boss_n05X_line",
+        "boss_n06W_line",
+        "boss_n071_line",
+        "boss_n072_line",
+        "boss_n073_line",
+        "boss_n074_line",
+        "boss_n075_line",
+        "boss_n07N_line",
+        "boss_n07O_line",
+        "boss_n07Q_line",
+        "boss_n07R_line",
+        "boss_n07X_line",
+        "boss_n07Y_line",
+        "boss_n07Z_line",
+        "boss_n080_line",
+        "boss_n084_line",
+        "boss_n085_line",
+        "boss_n086_line",
+        "boss_n08A_line",
+        "boss_n08B_line",
+        "boss_n08C_line",
+        "boss_n08D_line",
+        "boss_n08E_line",
+        "boss_n08G_line",
+        "boss_n0AY_line",
+        "boss_n0AZ_line",
+        "boss_n0B4_line",
+        "boss_n0B5_line",
+        "boss_n0B7_line",
+        "boss_n0BB_line",
+        "boss_n0BE_line",
+        "boss_n0BF_line",
+        "boss_n0BI_line",
+        "boss_n0BJ_line",
+        "boss_n0BO_line",
+        "boss_n0BP_line",
+        "boss_n0BQ_line",
+        "boss_n0BR_line",
+        "boss_n0BS_line",
+        "boss_n0BX_line",
+        "boss_n0BZ_line",
+        "boss_n0C4_line",
+        "boss_n0C5_line",
+        "boss_n0C6_line",
+        "boss_n0C7_line",
+        "boss_n0C9_line",
+        "boss_n0CC_line",
+        "boss_n0CO_line",
+        "boss_n0DE_line",
+        "boss_n0DF_line",
+        "boss_n0DH_line",
+        "boss_n0DM_line",
+        "boss_n0DN_line",
+        "boss_n0DO_line",
+        "boss_n0DQ_line",
+        "boss_n0DR_line",
+        "boss_n0DS_line",
+        "boss_n0DT_line",
+        "boss_n0DW_line",
+        "boss_n0DZ_line",
+        "boss_n0E3_line",
+        "boss_n0E7_line",
+        "boss_n0E9_line",
+        "boss_n0ES_line",
+        "boss_n0ET_line",
+        "boss_n0EU_line",
+        "boss_n0EV_line",
+        "boss_n0EW_line",
+        "boss_n0EY_line",
+        "boss_n0EZ_line",
+        "boss_n0F1_line",
+        "boss_n0FB_line",
+        "boss_n0FC_line",
+        "boss_n0FE_line",
+        "boss_n0FF_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\bosscastline.mdx",
+          "sha256": "7123d4aeca7076404d61457d28c9f4e0960e8ba8fb5e12eb09fe3c407661749a"
+        },
+        {
+          "path": "war3mapImported\\bosscastline.mdx",
+          "sha256": "7123d4aeca7076404d61457d28c9f4e0960e8ba8fb5e12eb09fe3c407661749a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "bosscastpoint.mdx",
+      "ids": [
+        "boss_n02K_instant",
+        "boss_n02M_point",
+        "boss_n02M_instant",
+        "boss_n02Z_instant",
+        "boss_n030_point",
+        "boss_n030_instant",
+        "boss_n032_point",
+        "boss_n032_instant",
+        "boss_n033_point",
+        "boss_n033_instant",
+        "boss_n039_point",
+        "boss_n03A_instant",
+        "boss_n03H_instant",
+        "boss_n03S_point",
+        "boss_n03X_point",
+        "boss_n03X_instant",
+        "boss_n043_point",
+        "boss_n043_instant",
+        "boss_n04A_point",
+        "boss_n04A_instant",
+        "boss_n04D_instant",
+        "boss_n04E_point",
+        "boss_n04E_instant",
+        "boss_n04G_point",
+        "boss_n04G_instant",
+        "boss_n04H_point",
+        "boss_n04H_instant",
+        "boss_n04J_instant",
+        "boss_n04M_instant",
+        "boss_n04O_point",
+        "boss_n04O_instant",
+        "boss_n04P_point",
+        "boss_n04P_instant",
+        "boss_n04Q_point",
+        "boss_n04Q_instant",
+        "boss_n04S_point",
+        "boss_n04S_instant",
+        "boss_n04T_instant",
+        "boss_n04U_instant",
+        "boss_n04W_instant",
+        "boss_n04X_point",
+        "boss_n04X_instant",
+        "boss_n050_point",
+        "boss_n050_instant",
+        "boss_n054_point",
+        "boss_n054_instant",
+        "boss_n05T_point",
+        "boss_n05T_instant",
+        "boss_n05U_point",
+        "boss_n05V_point",
+        "boss_n05V_instant",
+        "boss_n05W_instant",
+        "boss_n05X_point",
+        "boss_n05X_instant",
+        "boss_n06G_point",
+        "boss_n06G_instant",
+        "boss_n06H_point",
+        "boss_n06I_point",
+        "boss_n06J_point",
+        "boss_n06K_point",
+        "boss_n06K_instant",
+        "boss_n06L_instant",
+        "boss_n06U_instant",
+        "boss_n06V_point",
+        "boss_n06W_point",
+        "boss_n071_point",
+        "boss_n072_point",
+        "boss_n072_instant",
+        "boss_n073_point",
+        "boss_n073_instant",
+        "boss_n074_point",
+        "boss_n074_instant",
+        "boss_n075_instant",
+        "boss_n07N_point",
+        "boss_n07N_instant",
+        "boss_n07O_point",
+        "boss_n07Q_point",
+        "boss_n07Q_instant",
+        "boss_n07R_instant",
+        "boss_n07W_point",
+        "boss_n07X_point",
+        "boss_n07Z_point",
+        "boss_n07Z_instant",
+        "boss_n080_point",
+        "boss_n080_instant",
+        "boss_n081_instant",
+        "boss_n082_instant",
+        "boss_n084_point",
+        "boss_n085_point",
+        "boss_n085_instant",
+        "boss_n086_point",
+        "boss_n086_instant",
+        "boss_n087_point",
+        "boss_n087_instant",
+        "boss_n088_point",
+        "boss_n088_instant",
+        "boss_n089_point",
+        "boss_n08A_point",
+        "boss_n08B_point",
+        "boss_n08B_instant",
+        "boss_n08C_point",
+        "boss_n08D_point",
+        "boss_n08E_point",
+        "boss_n08G_point",
+        "boss_n08V_point",
+        "boss_n0AY_instant",
+        "boss_n0AZ_point",
+        "boss_n0B3_point",
+        "boss_n0B3_instant",
+        "boss_n0B4_point",
+        "boss_n0B4_instant",
+        "boss_n0B5_point",
+        "boss_n0B5_instant",
+        "boss_n0B7_point",
+        "boss_n0B7_instant",
+        "boss_n0B8_instant",
+        "boss_n0BB_point",
+        "boss_n0BE_instant",
+        "boss_n0BF_point",
+        "boss_n0BF_instant",
+        "boss_n0BG_point",
+        "boss_n0BG_instant",
+        "boss_n0BH_point",
+        "boss_n0BI_point",
+        "boss_n0BI_instant",
+        "boss_n0BJ_point",
+        "boss_n0BJ_instant",
+        "boss_n0BO_instant",
+        "boss_n0BP_point",
+        "boss_n0BP_instant",
+        "boss_n0BV_point",
+        "boss_n0BV_instant",
+        "boss_n0BX_instant",
+        "boss_n0BY_point",
+        "boss_n0BY_instant",
+        "boss_n0BZ_point",
+        "boss_n0C4_point",
+        "boss_n0C5_instant",
+        "boss_n0C6_point",
+        "boss_n0C7_point",
+        "boss_n0C8_point",
+        "boss_n0CA_point",
+        "boss_n0CA_instant",
+        "boss_n0CB_point",
+        "boss_n0CB_instant",
+        "boss_n0CC_point",
+        "boss_n0CC_instant",
+        "boss_n0CD_instant",
+        "boss_n0DD_point",
+        "boss_n0DE_point",
+        "boss_n0DF_instant",
+        "boss_n0DG_point",
+        "boss_n0DG_instant",
+        "boss_n0DH_point",
+        "boss_n0DH_instant",
+        "boss_n0DM_instant",
+        "boss_n0DN_point",
+        "boss_n0DN_instant",
+        "boss_n0DO_instant",
+        "boss_n0DP_point",
+        "boss_n0DP_instant",
+        "boss_n0DQ_point",
+        "boss_n0DQ_instant",
+        "boss_n0DR_point",
+        "boss_n0DR_instant",
+        "boss_n0DS_point",
+        "boss_n0DS_instant",
+        "boss_n0DT_point",
+        "boss_n0DU_point",
+        "boss_n0DU_instant",
+        "boss_n0DW_instant",
+        "boss_n0DZ_point",
+        "boss_n0DZ_instant",
+        "boss_n0E0_point",
+        "boss_n0E1_point",
+        "boss_n0E1_instant",
+        "boss_n0E2_point",
+        "boss_n0E2_instant",
+        "boss_n0E3_point",
+        "boss_n0E3_instant",
+        "boss_n0E4_instant",
+        "boss_n0E5_point",
+        "boss_n0E5_instant",
+        "boss_n0E6_point",
+        "boss_n0E9_point",
+        "boss_n0E9_instant",
+        "boss_n0ES_point",
+        "boss_n0ES_instant",
+        "boss_n0ET_instant",
+        "boss_n0EU_point",
+        "boss_n0EU_instant",
+        "boss_n0EV_point",
+        "boss_n0EW_point",
+        "boss_n0EW_instant",
+        "boss_n0EX_point",
+        "boss_n0EX_instant",
+        "boss_n0EY_point",
+        "boss_n0EY_instant",
+        "boss_n0EZ_instant",
+        "boss_n0F0_instant",
+        "boss_n0F1_point",
+        "boss_n0F1_instant",
+        "boss_n0F2_instant",
+        "boss_n0F3_point",
+        "boss_n0F3_instant",
+        "boss_n0FA_point",
+        "boss_n0FA_instant",
+        "boss_n0FB_instant",
+        "boss_n0FC_instant",
+        "boss_n0FD_instant",
+        "boss_n0FF_point",
+        "boss_n0FF_instant",
+        "boss_n0FH_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\bosscastpoint.mdx",
+          "sha256": "56fa3264168893d75feaf4af29d0f5bbdae3181acd967836d8604acb58c1fb77"
+        },
+        {
+          "path": "war3mapImported\\bosscastpoint.mdx",
+          "sha256": "56fa3264168893d75feaf4af29d0f5bbdae3181acd967836d8604acb58c1fb77"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_fireworksdragonhead.mdx",
+      "ids": [
+        "boss_n02M_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_fireworksdragonhead.mdx",
+          "sha256": "be16ea65615bb4beae204d3a032cf5ebbf4318fad95af25d643ef64180d27798"
+        },
+        {
+          "path": "war3mapImported\\eff_fireworksdragonhead.mdx",
+          "sha256": "be16ea65615bb4beae204d3a032cf5ebbf4318fad95af25d643ef64180d27798"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_slam.mdx",
+      "ids": [
+        "boss_n02M_point",
+        "boss_n04G_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_slam.mdx",
+          "sha256": "97e8b86110e78b022c9c41aaf11ad8ab48df4d971847564de58bf4e29940aa7c"
+        },
+        {
+          "path": "war3mapImported\\cbb_slam.mdx",
+          "sha256": "97e8b86110e78b022c9c41aaf11ad8ab48df4d971847564de58bf4e29940aa7c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_pttx446.mdx",
+      "ids": [
+        "boss_n02Z_line",
+        "boss_n02Z_instant",
+        "boss_n06U_instant",
+        "boss_n0FA_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_pttx446.mdx",
+          "sha256": "1fb2b210cf105ff9b7cf47e657509dc3b146ad673ceb2125b85525d11c8dcf44"
+        },
+        {
+          "path": "war3mapImported\\eff_pttx446.mdx",
+          "sha256": "1fb2b210cf105ff9b7cf47e657509dc3b146ad673ceb2125b85525d11c8dcf44"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_effect9.mdx",
+      "ids": [
+        "boss_n033_instant",
+        "boss_n04T_instant",
+        "boss_n06K_instant",
+        "boss_n080_instant",
+        "boss_n0CB_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_effect9.mdx",
+          "sha256": "ef0f5ac83d041ce204ae1e7737904c7fcb26f66e8d816d15c84c4bbdfe7428e9"
+        },
+        {
+          "path": "war3mapImported\\dgt_effect9.mdx",
+          "sha256": "ef0f5ac83d041ce204ae1e7737904c7fcb26f66e8d816d15c84c4bbdfe7428e9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "reddragonmissile.mdx",
+      "ids": [
+        "boss_n039_line",
+        "boss_n0E9_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "ancientprotectormissile.mdx",
+      "ids": [
+        "boss_n03A_attack",
+        "boss_n04X_instant",
+        "boss_n06W_attack",
+        "boss_n06W_line",
+        "boss_n0DN_line"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_slam.mdx",
+      "ids": [
+        "boss_n03A_line",
+        "boss_n04G_line",
+        "boss_n081_attack",
+        "boss_n08C_attack",
+        "boss_n0DM_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_slam.mdx",
+          "sha256": "22144372de90626a3cbaa8777daee86cd254f791e50be4706a18111495a624d9"
+        },
+        {
+          "path": "war3mapImported\\eff_slam.mdx",
+          "sha256": "22144372de90626a3cbaa8777daee86cd254f791e50be4706a18111495a624d9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_explosion.mdx",
+      "ids": [
+        "boss_n03A_instant",
+        "boss_n08C_line",
+        "boss_n0DM_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_explosion.mdx",
+          "sha256": "75eb6895cf8b5bd95ad96f5ec38774716e26a46d0046600a93ea350b8e271c62"
+        },
+        {
+          "path": "war3mapImported\\eff_explosion.mdx",
+          "sha256": "75eb6895cf8b5bd95ad96f5ec38774716e26a46d0046600a93ea350b8e271c62"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "warstompcaster.mdx",
+      "ids": [
+        "boss_n03X_point",
+        "boss_n085_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_lightningslong.mdx",
+      "ids": [
+        "boss_n043_instant",
+        "boss_n0DP_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_lightningslong.mdx",
+          "sha256": "5d414fdf36ae46f00c26489e32a010d198f48f76aef18b6a20c8269d298c20ff"
+        },
+        {
+          "path": "war3mapImported\\eff_lightningslong.mdx",
+          "sha256": "5d414fdf36ae46f00c26489e32a010d198f48f76aef18b6a20c8269d298c20ff"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "doomdeath.mdx",
+      "ids": [
+        "boss_n04A_point",
+        "boss_n04M_attack",
+        "boss_n06M_attack",
+        "boss_n06N_attack",
+        "boss_n08B_attack",
+        "boss_n08B_line",
+        "boss_n08D_attack",
+        "boss_n0B7_attack",
+        "boss_n0B7_point",
+        "boss_n0B8_attack",
+        "boss_n0BI_attack",
+        "boss_n0BS_attack",
+        "boss_n0BY_attack",
+        "boss_n0DT_attack",
+        "boss_n0DU_attack",
+        "boss_n0DZ_attack",
+        "boss_n0DZ_line",
+        "boss_n0E9_attack",
+        "boss_n0EV_attack",
+        "boss_n0F3_attack",
+        "boss_n0FB_attack"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_firestone.mdx",
+      "ids": [
+        "boss_n04A_instant",
+        "boss_n04O_point",
+        "boss_n04O_instant",
+        "boss_n0DR_instant",
+        "boss_n0E9_point",
+        "boss_n0EV_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_firestone.mdx",
+          "sha256": "3fb0d652752e6b8a27ec3e8b36f36593553e336f160b2696196294aef0026e56"
+        },
+        {
+          "path": "war3mapImported\\eff_firestone.mdx",
+          "sha256": "3fb0d652752e6b8a27ec3e8b36f36593553e336f160b2696196294aef0026e56"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_poimissile.mdx",
+      "ids": [
+        "boss_n04D_line",
+        "boss_n04D_instant",
+        "boss_n04E_point",
+        "boss_n04S_point",
+        "boss_n08E_line",
+        "boss_n0BI_line",
+        "boss_n0C6_point",
+        "boss_n0DQ_line",
+        "boss_n0DQ_point",
+        "boss_n0DQ_instant",
+        "boss_n0EW_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_poimissile.mdx",
+          "sha256": "127056a762d94c94ff5f1b1f9fb75d4e0bc9d567f13b804ba7038cb669ec0715"
+        },
+        {
+          "path": "war3mapImported\\eff_poimissile.mdx",
+          "sha256": "127056a762d94c94ff5f1b1f9fb75d4e0bc9d567f13b804ba7038cb669ec0715"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cryptfiendmissile.mdx",
+      "ids": [
+        "boss_n04E_instant",
+        "boss_n0BI_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "volcanomissile.mdx",
+      "ids": [
+        "boss_n04G_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_helgate.mdx",
+      "ids": [
+        "boss_n04H_point",
+        "boss_n04H_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_helgate.mdx",
+          "sha256": "8f50e78af4ee759421b7ec767ccc4823e0e1c462cf51805c26ab0c6a13a6683f"
+        },
+        {
+          "path": "war3mapImported\\eff_helgate.mdx",
+          "sha256": "8f50e78af4ee759421b7ec767ccc4823e0e1c462cf51805c26ab0c6a13a6683f"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "abilities\\spells\\undead\\possession\\possessionmissile.mdx",
+      "ids": [
+        "boss_n04J_instant",
+        "boss_n0E2_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_firestone3.mdx",
+      "ids": [
+        "boss_n04M_line",
+        "boss_n0B7_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_firestone3.mdx",
+          "sha256": "20e63a30a8c5ae41a402297c0908b2f6f5b72a9b24b95bf2040bbc9fe55a399b"
+        },
+        {
+          "path": "war3mapImported\\eff_firestone3.mdx",
+          "sha256": "20e63a30a8c5ae41a402297c0908b2f6f5b72a9b24b95bf2040bbc9fe55a399b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_fire1.mdx",
+      "ids": [
+        "boss_n04M_instant",
+        "boss_n08B_instant",
+        "boss_n08G_line",
+        "boss_n0DT_line",
+        "boss_n0DZ_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_fire1.mdx",
+          "sha256": "fd333a806d0be80c82e77586794c5039ec06e4fcfb878ad512264bcb46ab4e69"
+        },
+        {
+          "path": "war3mapImported\\eff_fire1.mdx",
+          "sha256": "fd333a806d0be80c82e77586794c5039ec06e4fcfb878ad512264bcb46ab4e69"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "carrionswarmmissile.mdx",
+      "ids": [
+        "boss_n04P_line",
+        "boss_n0DF_line"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_darklightning.mdx",
+      "ids": [
+        "boss_n04P_point",
+        "boss_n08D_line",
+        "boss_n0BS_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_darklightning.mdx",
+          "sha256": "cd69c89cefc9080d96a4f0165149624208609e29a3c4fb8fd9c75654db02cbaa"
+        },
+        {
+          "path": "war3mapImported\\eff_darklightning.mdx",
+          "sha256": "cd69c89cefc9080d96a4f0165149624208609e29a3c4fb8fd9c75654db02cbaa"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "avengermissile.mdx",
+      "ids": [
+        "boss_n04P_instant",
+        "boss_n050_line",
+        "boss_n050_point",
+        "boss_n050_instant",
+        "boss_n075_instant",
+        "boss_n0DF_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "breathoffiremissile.mdx",
+      "ids": [
+        "boss_n04Q_line",
+        "boss_n05W_line",
+        "boss_n07N_line"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_ancientexplode.mdx",
+      "ids": [
+        "boss_n04Q_point",
+        "boss_n06K_point",
+        "boss_n084_point",
+        "boss_n0BJ_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_ancientexplode.mdx",
+          "sha256": "b61e84d7a6829f0a0e235bba71d052f3610c5a3830c3ee91c5290f6c6b95f4d4"
+        },
+        {
+          "path": "war3mapImported\\eff_ancientexplode.mdx",
+          "sha256": "b61e84d7a6829f0a0e235bba71d052f3610c5a3830c3ee91c5290f6c6b95f4d4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "lordofflamemissile.mdx",
+      "ids": [
+        "boss_n04Q_instant",
+        "boss_n0BX_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "impalemisstarget.mdx",
+      "ids": [
+        "boss_n04S_line",
+        "boss_n04S_instant",
+        "boss_n0EW_line"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_pttx460.mdx",
+      "ids": [
+        "boss_n04T_line",
+        "boss_n080_line",
+        "boss_n0ES_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_pttx460.mdx",
+          "sha256": "96f9056a72109bbdad0cba7601d7ebad513b404edc61be5dde25ec49aa305046"
+        },
+        {
+          "path": "war3mapImported\\eff_pttx460.mdx",
+          "sha256": "96f9056a72109bbdad0cba7601d7ebad513b404edc61be5dde25ec49aa305046"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "gyrocoptermissile.mdx",
+      "ids": [
+        "boss_n04U_attack",
+        "boss_n07Z_attack",
+        "boss_n0FA_attack"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_firering1.mdx",
+      "ids": [
+        "boss_n04U_line",
+        "boss_n04U_instant",
+        "boss_n086_point",
+        "boss_n0DG_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_firering1.mdx",
+          "sha256": "bdc795b3fc3032d7e39dd791d963630d0f99e4a6f1f4428296db9b4491f3de77"
+        },
+        {
+          "path": "war3mapImported\\eff_firering1.mdx",
+          "sha256": "bdc795b3fc3032d7e39dd791d963630d0f99e4a6f1f4428296db9b4491f3de77"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "hydraliskimpact.mdx",
+      "ids": [
+        "boss_n04U_line",
+        "boss_n04U_instant",
+        "boss_n0BO_line",
+        "boss_n0BR_line",
+        "boss_n0DG_instant"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "frostwyrmmissile.mdx",
+      "ids": [
+        "boss_n04W_attack",
+        "boss_n04W_instant",
+        "boss_n0BP_attack",
+        "boss_n0BP_line",
+        "boss_n0BP_instant",
+        "boss_n0E7_attack"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_sand3.mdx",
+      "ids": [
+        "boss_n04X_line",
+        "boss_n07Y_line",
+        "boss_n0B4_line",
+        "boss_n0BB_line",
+        "boss_n0E3_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_sand3.mdx",
+          "sha256": "fb28b1126c2891968bbd0d149d9b6b781096752e043a9cdaa74127f831a81dbc"
+        },
+        {
+          "path": "war3mapImported\\eff_sand3.mdx",
+          "sha256": "fb28b1126c2891968bbd0d149d9b6b781096752e043a9cdaa74127f831a81dbc"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_rock.mdx",
+      "ids": [
+        "boss_n04X_point",
+        "boss_n0BH_point",
+        "boss_n0BY_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_rock.mdx",
+          "sha256": "b39435f4716ce63c774c882c105d8c9ad84cc1620c7228896df4c061323e5e82"
+        },
+        {
+          "path": "war3mapImported\\eff_rock.mdx",
+          "sha256": "b39435f4716ce63c774c882c105d8c9ad84cc1620c7228896df4c061323e5e82"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "druidofthetalonmissile.mdx",
+      "ids": [
+        "boss_n054_attack",
+        "boss_n0BQ_attack",
+        "boss_n0BQ_line",
+        "boss_n0DF_attack"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_magic.mdx",
+      "ids": [
+        "boss_n054_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_magic.mdx",
+          "sha256": "e089c377e8655fd7e239558683c0497300dabf56f549e51a3e92cf5cfe2878d6"
+        },
+        {
+          "path": "war3mapImported\\eff_magic.mdx",
+          "sha256": "e089c377e8655fd7e239558683c0497300dabf56f549e51a3e92cf5cfe2878d6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmd_effect1.mdx",
+      "ids": [
+        "boss_n05T_point",
+        "boss_n0BF_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmd_effect1.mdx",
+          "sha256": "b36cada1bdf2a4178ba5ca4b257a15a2f0a94467dc56037190e558e4b7ff2463"
+        },
+        {
+          "path": "war3mapImported\\nmd_effect1.mdx",
+          "sha256": "b36cada1bdf2a4178ba5ca4b257a15a2f0a94467dc56037190e558e4b7ff2463"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_tidaleruption.mdx",
+      "ids": [
+        "boss_n05T_instant",
+        "boss_n0EU_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_tidaleruption.mdx",
+          "sha256": "e372c5b64fc74e3e2d3090b3ebd0d0910842d106de8779f2ab93935765749190"
+        },
+        {
+          "path": "war3mapImported\\eff_tidaleruption.mdx",
+          "sha256": "e372c5b64fc74e3e2d3090b3ebd0d0910842d106de8779f2ab93935765749190"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_thaithanhkiemtarget.mdx",
+      "ids": [
+        "boss_n05V_line",
+        "boss_n05V_instant",
+        "boss_n05X_line",
+        "boss_n07Q_line",
+        "boss_n0BZ_line",
+        "boss_n0CA_instant",
+        "boss_n0ET_line",
+        "boss_n0ET_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_thaithanhkiemtarget.mdx",
+          "sha256": "3b7e0825f8df42613c200129c69c922019f8b725e402514eb57a52a4895b18ca"
+        },
+        {
+          "path": "war3mapImported\\vdk_thaithanhkiemtarget.mdx",
+          "sha256": "3b7e0825f8df42613c200129c69c922019f8b725e402514eb57a52a4895b18ca"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_dacaubong5.mdx",
+      "ids": [
+        "boss_n05W_instant",
+        "boss_n0FC_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_dacaubong5.mdx",
+          "sha256": "6ddecb4b43934e5d8ad6403be4aa2bd9c31f82ab5f99d5be054bc79dfc5df526"
+        },
+        {
+          "path": "war3mapImported\\cbb_dacaubong5.mdx",
+          "sha256": "6ddecb4b43934e5d8ad6403be4aa2bd9c31f82ab5f99d5be054bc79dfc5df526"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_huyenvukiemtran.mdx",
+      "ids": [
+        "boss_n05X_point",
+        "boss_n0FF_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_huyenvukiemtran.mdx",
+          "sha256": "d0d2c31d68a90925401218022a850ac85632f81479769fdfae1dddff68022929"
+        },
+        {
+          "path": "war3mapImported\\vdk_huyenvukiemtran.mdx",
+          "sha256": "d0d2c31d68a90925401218022a850ac85632f81479769fdfae1dddff68022929"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "blinkcaster.mdx",
+      "ids": [
+        "boss_n05X_point",
+        "boss_n0FF_point"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_firestone2.mdx",
+      "ids": [
+        "boss_n06W_point",
+        "boss_n0DR_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_firestone2.mdx",
+          "sha256": "dc91992c7b403379daf56a85c1f46f16675ed11b41d89fe0d9a58af32c924870"
+        },
+        {
+          "path": "war3mapImported\\eff_firestone2.mdx",
+          "sha256": "dc91992c7b403379daf56a85c1f46f16675ed11b41d89fe0d9a58af32c924870"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cd_effect2.mdx",
+      "ids": [
+        "boss_n072_line",
+        "boss_n0E9_line",
+        "boss_n0EV_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cd_effect2.mdx",
+          "sha256": "1bd34ea39027a5ade37adb25df51e30ba016ee3b53b9e3ae66b2b85fbf3c01b9"
+        },
+        {
+          "path": "war3mapImported\\cd_effect2.mdx",
+          "sha256": "1bd34ea39027a5ade37adb25df51e30ba016ee3b53b9e3ae66b2b85fbf3c01b9"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbq_tuyquyen4.mdx",
+      "ids": [
+        "boss_n072_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbq_tuyquyen4.mdx",
+          "sha256": "c5d5f4526ed88e73e4efebac1c1ec54a44e7e0c84a2f56a79e07dc179986fbf3"
+        },
+        {
+          "path": "war3mapImported\\cbq_tuyquyen4.mdx",
+          "sha256": "c5d5f4526ed88e73e4efebac1c1ec54a44e7e0c84a2f56a79e07dc179986fbf3"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_effect1.mdx",
+      "ids": [
+        "boss_n072_instant",
+        "boss_n0B4_instant",
+        "boss_n0B8_instant",
+        "boss_n0BY_instant",
+        "boss_n0DU_instant",
+        "boss_n0EX_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_effect1.mdx",
+          "sha256": "fc0aa44fdd1a5d6b2eb437de8a9ded5dbdf9845c1bc8ab03f4b58531d6bd57b4"
+        },
+        {
+          "path": "war3mapImported\\eff_effect1.mdx",
+          "sha256": "fc0aa44fdd1a5d6b2eb437de8a9ded5dbdf9845c1bc8ab03f4b58531d6bd57b4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_gioloc2.mdx",
+      "ids": [
+        "boss_n073_line",
+        "boss_n073_point",
+        "boss_n0C5_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_gioloc2.mdx",
+          "sha256": "fd468355f6469a9686fb50a747fc871d6b87eae6a1158c55394c5cb1594ac10c"
+        },
+        {
+          "path": "war3mapImported\\eff_gioloc2.mdx",
+          "sha256": "fd468355f6469a9686fb50a747fc871d6b87eae6a1158c55394c5cb1594ac10c"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndth_burst.mdx",
+      "ids": [
+        "boss_n073_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndth_burst.mdx",
+          "sha256": "6c4ee606d3e6b171c8471bf3c8d097f1d4ca2c65d8469ce58ba463f5d0143aee"
+        },
+        {
+          "path": "war3mapImported\\ndth_burst.mdx",
+          "sha256": "6c4ee606d3e6b171c8471bf3c8d097f1d4ca2c65d8469ce58ba463f5d0143aee"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_firebeam.mdx",
+      "ids": [
+        "boss_n074_line",
+        "boss_n0DS_line",
+        "boss_n0FB_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_firebeam.mdx",
+          "sha256": "d8808f730eb9708eaba253680b255fda3f3e732ba97fd6868a9191c747d05f8d"
+        },
+        {
+          "path": "war3mapImported\\eff_firebeam.mdx",
+          "sha256": "d8808f730eb9708eaba253680b255fda3f3e732ba97fd6868a9191c747d05f8d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_impale.mdx",
+      "ids": [
+        "boss_n074_instant",
+        "boss_n0DS_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_impale.mdx",
+          "sha256": "d8b4881f275da3d63e08cf9ef174ec5bb929f425bae05e50e614e764c870f022"
+        },
+        {
+          "path": "war3mapImported\\eff_impale.mdx",
+          "sha256": "d8b4881f275da3d63e08cf9ef174ec5bb929f425bae05e50e614e764c870f022"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_blackarrow.mdx",
+      "ids": [
+        "boss_n075_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_blackarrow.mdx",
+          "sha256": "7b8f5c7fe3282d5e4956428a7eca62999e93733b5d071e7e392b7138259d4d74"
+        },
+        {
+          "path": "war3mapImported\\eff_blackarrow.mdx",
+          "sha256": "7b8f5c7fe3282d5e4956428a7eca62999e93733b5d071e7e392b7138259d4d74"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_blackhole.mdx",
+      "ids": [
+        "boss_n075_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_blackhole.mdx",
+          "sha256": "80d55c5776d578369552fd4a2f6ee0404c16468b8f5a3bd8f8aea3469d37d9cc"
+        },
+        {
+          "path": "war3mapImported\\eff_blackhole.mdx",
+          "sha256": "80d55c5776d578369552fd4a2f6ee0404c16468b8f5a3bd8f8aea3469d37d9cc"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_flame1.mdx",
+      "ids": [
+        "boss_n07N_point",
+        "boss_n07N_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_flame1.mdx",
+          "sha256": "561f81f5df8412fc4dc2d2d3871e5a803f2b45111b0de3bc09fdc113ebf58ef1"
+        },
+        {
+          "path": "war3mapImported\\eff_flame1.mdx",
+          "sha256": "561f81f5df8412fc4dc2d2d3871e5a803f2b45111b0de3bc09fdc113ebf58ef1"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "frostnovatarget.mdx",
+      "ids": [
+        "boss_n07O_point"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "vdb_cankhonquyet.mdx",
+      "ids": [
+        "boss_n07Q_instant",
+        "boss_n0F3_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_cankhonquyet.mdx",
+          "sha256": "8bc879ca2bd8aa3ede60c256bbae100bbbd1a7c15f0e30642b5eb6d2b73a0d35"
+        },
+        {
+          "path": "war3mapImported\\vdb_cankhonquyet.mdx",
+          "sha256": "8bc879ca2bd8aa3ede60c256bbae100bbbd1a7c15f0e30642b5eb6d2b73a0d35"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_slash.mdx",
+      "ids": [
+        "boss_n07R_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_slash.mdx",
+          "sha256": "34bf1e6901eaf7f2955a4b146f7f22ce078666a3daa0a5dedf97dc01653ff02b"
+        },
+        {
+          "path": "war3mapImported\\eff_slash.mdx",
+          "sha256": "34bf1e6901eaf7f2955a4b146f7f22ce078666a3daa0a5dedf97dc01653ff02b"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_blackdragon.mdx",
+      "ids": [
+        "boss_n07R_instant",
+        "boss_n0F0_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_blackdragon.mdx",
+          "sha256": "bdf9f50ef8f888b4c81291480013c2dd796ae735cbac60500318049876c5b775"
+        },
+        {
+          "path": "war3mapImported\\eff_blackdragon.mdx",
+          "sha256": "bdf9f50ef8f888b4c81291480013c2dd796ae735cbac60500318049876c5b775"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "catapultmissile.mdx",
+      "ids": [
+        "boss_n07X_line",
+        "boss_n07X_point",
+        "boss_n0E3_line"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "rainoffiretarget.mdx",
+      "ids": [
+        "boss_n080_point",
+        "boss_n08B_point",
+        "boss_n0DT_point",
+        "boss_n0DU_point",
+        "boss_n0DZ_point"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_rockmissile.mdx",
+      "ids": [
+        "boss_n081_instant",
+        "boss_n0DO_instant",
+        "boss_n0E3_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_rockmissile.mdx",
+          "sha256": "8252f3c670027e7799730294fcb9453f3dc00fdbce8cf4305e19f113893b2803"
+        },
+        {
+          "path": "war3mapImported\\eff_rockmissile.mdx",
+          "sha256": "8252f3c670027e7799730294fcb9453f3dc00fdbce8cf4305e19f113893b2803"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "ndth_tadoccong.mdx",
+      "ids": [
+        "boss_n082_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndth_tadoccong.mdx",
+          "sha256": "06743b9d678f1b55b106d47b87ed534f054a969f70a0e1908d41ef29d6e7726e"
+        },
+        {
+          "path": "war3mapImported\\ndth_tadoccong.mdx",
+          "sha256": "06743b9d678f1b55b106d47b87ed534f054a969f70a0e1908d41ef29d6e7726e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "breathoffrostmissile.mdx",
+      "ids": [
+        "boss_n085_line",
+        "boss_n0F1_line"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_kangdao.mdx",
+      "ids": [
+        "boss_n086_line",
+        "boss_n0DE_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_kangdao.mdx",
+          "sha256": "f7be810cba723161ffa3fdc1b3827ab640d7b6ddab443b52f370469699824486"
+        },
+        {
+          "path": "war3mapImported\\eff_kangdao.mdx",
+          "sha256": "f7be810cba723161ffa3fdc1b3827ab640d7b6ddab443b52f370469699824486"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "cbb_effect1.mdx",
+      "ids": [
+        "boss_n088_point",
+        "boss_n08C_point",
+        "boss_n0DE_point",
+        "boss_n0DO_line",
+        "boss_n0FA_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\cbb_effect1.mdx",
+          "sha256": "e17b4f1a2ffc5a369813af9b24b92eafad282e4c8cf92abb9c67eefeae549f11"
+        },
+        {
+          "path": "war3mapImported\\cbb_effect1.mdx",
+          "sha256": "e17b4f1a2ffc5a369813af9b24b92eafad282e4c8cf92abb9c67eefeae549f11"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dgt_effect1.mdx",
+      "ids": [
+        "boss_n089_point",
+        "boss_n0E0_point",
+        "boss_n0E5_point",
+        "boss_n0EX_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dgt_effect1.mdx",
+          "sha256": "7bb51ac0eab86d0d7cb9cfcb3fb829bf621367580b38b9536e3342e94618ac69"
+        },
+        {
+          "path": "war3mapImported\\dgt_effect1.mdx",
+          "sha256": "7bb51ac0eab86d0d7cb9cfcb3fb829bf621367580b38b9536e3342e94618ac69"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_frost.mdx",
+      "ids": [
+        "boss_n08A_point",
+        "boss_n0BF_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_frost.mdx",
+          "sha256": "af1ebadd036230cc6bc6cf2f181e77f229b538b0d60f9d504a429959b55ba207"
+        },
+        {
+          "path": "war3mapImported\\eff_frost.mdx",
+          "sha256": "af1ebadd036230cc6bc6cf2f181e77f229b538b0d60f9d504a429959b55ba207"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_darkbomb.mdx",
+      "ids": [
+        "boss_n08D_point",
+        "boss_n0DG_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_darkbomb.mdx",
+          "sha256": "0885ddaba67aeddac2040a2324e581629add2989c792756c533b101bac35456d"
+        },
+        {
+          "path": "war3mapImported\\eff_darkbomb.mdx",
+          "sha256": "0885ddaba67aeddac2040a2324e581629add2989c792756c533b101bac35456d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_poinova.mdx",
+      "ids": [
+        "boss_n08F_attack"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_poinova.mdx",
+          "sha256": "10852b1b65da613e67dd3a96aa9cf04abe2071a87752acf9f4f8b18c0f8bd4f4"
+        },
+        {
+          "path": "war3mapImported\\eff_poinova.mdx",
+          "sha256": "10852b1b65da613e67dd3a96aa9cf04abe2071a87752acf9f4f8b18c0f8bd4f4"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "abilities\\weapons\\hydraliskimpact\\hydraliskimpact.mdx",
+      "ids": [
+        "boss_n08F_attack"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_earth111.mdx",
+      "ids": [
+        "boss_n08G_attack",
+        "boss_n0B4_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_earth111.mdx",
+          "sha256": "08915e545df30d93ae4b6a2b9258d925612068ae76e0a9c096a24b099a831038"
+        },
+        {
+          "path": "war3mapImported\\eff_earth111.mdx",
+          "sha256": "08915e545df30d93ae4b6a2b9258d925612068ae76e0a9c096a24b099a831038"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_poieffect1.mdx",
+      "ids": [
+        "boss_n08G_point",
+        "boss_n0BI_point",
+        "boss_n0DS_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_poieffect1.mdx",
+          "sha256": "b44d534f004515e5416af1527c9d9e88d18d60ea85922d3762fd34cbc713e3ad"
+        },
+        {
+          "path": "war3mapImported\\eff_poieffect1.mdx",
+          "sha256": "b44d534f004515e5416af1527c9d9e88d18d60ea85922d3762fd34cbc713e3ad"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_lightning2.mdx",
+      "ids": [
+        "boss_n08V_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_lightning2.mdx",
+          "sha256": "bd36e7338b78fec12ba8b4db8f5581f9b7e2128352f63c0ef1c6078543e90dc6"
+        },
+        {
+          "path": "war3mapImported\\eff_lightning2.mdx",
+          "sha256": "bd36e7338b78fec12ba8b4db8f5581f9b7e2128352f63c0ef1c6078543e90dc6"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_spear.mdx",
+      "ids": [
+        "boss_n0AY_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_spear.mdx",
+          "sha256": "5ee528baabcd13427190e84eeeb325f5f31b9c676c25d030eea171c850640eab"
+        },
+        {
+          "path": "war3mapImported\\eff_spear.mdx",
+          "sha256": "5ee528baabcd13427190e84eeeb325f5f31b9c676c25d030eea171c850640eab"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "darkportaltarget.mdx",
+      "ids": [
+        "boss_n0AZ_point"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "eff_darknova.mdx",
+      "ids": [
+        "boss_n0B3_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_darknova.mdx",
+          "sha256": "af94930abc4bbe28f17d55bf384b30d9ebe2ab8b1bd090ac11a228efe893c681"
+        },
+        {
+          "path": "war3mapImported\\eff_darknova.mdx",
+          "sha256": "af94930abc4bbe28f17d55bf384b30d9ebe2ab8b1bd090ac11a228efe893c681"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_hacam1.mdx",
+      "ids": [
+        "boss_n0B3_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_hacam1.mdx",
+          "sha256": "7e72d60592893e3ef1b90485db8dd4ee2f43d168ea455a7dafdf1752cbd6c972"
+        },
+        {
+          "path": "war3mapImported\\eff_hacam1.mdx",
+          "sha256": "7e72d60592893e3ef1b90485db8dd4ee2f43d168ea455a7dafdf1752cbd6c972"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thieuameffect.mdx",
+      "ids": [
+        "boss_n0B5_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thieuameffect.mdx",
+          "sha256": "215b3008a0ff188400c00836ecefe0f406fbd28ea5e39feb671a81fd50f2749a"
+        },
+        {
+          "path": "war3mapImported\\vdb_thieuameffect.mdx",
+          "sha256": "215b3008a0ff188400c00836ecefe0f406fbd28ea5e39feb671a81fd50f2749a"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdk_trienmongbuff.mdx",
+      "ids": [
+        "boss_n0BG_point"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdk_trienmongbuff.mdx",
+          "sha256": "70a73d15c1fe3515b2961f469134cfc7f9d9e03c4c7f12eb065efaa13cbcf435"
+        },
+        {
+          "path": "war3mapImported\\vdk_trienmongbuff.mdx",
+          "sha256": "70a73d15c1fe3515b2961f469134cfc7f9d9e03c4c7f12eb065efaa13cbcf435"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_frosteffect2.mdx",
+      "ids": [
+        "boss_n0BJ_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_frosteffect2.mdx",
+          "sha256": "a72e7bd44d9f866c91f43edf2d8ebc7caf79cc758e3dc768ecbf24dba054edf7"
+        },
+        {
+          "path": "war3mapImported\\eff_frosteffect2.mdx",
+          "sha256": "a72e7bd44d9f866c91f43edf2d8ebc7caf79cc758e3dc768ecbf24dba054edf7"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_huyetthuong.mdx",
+      "ids": [
+        "boss_n0BO_line",
+        "boss_n0BR_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_huyetthuong.mdx",
+          "sha256": "a60d7d34fedbd104d57a297ccf49582b6c583640b61b3f336daa23dc45e25235"
+        },
+        {
+          "path": "war3mapImported\\eff_huyetthuong.mdx",
+          "sha256": "a60d7d34fedbd104d57a297ccf49582b6c583640b61b3f336daa23dc45e25235"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_huyetlien2.mdx",
+      "ids": [
+        "boss_n0BO_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_huyetlien2.mdx",
+          "sha256": "2162c8f2fe3e18991c0c8f306d42cf203ff3627587af46eea14f77bf3d965836"
+        },
+        {
+          "path": "war3mapImported\\eff_huyetlien2.mdx",
+          "sha256": "2162c8f2fe3e18991c0c8f306d42cf203ff3627587af46eea14f77bf3d965836"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "blizzardtarget.mdx",
+      "ids": [
+        "boss_n0BP_point"
+      ],
+      "archives": [
+        null,
+        null
+      ],
+      "status": "unresolved"
+    },
+    {
+      "name": "ndth_attack_thuongthan.mdx",
+      "ids": [
+        "boss_n0C4_attack",
+        "boss_n0C4_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\ndth_attack_thuongthan.mdx",
+          "sha256": "fb453fbb28529c428f7d1c728bf2636419c9abf02006f13664efbdd0b6f3fafd"
+        },
+        {
+          "path": "war3mapImported\\ndth_attack_thuongthan.mdx",
+          "sha256": "fb453fbb28529c428f7d1c728bf2636419c9abf02006f13664efbdd0b6f3fafd"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "dmak_haptinhshuken2.mdx",
+      "ids": [
+        "boss_n0E4_instant",
+        "boss_n0EW_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\dmak_haptinhshuken2.mdx",
+          "sha256": "fe541db093250a52fd2aae17d703d5ab4d90944578494b939e05a343daa105c2"
+        },
+        {
+          "path": "war3mapImported\\dmak_haptinhshuken2.mdx",
+          "sha256": "fe541db093250a52fd2aae17d703d5ab4d90944578494b939e05a343daa105c2"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "vdb_thattinhcast.mdx",
+      "ids": [
+        "boss_n0E5_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\vdb_thattinhcast.mdx",
+          "sha256": "68370aaf589e4c3e58abe6670bc3d6c669c12377b816b81978ea0b464e7bcfc8"
+        },
+        {
+          "path": "war3mapImported\\vdb_thattinhcast.mdx",
+          "sha256": "68370aaf589e4c3e58abe6670bc3d6c669c12377b816b81978ea0b464e7bcfc8"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "nmk_vantuonghoasen.mdx",
+      "ids": [
+        "boss_n0EU_instant"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\nmk_vantuonghoasen.mdx",
+          "sha256": "8b3e80279880a56ee734ac76df27cffe1e9634c5cb1870cd4e47a327b4390501"
+        },
+        {
+          "path": "war3mapImported\\nmk_vantuonghoasen.mdx",
+          "sha256": "8b3e80279880a56ee734ac76df27cffe1e9634c5cb1870cd4e47a327b4390501"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_blackslash.mdx",
+      "ids": [
+        "boss_n0FE_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_blackslash.mdx",
+          "sha256": "903945ba37cb3354f9dfc85cfc639dbb4a478cb55a6c39cad68cf419ba4a36ac"
+        },
+        {
+          "path": "war3mapImported\\eff_blackslash.mdx",
+          "sha256": "903945ba37cb3354f9dfc85cfc639dbb4a478cb55a6c39cad68cf419ba4a36ac"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "eff_bloodex.mdx",
+      "ids": [
+        "boss_n0FE_line"
+      ],
+      "archives": [
+        {
+          "path": "war3mapImported\\eff_bloodex.mdx",
+          "sha256": "3bf8e52d4e6e6fb8813f7f7fa5f6fc6a23a53037140353f9cb8dc2ad0ce601e3"
+        },
+        {
+          "path": "war3mapImported\\eff_bloodex.mdx",
+          "sha256": "3bf8e52d4e6e6fb8813f7f7fa5f6fc6a23a53037140353f9cb8dc2ad0ce601e3"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "war3map.w3a",
+      "archives": [
+        {
+          "path": "war3map.w3a",
+          "sha256": "368b6508a01fba2bc9121c21130098aab1c103a25afce8ba2e5afb79a66b3914"
+        },
+        {
+          "path": "war3map.w3a",
+          "sha256": "368b6508a01fba2bc9121c21130098aab1c103a25afce8ba2e5afb79a66b3914"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "war3map.w3u",
+      "archives": [
+        {
+          "path": "war3map.w3u",
+          "sha256": "1bc97d255c30ffdd06106c4e6285a831482d84f9660d72fe8190ff070c21f37e"
+        },
+        {
+          "path": "war3map.w3u",
+          "sha256": "1bc97d255c30ffdd06106c4e6285a831482d84f9660d72fe8190ff070c21f37e"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "war3map.w3i",
+      "archives": [
+        {
+          "path": "war3map.w3i",
+          "sha256": "8abd948eff3fff36eefd7cc398587c5e78df2b501827840b7c72fb98dacd2fcd"
+        },
+        {
+          "path": "war3map.w3i",
+          "sha256": "8abd948eff3fff36eefd7cc398587c5e78df2b501827840b7c72fb98dacd2fcd"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "war3map.w3e",
+      "archives": [
+        {
+          "path": "war3map.w3e",
+          "sha256": "67b6161fa84de07cacbefc168272b499cb3dd029d2ebe8e4a6b01a72f991ba5d"
+        },
+        {
+          "path": "war3map.w3e",
+          "sha256": "67b6161fa84de07cacbefc168272b499cb3dd029d2ebe8e4a6b01a72f991ba5d"
+        }
+      ],
+      "status": "identical"
+    },
+    {
+      "name": "war3map.j",
+      "archives": [
+        {
+          "path": "war3map.j",
+          "sha256": "a42f38b6efe2eb4af29a1bdd5044eb82990296cec4cdc0c88821435f750ace7c"
+        },
+        null
+      ],
+      "status": "original-only"
+    }
+  ]
+}

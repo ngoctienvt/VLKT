@@ -1,0 +1,26 @@
+{
+  "unitId": "n0DS",
+  "name": "Huyết Nhãn",
+  "abilities": {
+    "attack": {
+      "fn": "zFZ",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DS: FE = BaseDamage*OV(=1)*nI0o8*5 → zFZ(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zlk",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0DS fw*OV*nI0o8*16 -> zlk"
+    },
+    "line": {
+      "fn": "zLT",
+      "feCoef": 32,
+      "feSource": "jass:z0K n0DS: FE = BaseDamage*OV*nI0o8*32 → zLT(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zLQ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0DS: FE = BaseDamage*OV*nI0o8*16 → zLQ(lA,FE)"
+    }
+  }
+}

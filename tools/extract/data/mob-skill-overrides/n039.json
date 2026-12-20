@@ -1,0 +1,21 @@
+{
+  "unitId": "n039",
+  "name": "Pháp Sư Tây Hạ",
+  "abilities": {
+    "attack": {
+      "fn": "zq8",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n039: FE = BaseDamage*OV(=1)*nI0o8*5 → zq8(lA,BL,WV,FE,z8c(lA))"
+    },
+    "point": {
+      "fn": "ziw",
+      "feCoef": 16,
+      "feSource": "jass:z0C n039 fw*OV*nI0o8*16 -> ziw"
+    },
+    "line": {
+      "fn": "zi9",
+      "feCoef": 16,
+      "feSource": "jass:z0K n039: FE = BaseDamage*OV*nI0o8*16 → zi9(lA,FE)"
+    }
+  }
+}

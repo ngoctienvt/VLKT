@@ -1,0 +1,63 @@
+{
+  "functionName": "zLP",
+  "template": "area",
+  "jass": "zLP -> qqap0: (21 + 12*Fg) điểm ngẫu nhiên trong ô vuông ±220 WC3, mỗi 0,12s; zLv chờ 10 nhịp rồi nổ r160",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.5,
+    "damageKind": "Physical",
+    "waves": 21,
+    "wavesPerLevel": 0,
+    "waveInterval": 0.12,
+    "delay": 0.12,
+    "scatterSquareHalf": 3.4375,
+    "scatterImpactDelay": 0.3125,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zLP",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "VDK_huyenvukiemtran.mdl",
+      "anchor": "target",
+      "repeat": 21,
+      "every": 0.12,
+      "at": 0.12,
+      "radius": 3.4375,
+      "square": true,
+      "scale": 1.25,
+      "heightOffset": 7.1875
+    },
+    {
+      "kind": "hit",
+      "model": "BlinkCaster.mdl",
+      "anchor": "target"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLP V5a .12; P6=21+12*Fg",
+    "scatter": "jass:qqap0 GetRandomReal(c7-220,c7+220), GetRandomReal(cZ-220,cZ+220)",
+    "impact": "jass:zLv P2=10; mD27w GroupEnumUnitsInRange r160; zzQ 100/1",
+    "vfx": "jass:Pl VDK_huyenvukiemtran.mdl; Pc BlinkCaster.mdl"
+  },
+  "perUnit": {
+    "n05X.point": {
+      "effect": {
+        "waves": 33
+      }
+    },
+    "n0FF.point": {
+      "effect": {
+        "waves": 45
+      }
+    }
+  }
+}

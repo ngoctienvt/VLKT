@@ -1,0 +1,27 @@
+{
+  "unitId": "n0DW",
+  "name": "Đào Mẫn Nhi",
+  "abilities": {
+    "line": {
+      "fn": "zm8",
+      "feCoef": 30,
+      "targeting": "point",
+      "feSource": "jass:z0K n0DW: fw*OV*nI0o8*30 → zm8(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zm8",
+      "feCoef": 20,
+      "targeting": "point",
+      "range": 14.0625,
+      "spreadEven": true,
+      "waves": 12,
+      "spreadOffsetDeg": 0,
+      "feSource": "jass:z0X n0DW: 12 lần zm8 theo ilqu, mỗi lần 30wc3/flaj"
+    },
+    "attack": {
+      "fn": "zHa",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0DW fw*OV*nI0o8*5 → zHa(lA,FE,BL)"
+    }
+  }
+}

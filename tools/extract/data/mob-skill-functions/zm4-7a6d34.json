@@ -1,0 +1,11 @@
+{
+  "functionName": "zm4",
+  "template": "sect",
+  "sectSkill": "thieu_lam_08",
+  "jass": "zm4: Phong Ma Côn Pháp, ehh3f Dec=8, flaj=1/32s",
+  "sources": {
+    "reuse": "jass:zm4 TLTG ô 8",
+    "timing": "jass:ehh3f Dec=8, flaj=1/32s",
+    "damage": "jass:zm4 FE thay sát thương theo cấp"
+  }
+}

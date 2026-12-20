@@ -1,0 +1,76 @@
+{
+  "functionName": "zlL",
+  "template": "area",
+  "jass": "zlL -> zlV rXwe; 0+25*40 wc3, flaj, r150, Internal",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "length": 15.625,
+    "missileStartOffset": 0,
+    "travelSpeed": 12.5,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "branchAnglesDeg": [
+      0,
+      -15,
+      15,
+      -30,
+      30,
+      -45,
+      45
+    ],
+    "absoluteBranchAngles": false,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zlL",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_zlL",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zlL",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "NMD_tuyykhuc.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        -15,
+        15,
+        -30,
+        30,
+        -45,
+        45
+      ],
+      "anglesRelative": true,
+      "speed": 12.5,
+      "distance": 15.625,
+      "heightOffset": 0.78125,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "NMD_tuyykhuc.mdl",
+      "anchor": "chest",
+      "count": 1
+    }
+  ]
+}

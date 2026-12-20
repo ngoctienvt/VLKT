@@ -1,0 +1,21 @@
+{
+  "unitId": "n085",
+  "name": "Độc Giác Băng Thú",
+  "abilities": {
+    "line": {
+      "fn": "zHF",
+      "feCoef": 16,
+      "feSource": "jass:z0K n085: FE = BaseDamage*OV*nI0o8*16 → zHF(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zHc",
+      "feCoef": 16,
+      "feSource": "jass:z0X n085: FE = BaseDamage*OV*nI0o8*16 → zHc(lA,FE,)"
+    },
+    "point": {
+      "fn": "zoV",
+      "feCoef": 16,
+      "feSource": "jass:z0C n085: fw*OV*nI0o8*16 → zoV(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64)"
+    }
+  }
+}

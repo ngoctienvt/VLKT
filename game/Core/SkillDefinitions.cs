@@ -64,12 +64,16 @@ public sealed class VfxStep
     public string Anchor { get; set; } = "target";   // chest | origin | overhead | target | caster
     public double At { get; set; }
     public double Hold { get; set; }
+    /// <summary>Explicit DestroyEffect time from spawn, including the Birth sequence.</summary>
+    public double? DestroyAfter { get; set; }
+    public bool RepeatFromCast { get; set; }
     public int Repeat { get; set; } = 1;
     public double Every { get; set; }
     public int Count { get; set; } = 1;
     public double Radius { get; set; }
     public double StartDeg { get; set; }
     public double StepDeg { get; set; }
+    public double RotationStepDeg { get; set; }
     public bool Centre { get; set; }
     public string CentreModel { get; set; } = "";
     public List<double> Angles { get; set; } = new();
@@ -81,6 +85,7 @@ public sealed class VfxStep
     public string EndModel { get; set; } = "";
     public List<double> BranchAngles { get; set; } = new();
     public double BranchScale { get; set; } = 1.0;
+    public double? BranchHeightOffset { get; set; }
     /// <summary>Tốc độ chạy hoạt hoạ của model khi lao (map gốc đặt 5 cho Bạo Lôi Phù).</summary>
     public double TimeScale { get; set; } = 1.0;
     public string From { get; set; } = "target";     // sweep xuất phát: target | caster
@@ -88,8 +93,11 @@ public sealed class VfxStep
     public List<double> Offsets { get; set; } = new();
     /// <summary>point: xoay model theo hướng thi triển (map gốc BlzSetSpecialEffectYaw của model cảnh báo đường thẳng).</summary>
     public bool Face { get; set; }
+    public double YawOffsetDeg { get; set; }
     public bool Square { get; set; }
     public double ForwardOffset { get; set; }
+    /// <summary>point: lần lặp thứ k đặt xa thêm k × StepForward mét theo hướng thi triển (hiệu ứng tạo-rồi-hủy mỗi nhịp quét).</summary>
+    public double StepForward { get; set; }
     public double HeightOffset { get; set; }
     public double FallSeconds { get; set; }
     public int WaveStride { get; set; } = 1;
@@ -119,6 +127,7 @@ public sealed class ProcDef
     public double ChancePerLevel { get; set; }
     public double ChanceCap { get; set; } = 100;
     public double DamageMultiplier { get; set; } = 1.0;
+    public double BonusHealPctMaxHp { get; set; }
     public double StunSeconds { get; set; }
     public int ExtraWaves { get; set; }
     public double ExtraDuration { get; set; }
@@ -210,14 +219,20 @@ public sealed partial class SkillEffectDef
     /// <summary>Số đòn (cùng thời điểm, mỗi đòn một lần tính sát thương).</summary>
     public int Hits { get; set; } = 1;
     public int Waves { get; set; } = 1;
+    public int WavesPerLevel { get; set; }
     public double WaveInterval { get; set; }
     /// <summary>Vùng nổ tiến một bước trước mỗi nhịp, tính từ điểm xuất chiêu cố định.</summary>
+    public double WaveLateralStep { get; set; }
     public double WaveAdvance { get; set; }
     public double WaveAngleDeg { get; set; }
+    /// <summary>Nonzero: rotate successive wave centers in world space, from WaveAngleDeg.</summary>
+    public double AbsoluteWaveStepDeg { get; set; }
     /// <summary>Mỗi đợt lấy lại vị trí hiện tại của người thi triển làm tâm (vùng quanh thân đi theo nhân vật).</summary>
     public bool FollowCaster { get; set; }
+    public bool StopWhenTargetDies { get; set; }
     /// <summary>Số kẻ trúng tối đa mỗi đợt, chọn ngẫu nhiên trong vùng; 0 = không giới hạn.</summary>
     public int MaxTargets { get; set; }
+    public bool FirstPlayerOnly { get; set; }
     /// <summary>Không mở lượt quét tiếp theo khi đã trúng đủ số mục tiêu này (jZuf8).</summary>
     public int MissileScanLimit { get; set; }
     /// <summary>Sát thương thuộc tính Quang: không chịu tương khắc ngũ hành, không bị hóa giải ngũ hành.</summary>
@@ -227,6 +242,7 @@ public sealed partial class SkillEffectDef
     /// <summary>Đạo phù dò đường: bay theo hướng thi triển tối đa ProbeRange, dừng ở kẻ địch đầu tiên cách đường bay
     /// ≤ ProbeRadius; từ điểm dừng phóng các nhánh Line theo BranchAnglesDeg (độ, lệch so với hướng bay).</summary>
     public List<double> BranchAnglesDeg { get; set; } = new();
+    public bool AbsoluteBranchAngles { get; set; }
     public double ProbeRange { get; set; }
     public double ProbeRadius { get; set; }
     public double ProbeSpeed { get; set; }
@@ -240,6 +256,8 @@ public sealed partial class SkillEffectDef
     /// <summary>Các buff gắn thêm lên mỗi mục tiêu trúng đòn, mỗi đợt một lần (map gốc gọi nhiều zz?(nguồn, đích, tỉ lệ %, giây)
     /// liền nhau; tỉ lệ ghi ở BuffDefinition.ControlRatePct để chịu kháng như mọi khống chế).</summary>
     public List<BuffDefinition> HitBuffs { get; set; } = new();
+    /// <summary>Applied once per victim before resolving the damage roll, including dodges.</summary>
+    public List<BuffDefinition> PreDamageDebuffs { get; set; } = new();
     /// <summary>Đạn chia đều 360° từ điểm đích (map gốc: A5×(360/n)+lệch, A5 = 1..n): n = Waves (+ExtraWaves của phụ hiệu),
     /// góc WC3 tuyệt đối, shape Line.</summary>
     public bool SpreadEven { get; set; }
@@ -248,6 +266,17 @@ public sealed partial class SkillEffectDef
     public double TravelSpeed { get; set; }
     /// <summary>JASS GroupEnumUnitsInRange tại đầu đạn sau mỗi bước flaj, kể cả ngoài hai đầu đoạn.</summary>
     public bool SampleMissileDisc { get; set; }
+    public double LaunchFacingJitterDeg { get; set; }
+    /// <summary>Mỗi đợt chốt lại hướng hiện tại của caster rồi phóng các nhánh theo WaveAngleDeg.</summary>
+    public bool LiveFacingVolley { get; set; }
+    public bool LiveFacingAbsolute { get; set; }
+    public double RandomBranchRotationMaxDeg { get; set; }
+    public double VolleyRotationMaxDeg { get; set; }
+    public List<double> VolleyRotationsDeg { get; set; } = new();
+    public bool ReverseFlight { get; set; }
+    public double MissileInterval { get; set; } = CombatWorld.MissileStep;
+    public bool UsePreviousFacing { get; set; }
+    public double TurnPerStepDeg { get; set; }
     /// <summary>Đạn bay dần xuất phát cách gốc chừng này mét theo hướng bay (map gốc: x + 50·cos(cS)); Length tính từ gốc, gồm cả đoạn này.</summary>
     public double MissileStartOffset { get; set; }
     /// <summary>Mục tiêu trúng đòn mất tỉ lệ này của nội lực hiện có (map gốc SetUnitState(mana, mana × (1 − x))).</summary>
@@ -255,6 +284,10 @@ public sealed partial class SkillEffectDef
     /// <summary>Mục tiêu trúng đòn mất tỉ lệ này của sinh lực hiện có, không qua phòng thủ và không làm chết
     /// (map gốc SetUnitState(life, life × (1 − x))).</summary>
     public double TargetHpLossPct { get; set; }
+    /// <summary>SetUnitState precedes VrK and is independent of the damage roll.</summary>
+    public bool ApplyHpLossBeforeRoll { get; set; }
+    /// <summary>zib: tính phần trăm trên sinh lực còn lại sau VrK.</summary>
+    public double PostDamageHpLossPct { get; set; }
     /// <summary>Hệ ngũ hành cố định của đòn (map gốc VrK(…, fa/fv/fM/f4/ft) = Kim/Mộc/Thủy/Hỏa/Thổ theo z8E);
     /// null = hệ của người thi triển (z8c).</summary>
     public ElementType? Element { get; set; }
@@ -269,15 +302,23 @@ public sealed partial class SkillEffectDef
     /// <summary>Mỗi đợt rơi ngẫu nhiên trong hình vuông cạnh 2 × giá trị này quanh điểm đích
     /// (map gốc GetRandomReal(x − h, x + h), GetRandomReal(y − h, y + h)).</summary>
     public double ScatterSquareHalf { get; set; }
+    /// <summary>Khoảng từ lúc chốt điểm rơi quanh người thi triển đến khi nổ.</summary>
+    public double ScatterImpactDelay { get; set; }
     public double Duration { get; set; }
     public double ProjectileSpeed { get; set; } = 16.0;
     public double DashDistance { get; set; } = 6.0;
     public bool DashDamages { get; set; }
     public double IgnoreDefensePct { get; set; }
+    public double ArmorCompensationCap { get; set; }
+    public double SnapshotEnemyRadius { get; set; }
+    public BuffDefinition? SnapshotDebuff { get; set; }
     public bool IgnoreDodge { get; set; }
     public double StunSeconds { get; set; }
     /// <summary>Heal: hồi thêm % sinh lực tối đa của người nhận.</summary>
     public double HealPctMaxHp { get; set; }
+    public double HealPctMaxHpPerLevel { get; set; }
+    public bool CleansesPoison { get; set; }
+    public bool CleansablePoison { get; set; }
     /// <summary>Heal theo Nội Kích (vd. NMK Như Ý Kim Đỉnh Công: 15% × (7+3L) × Nội Kích).</summary>
     public double HealScaleBase { get; set; }
     public double HealScalePerLevel { get; set; }

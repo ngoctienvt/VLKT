@@ -1,0 +1,70 @@
+{
+  "functionName": "zi9",
+  "template": "branch",
+  "jass": "zi9 -> bD5zd: 3 đợt cách 1s, mỗi đợt 9 đạn facing ±0/15/30/45/60; đạn +100 WC3, mỗi tick 15 WC3 và đổi hướng random ±45°, 100 tick, quét r100",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 3,
+    "waveInterval": 1,
+    "delay": 1,
+    "branchAnglesDeg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      -15,
+      -30,
+      -45,
+      -60
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 1.5625,
+    "length": 25,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "turnPerStepDeg": 45,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zi9",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2.5,
+        "modifiers": [
+          {
+            "source": "slow_boss_zi9",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zi9",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "RedDragonMissile.mdl",
+      "from": "caster",
+      "distance": 25,
+      "speed": 7.5,
+      "scale": 0.8
+    }
+  ],
+  "sources": {
+    "timer": "jass:zi9 V5a 1; DVY=3",
+    "geometry": "jass:bD5zd 9 góc; ziG +100 WC3; 100 tick ×15 WC3; random turn ±45°, GroupEnumUnitsInRange r100",
+    "damage": "jass:jP10 VrK WV FE, mỗi mục tiêu một lần",
+    "control": "jass:jP10 zzh 100/2.5",
+    "vfx": "jass:ziG RedDragonMissile.mdl Z+100"
+  }
+}

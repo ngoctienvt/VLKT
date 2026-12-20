@@ -1,0 +1,10 @@
+{
+  "functionName": "zm3",
+  "template": "sect",
+  "sectSkill": "thieu_lam_tt_02",
+  "jass": "zm3 → zmZ → mRz8 → zmY → dgs2b",
+  "sources": {
+    "damage": "jass:zm3 DhY replaces FE before proc; WG=0, 7% second wave; dgs2b WV fa",
+    "timing": "jass:mRz8 every 10 flaj; dgs2b 40 × 20wc3, radius 100, separate DTl"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "functionName": "zOu",
+  "template": "area",
+  "jass": "zOu → pb0rj → zOW → jNy69: 30 điểm ±500 WC3 theo hai trục, nổ sau 0.3s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.75,
+    "damageKind": "Physical",
+    "waves": 30,
+    "waveInterval": 0.2,
+    "delay": 0.2,
+    "followCaster": true,
+    "scatterSquareHalf": 7.8125,
+    "scatterImpactDelay": 0.3,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zOu",
+        "name": "Choáng",
+        "control": "Stun",
+        "controlRatePct": 100,
+        "isDebuff": true,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_explosion.mdl",
+      "anchor": "target"
+    }
+  ],
+  "sources": {
+    "geometry": "jass:pb0rj GetRandomReal x/y ±500 every .2; zOW .3s r240",
+    "damage": "jass:jNy69 VrK fW",
+    "control": "jass:jNy69 zzQ 100/2",
+    "vfx": "jass:pb0rj J9"
+  }
+}

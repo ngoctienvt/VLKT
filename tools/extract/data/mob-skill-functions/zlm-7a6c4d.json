@@ -1,0 +1,44 @@
+{
+  "functionName": "zlM",
+  "template": "area",
+  "jass": "zlM → bIbe: 5 nhịp cách 1s, r600wc3, Tê liệt 100% 0.5s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 9.375,
+    "damageKind": "Internal",
+    "waves": 5,
+    "waveInterval": 1,
+    "delay": 1,
+    "preDamageDebuffs": [
+      {
+        "id": "root_boss_zlM",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 0.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "ring",
+      "model": "DoomDeath.mdl",
+      "anchor": "target",
+      "repeat": 5,
+      "at": 1,
+      "every": 1,
+      "count": 19,
+      "radius": 4.6875,
+      "startDeg": 0,
+      "stepDeg": 20
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlM V5a 1.0 → bIbe",
+    "area": "jass:bIbe GroupEnumUnitsInRange r600",
+    "damage": "jass:bIbe VrK WV",
+    "control": "jass:bIbe zz5 100/0.5 before VrK WV on every pulse",
+    "vfx": "jass:bIbe AddSpecialEffect DoomDeath.mdl 0..360 step 20 r300"
+  }
+}

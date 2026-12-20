@@ -7,7 +7,12 @@ namespace VLKT.Core;
 public sealed class PendingStrike
 {
     public int CastId, StrikeIndex, EffectIndex, Wave, Level;
+    public double WaveAngleDeg;
+    public int MissileSeed;
     public double DueAt;
+    public bool ScatterLocked;
+    public PendingStrike? NextLaunch;
+    public int PoisonSourceStrike;
     public CombatEntity Caster = null!;
     public SkillDefinition Skill = null!;
     public double OriginX, OriginZ, DirX, DirZ, CenterX, CenterZ;
@@ -19,7 +24,10 @@ public sealed class PendingStrike
     public double ExtraBuffDuration;
     public BuffDefinition? ExtraBuff;
     /// <summary>Đạn bay dần (SkillEffectDef.TravelSpeed): quãng đường đã quét và các mục tiêu đã trúng.</summary>
+    public WanderingMissile? Flight;
     public double TravelFrom;
+    /// <summary>Đạn kéo người thi triển đã gặp điểm không đi được: quét nốt nhịp này rồi dừng.</summary>
+    public bool TravelBlocked;
     public System.Collections.Generic.HashSet<string>? TravelHits;
     /// <summary>Hiệu ứng con (OnHit / OnEnd) thay cho Skill.Effects[EffectIndex].</summary>
     public SkillEffectDef? Effect;
@@ -60,6 +68,8 @@ public sealed partial class CombatWorld
     private int _nextCastId = 1, _nextSpawnId = 1, _nextZoneId = 1;
 
     public event Action<SkillCastResult>? OnCast;
+    public event Action<MissileLaunchDto>? OnMissileLaunch;
+    public event Action<HitEventDto>? OnGroundWarning;
     public event Action<StrikeRecord>? OnStrike;
     public event Action<CombatEntity>? OnStopOrder;
     public event Action<BuffRecord>? OnBuff;
@@ -114,6 +124,22 @@ public sealed partial class CombatWorld
             ExecuteStrike(p);
         }
 
+        // Catch up projectile samples when a frame spans multiple missile ticks.
+        while (true)
+        {
+            PendingStrike? next = null;
+            foreach (var p in _pending)
+                if (p.DueAt <= Time + schedulingTolerance && (next == null || p.DueAt < next.DueAt) &&
+                    (p.Flight != null || p.TravelFrom > 0 && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).BurstOnContactOnly ||
+                        p.ScatterLocked && p.TravelFrom > 0 &&
+                        ((p.Effect ?? p.Skill.Effects[p.EffectIndex]).LaunchFacingJitterDeg > 0 ||
+                         (p.Effect ?? p.Skill.Effects[p.EffectIndex]).LiveFacingVolley) || p.TravelHits != null &&
+                        (p.Effect ?? p.Skill.Effects[p.EffectIndex]) is { SampleMissileDisc: true, MissileInterval: > schedulingTolerance }))
+                    next = p;
+            if (next == null) break;
+            _pending.Remove(next);
+            ExecuteStrike(next);
+        }
         TickDisplacements(dt);
         TickChannels(dt);
         BossRageRules.ApplyAura(AllEntities());

@@ -1,0 +1,21 @@
+{
+  "unitId": "n04S",
+  "name": "Ma Hô Ca La",
+  "abilities": {
+    "point": {
+      "fn": "zid",
+      "feCoef": 16,
+      "feSource": "jass:z0C n04S: fw*OV*nI0o8*16 → zid(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "z2t",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04S: fw*OV*nI0o8*16 -> z2t"
+    },
+    "instant": {
+      "fn": "z2k",
+      "feCoef": 16,
+      "feSource": "jass:z0X n04S: fw*OV*nI0o8*16 -> z2k"
+    }
+  }
+}

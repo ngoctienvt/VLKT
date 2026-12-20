@@ -1,0 +1,16 @@
+{
+  "unitId": "n03X",
+  "name": "Hoàng Hổ Vương",
+  "abilities": {
+    "point": {
+      "fn": "zHu",
+      "feCoef": 16,
+      "feSource": "jass:z0C n03X: FE = BaseDamage*OV*nI0o8*16 → zHu(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zOT",
+      "feCoef": 16,
+      "feSource": "jass:z0X n03X: fw*OV*nI0o8*16 → zOT(lA,FE,GetUnitFacing(lA))"
+    }
+  }
+}

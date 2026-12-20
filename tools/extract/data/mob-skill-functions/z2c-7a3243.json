@@ -1,0 +1,32 @@
+{
+  "functionName": "z2C",
+  "jass": "z2C: CBQ_tuyquyen4.mdl, 400wc3, FE Internal, Hỗn loạn 3s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "confuse_boss_z2C",
+        "name": "Hỗn loạn",
+        "isDebuff": true,
+        "control": "Confuse",
+        "duration": 3
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "CBQ_tuyquyen4.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:z2C 400wc3",
+    "damage": "jass:z2C call VrK(lA,lu,WV,FE,z8c(lA))",
+    "control": "call zzs(lA,lu,$64,3)",
+    "vfx": "jass:z2C AddSpecialEffect CBQ_tuyquyen4.mdl"
+  }
+}

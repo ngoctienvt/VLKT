@@ -1,0 +1,7 @@
+# 03 — Animation, VFX, mạng và nghiệm thu
+
+- [ ] Với mỗi chiêu, nối lệnh animation và model W3X với sequence, tốc độ, điểm gắn, hướng, scale và thời gian sống. So tư thế đứng/cưỡi nếu có, gồng, nhả, hồi, ngắt. Đối chiếu hiệu ứng trên người dùng, đạn, vùng đất, mục tiêu, buff và thời điểm biến mất. Ghi rõ asset thiếu hoặc thay thế; không coi hình gần giống là đã khớp.
+- [ ] Mở `--path game --windowed res://VfxLab.tscn -- hero=<phái> boss=<id> cast=<phím>`; lưu ảnh hoặc clip kèm timeline so với nguồn. Chồng vùng trúng Core lên cảnh báo, kiểm tâm xuất phát, góc, tầm, tốc độ, số làn, lần nổ và vệt tồn dư. Kiểm đòn thường, passive và proc qua điều kiện kích hoạt thật.
+- [ ] Host quyết định kết quả và hình học. Ghi debug theo cast ID, unit, skill, tick, vị trí, góc, scatter, hit và buff. So host/peer khi đổi hướng, di chuyển, ngắt, chết và nhiều boss cùng thi triển; không tự random lại, nhân đôi đòn hoặc để sót VFX.
+- [ ] Chạy test tập trung rồi `dotnet test Core.Tests`, build game, khởi động lại host/client bản mới và chạy `castall-smoke sects=<phái>` cho đủ 10 phái. Nếu né, giữ log và chạy lại có đối chứng. Kích hoạt đủ biến thể boss trong trận, không chỉ xem preview.
+- [ ] Báo riêng số có dữ liệu, đúng cơ chế, đúng animation/VFX và đồng bộ cho từng nhánh, hàm, ô và dòng gán. Đối chiếu từng dòng mô tả theo mục 7; đính kèm log, ảnh, sai số đo và nguyên nhân. Mọi lỗi mở quay lại bước nguồn hoặc combat, không hạ chuẩn test.

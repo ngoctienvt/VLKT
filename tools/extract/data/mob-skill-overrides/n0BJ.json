@@ -1,0 +1,21 @@
+{
+  "unitId": "n0BJ",
+  "name": "Trấn Mộ Thú",
+  "abilities": {
+    "point": {
+      "fn": "z2U",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0BJ: FE = BaseDamage*OV*nI0o8*16 → z2U(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zg5",
+      "feCoef": 20,
+      "feSource": "jass:z0X n0BJ: FE = BaseDamage*OV*nI0o8*20 → zg5(lA,FE,)"
+    },
+    "line": {
+      "fn": "zFA",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0BJ: FE = BaseDamage*OV*nI0o8*16 → zFA(lA,FE,cS)"
+    }
+  }
+}

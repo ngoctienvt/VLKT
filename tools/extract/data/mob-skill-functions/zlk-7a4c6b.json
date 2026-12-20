@@ -1,0 +1,41 @@
+{
+  "functionName": "zLk",
+  "template": "area",
+  "jass": "zLk → qZqwz: 33 nhịp, 0.12s, 160wc3, Phong bế 100% 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.5,
+    "damageKind": "Internal",
+    "waves": 33,
+    "delay": 0.12,
+    "waveInterval": 0.12,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zLk",
+        "name": "Phong bế",
+        "control": "Seal",
+        "isDebuff": true,
+        "duration": 1,
+        "controlRatePct": 100
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "BlizzardTarget.mdl",
+      "anchor": "target",
+      "at": 0.12,
+      "repeat": 33,
+      "every": 0.12,
+      "square": true,
+      "radius": 3.4375
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLk → qZqwz",
+    "area": "jass:qZqwz GroupEnumUnitsInRange 160wc3",
+    "damage": "jass:qZqwz VrK Internal FE",
+    "vfx": "jass:zLk/qZqwz BlizzardTarget"
+  }
+}

@@ -1,0 +1,970 @@
+{
+  "sectId": "nga_my",
+  "prefix": "NMK",
+  "branchId": "phat_gia",
+  "branchIds": [
+    "phat_gia"
+  ],
+  "idPrefix": "nga_my",
+  "potentialRules": [
+    {
+      "potential": "GanCot",
+      "stat": "MaxHp",
+      "perPoint": 10,
+      "step": 1
+    },
+    {
+      "potential": "ThanPhap",
+      "stat": "NoiKich",
+      "perPoint": 1,
+      "step": 1
+    }
+  ],
+  "potentialRulesSource": "jass:z8k nhánh B2[lk]==5 (B4=40 thay vì 30 → +10 MaxHp/Gân cốt) và z8Z nhánh B2[lk]==5 (+1 Nội kích/Thân pháp)",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "NoiPhong",
+          "base": 6,
+          "perLevel": 2
+        },
+        {
+          "stat": "MaxMpPct",
+          "base": 0.1,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "AttackBuffDurationPct",
+          "base": 0.08,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "DefenseBuffDurationPct",
+          "base": 0.08,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "HieuLucThuocPct",
+          "base": 0.1,
+          "perLevel": 0.02
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxa A1==1 z8A(6+2L), z8P(.1+.02L), z8m(oe/X6,.08+.02L), z8m(Bt,.1+.02L)"
+      }
+    },
+    "2": {
+      "tags": [
+        "thuy"
+      ],
+      "range": 10.9375,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Thuy",
+        "missileModel": "NMK_missile.mdl",
+        "impactModel": "NMK_targetdmg.mdl",
+        "attach": "weapon",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "NMK_missile.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "at": 0.21875,
+            "heightOffset": 1.5625,
+            "every": 0.21875,
+            "repeat": 2,
+            "speed": 20,
+            "distance": 13.75
+          },
+          {
+            "kind": "wave",
+            "model": "NMK_targetdmg.mdl"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "lineWidth": 3.125,
+          "length": 13.75,
+          "burstRadius": 2.1875,
+          "burstOnVictimOnly": true,
+          "delay": 0.25,
+          "waves": 2,
+          "waveInterval": 0.21875,
+          "travelSpeed": 20,
+          "procs": [
+            {
+              "name": "Phiêu Tuyết Xuyên Vân",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2
+            }
+          ],
+          "sources": {
+            "timing": "jass:rZf4 7 ticks between launches, zmH Z+100, wC5a 22 steps × 40wc3 first collision r100, zmL D5P r140 on victim without W9",
+            "damage": "jass:zm2 z8y(3.5+1.5L) (L1=500%), 2 đợt r=$64=100wc3 (rộng 3.125m), zmz +30 tốc đánh 5s; proc *2.0"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_nmk_ngoc_nu_as",
+            "name": "Ngọc Nữ Kiếm Pháp",
+            "isDebuff": false,
+            "duration": 5,
+            "modifiers": [
+              {
+                "source": "buff_nmk_ngoc_nu_as",
+                "stat": "TocDanh",
+                "value": 30
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:zmz z8X(+30) trong 5s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Attack 1"
+      },
+      "sources": {
+        "vfx": "jass:zmH D5a=NMK_missile.mdl"
+      }
+    },
+    "3": {
+      "tags": [
+        "heal",
+        "quang"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "HealPulse",
+        "element": "Thuy",
+        "castModel": "NMK_buffcast11.mdl",
+        "impactModel": "ManaDrainTarget.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMK_buffcast11.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Heal",
+          "shape": "TargetCircle",
+          "targetTeam": "Ally",
+          "radius": 4.6875,
+          "flatBase": 2000,
+          "flatPerLevel": 500,
+          "healPctMaxHp": 0.15,
+          "sources": {
+            "heal": "jass:zxa/bDm4 hồi 1500+500L + 13+2L% MaxHp cho đồng đội trong r=$12C=300wc3=4.6875m"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "radius": 4.6875,
+          "quang": true,
+          "sources": {
+            "damage": "jass:vwav/bDm4 z8y(7+3L) (L1=1000%) thuộc tính Quang lên kẻ địch trong r=300wc3"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5,
+        "channelSeconds": 1.5,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell One",
+        "animSpeed": 0.3,
+        "animHasteFactor": 0.5,
+        "barLabel": "Phổ Tế Chúng Sinh"
+      },
+      "sources": {
+        "vfx": "jass:vwav/zmk NMK_buffcast11.mdl + ManaDrainTarget.mdl"
+      }
+    },
+    "4": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxHpPct",
+          "base": 0.1,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "HpRegenPct",
+          "base": 0.16,
+          "perLevel": 0.04
+        },
+        {
+          "stat": "GanCot",
+          "base": 15,
+          "perLevel": 15
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxa A1==4 z8u(.1+.02L), z8m(Oz,.16+.04L), z8k(15+15L)"
+      }
+    },
+    "5": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "MaxMpPct",
+          "base": 0.12,
+          "perLevel": 0.03
+        },
+        {
+          "stat": "MpRegenPct",
+          "base": 0.16,
+          "perLevel": 0.04
+        },
+        {
+          "stat": "NoiCong",
+          "base": 15,
+          "perLevel": 15
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxa A1==5 z8P(.12+.03L), z8m(OL,.16+.04L), z8Y(15+15L)"
+      }
+    },
+    "6": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Thuy",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 7.8125,
+          "buff": {
+            "id": "buff_nmk_phat_quang",
+            "name": "Phật Quang Phổ Chiếu",
+            "isDebuff": false,
+            "duration": 180,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "NgoaiPhong",
+              "base": 13,
+              "perLevel": 2
+            }
+          ],
+          "buffDurationBase": 180,
+          "sources": {
+            "buff": "jass:zxa/zmW +13+2L Ngoại phòng cho đồng đội (L1=15, L10=33)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:zmW không có model riêng"
+      }
+    },
+    "7": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Thuy",
+        "castModel": "NMK_buffcast4.mdl",
+        "buffModel": "NMK_buff7.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "NMK_buff7.mdl",
+            "anchor": "origin",
+            "hold": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 6.25,
+          "buff": {
+            "id": "buff_nmk_lien_hoa",
+            "name": "Liên Hoa Tâm Kinh",
+            "isDebuff": false,
+            "duration": 30,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "TocDanhPct",
+              "base": 0.13,
+              "perLevel": 0.03
+            },
+            {
+              "stat": "TocDoXuatChieuPct",
+              "base": 0.13,
+              "perLevel": 0.03
+            }
+          ],
+          "buffDurationBase": 30,
+          "procs": [
+            {
+              "name": "Kim Liên Xuất Ô",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "buff_nmk_kim_lien",
+                "name": "Kim Liên Xuất Ô",
+                "isDebuff": false,
+                "duration": 30,
+                "modifiers": [
+                  {
+                    "source": "buff_nmk_kim_lien",
+                    "stat": "SealImmunePct",
+                    "value": 100
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "buff": "jass:zxa/zdv 30s +13+3L% tốc đánh & tốc xuất chiêu; proc miễn choáng/điểm huyệt"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "channelSeconds": 1.5,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Two",
+        "animSpeed": 0.3,
+        "animHasteFactor": 0.5,
+        "barLabel": "Liên Hoa Tâm Kinh"
+      },
+      "sources": {
+        "vfx": "jass:sKee1/zdv NMK_buffcast4.mdl + NMK_buff7.mdl"
+      }
+    },
+    "8": {
+      "tags": [
+        "buff"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Thuy",
+        "castModel": "NMK_buffcast2.mdl",
+        "buffModel": "NMK_buffcast8.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMK_buffcast2.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "TargetCircle",
+          "targetTeam": "Ally",
+          "radius": 6.25,
+          "buff": {
+            "id": "buff_nmk_luu_thuy",
+            "name": "Lưu Thủy Quyết",
+            "isDebuff": false,
+            "duration": 120,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "TocChay",
+              "base": 50,
+              "perLevel": 5
+            }
+          ],
+          "buffDurationBase": 110,
+          "buffDurationPerLevel": 10,
+          "procs": [
+            {
+              "name": "Ngân Hà Phi Lạc",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "flatStat": "TocChay",
+              "flatStatValue": 50
+            }
+          ],
+          "sources": {
+            "buff": "jass:zxa/zdQ/zdT r=$190=400wc3=6.25m, 110+10L giây z8K(50+5L); proc +50 tốc chạy"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5,
+        "channelSeconds": 2,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Two",
+        "animSpeed": 0.3,
+        "animHasteFactor": 0.5,
+        "barLabel": "Lưu Thủy Quyết"
+      },
+      "sources": {
+        "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl"
+      }
+    },
+    "9": {
+      "tags": [
+        "quang"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "castModel": "NMK_cast1.mdl",
+        "impactModel": "NMK_buffcast8.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMK_cast1.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "radius": 3.90625,
+          "waves": 5,
+          "waveInterval": 1,
+          "quang": true,
+          "sources": {
+            "damage": "jass:xb9w/smk6 5 nhịp mỗi 1s z8y(2.8+1.2L) (L1=400%), r=$FA=250wc3=3.90625m, VrK(...,WV,hU,T7=Quang)"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "TargetCircle",
+          "targetTeam": "Ally",
+          "radius": 3.90625,
+          "buff": {
+            "id": "buff_nmk_thanh_am_cc",
+            "name": "Thanh Âm Phạn Xướng",
+            "isDebuff": false,
+            "duration": 4,
+            "modifiers": []
+          },
+          "procs": [
+            {
+              "name": "Tiêu Kiếp Độ Nạn",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "flatStat": "ControlImmunePct",
+              "flatStatValue": 100
+            }
+          ],
+          "sources": {
+            "proc": "jass:zBo 4s z8m(fT,+100) cho đồng đội"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5,
+        "channelSeconds": 1,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Three",
+        "animSpeed": 0.3,
+        "animHasteFactor": 0.5,
+        "barLabel": "Thanh Âm Phạn Xướng"
+      },
+      "sources": {
+        "vfx": "jass:zBX/smk6 NMK_cast1.mdl + NMK_buffcast8.mdl"
+      }
+    },
+    "10": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Thuy",
+        "castModel": "NMK_buffcast5.mdl",
+        "buffModel": "NMK_buff2.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMK_buffcast5.mdl",
+            "anchor": "caster",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 4.6875,
+          "buff": {
+            "id": "buff_nmk_bat_diet",
+            "name": "Bất Diệt Tâm Pháp",
+            "isDebuff": false,
+            "duration": 180,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "MaxHpPct",
+              "base": 0.14,
+              "perLevel": 0.02
+            }
+          ],
+          "buffDurationBase": 180,
+          "procs": [
+            {
+              "name": "Bất Diệt Bất Tuyệt",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "buff_nmk_bat_diet_proc",
+                "name": "Bất Diệt Bất Tuyệt",
+                "isDebuff": false,
+                "duration": 180,
+                "modifiers": [
+                  {
+                    "source": "buff_nmk_bat_diet_proc",
+                    "stat": "MaxHpPct",
+                    "value": 0.15
+                  },
+                  {
+                    "source": "buff_nmk_bat_diet_proc",
+                    "stat": "MaxMpPct",
+                    "value": 0.15
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "buff": "jass:zFc/zFl 180s (zV8) r=$12C=300wc3=4.6875m, z8u(.14+.02L); proc +15% MaxHpPct & MaxMpPct"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "channelSeconds": 2,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Four",
+        "animSpeed": 0.3,
+        "animHasteFactor": 0.5,
+        "barLabel": "Bất Diệt Tâm Pháp"
+      },
+      "sources": {
+        "vfx": "jass:nY3f/zFc NMK_buffcast5.mdl + NMK_buff2.mdl"
+      }
+    },
+    "11": {
+      "tags": [
+        "buff"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Thuy",
+        "castModel": "NMK_buffcast10.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "NMK_buffcast10.mdl",
+            "anchor": "origin",
+            "hold": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "TargetCircle",
+          "targetTeam": "Ally",
+          "radius": 4.6875,
+          "buff": {
+            "id": "buff_nmk_phat_am_chien_y",
+            "name": "Phật Âm Chiến Ý",
+            "isDebuff": false,
+            "duration": 150,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "TangStNoiPct",
+              "base": 0.18,
+              "perLevel": 0.02
+            },
+            {
+              "stat": "TangStNgoaiPct",
+              "base": 0.18,
+              "perLevel": 0.02
+            }
+          ],
+          "buffDurationBase": 140,
+          "buffDurationPerLevel": 10,
+          "procs": [
+            {
+              "name": "Vô Ý Vô Niệm",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "buff_nmk_vo_y",
+                "name": "Vô Ý Vô Niệm",
+                "isDebuff": false,
+                "duration": 150,
+                "modifiers": [
+                  {
+                    "source": "buff_nmk_vo_y",
+                    "stat": "TangStNoiPct",
+                    "value": 0.15
+                  },
+                  {
+                    "source": "buff_nmk_vo_y",
+                    "stat": "TangStNgoaiPct",
+                    "value": 0.15
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "buff": "jass:zxa/zmN r=$12C=300wc3=4.6875m, 140+10L giây z8m(Bw/Bc,.18+.02L); proc +15%"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 12.5,
+        "channelSeconds": 3,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Five",
+        "animSpeed": 0.2,
+        "animHasteFactor": 0.5,
+        "barLabel": "Phật Âm Chiến Ý"
+      },
+      "sources": {
+        "vfx": "jass:hPhhn NMK_buffcast10.mdl"
+      }
+    },
+    "12": {
+      "tags": [
+        "quang"
+      ],
+      "range": 7.8125,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "castModel": "NMK_buffcast10.mdl",
+        "impactModel": "NMK_buffcast9.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMK_buffcast9.mdl",
+            "anchor": "target",
+            "at": 0
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 9.1,
+          "statScalePerLevel": 3.9,
+          "radius": 3.125,
+          "waves": 10,
+          "waveInterval": 1,
+          "quang": true,
+          "sources": {
+            "damage": "jass:zc0/pJzz Kim Đan Hiển Thánh: 10 nhịp mỗi 1s z8y(9.1+3.9L) (L1=1300%), r=$C8=200wc3=3.125m, Quang",
+            "unmodeled": "Hồi sinh đồng đội đã tử vong (40+4L% máu/nội lực, tiêu hao Xá Lợi Kim Đơn)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 7.8125,
+        "channelSeconds": 4,
+        "gated": true,
+        "hasteScaled": true,
+        "anim": "Spell Five",
+        "animSpeed": 1,
+        "animHasteFactor": 0.5,
+        "barLabel": "Đại Bi Chú"
+      },
+      "sources": {
+        "vfx": "jass:zcb/zc0 NMK_buffcast10.mdl + NMK_buffcast9.mdl"
+      }
+    },
+    "13": {
+      "tags": [
+        "quang",
+        "tranphai"
+      ],
+      "range": 6.25,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Thuy",
+        "castModel": "NMK_VanTuongThanCong3.mdl",
+        "impactModel": "NMK_VanTuongHoaSen2.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "NMK_VanTuongThanCong3.mdl",
+            "anchor": "origin",
+            "hold": 7
+          },
+          {
+            "kind": "point",
+            "model": "NMK_VanTuongHoaSen2.mdl",
+            "anchor": "caster",
+            "at": 1,
+            "every": 1,
+            "repeat": 7
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_nmk_van_tuong",
+            "name": "Vạn Tướng Thần Công",
+            "isDebuff": false,
+            "duration": 7,
+            "modifiers": [
+              {
+                "source": "buff_nmk_van_tuong",
+                "stat": "ControlImmunePct",
+                "value": 100
+              },
+              {
+                "source": "buff_nmk_van_tuong",
+                "stat": "TocChay",
+                "value": 500
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "MienDichPct",
+              "base": 0.1,
+              "perLevel": 0.04
+            }
+          ],
+          "buffDurationBase": 5,
+          "buffDurationPerLevel": 2,
+          "sources": {
+            "buff": "jass:znz/znL 5+2L giây miễn khống chế, +500 tốc chạy, triệt tiêu 10+4L% sát thương"
+          }
+        },
+        {
+          "kind": "Heal",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 12.5,
+          "healPctMaxHp": 0.55,
+          "sources": {
+            "heal": "jass:npepj hồi 50+5L% sinh lực cho đồng đội r=$320=800wc3"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 6.25,
+          "waves": 7,
+          "waveInterval": 1,
+          "delay": 1,
+          "followCaster": true,
+          "quang": true,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "sources": {
+            "damage": "jass:npepj/sevn4 z8y(2.1+0.9L) (JASS thực; mô tả 500% ở L1), r=$190=400wc3=6.25m, zz3(...,WV,VLB,T7=Quang), bỏ qua né, ×1.5 quái thường"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Five"
+      },
+      "sources": {
+        "vfx": "jass:znz/sevn4 NMK_VanTuongThanCong3.mdl + NMK_VanTuongHoaSen2.mdl"
+      }
+    },
+    "14": {
+      "tags": [
+        "mat_tich"
+      ],
+      "range": 0,
+      "manaCost": 100,
+      "manaCostPerLevel": 20,
+      "cooldown": 8,
+      "description": "Chủ động tấn công (Mật Tịch) - Phật pháp vô biên, đả thương ngũ tạng.\n- Gồng 1 giây (ảnh hưởng tốc độ xuất chiêu), gây (700 + 300×cấp)% công kích nội công xung quanh\n- Chuyển hóa 15% sát thương thành sinh lực hồi cho bản thân và đồng đội xung quanh\n- Gây độc mỗi giây bằng (20 + 6×cấp) × Nội công trong 10 giây\n- Giãn cách 8 giây\n\nMê Đồ Tự Hải: (7 + cấp)% phát động\n- Thời gian trúng độc kéo dài thêm 5 giây\n\n[Mật Tịch Cao Cấp] Sát thương, hồi máu và độc sát tăng thêm (10 + 3×tầng)%",
+      "vfx": {
+        "archetype": "GroundBurst",
+        "element": "Thuy",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "vfx/DGT_effect3.glb",
+            "anchor": "caster",
+            "at": 0,
+            "hold": 1.5
+          }
+        ]
+      },
+      "cast": {
+        "targeting": "self",
+        "gated": true,
+        "gateSeconds": 1,
+        "hasteScaled": true,
+        "animSpeed": 1,
+        "animHasteFactor": 0.5,
+        "channelSeconds": 1
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "targetTeam": "Enemy",
+          "radius": 6.25,
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "buff": {
+            "id": "dot_nmk_kim_dinh",
+            "name": "Như Ý Kim Đỉnh Độc",
+            "isDebuff": true,
+            "duration": 10,
+            "tickInterval": 1,
+            "tickDamageKind": "Poison"
+          },
+          "dotScaleBase": 20,
+          "dotScalePerLevel": 6,
+          "dotPotentialKind": "NoiCong",
+          "sources": {
+            "all": "jass:pBj2/zmA/zmC + oJ0mi B2==5 (mana 80+20L, cd 8s, channel 1s/(1+Bu), r=400wc3, z8y(7+3L), DoT (20+6L)*Int 10s)"
+          },
+          "procs": [
+            {
+              "name": "Mê Đồ Tự Hải",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraDuration": 5
+            }
+          ],
+          "caoCap": {
+            "damageMultBase": 1.1,
+            "damageMultPerRl": 0.03
+          }
+        },
+        {
+          "kind": "Heal",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 7.81,
+          "healScaleBase": 1.05,
+          "healScalePerLevel": 0.45,
+          "sources": {
+            "heal": "jass:zmA r=500wc3 hồi 0.15 * z8y(7+3L) = (1.05+0.45L) * NoiKich cho đồng minh"
+          },
+          "caoCap": {
+            "damageMultBase": 1.1,
+            "damageMultPerRl": 0.03
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:HxCS/pBj2/zmA + oJ0mi B2==5"
+      }
+    }
+  }
+}

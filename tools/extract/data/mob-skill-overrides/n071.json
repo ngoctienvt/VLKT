@@ -1,0 +1,21 @@
+{
+  "unitId": "n071",
+  "name": "Gia Luật Bá Nham",
+  "abilities": {
+    "attack": {
+      "fn": "zFZ",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n071: FE = BaseDamage*OV(=1)*nI0o8*5 → zFZ(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zET",
+      "feCoef": 16,
+      "feSource": "jass:z0C n071: fw*OV*nI0o8*16 → zET(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ))"
+    },
+    "line": {
+      "fn": "ziQ",
+      "feCoef": 16,
+      "feSource": "jass:z0K n071: FE = BaseDamage*OV*nI0o8*16 → ziQ(lA,FE)"
+    }
+  }
+}

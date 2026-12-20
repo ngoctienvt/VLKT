@@ -1,0 +1,16 @@
+{
+  "unitId": "n0BQ",
+  "name": "Sát Lục Quỷ Đế",
+  "abilities": {
+    "attack": {
+      "fn": "zi2",
+      "feCoef": 4,
+      "feSource": "jass:tUknf n0BQ: FE = BaseDamage*OV(=1)*nI0o8*4 → zi2(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zih",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0BQ: fw*OV*nI0o8*16 -> zih"
+    }
+  }
+}

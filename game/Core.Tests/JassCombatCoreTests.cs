@@ -205,7 +205,7 @@ public class JassCombatCoreTests
     [InlineData(ControlStatus.Root, 0.01, 0, 0, 0.1)]      // sàn 0,1s
     [InlineData(ControlStatus.Slow, 4.0, 0.38, 0, 2.8)]    // 28,98 → 28 phần 0,1s
     [InlineData(ControlStatus.Stun, 3.0, 0.5, 0.5, 1.5)]   // OH cộng vào mẫu
-    [InlineData(ControlStatus.Confuse, 30.0, 0, 0.5, 20.0)] // hỗn loạn không kẹp, không làm tròn
+    [InlineData(ControlStatus.Confuse, 30.0, 0, 0.5, 19.8)] // hỗn loạn không kẹp; 20s → R2I(20/0,3)=66 nhịp zze
     public void ControlDuration_FollowsZzFormula(ControlStatus kind, double seconds, double own, double oh, double expected)
     {
         var st = new CombatStats { ControlDurationReducePct = oh };

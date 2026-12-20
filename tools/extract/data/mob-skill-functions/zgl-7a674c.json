@@ -1,0 +1,82 @@
+{
+  "functionName": "zgL",
+  "template": "area",
+  "jass": "zgL → iRdll → zgz → wwl54 → zgV: 50 × 2 điểm độc lập ±800 WC3, rơi 12 tick, r200 choáng 2s",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "radius": 3.125,
+      "followCaster": true,
+      "scatterSquareHalf": 12.5,
+      "scatterImpactDelay": 0.375,
+      "waves": 50,
+      "delay": 0.15,
+      "waveInterval": 0.15,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zgL",
+          "name": "Choáng",
+          "control": "Stun",
+          "duration": 2,
+          "isDebuff": true,
+          "controlRatePct": 100
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "radius": 3.125,
+      "followCaster": true,
+      "scatterSquareHalf": 12.5,
+      "scatterImpactDelay": 0.375,
+      "waves": 50,
+      "delay": 0.15,
+      "waveInterval": 0.15,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zgL",
+          "name": "Choáng",
+          "control": "Stun",
+          "duration": 2,
+          "isDebuff": true,
+          "controlRatePct": 100
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "pulse",
+      "effectIndex": 0,
+      "model": "AncientProtectorMissile.mdl",
+      "anchor": "caster",
+      "at": 0.15,
+      "every": 0.15,
+      "repeat": 50,
+      "scale": 2,
+      "heightOffset": 7.5,
+      "fallSeconds": 0.375
+    },
+    {
+      "kind": "pulse",
+      "effectIndex": 1,
+      "model": "AncientProtectorMissile.mdl",
+      "anchor": "caster",
+      "at": 0.15,
+      "every": 0.15,
+      "repeat": 50,
+      "scale": 2,
+      "heightOffset": 7.5,
+      "fallSeconds": 0.375
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgL 50 x .15 s; iRdll calls zgz twice",
+    "area": "jass:iRdll live caster +/-800 each axis, zgV r200",
+    "damage": "jass:zgV VrK fW FE",
+    "control": "jass:zgV zzQ 100/2",
+    "vfx": "jass:zgz Db2 scale 2, wwl54 Z480 - 40 each tick x12"
+  }
+}

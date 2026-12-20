@@ -2,7 +2,11 @@ using System.Collections.Generic;
 
 namespace VLKT.Core;
 
-public readonly record struct HitEntry(string VictimId, double Damage, bool IsCrit, bool IsDodged, bool Killed);
+public readonly record struct HitEntry(string VictimId, double Damage, bool IsCrit, bool IsDodged, bool Killed)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public double DirectHpLoss { get; init; }
+}
 
 /// <summary>Một đòn (một đợt/lần nổ): tất cả nạn nhân gom chung để phát một sự kiện mạng.</summary>
 public sealed class StrikeRecord

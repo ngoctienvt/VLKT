@@ -1,0 +1,33 @@
+{
+  "functionName": "z2y",
+  "template": "area",
+  "jass": "z2y → mibs: 8 vụ nổ mỗi 0.2s, tiến 150wc3, bán kính 200wc3, choáng 2s",
+  "advanceModel": "EFF_Slam.mdx",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "waves": 8,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "radius": 3.125,
+      "hitBuffs": [
+        {
+          "id": "stun_boss_z2y",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "area": "jass:mibs GroupEnumUnitsInRange 200wc3, bước trước khi nổ",
+    "damage": "jass:mibs VrK fW FE, zzQ 100% 2s",
+    "angles": "jass:z0K cS + [0]",
+    "vfx": "jass:mibs AddSpecialEffect EFF_Slam.mdx"
+  }
+}

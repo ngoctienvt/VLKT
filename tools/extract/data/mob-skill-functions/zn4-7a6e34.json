@@ -1,0 +1,77 @@
+{
+  "functionName": "zn4",
+  "template": "area",
+  "jass": "zn4 → qvrb5: 256 tick (8s), rotating four-arm rings; r600 every 1s and r1000 first 0.5s then every 1s, FE Internal, Wounded 100%/3s",
+  "effects": [
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Internal",
+      "radius": 9.375,
+      "waves": 8,
+      "delay": 1,
+      "waveInterval": 1,
+      "hitBuffs": [
+        {
+          "id": "wounded_boss_zn4",
+          "name": "Thọ thương",
+          "isDebuff": true,
+          "control": "Wounded",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Internal",
+      "radius": 15.625,
+      "waves": 8,
+      "delay": 0.5,
+      "waveInterval": 1,
+      "hitBuffs": [
+        {
+          "id": "wounded_boss_zn4",
+          "name": "Thọ thương",
+          "isDebuff": true,
+          "control": "Wounded",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "ring",
+      "model": "VDB_cankhonquyet.mdl",
+      "anchor": "caster",
+      "count": 2,
+      "radius": 6.25,
+      "startDeg": 0,
+      "stepDeg": 180,
+      "rotationStepDeg": 5,
+      "repeat": 256,
+      "every": 0.03125,
+      "at": 0
+    },
+    {
+      "kind": "ring",
+      "model": "VDB_cankhonquyet.mdl",
+      "anchor": "caster",
+      "count": 2,
+      "radius": 12.5,
+      "startDeg": 0,
+      "stepDeg": 180,
+      "rotationStepDeg": 5,
+      "repeat": 256,
+      "every": 0.03125,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:256 ticks; counters start 32/16, both reset to 32",
+    "damage": "jass:qvrb5 VrK WV; GroupEnumUnitsInRange r600 each 32 ticks and r1000 first tick 16 then every 32 ticks",
+    "control": "jass:qvrb5 zzh 100% 3s",
+    "vfx": "jass:zn4 DbC=VDB_cankhonquyet.mdl, two arms at r400/r800, rotate 5°/tick"
+  }
+}

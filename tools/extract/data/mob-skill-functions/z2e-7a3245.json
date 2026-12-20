@@ -1,0 +1,57 @@
+{
+  "functionName": "z2E",
+  "template": "area",
+  "jass": "z2E → xRzi: khởi đầu caster, 10 nhịp mỗi .3s, tốc 150wc3/.3s, r200wc3, phong bế 2s + zgM/z2c",
+  "effect": {
+    "kind": "Projectile",
+    "damageKind": "Internal",
+    "shape": "Line",
+    "length": 23.4375,
+    "travelSpeed": 7.8125,
+    "lineWidth": 6.25,
+    "waves": 10,
+    "waveInterval": 0.3,
+    "delay": 0.3,
+    "waveAdvance": 2.34375,
+    "hitBuffs": [
+      {
+        "id": "seal_z2e",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "damageKind": "Internal",
+        "shape": "Single",
+        "waves": 3,
+        "waveInterval": 1,
+        "delay": 1,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_darklightning.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.3,
+      "every": 0.3,
+      "repeat": 10,
+      "speed": 7.8125,
+      "distance": 15
+    }
+  ],
+  "sources": {
+    "damage": "jass:xRzi WV r200wc3, zzj 2s, z2c 3 ticks"
+  }
+}

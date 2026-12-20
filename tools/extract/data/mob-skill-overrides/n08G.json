@@ -1,0 +1,21 @@
+{
+  "unitId": "n08G",
+  "name": "Xích Luyện Xà Vương",
+  "abilities": {
+    "attack": {
+      "fn": "zlI",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n08G: FE = BaseDamage*OV(=1)*nI0o8*5 → zlI(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zlk",
+      "feCoef": 16,
+      "feSource": "jass:z0C n08G fw*OV*nI0o8*16 -> zlk"
+    },
+    "line": {
+      "fn": "zlJ",
+      "feCoef": 16,
+      "feSource": "jass:z0K n08G: FE = BaseDamage*OV*nI0o8*16 → zlJ(lA,FE,cS)"
+    }
+  }
+}

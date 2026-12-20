@@ -1,0 +1,26 @@
+{
+  "unitId": "n0B7",
+  "name": "Cổ Dương Thú",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0B7: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "ziX",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0B7: fw*OV*nI0o8*16 → ziX(lA,FE,)"
+    },
+    "line": {
+      "fn": "ziM",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0B7: fw*OV*nI0o8*16 -> ziM"
+    },
+    "point": {
+      "fn": "zlM",
+      "feCoef": 16,
+      "feSource": "jass:zlM n04A/n0B7: FE = BaseDamage*OV*nI0o8*16"
+    }
+  }
+}

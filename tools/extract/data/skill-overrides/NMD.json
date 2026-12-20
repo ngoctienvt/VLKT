@@ -1,0 +1,853 @@
+{
+  "sectId": "nga_my",
+  "prefix": "NMD",
+  "branchId": "tuc_gia",
+  "branchIds": [
+    "tuc_gia"
+  ],
+  "idPrefix": "nga_my_tg",
+  "potentialRules": [
+    {
+      "potential": "ThanPhap",
+      "stat": "NoiKich",
+      "perPoint": 1,
+      "step": 1
+    }
+  ],
+  "potentialRulesSource": "jass:z8Z nhánh B2[lk]==6 → z8I(lA, F6) (+1 Nội kích / điểm Thân pháp)",
+  "slots": {
+    "2": {
+      "tags": [
+        "cam"
+      ],
+      "range": 10.9375,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Thuy",
+        "castModel": "NMD_tuyycaster.mdl",
+        "missileModel": "NMD_tuyykhuc.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMD_tuyycaster.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "sweep",
+            "model": "NMD_tuyykhuc.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "at": 0,
+            "every": 0.7,
+            "repeat": 6,
+            "speed": 15,
+            "distance": 10.9375
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "lineWidth": 3.75,
+          "length": 10.9375,
+          "waves": 10,
+          "waveInterval": 0.7,
+          "travelSpeed": 15,
+          "procs": [
+            {
+              "name": "Cao Sơn Lưu Thủy",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "extraWaves": 5
+            }
+          ],
+          "sources": {
+            "damage": "jass:pxuc0 z8y(2.8+1.2L) (L1=400%), vAexr r=$78=120wc3 (rộng 3.75m), mỗi 0.7s trong 10s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Spell One",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl"
+      }
+    },
+    "3": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TocDoXuatChieuPct",
+          "base": 0.22,
+          "perLevel": 0.03
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxM A1==3 z8m(DtG,.22+.03L) rút ngắn thời gian xuất chiêu cầm khí 22+3L%"
+      }
+    },
+    "4": {
+      "tags": [
+        "cam"
+      ],
+      "range": 7.8125,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "castModel": "NMD_vongnguyet2.mdl",
+        "impactModel": "NMD_nguyetthuckhuc.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "NMD_vongnguyet2.mdl",
+            "anchor": "origin",
+            "hold": 10
+          },
+          {
+            "kind": "point",
+            "model": "NMD_nguyetthuckhuc.mdl",
+            "anchor": "caster",
+            "at": 1.2,
+            "every": 1.2,
+            "repeat": 8
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 1.4,
+          "statScalePerLevel": 0.6,
+          "radius": 7.8125,
+          "waves": 8,
+          "waveInterval": 1.2,
+          "nonBossTargetHpLossPct": 0.04,
+          "procs": [
+            {
+              "name": "Thiên Cẩu Thực Nguyệt",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5
+            }
+          ],
+          "sources": {
+            "damage": "jass:qS9ix/sivvt z8y(1.4+0.6L) (L1=200%) mỗi 1.2s trong 10s + đốt 3.5+0.5L% máu địch không phải Thủ Lĩnh"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Two",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl"
+      }
+    },
+    "5": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "NeTranh",
+          "base": 450,
+          "perLevel": 50
+        },
+        {
+          "stat": "GiamStBaoKichPct",
+          "base": 0.13,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "ControlRateReducePct",
+          "base": 0.08,
+          "perLevel": 0.02
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxM A1==5 + zcI: khi diễn tấu cầm khúc +450+50L né, +13+2L% giảm ST bạo kích, +8+2L% giảm tỉ lệ trạng thái xấu"
+      }
+    },
+    "6": {
+      "tags": [
+        "cam"
+      ],
+      "range": 7.8125,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "castModel": "NMD_effectdan3.mdl",
+        "impactModel": "NMD_soundeffect.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMD_soundeffect.mdl",
+            "anchor": "caster",
+            "at": 0,
+            "every": 1.5,
+            "repeat": 6
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 0,
+          "radius": 7.8125,
+          "waves": 6,
+          "waveInterval": 1.5,
+          "hitBuffs": [
+            {
+              "id": "seal_nmd_tinh_da_tu",
+              "name": "Phong bế",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Seal",
+              "controlRatePct": 50
+            },
+            {
+              "id": "debuff_nmd_tinh_da_tu",
+              "name": "Tĩnh Dạ Tư",
+              "isDebuff": true,
+              "duration": 7.5,
+              "modifiers": [
+                {
+                  "source": "debuff_nmd_tinh_da_tu",
+                  "stat": "ReduceNgoaiDmgOutPct",
+                  "value": 0.2
+                },
+                {
+                  "source": "debuff_nmd_tinh_da_tu",
+                  "stat": "ReduceNoiDmgOutPct",
+                  "value": 0.2
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Nguyệt Ảnh Ngân Sương",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "seal_nmd_tinh_da_tu_proc",
+                "name": "Phong bế",
+                "isDebuff": true,
+                "duration": 4,
+                "control": "Seal",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "control": "jass:jMvv/zOO mỗi 1.5s zzj(46+4L%,2s) + z8m(TO/rX, 18+2L%) 7.5s; proc zzj(100%,4s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Two",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl"
+      }
+    },
+    "7": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [],
+      "sources": {
+        "unmodeled": "jass:zxM A1==7 Dư Âm Nhiễu Lương Công: tăng 5L% thời gian duy trì cầm khúc"
+      }
+    },
+    "8": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TangStNoiPct",
+          "base": 0.16,
+          "perLevel": 0.04
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxM A1==8 z8m(Bw,.16+.04L)"
+      }
+    },
+    "9": {
+      "tags": [
+        "cam"
+      ],
+      "range": 7.8125,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "impactModel": "NMD_duongquantamdiep6.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMD_duongquantamdiep6.mdl",
+            "anchor": "caster",
+            "at": 0,
+            "every": 1.5,
+            "repeat": 6
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 0,
+          "radius": 7.8125,
+          "waves": 6,
+          "waveInterval": 1.5,
+          "hitBuffs": [
+            {
+              "id": "confuse_nmd_duong_quan",
+              "name": "Hỗn loạn",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Confuse",
+              "controlRatePct": 100
+            },
+            {
+              "id": "debuff_nmd_duong_quan",
+              "name": "Dương Quan Tam Điệp",
+              "isDebuff": true,
+              "duration": 7.5,
+              "modifiers": [
+                {
+                  "source": "debuff_nmd_duong_quan",
+                  "stat": "NgoaiPhong",
+                  "value": -0.09,
+                  "isPercent": true
+                },
+                {
+                  "source": "debuff_nmd_duong_quan",
+                  "stat": "NoiPhong",
+                  "value": -0.09,
+                  "isPercent": true
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Đào Mê Liễu Loạn",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "confuse_nmd_duong_quan_proc",
+                "name": "Hỗn loạn",
+                "isDebuff": true,
+                "duration": 4,
+                "control": "Confuse",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "control": "jass:ie76/zEa mỗi 1.5s zzs(100%,2s) + giảm 6+3L% nội ngoại phòng 7.5s; proc hỗn loạn 4s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Three",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl"
+      }
+    },
+    "10": {
+      "tags": [
+        "cam"
+      ],
+      "range": 12.5,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Thuy",
+        "missileModel": "NMD_dancam1.mdl",
+        "impactModel": "NMD_targeteffect1.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "NMD_dancam1.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 12.5
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "lineWidth": 4.6875,
+          "length": 12.5,
+          "travelSpeed": 15,
+          "knockbackDistance": 3.125,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "onHit": [
+            {
+              "kind": "Damage",
+              "damageKind": "Internal",
+              "shape": "Single",
+              "statScale": 1.4,
+              "statScalePerLevel": 0.6,
+              "waves": 5,
+              "waveInterval": 1,
+              "delay": 1,
+              "sources": {
+                "damage": "jass:dDish/zmw 5s mỗi 1s z8y(1.4+0.6L) (L1=200%)"
+              }
+            }
+          ],
+          "procs": [
+            {
+              "name": "Hạc Vũ Cầm Lam",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "stunSeconds": 2
+            }
+          ],
+          "sources": {
+            "damage": "jass:dDish/fp198 z8y(7+3L) (L1=1000%) + zzy($C8=200wc3,0.5s); proc *2.0 + zzQ(100%,2s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Spell Four",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:zm0/fp198 NMD_dancam1.mdl + NMD_targeteffect1.mdl"
+      }
+    },
+    "11": {
+      "tags": [
+        "cam"
+      ],
+      "range": 7.8125,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "impactModel": "NMD_odade.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMD_odade.mdl",
+            "anchor": "caster",
+            "at": 0,
+            "every": 1.5,
+            "repeat": 6
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_nmd_o_da_de",
+            "name": "Ô Dạ Đề",
+            "isDebuff": false,
+            "duration": 10,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "MienDichPct",
+              "base": 0.17,
+              "perLevel": 0.03
+            }
+          ],
+          "buffDurationBase": 10,
+          "sources": {
+            "buff": "jass:xU15 10s z8m(Ab,.17+.03L)"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 0,
+          "radius": 7.8125,
+          "waves": 6,
+          "waveInterval": 1.5,
+          "hitBuffs": [
+            {
+              "id": "debuff_nmd_o_da_de",
+              "name": "Ô Dạ Đề",
+              "isDebuff": true,
+              "duration": 7.5,
+              "modifiers": [
+                {
+                  "source": "debuff_nmd_o_da_de",
+                  "stat": "TocChayPct",
+                  "value": -0.09
+                },
+                {
+                  "source": "debuff_nmd_o_da_de",
+                  "stat": "TocDanhPct",
+                  "value": -0.09
+                }
+              ]
+            }
+          ],
+          "procs": [
+            {
+              "name": "Tam Nha Nhiễu Thụ",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "root_nmd_o_da_de_proc",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "duration": 4,
+                "control": "Root",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "control": "jass:dsz6/zm9 r=$1F4=500wc3=7.8125m giảm 6+3L% tốc chạy & tốc đánh 7.5s; proc zz5(100%,4s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Four",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:dsz6 NMD_odade.mdl"
+      }
+    },
+    "12": {
+      "tags": [
+        "cam"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Thuy",
+        "castModel": "NMD_MeTamPhieuHuong_new2.mdl",
+        "impactModel": "NMK_buff1.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "NMD_MeTamPhieuHuong_new2.mdl",
+            "anchor": "caster",
+            "at": 0,
+            "every": 1,
+            "repeat": 10
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "radius": 9.375,
+          "waves": 10,
+          "waveInterval": 1,
+          "maxTargets": 15,
+          "hitBuffs": [
+            {
+              "id": "stun_nmd_me_tam",
+              "name": "Choáng",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Stun",
+              "controlRatePct": 20
+            }
+          ],
+          "procs": [
+            {
+              "name": "Hương Phiêu Ý Loạn",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "stunSeconds": 3
+            }
+          ],
+          "sources": {
+            "damage": "jass:bglnh/nQdw 10 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), r=$258=600wc3=9.375m, tối đa 15 mục tiêu, zzQ(17+3L%,2s); proc *2.0 + choáng 3s"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Five",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl"
+      }
+    },
+    "13": {
+      "tags": [
+        "thuy",
+        "cam",
+        "tranphai"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Thuy",
+        "castModel": "NMD_thienamcaster.mdl",
+        "impactModel": "NMD_thienam2.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "NMD_thienamcaster.mdl",
+            "anchor": "origin",
+            "hold": 12
+          },
+          {
+            "kind": "point",
+            "model": "NMD_thienam2.mdl",
+            "anchor": "caster",
+            "at": 0.6,
+            "every": 0.6,
+            "repeat": 20
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_nmd_thien_am",
+            "name": "Thiên Âm Trấn Hồn Khúc",
+            "isDebuff": false,
+            "duration": 12,
+            "modifiers": [
+              {
+                "source": "buff_nmd_thien_am",
+                "stat": "ControlImmunePct",
+                "value": 100
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "MienDichPct",
+              "base": 0.27,
+              "perLevel": 0.03
+            }
+          ],
+          "buffDurationBase": 12,
+          "sources": {
+            "buff": "jass:yLa3 12s z8m(fT,+100), z8m(Ab,.27+.03L)"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "element": "Thuy",
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "radius": 9.375,
+          "waves": 20,
+          "waveInterval": 0.6,
+          "delay": 0.6,
+          "maxTargets": 15,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "knockbackDistance": -1.5625,
+          "knockbackSeconds": 0.2,
+          "knockbackDirection": "away",
+          "sources": {
+            "damage": "jass:yLa3/cb0p7 20 nhịp mỗi 0.6s z8y(7+3L) (L1=1000%), r=$258=600wc3=9.375m, tối đa 15 mục tiêu, zz3(...,WV,Sjb,fM=THUY), bỏ qua né, ×1.5 quái thường"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "channelSeconds": 12,
+        "anim": "Spell Five",
+        "animSpeed": 1.5,
+        "barLabel": "Thiên Âm Trấn Hồn"
+      },
+      "sources": {
+        "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl"
+      }
+    },
+    "14": {
+      "tags": [
+        "mat_tich"
+      ],
+      "range": 15.63,
+      "manaCost": 100,
+      "manaCostPerLevel": 20,
+      "cooldown": 10,
+      "description": "Chủ động tấn công (Mật Tịch) - Tiếng cầm tựa đợt sóng hung hãn.\n- Tung 3 đạo cầm khí gây (700 + 300×cấp)% công kích nội công hệ Thủy và đẩy lùi kẻ địch\n- Giãn cách 10 giây\n\nKinh Đào Phách Ngạn: (7 + cấp)% phát động\n- Lực tấn công tăng 100% · Làm chậm kẻ địch 2 giây\n\n[Mật Tịch Cao Cấp] Giãn cách giảm còn 7 giây · Kẻ địch chịu thêm (8 + 2×tầng)% sát thương nội công trong 5 giây",
+      "vfx": {
+        "archetype": "Projectile",
+        "element": "Thuy",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "vfx/NMD_bichhai.glb",
+            "from": "caster",
+            "at": 0.3125,
+            "repeat": 3,
+            "every": 0.3125,
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 10,
+            "distance": 15.625,
+            "heightOffset": 0.78125
+          },
+          {
+            "kind": "hit",
+            "model": "vfx/CrushingWaveDamage.glb",
+            "anchor": "target",
+            "at": 0.34375,
+            "hold": 0.8,
+            "repeat": 3,
+            "every": 0.3125
+          }
+        ]
+      },
+      "cast": {
+        "targeting": "facing"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "element": "Thuy",
+          "shape": "Line",
+          "targetTeam": "Enemy",
+          "length": 15.625,
+          "lineWidth": 7.8125,
+          "travelSpeed": 10,
+          "waves": 3,
+          "waveInterval": 0.3125,
+          "statScale": 7,
+          "statScalePerLevel": 3,
+          "knockbackDistance": 3.125,
+          "knockbackSeconds": 0.5,
+          "procPerWave": true,
+          "procs": [
+            {
+              "name": "Kinh Đào Phách Ngạn",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "slow_nmd_kinh_dao",
+                "name": "Kinh Đào Phách Ngạn",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Slow",
+                "controlRatePct": 100,
+                "modifiers": [
+                  {
+                    "source": "slow_nmd_kinh_dao",
+                    "stat": "TocChayPct",
+                    "value": -0.9
+                  },
+                  {
+                    "source": "slow_nmd_kinh_dao",
+                    "stat": "TocDanhPct",
+                    "value": -0.75
+                  }
+                ]
+              }
+            }
+          ],
+          "sources": {
+            "all": "jass:zFA/zFC/vnxf + oJ0mi B2==6 (mana 80+20L, cd 10s, 3 waves every 10 ticks, len 1000wc3, r=250wc3, speed 20/tick=10m/s, z8y(7+3L) Thuy, kb 200wc3 0.5s, proc 2x + slow 2s)",
+            "timing": "jass:ct17c D7d=30, tạo sóng khi còn 21,11,1; vnxf dịch 20wc3 trước lần quét đầu"
+          },
+          "caoCap": {
+            "targetDebuffDuration": 5,
+            "targetDebuffMods": [
+              {
+                "stat": "TakeExtraNoiPct",
+                "base": 0.08,
+                "perLevel": 0.02
+              }
+            ]
+          },
+          "delay": 0.34375,
+          "sampleMissileDisc": true,
+          "knockbackDirection": "cast"
+        }
+      ],
+      "sources": {
+        "handler": "jass:IRmO/zFA/zFC + oJ0mi B2==6"
+      },
+      "caoCapCooldown": 7
+    }
+  }
+}

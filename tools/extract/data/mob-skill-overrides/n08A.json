@@ -1,0 +1,16 @@
+{
+  "unitId": "n08A",
+  "name": "Bạch Mao Ngưu Vương",
+  "abilities": {
+    "point": {
+      "fn": "zLC",
+      "feCoef": 16,
+      "feSource": "jass:z0C n08A: FE = BaseDamage*OV*nI0o8*16 → zLC(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zLq",
+      "feCoef": 16,
+      "feSource": "jass:z0K n08A: fw*OV*nI0o8*16 → zLq(lA,FE,cS)"
+    }
+  }
+}

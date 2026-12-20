@@ -1,0 +1,45 @@
+{
+  "functionName": "zif",
+  "template": "area",
+  "jass": "zif → ewxbg: 10 nhịp cách 0.5s, bán kính 250wc3, Phong bế 100% 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.90625,
+    "damageKind": "Internal",
+    "waves": 10,
+    "waveInterval": 0.5,
+    "delay": 0.5,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zif",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "VDB_luckhihoangoc.mdl",
+      "anchor": "target"
+    },
+    {
+      "kind": "point",
+      "model": "VDB_thaicucthancong.mdl",
+      "anchor": "target",
+      "repeat": 10,
+      "at": 0.5,
+      "every": 0.5
+    }
+  ],
+  "sources": {
+    "timer": "jass:zif V5a .5 → ewxbg",
+    "area": "jass:ewxbg call GroupEnumUnitsInRange(mi,Us[lr],y6[lr],$FA,mg)",
+    "damage": "jass:ewxbg call VrK(Ue[lr],lu,WV,yD[lr],z8c(Ue[lr]))",
+    "control": "jass:ewxbg call zzj(Ue[lr],lu,$64,1.)",
+    "vfx": "jass:zif/ewxbg VDB_luckhihoangoc.mdl, VDB_thaicucthancong.mdl"
+  }
+}

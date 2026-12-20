@@ -1,0 +1,35 @@
+{
+  "functionName": "zFq",
+  "template": "area",
+  "jass": "zFq: WV r1200, zzj; zzy distance-50 over .5s",
+  "effect": {
+    "shape": "SelfCircle",
+    "radius": 18.75,
+    "damageKind": "Internal",
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zFq",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 3
+      }
+    ],
+    "pullStopDistance": 0.78125,
+    "knockbackSeconds": 0.5
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "NMK_cast1.mdl",
+      "anchor": "caster"
+    },
+    {
+      "kind": "hit",
+      "model": "NMK_VanTuongHoaSen.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ]
+}

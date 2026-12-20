@@ -1,0 +1,21 @@
+{
+  "unitId": "n06W",
+  "name": "Nhân Đồ Phủ Lý Đại Chủy",
+  "abilities": {
+    "attack": {
+      "fn": "zq8",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n06W: FE = BaseDamage*OV(=1)*nI0o8*5 → zq8(lA,BL,fW,FE,z8c(lA))"
+    },
+    "point": {
+      "fn": "z2N",
+      "feCoef": 16,
+      "feSource": "jass:z0C n06W: FE = BaseDamage*OV*nI0o8*16 → z2N(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "z2w",
+      "feCoef": 16,
+      "feSource": "jass:z0K n06W: FE = BaseDamage*OV*nI0o8*16 → z2w(lA,FE)"
+    }
+  }
+}

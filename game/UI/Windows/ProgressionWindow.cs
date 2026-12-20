@@ -18,7 +18,7 @@ public partial class ProgressionWindow : GameWindow
 
     private readonly MainController _main;
     private readonly TabContainer _tabs = new();
-    private readonly VBoxContainer _cs = new(), _hc = new(), _km = new(), _kx = new();
+    private readonly VBoxContainer _cs = new(), _hc = new(), _km = new(), _kx = new(), _brew = new(), _forge = new();
 
     public ProgressionWindow(MainController main)
     {
@@ -30,7 +30,7 @@ public partial class ProgressionWindow : GameWindow
 
     protected override void Build()
     {
-        foreach (var (box, name) in new[] { (_cs, "Chuyển Sinh"), (_hc, "Hoá Cảnh"), (_km, "Kinh Mạch"), (_kx, "Kim Xà") })
+        foreach (var (box, name) in new[] { (_cs, "Chuyển Sinh"), (_hc, "Hoá Cảnh"), (_km, "Kinh Mạch"), (_kx, "Kim Xà"), (_brew, "Chế thuốc"), (_forge, "Rèn") })
         {
             var sc = new ScrollContainer { Name = name, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
             box.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
@@ -45,10 +45,10 @@ public partial class ProgressionWindow : GameWindow
     {
         var s = _main.Net.LocalSession;
         if (s == null || _cs == null) return;
-        foreach (var b in new[] { _cs, _hc, _km, _kx })
+        foreach (var b in new[] { _cs, _hc, _km, _kx, _brew, _forge })
             foreach (var c in b.GetChildren()) { b.RemoveChild(c); c.QueueFree(); }
         var p = s.Progression;
-        BuildChuyenSinh(s, p); BuildHoaCanh(s, p); BuildKinhMach(p); BuildKimXa(p);
+        BuildChuyenSinh(s, p); BuildHoaCanh(s, p); BuildKinhMach(p); BuildKimXa(p); BuildBrewing(p); BuildForge(p);
     }
 
     private static Label Line(string t, Color? c = null) => ScreenKit.Text(t, VlktTheme.FontBody, c ?? UiColors.Text, false);

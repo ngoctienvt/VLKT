@@ -30,6 +30,9 @@ public sealed class ActorAnimator
     /// <summary>Clip đứng thay thế khi đang biến thân (ví dụ "Stand Walk Alternate"); khi di chuyển vẫn dùng clip chạy. null = bình thường.</summary>
     public string? LocoOverride { get; set; }
 
+    /// <summary>Khác null khi actor đang bay (Khinh Công): tốc độ clip chân trên không, ưu tiên hơn chạy bộ.</summary>
+    public float? AirborneLegSpeed { get; set; }
+
     public ActorAnimator(Node3D actorRoot)
     {
         _ap = FindAnimationPlayer(actorRoot);
@@ -146,6 +149,16 @@ public sealed class ActorAnimator
             _actionLockTimer = 0;
         }
 
+        // Đang bay Khinh Công: dùng clip chân (Walk) với tốc độ riêng thay vì chạy bộ theo vận tốc 24 m/s.
+        if (AirborneLegSpeed is { } airSpeed)
+        {
+            string? airClip = ResolveOverride() ?? _walkClip ?? _standClip;
+            if (string.IsNullOrEmpty(airClip)) return;
+            if (_ap.CurrentAnimation != airClip || !_ap.IsPlaying()) _ap.Play(airClip);
+            _ap.SpeedScale = airSpeed;
+            return;
+        }
+
         bool shouldWalk = serverAnim == "Walk" || (string.IsNullOrEmpty(serverAnim) && isMoving);
         string? locoClip = (shouldWalk ? null : ResolveOverride()) ?? (shouldWalk ? (_walkClip ?? _standClip) : _standClip);
         _ap.SpeedScale = shouldWalk ? Mathf.Clamp(actualSpeedMps / 3.8f, 0.9f, 2.25f) : 1.0f;
@@ -158,12 +171,14 @@ public sealed class ActorAnimator
     /// <summary>Phát clip từ trạng thái "Clip:&lt;tên&gt;*&lt;tốc độ&gt;"; không có clip đó thì dùng clip Spell kế tiếp.</summary>
     private void PlayNamedClip(string state)
     {
+        if (_ap == null) return;
         string body = state[5..];
         int star = body.LastIndexOf('*');
         string name = star >= 0 ? body[..star] : body;
         float speed = star >= 0 && float.TryParse(body[(star + 1)..], System.Globalization.NumberStyles.Float,
             System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : 1f;
-        string? clip = _ap!.GetAnimationList().FirstOrDefault(a => string.Equals(a.Trim(), name, StringComparison.OrdinalIgnoreCase))
+        string? clip = name.Equals("death", StringComparison.OrdinalIgnoreCase) ? _deathClip
+            : _ap!.GetAnimationList().FirstOrDefault(a => string.Equals(a.Trim(), name, StringComparison.OrdinalIgnoreCase))
                        ?? PickNext(_spellClips);
         _clipMode = true;
         if (string.IsNullOrEmpty(clip)) return;

@@ -1,0 +1,74 @@
+using System;
+using System.Linq;
+using Godot;
+using VLKT.Core;
+
+namespace VLKT.Net;
+
+public partial class CoopNetworkManager
+{
+    private double _nextChests = ResourceChests.Period;
+
+    private bool CanSeeLoot(PlayerSession player, GroundLoot loot)
+    {
+        if (loot.OwnerPeerId != 0 && loot.OwnerPeerId != player.PeerId) return false;
+        return loot.IsResourceChest
+            ? player.ZoneId != ActiveDungeonZoneId : player.ZoneId == loot.ZoneId;
+    }
+
+    private void TickChestWave(double delta)
+    {
+        _nextChests -= delta;
+        if (_nextChests > 0) return;
+        _nextChests += ResourceChests.Period;
+        var wave = ResourceChests.Wave(_rng).ToArray();
+        foreach (var spot in wave)
+        {
+            var chest = new GroundLoot {
+                LootId = Guid.NewGuid().ToString("N"), IsResourceChest = true, ZoneId = "world",
+                DisplayName = "Rương Tài Nguyên", X = spot.X, Z = spot.Z,
+                DespawnTimer = ResourceChests.Lifetime
+            };
+            GroundLoots.Add(chest.LootId,chest);
+        }
+        string regions = string.Join(", ",wave.Select(x=>x.Region).Distinct());
+        GD.Print($"[Sandbox] Resource chests: {wave.Length} at {regions}");
+        foreach (long peer in Sessions.Keys)
+            SendSystemMsgToPeer(peer,$"Rương Tài Nguyên xuất hiện ở {regions}.");
+    }
+
+    private void BeginChest(PlayerSession player, GroundLoot chest)
+    {
+        player.HasMoveOrder = false;
+        player.MoveWaypoints.Clear();
+        player.AutoAttackTargetMobId = "";
+        player.OpeningChest = chest.LootId;
+        player.ChestSeconds = ResourceChests.Seconds(player.Progression);
+        SendSystemMsgToPeer(player.PeerId,$"Đang mở Rương Tài Nguyên ({player.ChestSeconds:0.#} giây).");
+    }
+
+    private bool TickChest(PlayerSession player,double delta)
+    {
+        if (player.OpeningChest == null) return false;
+        if (!GroundLoots.TryGetValue(player.OpeningChest,out var chest) || !chest.IsResourceChest ||
+            chest.DespawnTimer <= delta || !CanSeeLoot(player,chest) || !player.Entity.IsAlive ||
+            !(double.Hypot(chest.X-player.Entity.X,chest.Z-player.Entity.Z) <= 6))
+        {
+            player.OpeningChest = null;
+            SendSystemMsgToPeer(player.PeerId,"Đã dừng mở Rương Tài Nguyên.");
+            return false;
+        }
+        player.ChestSeconds -= delta;
+        if (player.ChestSeconds > 1e-8) return true;
+        player.OpeningChest = null;
+        if (ResourceChests.TryReward(player.Progression,_rng,out var message))
+        {
+            GroundLoots.Remove(chest.LootId);
+            GD.Print($"[Sandbox] Resource chest claimed by peer {player.PeerId}");
+            PushAllPlayerStates();
+            OnPlayerStateChanged?.Invoke();
+        }
+        SendSystemMsgToPeer(player.PeerId,message);
+        return false;
+    }
+}

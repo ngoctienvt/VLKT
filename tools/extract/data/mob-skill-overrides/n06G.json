@@ -1,0 +1,16 @@
+{
+  "unitId": "n06G",
+  "name": "Li Yên",
+  "abilities": {
+    "instant": {
+      "fn": "z21",
+      "feCoef": 16,
+      "feSource": "jass:z0X n06G: FE = BaseDamage*OV*nI0o8*16 → z21(lA,FE,)"
+    },
+    "point": {
+      "fn": "zoV",
+      "feCoef": 16,
+      "feSource": "jass:z0C n06G: fw*OV*nI0o8*16 → zoV(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ),$64)"
+    }
+  }
+}

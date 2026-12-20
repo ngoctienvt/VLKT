@@ -1,0 +1,16 @@
+{
+  "unitId": "n03H",
+  "name": "Chương Vĩ Cương",
+  "abilities": {
+    "line": {
+      "fn": "zOo",
+      "feCoef": 16,
+      "feSource": "jass:z0K n03H: FE = BaseDamage*OV*nI0o8*16 → zOo(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zOT",
+      "feCoef": 16,
+      "feSource": "jass:z0X n03H: fw*OV*nI0o8*16 → zOT(lA,FE,GetUnitFacing(lA))"
+    }
+  }
+}

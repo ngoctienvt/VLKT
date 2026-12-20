@@ -1,0 +1,21 @@
+{
+  "unitId": "n0F3",
+  "name": "Dương Đỉnh Thiên",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0F3: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zn3",
+      "feCoef": 24,
+      "feSource": "jass:z0C n0F3: fw*OV*nI0o8*24 → zn3(lA,FE,FE,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zn4",
+      "feCoef": 30,
+      "feSource": "jass:z0B n0F3: BaseDamage*OV*nI0o8*30 → zn4(lA,FE)"
+    }
+  }
+}

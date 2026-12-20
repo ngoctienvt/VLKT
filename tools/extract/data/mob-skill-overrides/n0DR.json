@@ -1,0 +1,21 @@
+{
+  "unitId": "n0DR",
+  "name": "Liệt Hỏa",
+  "abilities": {
+    "line": {
+      "fn": "ziX",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0DR: fw*OV*nI0o8*20 → ziX(lA,FE,)"
+    },
+    "instant": {
+      "fn": "zlN",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0DR: fw*OV*nI0o8*16 -> zlN"
+    },
+    "point": {
+      "fn": "z2N",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0DR: FE = BaseDamage*OV*nI0o8*20 → z2N(lA,FE,c7,cZ)"
+    }
+  }
+}

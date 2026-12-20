@@ -1,0 +1,63 @@
+{
+  "functionName": "zlJ",
+  "template": "branch",
+  "jass": "zlJ → wRefc → zl4 → bHhr8; 8 × ±10°, Slow 3s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 8,
+    "delay": 0.1,
+    "waveInterval": 0.1,
+    "branchAnglesDeg": [
+      -10
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "randomBranchRotationMaxDeg": 20,
+    "missileStartOffset": 1.25,
+    "length": 16.875,
+    "lineWidth": 3.75,
+    "travelSpeed": 10,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zlJ",
+        "name": "Làm chậm",
+        "control": "Slow",
+        "isDebuff": true,
+        "duration": 3,
+        "controlRatePct": 100,
+        "modifiers": [
+          {
+            "source": "slow_boss_zlJ",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zlJ",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_fire1.mdl",
+      "scale": 0.8,
+      "from": "caster",
+      "heightOffset": 1.5625,
+      "speed": 10,
+      "distance": 16.875
+    }
+  ],
+  "sources": {
+    "geometry": "jass:wRefc → zl4 → bHhr8 cS ±10; start 80; 1000/20 ticks; r120",
+    "damage": "jass:wRefc → zl4 → bHhr8 VrK WV FE; separate groups",
+    "control": "jass:bHhr8 zzT 100/3",
+    "vfx": "jass:zl4 Dmo Z+100"
+  }
+}

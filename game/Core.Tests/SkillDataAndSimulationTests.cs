@@ -13,6 +13,25 @@ public class SkillDataAndSimulationTests
     public static readonly string[] TracedSects = { "con_lon", "duong_mon", "ngu_doc", "thieu_lam", "nga_my", "thuy_yen", "vo_dang", "minh_giao", "cai_bang", "duong_gia" };
 
     [Theory]
+    [InlineData(1, 60)]
+    [InlineData(5, 100)]
+    [InlineData(10, 150)]
+    public void DuongGiaAnhHungKhi_DurationScalesWithSkillLevel(int level, double expectedDuration)
+    {
+        var skill = Db.Skills["duong_gia_10"];
+        var effect = Assert.Single(skill.Effects);
+        Assert.Equal(50, effect.BuffDurationBase);
+        Assert.Equal(10, effect.BuffDurationPerLevel);
+
+        var (world, hero, _) = CombatTestKit.Setup(skill, level);
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out var result, out var error), error);
+
+        var buff = Assert.Single(result!.Buffs, b => b.EntityId == hero.Id && b.BuffId == "buff_dgt_anh_hung_khi");
+        Assert.Equal(expectedDuration, buff.Duration);
+        Assert.Equal(expectedDuration, hero.Buffs.ActiveBuffs.Single(b => b.Def.Id == buff.BuffId).Remaining);
+    }
+
+    [Theory]
     [InlineData(0.1, 1)]
     [InlineData(4, 5)]
     [InlineData(40, 10)]

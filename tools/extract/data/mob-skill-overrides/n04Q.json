@@ -1,0 +1,26 @@
+{
+  "unitId": "n04Q",
+  "name": "Xi Hỏa Đại Trưởng Lão",
+  "abilities": {
+    "point": {
+      "fn": "z2U",
+      "feCoef": 16,
+      "feSource": "jass:z0C n04Q: FE = BaseDamage*OV*nI0o8*16 → z2U(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zgg",
+      "feCoef": 16,
+      "feSource": "jass:z0K n04Q: FE = BaseDamage*OV*nI0o8*16 → zgg(lA,FE,cS)"
+    },
+    "attack": {
+      "fn": "zq8",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n04Q: FE = BaseDamage*OV(=1)*nI0o8*5 → zq8(lA,BL,WV,FE,z8c(lA))"
+    },
+    "instant": {
+      "fn": "zlr",
+      "feCoef": 16,
+      "feSource": "jass:z0X n04Q: FE = BaseDamage*OV*nI0o8*16 → zlr(lA,FE)"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "functionName": "zHu",
+  "jass": "zHu: WarStompCaster.mdl, 300wc3, FE Physical, Choáng 3s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 4.6875,
+    "damageKind": "Physical",
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zHu",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "duration": 3
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "anchor": "target",
+      "model": "WarStompCaster.mdl"
+    }
+  ],
+  "sources": {
+    "area": "jass:zHu 300wc3",
+    "damage": "jass:zHu call VrK(lA,lu,fW,FE,z8c(lA))",
+    "control": "call zzQ(lA,lu,$64,3)",
+    "vfx": "jass:zHu AddSpecialEffect WarStompCaster.mdl"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "functionName": "zLI",
+  "template": "area",
+  "jass": "zLI → ru6k/zLM/limp: 50 đạn cách 0.1s, origin rời rạc theo JASS, 1200wc3, r100, mỗi mục tiêu một lần, fW, Slow 100%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 50,
+    "delay": 0.1,
+    "waveInterval": 0.1,
+    "length": 18.75,
+    "travelSpeed": 15,
+    "lineWidth": 1.5625,
+    "sampleMissileDisc": true,
+    "randomOriginFromCaster": true,
+    "randomOriginBaseAlong": -4.6875,
+    "randomOriginAlongMin": -14.0625,
+    "randomOriginAlongMax": 10.9375,
+    "randomOriginAlongStep": 3.125,
+    "randomOriginAnglesDeg": [
+      -90,
+      0,
+      90
+    ],
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zLI",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 1,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLI",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLI",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "VDK_vodangkp.mdl",
+      "from": "host-launch",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "heightOffset": 1.5625,
+      "scale": 0.5,
+      "distance": 18.75,
+      "speed": 15
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLI V5a .1 → ru6k",
+    "origin": "jass:zLI DCd/DCm = caster - 300wc3 facing; ru6k mZ=GetRandomInt(-4,4), mH=GetRandomInt(-1,1), (-100+mZ*200) along (facing+90*mH)",
+    "travel": "jass:zLM R2I(1200/30), V5a flaj=1/32, +30wc3/tick, Z+100wc3",
+    "damage": "jass:limp VrK fW, FE; GroupAddUnit per missile",
+    "control": "jass:limp zzT 100% 1s",
+    "vfx": "jass:zLM DC9=VDK_vodangkp.mdl"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "functionName": "zgg",
+  "template": "area",
+  "jass": "zgg → qb22c: 30 nhịp × 30wc3, bán kính 200wc3, mỗi mục tiêu một lần",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "sampleMissileDisc": true,
+    "length": 14.0625,
+    "travelSpeed": 15,
+    "lineWidth": 6.25,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zgg",
+        "control": "Wounded",
+        "duration": 4,
+        "isDebuff": true,
+        "name": "Thọ thương"
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "model": "BreathOfFireMissile.mdl",
+      "heightOffset": 0.78125,
+      "scale": 1,
+      "distance": 14.0625,
+      "speed": 15
+    }
+  ],
+  "sources": {
+    "travel": "jass:zgg R2I(900/30), V5a flaj=1/32",
+    "damage": "jass:qb22c VrK WV, FE, GroupAddUnit",
+    "control": "jass:qb22c zzh 100% 4s",
+    "vfx": "jass:zgg BreathOfFireMissile, Z +50wc3"
+  }
+}

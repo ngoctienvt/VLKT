@@ -1,0 +1,16 @@
+{
+  "unitId": "n0E7",
+  "name": "Bộ Phi Yên",
+  "abilities": {
+    "attack": {
+      "fn": "z26",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0E7: FE = BaseDamage*OV(=1)*nI0o8*5 → z26(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zFA",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0E7: FE = BaseDamage*OV*nI0o8*16 → zFA(lA,FE,cS)"
+    }
+  }
+}

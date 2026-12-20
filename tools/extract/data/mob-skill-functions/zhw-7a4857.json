@@ -1,0 +1,46 @@
+{
+  "functionName": "zHW",
+  "jass": "zHW: DoomDeath tại chỗ mục tiêu lúc vung đòn; 3 nhịp mỗi 0.5s trong bán kính 250wc3, mỗi nhịp FE, thọ thương 100%/2s, tê liệt 25%/1.5s",
+  "template": "area",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.90625,
+    "delay": 0.5,
+    "waves": 3,
+    "waveInterval": 0.5,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zHW",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Wounded"
+      },
+      {
+        "id": "root_boss_zHW",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "duration": 1.5,
+        "control": "Root",
+        "controlRatePct": 25
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "DoomDeath.mdl",
+      "anchor": "target",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "shape": "jass:zHW VX3/VXU = GetUnitX/Y(BL) (tâm cố định tại mục tiêu), VXy=3, V5a(lr,.5,true,oQraj) → nhịp đầu ở 0.5s",
+    "area": "jass:oQraj GroupEnumUnitsInRange(mi,VX3,VXU,$FA) → 250wc3 = 3.90625 m",
+    "damage": "jass:oQraj VrK(VXT,lu,WV,VXh,z8c(VXT)): WV=true → phòng thủ nội, hệ ngũ hành của boss",
+    "wounded": "jass:oQraj zzh(VXT,lu,$64,2) thọ thương 100% 2s",
+    "root": "jass:oQraj zz5(VXT,lu,25,1.5) tê liệt 25% 1.5s",
+    "vfx": "jass:zHW AddSpecialEffect(DoomDeath.mdl, VX3, VXU)",
+    "trigger": "jass:nMmj9 TAUREN và có 'OikO' → tUknf (EVENT_PLAYER_UNIT_ATTACKED), OV = 1."
+  }
+}

@@ -13,6 +13,12 @@ namespace VLKT.Tools;
 /// </summary>
 public partial class VfxLab : Node3D
 {
+    public override void _ExitTree()
+    {
+        _lib?.ClearTemplates();
+        MdxEffect.ClearTemplates();
+    }
+
     private VfxModelLibrary _lib = null!;
     private Camera3D _cam = null!;
     private Node3D _stage = null!;
@@ -47,6 +53,11 @@ public partial class VfxLab : Node3D
         if (boss != "" && bi >= 0) { _bossPick.Select(bi + 1); SetTarget(_bosses[bi]); }
         if (args.Contains("chest")) _where.Select(1);
         if (pre != "") { _current = pre; Play(); }
+        if (_fx != null && double.TryParse(args.FirstOrDefault(a => a.StartsWith("destroy-after="))?.Substring(14),
+            System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double seconds)
+            && double.IsFinite(seconds) && seconds >= 0) _fx.DestroyAfter(seconds);
+        string? mobCast = args.FirstOrDefault(a => a.StartsWith("mob-cast="))?[9..];
+        if (!string.IsNullOrEmpty(mobCast)) PreviewMobCast(mobCast, raw);
         string castKey = args.FirstOrDefault(a => a.StartsWith("cast="))?.Substring(5) ?? "";
         if (castKey != "") GetTree().CreateTimer(0.6).Timeout += () => { var sk = _sectSkills.FirstOrDefault(x => x.Hotkey == castKey); if (sk != null) Cast(sk); };
         float shotAt = float.TryParse(args.FirstOrDefault(a => a.StartsWith("at="))?.Substring(3), out var sa) ? sa : 1.2f;
@@ -155,6 +166,12 @@ public partial class VfxLab : Node3D
 
     public override void _Process(double delta)
     {
+        if (_previewWorld is { } world)
+        {
+            world.Tick(delta);
+            foreach (var entity in world.EntitySource()) entity.Tick(delta);
+            _previewTargetTick?.Invoke(delta);
+        }
         if (_fx != null && IsInstanceValid(_fx)) _info.Text = _fx.Describe();
         else if (_current != "") _info.Text = _current + "\n(đã xong)";
         _loopT += (float)delta / Mathf.Max((float)Engine.TimeScale, 0.01f);

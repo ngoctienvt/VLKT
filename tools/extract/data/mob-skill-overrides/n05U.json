@@ -1,0 +1,16 @@
+{
+  "unitId": "n05U",
+  "name": "Đại Tiểu Thư",
+  "abilities": {
+    "line": {
+      "fn": "zFA",
+      "feCoef": 16,
+      "feSource": "jass:z0K n05U: FE = BaseDamage*OV*nI0o8*16 → zFA(lA,FE,cS)"
+    },
+    "point": {
+      "fn": "zoB",
+      "feCoef": 16,
+      "feSource": "jass:z0C n05U: fw*OV*nI0o8*16 → zoB(lA,FE,c7,cZ)"
+    }
+  }
+}

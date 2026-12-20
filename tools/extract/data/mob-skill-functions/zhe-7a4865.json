@@ -1,0 +1,71 @@
+{
+  "functionName": "zHe",
+  "template": "area",
+  "jass": "zHe -> kV3wi WV zzT HP x.75 -> zHj bZ1z WV 5x1s; 0+20*45 wc3, flaj, r120",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "length": 14.0625,
+    "missileStartOffset": 0,
+    "travelSpeed": 10,
+    "lineWidth": 3.75,
+    "sampleMissileDisc": true,
+    "stopOnFirstHit": false,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zHe",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "duration": 2,
+        "control": "Slow",
+        "modifiers": [
+          {
+            "source": "slow_boss_zHe",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zHe",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ],
+        "controlRatePct": 100
+      }
+    ],
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1,
+        "waves": 5,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ],
+    "postDamageHpLossPct": 0.25
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_huyetthuong.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "speed": 10,
+      "distance": 14.0625,
+      "heightOffset": 1.5625
+    },
+    {
+      "kind": "hit",
+      "model": "HydraliskImpact.mdl",
+      "anchor": "chest",
+      "count": 1
+    }
+  ]
+}

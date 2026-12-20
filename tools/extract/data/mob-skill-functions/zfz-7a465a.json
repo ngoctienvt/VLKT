@@ -1,0 +1,15 @@
+{
+  "functionName": "zFZ",
+  "template": "sect",
+  "sectSkill": "ngu_doc_cs_06",
+  "jass": "zFZ: Cuồng Phong Trảo, vasq3 DjI=8, flaj=1/32s",
+  "sources": {
+    "reuse": "jass:zFZ NDCS ô 6",
+    "timing": "jass:vasq3 DjI=8, flaj=1/32s",
+    "damage": "jass:zFZ FE thay sát thương theo cấp",
+    "unmodeled": "zFY: Phi Sa Tẩu Thạch phụ thuộc chỉ số anh hùng và Ot, chưa xác định trên boss"
+  },
+  "effect": {
+    "procs": []
+  }
+}

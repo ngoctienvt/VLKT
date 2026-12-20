@@ -4,7 +4,7 @@ using Godot;
 
 namespace VLKT.Presentation;
 
-public enum FloatKind { Damage, Crit, Taken, Heal, Dodge, Immune, Exp, Silver }
+public enum FloatKind { Damage, Crit, Taken, Heal, Dodge, Immune, Exp, Silver, HpPercent }
 
 /// <summary>
 /// Chữ nổi trong thế giới (sát thương, bạo kích, hồi máu, né...). Tái sử dụng tối đa <see cref="MaxActive"/> nhãn;
@@ -19,6 +19,7 @@ public partial class FloatingTextPool : Node3D
 
     public static (string text, Color color, int size) Style(FloatKind k, float value) => k switch
     {
+        FloatKind.HpPercent => ($"-{value:F0}% HP", Colors.Red, 34),
         FloatKind.Crit => ($"{value:F0}!", new Color(1.0f, 0.62f, 0.12f), 52),
         FloatKind.Taken => ($"-{value:F0}", new Color(1.0f, 0.30f, 0.28f), 34),
         FloatKind.Heal => ($"+{value:F0}", new Color(0.45f, 0.95f, 0.50f), 34),

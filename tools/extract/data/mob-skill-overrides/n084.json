@@ -1,0 +1,16 @@
+{
+  "unitId": "n084",
+  "name": "Mị Ảnh Hồ Ly",
+  "abilities": {
+    "point": {
+      "fn": "z2U",
+      "feCoef": 16,
+      "feSource": "jass:z0C n084: FE = BaseDamage*OV*nI0o8*16 → z2U(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zFA",
+      "feCoef": 16,
+      "feSource": "jass:z0K n084: FE = BaseDamage*OV*nI0o8*16 → zFA(lA,FE,cS)"
+    }
+  }
+}

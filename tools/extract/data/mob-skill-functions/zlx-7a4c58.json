@@ -1,0 +1,40 @@
+{
+  "functionName": "zLX",
+  "jass": "zLX: VrK fW, FE, 300wc3, zzQ 50% 1s; tq3s sau 0,5s lặp sát thương tại tâm ban đầu",
+  "template": "area",
+  "effects": [
+    {
+      "shape": "SelfCircle",
+      "radius": 4.6875,
+      "damageKind": "Physical",
+      "hitBuffs": [
+        {
+          "id": "stun_boss_zLX",
+          "name": "Choáng",
+          "isDebuff": true,
+          "control": "Stun",
+          "controlRatePct": 50,
+          "duration": 1
+        }
+      ]
+    },
+    {
+      "shape": "SelfCircle",
+      "radius": 4.6875,
+      "damageKind": "Physical",
+      "delay": 0.5
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "AncientProtectorMissile.mdl",
+      "count": 1
+    }
+  ],
+  "sources": {
+    "damage": "jass:zLX VrK(...,lu,fW,FE,z8c(...))",
+    "area": "jass:zLX GroupEnumUnitsInRange 300wc3",
+    "vfx": "jass:zLX AddSpecialEffect AncientProtectorMissile.mdl"
+  }
+}

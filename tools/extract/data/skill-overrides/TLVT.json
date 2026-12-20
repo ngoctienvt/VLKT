@@ -1,0 +1,765 @@
+{
+  "sectId": "thieu_lam",
+  "prefix": "TLVT",
+  "branchId": "vo_tong",
+  "branchIds": [
+    "vo_tong"
+  ],
+  "idPrefix": "thieu_lam_vt",
+  "potentialRules": [
+    {
+      "potential": "ThanPhap",
+      "stat": "BaoKich",
+      "perPoint": 1,
+      "step": 20
+    },
+    {
+      "potential": "ThanPhap",
+      "stat": "StBaoKichPct",
+      "perPoint": 0.01,
+      "step": 20
+    }
+  ],
+  "potentialRulesSource": "jass:z8Z nhánh B2[lk]==1 → mỗi 20 Thân pháp +1 Bạo kích (ES) và +1% Sát thương bạo kích (E7)",
+  "slots": {
+    "1": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "HpRegenPer5s",
+          "base": 10,
+          "perLevel": 10
+        },
+        {
+          "stat": "MpRegenPer5s",
+          "base": 5,
+          "perLevel": 5
+        },
+        {
+          "stat": "MaxHp",
+          "base": 0,
+          "perLevel": 100
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxO A1==1 z8m(Bl,10+10L), z8m(BK,5+5L), z8W(100*L)"
+      }
+    },
+    "2": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "noKhiGain": 1,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Kim",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_tlvt_that_bao",
+            "name": "Thất Bảo Quyền Pháp",
+            "isDebuff": false,
+            "duration": 15,
+            "modifiers": [
+              {
+                "source": "buff_tlvt_that_bao",
+                "stat": "TocDanh",
+                "value": 100
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "NoiKich",
+              "base": 0,
+              "perLevel": 30
+            },
+            {
+              "stat": "NgoaiPhong",
+              "base": 5,
+              "perLevel": 1
+            }
+          ],
+          "buffDurationBase": 15,
+          "procs": [
+            {
+              "name": "Nhập Thần Tọa Chiếu",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "noKhiGain": 1
+            }
+          ],
+          "sources": {
+            "buff": "jass:zBG/zBq 15s z8I(30L), z8C(5+L), z8X(+100), +1 ô Tụ Khí (tối đa 10); proc Nhập Thần Tọa Chiếu +1 ô Tụ Khí"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3"
+      }
+    },
+    "4": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "NoiCong",
+          "base": 0,
+          "perLevel": 18
+        },
+        {
+          "stat": "GanCot",
+          "base": 0,
+          "perLevel": 10
+        },
+        {
+          "stat": "MaxMpPct",
+          "base": 0,
+          "perLevel": 0.03
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxO A1==4 z8Y(18L), z8k(10L), z8P(.03L)"
+      }
+    },
+    "5": {
+      "tags": [
+        "kim"
+      ],
+      "range": 3.75,
+      "noKhiCost": 1,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Kim",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 3.75,
+          "waves": 3,
+          "waveInterval": 0.125,
+          "procs": [
+            {
+              "name": "Bát Bộ Cản Thiềm",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5,
+              "targetBuff": {
+                "id": "wound_tlvt_ca_diep",
+                "name": "Thọ thương",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Wounded",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:oVub z8y(2.1+0.9L) (L1=300%, L10=1110%), dr8b 3 đợt r=$F0=240wc3=3.75m, VrK(...,WV,SoH,fZ)",
+            "proc": "jass:zFx/dr8b ysdc=L+7 cap80 → *1.5 + zzh(100%,2s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Attack 1",
+        "animSpeed": 1.5
+      },
+      "sources": {
+        "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3"
+      }
+    },
+    "6": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "ChinhXac",
+          "base": 60,
+          "perLevel": 20
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxO A1==6 z8m(E6,60+20L) (L1=80, L10=260)",
+        "unmodeled": "Khi Tụ Khí > 0, bị tấn công có xác suất 6+2L% hồi 1 ô Tụ Khí"
+      }
+    },
+    "7": {
+      "tags": [
+        "kim"
+      ],
+      "range": 2.1875,
+      "noKhiCost": 2,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Kim",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 2.1875,
+          "waves": 4,
+          "waveInterval": 0.125,
+          "procs": [
+            {
+              "name": "Vi Đà Phục Ma",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.7,
+              "targetBuff": {
+                "id": "root_tlvt_vi_da",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Root",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:xJjdx z8y(2.1+0.9L) (L1=300%, L10=1110%), qNrs 4 đợt r=$8C=140wc3=2.1875m, VrK(...,WV,VLk,fZ)",
+            "proc": "jass:zni/qNrs ysdc=L+7 cap80 → *1.7 + zz5(100%,2s)",
+            "unmodeled": "Yêu cầu chuỗi chiêu sau La Hán Quyền / Ca Diệp Thối"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Attack 2",
+        "animSpeed": 2
+      },
+      "sources": {
+        "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3"
+      }
+    },
+    "8": {
+      "tags": [
+        "kim"
+      ],
+      "range": 5.3125,
+      "noKhiCost": 2,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Kim",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 5.3125,
+          "waves": 4,
+          "waveInterval": 0.125,
+          "procs": [
+            {
+              "name": "Thiên Sơn Phi Độ",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5,
+              "targetBuff": {
+                "id": "wound_tlvt_van_thu",
+                "name": "Thọ thương",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Wounded",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:yJ6f9 z8y(2.1+0.9L) (L1=300%, L10=1110%), tA39u 4 đợt r=$154=340wc3=5.3125m, VrK(...,WV,VzY,fZ)",
+            "proc": "jass:znV/tA39u ysdc=L+7 cap80 → *1.5 + zzh(100%,2s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell Two",
+        "animSpeed": 3.5
+      },
+      "sources": {
+        "vfx": "jass:znV/zVh tại origin"
+      }
+    },
+    "9": {
+      "passive": true,
+      "tags": [
+        "passive"
+      ],
+      "passiveMods": [
+        {
+          "stat": "TocChay",
+          "base": 25,
+          "perLevel": 5
+        },
+        {
+          "stat": "ReflectDamagePct",
+          "base": 0.06,
+          "perLevel": 0.02
+        },
+        {
+          "stat": "TiLePhatDongPhuPct",
+          "base": 0.004,
+          "perLevel": 0.0056
+        }
+      ],
+      "sources": {
+        "passiveMods": "jass:zxO A1==9 z8K(25+5L), z8m(DtJ,.06+.02L), tỉ lệ phụ hiệu bậc 1..6%"
+      }
+    },
+    "10": {
+      "tags": [
+        "kim"
+      ],
+      "range": 4.6875,
+      "noKhiCost": 3,
+      "vfx": {
+        "archetype": "MultiWaveAoE",
+        "element": "Kim",
+        "castModel": "TLVT_caster.mdl",
+        "impactModel": "TLVT_vac.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "point",
+            "model": "TLVT_caster.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "point",
+            "model": "TLVT_vac.mdl",
+            "anchor": "target",
+            "at": 0.1,
+            "every": 0.15,
+            "repeat": 4
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 3.125,
+          "waves": 4,
+          "waveInterval": 0.125,
+          "procs": [
+            {
+              "name": "Phi Ảnh Như Hoan",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "targetBuff": {
+                "id": "seal_tlvt_vo_anh_cuoc_proc",
+                "name": "Phong bế",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Seal",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:iq2o thức 1: 4 cước z8y(2.1+0.9L) (L1=300%)"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "radius": 3.125,
+          "waves": 3,
+          "waveInterval": 0.125,
+          "delay": 0.5,
+          "sources": {
+            "damage": "jass:iq2o thức 2: 3 cước z8y(2.8+1.2L) (L1=400%)"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 6.3,
+          "statScalePerLevel": 2.7,
+          "radius": 3.125,
+          "delay": 0.9,
+          "hitBuffs": [
+            {
+              "id": "seal_tlvt_vo_anh_cuoc",
+              "name": "Phong bế",
+              "isDebuff": true,
+              "duration": 1,
+              "control": "Seal",
+              "controlRatePct": 40
+            }
+          ],
+          "sources": {
+            "damage": "jass:iq2o thức 3: 1 cước cuối z8y(6.3+2.7L) (L1=900%), zzj(40%,1s)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 4.6875,
+        "anim": "Spell Three",
+        "animSpeed": 3
+      },
+      "sources": {
+        "vfx": "jass:zng/vspv TLVT_caster.mdl + TLVT_vac.mdl"
+      }
+    },
+    "11": {
+      "tags": [
+        "kim"
+      ],
+      "range": 10.9375,
+      "noKhiCost": 2,
+      "vfx": {
+        "archetype": "LinearProjectile",
+        "element": "Kim",
+        "missileModel": "TLVT_daitudichuong.mdl",
+        "impactModel": "TLVT_daitudichuong.mdl",
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "sweep",
+            "model": "TLVT_daitudichuong.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 10.9375
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "statScale": 12.6,
+          "statScalePerLevel": 5.4,
+          "lineWidth": 6.25,
+          "length": 10.9375,
+          "travelSpeed": 15,
+          "hitBuffs": [
+            {
+              "id": "kd_tlvt_dai_tu_di",
+              "name": "Ngã",
+              "isDebuff": true,
+              "duration": 1,
+              "control": "Knockdown",
+              "controlRatePct": 12
+            }
+          ],
+          "procs": [
+            {
+              "name": "Tu Di Giới Tử",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.35
+            }
+          ],
+          "sources": {
+            "damage": "jass:znr $4EC+$21C*L (12.6+5.4L, L1=1800%; lưu ý oc2vw trong map có lỗi gõ 1.26+5.4L), zcu2g r=$C8=200wc3 (rộng 6.25m), VrK(...,WV,Sqd,fZ)",
+            "proc": "jass:zcN ysdc=L+7 cap80 → *1.35",
+            "unmodeled": "Tăng tối đa 150% sát thương theo ngoại phòng của mục tiêu (+2%/1%)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "facing",
+        "anim": "Spell Four"
+      },
+      "sources": {
+        "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl"
+      }
+    },
+    "12": {
+      "tags": [
+        "buff"
+      ],
+      "range": 0,
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Kim",
+        "buffModel": "TLVT_lahanquyen.mdl",
+        "attach": "origin"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_tlvt_long_trao_thu",
+            "name": "Long Trảo Thủ",
+            "isDebuff": false,
+            "duration": 30,
+            "modifiers": []
+          },
+          "buffMods": [
+            {
+              "stat": "TocDanh",
+              "base": 80,
+              "perLevel": 20
+            },
+            {
+              "stat": "TangStNoiPct",
+              "base": 0.1,
+              "perLevel": 0.04
+            }
+          ],
+          "buffDurationBase": 30,
+          "sources": {
+            "buff": "jass:zdY 30s z8X(80+20L), z8m(Bw,.1+.04L)",
+            "unmodeled": "Mỗi đòn đánh thường gây thêm 400%+ sát thương nội công (zdZ/fZsr)"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "self",
+        "anim": "Spell One"
+      },
+      "sources": {
+        "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl"
+      }
+    },
+    "13": {
+      "tags": [
+        "kim",
+        "tranphai"
+      ],
+      "range": 9.375,
+      "vfx": {
+        "archetype": "TranPhaiUltimate",
+        "element": "Kim",
+        "castModel": "TLVT_tranphaibuddha.mdl",
+        "missileModel": "TLVT_tranphaichuong.mdl",
+        "impactModel": "TLVT_mattichbuff.mdl",
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "TLVT_mattichbuff.mdl",
+            "anchor": "origin",
+            "hold": 3.45
+          },
+          {
+            "kind": "point",
+            "model": "TLVT_tranphaibuddha.mdl",
+            "anchor": "caster",
+            "at": 0
+          },
+          {
+            "kind": "scatter",
+            "model": "TLVT_tranphaichuong.mdl",
+            "anchor": "target",
+            "radius": 3.125,
+            "at": 0.15,
+            "every": 0.15,
+            "repeat": 19
+          }
+        ]
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_tlvt_nhu_lai_cc",
+            "name": "Như Lai Thần Chưởng",
+            "isDebuff": false,
+            "duration": 3.45,
+            "modifiers": [
+              {
+                "source": "buff_tlvt_nhu_lai_cc",
+                "stat": "ControlImmunePct",
+                "value": 100
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:lUanf z8m(fT,+100) suốt 3.45s"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Kim",
+          "statScale": 3.5,
+          "statScalePerLevel": 1.5,
+          "radius": 3.125,
+          "waves": 19,
+          "waveInterval": 0.15,
+          "delay": 0.15,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "sources": {
+            "damage": "jass:lUanf/zmK 19 chưởng z8y(3.5+1.5L) r=200wc3=3.125m, hệ Kim, bỏ qua né, ×1.5 quái thường"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "element": "Kim",
+          "statScale": 10.5,
+          "statScalePerLevel": 4.5,
+          "radius": 4.6875,
+          "delay": 3.1,
+          "ignoreDodge": true,
+          "nonBossDamageMult": 1.5,
+          "sources": {
+            "damage": "jass:lUanf/zmX Vạn Phật Triều Tôn z8y(10.5+4.5L) r=300wc3=4.6875m, hệ Kim, bỏ qua né, ×1.5 quái thường"
+          }
+        }
+      ],
+      "cast": {
+        "targeting": "point",
+        "pointRange": 9.375,
+        "channelSeconds": 3.45,
+        "anim": "Spell Five",
+        "animSpeed": 4,
+        "barLabel": "Như Lai Thần Chưởng"
+      },
+      "sources": {
+        "vfx": "jass:lUanf TLVT_tranphaibuddha.mdl + TLVT_mattichbuff.mdl + TLVT_tranphaichuong.mdl"
+      }
+    },
+    "14": {
+      "tags": [
+        "buff",
+        "mat_tich"
+      ],
+      "range": 0,
+      "manaCost": 200,
+      "manaCostPerLevel": 60,
+      "cooldown": 60,
+      "description": "Hỗ trợ chủ động (Mật Tịch) - Chí dương chân kinh, chiêu chiêu chí mạng.\n- Trạng thái Tiềm Long: miễn nhiễm khống chế khi đang gồng thi triển kỹ năng\n- Bạo kích vốn có tăng (12 + 3×cấp)% và cộng thêm (40 + 10×cấp)\n- Sát thương bạo kích tăng (17 + 3×cấp)%\n- Giới hạn bạo kích tối đa tăng 30%\n- Duy trì 30 giây · Giãn cách 60 giây\n\nLong Hành Bất Vũ: (7 + cấp)% phát động\n- Phòng ngự nội công tăng 50\n\n[Mật Tịch Cao Cấp] Tỉ lệ bỏ qua né tránh tăng (10 + 4×tầng)%",
+      "vfx": {
+        "archetype": "AuraBuff",
+        "element": "Kim",
+        "attach": "origin"
+      },
+      "cast": {
+        "targeting": "self"
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_tlvt_tiem_long",
+            "name": "Tiềm Long Túc Diệt Công",
+            "isDebuff": false,
+            "duration": 30,
+            "controlImmuneWhileChanneling": true,
+            "modifiers": [
+              {
+                "source": "buff_tlvt_tiem_long",
+                "stat": "CritCapBonus",
+                "value": 30
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "BaoKich",
+              "base": 40,
+              "perLevel": 10
+            },
+            {
+              "stat": "StBaoKichPct",
+              "base": 0.17,
+              "perLevel": 0.03
+            }
+          ],
+          "buffOwnStatMods": [
+            {
+              "stat": "BaoKich",
+              "base": 0.12,
+              "perLevel": 0.03
+            }
+          ],
+          "procs": [
+            {
+              "name": "Long Hành Bất Vũ",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "flatStat": "NoiPhong",
+              "flatStatValue": 50
+            }
+          ],
+          "sources": {
+            "all": "jass:zOc + oJ0mi B2==1 (mana 140+60L, cd 60s, dur 30s, ES +(12+3L)%+40+10L, E7 +(17+3L)%, DPZ +30, VSv, proc NoiPhong +50)"
+          },
+          "caoCap": {
+            "selfBuffMods": [
+              {
+                "stat": "BoQuaNeTranhPct",
+                "base": 10,
+                "perLevel": 4
+              }
+            ]
+          }
+        }
+      ],
+      "sources": {
+        "handler": "jass:J11h/zOc + oJ0mi B2==1"
+      }
+    }
+  }
+}

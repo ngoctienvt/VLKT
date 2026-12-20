@@ -1,0 +1,24 @@
+{
+  "unitId": "n0BS",
+  "name": "La Thiên Quỷ Tổ",
+  "abilities": {
+    "attack": {
+      "fn": "zHW",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0BS: FE = BaseDamage*OV(=1)*nI0o8*5 → zHW(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "z2E",
+      "feCoef": 16,
+      "targeting": "point",
+      "feSource": "jass:z0K n0BS: 3 calls z2E, FE ×16",
+      "effect": {
+        "branchAnglesDeg": [
+          0,
+          -15,
+          15
+        ]
+      }
+    }
+  }
+}

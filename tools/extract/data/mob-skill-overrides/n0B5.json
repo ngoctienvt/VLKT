@@ -1,0 +1,21 @@
+{
+  "unitId": "n0B5",
+  "name": "Phi Thường Đạo Nhân",
+  "abilities": {
+    "point": {
+      "fn": "zif",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0B5: FE = BaseDamage*OV*nI0o8*16 → zif(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zib",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0B5: fw*OV*nI0o8*16 -> zib"
+    },
+    "line": {
+      "fn": "zip",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0B5: fw*OV*nI0o8*16 -> zip"
+    }
+  }
+}

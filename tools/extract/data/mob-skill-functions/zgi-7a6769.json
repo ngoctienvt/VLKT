@@ -1,0 +1,42 @@
+{
+  "functionName": "zgi",
+  "template": "area",
+  "jass": "zgi → ure7: tâm tại điểm chỉ định, 30 nhịp cách 0.15s, bán kính 160wc3, sát thương + zzQ 50% 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.5,
+    "damageKind": "Internal",
+    "waves": 30,
+    "waveInterval": 0.15,
+    "delay": 0.15,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgi",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 50,
+        "duration": 1
+      }
+    ],
+    "fixedPoint": true
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "VDK_trienmongbuff.mdl",
+      "anchor": "target",
+      "square": true,
+      "radius": 3.4375,
+      "repeat": 30,
+      "at": 0.15,
+      "every": 0.15
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgi V5a .15 → ure7",
+    "area": "jass:ure7 GroupEnumUnitsInRange(mi,yB[lr],yO[lr],$A0,mg)",
+    "damage": "jass:ure7 VrK(ym[lr],lu,WV,yo[lr],z8c(ym[lr]))",
+    "control": "jass:ure7 zzQ(ym[lr],lu,50,1.)"
+  }
+}

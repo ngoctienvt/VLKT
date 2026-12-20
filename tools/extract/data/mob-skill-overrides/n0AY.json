@@ -1,0 +1,21 @@
+{
+  "unitId": "n0AY",
+  "name": "Viên Vân Phi",
+  "abilities": {
+    "line": {
+      "fn": "zlK",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0AY: FE = BaseDamage*OV*nI0o8*16 → zlK(lA,FE,cS)"
+    },
+    "instant": {
+      "fn": "zOT",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0AY: fw*OV*nI0o8*16 → zOT(lA,FE,GetUnitFacing(lA))"
+    },
+    "attack": {
+      "fn": "zdE",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n0AY fw*OV*nI0o8*5 → zdE(lA,FE,BL)"
+    }
+  }
+}

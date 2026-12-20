@@ -1,0 +1,22 @@
+{
+  "unitId": "n073",
+  "name": "Đại Tướng Tiêu Thiên Hựu",
+  "abilities": {
+    "line": {
+      "fn": "zgI",
+      "feCoef": 16,
+      "targeting": "point",
+      "feSource": "jass:z0K n073: 1 calls zgI, FE ×16"
+    },
+    "point": {
+      "fn": "zgJ",
+      "feCoef": 16,
+      "feSource": "jass:z0C n073: fw*OV*nI0o8*16 -> zgJ"
+    },
+    "instant": {
+      "fn": "zg4",
+      "feCoef": 16,
+      "feSource": "jass:z0X n073 fw*OV*nI0o8*16 -> zg4"
+    }
+  }
+}

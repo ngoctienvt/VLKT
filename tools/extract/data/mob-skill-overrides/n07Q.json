@@ -1,0 +1,26 @@
+{
+  "unitId": "n07Q",
+  "name": "Tư Mã Nhạn Nam",
+  "abilities": {
+    "attack": {
+      "fn": "zBx",
+      "feCoef": 5,
+      "feSource": "jass:tUknf n07Q: FE = BaseDamage*OV(=1)*nI0o8*5 → zBx(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zn3",
+      "feCoef": 16,
+      "feSource": "jass:z0C n07Q: fw*OV*nI0o8*16 → zn3(lA,FE,FE,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "znJ",
+      "feCoef": 16,
+      "feSource": "jass:z0K n07Q: fw*OV*nI0o8*16 -> znJ"
+    },
+    "instant": {
+      "fn": "zn4",
+      "feCoef": 16,
+      "feSource": "jass:z0B n07Q: BaseDamage*OV*nI0o8*16 → zn4(lA,FE)"
+    }
+  }
+}

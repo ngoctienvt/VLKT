@@ -1,0 +1,77 @@
+{
+  "functionName": "zHf",
+  "template": "area",
+  "jass": "zHf → tKw6: 256 tick (8s), rotating four-arm rings; r300 every 1s and r750 first 0.5s then every 1s, FE Internal, Confuse 12%/2s",
+  "effects": [
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Internal",
+      "radius": 4.6875,
+      "waves": 8,
+      "delay": 1,
+      "waveInterval": 1,
+      "hitBuffs": [
+        {
+          "id": "confuse_boss_zHf",
+          "name": "Hỗn loạn",
+          "isDebuff": true,
+          "control": "Confuse",
+          "controlRatePct": 12,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "SelfCircle",
+      "damageKind": "Internal",
+      "radius": 11.71875,
+      "waves": 8,
+      "delay": 0.5,
+      "waveInterval": 1,
+      "hitBuffs": [
+        {
+          "id": "confuse_boss_zHf",
+          "name": "Hỗn loạn",
+          "isDebuff": true,
+          "control": "Confuse",
+          "controlRatePct": 12,
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "ring",
+      "model": "EFF_fire1.mdl",
+      "anchor": "caster",
+      "count": 2,
+      "radius": 6.25,
+      "startDeg": 0,
+      "stepDeg": 180,
+      "rotationStepDeg": 5,
+      "repeat": 256,
+      "every": 0.03125,
+      "at": 0
+    },
+    {
+      "kind": "ring",
+      "model": "EFF_fire1.mdl",
+      "anchor": "caster",
+      "count": 2,
+      "radius": 12.5,
+      "startDeg": 0,
+      "stepDeg": 180,
+      "rotationStepDeg": 5,
+      "repeat": 256,
+      "every": 0.03125,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:256 ticks; counters start 32/16, both reset to 32",
+    "damage": "jass:tKw6 VrK WV; GroupEnumUnitsInRange r300 each 32 ticks and r750 first tick 16 then every 32 ticks",
+    "control": "jass:tKw6 zzs 12% 2s",
+    "vfx": "jass:zHf D9Z=EFF_fire1.mdl, two arms at r400/r800, rotate 5°/tick"
+  }
+}
