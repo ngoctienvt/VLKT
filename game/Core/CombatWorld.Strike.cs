@@ -308,6 +308,7 @@ public sealed partial class CombatWorld
         int rl = p.Caster.MatTichCaoCapLevel;
         if (p.Wave > 0 && (eff.LaterWavesMult != 1 || eff.WaveGrowthPct != 0))
             mult *= eff.LaterWavesMult * Math.Pow(1.0 + eff.WaveGrowthPct, p.Wave);
+        if (p.Wave > 0 && eff.WaveLinearGrowthPct != 0) mult *= 1.0 + eff.WaveLinearGrowthPct * p.Wave;
         if (eff.CaoCap is { } ccWave && rl > 0 && ccWave.WaveEscalationPct > 0 && p.Wave > 0)
             mult *= Math.Pow(1.0 + ccWave.WaveEscalationPct, p.Wave);
         double stun = eff.StunSeconds + p.ExtraStun;

@@ -349,6 +349,8 @@ public sealed class PeriodicSelfHealDef
     /// <summary>Khi Linh Điêu của người thi triển mang ngũ hành này thì hồi LinhDieuHealPctMaxHp thay cho HealPctMaxHp (uQwhi: Thủy 5%).</summary>
     public ElementType? LinhDieuElement { get; set; }
     public double LinhDieuHealPctMaxHp { get; set; }
+    /// <summary>Mỗi lần hồi cũng hồi tỉ lệ nội lực tối đa này (TYLN uQwhi uO: z80(qo12%)).</summary>
+    public double MpPctMaxMp { get; set; }
     public double IntervalAt(int level) => IntervalBase + IntervalPerLevel * level;
 }
 
@@ -427,6 +429,8 @@ public sealed partial class SkillEffectDef
     /// <summary>Các đợt sau đợt đầu (Wave ≥ 1) nhân LaterWavesMult × (1 + WaveGrowthPct)^Wave (Võ Đang Kiếm Pháp: uO sau nhát đầu, W9 dồn mỗi nhát).</summary>
     public double LaterWavesMult { get; set; } = 1;
     public double WaveGrowthPct { get; set; }
+    /// <summary>Đợt thứ k (k ≥ 1) nhân 1 + WaveLinearGrowthPct × k (TYLN hR1f5 uO: Q3 += qo% sau mỗi đợt).</summary>
+    public double WaveLinearGrowthPct { get; set; }
     /// <summary>Mỗi đạn / đợt chọn ngẫu nhiên một hệ trong danh sách (Vô Thượng Thái Cực zn1 GetRandomInt(1,5)).</summary>
     public List<ElementType> RandomElements { get; set; } = new();
     /// <summary>Khi gồng bị ngắt (CancelStrikesOnInterrupt): hiệu ứng này phát ngay tại chỗ (vd. Như Lai Thần Chưởng yếu quyết Cao Cấp).</summary>

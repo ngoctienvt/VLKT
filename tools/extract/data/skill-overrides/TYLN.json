@@ -76,7 +76,8 @@
           ],
           "sources": {
             "damage": "jass:zcu/zcW/ruq8f channel 1.5s (haste), r=250wc3 (3.91m), 10 đợt 1.0s độc sát (30+5L)*Nội công + Ot + VWL(lk); proc *1.3",
-            "linhDieu": "jass:zcu (30+5L)×GetHeroInt+Ot+VWL(lk): VWL cộng qua ActiveLinhDieu trong Strike"
+            "linhDieu": "jass:zcu (30+5L)×GetHeroInt+Ot+VWL(lk): VWL cộng qua ActiveLinhDieu trong Strike",
+            "matTich": "jass:zcW uO Sqe=10+qo"
           },
           "dotPotentialKind": "NoiCong"
         }
@@ -89,7 +90,14 @@
       },
       "sources": {
         "vfx": "jass:zcW SGD=TYLN_effect1.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Waves",
+          "op": "add",
+          "caoCap": true
+        }
+      ]
     },
     "3": {
       "tags": [
@@ -138,11 +146,27 @@
           "sources": {
             "damage": "jass:zd0/xmn7 De4=4 đòn, mỗi .2s (đòn đầu sau .2s), z8y(1.4+.6L) (z8y cộng VWL Linh Điêu); phụ hiệu Lưu Thủy Vô Tình ×2 chỉ tung ở đòn cuối (De4==1)",
             "element": "jass:Det=VWH(lk) theo ngũ hành Linh Điêu",
-            "unmodeled": "Mật tịch W9/qd (độc), uO/qo ô 3; VWz ×(1.1+.02L14) với B043 đang xấp xỉ bằng TakeExtraNoiPct."
+            "unmodeled": "VWz ×(1.1+.02L14) với B043 đang xấp xỉ bằng TakeExtraNoiPct.",
+            "matTich": "jass:zd0 W9 độc đòn cuối qd×Int+Ot+VWL; uO DeJ×(1+qo%)"
           },
           "delay": 0.2,
           "procFinalWaveOnly": true,
           "elementFromLinhDieu": true
+        },
+        {
+          "kind": "Damage",
+          "damageKind": "Poison",
+          "shape": "Single",
+          "statScale": 0,
+          "statScalePerLevel": 0,
+          "dotPotentialKind": "NoiCong",
+          "delay": 1.8,
+          "ignoreDodge": true,
+          "cleansablePoison": true,
+          "enabled": false,
+          "sources": {
+            "damage": "jass:zd0 W9 Dek=qd×GetHeroInt+Ot+VWL → zdw ở đòn cuối (.8s): 1 nhịp sau 32 flaj (1s), VrK(…, ur)"
+          }
         }
       ],
       "cast": {
@@ -151,7 +175,29 @@
       },
       "sources": {
         "vfx": "jass:xmn7 De3=TYLN_effect14.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "set"
+        }
+      ]
     },
     "4": {
       "passive": true,
@@ -177,11 +223,23 @@
           "statScale": 3.5,
           "statScalePerLevel": 1.5,
           "sources": {
-            "damage": "jass:lQ56o FE=z8y(3.5+1.5L), VrK(lA, kẻ đánh, WV, FE×VWz, VWH); Smd==fa (Tử Kim Điêu) ×1.5"
+            "damage": "jass:lQ56o FE=z8y(3.5+1.5L), VrK(lA, kẻ đánh, WV, FE×VWz, VWH); Smd==fa (Tử Kim Điêu) ×1.5",
+            "matTich": "jass:lQ56o W9 GetRandomReal ≤ qd4 → z8w(.02)"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Kim",
           "linhDieuBonusMult": 1.5
+        }
+      ],
+      "matTich": [
+        {
+          "path": "Effects[0].CasterHealPerHitChancePct",
+          "op": "set"
+        },
+        {
+          "path": "Effects[0].CasterHealPerHitPctMaxHp",
+          "op": "const",
+          "base": 0.02
         }
       ]
     },
@@ -212,7 +270,15 @@
           "buff": {
             "id": "tien_lu_huong",
             "name": "Tiên Lư Hương",
-            "duration": 20
+            "duration": 20,
+            "scaledMods": [
+              {
+                "stat": "NoiKich",
+                "base": 0,
+                "perLevel": 0,
+                "pctOfStat": true
+              }
+            ]
           },
           "procs": [
             {
@@ -225,7 +291,8 @@
           ],
           "sources": {
             "buff": "jass:zOE/rwwd 20s: Bw +(7+3L)% (10..37%), vm miễn làm chậm.",
-            "proc": "jass:zOE F9=20, proc Tử Yên Oanh Nhiễu F9=25"
+            "proc": "jass:zOE F9=20, proc Tử Yên Oanh Nhiễu F9=25",
+            "matTich": "jass:zOE uO z8I(R2I(qo%×EF))"
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -249,7 +316,15 @@
       },
       "sources": {
         "vfx": "jass:zOE"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.ScaledMods[0].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -332,7 +407,8 @@
           ],
           "sources": {
             "damage": "jass:zOb r=250wc3 (3.91m), z8y(7+3L) (L1=1000%), ngũ hành VWH, Thanh Mộc Điêu ×1.3 cả sát thương lẫn độc; proc giảm 30% chính xác & né tránh 10s",
-            "unmodeled": "Mật tịch W9/qd, uO/qo ô 7; hệ số Xg (+30%) chưa port."
+            "unmodeled": "hệ số Xg (+30%) chưa port.",
+            "matTich": "jass:zOb W9 DMO=qd% → zOw z8m(OF) 10s; uO uP×(1+qo%)"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Moc",
@@ -355,6 +431,22 @@
                 "damage": "jass:zOb uP=(35+5L)×GetHeroInt+Ot+VWL, ×mH (1.3 nếu Thanh Mộc Điêu); zO0 10 nhịp, mỗi 32×flaj=1s VrK(…, ur)"
               }
             }
+          ],
+          "hitBuffs": [
+            {
+              "id": "toa_tam_quyet_noi_phong",
+              "name": "Tỏa Tâm Quyết",
+              "isDebuff": true,
+              "duration": 10,
+              "skipWhenZero": true,
+              "modifiers": [
+                {
+                  "source": "toa_tam_quyet_noi_phong",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
+                }
+              ]
+            }
           ]
         }
       ],
@@ -364,7 +456,26 @@
       },
       "sources": {
         "vfx": "jass:zOb V8c=TYLN_effect16.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -390,7 +501,7 @@
         {
           "kind": "Heal",
           "shape": "SelfCircle",
-          "targetTeam": "Self",
+          "targetTeam": "Ally",
           "procs": [
             {
               "name": "Hoa Hương Ngưng Thần",
@@ -402,11 +513,31 @@
             }
           ],
           "sources": {
-            "heal": "jass:zEZ/zEY giải độc uW + hồi (12+3L)% MaxHP (15..42%); proc hồi thêm +10% MaxHP."
+            "heal": "jass:zEZ/zEY giải độc uW + hồi (12+3L)% MaxHP (15..42%); proc hồi thêm +10% MaxHP.",
+            "matTich": "jass:zEZ W9 DMO=qd% → zEk; uO To=qo×30 wc3 đồng minh cũng zEY (giải độc + hồi + zEk)"
           },
           "healPctMaxHp": 0.15,
           "healPctMaxHpPerLevel": 0.03,
-          "cleansesPoison": true
+          "cleansesPoison": true,
+          "radius": 0.01
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Ally",
+          "radius": 0.01,
+          "enabled": false,
+          "buff": {
+            "id": "hoan_than_hoi_phuc",
+            "name": "Hoàn Thần: hồi phục",
+            "duration": 5,
+            "tickInterval": 0.5,
+            "tickHealPctMaxHp": 0,
+            "modifiers": []
+          },
+          "sources": {
+            "buff": "jass:zEk Sfc=10 nhịp, mỗi 16 flaj (.5s) z8w(qd8%)"
+          }
         }
       ],
       "cast": {
@@ -417,7 +548,30 @@
       },
       "sources": {
         "vfx": "jass:zEZ Sfd=TYLN_effect11.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].Buff.TickHealPctMaxHp",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.46875
+        },
+        {
+          "path": "Effects[1].Radius",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.46875
+        }
+      ]
     },
     "9": {
       "passive": true,
@@ -493,7 +647,7 @@
           ],
           "sources": {
             "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5; DXr=VWH, Thiểm Điện Điêu (ft) ×1.3",
-            "unmodeled": "Mật tịch W9/qd, uO/qo ô 10."
+            "matTich": "jass:zm8 uO ×(1+qo%); W9 ysdc+qd không trần"
           },
           "firstTargetDamageMult": 1.5,
           "elementFromLinhDieu": true,
@@ -509,7 +663,29 @@
       },
       "sources": {
         "vfx": "jass:zm8 DXM=TYLN_effect6.mdl, DXk=TYLN_effect7.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -557,7 +733,7 @@
           ],
           "sources": {
             "damage": "jass:zFD/zF6/hR1f5 channel 0.6s (haste), 6 đợt 0.1667s, r=210wc3 (3.28m), z8y(2.8+1.2L) (L1=400%); proc *2.0; Qk=VWH, Hỏa Diễm Điêu (f4) ×1.3",
-            "unmodeled": "Mật tịch W9/qd (bán kính), uO/qo ô 11."
+            "matTich": "jass:zF6 W9 QZ=210+30qd; hR1f5 uO Q3+=qo% mỗi đợt"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Hoa",
@@ -572,7 +748,20 @@
       },
       "sources": {
         "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Radius",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "path": "Effects[0].WaveLinearGrowthPct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "12": {
       "passive": true,
@@ -582,15 +771,25 @@
       "passiveMods": [],
       "sources": {
         "periodicSelfHeal": "jass:zwf A1==12 VWB → aPwyf/uQwhi: mỗi .5s DIE−1, về 0 thì đặt lại 22−L và z8w(.03) (tức mỗi (22−L)×0,5 giây hồi 3%); QY==3 (Huyền Sương Điêu) hồi 5%",
-        "unmodeled": "Mật tịch uO/qo ô 12 chưa port."
+        "unmodeled": "Mật tịch uO/qo ô 12 chưa port.",
+        "matTich": "jass:uQwhi uO z80(.01×qo12)"
       },
       "periodicSelfHeal": {
         "intervalBase": 11,
         "intervalPerLevel": -0.5,
         "healPctMaxHp": 0.03,
         "linhDieuElement": "Thuy",
-        "linhDieuHealPctMaxHp": 0.05
-      }
+        "linhDieuHealPctMaxHp": 0.05,
+        "mpPctMaxMp": 0
+      },
+      "matTich": [
+        {
+          "path": "PeriodicSelfHeal.MpPctMaxMp",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -631,7 +830,8 @@
           },
           "sources": {
             "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: SCO=.1+.1L, z8m(Bw,SCO) +sát thương nội, z8m(Ab,SCO) miễn thương cố định (không phải xác suất), z8m(fT,+100) miễn trạng thái xấu",
-            "unmodeled": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port. Mật tịch W9/qd (zcO) và uO/qo (+thời gian) chưa port."
+            "unmodeled": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port.",
+            "matTich": "jass:zcn W9 zcO; uO SCG=R2I((15+qo)/flaj)"
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -647,6 +847,20 @@
               "perLevel": 0.1
             }
           ]
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "SelfCircle",
+          "radius": 6.25,
+          "statScale": 0,
+          "statScalePerLevel": 0,
+          "ignoreDodge": true,
+          "nonBossTargetHpLossPct": 0,
+          "enabled": false,
+          "sources": {
+            "damage": "jass:zcO r=400wc3, không phải Thủ Lĩnh: zcB(qd13% sinh lực hiện có)"
+          }
         }
       ],
       "cast": {
@@ -657,7 +871,23 @@
       },
       "sources": {
         "vfx": "jass:zco SCX=TYLN_buffcuuvy.mdx"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].NonBossTargetHpLossPct",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.Duration",
+          "op": "add",
+          "caoCap": true
+        }
+      ]
     },
     "14": {
       "tags": [

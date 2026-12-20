@@ -396,7 +396,9 @@ public sealed class CombatEntity
         if (SkillCatalog == null) return;
         foreach (var (id, lv) in SkillLevels)
         {
-            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.PeriodicSelfHeal is not { } ph) continue;
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.PeriodicSelfHeal == null) continue;
+            if (sk.MatTich.Count > 0) sk = MatTichSkillMods.Apply(sk, this, () => Random.Shared.NextDouble() * 100);
+            var ph = sk.PeriodicSelfHeal!;
             double interval = ph.IntervalAt(lv);
             if (interval <= 0) continue;
             double t = PeriodicHealTimers.GetValueOrDefault(id, 0) + dt;
@@ -408,6 +410,11 @@ public sealed class CombatEntity
                     double max = GetEffectiveStats().MaxHp;
                     double pct = ph.LinhDieuElement is { } le && ActiveLinhDieu?.ElementType == le ? ph.LinhDieuHealPctMaxHp : ph.HealPctMaxHp;
                     CurrentHp = Math.Min(max, CurrentHp + pct * max);
+                    if (ph.MpPctMaxMp > 0)
+                    {
+                        double maxMp = GetEffectiveStats().MaxMp;
+                        CurrentMp = Math.Min(maxMp, CurrentMp + ph.MpPctMaxMp * maxMp);
+                    }
                 }
             }
             PeriodicHealTimers[id] = t;
