@@ -169,7 +169,7 @@ public sealed partial class CombatWorld
                 p.ExtraStun += proc.StunSeconds;
                 if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);
                 if (proc.SelfBuff != null) GiveBuff(p.Caster, p.Caster, proc.SelfBuff, null);
-                p.ExtraBuff ??= proc.TargetBuff;
+                p.ExtraBuff ??= ProcTargetBuff(p.Caster, p.Skill, proc);
             }
         }
         double tagMult = p.EffectIndex == -1 ? 1 : p.Caster.GetTagDamageMultiplier(p.Skill.Tags);
@@ -266,7 +266,7 @@ public sealed partial class CombatWorld
                     Give(lb);
                 }
                 if (p.ExtraBuff != null && h == 0 && (!eff.PreventProcRefresh ||
-                    !v.Buffs.ActiveBuffs.Any(b => b.Def.Id == p.ExtraBuff.Id))) Give(p.ExtraBuff);
+                    !v.Buffs.ActiveBuffs.Any(b => b.Def.Id == p.ExtraBuff.Id)) && TryClaimProcBuff(p.ExtraBuff)) Give(p.ExtraBuff);
                 if (h == 0 && eff.CaoCap is { } ccHit && rl > 0)
                 {
                     if (!dodged && (ccHit.HitHealPctMaxHpBase > 0 || ccHit.HitHealPctMaxHpPerRl > 0) && p.Caster.IsAlive)

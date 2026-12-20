@@ -42,6 +42,8 @@ public sealed class BuffDefinition
     public int AttackedNoKhiGain { get; set; }
     /// <summary>Xác suất (0–100) hóa giải toàn bộ sát thương nhận vào (vd. Ngưng Bích Hỏa: 2 + 2×L %).</summary>
     public double DamageNegateChancePct { get; set; }
+    /// <summary>Mỗi lần gắn là một phiên bản độc lập (map gốc tạo bộ đếm riêng cho mỗi lần trúng, vd. độc đánh thường NDTH zml).</summary>
+    public bool IndependentInstances { get; set; }
     /// <summary>Mỗi nhịp TickInterval hồi đầy 100% sinh lực (vd. Càn Khôn Đại Na Di: mỗi 0.5s).</summary>
     public bool FullHealOnTick { get; set; }
     /// <summary>Ghi đè thời gian gồng chiêu chịu tốc độ xuất chiêu về giá trị này (vd. Quang Minh Ngũ Hành Trận: 0.125s).</summary>
@@ -88,7 +90,7 @@ public sealed class BuffDefinition
         AttackerStunChance = AttackerStunChance, AttackerStunSeconds = AttackerStunSeconds,
         ControlRatePct = ControlRatePct,
         AttackedNoKhiChance = AttackedNoKhiChance, AttackedNoKhiGain = AttackedNoKhiGain,
-        DamageNegateChancePct = DamageNegateChancePct, FullHealOnTick = FullHealOnTick,
+        DamageNegateChancePct = DamageNegateChancePct, IndependentInstances = IndependentInstances, FullHealOnTick = FullHealOnTick,
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
@@ -124,7 +126,7 @@ public sealed class BuffManager
 
     public void Apply(BuffDefinition def, string sourceEntityId)
     {
-        var existing = _buffs.FirstOrDefault(b => b.Def.Id == def.Id);
+        var existing = def.IndependentInstances ? null : _buffs.FirstOrDefault(b => b.Def.Id == def.Id);
         if (existing != null)
         {
             existing.Remaining = Math.Max(existing.Remaining, def.Duration);

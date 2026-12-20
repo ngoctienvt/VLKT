@@ -155,8 +155,31 @@
       ],
       "passiveMods": [],
       "sources": {
-        "unmodeled": "jass:zdj/hv86 MXip MINH GIAO BUT PHAP: mỗi đòn đánh thường bắn bút phong xuyên thẳng z8y(2.8+1.2L) (L1=400%, L10=1480%). Chưa có hook đánh thường sinh đạn."
-      }
+        "basicAttackProc": "jass:L106063 bộ xử lý sát thương đánh thường: có MXip thì zdj(lA,BL) mỗi đòn trúng",
+        "unmodeled": "Mật tịch qd ô 3 (+%) chưa port."
+      },
+      "basicAttackProc": {
+        "onHit": true,
+        "chanceBase": 100
+      },
+      "effects": [
+        {
+          "kind": "Projectile",
+          "damageKind": "Internal",
+          "shape": "Line",
+          "element": "Kim",
+          "statScale": 2.8,
+          "statScalePerLevel": 1.2,
+          "lineWidth": 2.5,
+          "length": 14.0625,
+          "missileStartOffset": 0.625,
+          "travelSpeed": 10,
+          "sources": {
+            "damage": "jass:zdj DsF=z8y(2.8+1.2L ô 3), VrK(WV=true, z8c)",
+            "missile": "jass:zdj/hv86 bắt đầu +40wc3, pPd4f=$384=900wc3, mWd4=20wc3/flaj=10m/s, bán kính 80wc3 (rộng 2.5m), mỗi mục tiêu trúng 1 lần"
+          }
+        }
+      ]
     },
     "4": {
       "tags": [

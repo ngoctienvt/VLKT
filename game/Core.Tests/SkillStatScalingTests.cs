@@ -455,3 +455,44 @@ public class AttackedNoKhiTests
         Assert.Equal(hero.MaxNoKhi, hero.NoKhi);
     }
 }
+
+public class PoisonProcTests
+{
+    [Fact]
+    public void NguDocAttackPoison_EachSwingAddsIndependentTwoTickDot()
+    {
+        var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["ngu_doc_03"];
+        var (world, hero, targets) = CombatTestKit.Setup(skill, level: 3);
+        hero.SkillCatalog ??= new Dictionary<string, SkillDefinition> { [skill.Id] = skill };
+        hero.Potentials.NoiCong = 100;
+        hero.BaseStats.DocSat = 50;
+        var mob = targets[0];
+        world.OnHeroBasicAttackSwing(hero, mob);
+        world.OnHeroBasicAttackSwing(hero, mob);
+        var dots = mob.Buffs.ActiveBuffs.Where(b => b.Def.Id == "dot_ndth_doc_danh_thuong").ToList();
+        Assert.Equal(2, dots.Count);
+        Assert.All(dots, d => Assert.Equal((4 + 3) * (100 + JassCombatCurves.StartingPotential) + 50, d.Def.TickDamage, 6));
+        Assert.All(dots, d => Assert.Equal(2, d.Def.Duration, 6));
+    }
+
+    [Fact]
+    public void PhiSaTauThach_DotOnlyOnFirstVictimOfCast()
+    {
+        var skill = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["ngu_doc_cs_06"];
+        Assert.True(skill.Tags.Contains("ndcs_huyet_dinh"));
+        int procCasts = 0;
+        for (int seed = 1; seed <= 30; seed++)
+        {
+            var (world, hero, targets) = CombatTestKit.Setup(skill, level: 10, seed: seed);
+            hero.FreeCasting = true;
+            targets[0].X = 4; targets[0].Z = 0;
+            targets[1].X = 4.5; targets[1].Z = 0; // cùng vùng r=1.875m
+            Assert.True(world.TryCast(hero, skill, targets[0], 4, 0, out _, out var err), err);
+            CombatTestKit.Run(world, hero, targets, 1.0);
+            int withDot = targets.Count(t => t.Buffs.ActiveBuffs.Any(b => b.Def.Id == "dot_ndcs_phi_sa"));
+            Assert.InRange(withDot, 0, 1);
+            procCasts += withDot;
+        }
+        Assert.InRange(procCasts, 1, 29);
+    }
+}

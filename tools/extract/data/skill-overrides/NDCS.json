@@ -220,7 +220,8 @@
     },
     "6": {
       "tags": [
-        "trao"
+        "trao",
+        "ndcs_huyet_dinh"
       ],
       "range": 6.25,
       "vfx": {
@@ -254,13 +255,26 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "damageMultiplier": 1
+              "damageMultiplier": 1,
+              "targetDotNoiCongScale": 30,
+              "targetDotUsesTagMult": true,
+              "targetBuffFirstVictimOnly": true,
+              "targetBuff": {
+                "id": "dot_ndcs_phi_sa",
+                "name": "Phi Sa Tẩu Thạch",
+                "isDebuff": true,
+                "duration": 3,
+                "tickInterval": 1,
+                "tickDamageKind": "Poison",
+                "independentInstances": true
+              }
             }
           ],
           "sources": {
-            "damage": "jass:zFZ/vasq3 3 đợt (8*flaj=0.25s), r=120wc3 (1.875m), z8y(1.75+0.75L) (L1=250%)",
-            "unmodeled": "Proc Phi Sa Tẩu Thạch: gây độc sát 30*Nội công + Độc sát trong 3s (zFY).",
-            "timing": "jass:vasq3 DjI=8, flaj=1/32s"
+            "damage": "jass:zFZ/vasq3 3 đợt (8*flaj=0.25s), r=120wc3 (1.875m), z8y(1.75+0.75L) (L1=250%); ×zVS (Huyết Đỉnh Công)",
+            "unmodeled": "Mật tịch qo (+% sát thương) và qd (+% bán kính) chưa port.",
+            "timing": "jass:vasq3 DjI=8, flaj=1/32s",
+            "proc": "jass:zFZ ysdc=L+7+KP (tối đa 80): DjM=(30×GetHeroInt+Ot)×zVS; vasq3 gọi zFY(...,DjM,3) cho mục tiêu đầu tiên trúng rồi tắt Djv"
           },
           "delay": 0.25
         }

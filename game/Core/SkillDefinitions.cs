@@ -143,6 +143,15 @@ public sealed class ProcDef
     public bool KnockbackGuaranteed { get; set; }
     /// <summary>Phụ hiệu gắn thêm buff này lên mọi mục tiêu trúng đòn của lần thi triển.</summary>
     public BuffDefinition? TargetBuff { get; set; }
+    /// <summary>
+    /// TargetBuff là độc theo nhịp: sát thương mỗi nhịp = TargetDotNoiCongScale × Nội công (tiềm năng) + Độc sát của người thi triển
+    /// (vd. NDTH Âm Phong Bát Diện: 50×GetHeroInt + Ot).
+    /// </summary>
+    public double TargetDotNoiCongScale { get; set; }
+    /// <summary>Sát thương độc ở trên nhân hệ số tag của kỹ năng (vd. NDCS zFZ: DjM × zVS).</summary>
+    public bool TargetDotUsesTagMult { get; set; }
+    /// <summary>TargetBuff chỉ gắn lên mục tiêu đầu tiên trúng đòn của lần phát động (vd. NDCS vasq3: Djv tắt sau lần zFY đầu).</summary>
+    public bool TargetBuffFirstVictimOnly { get; set; }
     /// <summary>Phụ hiệu gắn thêm buff tự thân lên người thi triển (vd. VDK Kiếm Ảnh Phi Sương).</summary>
     public BuffDefinition? SelfBuff { get; set; }
     /// <summary>Phụ hiệu buff tự thân cộng thêm hồi nội lực % theo nhịp (vd. TLTT Vô Niệm Vô Trần: 0.05).</summary>
@@ -522,6 +531,8 @@ public sealed partial class SkillEffectDef
     /// <summary>Sát thương mỗi nhịp của DoT = (DotScaleBase + DotScalePerLevel × cấp) × chỉ số tấn công của người thi triển.</summary>
     public double DotScaleBase { get; set; }
     public double DotScalePerLevel { get; set; }
+    /// <summary>Cộng thêm chỉ số Độc sát (Ot) của người thi triển vào sát thương mỗi nhịp (vd. NDTH zml: (4+L)×Nội công + Ot).</summary>
+    public bool DotPlusDocSat { get; set; }
     public TrapDef? Trap { get; set; }
     public SummonDef? Summon { get; set; }
     public string? SummonUnitId { get; set; }

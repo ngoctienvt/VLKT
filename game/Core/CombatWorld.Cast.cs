@@ -173,7 +173,7 @@ public sealed partial class CombatWorld
                 if (proc.NoKhiGain != 0) caster.AddNoKhi(proc.NoKhiGain);
                 if (proc.KnockbackGuaranteed) kbGuaranteed = true;
                 if (proc.SelfBuff != null) GiveBuff(caster, caster, proc.SelfBuff, res);
-                extraBuff ??= proc.TargetBuff;
+                extraBuff ??= ProcTargetBuff(caster, skill, proc);
             }
         }
         int zoneId = 0;
@@ -509,6 +509,7 @@ public sealed partial class CombatWorld
                 double stat = eff.DamageKind == DamageKind.Physical ? st.NgoaiCong : st.NoiKich;
                 c.TickDamage = coef * stat;
             }
+            if (eff.DotPlusDocSat) c.TickDamage += caster.GetEffectiveStats().DocSat;
         }
         if (hasRl)
         {

@@ -8449,7 +8449,28 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
-    "effects": [],
+    "basicAttackProc": {
+      "onHit": true,
+      "chanceBase": 100
+    },
+    "effects": [
+      {
+        "kind": "Projectile",
+        "damageKind": "Internal",
+        "shape": "Line",
+        "element": "Kim",
+        "statScale": 2.8,
+        "statScalePerLevel": 1.2,
+        "lineWidth": 2.5,
+        "length": 14.0625,
+        "missileStartOffset": 0.625,
+        "travelSpeed": 10,
+        "sources": {
+          "damage": "jass:zdj DsF=z8y(2.8+1.2L ô 3), VrK(WV=true, z8c)",
+          "missile": "jass:zdj/hv86 bắt đầu +40wc3, pPd4f=$384=900wc3, mWd4=20wc3/flaj=10m/s, bán kính 80wc3 (rộng 2.5m), mỗi mục tiêu trúng 1 lần"
+        }
+      }
+    ],
     "audio": {
       "castSound": "",
       "impactSound": "",
@@ -8459,7 +8480,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "unmodeled": "jass:zdj/hv86 MXip MINH GIAO BUT PHAP: mỗi đòn đánh thường bắn bút phong xuyên thẳng z8y(2.8+1.2L) (L1=400%, L10=1480%). Chưa có hook đánh thường sinh đạn."
+      "basicAttackProc": "jass:L106063 bộ xử lý sát thương đánh thường: có MXip thì zdj(lA,BL) mỗi đòn trúng",
+      "unmodeled": "Mật tịch qd ô 3 (+%) chưa port."
     }
   },
   {
@@ -11446,7 +11468,8 @@
       "anim": "Attack 1"
     },
     "tags": [
-      "trao"
+      "trao",
+      "ndcs_huyet_dinh"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -11466,13 +11489,26 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "damageMultiplier": 1
+            "damageMultiplier": 1,
+            "targetDotNoiCongScale": 30,
+            "targetDotUsesTagMult": true,
+            "targetBuffFirstVictimOnly": true,
+            "targetBuff": {
+              "id": "dot_ndcs_phi_sa",
+              "name": "Phi Sa Tẩu Thạch",
+              "isDebuff": true,
+              "duration": 3,
+              "tickInterval": 1,
+              "tickDamageKind": "Poison",
+              "independentInstances": true
+            }
           }
         ],
         "sources": {
-          "damage": "jass:zFZ/vasq3 3 đợt (8*flaj=0.25s), r=120wc3 (1.875m), z8y(1.75+0.75L) (L1=250%)",
-          "unmodeled": "Proc Phi Sa Tẩu Thạch: gây độc sát 30*Nội công + Độc sát trong 3s (zFY).",
-          "timing": "jass:vasq3 DjI=8, flaj=1/32s"
+          "damage": "jass:zFZ/vasq3 3 đợt (8*flaj=0.25s), r=120wc3 (1.875m), z8y(1.75+0.75L) (L1=250%); ×zVS (Huyết Đỉnh Công)",
+          "unmodeled": "Mật tịch qo (+% sát thương) và qd (+% bán kính) chưa port.",
+          "timing": "jass:vasq3 DjI=8, flaj=1/32s",
+          "proc": "jass:zFZ ysdc=L+7+KP (tối đa 80): DjM=(30×GetHeroInt+Ot)×zVS; vasq3 gọi zFY(...,DjM,3) cho mục tiêu đầu tiên trúng rồi tắt Djv"
         },
         "delay": 0.25
       }
@@ -12407,7 +12443,34 @@
       }
     ],
     "tagDamageBonus": null,
-    "effects": [],
+    "basicAttackProc": {
+      "onHit": false,
+      "chanceBase": 100
+    },
+    "effects": [
+      {
+        "kind": "ApplyBuff",
+        "shape": "Single",
+        "targetTeam": "Enemy",
+        "damageKind": "Internal",
+        "buff": {
+          "id": "dot_ndth_doc_danh_thuong",
+          "name": "Trúng độc",
+          "isDebuff": true,
+          "duration": 2,
+          "tickInterval": 1,
+          "tickDamageKind": "Poison",
+          "independentInstances": true
+        },
+        "dotScaleBase": 4,
+        "dotScalePerLevel": 1,
+        "dotPotentialKind": "NoiCong",
+        "dotPlusDocSat": true,
+        "sources": {
+          "dot": "jass:vQtw FE=(4+L)×GetHeroInt+Ot; zml mỗi 32×flaj=1s VrK(độc) 2 lần (Fj=2), mỗi lần trúng một bộ đếm riêng"
+        }
+      }
+    ],
     "audio": {
       "castSound": "",
       "impactSound": "",
@@ -12418,7 +12481,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zwl A1==3 z8X(17+3L)",
-      "unmodeled": "Đánh thường gây độc sát (4+L)*Nội công trong 2 giây."
+      "basicAttackProc": "jass:uDt7l/nShul EVENT_PLAYER_UNIT_ATTACKED khi có StK, kẻ địch: zml(lA,lk,BL,FE,2)"
     }
   },
   {
@@ -12734,13 +12797,25 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "damageMultiplier": 1
+            "damageMultiplier": 1,
+            "targetDotNoiCongScale": 50,
+            "targetBuff": {
+              "id": "dot_ndth_am_phong",
+              "name": "Âm Phong Bát Diện",
+              "isDebuff": true,
+              "duration": 3,
+              "tickInterval": 1,
+              "tickDamageKind": "Poison",
+              "independentInstances": true
+            }
           }
         ],
         "sources": {
           "damage": "jass:sMhgg/kMndv/zn6/iSys thức 1: 5 đợt 0.2s, tI5m=700wc3 (10.94m), r=100wc3, z8U(1.4+0.6L) (L1=200%)",
-          "unmodeled": "Proc Âm Phong Bát Diện: gây độc sát 50*Nội công + Độc sát mỗi giây trong 3s (zOs)."
-        }
+          "unmodeled": "Hệ số XF và mật tịch qd/Nx chưa port.",
+          "proc": "jass:zn6 mỗi phi đao lăn ysdc=L+7+KP+qd (tối đa 80): Tr=50×GetHeroInt+Ot (×(1+XF)); iSys trúng thì zOs(...,Tr,3): độc mỗi 1s, 3 lần"
+        },
+        "procPerWave": true
       },
       {
         "kind": "Projectile",

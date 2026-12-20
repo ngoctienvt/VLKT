@@ -11,6 +11,33 @@ namespace VLKT.Core;
 public sealed partial class CombatWorld
 {
     /// <summary>Tung xác suất từng phụ hiệu: (cấp + gốc) %, cộng tỉ lệ phát động phụ, tối đa 80%.</summary>
+    /// <summary>Buff phụ hiệu gắn lên mục tiêu, tính sát thương độc theo chỉ số người thi triển lúc phát động.</summary>
+    private static BuffDefinition? ProcTargetBuff(CombatEntity caster, SkillDefinition skill, ProcDef proc)
+    {
+        if (proc.TargetBuff == null || (proc.TargetDotNoiCongScale <= 0 && !proc.TargetBuffFirstVictimOnly)) return proc.TargetBuff;
+        var c = proc.TargetBuff.CloneDefinition();
+        if (proc.TargetDotNoiCongScale > 0)
+        {
+            int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
+            c.TickDamage = proc.TargetDotNoiCongScale * (caster.Potentials.NoiCong + basePot) + caster.GetEffectiveStats().DocSat;
+            if (proc.TargetDotUsesTagMult) c.TickDamage *= caster.GetTagDamageMultiplier(skill.Tags);
+        }
+        if (proc.TargetBuffFirstVictimOnly) _onceBuffs.Add(c, new OnceFlag());
+        return c;
+    }
+
+    private sealed class OnceFlag { public bool Claimed; }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BuffDefinition, OnceFlag> _onceBuffs = new();
+
+    /// <summary>Buff phụ hiệu TargetBuffFirstVictimOnly chỉ gắn cho mục tiêu đầu tiên; buff thường luôn trả true.</summary>
+    private static bool TryClaimProcBuff(BuffDefinition b)
+    {
+        if (!_onceBuffs.TryGetValue(b, out var f)) return true;
+        if (f.Claimed) return false;
+        f.Claimed = true;
+        return true;
+    }
+
     private List<ProcDef> RollProcs(CombatEntity caster, SkillEffectDef eff, int lv, SkillCastResult? cast = null)
     {
         var hit = new List<ProcDef>();
