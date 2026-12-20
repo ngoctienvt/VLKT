@@ -29,6 +29,8 @@ public sealed class SkillCastSpec
     public double ChannelSeconds { get; set; }
     /// <summary>Đúng: hiệu ứng chỉ ra sau <see cref="GateSeconds"/> nếu không bị huỷ; sai: ra ngay, gồng chỉ giữ tư thế.</summary>
     public bool Gated { get; set; }
+    /// <summary>Buff tự thân của chiêu chỉ tồn tại khi còn gồng: hết gồng hoặc bị ngắt (đi, ra lệnh khác) thì gỡ (CBB Khất Thiên Thảo Địa ukh9).</summary>
+    public bool BuffEndsWithChannel { get; set; }
     /// <summary>Thời điểm chiêu bùng phát khi <see cref="Gated"/> (s); 0 = bằng <see cref="ChannelSeconds"/>.</summary>
     public double GateSeconds { get; set; }
     /// <summary>Tên clip animation của nhân vật khi thi triển, ví dụ "Spell Six".</summary>

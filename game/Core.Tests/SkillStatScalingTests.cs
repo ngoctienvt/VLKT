@@ -855,3 +855,22 @@ public class PhongBinhLenhTests
         Assert.True(world.TryMobCast(boss, bossSkill, hero));
     }
 }
+
+public class KhatThienThaoDiaTests
+{
+    [Fact]
+    public void HealsElevenPctPerSecondWhileChanneling_MovingEndsIt()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = db.Skills["cai_bang_08"];
+        var (world, hero, d) = CombatTestKit.Setup(skill, level: 1);
+        hero.CurrentHp = 10000;
+        Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
+        Assert.True(world.IsChanneling(hero));
+        CombatTestKit.Run(world, hero, d, 2.0 + 1d / 64, 1d / 32);
+        double max = hero.GetEffectiveStats().MaxHp;
+        Assert.Equal(10000 + 2 * 0.11 * max, hero.CurrentHp, 3);
+        world.InterruptChannel(hero);                          // lệnh đi
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "khat_thien_thao_dia");
+    }
+}

@@ -43,6 +43,7 @@ public sealed partial class CombatWorld
         e.ActionLockTimer = 0;
         e.AnimState = "Stand";
         e.ActionSeq++;
+        EndChannelBuffs(ch);
         RaiseChannel(ch, "interrupt");
         return true;
     }
@@ -81,6 +82,7 @@ public sealed partial class CombatWorld
             _channels.Remove(ch);
             e.IsChanneling = false;
             FinishPose(e, spec);
+            EndChannelBuffs(ch);
             RaiseChannel(ch, "end");
         }
     }
@@ -96,6 +98,13 @@ public sealed partial class CombatWorld
         RaiseChannel(ch, "release");
         foreach (var p in immediate) ExecuteStrike(p);
         if (ch.Skill.Cast!.EndAnim != "") PlayClip(ch.Caster, ch.Skill.Cast.EndAnim, 1.0, 0.8);
+    }
+
+    private static void EndChannelBuffs(ActiveChannel ch)
+    {
+        if (ch.Skill.Cast?.BuffEndsWithChannel != true) return;
+        foreach (var eff in ch.Skill.Effects)
+            if (eff.Kind == SkillEffectKind.ApplyBuff && eff.Buff is { IsDebuff: false } b) ch.Caster.Buffs.Remove(b.Id);
     }
 
     private static void FinishPose(CombatEntity e, SkillCastSpec spec)

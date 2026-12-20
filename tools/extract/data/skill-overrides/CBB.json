@@ -381,26 +381,26 @@
                 "stat": "ControlImmunePct",
                 "value": 100
               }
-            ]
+            ],
+            "tickInterval": 1
           },
           "sources": {
             "buff": "jass:lKcp/ukh9 180s: hồi (10+1L)% MaxHP/s + fT +100 (miễn nhiễm trạng thái xấu).",
-            "unmodeled": "Di chuyển sẽ ngắt trạng thái thi triển."
+            "channel": "jass:lKcp VaE 180s, giữ lệnh fanofknives; ukh9 mỗi 32 nhịp (1s) còn đúng lệnh thì hồi (.1+.01L)×MaxHP, đổi lệnh (đi/đánh/chiêu khác) thì kết thúc và gỡ fT; mật tịch W9/qd (+giáp) chưa port"
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "buffMods": [
-            {
-              "stat": "HpRegenPct",
-              "base": 0.1,
-              "perLevel": 0.01
-            }
-          ]
+          "buffMods": [],
+          "buffTickHealPctBase": 0.1,
+          "buffTickHealPctPerLevel": 0.01
         }
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "channelSeconds": 180,
+        "buffEndsWithChannel": true,
+        "barLabel": "Khất Thiên Thảo Địa"
       },
       "sources": {
         "vfx": "jass:lKcp Sai=Abilities/Spells/Other/Drain/DrainTarget.mdl"
