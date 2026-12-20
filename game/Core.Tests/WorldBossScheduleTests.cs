@@ -100,4 +100,21 @@ public class WorldBossScheduleTests
         Assert.Equal(2 + 2 - 2.4, MobRespawnRules.EliteChancePct(0, false), 9);
         Assert.Equal(2 + 17 - 2.4 - 5, MobRespawnRules.EliteChancePct(5, true), 9);
     }
+
+    [Fact]
+    public void KillRewards_LoadedFromZCw()
+    {
+        var kr = Db.WorldBosses.KillRewards;
+        Assert.Equal(28, kr.Count);
+        var bv = kr["n08C"]; // Bạch Viên Vương
+        Assert.Equal(3000, bv.KillerSilver);
+        Assert.Equal(400, bv.Party!.DanhVong);
+        Assert.Equal(4000, bv.Party.Silver);
+        Assert.Equal(6, bv.Party.HoatBat);
+        Assert.Equal(40, bv.Gear.Single(g => g.TuyetThe).ChancePct);
+        Assert.Equal(new[] { 3, 4 }, bv.LinhUan.Select(l => l.Tier));
+        Assert.Equal((2, 3, 7), (bv.Stones[0].Slot, bv.Stones[0].Min, bv.Stones[0].Max));
+        Assert.Equal(5001, kr["n08H"].Gear.Single().Min);
+        Assert.DoesNotContain("n0E7", kr.Keys);
+    }
 }

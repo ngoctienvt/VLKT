@@ -64,7 +64,9 @@ public enum StatKey
     // Dsf (58): chịu thêm sát thương độc (phân số), zqi L105739.
     TakeExtraPoisonPct,
     // DI9 (yếu quyết TYVT ô 6): rút ngắn thời gian gây sát thương của vũ đạo, F9 × (1 − giá trị).
-    DanceTimeReducePct
+    DanceTimeReducePct,
+    // GN (124): sát thương thuộc tính âm — hệ số đánh quái Âm hệ, zqi: max(GN, .5) với Ngũ Hành, max(GN, .1) với Vô hệ.
+    AmDamagePct
 }
 
 public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
@@ -208,6 +210,7 @@ public sealed class CombatStats
     public double TiLePhatDongPhuPct { get; set; } // capped at 0.80
     public double MayMan { get; set; }
     public double ExpBonusPct { get; set; }
+    public double AmDamagePct { get; set; }
     public double HpRegenPer5s { get; set; }
     public double MpRegenPer5s { get; set; }
     public double AttackBuffDurationPct { get; set; }
@@ -346,6 +349,7 @@ public sealed class CombatStats
             TiLePhatDongPhuPct = baseStats.TiLePhatDongPhuPct,
             MayMan = baseStats.MayMan,
             ExpBonusPct = baseStats.ExpBonusPct,
+            AmDamagePct = baseStats.AmDamagePct,
             HpRegenPer5s = baseStats.HpRegenPer5s + effSm,
             MpRegenPer5s = baseStats.MpRegenPer5s + effNc * 0.3,
             AttackBuffDurationPct = baseStats.AttackBuffDurationPct,
@@ -451,6 +455,7 @@ public sealed class CombatStats
                 case StatKey.MaxHpPct: maxHpPct += m.Value; break;
                 case StatKey.MaxMpPct: maxMpPct += m.Value; break;
                 case StatKey.ExpBonusPct: s.ExpBonusPct += m.Value; break;
+                case StatKey.AmDamagePct: s.AmDamagePct += m.Value; break;
                 case StatKey.HpRegenPer5s: s.HpRegenPer5s += m.Value; break;
                 case StatKey.MpRegenPer5s: s.MpRegenPer5s += m.Value; break;
                 case StatKey.AttackBuffDurationPct: s.AttackBuffDurationPct += m.Value; break;

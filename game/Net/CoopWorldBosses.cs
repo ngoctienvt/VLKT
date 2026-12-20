@@ -58,6 +58,7 @@ public partial class CoopNetworkManager
             };
             var boss = BuildMobEntity($"wb_{ev.UnitId}_{_wbSeq++}", sp, isPreplacedBoss: true);
             boss.RespawnSeconds = double.MaxValue; // JASS: không hồi sinh, lượt sau tạo con mới
+            if (Content.WorldBosses.KillRewards.ContainsKey(ev.UnitId)) boss.DropTableId = ""; // zCw tự rơi đồ
             Mobs[boss.Id] = (boss, BuildMobAi(ev.UnitId), "world", 0.0);
             _wbMobs.Add(boss.Id);
             if (ev.Slot > 0)
@@ -83,6 +84,7 @@ public partial class CoopNetworkManager
 
     private void OnWorldMobKilled(PlayerSession killer, CombatEntity mob)
     {
+        if (_wbMobs.Contains(mob.Id)) OnWorldBossKillRewards(killer, mob);
         if (_wbMobSlot.TryGetValue(mob.Id, out int slot)) { _wbSched?.NotifyKilled(slot); return; }
         if (_wbMobs.Contains(mob.Id) || mob.RespawnSeconds >= double.MaxValue) return;
         if (mob.IsBoss || mob.IsStaticDummy) return;

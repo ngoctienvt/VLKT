@@ -1557,6 +1557,7 @@ public partial class CoopNetworkManager : Node
         if (TryUseTuLinhItem(s, def) is { } tuLinh) return tuLinh;
         if (TryUseThanhHoaFlame(s, def) is { } flame) return flame;
         if (TryUseToolBagItem(s, def) is { } tool) return tool;
+        if (TryUseEventItem(s, def) is { } ev) return ev;
 
         if (def.Potion is { } potion)
             return s.Entity.Potions.Use(s.Entity, s.Inventory, inst, potion);

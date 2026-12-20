@@ -312,6 +312,23 @@ public partial class NpcDialogWindow : GameWindow
             case 78: // Dâng Món Ăn (z1n)
                 _main.Net.DoUiAction("yen_tiec", "offer");
                 break;
+            case 37: // Tỏa Yêu Chung (zg3)
+            case 54: // Nâng Cấp Trang Bị Tử Quang Viêm Đế (zCC)
+            case 80: // Nâng Cấp Trang Bị Long Đằng (zCA)
+            case 122: // Nâng Cấp Trang Bị Phụng Vũ (zCq)
+            case 100: // Thưởng Tích Lũy Diều Giấy (z13)
+            case 101: // Ghép Kỷ Yếu (z1Z 1)
+            case 102: // Ghép Lưu Bút (z1Z 2)
+            case 103: // Tích Lũy Sử Dụng Kỷ Yếu (z1Y 1)
+            case 104: // Tích Lũy Sử Dụng Lưu Bút (z1Y 2)
+            case 108: // Tuyệt Thế Thần Binh Phù (zC0)
+            case 116: // Đổi Túi Đá Quý Thường (VNS 1)
+            case 117: // Đổi Túi Đá Quý May Mắn (VNS 2)
+            case 136: // Đổi Xâu Tiền Cổ (Vpv)
+            case 137: // Đổi Tiền Xu Cổ (Vpv)
+            case 141: // Nhiệm Vụ Dã Tẩu tại NPC (z19)
+                _main.Net.DoUiAction("event_npc", optId.ToString(), _binding?.UnitId ?? _rawUnitId ?? "");
+                break;
             case 146: // Ngọn Lửa Ngũ Sắc (z1J)
                 _main.Net.DoUiAction("thanh_hoa");
                 break;

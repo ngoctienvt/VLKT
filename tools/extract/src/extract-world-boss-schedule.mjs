@@ -79,8 +79,36 @@ const caoThuInfo = {
   source: 'jass:mBs7d/tntq/zXL/zXz/zXV',
 };
 if (caoThu.length !== 10) throw new Error('Cao Thủ: cần 10 NPC');
+
+// zCw: thưởng hạ boss thế giới (creep CREEP_BOSS_THE_GIOI), mỗi nhánh 'unit' một danh sách thao tác.
+//  VsS(lk,N*Fh) → bạc người hạ; zC9(dv,bạc,_,hb) → cả đội: danh vọng, bạc×Fh, hoạt bát; VN4/zo5 → rơi vật phẩm (zo5 kèm % ),
+//  zok(code) → trang bị (zCx = Tuyệt Thế môn phái, ngẫu nhiên 6101..6118 nếu chưa dùng Thần Binh Phù); Vby(cấp,_,_,%) → Linh Uẩn Phù;
+//  GetRandomInt(a,b) + SaveInteger(Xp,slot) → đá (1 Mảnh Thiên Thạch, 2 Thiên Thạch, 3 Tinh Thạch) cho người hạ.
+// Bỏ qua: Vbd (Hiệp Khách Hành), CreateItem($13B) (mã loại vật phẩm không hợp lệ), cHf6, nhánh Bộ Phi Yên (n0E7, theo đội nhiệm vụ).
+const killRewards = {};
+{
+  const ival = s => { s = s.trim(); const r = s.match(/^GetRandomInt\((\$?[0-9A-F]+),(\$?[0-9A-F]+)\)$/); return r ? [num(r[1]), num(r[2])] : [num(s), num(s)]; };
+  let cur = null, chance = 100, roll = null;
+  for (const l of fnBody('zCw')) {
+    let m;
+    if ((m = l.match(/^(?:if|elseif) lw=='(\w{4})'/))) { cur = m[1] === 'n0E7' ? null : (killRewards[m[1]] = { killerSilver: 0, party: null, items: [], gear: [], linhUan: [], stones: [] }); chance = 100; continue; }
+    if (!cur) continue;
+    if ((m = l.match(/^if GetRandomReal\(0,\$64\)<=(\$?[0-9A-F]+) then$/))) { chance = num(m[1]); continue; }
+    if (l === 'endif') { chance = 100; continue; }
+    if ((m = l.match(/^call VsS\(lk,(\d+)\*Fh,dl\)$/)) || (m = l.match(/^call VsS\(lk,Fh,dl\)$/))) { cur.killerSilver += (m[1] ? +m[1] : 1) * 1000; continue; }
+    if ((m = l.match(/^call zC9\((\$?[0-9A-F]+),(\d+),SFV,(\d+)\)$/))) { cur.party = { danhVong: num(m[1]), silver: +m[2] * 1000, hoatBat: +m[3] }; continue; }
+    if ((m = l.match(/^call VN4\((.+?),c7,cZ,1\)$/))) { const [a, b] = ival(m[1]); cur.items.push({ min: a, max: b, chancePct: chance }); continue; }
+    if ((m = l.match(/^call zo5\((.+?),c7,cZ,(\$?[0-9A-F]+)\)$/))) { const [a, b] = ival(m[1]); cur.items.push({ min: a, max: b, chancePct: num(m[2]) }); continue; }
+    if ((m = l.match(/^call zok\(zCx\(lk\),0,0,0,c7,cZ\)$/))) { cur.gear.push({ tuyetThe: true, min: 6101, max: 6118, chancePct: chance }); continue; }
+    if ((m = l.match(/^call zok\((.+?),0,0,0,c7,cZ\)$/))) { const [a, b] = ival(m[1]); cur.gear.push({ min: a, max: b, chancePct: chance }); continue; }
+    if ((m = l.match(/^call Vby\((\d+),c7,cZ,(\$?[0-9A-F]+)\)$/))) { cur.linhUan.push({ tier: +m[1], chancePct: num(m[2]) }); continue; }
+    if ((m = l.match(/^set mZ=GetRandomInt\((\$?[0-9A-F]+),(\$?[0-9A-F]+)\)$/))) { roll = [num(m[1]), num(m[2])]; continue; }
+    if ((m = l.match(/^call SaveInteger\(la,z7w\(Xp,lk\),(\d),LoadInteger\(la,z7w\(Xp,lk\),\d\)\+mZ\)$/))) { cur.stones.push({ slot: +m[1], min: roll[0], max: roll[1] }); continue; }
+  }
+  if (Object.keys(killRewards).length < 25) throw new Error('zCw: thiếu boss');
+}
 once.sort((a, b) => a.atSeconds - b.atSeconds);
-const out = { source: 'war3map.readable.j edpy1 / med8 / lKzoh', hoangKim, once, caoThu: caoThuInfo };
+const out = { source: 'war3map.readable.j edpy1 / med8 / lKzoh', hoangKim, once, caoThu: caoThuInfo, killRewards };
 const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '../../../game/Content/world-bosses.json');
 fs.writeFileSync(dest, JSON.stringify(out, null, 2) + '\n', 'utf8');
 console.log(`world-bosses: ${hoangKim.length} Hoàng Kim, ${once.length} một lần`);

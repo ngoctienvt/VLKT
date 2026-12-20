@@ -6,7 +6,8 @@ public sealed record DamageResult(double FinalDamage, bool IsCrit, bool IsDodged
 
 public static class DamageCalculator
 {
-    public static double GetElementMultiplier(ElementType atk, ElementType def)
+    /// <param name="amDamage">GN của bên đánh (zqi L105652…): đánh Âm hệ lấy max(GN, sàn).</param>
+    public static double GetElementMultiplier(ElementType atk, ElementType def, double amDamage = 0)
     {
         if (atk == ElementType.QuangHe) return 1.0;
 
@@ -15,8 +16,8 @@ public static class DamageCalculator
 
         if (def == ElementType.AmHe)
         {
-            if (atk == ElementType.VoHe) return 0.10; // -90%
-            if (atkIsFive) return 0.50;               // -50%
+            if (atk == ElementType.VoHe) return Math.Max(amDamage, 0.10); // -90%
+            if (atkIsFive) return Math.Max(amDamage, 0.50);               // -50%
             return 1.0;
         }
         if (def == ElementType.VoHe && atkIsFive) return 1.15; // +15%
@@ -62,7 +63,7 @@ public static class DamageCalculator
         double blockRoll = 1.0)
     {
         // zqi L105733: Độc sát (ur) đi nhánh riêng, không nhân hệ số tương khắc ngũ hành.
-        double elemMul = (quang || kind == DamageKind.Poison) ? 1.0 : GetElementMultiplier(attacker.Element, defender.Element);
+        double elemMul = (quang || kind == DamageKind.Poison) ? 1.0 : GetElementMultiplier(attacker.Element, defender.Element, attacker.AmDamagePct);
         double dmg = kind == DamageKind.Poison
             ? PoisonDamage(attacker, defender, skillFlatDamage)
             : DirectDamage(attacker, defender, kind, skillFlatDamage, skillMultiplier);

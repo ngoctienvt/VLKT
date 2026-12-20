@@ -505,5 +505,1741 @@
       }
     ],
     "source": "jass:mBs7d/tntq/zXL/zXz/zXV"
+  },
+  "killRewards": {
+    "n08H": {
+      "killerSilver": 1000,
+      "party": {
+        "danhVong": 100,
+        "silver": 1000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 3
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5001,
+          "max": 5001,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 20
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "n082": {
+      "killerSilver": 1000,
+      "party": {
+        "danhVong": 100,
+        "silver": 1000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 3
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5002,
+          "max": 5002,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 25
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "n083": {
+      "killerSilver": 1000,
+      "party": {
+        "danhVong": 100,
+        "silver": 1000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 3
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 10
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5003,
+          "max": 5003,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 25
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "n03X": {
+      "killerSilver": 1000,
+      "party": {
+        "danhVong": 100,
+        "silver": 1000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 5
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 15
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5004,
+          "max": 5004,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "n084": {
+      "killerSilver": 1000,
+      "party": {
+        "danhVong": 100,
+        "silver": 2000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 119,
+          "max": 119,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 5
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 15
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5005,
+          "max": 5005,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "n085": {
+      "killerSilver": 1000,
+      "party": {
+        "danhVong": 100,
+        "silver": 2000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 120,
+          "max": 120,
+          "chancePct": 20
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 5
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 20
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5006,
+          "max": 5006,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "n086": {
+      "killerSilver": 1000,
+      "party": {
+        "danhVong": 200,
+        "silver": 2000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 120,
+          "max": 120,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 5
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 25
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5007,
+          "max": 5007,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 35
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    "n087": {
+      "killerSilver": 2000,
+      "party": {
+        "danhVong": 200,
+        "silver": 2000,
+        "hoatBat": 3
+      },
+      "items": [
+        {
+          "min": 120,
+          "max": 120,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 5
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 30
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        }
+      ],
+      "gear": [
+        {
+          "min": 5008,
+          "max": 5008,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 35
+        }
+      ],
+      "stones": [
+        {
+          "slot": 1,
+          "min": 3,
+          "max": 5
+        }
+      ]
+    },
+    "n088": {
+      "killerSilver": 2000,
+      "party": {
+        "danhVong": 300,
+        "silver": 3000,
+        "hoatBat": 4
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 7
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [
+        {
+          "min": 5009,
+          "max": 5009,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 60
+        },
+        {
+          "tier": 2,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "n089": {
+      "killerSilver": 2000,
+      "party": {
+        "danhVong": 300,
+        "silver": 3000,
+        "hoatBat": 4
+      },
+      "items": [
+        {
+          "min": 121,
+          "max": 121,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 7
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 1,
+          "chancePct": 60
+        },
+        {
+          "tier": 2,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "n08A": {
+      "killerSilver": 3000,
+      "party": {
+        "danhVong": 300,
+        "silver": 3000,
+        "hoatBat": 5
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 10
+        },
+        {
+          "min": 315,
+          "max": 315,
+          "chancePct": 50
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 2,
+          "chancePct": 60
+        },
+        {
+          "tier": 3,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    "n03A": {
+      "killerSilver": 3000,
+      "party": {
+        "danhVong": 300,
+        "silver": 3000,
+        "hoatBat": 5
+      },
+      "items": [
+        {
+          "min": 122,
+          "max": 122,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 10
+        },
+        {
+          "min": 315,
+          "max": 315,
+          "chancePct": 50
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 2,
+          "chancePct": 60
+        },
+        {
+          "tier": 3,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    "n08B": {
+      "killerSilver": 3000,
+      "party": {
+        "danhVong": 300,
+        "silver": 3000,
+        "hoatBat": 5
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 10
+        },
+        {
+          "min": 315,
+          "max": 315,
+          "chancePct": 50
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 2,
+          "chancePct": 60
+        },
+        {
+          "tier": 3,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    "n08C": {
+      "killerSilver": 3000,
+      "party": {
+        "danhVong": 400,
+        "silver": 4000,
+        "hoatBat": 6
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 15
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 40
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 3,
+          "chancePct": 60
+        },
+        {
+          "tier": 4,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 3,
+          "max": 7
+        }
+      ]
+    },
+    "n054": {
+      "killerSilver": 3000,
+      "party": {
+        "danhVong": 400,
+        "silver": 4000,
+        "hoatBat": 6
+      },
+      "items": [
+        {
+          "min": 165,
+          "max": 165,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 15
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 50
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 3,
+          "chancePct": 70
+        },
+        {
+          "tier": 4,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 3,
+          "max": 7
+        }
+      ]
+    },
+    "n08E": {
+      "killerSilver": 4000,
+      "party": {
+        "danhVong": 400,
+        "silver": 4000,
+        "hoatBat": 7
+      },
+      "items": [
+        {
+          "min": 123,
+          "max": 123,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 20
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 60
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 4,
+          "chancePct": 60
+        },
+        {
+          "tier": 5,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 4,
+          "max": 9
+        }
+      ]
+    },
+    "n08D": {
+      "killerSilver": 4000,
+      "party": {
+        "danhVong": 450,
+        "silver": 4000,
+        "hoatBat": 7
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 20
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 165,
+          "max": 165,
+          "chancePct": 100
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 4,
+          "chancePct": 60
+        },
+        {
+          "tier": 5,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 4,
+          "max": 9
+        }
+      ]
+    },
+    "n08F": {
+      "killerSilver": 4000,
+      "party": {
+        "danhVong": 500,
+        "silver": 5000,
+        "hoatBat": 8
+      },
+      "items": [
+        {
+          "min": 124,
+          "max": 124,
+          "chancePct": 100
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 25
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 4,
+          "chancePct": 70
+        },
+        {
+          "tier": 5,
+          "chancePct": 40
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 5,
+          "max": 11
+        }
+      ]
+    },
+    "n0C4": {
+      "killerSilver": 4000,
+      "party": {
+        "danhVong": 500,
+        "silver": 5000,
+        "hoatBat": 8
+      },
+      "items": [
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 20
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 4,
+          "chancePct": 70
+        },
+        {
+          "tier": 5,
+          "chancePct": 40
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 5,
+          "max": 11
+        }
+      ]
+    },
+    "n0B4": {
+      "killerSilver": 4000,
+      "party": {
+        "danhVong": 500,
+        "silver": 5000,
+        "hoatBat": 8
+      },
+      "items": [
+        {
+          "min": 165,
+          "max": 165,
+          "chancePct": 100
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 25
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 4,
+          "chancePct": 70
+        },
+        {
+          "tier": 5,
+          "chancePct": 40
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 5,
+          "max": 11
+        }
+      ]
+    },
+    "n08G": {
+      "killerSilver": 5000,
+      "party": {
+        "danhVong": 600,
+        "silver": 6000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 313,
+          "max": 313,
+          "chancePct": 30
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 5,
+          "chancePct": 70
+        },
+        {
+          "tier": 6,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 6,
+          "max": 13
+        }
+      ]
+    },
+    "n0B5": {
+      "killerSilver": 5000,
+      "party": {
+        "danhVong": 600,
+        "silver": 6000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 165,
+          "max": 165,
+          "chancePct": 100
+        },
+        {
+          "min": 313,
+          "max": 313,
+          "chancePct": 40
+        },
+        {
+          "min": 323,
+          "max": 323,
+          "chancePct": 5
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 5,
+          "chancePct": 70
+        },
+        {
+          "tier": 6,
+          "chancePct": 30
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 6,
+          "max": 13
+        }
+      ]
+    },
+    "n0C5": {
+      "killerSilver": 6000,
+      "party": {
+        "danhVong": 700,
+        "silver": 7000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 125,
+          "max": 125,
+          "chancePct": 100
+        },
+        {
+          "min": 313,
+          "max": 313,
+          "chancePct": 100
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 6,
+          "chancePct": 100
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 7,
+          "max": 15
+        }
+      ]
+    },
+    "n0C6": {
+      "killerSilver": 6000,
+      "party": {
+        "danhVong": 700,
+        "silver": 7000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 313,
+          "max": 313,
+          "chancePct": 100
+        },
+        {
+          "min": 324,
+          "max": 324,
+          "chancePct": 5
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [
+        {
+          "tuyetThe": true,
+          "min": 6101,
+          "max": 6118,
+          "chancePct": 100
+        }
+      ],
+      "linhUan": [
+        {
+          "tier": 6,
+          "chancePct": 100
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 7,
+          "max": 15
+        }
+      ]
+    },
+    "n0E5": {
+      "killerSilver": 7000,
+      "party": {
+        "danhVong": 800,
+        "silver": 8000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 412,
+          "max": 412,
+          "chancePct": 100
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 6,
+          "chancePct": 100
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 8,
+          "max": 17
+        }
+      ]
+    },
+    "n0E6": {
+      "killerSilver": 8000,
+      "party": {
+        "danhVong": 900,
+        "silver": 9000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 126,
+          "max": 126,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 413,
+          "max": 413,
+          "chancePct": 100
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 6,
+          "chancePct": 100
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 9,
+          "max": 19
+        }
+      ]
+    },
+    "n0FC": {
+      "killerSilver": 9000,
+      "party": {
+        "danhVong": 1000,
+        "silver": 10000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 490,
+          "max": 490,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 6,
+          "chancePct": 100
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 9,
+          "max": 19
+        }
+      ]
+    },
+    "n0FD": {
+      "killerSilver": 10000,
+      "party": {
+        "danhVong": 1100,
+        "silver": 11000,
+        "hoatBat": 10
+      },
+      "items": [
+        {
+          "min": 483,
+          "max": 483,
+          "chancePct": 100
+        },
+        {
+          "min": 190,
+          "max": 190,
+          "chancePct": 10
+        },
+        {
+          "min": 151,
+          "max": 151,
+          "chancePct": 100
+        },
+        {
+          "min": 191,
+          "max": 191,
+          "chancePct": 30
+        },
+        {
+          "min": 413,
+          "max": 413,
+          "chancePct": 100
+        },
+        {
+          "min": 412,
+          "max": 412,
+          "chancePct": 100
+        },
+        {
+          "min": 453,
+          "max": 453,
+          "chancePct": 15
+        },
+        {
+          "min": 497,
+          "max": 501,
+          "chancePct": 10
+        }
+      ],
+      "gear": [],
+      "linhUan": [
+        {
+          "tier": 6,
+          "chancePct": 100
+        }
+      ],
+      "stones": [
+        {
+          "slot": 2,
+          "min": 9,
+          "max": 19
+        }
+      ]
+    }
   }
 }

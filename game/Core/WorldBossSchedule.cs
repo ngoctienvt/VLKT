@@ -41,6 +41,8 @@ public sealed class WorldBossScheduleData
     public List<HoangKimBossDef> HoangKim { get; set; } = new();
     public List<OnceWorldBossDef> Once { get; set; } = new();
     public CaoThuData? CaoThu { get; set; }
+    /// <summary>zCw: thưởng hạ boss thế giới theo unit.</summary>
+    public Dictionary<string, WorldBossKillReward> KillRewards { get; set; } = new();
 
     public bool IsScheduled(string unitId) =>
         HoangKim.Any(h => h.UnitId == unitId) || Once.Any(o => o.UnitId == unitId);
@@ -140,4 +142,69 @@ public static class MobRespawnRules
     /// <summary>zzl: công ×1.6, giáp ×2, nội phòng ×2, máu ×4.</summary>
     public const double EliteAttackMult = 1.6, EliteDefenseMult = 2, EliteHpMult = 4;
     public const string EliteNamePrefix = "[ Tinh Anh ] ";
+}
+
+public sealed class WorldBossPartyReward
+{
+    public int DanhVong { get; set; }
+    public long Silver { get; set; }
+    public int HoatBat { get; set; }
+}
+
+public sealed class WorldBossDropRange
+{
+    public int Min { get; set; }
+    public int Max { get; set; }
+    public double ChancePct { get; set; } = 100;
+    public bool TuyetThe { get; set; }
+}
+
+public sealed class WorldBossLinhUan
+{
+    public int Tier { get; set; }
+    public double ChancePct { get; set; }
+}
+
+public sealed class WorldBossStoneRoll
+{
+    public int Slot { get; set; }
+    public int Min { get; set; }
+    public int Max { get; set; }
+}
+
+public sealed class WorldBossKillReward
+{
+    public long KillerSilver { get; set; }
+    public WorldBossPartyReward? Party { get; set; }
+    public List<WorldBossDropRange> Items { get; set; } = new();
+    public List<WorldBossDropRange> Gear { get; set; } = new();
+    public List<WorldBossLinhUan> LinhUan { get; set; } = new();
+    public List<WorldBossStoneRoll> Stones { get; set; } = new();
+}
+
+/// <summary>Kết quả tung thưởng zCw: chỉ số vật phẩm JASS rơi tại chỗ, đá cho người hạ (slot → số).</summary>
+public sealed record WorldBossDrops(List<int> Items, List<(int slot, int qty)> Stones);
+
+public static class WorldBossRewards
+{
+    /// <summary>zo5: GetRandomReal(0,100) ≤ m6; Vby: Linh Uẩn Phù zNT($F3 + 6·rand(1,3) + cấp).</summary>
+    public static WorldBossDrops Roll(WorldBossKillReward r, Random rng, Func<int> tuyetThe)
+    {
+        var items = new List<int>();
+        bool Hit(double pct) => pct >= 100 || rng.NextDouble() * 100 <= pct;
+        foreach (var g in r.Gear)
+            if (Hit(g.ChancePct)) items.Add(g.TuyetThe ? tuyetThe() : rng.Next(g.Min, g.Max + 1));
+        foreach (var d in r.Items)
+        {
+            int idx = rng.Next(d.Min, d.Max + 1); // GetRandomInt được gọi trước khi zo5 tung xác suất
+            if (Hit(d.ChancePct)) items.Add(idx);
+        }
+        foreach (var l in r.LinhUan)
+        {
+            int mz = rng.Next(1, 4);
+            if (Hit(l.ChancePct)) items.Add(0xF3 + mz * 6 + l.Tier);
+        }
+        var stones = r.Stones.Select(s => (s.Slot, rng.Next(s.Min, s.Max + 1))).ToList();
+        return new WorldBossDrops(items, stones);
+    }
 }
