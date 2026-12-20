@@ -1252,10 +1252,34 @@ public partial class WorldManager : Node3D
         _interactiveNpcs.Add(("npc_dungeon_next_stage", label, pos, npcNode));
     }
 
+    private readonly List<(string npcId, string name, Vector3 pos, string rawUnitId, Node3D node)> _eventNpcs = new();
+
+    /// <summary>NPC do host tạo theo hoạt động (Cao Thủ Môn Phái...): thay toàn bộ danh sách.</summary>
+    public void SetEventNpcs(IEnumerable<(string id, string rawUnitId, string name, float x, float z, string? glbRel, float scale)> npcs)
+    {
+        foreach (var e in _eventNpcs)
+            if (GodotObject.IsInstanceValid(e.node)) e.node.QueueFree();
+        _eventNpcs.Clear();
+        if (Terrain == null) return;
+        foreach (var n in npcs)
+        {
+            Vector3 pos = new(n.x, Terrain.SampleHeightAtWorld(n.x, n.z), n.z);
+            string? model = n.glbRel ?? (_npcModelPool.Count > 0 ? _npcModelPool[0] : null);
+            var node = CreateSpawnVisual($"NPC_event_{n.id}", n.name, model, isFriendlyNpc: true, pos, n.scale);
+            _spawnsRoot.AddChild(node);
+            _eventNpcs.Add((n.id, n.name, pos, n.rawUnitId, node));
+        }
+    }
+
     public (string npcId, string name, Vector3 pos, string rawUnitId)? FindNearestNpc(Vector3 worldPos, float maxDist = 3.2f)
     {
         (string, string, Vector3, string)? best = null;
         float bestD = maxDist;
+        foreach (var (id, name, pos, raw, _) in _eventNpcs)
+        {
+            float d = new Vector2(pos.X - worldPos.X, pos.Z - worldPos.Z).Length();
+            if (d < bestD) { bestD = d; best = (id, name, pos, raw); }
+        }
         foreach (var (id, name, pos, _) in _interactiveNpcs)
         {
             float d = new Vector2(pos.X - worldPos.X, pos.Z - worldPos.Z).Length();

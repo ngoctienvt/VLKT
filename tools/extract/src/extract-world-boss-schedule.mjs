@@ -51,8 +51,36 @@ for (const l of fnBody('edpy1')) {
   }
 }
 hoangKim.sort((a, b) => a.slot - b.slot);
+
+// Cao Thủ Môn Phái (mBs7d → Vvf(1063, tntq)): NPC khiêu chiến xuất hiện 600s tại một trong 10 rect; zXz đổi NPC thành boss S2z[c8].
+const caoThuPeriod = num(fnBody('mBs7d').find(l => l.startsWith('call Vvf(')).match(/Vvf\((\$?[0-9A-F]+),/)[1]);
+const s2z = {};
+for (const l of fnBody('zXz')) { const m = l.match(/^set S2z\[(\d+)\]='(\w{4})'/); if (m) s2z[+m[1]] = m[2]; }
+const caoThu = [];
+{
+  const body = fnBody('tntq');
+  let rect = null, announce = '';
+  for (const l of body) {
+    let m;
+    if ((m = l.match(/^set mH=(\w+)$/)) && m[1] !== 'null') rect = m[1];
+    else if ((m = l.match(/call V5Y\("(.*)",\d+\)/))) announce = m[1];
+    else if ((m = l.match(/call zXL\('(\w{4})'(?:\/\*(.*?)\*\/)?,/))) {
+      const index = caoThu.length + 1;
+      caoThu.push({ index, npcUnitId: m[1], name: m[2] ?? '', bossUnitId: s2z[index], announce, spawn: rectOf(rect) });
+    }
+  }
+}
+const zxl = fnBody('zXL').join('\n'), zxv = fnBody('zXV').join('\n');
+const caoThuInfo = {
+  periodSeconds: caoThuPeriod,
+  npcLifetimeSeconds: num(zxl.match(/set VBA\[lr\]=(\$?[0-9A-F]+)/)[1]),
+  fightLifetimeSeconds: num(zxv.match(/set S2E\[lr\]=(\$?[0-9A-F]+)/)[1]),
+  entries: caoThu,
+  source: 'jass:mBs7d/tntq/zXL/zXz/zXV',
+};
+if (caoThu.length !== 10) throw new Error('Cao Thủ: cần 10 NPC');
 once.sort((a, b) => a.atSeconds - b.atSeconds);
-const out = { source: 'war3map.readable.j edpy1 / med8 / lKzoh', hoangKim, once };
+const out = { source: 'war3map.readable.j edpy1 / med8 / lKzoh', hoangKim, once, caoThu: caoThuInfo };
 const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '../../../game/Content/world-bosses.json');
 fs.writeFileSync(dest, JSON.stringify(out, null, 2) + '\n', 'utf8');
 console.log(`world-bosses: ${hoangKim.length} Hoàng Kim, ${once.length} một lần`);

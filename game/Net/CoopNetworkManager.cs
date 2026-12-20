@@ -907,6 +907,7 @@ public partial class CoopNetworkManager : Node
         }
         var s = RegisterPlayerInternal(sender, playerId, charName, sectId, branch, testMaxLevel);
         RpcId(sender, MethodName.RpcHandshakeResult, true, $"Chào mừng {s.Entity.Name} gia nhập giang hồ!");
+        SendEventNpcsTo(sender);
     }
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -1197,6 +1198,7 @@ public partial class CoopNetworkManager : Node
         mob.DeathCorpseTimer = 1.6;
         GrantEliteKillBonus(killer, mob);
         OnWorldMobKilled(killer, mob);
+        OnCaoThuKilled(killer, mob);
         Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
         var source = Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId);
         long expGain = mob.IsStaticDummy ? 0 : source != null

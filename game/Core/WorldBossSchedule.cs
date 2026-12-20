@@ -40,6 +40,7 @@ public sealed class WorldBossScheduleData
 {
     public List<HoangKimBossDef> HoangKim { get; set; } = new();
     public List<OnceWorldBossDef> Once { get; set; } = new();
+    public CaoThuData? CaoThu { get; set; }
 
     public bool IsScheduled(string unitId) =>
         HoangKim.Any(h => h.UnitId == unitId) || Once.Any(o => o.UnitId == unitId);

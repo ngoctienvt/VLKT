@@ -297,6 +297,13 @@ public partial class NpcDialogWindow : GameWindow
                 _main.Net.DoUiAction("dungeon", "mat_that_su_mon", "normal");
                 Manager?.Close(WindowId);
                 break;
+            case 70: // Khiêu Chiến Cao Thủ Môn Phái (zXz)
+                _main.Net.DoUiAction("cao_thu", _binding?.UnitId ?? _rawUnitId ?? "", "challenge");
+                Manager?.Close(WindowId);
+                break;
+            case 71: // Giảm Cấp Độ Cao Thủ (zX2)
+                _main.Net.DoUiAction("cao_thu", _binding?.UnitId ?? _rawUnitId ?? "", "reduce");
+                break;
             case 72: // Khiêu Chiến Nhất Phẩm Đường
                 _main.Net.DoUiAction("dungeon", "nhat_pham_duong", "normal");
                 Manager?.Close(WindowId);

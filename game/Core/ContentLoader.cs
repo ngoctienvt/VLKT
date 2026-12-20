@@ -137,8 +137,24 @@ public sealed class ContentDatabase
             hashBuilder.Append("sandbox.json:").Append(json);
         }
 
+        // Trang bị zpa(...) của JASS mà sandbox chưa có (tools/extract/src/extract-jass-gear.mjs).
+        string jassGearPath = Path.Combine(contentDir, "jass-gear.json");
+        if (File.Exists(jassGearPath))
+        {
+            string txt = File.ReadAllText(jassGearPath);
+            hashBuilder.Append("jass-gear.json:").Append(txt);
+            var gear = JsonSerializer.Deserialize<JassGearFile>(txt, Opts);
+            foreach (var item in gear?.Items ?? new())
+                db.Items.TryAdd(item.Id, item);
+        }
+
         byte[] hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(hashBuilder.ToString()));
         db.ContentHash = Convert.ToHexString(hashBytes)[..16];
         return db;
     }
+}
+
+public sealed class JassGearFile
+{
+    public List<ItemDefinition> Items { get; set; } = new();
 }

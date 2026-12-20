@@ -387,5 +387,123 @@
       },
       "source": "jass:edpy1 Vvp($130B) → hQ4r"
     }
-  ]
+  ],
+  "caoThu": {
+    "periodSeconds": 1063,
+    "npcLifetimeSeconds": 600,
+    "fightLifetimeSeconds": 422,
+    "entries": [
+      {
+        "index": 1,
+        "npcUnitId": "n0CF",
+        "name": "Tịnh Viên",
+        "bossUnitId": "n0C7",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Thiếu Lâm xuất hiện ở núi Thiếu lâm!",
+        "spawn": {
+          "x": -7552,
+          "y": -19040
+        }
+      },
+      {
+        "index": 2,
+        "npcUnitId": "n0CG",
+        "name": "Dương Hồng",
+        "bossUnitId": "n0C8",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Dương Môn xuất hiện ở Nhạn Môn Quan!",
+        "spawn": {
+          "x": 7744,
+          "y": -25568
+        }
+      },
+      {
+        "index": 3,
+        "npcUnitId": "n0CH",
+        "name": "Diệp Tử Hinh",
+        "bossUnitId": "n0C9",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Nga My xuất hiện ở Vũ Lăng Sơn!",
+        "spawn": {
+          "x": 20512,
+          "y": -17696
+        }
+      },
+      {
+        "index": 4,
+        "npcUnitId": "n0CI",
+        "name": "Mạc Thu Phong",
+        "bossUnitId": "n0CA",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Võ Đang xuất hiện ở núi Võ Đang!",
+        "spawn": {
+          "x": 5248,
+          "y": -10976
+        }
+      },
+      {
+        "index": 5,
+        "npcUnitId": "n0CJ",
+        "name": "Đường Ngạo",
+        "bossUnitId": "n0CB",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Đường Môn xuất hiện ở Điểm Thương Sơn!",
+        "spawn": {
+          "x": 17888,
+          "y": -26400
+        }
+      },
+      {
+        "index": 6,
+        "npcUnitId": "n0CK",
+        "name": "Mã Tịnh Sinh",
+        "bossUnitId": "n0CC",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Cái Bang xuất hiện ở Dã Trư Lâm!",
+        "spawn": {
+          "x": 29152,
+          "y": -21472
+        }
+      },
+      {
+        "index": 7,
+        "npcUnitId": "n0CL",
+        "name": "Liễu Tân Trúc",
+        "bossUnitId": "n0CD",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Ngũ Độc xuất hiện ở Vân Mộng Trạch!",
+        "spawn": {
+          "x": 26208,
+          "y": -8352
+        }
+      },
+      {
+        "index": 8,
+        "npcUnitId": "n0CM",
+        "name": "Triệu Tử Bình",
+        "bossUnitId": "n0CE",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Côn Lôn xuất hiện ở núi Côn Lôn!",
+        "spawn": {
+          "x": 11936,
+          "y": 12672
+        }
+      },
+      {
+        "index": 9,
+        "npcUnitId": "n0DX",
+        "name": "Đào Mẫn Nhi",
+        "bossUnitId": "n0DW",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Thúy Yên xuất hiện ở Đào Hoa Đảo!",
+        "spawn": {
+          "x": -7296,
+          "y": 24640
+        }
+      },
+      {
+        "index": 10,
+        "npcUnitId": "n0FG",
+        "name": "Lệ Thiên Nhuận",
+        "bossUnitId": "n0FH",
+        "announce": "[ Hoạt động ] Cao Thủ Môn Phái Minh Giáo xuất hiện ở Quang Minh Đỉnh!",
+        "spawn": {
+          "x": -16704,
+          "y": 21248
+        }
+      }
+    ],
+    "source": "jass:mBs7d/tntq/zXL/zXz/zXV"
+  }
 }

@@ -29,7 +29,7 @@ public partial class ActivityTimerWindow : GameWindow
         new("Tần Lăng 2", 1, 1800, 380, "Tần Lăng Tầng 2", "ui/exact/boss_tan_lang_2.png"),
         new("Tần Lăng 1", 1, 1200, 990, "Tần Lăng Tầng 1", "ui/exact/boss_tan_lang_1.png"),
         new("Quỷ Môn", 1, 1200, 480, "Quỷ Môn Quan", "ui/exact/boss_quy_mon.png"),
-        new("Cao Thủ Phái", 1, 900, 735, "Đỉnh Môn Phái", "ui/exact/boss_cao_thu_phai.png"),
+        new("Cao Thủ Phái", 1, 1063, 0, "Đỉnh Môn Phái", "ui/exact/boss_cao_thu_phai.png"),
 
         // Cột 2: Boss Hoàng Kim (nhóm 1)
         new("Nguyệt Lượng", 2, 900, 740, "Thanh Thành Sơn", "ui/exact/boss_nguyet_luong.png", 12),
@@ -198,6 +198,12 @@ public partial class ActivityTimerWindow : GameWindow
         var sched = _main.Net?.WorldBossSchedule;
         foreach (var (entry, timer, _) in _cells)
         {
+            if (entry.Name == "Cao Thủ Phái" && _main.Net?.CaoThuEvent is { } ct)
+            {
+                var (ctRem, ctActive) = ct.Timer();
+                SetTimer(timer, (long)Math.Ceiling(ctRem), ctActive);
+                continue;
+            }
             if (entry.HkSlot > 0 && HoangKimRemaining(entry.HkSlot, sched, now) is { } hk)
             {
                 SetTimer(timer, hk.rem, hk.alive);

@@ -196,6 +196,11 @@ public partial class MainController : Node3D
             }
         };
         Net.OnDungeonStageNpcChanged += (active, x, z, name) => World.SetDungeonStageNpc(active, x, z, name);
+        Net.OnEventNpcsChanged += list => World.SetEventNpcs(list.Select(n =>
+        {
+            var u = Content.Sandbox?.Units.GetValueOrDefault(n.RawUnitId);
+            return (n.Id, n.RawUnitId, n.Name, n.X, n.Z, u?.GlbRel, u?.ModelScale > 0 ? (float)u.ModelScale : 1f);
+        }).ToList());
         int activeLocalStageVoteId = -1;
         string activeLocalStageVoteTitle = "";
         bool localPlayerAgreedVote = false;
