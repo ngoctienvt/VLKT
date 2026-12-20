@@ -242,6 +242,7 @@ public class SkillDataAndSimulationTests
     {
         var s = Db.Skills[id];
         if (s.IsPassive) return;
+        if (s.RequiresPet.Length > 0) return; // chiêu chỉ định Cương Thi của mình: xem CuongThiTests
         var (world, hero, dummies) = CombatTestKit.Setup(s, 5);
         hero.FreeCasting = true;
         hero.BaseStats.IsMounted = s.Cast?.RequiresMount == true;

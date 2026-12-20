@@ -82,6 +82,7 @@ public sealed partial class CombatWorld
         Rng = rng ?? new Random();
         Sink.ResolveEntity = FindEntity;
         Sink.Roll = () => Rng.NextDouble();
+        Sink.OnBuffTick = OnWorldBuffTick;
     }
 
     public IEnumerable<CombatEntity> AllEntities() => EntitySource().Concat(Summons);

@@ -43,6 +43,8 @@ public sealed partial class CombatWorld
         if (spec?.Targeting == SkillTargeting.Unit && target == null) { error = "Cần chọn mục tiêu."; return false; }
         if (target != null && skill.TargetRequirements.FirstOrDefault(r => !r.IsMet(target, caster)) is { } failed)
         { error = failed.Message.Length > 0 ? failed.Message : "Mục tiêu không hợp lệ."; return false; }
+        // vTmo/vpsa8/jhhh8: không trỏ vào Cương Thi của mình thì lệnh bị dừng (không tốn gì).
+        if (skill.RequiresPet.Length > 0 && PetOf(caster, skill.RequiresPet) == null) { error = "Mục tiêu không hợp lệ."; return false; }
         // Lệnh mới thay lệnh cũ: đang gồng chiêu khác thì huỷ chiêu đó (như WC3 đổi order).
         InterruptChannel(caster);
         if (spec?.Targeting == SkillTargeting.Self) { target = null; tx = caster.X; tz = caster.Z; }
@@ -168,6 +170,7 @@ public sealed partial class CombatWorld
         CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
     {
         double dmgMult = 1.0, stun = eff.StunSeconds, extraBuffDur = 0;
+        if (eff.PetDetonate is { } pd) dmgMult *= TryDetonatePet(caster, skill, pd, lv, target, res, immediate);
         int extraWaves = 0;
         bool kbGuaranteed = false;
         BuffDefinition? extraBuff = null;
@@ -448,6 +451,20 @@ public sealed partial class CombatWorld
             caster.Buffs.Remove(eff.Buff.Id);
             return;
         }
+        if (eff.ApplyToPet.Length > 0)
+        {
+            foreach (var pet in PetRecipients(caster, eff))
+            {
+                // Thi triển lại (zBs/zBQ/zms): gỡ rồi gắn lại, tính theo chỉ số gốc của thú.
+                pet.Buffs.Remove(eff.Buff.Id);
+                var pd = LeveledBuff(caster, eff, res.Level);
+                if (eff.Procs.Count > 0) pd = WithBuffProcs(caster, eff, res.Level, pd);
+                pd = WithPetPctMods(caster, pet, eff, res.Level, pd);
+                pet.Buffs.Replace(pd, caster.Id);
+                RaiseBuffGiven(pet, pd, res);
+            }
+            return;
+        }
         IEnumerable<CombatEntity> recipients;
         if (eff.Buff.IsDebuff && eff.TargetTeam == TargetTeam.Enemy)
             recipients = SkillHitShapeResolver.Select(eff, caster, res.OriginX, res.OriginZ, res.DirX, res.DirZ,
@@ -517,6 +534,8 @@ public sealed partial class CombatWorld
             && eff.DotScaleBase == 0 && eff.DotScalePerLevel == 0
             && eff.DamageNegateBase == 0 && eff.DamageNegatePerLevel == 0
             && eff.DamageHalveBase == 0 && eff.DamageHalvePerLevel == 0
+            && eff.BuffDrainPetPctBase == 0 && eff.BuffDrainPetPctPerLevel == 0
+            && eff.BuffAuraPoisonNoiCongBase == 0 && eff.BuffAuraPoisonNoiCongPerLevel == 0
             && !hasRl && durationStat == null && eff.BuffDurationCap <= 0 && b.ScaledMods.Count == 0 && b.TagDamageBonus == null)
             return b;
         var c = CloneBuff(b);
@@ -533,6 +552,8 @@ public sealed partial class CombatWorld
             c.DamageNegateChancePct = eff.DamageNegateBase + eff.DamageNegatePerLevel * lv;
         if (eff.DamageHalveBase != 0 || eff.DamageHalvePerLevel != 0)
             c.DamageHalveChancePct = eff.DamageHalveBase + eff.DamageHalvePerLevel * lv;
+        if (eff.BuffDrainPetPctBase != 0 || eff.BuffDrainPetPctPerLevel != 0)
+            c.DrainPetPct = eff.BuffDrainPetPctBase + eff.BuffDrainPetPctPerLevel * lv;
         if (eff.BuffTickHealPctBase != 0 || eff.BuffTickHealPctPerLevel != 0)
             c.TickHealPctMaxHp = eff.BuffTickHealPctBase + eff.BuffTickHealPctPerLevel * lv;
         if (eff.BuffCleanseChanceBase != 0 || eff.BuffCleanseChancePerLevel != 0)
@@ -544,6 +565,8 @@ public sealed partial class CombatWorld
         CombatStats? casterStats = eff.BuffMods.Any(m => m.PerStat != null) ? caster.GetEffectiveStats() : null;
         foreach (var m in eff.BuffMods) c.Modifiers.Add(new StatModifier(b.Id, m.Stat, m.ValueFor(lv, casterStats)));
         int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
+        if (eff.BuffAuraPoisonNoiCongBase != 0 || eff.BuffAuraPoisonNoiCongPerLevel != 0)
+            c.AuraPoisonFlat = (eff.BuffAuraPoisonNoiCongBase + eff.BuffAuraPoisonNoiCongPerLevel * lv) * (caster.Potentials.NoiCong + basePot);
         if (eff.BuffOwnStatMods.Count > 0)
         {
             var st = caster.GetEffectiveStats();

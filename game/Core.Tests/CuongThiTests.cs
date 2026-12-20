@@ -129,4 +129,118 @@ public class CuongThiTests
         for (int i = 0; i < 100; i++) ai.Update(pet, new[] { mob }, 0.1, new Random(1));
         Assert.Equal(50, pet.CurrentHp);
     }
+
+    private static CombatEntity RaisedPet(CombatWorld w, CombatEntity hero, List<CombatEntity> all)
+    {
+        w.AddCorpse(hero, CuongThiData.ByTier(1)!, 2, 0);
+        Raise(w, hero, all, 2, 0);
+        return w.PetOf(hero, "cuong_thi")!;
+    }
+
+    private static void Cast(CombatWorld w, CombatEntity hero, string id, CombatEntity? target = null)
+    {
+        hero.SkillCooldowns.Clear();
+        Assert.True(w.TryCast(hero, Db.Skills[id], target, target?.X ?? hero.X, target?.Z ?? hero.Z, out _, out var err), err);
+    }
+
+    [Fact]
+    public void PetSkills_NeedOwnPet()
+    {
+        var (w, hero, _, _) = World(thanPhap: 500);
+        foreach (var id in new[] { "ngu_doc_08", "ngu_doc_09", "ngu_doc_11", "ngu_doc_12" })
+        {
+            hero.SkillLevels[id] = 1;
+            Assert.False(w.TryCast(hero, Db.Skills[id], null, 0, 0, out _, out _));
+        }
+    }
+
+    [Fact]
+    public void ThoiThiTaKhi_RaisesPetBaseAttack_ByLevelAndOwnerThanPhap()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_09"] = 3;
+        var pet = RaisedPet(w, hero, all);
+        Assert.Equal(300, pet.GetEffectiveStats().NgoaiCong);
+        Cast(w, hero, "ngu_doc_09");
+        CombatTestKit.Run(w, hero, new[] { pet }, 1.0);
+        Assert.Equal(300, pet.GetEffectiveStats().NgoaiCong);         // gồng 2s chưa xong
+        CombatTestKit.Run(w, hero, new[] { pet }, 1.2);
+        double tp = hero.GetEffectiveStats().ThanPhapTotal;
+        double coef = 0.13 + 0.02 * 3 + Math.Floor(tp / 65) * 0.01;
+        Assert.Equal(300 + Math.Floor(coef * 300), pet.GetEffectiveStats().NgoaiCong, 6);
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "thoi_thi_ta_khi");
+        // Thi triển lại: gỡ rồi gắn lại, không cộng dồn.
+        Cast(w, hero, "ngu_doc_09");
+        CombatTestKit.Run(w, hero, new[] { pet }, 2.2);
+        Assert.Equal(300 + Math.Floor(coef * 300), pet.GetEffectiveStats().NgoaiCong, 6);
+    }
+
+    [Fact]
+    public void AmTaHapHonKhi_DrainsPetIntoOwner_EverySecond()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_08"] = 1;                          // w = .03
+        var pet = RaisedPet(w, hero, all);
+        hero.CurrentHp = 50000;
+        Cast(w, hero, "ngu_doc_08");
+        CombatTestKit.Run(w, hero, new[] { pet }, 1.02, 0.01);
+        Assert.Equal(50000 - 1500, pet.CurrentHp, 6);
+        Assert.Equal(50000 + 1500, hero.CurrentHp, 6);
+        CombatTestKit.Run(w, hero, new[] { pet }, 10, 0.01);
+        Assert.Equal(50000 - 15000, pet.CurrentHp, 6);               // đúng 10 nhịp
+        Assert.Equal(50000 + 15000, hero.CurrentHp, 6);
+    }
+
+    [Fact]
+    public void TaDocCong_PetAura_PoisonsUpToTenEnemies()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_11"] = 1;
+        hero.Potentials.NoiCong = 90;
+        var pet = RaisedPet(w, hero, all);
+        var mobs = Enumerable.Range(0, 12).Select(i => CombatTestKit.Dummy("m" + i, pet.X + 1 + i * 0.4, pet.Z)).ToList();
+        var far = CombatTestKit.Dummy("far", pet.X + 9, pet.Z);
+        all.AddRange(mobs); all.Add(far);
+        foreach (var m in mobs) w.Register(m);
+        w.Register(far);
+        Cast(w, hero, "ngu_doc_11");
+        CombatTestKit.Run(w, hero, new[] { pet }, 3.1);              // gồng 2s + 1 nhịp
+        double per = (8 + 2) * (90 + JassCombatCurves.StartingPotential) + hero.GetEffectiveStats().DocSat;   // + Ot
+        var hit = mobs.Where(m => m.CurrentHp < 1_000_000).ToList();
+        Assert.Equal(10, hit.Count);
+        Assert.All(hit, m => Assert.Equal(1_000_000 - per, m.CurrentHp, 6));
+        Assert.Equal(1_000_000, far.CurrentHp);
+    }
+
+    [Fact]
+    public void ThiBocThuat_DetonatesLowPet_AndDoublesCloud()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_05"] = 1;
+        hero.Potentials.NoiCong = 90;
+        var pet = RaisedPet(w, hero, all);
+        var near = CombatTestKit.Dummy("near", pet.X + 3.5, pet.Z);     // trong 250wc3 nổ, ngoài khói 150wc3
+        var inCloud = CombatTestKit.Dummy("in", pet.X + 1, pet.Z);
+        all.Add(near); all.Add(inCloud); w.Register(near); w.Register(inCloud);
+        var strikes = new List<StrikeRecord>();
+        w.OnStrike += strikes.Add;
+
+        pet.CurrentHp = pet.GetEffectiveStats().MaxHp * 0.21;            // >20%: không nổ
+        Cast(w, hero, "ngu_doc_05", pet);
+        Assert.NotNull(w.PetOf(hero, "cuong_thi"));
+        Assert.Equal(1_000_000, near.CurrentHp);
+        CombatTestKit.Run(w, hero, new[] { pet }, 10.5);
+        double tick = (5 + 3) * (90 + JassCombatCurves.StartingPotential) + hero.GetEffectiveStats().DocSat;
+        Assert.Equal(1_000_000 - 10 * tick, inCloud.CurrentHp, 6);
+
+        inCloud.CurrentHp = 1_000_000; strikes.Clear();
+        pet.CurrentHp = pet.GetEffectiveStats().MaxHp * 0.2;
+        Cast(w, hero, "ngu_doc_05", pet);
+        Assert.Null(w.PetOf(hero, "cuong_thi"));
+        Assert.Empty(w.Corpses);
+        Assert.True(near.CurrentHp < 1_000_000);                          // trúng vụ nổ
+        CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 10.5);
+        double blast = strikes.SelectMany(s => s.Hits).First(h => h.VictimId == "in").Damage;
+        Assert.Equal(1_000_000 - blast - 10 * 2 * tick, inCloud.CurrentHp, 6);
+    }
 }

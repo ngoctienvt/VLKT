@@ -31,7 +31,7 @@ public partial class MainController
                 return true;
             case SkillTargeting.Unit:
                 string near = mouse.HasValue ? FindNearestActorKey(mouse.Value, 3.5f, includePlayer: false) : "";
-                bool petTarget = skill.TargetRequirements.Any(r => r.OwnPetKind.Length > 0);
+                bool petTarget = skill.TargetRequirements.Any(r => r.OwnPetKind.Length > 0) || skill.Effects.Any(e => e.PetDetonate != null);
                 string key = near.StartsWith("M_") || (petTarget && near.StartsWith("C_")) ? near : _selectedEntityId;
                 if (key.StartsWith("M_") || (petTarget && key.StartsWith("C_"))) mobId = key[2..];
                 if (_actorNodes.TryGetValue(key, out var node)) point = node.GlobalPosition;

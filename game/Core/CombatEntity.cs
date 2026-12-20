@@ -316,6 +316,7 @@ public sealed class CombatEntity
             if (buff.Def.TickMpPctMaxMp > 0)
                 CurrentMp = Math.Min(effStats!.MaxMp, CurrentMp + buff.Def.TickMpPctMaxMp * effStats.MaxMp);
             if (buff.Def.TickNoKhiGain != 0) AddNoKhi(buff.Def.TickNoKhiGain);
+            if (buff.Def.DrainPetPct > 0 || buff.Def.AuraPoisonFlat > 0) DamageSink?.OnBuffTick?.Invoke(this, buff);
             if (buff.Def.TickMpCost > 0)
             {
                 if (CurrentMp > buff.Def.TickMpCost) CurrentMp -= buff.Def.TickMpCost;

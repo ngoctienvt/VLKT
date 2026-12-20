@@ -98,6 +98,13 @@ public sealed class BuffDefinition
     public string ManaShieldLevelSkillId { get; set; } = "";
     /// <summary>Ghi đè hệ ngũ hành của người mang buff (vd. MGTB Phụ Kỳ Lệnh chuyển theo Trận Kỳ gần nhất).</summary>
     public ElementType? OverrideElement { get; set; }
+    /// <summary>Mỗi nhịp: rút DrainPetPct × máu tối đa của thú cưng loại DrainPetKind sang người mang (zlj/mhwjl Âm Tà Hấp Hồn Khí), chỉ khi % máu thú &gt; DrainPetPct.</summary>
+    public double DrainPetPct { get; set; }
+    public string DrainPetKind { get; set; } = "";
+    /// <summary>Mỗi nhịp: độc sát AuraPoisonFlat lên tối đa AuraMaxTargets kẻ địch trong AuraRadius quanh người mang, tính cho người thi triển (zme/gt8ib Tà Độc Công).</summary>
+    public double AuraPoisonFlat { get; set; }
+    public double AuraRadius { get; set; }
+    public int AuraMaxTargets { get; set; }
 
     public BuffDefinition CloneDefinition() => new()
     {
@@ -113,6 +120,7 @@ public sealed class BuffDefinition
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
         ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
+        DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,

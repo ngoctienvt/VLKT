@@ -11308,8 +11308,8 @@
         "damageKind": "Poison",
         "element": "Moc",
         "shape": "TargetCircle",
-        "statScale": 1,
-        "statScalePerLevel": 0.5,
+        "statScale": 10,
+        "statScalePerLevel": 5,
         "radius": 2,
         "duration": 15,
         "sources": {
@@ -11317,7 +11317,8 @@
           "unmodeled": "Tiêu hao Độc Cổ và không cộng dồn lên 1 đối tượng."
         },
         "waves": 15,
-        "waveInterval": 1
+        "waveInterval": 1,
+        "dotPotentialKind": "NoiCong"
       }
     ],
     "audio": {
@@ -12819,7 +12820,7 @@
       ]
     },
     "cast": {
-      "targeting": "point",
+      "targeting": "unit",
       "anim": "Spell"
     },
     "tags": [
@@ -12834,16 +12835,27 @@
         "damageKind": "Poison",
         "element": "Moc",
         "shape": "TargetCircle",
-        "statScale": 0.5,
-        "statScalePerLevel": 0.3,
-        "radius": 3.5,
+        "statScale": 5,
+        "statScalePerLevel": 3,
+        "radius": 2.34375,
         "duration": 10,
         "sources": {
-          "damage": "jass:SyU6 khói độc 10s, mỗi giây gây độc sát (5+3L)*Nội công (8..35*Nội công).",
-          "unmodeled": "Thi Bộc Thuật: dùng lên Cương Thi <15% HP phát nổ 1000..3700% ngoại công +100% độc sát."
+          "damage": "jass:zBN/mw0o khói độc 10s tại mục tiêu, mỗi 1s độc sát (5+3L)*GetHeroInt+Ot lên kẻ địch trong 150wc3",
+          "detonate": "jass:tl467 chỉ định Cương Thi của mình có máu<=20% (z8q): nổ 250wc3 gây z8U(7+3L) (×công kích gốc, ngoại công), xoá Cương Thi, khói độc ×2",
+          "unmodeled": "z8U 10% nhân (1+U7) chưa có; mật tịch qd/qo ô 5 (thêm giây, +% độc)."
         },
         "waves": 10,
-        "waveInterval": 1
+        "waveInterval": 1,
+        "dotPotentialKind": "NoiCong",
+        "petDetonate": {
+          "petKind": "cuong_thi",
+          "maxHpPct": 20,
+          "radius": 3.90625,
+          "scaleBase": 7,
+          "scalePerLevel": 3,
+          "damageKind": "Physical",
+          "thenDamageMult": 2
+        }
       }
     ],
     "audio": {
@@ -13097,7 +13109,10 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Spell",
+      "channelSeconds": 10,
+      "buffEndsWithChannel": true,
+      "barLabel": "Âm Tà Hấp Hồn Khí"
     },
     "tags": [
       "buff",
@@ -13105,28 +13120,26 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "requiresPet": "cuong_thi",
     "effects": [
       {
         "kind": "ApplyBuff",
         "shape": "SelfCircle",
+        "targetTeam": "Self",
+        "radius": 0.1,
         "buff": {
           "id": "am_ta_hap_hon_khi",
           "name": "Âm Tà Hấp Hồn Khí",
-          "duration": 10
+          "duration": 10,
+          "tickInterval": 1,
+          "drainPetKind": "cuong_thi"
         },
+        "buffDrainPetPctBase": 0.02,
+        "buffDrainPetPctPerLevel": 0.01,
         "sources": {
-          "buff": "jass:D6Pv 10s hồi (2+1L)% HP/s (3..12%).",
-          "unmodeled": "Hấp thụ linh khí từ Cương Thi; thi triển lên bản thân sẽ ngồi thiền 300s."
-        },
-        "targetTeam": "Self",
-        "radius": 0.1,
-        "buffMods": [
-          {
-            "stat": "HpRegenPct",
-            "base": 0.02,
-            "perLevel": 0.01
-          }
-        ]
+          "buff": "jass:jhhh8/zlj/mhwjl chỉ khi chỉ định Cương Thi của mình; 10s vận \"acidbomb\", mỗi 1s nếu %máu Cương Thi > w (w=.02+.01L) thì Cương Thi mất w×máu tối đa của nó, chủ hồi đúng lượng đó; ngưng vận thì dừng.",
+          "unmodeled": "Mật tịch qo/qd/uO ô 8 (thêm w, phòng, hồi nội lực)."
+        }
       }
     ],
     "audio": {
@@ -13186,7 +13199,9 @@
       "targeting": "self",
       "anim": "Spell",
       "channelSeconds": 2,
-      "hasteScaled": true
+      "hasteScaled": true,
+      "gated": true,
+      "barLabel": "Thôi Thi Tà Khí"
     },
     "tags": [
       "buff",
@@ -13194,6 +13209,7 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "requiresPet": "cuong_thi",
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -13209,7 +13225,7 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "selfBuff": {
+            "targetBuff": {
               "id": "tam_am_nghich_nguyen",
               "name": "Tam Âm Nghịch Nguyên",
               "duration": 300,
@@ -13224,16 +13240,21 @@
           }
         ],
         "sources": {
-          "buff": "jass:zOD/rDq2/zBe channel 2s (haste), 300s: tăng công Cương Thi (13+2L)% +1%/65 Thân pháp; proc +20% tốc đánh Cương Thi.",
-          "unmodeled": "Áp dụng lên Cương Thi (Dkm[lk]) thay vì chủ nhân; +1% mỗi 65 Thân pháp."
+          "buff": "jass:vTmo chỉ định Cương Thi của mình, zOD gồng 2s/(1+Bu), zO6/zBe 300s (zV7): công kích gốc Cương Thi +R2I((.13+.02L+floor(Thân pháp chủ/65)×.01)×công kích gốc); lại thi triển thì gỡ rồi gắn lại (zBs).",
+          "proc": "jass:zBe tỉ lệ L9+7+KP (trần 80) Tam Âm Nghịch Nguyên: FHIe/WPFf hào quang +20% tốc đánh (thường Z3Gc/YEL5 +0).",
+          "unmodeled": "Hào quang AOae 900wc3 cũng áp cho đồng minh quanh Cương Thi; Oán Hồn dùng SKX; mật tịch qo/qd ô 9."
         },
         "targetTeam": "Self",
         "radius": 0.1,
-        "buffMods": [
+        "applyToPet": "cuong_thi",
+        "petBuffPctMods": [
           {
-            "stat": "TangStNgoaiPct",
+            "stat": "NgoaiCong",
             "base": 0.13,
-            "perLevel": 0.02
+            "perLevel": 0.02,
+            "perStat": "ThanPhap",
+            "stepBase": 65,
+            "perStep": 0.01
           }
         ]
       }
@@ -13376,7 +13397,9 @@
       "targeting": "self",
       "anim": "Spell",
       "channelSeconds": 2,
-      "hasteScaled": true
+      "hasteScaled": true,
+      "gated": true,
+      "barLabel": "Tà Độc Công"
     },
     "tags": [
       "buff",
@@ -13384,6 +13407,7 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "requiresPet": "cuong_thi",
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -13391,14 +13415,20 @@
         "buff": {
           "id": "ta_doc_cong",
           "name": "Tà Độc Công",
-          "duration": 180
+          "duration": 180,
+          "tickInterval": 1,
+          "auraRadius": 7.8125,
+          "auraMaxTargets": 10
         },
         "sources": {
-          "buff": "jass:zBD/wfq42/zB6 channel 2s (haste), cd 15s (mô tả ghi 30s — theo JASS), 180s: aura Cương Thi gây (8+2L)*Nội công độc sát/s tối đa 10 mục tiêu.",
-          "unmodeled": "Aura độc sát gắn lên Cương Thi."
+          "buff": "jass:fVr5a/zBD gồng 2s/(1+Bu), zB6/zme 180s (zV7): mỗi 1s Cương Thi gây (8+2L)*GetHeroInt+Ot độc sát (tính cho chủ) lên tối đa 10 kẻ địch trong 500wc3; lại thi triển thì gỡ rồi gắn lại (zms).",
+          "unmodeled": "Mật tịch qd/qo/uO ô 11 (kháng, DsN)."
         },
         "targetTeam": "Self",
-        "radius": 0.1
+        "radius": 0.1,
+        "applyToPet": "cuong_thi",
+        "buffAuraPoisonNoiCongBase": 8,
+        "buffAuraPoisonNoiCongPerLevel": 2
       }
     ],
     "audio": {
@@ -13458,7 +13488,9 @@
       "targeting": "self",
       "anim": "Spell",
       "channelSeconds": 2,
-      "hasteScaled": true
+      "hasteScaled": true,
+      "gated": true,
+      "barLabel": "Thi Liệt Ma Công"
     },
     "tags": [
       "buff",
@@ -13466,6 +13498,7 @@
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
+    "requiresPet": "cuong_thi",
     "effects": [
       {
         "kind": "ApplyBuff",
@@ -13481,7 +13514,7 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "selfBuff": {
+            "targetBuff": {
               "id": "ngu_the_bat_te",
               "name": "Ngũ Thể Bất Tề",
               "duration": 30,
@@ -13496,8 +13529,9 @@
           }
         ],
         "sources": {
-          "buff": "jass:zBj/xEmd/zB5 channel 2s (haste), 30s: phòng ngự +10L, tốc chạy +50%, tốc đánh +40%, giảm thời gian khống chế (17+3L)%; proc Xz +90%.",
-          "unmodeled": "Áp dụng lên Cương Thi và tăng sát thương Cương Thi (12+3L)%."
+          "buff": "jass:vpsa8 chỉ định Cương Thi của mình, zBj gồng 2s/(1+Bu), zB5 30s (zV7): EE/Ed/Em/EB/wB/wE +(.17+.03L), ngoại/nội phòng +10L, Gvxy/Rv3J hào quang +50% tốc chạy +40% tốc đánh; lại thi triển thì gỡ rồi gắn lại (zBQ).",
+          "proc": "jass:zB5 tỉ lệ L9+7+KP (trần 80) Ngũ Thể Bất Tề Xz +.9",
+          "unmodeled": "Hào quang AOae 900wc3 cũng áp cho đồng minh quanh Cương Thi; mật tịch uO/qo ô 12 (+công kích gốc)."
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -13527,7 +13561,8 @@
             "base": 0.17,
             "perLevel": 0.03
           }
-        ]
+        ],
+        "applyToPet": "cuong_thi"
       }
     ],
     "audio": {
@@ -20906,8 +20941,8 @@
         "damageKind": "Poison",
         "element": "Moc",
         "shape": "TargetCircle",
-        "statScale": 3,
-        "statScalePerLevel": 0.5,
+        "statScale": 30,
+        "statScalePerLevel": 5,
         "radius": 3.91,
         "waves": 10,
         "waveInterval": 1,
@@ -20923,7 +20958,8 @@
         "sources": {
           "damage": "jass:zcu/zcW/ruq8f channel 1.5s (haste), r=250wc3 (3.91m), 10 đợt 1.0s độc sát (30+5L)*Nội công + Ot + VWL(lk); proc *1.3",
           "unmodeled": "Cộng thêm điểm độc sát VWL(lk) từ cấp độ Linh Điêu."
-        }
+        },
+        "dotPotentialKind": "NoiCong"
       }
     ],
     "audio": {

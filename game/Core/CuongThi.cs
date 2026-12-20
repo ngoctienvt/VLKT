@@ -40,6 +40,19 @@ public sealed class RaiseCorpseDef
     public string PetKind { get; set; } = "cuong_thi";
 }
 
+/// <summary>Thi Bộc Thuật (tl467): thú của mình có máu ≤ MaxHpPct% thì nổ tại chỗ, gây (ScaleBase + ScalePerLevel × L) × công kích gốc
+/// lên kẻ địch trong Radius, thú biến mất, và các effect sát thương còn lại của chiêu nhân ThenDamageMult.</summary>
+public sealed class PetDetonateDef
+{
+    public string PetKind { get; set; } = "cuong_thi";
+    public double MaxHpPct { get; set; } = 20;
+    public double Radius { get; set; } = 250 / 64.0;
+    public double ScaleBase { get; set; } = 7;
+    public double ScalePerLevel { get; set; } = 3;
+    public DamageKind DamageKind { get; set; } = DamageKind.Physical;
+    public double ThenDamageMult { get; set; } = 2;
+}
+
 /// <summary>Trị Tà Linh (Vạn Độc Tâm Pháp): (Base + PerLevel × cấp) × Thân pháp.</summary>
 public sealed class TaLinhDef
 {

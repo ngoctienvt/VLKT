@@ -86,8 +86,8 @@
           "damageKind": "Poison",
           "element": "Moc",
           "shape": "TargetCircle",
-          "statScale": 1,
-          "statScalePerLevel": 0.5,
+          "statScale": 10,
+          "statScalePerLevel": 5,
           "radius": 2,
           "duration": 15,
           "sources": {
@@ -95,7 +95,8 @@
             "unmodeled": "Tiêu hao Độc Cổ và không cộng dồn lên 1 đối tượng."
           },
           "waves": 15,
-          "waveInterval": 1
+          "waveInterval": 1,
+          "dotPotentialKind": "NoiCong"
         }
       ],
       "cast": {

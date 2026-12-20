@@ -18,6 +18,9 @@ public sealed class CombatDamageSink
     /// <summary>Số ngẫu nhiên [0,1) của thế giới chiến đấu, dùng cho các lần lăn trong nhịp buff.</summary>
     public Func<double>? Roll { get; set; }
 
+    /// <summary>Nhịp buff cần tới thế giới (thú cưng, hào quang quanh người mang).</summary>
+    public Action<CombatEntity, BuffInstance>? OnBuffTick { get; set; }
+
     /// <summary>Trừ máu; trả về true nếu nạn nhân chết ở lần này. Chủ triệu hồi được tính là người gây.</summary>
     public bool Apply(CombatEntity? source, CombatEntity victim, double amount, string skillId)
     {

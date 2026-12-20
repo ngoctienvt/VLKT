@@ -590,6 +590,18 @@ public sealed partial class SkillEffectDef
     public TrapDef? Trap { get; set; }
     public SummonDef? Summon { get; set; }
     public RaiseCorpseDef? RaiseCorpse { get; set; }
+    /// <summary>Buff gắn lên thú cưng loại này của người thi triển thay cho người thi triển (Dkm[lk]); không có thú thì không gì xảy ra.</summary>
+    public string ApplyToPet { get; set; } = "";
+    /// <summary>Chỉ số của buff lên thú = floor(ValueFor(L, chỉ số người thi triển) × chỉ số Stat của thú), vd. zBe Thôi Thi (.13+.02L+1%/65 Thân pháp) × công kích gốc.</summary>
+    public List<PassiveModDef> PetBuffPctMods { get; set; } = new();
+    /// <summary>Thi Bộc Thuật (tl467): chỉ định thú của mình còn ít máu thì nổ, rồi nhân sát thương các effect khác.</summary>
+    public PetDetonateDef? PetDetonate { get; set; }
+    /// <summary>Buff.DrainPetPct = Base + PerLevel × L.</summary>
+    public double BuffDrainPetPctBase { get; set; }
+    public double BuffDrainPetPctPerLevel { get; set; }
+    /// <summary>Buff.AuraPoisonFlat = (Base + PerLevel × L) × Nội công (GetHeroInt) của người thi triển; Độc sát cộng khi tính sát thương.</summary>
+    public double BuffAuraPoisonNoiCongBase { get; set; }
+    public double BuffAuraPoisonNoiCongPerLevel { get; set; }
     public string? SummonUnitId { get; set; }
     public List<ProcDef> Procs { get; set; } = new();
     public Dictionary<string, string> Sources { get; set; } = new();
@@ -627,6 +639,8 @@ public sealed class SkillDefinition
     public TaLinhDef? TaLinh { get; set; }
     /// <summary>Thi triển xong thì ra lệnh cho thú loại này (Dẫn Hồn Tà Chú: chỉ định mục tiêu / điểm đến cho Cương Thi).</summary>
     public string CommandsPet { get; set; } = "";
+    /// <summary>Chỉ thi triển được khi đang có thú loại này (chiêu chỉ định Cương Thi của mình).</summary>
+    public string RequiresPet { get; set; } = "";
     /// <summary>Chỉ số bị động cộng cho thú triệu hồi của bản thân.</summary>
     public List<PetModDef> PetMods { get; set; } = new();
     /// <summary>Điều kiện mục tiêu (ngũ hành, không mang buff) kèm thông báo khi không đạt.</summary>

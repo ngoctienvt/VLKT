@@ -202,6 +202,12 @@ public sealed partial class CombatWorld
 
         double scale = eff.ScaleAt(p.Level);
         double flat = eff.FlatBase + eff.FlatPerLevel * (p.Level - 1);
+        // SyU6/P2ZE/zcu: độc sát mỗi nhịp = (hệ số) × Nội công (GetHeroInt) + Độc sát; DamageCalculator cộng Độc sát.
+        if (eff.DamageKind == DamageKind.Poison && eff.DotPotentialKind == "NoiCong")
+        {
+            flat += scale * (p.Caster.Potentials.NoiCong + (p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0));
+            scale = 0;
+        }
         if (eff.BonusInternalScale > 0)
             flat += scale * eff.BonusInternalScale * p.Caster.GetEffectiveStats().NoiKich;
         if (eff.ScaleOnBaseAttack)
