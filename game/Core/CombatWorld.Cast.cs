@@ -462,10 +462,10 @@ public sealed partial class CombatWorld
             && eff.DotScaleBase == 0 && eff.DotScalePerLevel == 0
             && eff.DamageNegateBase == 0 && eff.DamageNegatePerLevel == 0
             && eff.DamageHalveBase == 0 && eff.DamageHalvePerLevel == 0
-            && !hasRl && durationStat == null && eff.BuffDurationCap <= 0 && b.ScaledMods.Count == 0)
+            && !hasRl && durationStat == null && eff.BuffDurationCap <= 0 && b.ScaledMods.Count == 0 && b.TagDamageBonus == null)
             return b;
         var c = CloneBuff(b);
-        if (c.ScaledMods.Count > 0 && c.ScaledModsLevelSkillId.Length == 0) c.ScaledModsLevel = lv;
+        if ((c.ScaledMods.Count > 0 || c.TagDamageBonus != null) && c.ScaledModsLevelSkillId.Length == 0) c.ScaledModsLevel = lv;
         if (eff.BuffDurationBase != 0 || eff.BuffDurationPerLevel != 0)
         {
             c.Duration = eff.BuffDurationBase + eff.BuffDurationPerLevel * lv;

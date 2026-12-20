@@ -305,3 +305,22 @@ public class ReactiveBuffTests
         Assert.Equal(1, hero.Buffs.ActiveBuffs.Count(b => b.Def.Id == "khi_hoa_du_long"));
     }
 }
+
+public class TuyDiepTests
+{
+    [Theory]
+    [InlineData(1.0, 1, 1.00)]
+    [InlineData(0.8, 1, 1.20)]
+    [InlineData(0.2, 1, 1.34)]   // trần .3+.04
+    [InlineData(0.2, 10, 1.70)]
+    public void TuyDiep_BuffScalesTaggedDamageByMissingHp(double hpFrac, int level, double expected)
+    {
+        var hero = new CombatEntity { Id = "h", IsPlayer = true, SkillCatalog = new Dictionary<string, SkillDefinition>() };
+        double max = hero.GetEffectiveStats().MaxHp;
+        hero.CurrentHp = max * hpFrac;
+        hero.Buffs.Apply(new BuffDefinition { Id = "td", Duration = 60, ScaledModsLevel = level,
+            TagDamageBonus = new TagDamageBonusDef { Tag = "cbq_tuy_diep", PerMissingHp = true, CapBase = 0.3, CapPerLevel = 0.04 } }, "h");
+        Assert.Equal(expected, hero.GetTagDamageMultiplier(new[] { "quyen", "cbq_tuy_diep" }), 6);
+        Assert.Equal(1.0, hero.GetTagDamageMultiplier(new[] { "quyen" }), 6);
+    }
+}

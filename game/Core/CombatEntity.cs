@@ -188,8 +188,16 @@ public sealed class CombatEntity
         {
             if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.TagDamageBonus == null) continue;
             if (!tagSet.Contains(sk.TagDamageBonus.Tag)) continue;
-            if (sk.TagDamageBonus.PerStat != null) stats ??= GetEffectiveStats();
-            mult += sk.TagDamageBonus.ValueFor(lv, stats);
+            if (sk.TagDamageBonus.PerStat != null || sk.TagDamageBonus.PerMissingHp) stats ??= GetEffectiveStats();
+            double hpFrac = stats != null && stats.MaxHp > 0 ? CurrentHp / stats.MaxHp : 1;
+            mult += sk.TagDamageBonus.ValueFor(lv, stats, hpFrac);
+        }
+        foreach (var b in Buffs.ActiveBuffs)
+        {
+            if (b.Def.TagDamageBonus is not { } tb || !tagSet.Contains(tb.Tag)) continue;
+            stats ??= GetEffectiveStats();
+            double hpFrac = stats.MaxHp > 0 ? CurrentHp / stats.MaxHp : 1;
+            mult += tb.ValueFor(b.Def.ScaledModsLevel, stats, hpFrac);
         }
         return mult;
     }

@@ -220,6 +220,16 @@ public sealed class TagDamageBonusDef
     public double PctPerStep { get; set; } = 0.01;
     public double CapBase { get; set; }
     public double CapPerLevel { get; set; }
+    /// <summary>Thưởng = tỉ lệ sinh lực đã mất (1 − máu/máu tối đa), trần CapBase + CapPerLevel×L (map gốc zV6, Túy Điệp).</summary>
+    public bool PerMissingHp { get; set; }
+
+    public double ValueFor(int level, CombatStats? stats, double hpFraction)
+    {
+        if (!PerMissingHp) return ValueFor(level, stats);
+        double missing = Math.Clamp(1 - hpFraction, 0, 1);
+        double cap = CapBase + CapPerLevel * level;
+        return At(level) + (cap > 0 ? Math.Min(missing, cap) : missing);
+    }
 
     public double ValueFor(int level, CombatStats? stats)
     {

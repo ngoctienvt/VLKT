@@ -66,6 +66,8 @@ public sealed class BuffDefinition
     public string ScaledModsLevelSkillId { get; set; } = "";
     /// <summary>Cấp dùng cho ScaledMods khi không có ScaledModsLevelSkillId: cấp kỹ năng của người thi triển, gán lúc thi triển.</summary>
     public int ScaledModsLevel { get; set; }
+    /// <summary>Thưởng sát thương theo tag khi đang mang buff (vd. Túy Điệp EltO → zV6), cấp = ScaledModsLevel.</summary>
+    public TagDamageBonusDef? TagDamageBonus { get; set; }
     /// <summary>
     /// Hộ thân bằng nội lực (B017 Vô Ngã Tâm Pháp, zqd L105952): hút (AbsorbBase + AbsorbPerLevel×L) sát thương,
     /// tốn 1 nội lực cho mỗi (RatioBase + RatioPerLevel×L) sát thương hút; chỉ khi nội lực &gt; 30%. L là cấp ManaShieldLevelSkillId của người mang.
@@ -91,7 +93,7 @@ public sealed class BuffDefinition
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
         ImmuneControls = ImmuneControls, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
-        ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel,
+        ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,
         ManaShieldAbsorbBase = ManaShieldAbsorbBase, ManaShieldAbsorbPerLevel = ManaShieldAbsorbPerLevel,
         ManaShieldRatioBase = ManaShieldRatioBase, ManaShieldRatioPerLevel = ManaShieldRatioPerLevel, ManaShieldLevelSkillId = ManaShieldLevelSkillId,
         Modifiers = new List<StatModifier>(Modifiers)

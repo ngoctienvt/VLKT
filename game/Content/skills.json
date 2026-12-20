@@ -1817,7 +1817,8 @@
       "channelSeconds": 0.5
     },
     "tags": [
-      "quyen"
+      "quyen",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -2104,7 +2105,8 @@
       "channelSeconds": 0.5
     },
     "tags": [
-      "quyen"
+      "quyen",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -2199,7 +2201,8 @@
       "channelSeconds": 0.5
     },
     "tags": [
-      "quyen"
+      "quyen",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -2317,7 +2320,15 @@
         "buff": {
           "id": "tuy_diep",
           "name": "Túy Điệp",
-          "duration": 120
+          "duration": 120,
+          "tagDamageBonus": {
+            "tag": "cbq_tuy_diep",
+            "base": 0,
+            "perLevel": 0,
+            "perMissingHp": true,
+            "capBase": 0.3,
+            "capPerLevel": 0.04
+          }
         },
         "procs": [
           {
@@ -2341,7 +2352,8 @@
         ],
         "sources": {
           "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-          "unmodeled": "Tổn thất 1% sinh lực tăng 1% lực tấn công, tối đa (30+4L)% (34..70%, hàm zV6). Proc Túy Điệp Cuồng Vũ còn làm choáng kẻ địch r=400wc3 (6.25m) trong 3s (zOU)."
+          "unmodeled": "Proc Túy Điệp Cuồng Vũ còn làm choáng kẻ địch r=400wc3 (6.25m) trong 3s (zOU). Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
+          "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))"
         },
         "targetTeam": "Self",
         "radius": 0.1
@@ -2575,7 +2587,8 @@
       "pointRange": 9.375
     },
     "tags": [
-      "mat_tich"
+      "mat_tich",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
