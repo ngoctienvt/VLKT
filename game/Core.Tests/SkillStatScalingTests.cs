@@ -181,3 +181,27 @@ public class DamageTakenRulesTests
         Assert.Contains(db.Skills["thuy_yen_ln_09"].PassiveMods, m => m.Stat == StatKey.BlockChancePct && m.Base == 5 && m.PerLevel == 1);
     }
 }
+
+public class PoisonTakenTests
+{
+    [Fact]
+    public void PoisonTakenReduce_MultipliesOneMinusDsW_Cap99()
+    {
+        var atk = new CombatStats { DocSat = 1000 };
+        double plain = DamageCalculator.Calculate(atk, new CombatStats(), DamageKind.Poison, 0, 1, false, 1, 1).FinalDamage;
+        double cut = DamageCalculator.Calculate(atk, new CombatStats { PoisonTakenReducePct = 0.33 }, DamageKind.Poison, 0, 1, false, 1, 1).FinalDamage;
+        double capped = DamageCalculator.Calculate(atk, new CombatStats { PoisonTakenReducePct = 5 }, DamageKind.Poison, 0, 1, false, 1, 1).FinalDamage;
+        Assert.Equal(System.Math.Round(plain * 0.67, 2), cut, 2);
+        Assert.Equal(System.Math.Max(1.0, System.Math.Round(plain * 0.01, 2)), capped, 2);
+    }
+
+    [Fact]
+    public void Content_ThauThienHoanNhat_UsesFixedReduction()
+    {
+        var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var e = db.Skills["cai_bang_12"].Effects[0];
+        Assert.Equal(0, e.DamageNegateBase);
+        Assert.Contains(e.BuffMods, m => m.Stat == StatKey.MienDichPct && m.Base == 0.69 && m.PerLevel == 0.03);
+        Assert.Contains(e.BuffMods, m => m.Stat == StatKey.PoisonTakenReducePct && m.Base == 0.3 && m.PerLevel == 0.03);
+    }
+}

@@ -646,14 +646,23 @@
             "duration": 20
           },
           "sources": {
-            "buff": "jass:wty0/oRc0 channel 1.5s (haste), 20s (tối đa 60s): hóa giải (69+3L)% sát thương nội ngoại công (72..99%).",
-            "unmodeled": "Hóa giải riêng (30+3L)% sát thương độc (33..60%)."
+            "buff": "jass:wty0/oRc0/zBb channel 1.5s (haste), thời gian zV8(20) tối đa 60s: z8m(Ab,.69+.03L) giảm cố định mọi sát thương ×(1−Ab) (không phải xác suất), z8m(DsW,.3+.03L) giảm thêm sát thương độc (zqi L105740)."
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "damageNegateBase": 69,
-          "damageNegatePerLevel": 3,
-          "buffDurationCap": 60
+          "buffDurationCap": 60,
+          "buffMods": [
+            {
+              "stat": "MienDichPct",
+              "base": 0.69,
+              "perLevel": 0.03
+            },
+            {
+              "stat": "PoisonTakenReducePct",
+              "base": 0.3,
+              "perLevel": 0.03
+            }
+          ]
         }
       ],
       "cast": {
