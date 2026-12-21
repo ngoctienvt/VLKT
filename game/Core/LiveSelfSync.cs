@@ -26,6 +26,7 @@ public sealed class LiveBuffDto
 {
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
+    public string IconPath { get; set; } = "";
     public bool IsDebuff { get; set; }
     public double Remaining { get; set; }
     public int Stacks { get; set; } = 1;
@@ -35,12 +36,13 @@ public sealed class LiveBuffDto
 /// <summary>Dựng / áp trạng thái sống host → phiên gương client (pha 9).</summary>
 public static class LiveSelfSync
 {
-    public static LiveSelfDto Build(CombatEntity e) => new()
+    /// <param name="iconOf">Host tra icon buff (BuffIcons) để client có icon đúng cả với khống chế / DoT mà client không có định nghĩa.</param>
+    public static LiveSelfDto Build(CombatEntity e, Func<BuffDefinition, string?>? iconOf = null) => new()
     {
         Cooldowns = new Dictionary<string, double>(e.SkillCooldowns),
         Buffs = e.Buffs.ActiveBuffs.Select(b => new LiveBuffDto
         {
-            Id = b.Def.Id, Name = b.Def.Name, IsDebuff = b.Def.IsDebuff, Remaining = b.Remaining, Stacks = b.Stacks,
+            Id = b.Def.Id, Name = b.Def.Name, IconPath = iconOf?.Invoke(b.Def) ?? b.Def.IconPath, IsDebuff = b.Def.IsDebuff, Remaining = b.Remaining, Stacks = b.Stacks,
             Modifiers = b.Def.Modifiers.ToList(),
         }).ToList(),
         Hp = e.CurrentHp, Mp = e.CurrentMp, NoKhi = e.NoKhi,
@@ -57,7 +59,7 @@ public static class LiveSelfSync
         e.Buffs.Clear();
         foreach (var b in dto.Buffs)
         {
-            var def = new BuffDefinition { Id = b.Id, Name = b.Name, IsDebuff = b.IsDebuff, Duration = b.Remaining, MaxStacks = Math.Max(1, b.Stacks) };
+            var def = new BuffDefinition { Id = b.Id, Name = b.Name, IconPath = b.IconPath ?? "", IsDebuff = b.IsDebuff, Duration = b.Remaining, MaxStacks = Math.Max(1, b.Stacks) };
             def.Modifiers.AddRange(b.Modifiers);
             e.Buffs.Replace(def, e.Id);
             if (e.Buffs.ActiveBuffs.LastOrDefault() is { } inst) inst.Stacks = b.Stacks;

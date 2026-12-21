@@ -697,6 +697,14 @@ public partial class MainController : Node3D
             if (action == "attack_move") { _attackMoveArmed = true; Hud.PushLog("[color=orange]A-Click: Chọn mục tiêu để tấn công.[/color]"); }
             else if (action.StartsWith("slot_")) CastHotkeySkill(action[5..]);
             else if (action == "jianghu_cast") Net.DoUiAction("jianghu", "cast");
+            else if (action == "khinh_cong_alt") CastHotkeySkill("C");
+            else if (action == "camera_mode")
+            {
+                Wc3Cam.LockOnHero = !Wc3Cam.LockOnHero;
+                Hud.PushLog(Wc3Cam.LockOnHero
+                    ? "[color=#9fe8a0]Camera: khóa theo nhân vật.[/color]"
+                    : "[color=#9fe8a0]Camera: tự do kiểu WC3 (kéo mép màn hình, F1 về nhân vật).[/color]");
+            }
         }
     }
 

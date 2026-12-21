@@ -8,7 +8,7 @@ namespace VLKT.UI;
 
 /// <summary>
 /// Minimap vuông (trên-phải): ảnh bản đồ gốc quanh nhân vật, chấm người chơi có hướng, đồng đội, NPC theo chức năng,
-/// quái và thủ lĩnh. Nút +/- đổi tầm nhìn, bấm vào bản đồ để kéo camera tới đó (Space để quay lại).
+/// quái và thủ lĩnh. Nút +/- đổi tầm nhìn, bấm vào bản đồ để kéo camera tới đó (F1 để quay lại).
 /// </summary>
 public partial class Minimap : Control
 {
@@ -38,7 +38,7 @@ public partial class Minimap : Control
     public override void _Ready()
     {
         _map = UiAssets.Load("textures/minimap.png");
-        TooltipService.Attach(this, "Bản đồ nhỏ — bấm để nhìn tới đó, Space để về nhân vật.\nCuộn chuột trên bản đồ để phóng to / thu nhỏ.");
+        TooltipService.Attach(this, "Bản đồ nhỏ — bấm để nhìn tới đó, F1 để về nhân vật.\nCuộn chuột trên bản đồ để phóng to / thu nhỏ.");
         AddZoomButton("+", new Vector2(4, 4), () => SetZoom(_zoom - 1));
         AddZoomButton("−", new Vector2(4, 32), () => SetZoom(_zoom + 1));
     }

@@ -39,6 +39,8 @@ public sealed class BuffDefinition
 {
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
+    /// <summary>Icon riêng (tương đối data/raw); trống thì HUD tra theo chiêu / vật phẩm gây ra (BuffIcons).</summary>
+    public string IconPath { get; set; } = "";
     public bool IsDebuff { get; set; }
     public bool Dispellable { get; set; } = true;
     public double Duration { get; set; } = 5.0;

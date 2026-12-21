@@ -28,7 +28,7 @@ public partial class CoopNetworkManager
         {
             _liveSelfAccum = 0;
             foreach (var (peer, s) in Sessions)
-                if (peer != 1) RpcId(peer, MethodName.RpcLiveSelf, JsonSerializer.Serialize(LiveSelfSync.Build(s.Entity)));
+                if (peer != 1) RpcId(peer, MethodName.RpcLiveSelf, JsonSerializer.Serialize(LiveSelfSync.Build(s.Entity, (_hostBuffIcons ??= new BuffIcons(Content)).For)));
         }
         _hoangKimAccum += delta;
         if (_hoangKimAccum >= 1.0 && WorldBossSchedule is { } sched)
@@ -78,6 +78,7 @@ public partial class CoopNetworkManager
     }
 
     private LiveSelfDto? _lastLiveSelf;
+    private BuffIcons? _hostBuffIcons;
     /// <summary>Trạng thái sống mới nhất host gửi (client), null trên host.</summary>
     public LiveSelfDto? LastLiveSelf => _lastLiveSelf;
 

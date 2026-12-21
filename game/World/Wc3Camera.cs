@@ -7,7 +7,7 @@ namespace VLKT.World;
 /// - Fixed isometric-ish pitch (~54 degrees)
 /// - Mouse wheel zoom
 /// - Edge-scroll when mouse nears screen borders + Middle-mouse pan + Arrow keys
-/// - Space / F1 snaps back to hero
+/// - F1 snaps back to hero; F2 (camera_mode) toggles WC3 free camera / locked on hero
 /// - F9 toggles debug free-cam
 /// </summary>
 public partial class Wc3Camera : Node3D
@@ -25,6 +25,26 @@ public partial class Wc3Camera : Node3D
     public Camera3D Camera { get; private set; } = null!;
 
     private bool _followLocked = true;
+
+    /// <summary>
+    /// Chế độ camera: false = kiểu WC3 (kéo mép màn hình / chuột giữa / phím mũi tên tự do, F1 về nhân vật);
+    /// true = luôn khóa theo nhân vật (bỏ kéo mép, kéo chuột giữa, phím mũi tên, bấm minimap). Lưu trong settings.cfg [camera].
+    /// </summary>
+    public bool LockOnHero
+    {
+        get => _lockOnHero;
+        set
+        {
+            _lockOnHero = value;
+            if (value) { _followLocked = true; _middleDragging = false; SnapToTarget(); }
+            var cfg = new ConfigFile();
+            cfg.Load(SettingsPath);
+            cfg.SetValue("camera", "lock_on_hero", value);
+            cfg.Save(SettingsPath);
+        }
+    }
+    private bool _lockOnHero;
+    private const string SettingsPath = "user://settings.cfg";
     private bool _middleDragging;
 
     public override void _Ready()
@@ -41,12 +61,15 @@ public partial class Wc3Camera : Node3D
             if (listener.GetParent() == null) AddChild(listener);
             listener.MakeCurrent();
         }
+        var cfg = new ConfigFile();
+        if (cfg.Load(SettingsPath) == Error.Ok) _lockOnHero = (bool)cfg.GetValue("camera", "lock_on_hero", false);
         ApplyCameraTransform();
     }
 
     /// <summary>Kéo camera tới vị trí thế giới (bấm minimap). Nhấn Space/F1 để quay lại nhân vật.</summary>
     public void PanTo(float x, float z)
     {
+        if (_lockOnHero && !FreeCam) return;
         _followLocked = false;
         GlobalPosition = new Vector3(x, GlobalPosition.Y, z);
     }
@@ -74,7 +97,7 @@ public partial class Wc3Camera : Node3D
             }
             else if (mb.ButtonIndex == MouseButton.Middle)
             {
-                _middleDragging = mb.Pressed;
+                _middleDragging = mb.Pressed && (!_lockOnHero || FreeCam);
                 if (mb.Pressed) _followLocked = false;
             }
         }
@@ -85,7 +108,8 @@ public partial class Wc3Camera : Node3D
         }
         else if (@event is InputEventKey key && key.Pressed && !key.Echo)
         {
-            if (key.Keycode == Key.Space || key.Keycode == Key.F1)
+            // Space giờ là Khinh Công (phím phụ của ô C); về camera theo nhân vật bằng F1.
+            if (key.Keycode == Key.F1)
             {
                 _followLocked = true;
                 SnapToTarget();
@@ -108,7 +132,8 @@ public partial class Wc3Camera : Node3D
         if (Input.IsKeyPressed(Key.Left)) move.X -= 1;
         if (Input.IsKeyPressed(Key.Right)) move.X += 1;
 
-        if (EnableEdgeScroll && !DisplayServer.GetName().Equals("headless"))
+        if (_lockOnHero && !FreeCam) move = Vector3.Zero;
+        else if (EnableEdgeScroll && !DisplayServer.GetName().Equals("headless"))
         {
             var vp = GetViewport();
             var size = vp.GetVisibleRect().Size;
@@ -130,7 +155,8 @@ public partial class Wc3Camera : Node3D
         else if (_followLocked && FollowTarget != null && IsInstanceValid(FollowTarget))
         {
             Vector3 target = FollowTarget.GlobalPosition;
-            GlobalPosition = GlobalPosition.Lerp(target, Mathf.Clamp(dt * 12f, 0f, 1f));
+            // Khóa nhân vật: bám sát tâm nhân vật; kiểu WC3: trôi mượt theo.
+            GlobalPosition = _lockOnHero && !FreeCam ? target : GlobalPosition.Lerp(target, Mathf.Clamp(dt * 12f, 0f, 1f));
         }
     }
 

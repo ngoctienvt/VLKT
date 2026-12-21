@@ -91,7 +91,7 @@ public partial class PlayerFrame : VBoxContainer
         _sub.Text = $"Cấp: {e.Level}  -  Chuyển: {s.Progression.ChuyenSinh}";
         _hp.Set(e.CurrentHp, st.MaxHp);
         _mp.Set(e.CurrentMp, st.MaxMp);
-        _buffs.Refresh(e);
+        _buffs.Refresh(e, content);
 
         int hpPct = st.MaxHp > 0 ? Mathf.Clamp((int)System.Math.Round(e.CurrentHp * 100.0 / st.MaxHp), 0, 100) : 0;
         _statHp.Text = $"Sinh lực: {UiTextFormatter.Number((long)e.CurrentHp)} ({hpPct}%)";
