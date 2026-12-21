@@ -78,6 +78,49 @@ public partial class CoopNetworkManager
     }
 
     private LiveSelfDto? _lastLiveSelf;
+
+    // ---- Máy khách tự giữ save của mình (mang nhân vật qua phòng người khác) ----
+    public const double ClientSaveInterval = 15.0;
+    private string _clientPlayerId = "";
+    private CharacterSaveData? _clientLatestSave;
+    private bool _clientSaveDirty;
+    private double _clientSaveAccum;
+
+    /// <summary>Máy khách: nhận bản nhân vật đầy đủ từ host, đánh dấu để ghi vào máy mình.</summary>
+    internal void NoteClientSave(CharacterSaveData save, bool debugTest)
+    {
+        if (IsHost || debugTest || save.PlayerId != _clientPlayerId) return;
+        _clientLatestSave = save;
+        _clientSaveDirty = true;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (IsHost || _clientLatestSave == null) return;
+        _clientSaveAccum += delta;
+        if (_clientSaveAccum < ClientSaveInterval) return;
+        _clientSaveAccum = 0;
+        WriteClientSave();
+    }
+
+    public override void _Notification(int what)
+    {
+        if (what == NotificationWMCloseRequest && !IsHost) WriteClientSave();
+    }
+
+    /// <summary>Ghi save mới nhất của mình (kèm kinh nghiệm/bạc/vị trí sống) vào thư mục save trên máy này.</summary>
+    private void WriteClientSave()
+    {
+        if (IsHost || _clientLatestSave == null || (!_clientSaveDirty && _lastLiveSelf == null)) return;
+        try
+        {
+            bool havePos = LocalMove.HasPosition;
+            var data = CarriedSave.ForClientDisk(_clientLatestSave, _lastLiveSelf, havePos ? LocalMove.X : null, havePos ? LocalMove.Z : null);
+            SaveSystem.SaveWithBackup(SaveRootDir, data);
+            _clientSaveDirty = false;
+        }
+        catch (Exception ex) { GD.PushWarning($"[CarriedSave] Không ghi được save về máy: {ex.Message}"); }
+    }
     private BuffIcons? _hostBuffIcons;
     /// <summary>Trạng thái sống mới nhất host gửi (client), null trên host.</summary>
     public LiveSelfDto? LastLiveSelf => _lastLiveSelf;

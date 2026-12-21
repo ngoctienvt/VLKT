@@ -119,6 +119,7 @@ public partial class CoopNetworkManager : Node
         Multiplayer.PeerDisconnected += OnPeerDisconnected;
         Multiplayer.ConnectedToServer += OnConnectedToServer;
         Multiplayer.ConnectionFailed += OnConnectionFailed;
+        Multiplayer.ServerDisconnected += WriteClientSave; // chủ phòng đóng phòng: giữ lại tiến trình của mình
 
         LoadMapPortals();
         Pathing = PathingMap.LoadFromRaw(RawDataDir);
@@ -288,6 +289,7 @@ public partial class CoopNetworkManager : Node
     public void Disconnect()
     {
         if (IsHost) SaveAllPlayers();
+        else WriteClientSave();
         Multiplayer.MultiplayerPeer?.Close();
         Multiplayer.MultiplayerPeer = null;
         Sessions.Clear();
@@ -904,6 +906,7 @@ public partial class CoopNetworkManager : Node
 
     private void OnPeerDisconnected(long id)
     {
+        if (IsHost) _carriedSaves.Remove(id);
         if (IsHost && Sessions.TryGetValue(id, out var s))
         {
             SavePlayer(s);
@@ -918,7 +921,31 @@ public partial class CoopNetworkManager : Node
     private void OnConnectionFailed() { OnSystemMessage?.Invoke("Kết nối thất bại. Kiểm tra IP Radmin và cổng 7777."); OnJoinFailed?.Invoke("connection"); }
 
     public void SendJoinHandshake(string playerId, string charName, string sectId, string branch, bool testMaxLevel = true, string? versionOverride = null)
-        => RpcId(1, MethodName.RpcHandshake, versionOverride ?? $"{GameVersion}/p{NetProtocol.Version}", Content.ContentHash, playerId, charName, sectId, branch, testMaxLevel);
+    {
+        // Mang nhân vật của mình vào phòng: gửi save trên máy mình trước handshake (cùng kênh tin cậy nên tới trước).
+        _clientPlayerId = playerId;
+        _clientSaveDirty = false;
+        if (!testMaxLevel)
+        {
+            CharacterSaveData? mine = null;
+            try { mine = SaveSystem.LoadPlayerSave(SaveRootDir, playerId); }
+            catch (Exception ex) { GD.PushWarning($"[CarriedSave] Không đọc được save của mình: {ex.Message}"); }
+            if (mine != null) RpcId(1, MethodName.RpcUploadSave, playerId, CarriedSave.Pack(mine));
+        }
+        RpcId(1, MethodName.RpcHandshake, versionOverride ?? $"{GameVersion}/p{NetProtocol.Version}", Content.ContentHash, playerId, charName, sectId, branch, testMaxLevel);
+    }
+
+    private readonly Dictionary<long, CharacterSaveData> _carriedSaves = new();
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+    private void RpcUploadSave(string playerId, byte[] packed)
+    {
+        if (!IsHost) return;
+        long sender = Multiplayer.GetRemoteSenderId();
+        if (Sessions.ContainsKey(sender)) return; // chỉ nhận trước khi vào game
+        if (CarriedSave.Unpack(packed, playerId) is { } data) _carriedSaves[sender] = data;
+        else GD.PushWarning($"[CarriedSave] Bỏ qua save hỏng từ người chơi #{sender}");
+    }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void RpcHandshake(string clientVersion, string clientHash, string playerId, string charName, string sectId, string branch, bool testMaxLevel)
@@ -930,7 +957,8 @@ public partial class CoopNetworkManager : Node
             RpcId(sender, MethodName.RpcHandshakeResult, false, $"Sai phiên bản/giao thức/dữ liệu! Host={GameVersion}/p{NetProtocol.Version}/{Content.ContentHash}, bạn={clientVersion}/{clientHash}");
             return;
         }
-        var s = RegisterPlayerInternal(sender, playerId, charName, sectId, branch, testMaxLevel);
+        _carriedSaves.Remove(sender, out var carried);
+        var s = RegisterPlayerInternal(sender, playerId, charName, sectId, branch, testMaxLevel, carried);
         RpcId(sender, MethodName.RpcHandshakeResult, true, $"Chào mừng {s.Entity.Name} gia nhập giang hồ!");
         SendEventNpcsTo(sender);
     }
@@ -938,11 +966,12 @@ public partial class CoopNetworkManager : Node
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void RpcHandshakeResult(bool ok, string msg) { OnSystemMessage?.Invoke(msg); OnHandshakeResult?.Invoke(ok, msg); }
 
-    private PlayerSession RegisterPlayerInternal(long peerId, string playerId, string charName, string sectId, string branch, bool testMaxLevel = true)
+    private PlayerSession RegisterPlayerInternal(long peerId, string playerId, string charName, string sectId, string branch, bool testMaxLevel = true, CharacterSaveData? carried = null)
     {
         // In Debug Test Level 100 mode, always apply the newly chosen sect/branch and full Lv100 loadout
         // instead of letting an older save override the chosen sect or items/skills.
-        var loaded = testMaxLevel ? null : SaveSystem.LoadPlayerSave(SaveRootDir, playerId);
+        // Người chơi khác mang save của họ tới: dùng bản lưu sau cùng giữa bản đó và bản trên máy host.
+        var loaded = testMaxLevel ? null : CarriedSave.Choose(carried, SaveSystem.LoadPlayerSave(SaveRootDir, playerId));
         var session = new PlayerSession
         {
             PeerId = peerId,

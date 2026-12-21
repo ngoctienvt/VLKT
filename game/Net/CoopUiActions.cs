@@ -724,6 +724,7 @@ public partial class CoopNetworkManager
             if (dto == null) return;
             var save = JsonSerializer.Deserialize<CharacterSaveData>(dto.SaveJson);
             if (save == null) return;
+            NoteClientSave(save, dto.IsDebugTestMode);
             _mirrorSession = BuildMirrorSession(save, dto);
             if (_lastLiveSelf != null) LiveSelfSync.Apply(_mirrorSession.Entity, _lastLiveSelf);
             _mirrorDungeon = dto.Dungeon;
