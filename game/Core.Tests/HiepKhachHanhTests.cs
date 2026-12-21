@@ -82,3 +82,21 @@ public class HiepKhachHanhTests
         Assert.Equal("Vượt 10 ải Thái Hư Huyễn Cảnh", HiepKhachHanhRules.TaskNames[38]);
     }
 }
+
+public class VipTitleTests
+{
+    [Fact]
+    public void Vip_titles_need_host_level_and_character_req()
+    {
+        var p = new ProgressionState { VipLevel = 6 };
+        Assert.True(TitleRules.Eligible(p, 35, 60));
+        Assert.False(TitleRules.Eligible(p, 35, 59));     // cần cấp 60
+        Assert.False(TitleRules.Eligible(p, 36, 100));    // cần VIP 7
+        p.VipLevel = 11;
+        Assert.False(TitleRules.Eligible(p, 45, 200));    // cần chuyển sinh 2
+        p.ChuyenSinh = 2;
+        Assert.True(TitleRules.Eligible(p, 45, 1));
+        Assert.True(TitleRules.Eligible(p, 39, 1));
+        Assert.Contains("Kích hoạt", TitleRules.Activate(p, 39, 1));
+    }
+}

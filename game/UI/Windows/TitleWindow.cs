@@ -75,7 +75,7 @@ public partial class TitleWindow : GameWindow
         foreach (var d in TitleRules.All)
         {
             int i = d.Index - 1;
-            bool own = TitleRules.Owns(p, d.Index), ok = TitleRules.Eligible(p, d.Index);
+            bool own = TitleRules.Owns(p, d.Index), ok = TitleRules.Eligible(p, d.Index, _main.Net.LocalSession?.Entity.Level ?? 0);
             _status[i].Text = own ? "Đã kích hoạt" : $"{System.Math.Min(TitleRules.Progress(p, d), d.Need)}/{d.Need}";
             _status[i].Modulate = own ? UiColors.GoldBright : ok ? UiColors.JadeLight : UiColors.TextDim;
             _act[i].Text = own ? (p.DisplayTitle == d.Index ? "Tắt hiển thị" : "Hiển thị") : "Kích hoạt";

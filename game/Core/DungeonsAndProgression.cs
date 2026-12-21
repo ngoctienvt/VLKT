@@ -30,6 +30,8 @@ public sealed class ProgressionState
     public StoryQuestState Story { get; set; } = new();
     /// <summary>Hiệp Khách Hành (ly / lT / lQ / l5).</summary>
     public HiepKhachHanhState HiepKhach { get; set; } = new();
+    /// <summary>Cấp VIP 0..11 do chủ phòng đặt bằng lệnh /vip.</summary>
+    public int VipLevel { get; set; }
     /// <summary>Cổ Mẫu (Ngũ Độc Cổ Sư): hệ, độ đói khát, số Cổ.</summary>
     public CoMauState CoMau { get; set; } = new();
     /// <summary>Linh Điêu (Thúy Yên Linh Nữ): cấp, độ đói khát, ngũ hành.</summary>

@@ -2030,6 +2030,11 @@ public partial class CoopNetworkManager : Node
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return;
         string trimmed = text.Trim();
+        if (trimmed.StartsWith("/vip ", StringComparison.OrdinalIgnoreCase) || trimmed.Equals("/vip", StringComparison.OrdinalIgnoreCase))
+        {
+            SendSystemMsgToPeer(peerId, ActionSetVip(peerId, trimmed));
+            return;
+        }
         if (trimmed.StartsWith("/") && TryHandleTestCommand(peerId, s, trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries))) return;
         if (trimmed.StartsWith("-"))
         {
