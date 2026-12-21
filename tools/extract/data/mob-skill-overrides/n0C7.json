@@ -16,6 +16,11 @@
       "fn": "zcq",
       "feCoef": 24,
       "feSource": "jass:z0C n0C7: FE = BaseDamage*OV*nI0o8*24 → zcq(lA,FE,c7,cZ)"
+    },
+    "instant": {
+      "fn": "zFm",
+      "feCoef": 24,
+      "feSource": "jass:z0X n0C7: FE = BaseDamage*OV*nI0o8*24 → zFm(lA,FE,f9,fx)"
     }
   }
 }

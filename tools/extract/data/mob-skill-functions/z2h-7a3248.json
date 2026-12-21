@@ -1,0 +1,86 @@
+{
+  "functionName": "z2H",
+  "template": "area",
+  "jass": "z2H → lga1m: 64 nhịp cách 0.08s, mỗi nhịp 2 đạn z2L từ boss theo hướng ngẫu nhiên 0..360°; z2L chờ 16 flaj rồi 20wc3/flaj tới hết 60 nhịp (880wc3), r100, mỗi mục tiêu một lần: Phong bế 100%/2s, FE nội",
+  "effects": [
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Internal",
+      "waves": 64,
+      "delay": 0.58,
+      "waveInterval": 0.08,
+      "branchAnglesDeg": [
+        0
+      ],
+      "launchFacingJitterDeg": 180,
+      "length": 13.75,
+      "travelSpeed": 10.0,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2H",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Internal",
+      "waves": 64,
+      "delay": 0.58,
+      "waveInterval": 0.08,
+      "branchAnglesDeg": [
+        0
+      ],
+      "launchFacingJitterDeg": 180,
+      "length": 13.75,
+      "travelSpeed": 10.0,
+      "lineWidth": 3.125,
+      "sampleMissileDisc": true,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_z2H",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "AvengerMissile.mdl",
+      "from": "caster",
+      "distance": 13.75,
+      "speed": 10.0,
+      "heightOffset": 1.5625,
+      "scale": 1,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.58
+    },
+    {
+      "kind": "hit",
+      "model": "AvengerMissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2H V5a .08 → lga1m, DKT=64",
+    "geometry": "jass:lga1m 2× z2L(x,y,GetRandomReal(0,360)) từ vị trí boss hiện tại",
+    "missile": "jass:z2L/oDg91 IT>16 mới bay, IU=R2I(1200/20)=60 nhịp → 44 bước × 20wc3, r100 I5",
+    "damage": "jass:oDg91 zzj 100/2, VrK WV FE"
+  }
+}

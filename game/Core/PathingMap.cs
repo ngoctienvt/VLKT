@@ -121,6 +121,12 @@ public sealed partial class PathingMap
         double radius,
         out double outX, out double outZ)
     {
+        if (RingWalls.Count > 0 && CrossesRingWall(x, z, targetX, targetZ, radius))
+        {
+            outX = x;
+            outZ = z;
+            return false;
+        }
         if (IsWalkable(targetX, targetZ, radius))
         {
             outX = targetX;
@@ -238,6 +244,7 @@ public sealed partial class PathingMap
             double nx = x + dirX * dist;
             double nz = z + dirZ * dist;
             if (!IsWalkable(nx, nz, radius)) break;
+            if (RingWalls.Count > 0 && CrossesRingWall(lastX, lastZ, nx, nz, radius)) break;
             lastX = nx;
             lastZ = nz;
         }

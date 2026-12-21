@@ -22,8 +22,8 @@
       ],
       "sources": {
         "passiveMods": "jass:z8v(700+300L)",
-        "unmodeled": "hồi nội lực +%: khóa OL .12+.03L; +1 công nội/điểm thân pháp",
-        "mpRegen": "jass:z8m(OL,.12+.03L)"
+        "mpRegen": "jass:z8m(OL,.12+.03L)",
+        "note": "+1 công nội/điểm thân pháp nằm ở potentialRules của nhánh (B2==15); OL ở passiveMods."
       }
     },
     "2": {
@@ -37,8 +37,23 @@
         "perLevel": 0.02
       },
       "sources": {
-        "tagDamageBonus": "jass:1.15+.02L (nhân sát thương hệ lôi)"
-      }
+        "tagDamageBonus": "jass:1.15+.02L (nhân sát thương hệ lôi)",
+        "kinhMachNx30": "jass:uws6/xWoj1/bciq/kOys1/zBU/lnoq ×(1.15+.02L+.01qo2+.05Nx[30]) (huyệt Tinh Minh)."
+      },
+      "matTich": [
+        {
+          "path": "TagDamageBonus.Base",
+          "op": "add",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "TagDamageBonus.Base",
+          "op": "add",
+          "scale": 0.05
+        }
+      ]
     },
     "3": {
       "tags": [
@@ -88,9 +103,20 @@
             "radius": "jass:zB3 120wc3/64",
             "waves": "jass:zBU counter 2 @0.2s",
             "proc": "jass:ysdc 7+L cap80",
-            "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang"
+            "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang",
+            "matTich": "jass:zBU Dew ×(1+qo%); zB3 uO zz5(qd, 2s)"
           },
-          "quang": true
+          "quang": true,
+          "hitBuffs": [
+            {
+              "id": "root_con_lon_thien_loi",
+              "name": "Tê liệt",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Root",
+              "controlRatePct": 0
+            }
+          ]
         }
       ],
       "sources": {
@@ -100,7 +126,27 @@
       "cast": {
         "targeting": "unit",
         "anim": "Attack 1"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].HitBuffs[0].ControlRatePct",
+          "op": "set",
+          "caoCap": true,
+          "valueFrom": "qd"
+        }
+      ]
     },
     "4": {
       "passive": true,
@@ -178,7 +224,8 @@
             "radius": "jass:165wc3/64",
             "scatter": "jass:300wc3/64",
             "waves": "jass:zFk 9 lạc lôi/flaj",
-            "proc": "jass+description"
+            "proc": "jass+description",
+            "matTich": "jass:xWoj1 FE ×(1+qd%); ks5q r165×(1+qo%)"
           },
           "delay": 0
         }
@@ -193,7 +240,27 @@
         "channelSeconds": 0.6,
         "anim": "Spell Three",
         "animSpeed": 1.5
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "6": {
       "tags": [
@@ -203,7 +270,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Phong",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "CLTS_nguphong.mdl"
       },
       "effects": [
         {
@@ -228,13 +296,19 @@
               "stat": "NeTranh",
               "base": 40,
               "perLevel": 30
+            },
+            {
+              "stat": "TiLePhatDongPhuPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 60,
           "sources": {
             "buffMods": "jass:z8K(30+12L), ED(40+30L)",
             "duration": "jass:zV8(60)",
-            "proc": "jass:zmE SkV += .2*ED, ysdc=L+7 (≤80)"
+            "proc": "jass:zmE SkV += .2*ED, ysdc=L+7 (≤80)",
+            "matTich": "jass:zmE W9 (B2 15) KP += qd"
           },
           "procs": [
             {
@@ -254,8 +328,16 @@
         "anim": "Spell One"
       },
       "sources": {
-        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
-      }
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
+        "vfxBuffArt": "object data: KwCy→VAY7 spellbook→O6pj AOae TargetArt (data/raw/ability-art.json)"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "7": {
       "tags": [
@@ -317,7 +399,8 @@
             "damage": "jass:zmG 600% L1",
             "radius": "jass:200wc3/64",
             "stun": "jass:zzQ 1.5s",
-            "proc": "jass:zmq lx → SZO(NEL6/KTrb -30% tốc chạy) suốt 5 tick thiêu đốt"
+            "proc": "jass:zmq lx → SZO(NEL6/KTrb -30% tốc chạy) suốt 5 tick thiêu đốt",
+            "matTich": "jass:zmG ysdc+qd; r200×(1+qo%)"
           }
         },
         {
@@ -350,7 +433,19 @@
         "channelSeconds": 0.6,
         "anim": "Spell One",
         "animSpeed": 1.5
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -410,7 +505,8 @@
             "damage": "jass:znr $118+$78L (2.8+1.2L)",
             "radius": "jass:400wc3/64",
             "duration": "description 7s",
-            "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang"
+            "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang",
+            "matTich": "jass:bciq StP ×(1+qd%); zmF F9=1−.1qo, Q8=R2I(7/F9), +R2I(3/F9) (qo cao cấp = 5)"
           },
           "delay": 1,
           "quang": true
@@ -419,7 +515,8 @@
       "sources": {
         "vfx": "jass: bciq gồng 1/(1+tốc) giây vanloi ngực; iAhdj mỗi F9 giây 5 tiaset6 vòng 180wc3 + setnova tâm, 7s",
         "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
-        "haste": "jass:si40 = t/(1+Bu)"
+        "haste": "jass:si40 = t/(1+Bu)",
+        "sectGearXg": "jass:bciq L68633 StP×(1+.2Xg)."
       },
       "cast": {
         "targeting": "point",
@@ -431,7 +528,48 @@
         "endAnim": "Spell Two",
         "barLabel": "Ngũ Lôi Chính Pháp",
         "hasteScaled": true
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].WaveInterval",
+          "op": "set",
+          "caoCap": true,
+          "base": 1,
+          "scale": -0.1
+        },
+        {
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "caoCap": true,
+          "base": 14,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].Procs[0].ExtraWaves",
+          "op": "set",
+          "caoCap": true,
+          "base": 6,
+          "scale": 0
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.2
+        }
+      ]
     },
     "9": {
       "passive": true,
@@ -457,7 +595,6 @@
       ],
       "sources": {
         "passiveMods": "jass:z8W(800+400L)",
-        "unmodeled": "giảm thời gian chậm/tê liệt 20%",
         "durationReduce": "jass:z8m(Ed/Em,.18+.02L); zzy: thời gian/(1+Ed)"
       }
     },
@@ -527,7 +664,8 @@
             "damage": "jass:znr $230+$F0L",
             "waves": "jass:rj14n SBr=8 (Nộ Lôi: 12), zFH góc A5*(360/SBr)+30",
             "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang",
-            "missile": "jass:zFH/mNw8 30wc3/nhịp 0.03125s (15 m/s), pD9r 900wc3, bán kính 180wc3, mỗi đạn trúng mỗi địch 1 lần"
+            "missile": "jass:zFH/mNw8 30wc3/nhịp 0.03125s (15 m/s), pD9r 900wc3, bán kính 180wc3, mỗi đạn trúng mỗi địch 1 lần",
+            "matTich": "jass:uws6 uO ysdc+qo, không trần 80"
           },
           "delay": 0,
           "quang": true,
@@ -555,7 +693,19 @@
         "hasteScaled": true,
         "animHasteFactor": 0.5,
         "animHasteHighFactor": 0.125
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable",
+          "caoCap": true
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -625,7 +775,8 @@
             "damage": "jass:znr $15E+$96L",
             "line": "jass:ir9v bán kính 160wc3 → rộng 5",
             "waves": "jass:bUj74 → 8 znD ±10/30/50/70°",
-            "probe": "jass:bUj74 900wc3, dừng ở địch trong 100wc3"
+            "probe": "jass:bUj74 900wc3, dừng ở địch trong 100wc3",
+            "matTich": "jass:lnoq Vzw ×(1+qo%)"
           },
           "delay": 0,
           "branchAnglesDeg": [
@@ -647,7 +798,8 @@
         "vfx": "jass: lnoq gồng 2s; vanloitiaset 25wc3/nhịp, tới đích nổ effect3 rồi tách 8 nhánh ±10..70°",
         "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
         "haste": "jass:si40 = t/(1+Bu)",
-        "animHaste": "jass:SetUnitTimeScale(1.5*(1+Bu/2))"
+        "animHaste": "jass:SetUnitTimeScale(1.5*(1+Bu/2))",
+        "sectGearXF": "jass:78091 lnoq XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "cast": {
         "targeting": "facing",
@@ -658,7 +810,27 @@
         "barLabel": "Vạn Lôi Toái Tinh",
         "hasteScaled": true,
         "animHasteFactor": 0.5
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -697,7 +869,8 @@
           "sources": {
             "duration": "description 180s",
             "reduce": "jass:zdS DJu=.08+.02L → DJv",
-            "stun": "jass:br6w9 zzQ(30%,2s) khi bị công kích"
+            "stun": "jass:br6w9 zzQ(30%,2s) khi bị công kích",
+            "matTich": "jass:br6w9 z8q<=35 và qo12>0 → zdD: KP+20, z8C/z8A +30 trong qo giây, SWv khóa 60s"
           },
           "buffMods": [
             {
@@ -717,7 +890,50 @@
         "targeting": "self",
         "channelSeconds": 2,
         "anim": "Spell Five"
-      }
+      },
+      "reactiveBuff": {
+        "enabled": false,
+        "cooldownKey": "con_lon_12_tien_phong",
+        "onAttacked": true,
+        "hpPctAtMost": 35,
+        "requireBuffId": "buff_con_lon_huyen_phong",
+        "cooldownBase": 60,
+        "durationBase": 0,
+        "buff": {
+          "id": "buff_con_lon_tien_phong_luu_tan",
+          "name": "Tiên Phong Lưu Tán",
+          "duration": 10,
+          "modifiers": [
+            {
+              "source": "buff_con_lon_tien_phong_luu_tan",
+              "stat": "TiLePhatDongPhuPct",
+              "value": 0.2
+            },
+            {
+              "source": "buff_con_lon_tien_phong_luu_tan",
+              "stat": "NgoaiPhong",
+              "value": 30
+            },
+            {
+              "source": "buff_con_lon_tien_phong_luu_tan",
+              "stat": "NoiPhong",
+              "value": 30
+            }
+          ]
+        }
+      },
+      "matTich": [
+        {
+          "path": "ReactiveBuff.Enabled",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "ReactiveBuff.DurationBase",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -826,7 +1042,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Loi",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "CLTS_cuuthienphongloi.mdl"
       },
       "cast": {
         "targeting": "self"
@@ -875,7 +1092,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:F9SH/zcm + oJ0mi B2==15"
+        "handler": "jass:F9SH/zcm + oJ0mi B2==15",
+        "vfxBuffArt": "object data: F9SH→FafR→TdlO AOae TargetArt (data/raw/ability-art.json)"
       }
     }
   },

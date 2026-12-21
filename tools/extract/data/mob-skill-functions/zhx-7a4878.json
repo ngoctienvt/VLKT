@@ -1,0 +1,84 @@
+{
+  "functionName": "zHx",
+  "template": "area",
+  "jass": "zHx: hố đen tại điểm đích, 10 nhịp mỗi 0.5s r500: Làm chậm 100%/3s, FE nội, kéo về cách tâm 50wc3 trong 0.3125s; nhịp cuối thêm HP ×0.85",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "radius": 7.8125,
+      "damageKind": "Internal",
+      "delay": 0.5,
+      "waveInterval": 0.5,
+      "pullStopDistance": 0.78125,
+      "knockbackSeconds": 0.3125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zHx",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zHx",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zHx",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "waves": 9
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 7.8125,
+      "damageKind": "Internal",
+      "delay": 5.0,
+      "waveInterval": 0.5,
+      "pullStopDistance": 0.78125,
+      "knockbackSeconds": 0.3125,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zHx",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zHx",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zHx",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "waves": 1,
+      "postDamageHpLossPct": 0.15
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_hoden.mdl",
+      "anchor": "target",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHx V5a .5 → rT8u1, DDI=10",
+    "hit": "jass:rT8u1 r500 zzT 100/3, VrK WV FE, zzy(at-50,.3125, về tâm); DDI==1: LIFE×.85 (chữ -20% MP không có code)"
+  }
+}

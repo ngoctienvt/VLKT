@@ -18,7 +18,13 @@ public sealed class PendingStrike
     public double OriginX, OriginZ, DirX, DirZ, CenterX, CenterZ;
     public double DashStartX, DashStartZ;
     public CombatEntity? Target;
+    /// <summary>Đòn của thú tính cho chủ (Caster = chủ): thú để hồi máu theo đòn.</summary>
+    public CombatEntity? SourcePet;
     public bool WaveProcResolved;
+    /// <summary>Nhịp cầm khúc đã qua kiểm tra gồng / trừ nội lực (đạn bay tiếp không bị tính lại).</summary>
+    public bool PulseCharged;
+    public int ElementPick = -1;
+    public PendingStrike CopyStrike() => (PendingStrike)MemberwiseClone();
     public double DamageMult = 1.0;
     public double ExtraStun;
     public double ExtraBuffDuration;
@@ -35,6 +41,10 @@ public sealed class PendingStrike
     public bool KnockbackGuaranteed;
     public string? ZoneGroup;
     public int ZoneInstanceId;
+    /// <summary>Lần lặp tại chỗ (SkillEffectDef.RepeatTicks) và vị trí người thi triển lúc thi triển (CasterReturnAfterSeconds).</summary>
+    public int RepeatIndex;
+    public bool RepeatLocked;
+    public double ReturnX = double.NaN, ReturnZ = double.NaN;
 }
 
 public sealed class ActiveTrap
@@ -81,6 +91,8 @@ public sealed partial class CombatWorld
         Catalog = catalog;
         Rng = rng ?? new Random();
         Sink.ResolveEntity = FindEntity;
+        Sink.Roll = () => Rng.NextDouble();
+        Sink.OnBuffTick = OnWorldBuffTick;
     }
 
     public IEnumerable<CombatEntity> AllEntities() => EntitySource().Concat(Summons);
@@ -99,6 +111,9 @@ public sealed partial class CombatWorld
     public void ResetTransient()
     {
         _pending.Clear();
+        _chaseCenters.Clear();
+        _relocations.Clear();
+        _boundBuffs.Clear();
         foreach (var d in _displacements) d.Entity.IsDisplaced = false;
         _displacements.Clear();
         foreach (var c in _channels.ToArray()) InterruptChannel(c.Caster);
@@ -114,6 +129,9 @@ public sealed partial class CombatWorld
     {
         Time += dt;
         foreach (var e in EntitySource()) if (e.DamageSink == null) Register(e);
+        TickRingWalls();
+        TickBoundDetonations();
+        TickAllyAuras(dt);
 
         // Đòn trễ đến hạn (theo thứ tự thời gian)
         // Cộng dồn dt và tính delay + wave * interval có thể lệch vài ulp ở cùng nhịp.
@@ -124,13 +142,16 @@ public sealed partial class CombatWorld
             ExecuteStrike(p);
         }
 
+        TickRelocations();
+
         // Catch up projectile samples when a frame spans multiple missile ticks.
         while (true)
         {
             PendingStrike? next = null;
             foreach (var p in _pending)
                 if (p.DueAt <= Time + schedulingTolerance && (next == null || p.DueAt < next.DueAt) &&
-                    (p.Flight != null || p.TravelFrom > 0 && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).BurstOnContactOnly ||
+                    (p.Flight != null || p.RepeatLocked && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).HomingSpeed > 0 ||
+                        p.TravelFrom > 0 && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).BurstOnContactOnly ||
                         p.ScatterLocked && p.TravelFrom > 0 &&
                         ((p.Effect ?? p.Skill.Effects[p.EffectIndex]).LaunchFacingJitterDeg > 0 ||
                          (p.Effect ?? p.Skill.Effects[p.EffectIndex]).LiveFacingVolley) || p.TravelHits != null &&
@@ -140,12 +161,17 @@ public sealed partial class CombatWorld
             _pending.Remove(next);
             ExecuteStrike(next);
         }
+        // Điệu múa không còn nhịp nào chờ (đổi màn / reset xóa đòn trễ) hoặc người múa tử vong: ngưng múa.
+        foreach (var e in EntitySource())
+            if (e.IsDancing && (!e.IsAlive || !_pending.Any(p => p.CastId == e.DanceCastId))) EndDance(e);
         TickDisplacements(dt);
         TickChannels(dt);
         BossRageRules.ApplyAura(AllEntities());
+        SkillAuraRules.Apply(AllEntities().ToList());
         TickForms(dt);
         TickTraps(dt);
         TickSummons(dt);
+        TickCorpses(dt);
     }
 
     private void TickTraps(double dt)
@@ -179,8 +205,12 @@ public sealed partial class CombatWorld
         {
             var s = Summons[i];
             s.LifetimeRemaining -= dt;
+            if (s.DiesWithOwner && AllEntities().FirstOrDefault(e => e.Id == s.OwnerId) is not { IsAlive: true }) s.LifetimeRemaining = 0;
             if (s.IsAlive && s.LifetimeRemaining > 0) continue;
             Summons.RemoveAt(i);
+            // Cương Thi chết để lại xác của chủ: Ngự Thi Thuật gọi lại được, Phong Ma Tà Chú phong ấn được.
+            if (!s.IsAlive && s.PetKind != "" && CuongThiData.ByUnit(s.UnitTypeId) is { Tier: > 0 } ct)
+                Corpses.Add(new Corpse { Id = NewSpawnId("corpse"), OwnerId = s.OwnerId, UnitId = ct.UnitId, Name = ct.Name, X = s.X, Z = s.Z, Remaining = CuongThiRules.CorpseSeconds, FromPet = true });
             OnSummon?.Invoke(new SummonRecord(s.Id, s.OwnerId, "", s.UnitTypeId, s.X, s.Z, 0), "expired");
         }
     }

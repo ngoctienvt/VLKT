@@ -1,0 +1,58 @@
+{
+  "functionName": "zL1",
+  "template": "branch",
+  "jass": "zL1 → hYrlh: 15 chưởng zLo cách 0.24s từ chỗ boss hiện tại theo hướng mặt ± ngẫu nhiên 8°",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "missileStartOffset": 1.25,
+    "length": 13.75,
+    "travelSpeed": 10.0,
+    "lineWidth": 6.25,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zL1",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ],
+    "knockbackDistance": 3.125,
+    "knockbackSeconds": 0.5,
+    "knockbackDirection": "cast",
+    "waves": 15,
+    "delay": 0.24,
+    "waveInterval": 0.24,
+    "branchAnglesDeg": [
+      0
+    ],
+    "liveFacingVolley": true,
+    "launchFacingJitterDeg": 8
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_buddhahand.mdl",
+      "from": "caster",
+      "distance": 13.75,
+      "speed": 10.0,
+      "heightOffset": 1.5625,
+      "scale": 2.7
+    },
+    {
+      "kind": "hit",
+      "model": "TLTT_targeteffect1.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zL1 V5a .24 → hYrlh, DA3=15, zLo(GetUnitFacing ± 8)",
+    "missile": "jass:zLo +80 theo cS, DLE=R2I(800/20)=40, sjr6 r200 nhóm DL1",
+    "hit": "jass:sjr6 zzh 100/2, VrK fW FE, zzy(200,.5,DLl)",
+    "vfx": "jass:zLo DLO=EFF_buddhahand.mdl 2.7; DLX=TLTT_targeteffect1.mdl"
+  }
+}

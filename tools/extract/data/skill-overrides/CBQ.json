@@ -123,8 +123,50 @@
         "anim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl"
-      }
+        "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
+        "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "const",
+          "chance": true,
+          "chanceGroup": "bv",
+          "mult": 1.5
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "const",
+          "chance": true,
+          "chanceGroup": "bv",
+          "mult": 1.5
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].SecondStrikeScale",
+          "op": "add",
+          "slot": 5,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        }
+      ]
     },
     "4": {
       "tags": [
@@ -183,8 +225,9 @@
           ],
           "sources": {
             "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-            "unmodeled": "Xác suất 25% trộm 1 vật phẩm thu thập từ quái khu luyện công."
-          }
+            "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
+          },
+          "stealItemChancePct": 25
         }
       ],
       "cast": {
@@ -195,7 +238,14 @@
       },
       "sources": {
         "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StealItemChancePct",
+          "op": "add",
+          "caoCap": true
+        }
+      ]
     },
     "5": {
       "tags": [
@@ -223,11 +273,19 @@
           "buff": {
             "id": "thong_ty_quyen",
             "name": "Thông Tý Quyền",
-            "duration": 180
+            "duration": 180,
+            "modifiers": [
+              {
+                "source": "thong_ty_quyen",
+                "stat": "TangStNgoaiPct",
+                "value": 0
+              }
+            ]
           },
           "sources": {
             "buff": "jass:zMkg/zFO/hm7bt 180s",
-            "secondStrike": "Khi đánh Bá Vương Quyền tạo đòn thứ 2 bằng (50+5L)% sát thương chiêu thức (55..100%)."
+            "secondStrike": "Khi đánh Bá Vương Quyền tạo đòn thứ 2 bằng (50+5L)% sát thương chiêu thức (55..100%).",
+            "matTich": "jass:zOz W9 z8m(Bc, qd5%)"
           },
           "targetTeam": "Self",
           "radius": 0.1
@@ -240,7 +298,14 @@
       },
       "sources": {
         "vfx": "jass:zMkg"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -265,12 +330,25 @@
         }
       ],
       "sources": {
-        "passiveMods": "jass:zwS A1==6 z8m(co,.1+.02L), z8m(Xz,.1+.02L), z8W(700+300L)"
+        "passiveMods": "jass:zwS A1==6 z8m(co,.1+.02L), z8m(Xz,.1+.02L), z8W(700+300L)",
+        "reactiveBuff": "jass:lJup6 (Basa khi khảm ô 6) GetRandomReal ≤ qd6, chưa có SjJ → zBp z8d(vm,f5,WL) 3s"
+      },
+      "reactiveBuff": {
+        "onAttacked": true,
+        "yeuQuyetSlot": 6,
+        "buff": {
+          "id": "cbq_thien_can_hap_yeu_quyet",
+          "name": "Thiên Cân Hạp Yếu Quyết",
+          "duration": 3,
+          "immuneControls": "Slow, Stun, Confuse",
+          "modifiers": []
+        }
       }
     },
     "7": {
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ],
       "range": 6.5625,
       "vfx": {
@@ -311,6 +389,21 @@
                   "source": "toa_hau_cam_na_slow",
                   "stat": "TocChayPct",
                   "value": -0.5
+                }
+              ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
                 }
               ]
             }
@@ -354,8 +447,30 @@
       },
       "sources": {
         "vfx": "jass:zOo eb=CBQ_toahaucam.mdl",
-        "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s"
-      }
+        "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s",
+        "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+          "op": "set",
+          "base": 0,
+          "scale": 0.04
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -391,30 +506,54 @@
                 "stat": "ControlImmunePct",
                 "value": 100
               }
+            ],
+            "tickInterval": 1,
+            "victimStatPctMods": [
+              {
+                "stat": "NgoaiPhong",
+                "pct": 0,
+                "add": true
+              },
+              {
+                "stat": "NoiPhong",
+                "pct": 0,
+                "add": true
+              }
             ]
           },
           "sources": {
             "buff": "jass:lKcp/ukh9 180s: hồi (10+1L)% MaxHP/s + fT +100.",
-            "unmodeled": "Di chuyển sẽ ngắt trạng thái thi triển."
+            "channel": "jass:lKcp VaE 180s, giữ lệnh fanofknives; ukh9 mỗi 32 nhịp (1s) còn đúng lệnh thì hồi (.1+.01L)×MaxHP, đổi lệnh (đi/đánh/chiêu khác) thì kết thúc và gỡ fT; W9 Sag/Sal = R2I(qd%×giáp / E2)"
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "buffMods": [
-            {
-              "stat": "HpRegenPct",
-              "base": 0.1,
-              "perLevel": 0.01
-            }
-          ]
+          "buffMods": [],
+          "buffTickHealPctBase": 0.1,
+          "buffTickHealPctPerLevel": 0.01
         }
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "channelSeconds": 180,
+        "buffEndsWithChannel": true,
+        "barLabel": "Khất Thiên Thảo Địa"
       },
       "sources": {
         "vfx": "jass:lKcp Sai=Abilities/Spells/Other/Drain/DrainTarget.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "9": {
       "passive": true,
@@ -449,7 +588,8 @@
     },
     "10": {
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ],
       "range": 4.69,
       "vfx": {
@@ -500,7 +640,8 @@
               "control": "Stun",
               "controlRatePct": 30
             }
-          ]
+          ],
+          "armorCompensationFactor": 0.5
         }
       ],
       "cast": {
@@ -509,12 +650,38 @@
         "channelSeconds": 0.5
       },
       "sources": {
-        "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl"
-      }
+        "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
+        "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg)."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].LifeStealPct",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].ArmorCompensationChancePct",
+          "op": "set",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].ArmorCompensationCap",
+          "op": "const",
+          "caoCap": true,
+          "base": 3
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.3
+        }
+      ]
     },
     "11": {
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ],
       "range": 6.25,
       "vfx": {
@@ -583,7 +750,29 @@
       },
       "sources": {
         "vfx": "jass:zOT DC4=CBQ_tuyquyen2.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -611,7 +800,15 @@
           "buff": {
             "id": "tuy_diep",
             "name": "Túy Điệp",
-            "duration": 120
+            "duration": 120,
+            "tagDamageBonus": {
+              "tag": "cbq_tuy_diep",
+              "base": 0,
+              "perLevel": 0,
+              "perMissingHp": true,
+              "capBase": 0.3,
+              "capPerLevel": 0.04
+            }
           },
           "procs": [
             {
@@ -630,15 +827,34 @@
                     "value": 0.3
                   }
                 ]
+              },
+              "areaBuffRadius": 6.25,
+              "areaBuff": {
+                "id": "stun_cbq_tuy_diep_cuong_vu",
+                "name": "Choáng",
+                "isDebuff": true,
+                "duration": 3,
+                "control": "Stun",
+                "controlRatePct": 100
               }
             }
           ],
           "sources": {
             "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-            "unmodeled": "Tổn thất 1% sinh lực tăng 1% lực tấn công, tối đa (30+4L)% (34..70%, hàm zV6). Proc Túy Điệp Cuồng Vũ còn làm choáng kẻ địch r=400wc3 (6.25m) trong 3s (zOU)."
+            "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
+            "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))",
+            "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng",
+            "matTich": "jass:zV6 1-B3<=.5 and B2==10 → +qd%; zOy uO cn +qo%"
           },
           "targetTeam": "Self",
-          "radius": 0.1
+          "radius": 0.1,
+          "buffMods": [
+            {
+              "stat": "PhaDichPct",
+              "base": 0,
+              "perLevel": 0
+            }
+          ]
         }
       ],
       "cast": {
@@ -648,7 +864,20 @@
       },
       "sources": {
         "vfx": "jass:zOU DJ0=CBQ_tuydiepcv.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.TagDamageBonus.LowHpBonus",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[0].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -787,11 +1016,42 @@
       },
       "sources": {
         "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].Buff.Duration",
+          "op": "add"
+        },
+        {
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[2].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[3].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[3].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ],
       "range": 9.375,
       "manaCost": 40,

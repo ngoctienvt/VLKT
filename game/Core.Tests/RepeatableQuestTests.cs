@@ -491,7 +491,7 @@ public class RepeatableQuestTests
         env.Hero.Branch = "vu_tien";
         foreach (var npc in new[] { "n022", "n023", "n024", "n0EN", "n022", "n025", "n026" })
             Assert.True(TanThuRules.Talk(env,npc).Ok);
-        foreach (int code in new[] { 1001,1002,1003,1004,1005,1019 }) Assert.Equal(1,env.CountItem(code));
+        foreach (int code in new[] { 1001,1002,1003,1004,1005,1018 }) Assert.Equal(1,env.CountItem(code));
     }
 
     [Fact]

@@ -100,6 +100,12 @@ public static class DebugLoadout
         entity.MatTichCaoCapLevel = 10;
         progression.MatTichTier = 2;
         progression.MatTichLevel = 100;
+        // Debug: sở hữu đủ 12 yếu quyết Cao Cấp (khảm vào ô qua cửa sổ Mật Tịch).
+        for (int yq = 1; yq <= 12; yq++)
+        {
+            if (!progression.Repeatable.YeuQuyet.Contains(yq)) progression.Repeatable.YeuQuyet.Add(yq);
+            if (!progression.YeuQuyetCaoCap.Contains(yq)) progression.YeuQuyetCaoCap.Add(yq);
+        }
 
         if (branch != null && branch.SkillIds.Count > 0)
         {
@@ -165,13 +171,22 @@ public static class DebugLoadout
             ("km_dong_nhan", 10),
             ("km_ngan_nhan", 10),
             ("km_kim_nhan", 10),
-            ("km_huyen_hoang_dan", 5)
+            ("km_huyen_hoang_dan", 5),
+            // Vật phẩm chiêu tiêu hao (Bao Tên, Thiên Phật Châu, Phá Ma Chú, Cơ Quan).
+            ("orig_12_bao_ten", 99),
+            ("orig_10_thien_phat_chau", 99),
+            ("orig_11_pha_ma_chu", 99),
+            ("orig_13_co_quan", 99)
         };
         foreach (var (id, qty) in bagItems)
         {
             if (content.Items.ContainsKey(id))
                 inventory.AddItem(id, qty, stackable: true);
         }
+        // Cổ Mẫu: 99 mỗi loại Cổ để thử chiêu Cổ Sư; vài nguyên liệu cho ăn (Đuôi Thỏ, Thiên Tửu).
+        foreach (var k in CoMauRules.DisplayOrder) progression.CoMau.Add(k, Math.Max(0, 99 - progression.CoMau.Count(k)));
+        foreach (var feed in new[] { "map_item_12", "map_item_13" })
+            if (content.Items.ContainsKey(feed)) inventory.AddItem(feed, 20, stackable: true);
         // Thú cưỡi để trong túi, không trang bị sẵn: cưỡi sẵn (+320) đẩy tốc chạy lên trần 840, gấp 3 tốc đi bộ gốc 280.
         if (content.Items.ContainsKey("mount_tuyet_anh"))
             inventory.AddItem("mount_tuyet_anh", 1, stackable: false);

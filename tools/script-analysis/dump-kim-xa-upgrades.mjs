@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve('E:/VoLamKyTruyen');
+const ROOT = path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '');
 const DIR = path.join(ROOT, 'data/raw/sandbox-dump');
 const npc = JSON.parse(fs.readFileSync(path.join(DIR, 'npc-catalog-decoded.json'), 'utf8'));
 const slotIds = [741, 742, 743];

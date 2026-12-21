@@ -9,15 +9,15 @@
 import fs from 'fs';
 import path from 'path';
 
-const DUMP_DIR = 'E:/VoLamKyTruyen/data/raw/sandbox-dump';
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
+const DUMP_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/sandbox-dump';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 
 const ht = JSON.parse(fs.readFileSync(path.join(DUMP_DIR, 'hashtables.json'), 'utf8'));
 const unitTypes = JSON.parse(fs.readFileSync(path.join(RAW_DIR, 'unit-types.json'), 'utf8'));
 
 // The map creates custom items from two ability string tables. `dn` is the
 // one-based level index into XVAW (1..400) or JSrA (401..501).
-const abilityStringsPath = 'E:/VoLamKyTruyen/data/_spike/map/Units/CampaignAbilityStrings.txt';
+const abilityStringsPath = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/map/Units/CampaignAbilityStrings.txt';
 const abilityStrings = fs.readFileSync(abilityStringsPath, 'utf8');
 function splitCsv(value) {
   const result = []; let current = ''; let quoted = false;

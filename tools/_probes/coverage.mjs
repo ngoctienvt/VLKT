@@ -1,6 +1,6 @@
 import { FS, MPQ } from '@wowserhq/stormjs';
 import fs from 'fs';
-FS.mkdir('/m'); FS.mount(FS.filesystems.NODEFS,{root:'E:/VoLamKyTruyen'},'/m');
+FS.mkdir('/m'); FS.mount(FS.filesystems.NODEFS,{root:(process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''},'/m');
 const mpq = await MPQ.open('/m/VLKT v2.396.w3x','r');
 const rd=n=>{try{const f=mpq.openFile(n);const d=f.read();f.close();return Buffer.from(d)}catch{return null}};
 const casc=new Set(fs.readFileSync('w3-list.txt','latin1').split(/\r?\n/).map(s=>s.toLowerCase()));
@@ -25,5 +25,5 @@ const tiles=['Ldrt','Ldro','Ldrg','Lrok','Lgrs','Lgrd','Wsng','Wrok','Lrok','cBc
 console.log('tile check: TerrainArt dirs in CASC', [...casc].filter(s=>s.includes('terrainart\\')&&s.endsWith('.blp')).length);
 console.log('cliff models', [...casc].filter(s=>/doodads\\terrain\\cliffs\\/.test(s)).length, 'cliff textures',[...casc].filter(s=>/replaceabletextures\\cliff\\cliff[01]\.blp/.test(s)).length);
 mpq.close();
-const dp=new Set(fs.readdirSync('E:/VoLamKyTruyen/VLKT23_Data_Pack/VLKT_Data').map(s=>'vlkt_data\\'+s.toLowerCase()));
+const dp=new Set(fs.readdirSync((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/VLKT23_Data_Pack/VLKT_Data').map(s=>'vlkt_data\\'+s.toLowerCase()));
 for(const [k,v] of Object.entries(M)){const inPack=v.filter(p=>dp.has(p.toLowerCase().split('|')[0]));console.log(k,'missing',v.length,'of which in data pack',inPack.length,'rest sample',v.filter(p=>!dp.has(p.toLowerCase().split('|')[0])).slice(0,8))}

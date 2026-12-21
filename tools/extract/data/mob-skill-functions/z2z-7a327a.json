@@ -1,0 +1,49 @@
+{
+  "functionName": "z2z",
+  "template": "area",
+  "jass": "z2z → et8h: 15 lần cách 0.2s, điểm ngẫu nhiên ±250wc3 quanh điểm đích, nổ ngay r150: FE nội, Phong bế 100%/2s, z2V 3 nhịp FE nội mỗi 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.34375,
+    "damageKind": "Internal",
+    "waves": 15,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "scatterSquareHalf": 3.90625,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_z2z",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1.0,
+        "waves": 3,
+        "waveInterval": 1.0,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_darklightning.mdl",
+      "effectIndex": 0
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2z V5a .2 → et8h, hn=15",
+    "geometry": "jass:et8h GetRandomReal(hm±250, hB±250)",
+    "damage": "jass:et8h r150 VrK WV FE; z2V → zVslh 3× VrK WV FE mỗi 1s",
+    "control": "jass:et8h zzj 100/2"
+  }
+}

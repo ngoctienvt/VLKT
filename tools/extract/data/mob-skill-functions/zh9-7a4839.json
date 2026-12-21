@@ -1,0 +1,85 @@
+{
+  "functionName": "zH9",
+  "template": "area",
+  "jass": "zH9: hố đen tại điểm đích, 5 nhịp mỗi 1s r400: Làm chậm 100%/3s, FE nội, kéo về cách tâm 50wc3 trong 0.5s; nhịp cuối thêm HP ×0.8",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "radius": 6.25,
+      "damageKind": "Internal",
+      "delay": 1,
+      "waveInterval": 1,
+      "pullStopDistance": 0.78125,
+      "knockbackSeconds": 0.5,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zH9",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zH9",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zH9",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "waves": 4
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 6.25,
+      "damageKind": "Internal",
+      "delay": 5,
+      "waveInterval": 1,
+      "pullStopDistance": 0.78125,
+      "knockbackSeconds": 0.5,
+      "hitBuffs": [
+        {
+          "id": "slow_boss_zH9",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zH9",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zH9",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "waves": 1,
+      "postDamageHpLossPct": 0.2
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_blackhole2.mdl",
+      "anchor": "target",
+      "at": 0,
+      "heightOffset": 1.5625
+    }
+  ],
+  "sources": {
+    "timer": "jass:zH9 V5a 1 → alqm, k2=5",
+    "hit": "jass:alqm r400 zzT 100/3, VrK WV FE, zzy(at-50,.5, về tâm); k2==1: LIFE×.8"
+  }
+}

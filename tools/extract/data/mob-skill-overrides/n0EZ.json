@@ -16,6 +16,11 @@
       "fn": "zd8",
       "feCoef": 30,
       "feSource": "jass:z0X n0EZ: FE = BaseDamage*OV*nI0o8*30 → zd8(lA,FE,f9,fx)"
+    },
+    "point": {
+      "fn": "zoo",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0EZ: FE = BaseDamage*OV*nI0o8*20 → zoo(lA,FE,FE,GetUnitFacing(lA),c7,cZ)"
     }
   }
 }

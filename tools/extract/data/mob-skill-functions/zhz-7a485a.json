@@ -1,0 +1,44 @@
+{
+  "functionName": "zHZ",
+  "template": "area",
+  "jass": "zHZ → iH1cs: rồng lửa từ chỗ boss lúc thi triển, mỗi 0.3s tiến 150wc3 theo cS, 10 bước (1500/150), r200 mỗi bước (trúng lại được): FE nội, Thọ thương 100%/4s, zHY 4 nhịp FE nội mỗi 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Internal",
+    "waves": 10,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "waveAngleDeg": 0,
+    "waveAdvance": 2.34375,
+    "missileStartOffset": 0,
+    "radius": 3.125,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zHZ",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 4
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1.0,
+        "waves": 4,
+        "waveInterval": 1.0,
+        "feMult": 1
+      }
+    ]
+  },
+  "advanceModel": "EFF_hoalong2.mdl",
+  "sources": {
+    "timer": "jass:zHZ V5a .3 → iH1cs, Dd3=R2I(1500/150)=10",
+    "hit": "jass:iH1cs r200 không nhóm, VrK WV FE, zzh 100/4, zHY/vsqp 4× VrK WV FE mỗi 1s",
+    "vfx": "jass:zHZ DdT=EFF_hoalong2.mdl .5"
+  }
+}

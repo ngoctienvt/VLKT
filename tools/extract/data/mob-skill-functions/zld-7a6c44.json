@@ -1,0 +1,55 @@
+{
+  "functionName": "zlD",
+  "template": "branch",
+  "jass": "zlD → gRj4k: 3 đợt cách 1s, mỗi đợt 7 đạn từ boss theo hướng mặt 0/±15/±30/±45; zl6 +100wc3, 15wc3/flaj, 53 nhịp, mỗi nhịp lệch ngẫu nhiên ±45°, r100 mỗi mục tiêu một lần: FE nội, Thọ thương 100%/2.5s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 3,
+    "delay": 1,
+    "waveInterval": 1,
+    "branchAnglesDeg": [
+      0,
+      15,
+      30,
+      45,
+      -15,
+      -30,
+      -45
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 1.5625,
+    "length": 13.984375,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "turnPerStepDeg": 45,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zlD",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 2.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "DemolisherMissile.mdl",
+      "from": "caster",
+      "distance": 13.984375,
+      "speed": 7.5,
+      "heightOffset": 0.78125,
+      "scale": 1.5
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlD V5a 1 → gRj4k, D2D=3",
+    "missile": "jass:zl6 +100, D22=R2I(800/15)=53, mi4b ±45°/nhịp r100 nhóm D2d",
+    "hit": "jass:mi4b VrK WV FE, zzh 100/2.5"
+  }
+}

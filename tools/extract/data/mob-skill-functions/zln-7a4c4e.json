@@ -1,0 +1,43 @@
+{
+  "functionName": "zLN",
+  "template": "area",
+  "jass": "zLN: 30 đạn cùng lúc, mỗi đạn xuất phát ở điểm ngẫu nhiên trong ±800wc3 quanh boss, hướng ngẫu nhiên 0..360°; zLb 12wc3/flaj, 166 nhịp (2000/12), chạm r90 thì dừng → zL0 nổ r250: FE ngoại, Choáng 100%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "waves": 30,
+    "waveInterval": 0,
+    "delay": 0.03125,
+    "branchAnglesDeg": [
+      0
+    ],
+    "randomOriginSquareHalf": 12.5,
+    "length": 31.125,
+    "travelSpeed": 6.0,
+    "lineWidth": 2.8125,
+    "burstRadius": 3.90625,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zLN",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "AncientProtectorMissile.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zLN c8=1..30, GetRandomReal(f9±800, fx±800), GetRandomReal(0,360)",
+    "missile": "jass:zLb DxZ=R2I(2000/12)=166, iOo6 r90 chạm thì dừng",
+    "impact": "jass:zL0 r250 VrK fW FE, zzQ 100/1"
+  }
+}

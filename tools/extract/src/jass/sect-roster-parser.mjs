@@ -92,8 +92,9 @@ export function parseSects(jass) {
     sect.displayName = f.body.match(/call Vfl\(lk-1,pk,"([^"]+)"\)/)?.[1] || '';
     sect.heroModel = f.body.match(/set DMV\[lk\]="([^"]+)"/)?.[1] || '';
     sect.bonusNotes = [...f.body.matchAll(/set (?:Ca|Cr)\[B2\[lk\]\]="([^"]+)"/g)].map(x => x[1]);
-    for (const x of f.body.matchAll(/SaveInteger\(la,z7w\(DMd,lk\),(\d+),'(\w{4})'\/\*([^*]*)\*\/\)/g)) {
-      sect.slots[+x[1]] = { slot: +x[1], abilityId: x[2], abilityName: x[3] };
+    // Ability chỉ có trong war3map.w3a (vd. C4B3, AisA) không có chú thích /*tên*/ trong readable.j.
+    for (const x of f.body.matchAll(/SaveInteger\(la,z7w\(DMd,lk\),(\d+),'(\w{4})'(?:\/\*([^*]*)\*\/)?\)/g)) {
+      sect.slots[+x[1]] = { slot: +x[1], abilityId: x[2], abilityName: x[3] ?? '' };
     }
     for (const x of f.body.matchAll(/SaveReal\(la,z7w\(DMm,lk\),(\d+),([\d.]+)\*1\.\)/g)) {
       if (sect.slots[+x[1]]) sect.slots[+x[1]].coef = parseFloat(x[2]);

@@ -1,0 +1,196 @@
+{
+  "functionName": "zHX",
+  "template": "area",
+  "jass": "zHX → mTthk: 4 đạn cách 0.05s (chỉ khi mục tiêu còn sống), xuất phát 150wc3 quanh boss ở facing −90+30×n (n=4..1); zH1 → qa2n: 12wc3/flaj đuổi mục tiêu, tối đa 193 nhịp, chạm r50 → zHo nổ r200: FE nội hệ Hỏa, Làm chậm 100%/2s",
+  "effects": [
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 0.08125,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 0.78125,
+      "homingStartAngleDeg": 30,
+      "missileStartOffset": 2.34375,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "damageKind": "Internal",
+          "element": "Hoa",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zHX",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 2,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 0.13125,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 0.78125,
+      "homingStartAngleDeg": 0,
+      "missileStartOffset": 2.34375,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "damageKind": "Internal",
+          "element": "Hoa",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zHX",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 2,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 0.18125000000000002,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 0.78125,
+      "homingStartAngleDeg": -30,
+      "missileStartOffset": 2.34375,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "damageKind": "Internal",
+          "element": "Hoa",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zHX",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 2,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 0.23125,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 0.78125,
+      "homingStartAngleDeg": -60,
+      "missileStartOffset": 2.34375,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 3.125,
+          "damageKind": "Internal",
+          "element": "Hoa",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "slow_boss_zHX",
+              "name": "Làm chậm",
+              "isDebuff": true,
+              "control": "Slow",
+              "controlRatePct": 100,
+              "duration": 2,
+              "modifiers": [
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocChayPct",
+                  "value": -0.9
+                },
+                {
+                  "source": "slow_boss_zHX",
+                  "stat": "TocDanhPct",
+                  "value": -0.75
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "Phoenix_Missile_mini.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHX V5a .05 → mTthk, Uo=4",
+    "geometry": "jass:mTthk +150wc3 góc facing-90+30Uo; zH1 Up=193; qa2n tK sHy6=12/flaj về BL",
+    "contact": "jass:qa2n r50 → zHo, Up=0",
+    "impact": "jass:zHo r200 VrK WV FE f4 (Hỏa), zzT 100/2"
+  }
+}

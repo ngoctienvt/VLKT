@@ -344,6 +344,58 @@ export function extractObjects(resolver) {
     }
   }
 
+  // Custom abilities that exist only in war3map.w3a (not in the map's AbilityData.slk),
+  // e.g. C4B3 TLVT03 La Hán Quyền, AisA NMD01 Vọng Nguyệt Tâm Pháp: build them from the base
+  // ability (origId) plus the w3a field overrides.
+  for (const [id, o] of Object.entries(w3a)) {
+    if (abilities[id] || !o.customId) continue;
+    const m = o.mods;
+    const base = abilities[o.origId] || null;
+    const at = (f, lv) => (m[f] && typeof m[f] === 'object' ? (m[f][lv] ?? m[f][1]) : m[f]);
+    const str = f => String(at(f, 1) ?? '').replace(/\r\n/g, '\n');
+    const levels = num(at('alev', 1) ?? base?.levels, 1);
+    const prefix = o.origId.slice(1);
+    const dataField = (letter, lv) => {
+      const idx = 'ABCDEFGHI'.indexOf(letter) + 1;
+      const v = at(prefix + idx, lv);
+      return v ?? base?.levelData?.[lv - 1]?.[`data${letter}`] ?? null;
+    };
+    const levelData = [];
+    for (let lv = 1; lv <= Math.max(1, levels); lv++) {
+      const b = base?.levelData?.[lv - 1] || {};
+      levelData.push({
+        level: lv,
+        cooldown: num(at('acdn', lv) ?? b.cooldown, 0),
+        manaCost: num(at('amcs', lv) ?? b.manaCost, 0),
+        range: num(at('aran', lv) ?? b.range, 0),
+        area: num(at('aare', lv) ?? b.area, 0),
+        duration: num(at('adur', lv) ?? b.duration, 0),
+        heroDuration: num(at('ahdu', lv) ?? b.heroDuration, 0),
+        dataA: dataField('A', lv), dataB: dataField('B', lv), dataC: dataField('C', lv), dataD: dataField('D', lv),
+        buffId: at('abuf', lv) || b.buffId || null
+      });
+    }
+    abilities[id] = {
+      id,
+      code: base?.code || o.origId,
+      name: stripWc3Colors(str('anam') || base?.name || id),
+      rawName: str('anam') || id,
+      tip: stripWc3Colors(str('atp1') || base?.tip || ''),
+      ubertip: stripWc3Colors(str('aub1') || base?.ubertip || ''),
+      rawUbertip: str('aub1') || base?.rawUbertip || '',
+      researchTip: stripWc3Colors(str('aret')),
+      researchUbertip: stripWc3Colors(str('arut')),
+      hotkey: str('ahky') || base?.hotkey || null,
+      art: str('aart') || base?.art || null,
+      levels,
+      hero: num(at('aher', 1) ?? (base?.hero ? 1 : 0), 0) === 1,
+      item: num(at('aite', 1) ?? (base?.item ? 1 : 0), 0) === 1,
+      reqLevel: num(at('arlv', 1) ?? base?.reqLevel, 1),
+      levelData,
+      overrides: m
+    };
+  }
+
   // Items
   const items = {};
   for (const r of itemData) {

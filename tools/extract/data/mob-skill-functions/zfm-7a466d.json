@@ -1,0 +1,17 @@
+{
+  "functionName": "zFm",
+  "template": "sect",
+  "sectSkill": "thieu_lam_tt_11",
+  "skipChannel": true,
+  "jass": "zFm = Bất Động Minh Vương Chú (TLTT ô 11) tại chỗ boss: 3 nhịp ở flaj, +2s, +4s, r300, Tê liệt 100%/1s, FE nội Quang ×1.5 với địch hệ Âm; phụ hiệu Lục Tự Chân Ngôn 7% ×2",
+  "effect": {
+    "delay": 0.03125,
+    "bonusVsElement": "AmHe",
+    "bonusVsElementMult": 1.5
+  },
+  "sources": {
+    "reuse": "jass:zFm là handler Bất Động Minh Vương Chú; dùng lại thieu_lam_tt_11 (chỉ hiệu ứng 0)",
+    "timing": "jass:shtdj quét khi Da0 = 192/128/64 (đếm ngược từ 192 mỗi flaj)",
+    "damage": "jass:shtdj Daf=true → ×1.5 nếu địch có fk (hệ Âm); boss không có W9/uO nên không cộng bán kính / sát thương"
+  }
+}

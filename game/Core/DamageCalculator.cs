@@ -6,7 +6,8 @@ public sealed record DamageResult(double FinalDamage, bool IsCrit, bool IsDodged
 
 public static class DamageCalculator
 {
-    public static double GetElementMultiplier(ElementType atk, ElementType def)
+    /// <param name="amDamage">GN của bên đánh (zqi L105652…): đánh Âm hệ lấy max(GN, sàn).</param>
+    public static double GetElementMultiplier(ElementType atk, ElementType def, double amDamage = 0)
     {
         if (atk == ElementType.QuangHe) return 1.0;
 
@@ -15,8 +16,8 @@ public static class DamageCalculator
 
         if (def == ElementType.AmHe)
         {
-            if (atk == ElementType.VoHe) return 0.10; // -90%
-            if (atkIsFive) return 0.50;               // -50%
+            if (atk == ElementType.VoHe) return Math.Max(amDamage, 0.10); // -90%
+            if (atkIsFive) return Math.Max(amDamage, 0.50);               // -50%
             return 1.0;
         }
         if (def == ElementType.VoHe && atkIsFive) return 1.15; // +15%
@@ -58,10 +59,12 @@ public static class DamageCalculator
         double critRoll,
         bool quang = false,
         double critBonusPct = 0,
-        double ignoreDodgeRoll = 1.0)
+        double ignoreDodgeRoll = 1.0,
+        double blockRoll = 1.0,
+        double procDamageRoll = 1.0)
     {
         // zqi L105733: Độc sát (ur) đi nhánh riêng, không nhân hệ số tương khắc ngũ hành.
-        double elemMul = (quang || kind == DamageKind.Poison) ? 1.0 : GetElementMultiplier(attacker.Element, defender.Element);
+        double elemMul = (quang || kind == DamageKind.Poison) ? 1.0 : GetElementMultiplier(attacker.Element, defender.Element, attacker.AmDamagePct);
         double dmg = kind == DamageKind.Poison
             ? PoisonDamage(attacker, defender, skillFlatDamage)
             : DirectDamage(attacker, defender, kind, skillFlatDamage, skillMultiplier);
@@ -72,6 +75,12 @@ public static class DamageCalculator
         dmg *= elemMul;
         dmg *= 1 + attacker.DamageAmplificationPct;
         dmg *= 1.0 - Math.Clamp(defender.MienDichPct, 0.0, 0.999);
+        // zqd L105876: random(0,100) < DIB thì nhân (1 − DIO).
+        if (blockRoll * 100 < defender.BlockChancePct) dmg *= 1.0 - Math.Clamp(defender.BlockPct, 0.0, 1.0);
+        // zqd L105879 (Xl, trang bị "Tỉ lệ 15% tăng sát thương gây ra"): random(0,100) ≤ 15 thì ×(1 + Xl).
+        if (procDamageRoll * 100 <= 15 && attacker.ProcDamageBonusPct > 0) dmg *= 1.0 + attacker.ProcDamageBonusPct;
+        // zqd L105919 (B00J Kim Cang Bất Hoại): chia (1 + %), áp cho anh hùng bị đánh.
+        dmg /= 1.0 + Math.Max(0.0, defender.DamageTakenDivPct);
         // Hóa giải ngũ hành chỉ áp lên sát thương mang hệ (không phải Quang, không phải độc).
         if (!quang && kind != DamageKind.Poison && attacker.Element != ElementType.VoHe)
             dmg *= 1.0 - Math.Clamp(defender.HoaGiaiNguHanhPct, 0.0, 1.0);
@@ -105,7 +114,11 @@ public static class DamageCalculator
     {
         // zqi L105734-105735: Độc sát bỏ qua Ngoại/Nội phòng, chia theo (1 + oQ) kháng độc.
         double dmg = (skillFlatDamage + attacker.DocSat) * (1.0 + attacker.TiLeDocSatPct);
-        return dmg / (1.0 + Math.Max(0.0, defender.KhangDocPct));
+        dmg /= 1.0 + Math.Max(0.0, defender.KhangDocPct);
+        // zqi L105739: ×(1 + Dsf) chịu thêm độc sát.
+        dmg *= 1.0 + defender.TakeExtraPoisonPct;
+        // zqi L105740: ×(1 − DsW), trần 0,99.
+        return dmg * (1.0 - Math.Clamp(defender.PoisonTakenReducePct, 0.0, 0.99));
     }
 
     private static double DirectDamage(CombatStats attacker, CombatStats defender, DamageKind kind, double flat, double mult)

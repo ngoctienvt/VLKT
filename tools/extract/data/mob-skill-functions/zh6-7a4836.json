@@ -1,0 +1,70 @@
+{
+  "functionName": "zH6",
+  "template": "branch",
+  "jass": "zH6 → pDf6: 12 đợt cách 0.2s, mỗi đợt 2 đạn từ boss theo hướng mặt hiện tại + ngẫu nhiên [-45,0] và [0,45]; zLj +100wc3, 50wc3/flaj, 18 nhịp (900/50), r150 mỗi mục tiêu một lần: FE nội, MP ×0.65, Phong bế 100%/2s, Làm chậm 100%/3s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 12,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "branchAnglesDeg": [
+      -22.5,
+      22.5
+    ],
+    "liveFacingVolley": true,
+    "launchFacingJitterDeg": 22.5,
+    "missileStartOffset": 1.5625,
+    "length": 15.625,
+    "travelSpeed": 25.0,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "targetManaLossPct": 0.35,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zH6",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 2
+      },
+      {
+        "id": "slow_boss_zH6",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zH6",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zH6",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_tuhacong.mdl",
+      "from": "caster",
+      "distance": 15.625,
+      "speed": 25.0,
+      "scale": 0.7
+    }
+  ],
+  "sources": {
+    "timer": "jass:zH6 V5a .2 → pDf6, DPn=12, GetUnitFacing/X/Y mỗi đợt",
+    "missile": "jass:zLj +100, j4=R2I(900/50)=18, zHgl r150 nhóm j3",
+    "hit": "jass:zHgl VrK WV FE, MANA×.65, zzj 100/2, zzT 100/3"
+  }
+}

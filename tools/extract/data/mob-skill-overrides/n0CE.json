@@ -6,6 +6,11 @@
       "fn": "zBU",
       "feCoef": 5,
       "feSource": "jass:tUknf n0CE: FE = BaseDamage*OV(=1)*nI0o8*5 → zBU(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "zmF",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0CE: FE = BaseDamage*OV*nI0o8*16 → zmF(lA,FE,c7,cZ)"
     }
   }
 }

@@ -503,8 +503,8 @@ export function transpileJass(jassSource) {
 
 // CLI mode
 if (process.argv[1] && process.argv[1].endsWith('jass-transpile.mjs')) {
-  const srcPath = process.argv[2] || 'E:/VoLamKyTruyen/data/_spike/map/war3map.j';
-  const outPath = process.argv[3] || 'E:/VoLamKyTruyen/data/_spike/war3map.transpiled.mjs';
+  const srcPath = process.argv[2] || (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/map/war3map.j';
+  const outPath = process.argv[3] || (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/war3map.transpiled.mjs';
   const t0 = Date.now();
   const src = fs.readFileSync(srcPath, 'utf8');
   const res = transpileJass(src);

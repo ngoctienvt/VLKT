@@ -1,0 +1,88 @@
+{
+  "functionName": "znM",
+  "template": "area",
+  "jass": "znM → rH0kc: ảo ảnh e00J 1.6s, nhịp đầu (0.4s) gọi zlm; zlm → gvlo5: 33 nhịp cách 0.15s, mỗi nhịp 2 kiếm facing ±8° ngẫu nhiên từ boss; zld → vZr1e: 20wc3/flaj, 75 nhịp (1500wc3), r150, mỗi mục tiêu một lần: Thọ thương 100%/2s, FE ngoại, đẩy 150wc3/0.5s theo hướng bay",
+  "effects": [
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 33,
+      "delay": 0.55,
+      "waveInterval": 0.15,
+      "branchAnglesDeg": [
+        0
+      ],
+      "launchFacingJitterDeg": 8,
+      "length": 23.4375,
+      "lineWidth": 4.6875,
+      "travelSpeed": 10.0,
+      "sampleMissileDisc": true,
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.5,
+      "knockbackDirection": "cast",
+      "hitBuffs": [
+        {
+          "id": "wounded_boss_znM",
+          "name": "Thọ thương",
+          "isDebuff": true,
+          "control": "Wounded",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "kind": "Projectile",
+      "shape": "Line",
+      "damageKind": "Physical",
+      "waves": 33,
+      "delay": 0.55,
+      "waveInterval": 0.15,
+      "branchAnglesDeg": [
+        0
+      ],
+      "launchFacingJitterDeg": 8,
+      "length": 23.4375,
+      "lineWidth": 4.6875,
+      "travelSpeed": 10.0,
+      "sampleMissileDisc": true,
+      "knockbackDistance": 2.34375,
+      "knockbackSeconds": 0.5,
+      "knockbackDirection": "cast",
+      "hitBuffs": [
+        {
+          "id": "wounded_boss_znM",
+          "name": "Thọ thương",
+          "isDebuff": true,
+          "control": "Wounded",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "NMK_ngocnukiem.mdl",
+      "from": "caster",
+      "distance": 23.4375,
+      "speed": 10.0,
+      "heightOffset": 1.5625,
+      "scale": 1.5,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.55
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlm V5a .15 → gvlo5, DWs=33, dừng nếu boss chết",
+    "geometry": "jass:gvlo5 2× zld(facing+GetRandomReal(-8,8)); zld R2I(bG85g 1500/nkvue 20)=75, vZr1e r150 Duc",
+    "damage": "jass:vZr1e VrK fW FE",
+    "control": "jass:vZr1e zzh 100/2, zzy 150/.5 theo Du8",
+    "vfx": "jass:zld Dug=NMK_ngocnukiem.mdl scale 1.5 Z+100"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "functionName": "z2v",
+  "template": "branch",
+  "jass": "z2v → ld3br: 5 đợt cách 1s, mỗi đợt 9 đạn từ boss theo hướng mặt hiện tại 0/±15/±30/±45/±60; z2r +100wc3, 15wc3/flaj, 200 nhịp, mỗi nhịp lệch ngẫu nhiên ±45°, r100 mỗi mục tiêu một lần: FE nội, HP ×0.97, Làm chậm 3s, Choáng 1s, z2a 3 nhịp FE nội mỗi 1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 5,
+    "delay": 1,
+    "waveInterval": 1,
+    "branchAnglesDeg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      -15,
+      -30,
+      -45,
+      -60
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 1.5625,
+    "length": 48.4375,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "turnPerStepDeg": 45,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_z2v",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_z2v",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_z2v",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "stun_boss_z2v",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1.0,
+        "waves": 3,
+        "waveInterval": 1.0,
+        "feMult": 1
+      }
+    ],
+    "postDamageHpLossPct": 0.03
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "NMK_ngocnukiem.mdl",
+      "from": "caster",
+      "distance": 48.4375,
+      "speed": 7.5,
+      "heightOffset": 1.5625,
+      "scale": 1
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2v V5a 1 → ld3br, DrG=5, GetUnitFacing/X/Y mỗi đợt",
+    "missile": "jass:z2r +100, Drf=R2I(3000/15)=200, omek Drb+=GetRandomReal(-45,45)",
+    "hit": "jass:omek VrK WV FE, LIFE×.97, zzT 100/3, zzQ 100/1, z2a/dDm8 3× VrK WV FE mỗi 1s"
+  }
+}

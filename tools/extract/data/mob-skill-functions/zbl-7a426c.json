@@ -1,0 +1,94 @@
+{
+  "functionName": "zBl",
+  "template": "branch",
+  "jass": "zBl → gxdxu: 5 đợt cách 1s, mỗi đợt 9 đạn từ boss theo hướng mặt hiện tại 0/±15/±30/±45/±60; zBg +100wc3, 15wc3/flaj, 120 nhịp, mỗi nhịp lệch ngẫu nhiên ±45°, r100 mỗi mục tiêu một lần: FE nội, Làm chậm 3s, Choáng 1s, zBi 3 nhịp FE nội mỗi 1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 5,
+    "delay": 1,
+    "waveInterval": 1,
+    "branchAnglesDeg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      -15,
+      -30,
+      -45,
+      -60
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 1.5625,
+    "length": 29.6875,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "turnPerStepDeg": 45,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zBl",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zBl",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zBl",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "stun_boss_zBl",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 1
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1.0,
+        "waves": 3,
+        "waveInterval": 1.0,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "AvengerMissile.mdl",
+      "from": "caster",
+      "distance": 29.6875,
+      "speed": 7.5,
+      "heightOffset": 1.5625,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "EFF_darklightning.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zBl V5a 1 → gxdxu, Dun=5",
+    "missile": "jass:zBg +100, DuG=R2I(1800/15)=120, qgwn ±45°/nhịp",
+    "hit": "jass:qgwn VrK WV FE, zzT 100/3, zzQ 100/1, zBi/io01 3× VrK WV FE mỗi 1s"
+  }
+}

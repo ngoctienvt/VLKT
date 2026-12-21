@@ -6,7 +6,7 @@ namespace VLKT.Presentation;
 /// <summary>
 /// Hiển thị trạng thái biến thân của nhân vật (Vô Cực Phong Lôi): nâng model lên độ cao bay và thay clip đứng/chạy
 /// bằng clip "Alternate" cho tới khi hết thời gian hoặc host báo kết thúc.
-/// Cũng dựng dáng bay Khinh Công: cung nhảy, ngả người, nhún lúc bật, khuỵu lúc tiếp đất và vệt gió.
+/// Cũng dựng dáng bay Khinh Công theo map gốc: cung nhảy đối xứng, clip walk tốc độ thường, và vệt gió.
 /// </summary>
 public sealed class ActorFormPresenter
 {
@@ -28,8 +28,6 @@ public sealed class ActorFormPresenter
 
     /// <summary>Độ cao tâm xoay khi ngả người (ngực), để thân xoay quanh trọng tâm chứ không đổ từ bàn chân.</summary>
     private const float LeanPivotHeight = 0.9f;
-    private const double LandRecoverSeconds = 0.2;
-    private const float TakeoffPortion = 0.12f;
 
     private readonly Dictionary<Node3D, Form> _forms = new();
     private readonly Dictionary<Node3D, Jump> _jumps = new();
@@ -104,23 +102,15 @@ public sealed class ActorFormPresenter
             {
                 float u = (float)(j.Elapsed / j.Duration);
                 legSpeed = KhinhCongJumpArc.LegSpeed(u);
-                // Bật lên: người duỗi dài một chút rồi trở lại.
-                float stretch = u < TakeoffPortion ? 1f + 0.08f * Mathf.Sin(Mathf.Pi * u / TakeoffPortion) : 1f;
-                return new Pose(j.PeakHeight * KhinhCongJumpArc.HeightFactor(u), KhinhCongJumpArc.LeanRadians(u), stretch);
+                // Map gốc: chỉ đổi độ cao bay, người giữ thẳng (không duỗi / ngả).
+                return new Pose(j.PeakHeight * KhinhCongJumpArc.HeightFactor(u), KhinhCongJumpArc.LeanRadians(u), 1f);
             }
             j.LandElapsed = 0;
             if (j.Trail != null) { KhinhCongAirTrail.Stop(j.Trail); j.Trail = null; }
         }
-        j.LandElapsed += dt;
-        if (j.LandElapsed >= LandRecoverSeconds)
-        {
-            _jumps.Remove(actor);
-            return Pose.Rest;
-        }
-        // Tiếp đất: khuỵu xuống rồi đứng lên lại, thân trở về thẳng.
-        float k = (float)(j.LandElapsed / LandRecoverSeconds);
-        float squash = Mathf.Sin(Mathf.Pi * k);
-        return new Pose(0, Mathf.Lerp(KhinhCongJumpArc.LeanRadians(1f), 0f, k), 1f - 0.12f * squash);
+        // Map gốc: chạm đất là đứng ngay (không khuỵu gối).
+        _jumps.Remove(actor);
+        return Pose.Rest;
     }
 
     private static void ApplyPose(Node3D visual, float height, Pose pose)

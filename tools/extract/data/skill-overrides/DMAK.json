@@ -87,19 +87,30 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_docthichcot.mdl"
       },
       "effects": [
         {
           "kind": "Trap",
           "damageKind": "Poison",
           "shape": "TargetCircle",
-          "statScale": 4,
-          "statScalePerLevel": 2,
-          "radius": 3.5,
+          "statScale": 0,
+          "radius": 3.125,
           "trap": {
             "lifetime": 120,
-            "triggerRadius": 2.5
+            "triggerRadius": 1.40625,
+            "maxActive": 5,
+            "forwardOffset": 0.78125
           },
           "buff": {
             "id": "dot_dmak_doc_thich_cot",
@@ -113,7 +124,8 @@
           "dotScalePerLevel": 2,
           "sources": {
             "trap": "jass:zcy bẫy 120s, tối đa 5 bẫy, độc 4+2L × Nội công trong 6s"
-          }
+          },
+          "dotPlusDocSat": true
         }
       ],
       "cast": {
@@ -127,8 +139,42 @@
         "barLabel": "Độc Thích Cốt"
       },
       "sources": {
-        "vfx": "jass:zcy bẫy Đường Môn"
-      }
+        "vfx": "jass:zcy bẫy Đường Môn",
+        "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5",
+        "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg).",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zcU AddSpecialEffect DMB_docthichcot.mdl tại vị trí bẫy"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 1,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 1 Cơ Quan để đặt cạm bẫy!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Duration",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].DotScaleBase",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].DotScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.25
+        }
+      ]
     },
     "4": {
       "tags": [
@@ -221,7 +267,37 @@
       },
       "sources": {
         "vfx": "zo9 DQp both hands; zoG DQZ height 100; zoq chest"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "slot": 10
+        },
+        {
+          "path": "Effects[0].CoatingChancePct",
+          "op": "const",
+          "slot": 6,
+          "base": 5
+        }
+      ]
     },
     "5": {
       "tags": [
@@ -231,7 +307,17 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_cauhontinh.mdl"
       },
       "effects": [
         {
@@ -239,24 +325,39 @@
           "damageKind": "Poison",
           "shape": "TargetCircle",
           "statScale": 0,
-          "radius": 3.5,
+          "radius": 3.125,
           "trap": {
             "lifetime": 120,
-            "triggerRadius": 2.5
+            "triggerRadius": 1.40625,
+            "maxActive": 3,
+            "forwardOffset": 0.78125
           },
           "buff": {
             "id": "slow_dmak_cau_hon_tinh",
             "name": "Câu Hồn Tĩnh",
             "isDebuff": true,
             "duration": 6,
-            "control": "Slow",
-            "controlRatePct": 100,
             "modifiers": [
               {
                 "source": "slow_dmak_cau_hon_tinh",
                 "stat": "TocChayPct",
                 "value": -0.1
+              },
+              {
+                "source": "slow_dmak_cau_hon_tinh",
+                "stat": "TakeExtraPoisonPct",
+                "value": 0
+              },
+              {
+                "source": "slow_dmak_cau_hon_tinh",
+                "stat": "TakeExtraNgoaiPct",
+                "value": 0
               }
+            ],
+            "noRefresh": true,
+            "allyAuraRadius": 14.0625,
+            "allyAuraStats": [
+              "TocChayPct"
             ]
           },
           "sources": {
@@ -275,8 +376,31 @@
         "barLabel": "Câu Hồn Tĩnh"
       },
       "sources": {
-        "vfx": "jass:zFr bẫy Đường Môn"
-      }
+        "vfx": "jass:zFr bẫy Đường Môn",
+        "itemCost": "jass:pq5a cần bM>=3 (1 Cơ Quan = 3), tchi trừ 3 khi gồng xong",
+        "matTich": "jass:zFu/zFW S_M(COnt AOae 900 -.1) 6s nếu chưa có; W9 Dsf=qd%, uO Og=qo%",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zFa AddSpecialEffect DMB_cauhontinh.mdl tại vị trí bẫy"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 1,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 1 Cơ Quan để đặt cạm bẫy!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[1].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.Modifiers[2].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -307,19 +431,30 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_xuyentamthich.mdl"
       },
       "effects": [
         {
           "kind": "Trap",
           "damageKind": "Poison",
           "shape": "TargetCircle",
-          "statScale": 10,
-          "statScalePerLevel": 2,
-          "radius": 3.5,
+          "statScale": 0,
+          "radius": 3.125,
           "trap": {
             "lifetime": 120,
-            "triggerRadius": 2.5
+            "triggerRadius": 1.40625,
+            "maxActive": 2,
+            "forwardOffset": 0.78125
           },
           "buff": {
             "id": "dot_dmak_xuyen_tam_thich",
@@ -327,13 +462,18 @@
             "isDebuff": true,
             "duration": 6,
             "tickInterval": 1,
-            "tickDamageKind": "Poison"
+            "tickDamageKind": "Poison",
+            "tickBonusIfBearerBuff": "dmak_doat_phach_mark",
+            "tickBonusBase": 1.12,
+            "tickBonusPerLevel": 0.03,
+            "tickBonusLevelSkillId": "duong_mon_08"
           },
           "dotScaleBase": 10,
           "dotScalePerLevel": 2,
           "sources": {
             "trap": "jass:zn9 bẫy 120s, tối đa 2 bẫy, độc 10+2L × Nội công trong 6s"
-          }
+          },
+          "dotPlusDocSat": true
         }
       ],
       "cast": {
@@ -347,8 +487,36 @@
         "barLabel": "Xuyên Tâm Thích"
       },
       "sources": {
-        "vfx": "jass:zn9 bẫy Đường Môn"
-      }
+        "vfx": "jass:zn9 bẫy Đường Môn",
+        "matTich": "jass:znA W9 F9=1-qd%, VgJ=R2I(6/F9); zn9 uO VgK×(1+qo%); nGe5 B01H ×(1.12+.03 WG8); sYksy bM-6, DHV[3]≤2",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:znG AddSpecialEffect DMB_xuyentamthich.mdl tại vị trí bẫy"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 2,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 2 Cơ Quan để đặt cạm bẫy!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.TickInterval",
+          "op": "mul",
+          "scale": -0.01
+        },
+        {
+          "path": "Effects[0].DotScaleBase",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].DotScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -358,7 +526,17 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_doatphachphien.mdl"
       },
       "effects": [
         {
@@ -366,10 +544,12 @@
           "damageKind": "Poison",
           "shape": "TargetCircle",
           "statScale": 0,
-          "radius": 3.5,
+          "radius": 3.90625,
           "trap": {
             "lifetime": 120,
-            "triggerRadius": 2.5
+            "triggerRadius": 1.40625,
+            "maxActive": 3,
+            "forwardOffset": 0.78125
           },
           "buff": {
             "id": "seal_dmak_doat_phach_phien",
@@ -381,7 +561,33 @@
           },
           "sources": {
             "trap": "jass:zcY bẫy 120s, tối đa 3 bẫy, phong bế 5s"
-          }
+          },
+          "hitBuffs": [
+            {
+              "id": "dmak_doat_phach_mark",
+              "name": "Đoạt Phách Phiên",
+              "isDebuff": true,
+              "duration": 5,
+              "noRefresh": true,
+              "allyAuraRadius": 14.0625,
+              "allyAuraStats": [
+                "TocChayPct"
+              ],
+              "modifiers": [
+                {
+                  "source": "dmak_doat_phach_mark",
+                  "stat": "TocChayPct",
+                  "value": 0
+                }
+              ],
+              "victimStatPctMods": [
+                {
+                  "stat": "NeTranh",
+                  "pct": 0
+                }
+              ]
+            }
+          ]
         }
       ],
       "cast": {
@@ -395,8 +601,37 @@
         "barLabel": "Đoạt Phách Phiên"
       },
       "sources": {
-        "vfx": "jass:zcY bẫy Đường Môn"
-      }
+        "vfx": "jass:zcY bẫy Đường Môn",
+        "matTich": "jass:zct r$FA×(1+qd%) W9; zzj 100/5; zcJ S95 5s, uO ED-R2I(qo%×ED) + RXxZ(GrIt AOae 900 -.3); bM-6, DHV[4]≤3",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zck AddSpecialEffect DMB_doatphachphien.mdl tại vị trí bẫy"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 2,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 2 Cơ Quan để đặt cạm bẫy!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true,
+          "base": -0.3,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].HitBuffs[0].VictimStatPctMods[0].Pct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "9": {
       "tags": [
@@ -438,7 +673,7 @@
           "lineWidth": 3.125,
           "length": 12.5,
           "waves": 8,
-          "waveInterval": 0.08,
+          "waveInterval": 0.09375,
           "travelSpeed": 20,
           "skillTag": "am_khi",
           "knockbackDistance": 2.34375,
@@ -457,7 +692,11 @@
           ],
           "sources": {
             "damage": "jass:tdzym/xvfu thức 1: 8 mũi z8U(1.4+0.6L) (L1=200%), r=$64=100wc3"
-          }
+          },
+          "procPerWave": true,
+          "coatingChancePct": 10,
+          "armorCompensationFactor": 0.75,
+          "delay": 0.09375
         },
         {
           "kind": "Projectile",
@@ -468,28 +707,66 @@
           "lineWidth": 3.125,
           "length": 12.5,
           "waves": 3,
-          "waveInterval": 0.08,
-          "delay": 0.7,
+          "waveInterval": 0.09375,
+          "delay": 0.9375,
           "travelSpeed": 20,
           "skillTag": "am_khi",
           "sources": {
             "damage": "jass:tdzym/xvfu thức 2: 3 mũi z8U(2.8+1.2L) (L1=400%)"
-          }
+          },
+          "knockbackDistance": 2.34375,
+          "knockbackSeconds": 0.3,
+          "knockbackDirection": "cast",
+          "knockbackChancePct": 0,
+          "procs": [
+            {
+              "name": "Vũ Đả Lê Hoa",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.75,
+              "knockbackGuaranteed": true
+            }
+          ],
+          "procPerWave": true,
+          "coatingChancePct": 10,
+          "armorCompensationFactor": 0.75,
+          "launchFacingJitterDeg": 4,
+          "launchFacingJitterStepDeg": 2
         },
         {
           "kind": "Projectile",
           "damageKind": "Physical",
           "shape": "Line",
-          "statScale": 4.2,
-          "statScalePerLevel": 1.8,
+          "statScale": 8.4,
+          "statScalePerLevel": 3.6,
           "lineWidth": 3.125,
           "length": 12.5,
-          "delay": 1,
+          "delay": 1.3125,
           "travelSpeed": 20,
           "skillTag": "am_khi",
           "sources": {
             "damage": "jass:tdzym/xvfu thức 3: 1 mũi z8U(4.2+1.8L) (L1=600%)"
-          }
+          },
+          "knockbackDistance": 2.34375,
+          "knockbackSeconds": 0.3,
+          "knockbackDirection": "cast",
+          "knockbackChancePct": 0,
+          "procs": [
+            {
+              "name": "Vũ Đả Lê Hoa",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.75,
+              "knockbackGuaranteed": true
+            }
+          ],
+          "procPerWave": true,
+          "coatingChancePct": 10,
+          "armorCompensationFactor": 0.75,
+          "launchFacingJitterDeg": 8,
+          "launchFacingJitterStepDeg": 4
         }
       ],
       "cast": {
@@ -498,8 +775,134 @@
         "animSpeed": 1.25
       },
       "sources": {
-        "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl"
-      }
+        "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl",
+        "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv, 3-5 uP (mZ×2°), 1 uM×2 (mZ×4°); proc ×1.75 (×3.5/2); girz bI-10",
+        "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6",
+        "sectGearXF": "jass:80817 znY XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30])."
+      },
+      "itemCost": {
+        "itemId": "orig_14_am_khi",
+        "count": 5,
+        "consumeOnRelease": false,
+        "message": "Yêu cầu 5 ám khí để phát động chiêu thức!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "slot": 10
+        },
+        {
+          "path": "Effects[0].CoatingChancePct",
+          "op": "const",
+          "slot": 6,
+          "base": 5
+        },
+        {
+          "path": "Effects[0].ArmorCompensationChancePct",
+          "op": "set",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].ArmorCompensationCap",
+          "op": "const",
+          "caoCap": true,
+          "base": 3
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Procs[0].ChanceBase",
+          "op": "add",
+          "slot": 10
+        },
+        {
+          "path": "Effects[1].CoatingChancePct",
+          "op": "const",
+          "slot": 6,
+          "base": 5
+        },
+        {
+          "path": "Effects[1].ArmorCompensationChancePct",
+          "op": "set",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].ArmorCompensationCap",
+          "op": "const",
+          "caoCap": true,
+          "base": 3
+        },
+        {
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[2].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[2].Procs[0].ChanceBase",
+          "op": "add",
+          "slot": 10
+        },
+        {
+          "path": "Effects[2].CoatingChancePct",
+          "op": "const",
+          "slot": 6,
+          "base": 5
+        },
+        {
+          "path": "Effects[2].ArmorCompensationChancePct",
+          "op": "set",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[2].ArmorCompensationCap",
+          "op": "const",
+          "caoCap": true,
+          "base": 3
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
+        }
+      ]
     },
     "10": {
       "passive": true,
@@ -525,7 +928,32 @@
       ],
       "sources": {
         "passiveMods": "jass:zxj A1==10 z8m(Bu,.08+.02L), z8m(Bc,.13+.02L), z8m(oQ,.07+.02L); os (.2+.03L) tốc độ đặt bẫy"
-      }
+      },
+      "basicAttackProc": {
+        "whenAttacked": true,
+        "chanceBase": 100,
+        "requireUoSlot": 10
+      },
+      "effects": [
+        {
+          "kind": "AoE",
+          "damageKind": "Poison",
+          "shape": "Single",
+          "statScale": 0,
+          "dotPotentialKind": "NoiCong",
+          "ignoreDodge": true,
+          "sources": {
+            "damage": "jass:nvyn/zEI uO: VrK(WV, qo×Int+Ot, ur) vào kẻ đánh thường"
+          }
+        }
+      ],
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -535,35 +963,75 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "PossessionTarget.mdl"
       },
       "effects": [
         {
           "kind": "Trap",
           "damageKind": "Poison",
           "shape": "TargetCircle",
-          "statScale": 25,
-          "statScalePerLevel": 5,
-          "radius": 3.5,
+          "statScale": 0,
+          "radius": 4.6875,
           "trap": {
             "lifetime": 120,
-            "triggerRadius": 2.5
+            "triggerRadius": 1.40625,
+            "maxActive": 2,
+            "forwardOffset": 0.78125
           },
           "buff": {
-            "id": "root_dmak_toa_menh_cham",
+            "id": "dot_dmak_toa_menh_cham",
             "name": "Tỏa Mệnh Châm",
             "isDebuff": true,
-            "duration": 5,
+            "duration": 3,
             "tickInterval": 1,
-            "tickDamageKind": "Poison",
-            "control": "Root",
-            "controlRatePct": 100
+            "tickDamageKind": "Poison"
           },
           "dotScaleBase": 25,
           "dotScalePerLevel": 5,
           "sources": {
             "trap": "jass:zOx bẫy 120s, tối đa 2 bẫy, tê liệt 5s + độc 25+5L × Nội công 3s"
-          }
+          },
+          "dotPlusDocSat": true,
+          "hitBuffs": [
+            {
+              "id": "root_dmak_toa_menh_cham",
+              "name": "Tỏa Mệnh Châm",
+              "isDebuff": true,
+              "duration": 5,
+              "control": "Root",
+              "controlRatePct": 100
+            },
+            {
+              "id": "dmak_toa_menh_suy",
+              "name": "Tỏa Mệnh Châm: giảm công kích",
+              "isDebuff": true,
+              "duration": 5,
+              "noRefresh": true,
+              "skipWhenZero": true,
+              "modifiers": [
+                {
+                  "source": "dmak_toa_menh_suy",
+                  "stat": "ReduceNgoaiDmgOutPct",
+                  "value": 0
+                },
+                {
+                  "source": "dmak_toa_menh_suy",
+                  "stat": "ReduceNoiDmgOutPct",
+                  "value": 0
+                }
+              ]
+            }
+          ]
         }
       ],
       "cast": {
@@ -577,8 +1045,44 @@
         "barLabel": "Tỏa Mệnh Châm"
       },
       "sources": {
-        "vfx": "jass:zOx bẫy Đường Môn"
-      }
+        "vfx": "jass:zOx bẫy Đường Môn",
+        "trap": "jass:zOx/zOG r$12C, zz5 100/5 + zOq độc 3 nhịp (25+5L)×Int+Ot; ulfjx bM-9, DHV[5]≤2",
+        "matTich": "jass:zOx W9 V8D×(1+qd%); zOG uO zOA rX/TO +qo% 5s nếu chưa có DHO",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zO9 AddSpecialEffect PossessionTarget.mdl tại vị trí bẫy"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 3,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 3 Cơ Quan để đặt cạm bẫy!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].DotScaleBase",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].DotScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].HitBuffs[1].Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -654,8 +1158,51 @@
         "barLabel": "Mãn Thiên Hoa Vũ"
       },
       "sources": {
-        "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt"
-      }
+        "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt",
+        "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30])."
+      },
+      "itemCost": {
+        "itemId": "orig_14_am_khi",
+        "count": 5,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 5 ám khí để phát động chiêu thức!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].CoatingChancePct",
+          "op": "const",
+          "slot": 6,
+          "base": 5
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -665,7 +1212,7 @@
       ],
       "range": 7.8125,
       "vfx": {
-        "archetype": "TranPhaiUltimate",
+        "archetype": "LinearProjectile",
         "element": "Moc",
         "castModel": "DMAK_hoasen.mdl",
         "impactModel": "DMAK_haptinh2.mdl",
@@ -674,48 +1221,138 @@
           {
             "kind": "point",
             "model": "DMAK_hoasen.mdl",
-            "anchor": "target",
-            "hold": 8
+            "anchor": "caster",
+            "at": 0
           },
           {
-            "kind": "point",
+            "kind": "sweep",
+            "model": "DMAK_haptinhshuken2.mdl",
+            "from": "caster",
+            "angles": [
+              0,
+              18,
+              -18,
+              36,
+              -36
+            ],
+            "anglesRelative": true,
+            "at": 0,
+            "speed": 5,
+            "distance": 23.4375,
+            "scale": 1.5
+          },
+          {
+            "kind": "sweep",
             "model": "DMAK_haptinh2.mdl",
-            "anchor": "target",
-            "at": 1,
-            "every": 1,
-            "repeat": 8
+            "from": "caster",
+            "angles": [
+              0,
+              18,
+              -18,
+              36,
+              -36
+            ],
+            "anglesRelative": true,
+            "at": 0,
+            "speed": 5,
+            "distance": 23.4375,
+            "scale": 1.5
           }
         ]
       },
       "effects": [
         {
-          "kind": "AoE",
+          "kind": "Projectile",
           "damageKind": "Physical",
-          "shape": "TargetCircle",
+          "shape": "Line",
           "element": "Moc",
           "statScale": 7,
           "statScalePerLevel": 3,
-          "radius": 6.25,
-          "waves": 8,
-          "waveInterval": 1,
-          "delay": 1,
+          "branchAnglesDeg": [
+            0,
+            18,
+            -18,
+            36,
+            -36
+          ],
+          "travelSpeed": 5,
+          "length": 23.4375,
+          "lineWidth": 6.25,
+          "sampleMissileDisc": true,
           "skillTag": "am_khi",
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
-          "targetManaLossPct": 0.2,
+          "buff": {
+            "id": "dot_dmak_hap_tinh",
+            "name": "Hấp Tinh Trận",
+            "isDebuff": true,
+            "duration": 8,
+            "tickInterval": 1,
+            "tickDamageKind": "Poison",
+            "independentInstances": true,
+            "nonBossTickMult": 1.5,
+            "tickBearerMpLossPctIfPlayer": 0.2,
+            "tickSourceHealPctMaxHp": 0.15,
+            "tickSourceMpPctMaxMp": 0.15
+          },
+          "dotScaleBase": 20,
+          "dotScalePerLevel": 4,
+          "dotPotentialKind": "NoiCong",
+          "dotPlusDocSat": true,
           "sources": {
-            "damage": "jass:zEt/apfk 8 nhịp mỗi 1s z8U(7+3L) (L1=1000%), hệ Mộc, bỏ qua né, ×1.5 quái thường, trừ 20% nội lực"
+            "damage": "jass:apfk/zEJ/rOgx 5 đạo 0,±18,±36; 1500wc3 @10wc3/flaj; r$C8; z8U(7+3L)(+3%/WG2) zz3 aS",
+            "dot": "jass:zE4/gUtir 8×1s (20+4L)×Int+Ot zz3; -20% MP anh hùng; +15% MP/HP người thi triển"
           }
         }
       ],
       "cast": {
         "targeting": "point",
         "pointRange": 7.8125,
-        "anim": "Spell Five"
+        "channelSeconds": 0.9375,
+        "gated": true,
+        "anim": "Spell Five",
+        "barLabel": "Hấp Tinh Trận"
       },
       "sources": {
         "vfx": "jass:zEt/apfk DMAK_hoasen.mdl + DMAK_haptinh2.mdl"
-      }
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 5,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 5 Cơ Quan để thi triển kỹ năng!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].LineWidth",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].DotScaleBase",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].DotScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [
@@ -730,7 +1367,21 @@
       "vfx": {
         "archetype": "GroundSlam",
         "element": "Moc",
-        "attach": "origin"
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "ring",
+            "model": "Abilities\\Spells\\Undead\\Web\\WebTarget.mdl",
+            "anchor": "target",
+            "at": 0,
+            "count": 18,
+            "radius": 3.90625,
+            "startDeg": 0,
+            "stepDeg": 20,
+            "hold": 4,
+            "holdPerLevel": 1
+          }
+        ]
       },
       "cast": {
         "targeting": "point",
@@ -760,7 +1411,8 @@
           "buffDurationBase": 4,
           "buffDurationPerLevel": 1,
           "sources": {
-            "all": "jass:zBZ/zBY/zB4 + oJ0mi B2==9 (mana 40+20L, cd 40s, channel 1s, range 800wc3, r=600wc3, dur 4+L s)"
+            "all": "jass:zBZ/zBY/zB4 + oJ0mi B2==9 (mana 40+20L, cd 40s, channel 1s, range 800wc3, r=600wc3, dur 4+L s)",
+            "ringWall": "jass:zBY→zBt/lXa1: 18 trụ e003 (Thiên La Địa Võng, collision 20, Qth3 TUONG CHAN, Avul) cách tâm 250wc3 mỗi 20°, mỗi flaj 1 trụ; zBJ/zvth tồn tại F9×5×.2s = 4+L giây; zBY đẩy đồng minh trong 500wc3 ra xa tâm 300wc3 trong .1s. Ở đây vòng trụ là tường vòng chặn đi qua."
           },
           "pullToCenter": true,
           "caoCap": {
@@ -781,12 +1433,28 @@
                 "perLevel": 0.06
               }
             ]
+          },
+          "ringWall": {
+            "radius": 3.90625,
+            "pillarRadius": 0.3125,
+            "pillars": 18,
+            "durationBase": 4,
+            "durationPerLevel": 1,
+            "allyPushRadius": 7.8125,
+            "allyPushDistance": 4.6875
           }
         }
       ],
       "sources": {
         "handler": "jass:FEqJ/zBZ/zBY + oJ0mi B2==9",
-        "unmodeled": "Tiêu hao 3 Cơ Quan (bM) và dựng vòng 18 trụ vật lý (zBt)"
+        "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong",
+        "vfx": "jass:lXa1 CreateUnit e003 model WebTarget.mdl ×18"
+      },
+      "itemCost": {
+        "itemId": "orig_13_co_quan",
+        "count": 3,
+        "consumeOnRelease": true,
+        "message": "Yêu cầu 3 Cơ Quan để đặt cạm bẫy!"
       }
     }
   }

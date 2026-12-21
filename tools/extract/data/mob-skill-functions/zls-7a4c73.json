@@ -1,0 +1,71 @@
+{
+  "functionName": "zLs",
+  "template": "area",
+  "jass": "zLs → hZygn: 8 đạn cách 0.15s, xuất phát trên vòng 700wc3 quanh điểm đích ở góc 45×n (n=8..1), bay vào tâm; zLj +100wc3, 50wc3/flaj, 18 nhịp (900/50), r150 mỗi mục tiêu một lần: FE nội, MP ×0.65, Phong bế 100%/2s, Làm chậm 100%/3s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "ringRadius": 10.9375,
+    "ringStartDeg": 360,
+    "ringStepDeg": -45,
+    "waves": 8,
+    "delay": 0.18125,
+    "waveInterval": 0.15,
+    "missileStartOffset": 1.5625,
+    "length": 15.625,
+    "travelSpeed": 25.0,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "targetManaLossPct": 0.35,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zLs",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 2
+      },
+      {
+        "id": "slow_boss_zLs",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLs",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLs",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "converge",
+      "model": "EFF_tuhacong.mdl",
+      "radius": 10.9375,
+      "startDeg": 360,
+      "stepDeg": -45,
+      "repeat": 8,
+      "every": 0.15,
+      "at": 0.15,
+      "speed": 25.0,
+      "distance": 14.0625
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLs V5a .15 → hZygn, jf=8, zLj(điểm đích+700 theo 45jf, 45jf+180)",
+    "missile": "jass:zLj +100, j4=18, zHgl r150 nhóm j3",
+    "hit": "jass:zHgl VrK WV FE, MANA×.65, zzj 100/2, zzT 100/3"
+  }
+}

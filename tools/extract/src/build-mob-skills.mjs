@@ -16,9 +16,10 @@ const SECT_SKILLS = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'game/Con
 const WC3 = 1 / 64;
 const FE_UNIT = 0.051; // nI0o8
 
-// Đạn z2L: chờ 16 nhịp 0.03125s, đi 1200wc3 với 20wc3/nhịp, bán kính trúng 100wc3, phong bế 2s.
+// Đạn z2L: IU = R2I(1200/20) = 60 nhịp flaj tính cả 16 nhịp chờ (oDg91 chỉ bay khi IT > 16) → bay 44 × 20 = 880wc3,
+// bán kính trúng 100wc3, phong bế 2s.
 const MISSILE = {
-  model: 'AvengerMissile.mdl', waitSeconds: 16 * 0.03125, distance: 1200 * WC3,
+  model: 'AvengerMissile.mdl', waitSeconds: 16 * 0.03125, distance: (60 - 16) * 20 * WC3,
   speed: (20 / 0.03125) * WC3, radius: 100 * WC3, sealSeconds: 2,
 };
 
@@ -72,7 +73,7 @@ function effectPart(spec, part, i) {
 // zHh → kGuqn → zHy: a zero-damage area can start independent FE-scaled timers.
 function childEffects(part, spec) {
   const children = {};
-  for (const key of ['onHit', 'onEnd']) {
+  for (const key of ['onHit', 'onEnd', 'onWave']) {
     if (!part[key]) continue;
     children[key] = part[key].map(({ feMult, ...kid }) => ({
       ...kid,

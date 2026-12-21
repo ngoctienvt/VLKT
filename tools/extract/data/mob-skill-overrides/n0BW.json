@@ -6,6 +6,21 @@
       "fn": "zm4",
       "feCoef": 5,
       "feSource": "jass:tUknf n0BW: FE = BaseDamage*OV(=1)*nI0o8*5 → zm4(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zcv",
+      "feCoef": 32,
+      "feSource": "jass:z0K n0BW: FE = BaseDamage*OV*nI0o8*32 → zcv(lA,FE,FE,cS)"
+    },
+    "point": {
+      "fn": "zow",
+      "feCoef": 20,
+      "feSource": "jass:z0C n0BW: FE = BaseDamage*OV*nI0o8*20 → zow(lA,FE,VQr(f9,fx,c7,cZ),VQv(f9,fx,c7,cZ))"
+    },
+    "instant": {
+      "fn": "znf",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0BW: FE = BaseDamage*OV*nI0o8*16 → znf(lA,FE)"
     }
   }
 }

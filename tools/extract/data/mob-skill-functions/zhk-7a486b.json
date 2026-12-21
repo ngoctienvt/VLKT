@@ -1,0 +1,52 @@
+{
+  "functionName": "zHk",
+  "template": "area",
+  "jass": "zHk → vHzbr: vùng cố định tại điểm đích, 10 nhịp cách 0.5s, r400, Làm chậm 100%/2s rồi FE nội; dừng khi boss chết",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 6.25,
+    "damageKind": "Internal",
+    "waves": 10,
+    "delay": 0.5,
+    "waveInterval": 0.5,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zHk",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_zHk",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zHk",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_niemkinh.mdl",
+      "anchor": "target",
+      "at": 0,
+      "hold": 5
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHk V5a .5 → vHzbr, Yh=10",
+    "area": "jass:vHzbr GroupEnumUnitsInRange(YT,Y5,400)",
+    "damage": "jass:vHzbr VrK WV FE z8c",
+    "control": "jass:vHzbr zzT 100/2",
+    "end": "jass:vHzbr Yh<=0 or VjQ(boss)",
+    "vfx": "jass:zHk Yj=EFF_niemkinh.mdl tại điểm đích tới hết"
+  }
+}

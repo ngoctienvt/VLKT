@@ -51,6 +51,8 @@ public sealed class NpcShopSlotDef
     public int RequiredDanhVong { get; set; }
     public int RequiredSuMonPoints { get; set; }
     public int TomeId { get; set; }
+    /// <summary>zLg Fg: 7 = đủ 100 Mảnh Thú Cưỡi (Gt, không trừ), 8 = đã nhận mốc 100 Lưu Bút (SDX[2k+2]).</summary>
+    public int MountFg { get; set; }
     public string DuplicateFragmentId { get; set; } = "";
     public int OutputQuantity { get; set; } = 1;
     public string OutputItemId { get; set; } = "";
@@ -377,11 +379,27 @@ public static class NpcShopLogic
             message = "Số lượng không hợp lệ.";
             return false;
         }
+        if (slot.MountFg == 7 && prog.Repeatable.MountShards < 100)
+        {
+            message = $"Không đủ Mảnh Thú Cưỡi: {prog.Repeatable.MountShards}/100";
+            return false;
+        }
+        if (slot.MountFg == 8 && !prog.Repeatable.LuuButClaimed)
+        {
+            message = "Cần nhận thưởng mốc sự kiện 100 Lưu Bút.";
+            return false;
+        }
         bool isCraft = slot.ActionKind == "craft_upgrade";
-        if (isCraft) qty = 1;
+        if (isCraft || slot.TomeId > 0) qty = 1;
 
         long needGold = (long)slot.PriceGold * qty;
         long needSilver = (long)slot.PriceSilver * qty;
+        // zb0: danh hiệu Có Tiền Mới Vui hoàn trả 10% ngân lượng khi mua dược phẩm/đạo cụ.
+        if (!isCraft && slot.TomeId == 0 && content.Items.GetValueOrDefault(slot.OutputItemId)?.IsConsumable == true)
+        {
+            needGold = TitleRules.ApplyRefund(prog, needGold);
+            needSilver = TitleRules.ApplyRefund(prog, needSilver);
+        }
         int needPoints = slot.PointCost * qty;
 
         if (needGold > 0 && inv.Gold < needGold)
@@ -463,7 +481,9 @@ public static class NpcShopLogic
             }
             if (need > 0) { message = $"Thiếu nguyên liệu: {mat.Name} (thiếu {need})."; return false; }
         }
-        bool unlock = slot.TomeId > 0 && !prog.JianghuTomes.Contains(slot.TomeId);
+        // z0z: cuốn chưa có (hoặc Lăng Ba Vi Bộ chưa cấp 10) thì hấp thụ, còn lại trả Tier(c8) Mảnh Mật Tịch mỗi lần.
+        bool unlock = slot.TomeId > 0 && (!JianghuTomeRules.Owns(prog, slot.TomeId)
+            || slot.TomeId == JianghuTomeRules.LangBaVuBo && JianghuTomeRules.Level(prog, slot.TomeId) < JianghuTomeRules.MaxLevel);
         string outputId = slot.TomeId > 0 ? slot.DuplicateFragmentId : slot.OutputItemId;
         if (slot.UpgradeTargets.Count > 0)
         {
@@ -485,7 +505,7 @@ public static class NpcShopLogic
         if (slot.OutputQuantity < 1 || (slot.OutputQuantity != 1 && (!stackable || slot.ActionKind != "buy_item")) ||
             qty > int.MaxValue / slot.OutputQuantity)
         { message = "Số lượng vật phẩm không hợp lệ."; return false; }
-        int delivered = qty * slot.OutputQuantity;
+        int delivered = slot.TomeId > 0 ? JianghuTomeRules.Tier(slot.TomeId) : qty * slot.OutputQuantity;
         int free = inv.MaxBagSlots - inv.Bag.Count + (prereqEquip?.Quantity == 1 ? 1 : 0)
             + bagCosts.Count(x => x.Key.Quantity == x.Value);
         var merge = stackable ? inv.Bag.FirstOrDefault(i => i.ItemId == outputId && i.EnhanceLevel == 0
@@ -519,8 +539,7 @@ public static class NpcShopLogic
         }
         if (unlock)
         {
-            prog.JianghuTomes.Add(slot.TomeId);
-            message = $"Đã mở khóa mật tịch giang hồ: {slot.Title}.";
+            JianghuTomeRules.Learn(prog, slot.TomeId, out message);
             return true;
         }
         if (slot.UpgradeTargets.Count > 0)

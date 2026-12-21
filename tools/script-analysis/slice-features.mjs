@@ -12,9 +12,9 @@
 import fs from 'fs';
 import path from 'path';
 
-const DEOB_FILE = 'E:/VoLamKyTruyen/data/_spike/war3map.deob.j';
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
-const OUT_DIR = 'E:/VoLamKyTruyen/data/raw/sandbox-dump/slices';
+const DEOB_FILE = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/war3map.deob.j';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
+const OUT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/sandbox-dump/slices';
 
 const lines = fs.readFileSync(DEOB_FILE, 'utf8').split(/\r?\n/);
 const sectSkills = JSON.parse(fs.readFileSync(path.join(RAW_DIR, 'real-sect-skills.json'), 'utf8'));

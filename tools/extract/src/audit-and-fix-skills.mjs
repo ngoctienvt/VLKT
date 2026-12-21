@@ -6,10 +6,10 @@
 import fs from 'fs';
 import path from 'path';
 
-const TXT_PATH = 'E:/VoLamKyTruyen/data/_spike/map/Units/CampaignAbilityStrings.txt';
-const CONTENT_DIR = 'E:/VoLamKyTruyen/game/Content';
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
-const VFX_SPEC_OUT = 'E:/VoLamKyTruyen/docs/specs/vfx-rework-brief.md';
+const TXT_PATH = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/map/Units/CampaignAbilityStrings.txt';
+const CONTENT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/game/Content';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
+const VFX_SPEC_OUT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/docs/specs/vfx-rework-brief.md';
 
 const strip = s => String(s || '')
   .replace(/^"|"$/g, '')

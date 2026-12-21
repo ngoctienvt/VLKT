@@ -1,0 +1,104 @@
+// Trang bị zpa(...) trong JASS mà sandbox.json chưa có (craftedGear/tierGear/assassinWeapons):
+// chỉ số theo zoJ (công thức theo bậc g = B7 và cấp c2), tên theo tooltip Q0EK/AEds (vũ khí) và RYb9 (trang bị),
+// icon icons/shop/<oF>_<dq>.png nếu có file. Ghi game/Content/jass-gear.json.
+// Chạy: VLKT_ROOT=<repo> node tools/extract/src/extract-jass-gear.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.env.VLKT_ROOT || process.cwd();
+const jassPath = [path.join(root, 'data/raw/war3map.readable.j'), path.join(root, 'VLKT v2.396_decoded.j')].find(p => fs.existsSync(p));
+if (!jassPath) throw new Error('missing JASS');
+const J = fs.readFileSync(jassPath, 'utf8');
+const abilities = JSON.parse(fs.readFileSync(path.join(root, 'data/raw/abilities.json'), 'utf8'));
+const sandbox = JSON.parse(fs.readFileSync(path.join(root, 'game/Content/sandbox.json'), 'utf8'));
+
+const slotConst = {};
+const head = J.match(/function vP8p takes nothing returns boolean\r?\n((?:local integer \w+=\$?\w+\r?\n)+)/);
+for (const [, k, v] of head[1].matchAll(/local integer (\w+)=(\$[0-9A-F]+)/g)) slotConst[k] = parseInt(v.slice(1), 16);
+const num = x => slotConst[x] ?? (x.startsWith('$') ? parseInt(x.slice(1), 16) : Number(x));
+
+// zoJ: giá trị theo g (c8) và l (c2).
+const F = {
+  Ei: (g, l) => 40 * g + 20 * l, Bi: (g, l) => 40 * g + 20 * l, EF: (g, l) => 40 * g + 20 * l,
+  E6: (g, l) => 50 * g + 25 * l, ED: (g, l) => 50 * g + 25 * l, ES: (g, l) => 5 * g + 3 * l + 6, E8: (g, l) => 5 * g + 3 * l + 6,
+  E7: (g, l) => 2 * g + l + 5, EV: (g, l) => 3 * g + l + 6, cn: g => 5 + 3 * g, co: g => 5 + 3 * g,
+  Bf: (g, l) => 8 * g + 2 * l, oh: (g, l) => 8 * g + 2 * l + 30, EL: (g, l) => 600 * g + 400 * l, B1: (g, l) => 300 * g + 150 * l,
+  BU: (g, l) => 2 * g + l + 3, BA: (g, l) => 2 * g + l + 3, XH: (g, l) => 2 * g + l + 2, Ot: (g, l) => 400 * g + 200 * l,
+  OO: (g, l) => 2 * g + l + 8, Bu: (g, l) => 2 * g + l + 8, os: (g, l) => 2 * g + l + 8, oj: g => 4 * g,
+  Bt: (g, l) => 5 * g + l + 8, oe: (g, l) => 5 * g + l + 8, X6: (g, l) => 5 * g + l + 8,
+  EE: (g, l) => 2 * g + l + 8, Em: (g, l) => 2 * g + l + 8, Ed: (g, l) => 2 * g + l + 8, EB: (g, l) => 2 * g + l + 8,
+  Oz: (g, l) => 6 * g + l + 8, OL: (g, l) => 6 * g + l + 8, Xz: (g, l) => g + l + 3, OH: (g, l) => 2 * g + l + 3,
+  oT: (g, l) => 10 * g + 4 * l + 6, BH: (g, l) => 10 * g + 4 * l + 6, o5: (g, l) => 10 * g + 4 * l + 6, oW: (g, l) => 10 * g + 4 * l + 6,
+  XD: (g, l) => 7 * g + 2 * l + 3, E2: (g, l) => 2 * g + l + 2, EH: (g, l) => 2 * g + l + 2, oQ: (g, l) => 2 * g + l + 3,
+  Bc: (g, l) => 2 * g + l + 6, Bw: (g, l) => 2 * g + l + 6, XV: (g, l) => 2 * g + l + 6, X8: (g, l) => 2 * g + l + 6,
+  XS: () => 25, XL: (g, l) => 2 * g + l + 2, BJ: (g, l) => g + l + 2, X2: g => 2 + 2 * g, Xi: g => 2 + 2 * g, X7: () => 33,
+  Xl: g => 5 * g + 2, Xg: () => 1, XF: () => 0.15,
+};
+// zoY: chỉ số nhân vật nhận được.
+const S = {
+  Ei: ['NgoaiCong', 'NoiKich'], Bi: ['NgoaiCong'], EF: ['NoiKich'], E6: ['ChinhXac'], ED: ['NeTranh'], ES: ['BaoKich'],
+  E8: ['PhongThuBaoKich'], E7: ['StBaoKichPct'], EV: ['GiamStBaoKichPct'], cn: ['PhaDichPct'], co: ['VoCuPct'], Bf: ['TocDanh'],
+  oh: ['TocChay'], EL: ['MaxHp'], B1: ['MaxMp'], BU: ['MaxHpPct'], BA: ['MaxMpPct'], XH: ['NgoaiPhong', 'NoiPhong'], Ot: ['DocSat'],
+  OO: ['TiLeDocSatPct'], Bu: ['TocDoXuatChieuPct'], os: ['TrapSpeedPct'], oj: ['TiLePhatDongPhuPct'], Bt: ['HieuLucThuocPct'],
+  oe: ['AttackBuffDurationPct'], X6: ['DefenseBuffDurationPct'], EE: ['WoundDurationReducePct'], Em: ['RootDurationReducePct'],
+  Ed: ['SlowDurationReducePct'], EB: ['StunDurationReducePct'], Oz: ['HpRegenPct'], OL: ['MpRegenPct'], Xz: ['ControlRateReducePct'],
+  OH: ['ControlDurationReducePct'], oT: ['SucManh'], BH: ['ThanPhap'], o5: ['NoiCong'], oW: ['GanCot'],
+  XD: ['SucManh', 'ThanPhap', 'NoiCong', 'GanCot'], E2: ['NoiPhong'], EH: ['NgoaiPhong'], oQ: ['KhangDocPct'],
+  Bc: ['TangStNgoaiPct'], Bw: ['TangStNoiPct'], XV: ['TangStNoiPct'], X8: ['TangStNgoaiPct'], XS: ['ExpBonusPct'],
+  XL: ['TangStNgoaiPct', 'TangStNoiPct'], BJ: ['GiamStPhaiChiuPct'], X2: ['TrietTieuNgoaiPct'], Xi: ['TrietTieuNoiPct'], X7: ['MayMan'],
+  Xl: ['ProcDamageBonusPct'], Xg: ['SectGearSpecial'], XF: ['SectGearSkillBoost'],
+};
+const SLOT = { 1: 'Helm', 2: 'Armor', 3: 'Pants', 4: 'Ring1', 5: 'Ring2', 6: 'Weapon' };
+const RARITY = { 1: 'Green', 2: 'Green', 3: 'Purple', 4: 'Gold', 5: 'Platinum', 6: 'Platinum' };
+const ICON = { 1: 'TB_non', 2: 'TB_ao', 3: 'TB_quan', 4: 'TB_nhan', 5: 'TB_boi' };
+for (const [, cl, name] of J.matchAll(/SaveStr\(la,z7w\(oF,6\),(\d+),"(\w+)"\)/g)) ICON[`6:${cl}`] = name;
+
+const tip = id => abilities[id].tip.split(',');
+const W1 = tip('Q0EK'), W2 = tip('AEds'), A = tip('RYb9');
+
+export function buildGear(r) {
+  const od = num(r[0]), om = num(r[1]), oB = num(r[2]), req = num(r[4]), g = num(r[5]);
+  const OG = Math.floor(oB / 100), cl = oB % 100;
+  const l = g + (req <= 100 ? Math.floor(req / 10) : 10 + (req - 100) * 3);
+  const mods = [];
+  const add = (stat, v, source = 'equip') => {
+    const isPercent = stat.endsWith('Pct');
+    mods.push({ source, stat, value: isPercent ? v / 100 : v, isPercent });
+  };
+  if (OG === 6) for (const k of ['NgoaiCong', 'NoiKich']) add(k, 100 * g + 50 * l, 'weapon-base');
+  else if (OG <= 3) for (const k of ['NgoaiPhong', 'NoiPhong']) add(k, 2 * g + l + 3, 'armor-base');
+  const unmodeled = [];
+  for (const k of new Set(r.slice(6, 11))) {
+    if (k === '0') continue;
+    if (!F[k]) { unmodeled.push(k); continue; }
+    const v = F[k](g, l);
+    for (const st of S[k]) add(st, v);
+    if (k === 'XV' || k === 'X8') add(k === 'XV' ? 'TakeExtraNoiPct' : 'TakeExtraNgoaiPct', Math.floor(v / 2));
+  }
+  const ni = num(r[12]);
+  const name = OG === 6 ? (ni > 400 ? W2[ni - 401] : W1[ni - 1]) : A[ni - 1];
+  const prefix = OG === 6 ? ICON[`6:${cl}`] : ICON[OG];
+  const icon = `icons/shop/${prefix}_${num(r[13])}.png`;
+  const item = {
+    id: `map_equip_${od * 100 + om}`, name, slot: SLOT[OG], rarity: RARITY[g], maxSockets: 2,
+    reqLevel: req <= 100 ? req : 1, reqChuyenSinh: Math.max(0, req - 100), baseModifiers: mods,
+  };
+  if (fs.existsSync(path.join(root, 'data/raw', icon))) item.iconPath = icon;
+  if (num(r[3]) !== 0) item.jassSect = num(r[3]);
+  if (r[11] !== '0') item.jassSet = num(r[11]);
+  if (unmodeled.length) item.unmodeled = unmodeled;
+  return item;
+}
+
+const have = new Set();
+for (const k of ['craftedGear', 'tierGear', 'assassinWeapons', 'thaiHu', 'rings', 'additions'])
+  for (const x of sandbox[k] ?? []) have.add(x.id);
+
+const out = [];
+for (const [, text] of J.matchAll(/^call zpa\(([^)]*)\)/gm)) {
+  const it = buildGear(text.split(','));
+  if (!have.has(it.id) && !out.some(x => x.id === it.id)) out.push(it);
+}
+out.sort((a, b) => Number(a.id.slice(10)) - Number(b.id.slice(10)));
+fs.writeFileSync(path.join(root, 'game/Content/jass-gear.json'), JSON.stringify({ items: out }, null, 1) + '\n');
+console.log(`jass-gear: ${out.length} items, ${out.filter(x => x.iconPath).length} with icons, ${out.filter(x => x.unmodeled).length} with unmodeled affixes`);

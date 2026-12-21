@@ -196,6 +196,11 @@ public partial class MainController : Node3D
             }
         };
         Net.OnDungeonStageNpcChanged += (active, x, z, name) => World.SetDungeonStageNpc(active, x, z, name);
+        Net.OnEventNpcsChanged += list => World.SetEventNpcs(list.Select(n =>
+        {
+            var u = Content.Sandbox?.Units.GetValueOrDefault(n.RawUnitId);
+            return (n.Id, n.RawUnitId, n.Name, n.X, n.Z, u?.GlbRel, u?.ModelScale > 0 ? (float)u.ModelScale : 1f);
+        }).ToList());
         int activeLocalStageVoteId = -1;
         string activeLocalStageVoteTitle = "";
         bool localPlayerAgreedVote = false;
@@ -502,10 +507,12 @@ public partial class MainController : Node3D
 
     /// <summary>Cú nhấn chuột phải hiện tại bắt đầu trong thế giới (không bị HUD nuốt), mới cho giữ chuột để chạy.</summary>
     private bool _rightPressStartedInWorld;
+    private readonly VLKT.Core.MoveOrderThrottle _holdMoveThrottle = new();
 
     public override void _Process(double delta)
     {
         float dt = (float)delta;
+        _holdMoveThrottle.Tick(delta);
 
         // Smooth 60+ FPS interpolation, ground height clamping, crisp rotation, and foot-matched walk speed
         float posAlpha = 1f - Mathf.Exp(-22f * dt);
@@ -514,6 +521,28 @@ public partial class MainController : Node3D
         foreach (var (key, st) in _actorStates)
         {
             if (!_actorNodes.TryGetValue(key, out var node) || !GodotObject.IsInstanceValid(node)) continue;
+
+            // Client: nhân vật mình đi theo dự đoán ngay khi bấm chuột (không chờ ping + snapshot), host vẫn là gốc.
+            bool predicted = false;
+            if (key == _localPeerKey && !Net.IsHost)
+            {
+                var live = Net.LastLiveSelf;
+                bool canMove = live?.CanMove ?? true;
+                if (!canMove) Net.LocalMove.Cancel();
+                Net.LocalMove.Step(Net.Pathing, delta, (live?.MoveSpeed ?? 0) / 64.0, canMove);
+                if (Net.LocalMove.Active)
+                {
+                    float px = (float)Net.LocalMove.X, pz = (float)Net.LocalMove.Z;
+                    st.TargetPos = new Vector3(px, World.SampleActorHeight(px, pz), pz);
+                    if (Net.LocalMove.IsMoving)
+                    {
+                        st.TargetYaw = Mathf.DegToRad((float)Net.LocalMove.FacingDeg);
+                        if (st.AnimState is "Stand" or "Walk") st.AnimState = "Walk";
+                        st.MoveSpeedMps = (float)((live?.MoveSpeed ?? 0) / 64.0);
+                    }
+                    predicted = true;
+                }
+            }
 
             // On host, follow the authoritative local player directly at 60 FPS (zero 20Hz snapshot lag)
             if (key == _localPeerKey && Net.IsHost && Net.Sessions.TryGetValue(1, out var hs))
@@ -531,7 +560,14 @@ public partial class MainController : Node3D
             Vector3 cur = node.GlobalPosition;
             Vector2 horizDiff = new(st.TargetPos.X - cur.X, st.TargetPos.Z - cur.Z);
             float distSq = horizDiff.LengthSquared();
-            if (distSq > 64f || distSq < 0.000225f)
+            if (predicted && distSq <= 64f)
+            {
+                // Vị trí dự đoán đã mượt theo từng khung: đặt thẳng, chỉ làm mượt độ cao lên/xuống cầu.
+                Vector3 next = st.TargetPos;
+                if (World.Terrain != null) next.Y = Mathf.Lerp(cur.Y, next.Y, heightAlpha);
+                node.GlobalPosition = next;
+            }
+            else if (distSq > 64f || distSq < 0.000225f)
             {
                 node.GlobalPosition = st.TargetPos;
             }
@@ -575,8 +611,9 @@ public partial class MainController : Node3D
             {
                 bool onNpc = World.FindNearestNpc(hitPos.Value, 2.2f).HasValue;
                 string nearActor = FindNearestActorKey(hitPos.Value, 2.2f, includePlayer: false);
-                if (!onNpc && string.IsNullOrEmpty(nearActor))
+                if (!onNpc && string.IsNullOrEmpty(nearActor) && _holdMoveThrottle.ShouldSend(hitPos.Value.X, hitPos.Value.Z))
                 {
+                    // Giữ chuột: tối đa 10 lệnh/giây và chỉ khi đích đổi ≥ 0.5m (trước đây gửi mỗi khung hình, host tìm đường A* mỗi lệnh).
                     Net.SendMoveOrder(hitPos.Value.X, hitPos.Value.Z);
                 }
             }
@@ -623,6 +660,7 @@ public partial class MainController : Node3D
                 }
 
                 // 3. Move order
+                _holdMoveThrottle.Force(hitPos.Value.X, hitPos.Value.Z);
                 Net.SendMoveOrder(hitPos.Value.X, hitPos.Value.Z);
                 SpawnMoveIndicator(hitPos.Value);
             }
@@ -658,6 +696,15 @@ public partial class MainController : Node3D
             string action = VLKT.UI.Keybinds.ActionFor(key.Keycode);
             if (action == "attack_move") { _attackMoveArmed = true; Hud.PushLog("[color=orange]A-Click: Chọn mục tiêu để tấn công.[/color]"); }
             else if (action.StartsWith("slot_")) CastHotkeySkill(action[5..]);
+            else if (action == "jianghu_cast") Net.DoUiAction("jianghu", "cast");
+            else if (action == "khinh_cong_alt") CastHotkeySkill("C");
+            else if (action == "camera_mode")
+            {
+                Wc3Cam.LockOnHero = !Wc3Cam.LockOnHero;
+                Hud.PushLog(Wc3Cam.LockOnHero
+                    ? "[color=#9fe8a0]Camera: khóa theo nhân vật.[/color]"
+                    : "[color=#9fe8a0]Camera: tự do kiểu WC3 (kéo mép màn hình, F1 về nhân vật).[/color]");
+            }
         }
     }
 
@@ -790,6 +837,7 @@ public partial class MainController : Node3D
             Vector3 targetPos = new(x, y, z);
             if (key == _localPeerKey)
             {
+                if (!Net.IsHost) Net.LocalMove.Reconcile(x, z);
                 _localLevel = level;
                 _localPos = targetPos;
                 if (kind == "P" && f.Length > 14 && float.TryParse(f[14], NumberStyles.Float, CultureInfo.InvariantCulture, out float stam))
@@ -848,6 +896,14 @@ public partial class MainController : Node3D
                 st.TargetPos = targetPos;
                 st.AnimState = animState;
                 st.ActionSeq = actionSeq;
+            }
+
+            if (kind == "P")
+            {
+                // Ẩn thân (Tấn Ảnh Lệnh): người khác không thấy, bản thân thấy mờ.
+                bool stealthed = f.Length > 15 && f[15] == "1";
+                if (key == _localPeerKey) SetActorTransparency(node, stealthed ? 0.6f : 0f);
+                else node.Visible = !stealthed;
             }
 
             if (kind != "L")
@@ -1011,7 +1067,9 @@ public partial class MainController : Node3D
         if (kind == "P")
         {
             string baseSect = sectId.Contains(':') ? sectId.Split(':', 2)[0] : sectId;
-            glbRel = _sectModelPaths.GetValueOrDefault(sectId)
+            // Model theo nhánh từ hero H000..H00I của map gốc, rồi mới tới sect-models.json.
+            glbRel = HeroModels.For(sectId)
+                ?? _sectModelPaths.GetValueOrDefault(sectId)
                 ?? _sectModelPaths.GetValueOrDefault(baseSect)
                 ?? "war3mapImported/hero_thieulamquyennew6.glb";
         }
@@ -1020,6 +1078,13 @@ public partial class MainController : Node3D
             // Standard VLKT companion/pet model (Linh Nhi), or specific pet unitTypeId if provided
             if (!string.IsNullOrEmpty(unitTypeId) && _unitModels.TryGetValue(unitTypeId, out var petMeta) && !string.IsNullOrWhiteSpace(petMeta.Glb))
                 glbRel = petMeta.Glb;
+            else if (CuongThiData.ByUnit(unitTypeId) is { } petType)
+                glbRel = petType.Glb;
+            else if (LinhDieuRules.GlbFor(unitTypeId) is { } linhDieuGlb)
+            {
+                glbRel = linhDieuGlb;
+                modelScale = (float)LinhDieuRules.ModelScale;
+            }
             else
                 glbRel = "war3mapImported/pet_linhnhi.glb";
         }
@@ -1043,6 +1108,11 @@ public partial class MainController : Node3D
                 ringRadius = isBoss
                     ? Mathf.Clamp(Mathf.Max(0.85f, meta.CollisionRadius * 1.15f), 0.85f, 1.35f)
                     : Mathf.Clamp(Mathf.Max(0.46f, meta.CollisionRadius * 0.95f), 0.46f, 0.78f);
+            }
+            else if (CuongThiData.ByUnit(unitTypeId) is { } corpseType)
+            {
+                glbRel = corpseType.Glb;
+                modelScale = (float)corpseType.ModelScale;
             }
             else
             {
@@ -1104,6 +1174,7 @@ public partial class MainController : Node3D
                 modelScale = Mathf.Clamp(clampedH / rawH, 0.08f, isBoss ? 6.0f : 5.0f);
             }
             visualHeight = rawH > 0.1f ? rawH * modelScale : 1.75f;
+            if (displayName.StartsWith("★")) modelScale *= 1.35f; // quái Tinh Anh: to hơn bản thường
             realModel.Scale = new Vector3(modelScale, modelScale, modelScale);
             if (rawH > 0.1f && rawMinY * modelScale < -0.22f)
             {
@@ -1477,4 +1548,10 @@ public partial class MainController : Node3D
 
     private void SpawnDamageText(float x, float y, float z, float dmg, bool isCrit, bool taken = false)
         => _floatText.Spawn(new Vector3(x, y, z), taken ? VLKT.Presentation.FloatKind.Taken : isCrit ? VLKT.Presentation.FloatKind.Crit : VLKT.Presentation.FloatKind.Damage, dmg);
+
+    private static void SetActorTransparency(Node node, float t)
+    {
+        if (node is GeometryInstance3D g && !Mathf.IsEqualApprox(g.Transparency, t)) g.Transparency = t;
+        foreach (var c in node.GetChildren()) SetActorTransparency(c, t);
+    }
 }

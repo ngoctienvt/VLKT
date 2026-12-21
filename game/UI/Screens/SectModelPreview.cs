@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Godot;
+using VLKT.Core;
 using VLKT.Presentation;
 
 namespace VLKT.UI;
@@ -56,12 +57,15 @@ public partial class SectModelPreview : Control
         _vp.AddChild(_pivot);
     }
 
+    /// <summary>sectId là "sect" hoặc "sect:branch" — model theo nhánh (HeroModels), chân dung theo môn phái.</summary>
     public void ShowSect(string sectId)
     {
-        _fallback.Texture = SectArt.Portrait(sectId);
+        string baseSect = sectId.Split(':', 2)[0];
+        _fallback.Texture = SectArt.Portrait(baseSect);
         if (_current != null) { _pivot.RemoveChild(_current); _current = null; }
         _fallback.Visible = true;
-        if (!_paths.TryGetValue(sectId, out var rel)) return;
+        string? rel = HeroModels.For(sectId) ?? _paths.GetValueOrDefault(sectId) ?? _paths.GetValueOrDefault(baseSect);
+        if (rel == null) return;
         if (!_cache.TryGetValue(sectId, out var node))
         {
             node = LoadFitted(Path.Combine(_rawDir, "models", rel));

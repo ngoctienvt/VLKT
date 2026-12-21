@@ -99,9 +99,37 @@
           ],
           "sources": {
             "damage": "jass:qym9f/aIy1 5 đợt 1.0s, r=320wc3 (5.0m), z8U(3.5+1.5L) (L1=500%), +60% non-boss; proc *2.0",
-            "unmodeled": "Tiêu hao 15 nội lực mỗi giây khi nhảy múa; giảm giãn cách theo thuộc tính vũ đạo DI9."
+            "matTich": "jass:aIy1 W9 OV=1+qd%+.6 (non-boss); qym9f uO SP5=320+32qo wc3; DI9 F9 nhịp, R2I(5/F9) nhịp"
           },
-          "nonBossDamageMult": 1.6
+          "nonBossDamageMult": 1.6,
+          "delay": 1
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thuy_yen_vu_dao",
+            "name": "Vũ Đạo",
+            "duration": 6,
+            "endsWithDance": true,
+            "negateControls": "Stun, Seal",
+            "negateControlsChancePct": 0,
+            "negateKnockbackChancePct": 0,
+            "modifiers": [
+              {
+                "source": "thuy_yen_vu_dao",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ],
+            "scaledMods": []
+          },
+          "sources": {
+            "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
+          }
         }
       ],
       "cast": {
@@ -109,8 +137,59 @@
         "anim": "Spell"
       },
       "sources": {
-        "vfx": "jass:zdt SPh=TYVT_effect11.mdl"
-      }
+        "vfx": "jass:zdt SPh=TYVT_effect11.mdl",
+        "dance": "jass:qym9f/aIy1 (SPP) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<15 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-15); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+      },
+      "dance": {
+        "manaPerPulse": 15,
+        "pulseEffectIndex": 0
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].NonBossDamageMult",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "add",
+          "caoCap": true,
+          "scale": 0.5
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 9,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 9,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Buff.NegateControlsChancePct",
+          "op": "set",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Buff.NegateKnockbackChancePct",
+          "op": "set",
+          "slot": 4
+        }
+      ]
     },
     "4": {
       "passive": true,
@@ -184,7 +263,35 @@
           ],
           "sources": {
             "damage": "jass:gmav0/uRks 3 đợt 1.0s, r=320wc3 (5.0m), z8U(4.2+1.8L) (L1=600%), đẩy lùi 150wc3 (non-boss); proc *1.5",
-            "unmodeled": "Tiêu hao 20 nội lực mỗi giây khi nhảy múa."
+            "matTich": "jass:gmav0 uO S4I=S4I+(1+qo%) (cộng phẳng); DI9 F9 nhịp, R2I(3/F9) nhịp"
+          },
+          "delay": 1
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thuy_yen_vu_dao",
+            "name": "Vũ Đạo",
+            "duration": 4,
+            "endsWithDance": true,
+            "negateControls": "Stun, Seal",
+            "negateControlsChancePct": 0,
+            "negateKnockbackChancePct": 0,
+            "modifiers": [
+              {
+                "source": "thuy_yen_vu_dao",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ],
+            "scaledMods": []
+          },
+          "sources": {
+            "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
           }
         }
       ],
@@ -193,8 +300,60 @@
         "anim": "Spell"
       },
       "sources": {
-        "vfx": "jass:gmav0/uRks S4U=TYVT_effect1.mdl, S4y=TYVT_target1.mdl"
-      }
+        "vfx": "jass:gmav0/uRks S4U=TYVT_effect1.mdl, S4y=TYVT_target1.mdl",
+        "dance": "jass:gmav0/uRks (S4v) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<20 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-20); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+      },
+      "dance": {
+        "manaPerPulse": 20,
+        "pulseEffectIndex": 0
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].FlatBase",
+          "op": "const",
+          "caoCap": true,
+          "base": 1
+        },
+        {
+          "path": "Effects[0].FlatBase",
+          "op": "add",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 9,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 9,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Buff.NegateControlsChancePct",
+          "op": "set",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Buff.NegateKnockbackChancePct",
+          "op": "set",
+          "slot": 4
+        }
+      ]
     },
     "6": {
       "tags": [
@@ -226,8 +385,8 @@
             "duration": 3
           },
           "sources": {
-            "buff": "jass:yXzkd/pOn7 3s z8K(80+20L) (100..280), ngưng trạng thái nhảy múa YeC2.",
-            "unmodeled": "Chỉ dùng để ngắt trạng thái đang nhảy múa."
+            "buff": "jass:yXzkd/pOn7 3s z8K(80+20L) (100..280), ngưng trạng thái nhảy múa YeC2. (endsDance)",
+            "matTich": "jass:yXzkd uO qo6% miễn làm chậm/tê liệt 3s"
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -238,6 +397,23 @@
               "perLevel": 20
             }
           ]
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "doan_van_mien_nhiem",
+            "name": "Đoạn Vân: miễn làm chậm, tê liệt",
+            "duration": 3,
+            "immuneControls": "Slow, Root",
+            "modifiers": []
+          },
+          "sources": {
+            "buff": "jass:yXzkd uO GetRandomReal(0,100) ≤ qo6: z8d(vm,1) z8d(a8,1) trong 3s"
+          }
         }
       ],
       "cast": {
@@ -246,7 +422,16 @@
       },
       "sources": {
         "vfx": "jass:yXzkd"
-      }
+      },
+      "endsDance": true,
+      "matTich": [
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "caoCap": true,
+          "chance": true
+        }
+      ]
     },
     "7": {
       "tags": [
@@ -293,6 +478,11 @@
                   "source": "thu_nguyet_phu",
                   "stat": "TakeExtraNgoaiPct",
                   "value": 0.1
+                },
+                {
+                  "source": "thu_nguyet_phu",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
                 }
               ]
             }
@@ -320,7 +510,51 @@
           ],
           "sources": {
             "damage": "jass:vw0et/wDie/zOi 6 đợt 1.0s, r=500wc3 (7.81m), z8U(3.5+1.5L) (L1=500%), Og +(8+2L)% 5s; proc thêm Og +10%.",
-            "unmodeled": "Tiêu hao 25 nội lực mỗi giây khi nhảy múa."
+            "matTich": "jass:zOi W9 z8m(OF, qd%); wDie qo7 (không kiểm uO, port theo uO) → zOH 6s z8t(R2I(.3×Agi)), không khi có Onv9; DI9 R2I(6/F9)"
+          },
+          "delay": 1,
+          "casterBuffPerHitChancePct": 0,
+          "casterBuffPerHit": {
+            "id": "thu_nguyet_yeu_quyet",
+            "name": "Thu Nguyệt Yếu Quyết",
+            "duration": 6,
+            "modifiers": [],
+            "scaledMods": [
+              {
+                "stat": "SucManh",
+                "base": 0.3,
+                "perLevel": 0,
+                "pctOfStat": true,
+                "pctOfStatKey": "ThanPhap"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thuy_yen_vu_dao",
+            "name": "Vũ Đạo",
+            "duration": 7,
+            "endsWithDance": true,
+            "negateControls": "Stun, Seal",
+            "negateControlsChancePct": 0,
+            "negateKnockbackChancePct": 0,
+            "modifiers": [
+              {
+                "source": "thuy_yen_vu_dao",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ],
+            "scaledMods": []
+          },
+          "sources": {
+            "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
           }
         }
       ],
@@ -329,8 +563,58 @@
         "anim": "Spell"
       },
       "sources": {
-        "vfx": "jass:vw0et/wDie VDN=TYVT_effect14_2.mdl, VDM=TYVT_target1.mdl"
-      }
+        "vfx": "jass:vw0et/wDie VDN=TYVT_effect14_2.mdl, VDM=TYVT_target1.mdl",
+        "dance": "jass:vw0et/wDie (VDd) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<25 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-25); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+      },
+      "dance": {
+        "manaPerPulse": 25,
+        "pulseEffectIndex": 0
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].HitBuffs[0].Modifiers[1].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].CasterBuffPerHitChancePct",
+          "op": "set",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 9,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 9,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Buff.NegateControlsChancePct",
+          "op": "set",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Buff.NegateKnockbackChancePct",
+          "op": "set",
+          "slot": 4
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -392,7 +676,35 @@
           ],
           "sources": {
             "damage": "jass:mnb9/urih 5 đợt 1.0s, r=360wc3 (5.625m), z8U(4.9+2.1L) (L1=700%), aura giảm 30% tốc chạy; proc *1.7",
-            "unmodeled": "Tiêu hao 30 nội lực mỗi giây khi nhảy múa."
+            "matTich": "jass:mnb9 W9 S9L=360+32qd wc3; uO S98×(1+qo%); DI9 R2I(5/F9)"
+          },
+          "delay": 1
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thuy_yen_vu_dao",
+            "name": "Vũ Đạo",
+            "duration": 6,
+            "endsWithDance": true,
+            "negateControls": "Stun, Seal",
+            "negateControlsChancePct": 0,
+            "negateKnockbackChancePct": 0,
+            "modifiers": [
+              {
+                "source": "thuy_yen_vu_dao",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ],
+            "scaledMods": []
+          },
+          "sources": {
+            "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
           }
         }
       ],
@@ -401,8 +713,71 @@
         "anim": "Spell"
       },
       "sources": {
-        "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl"
-      }
+        "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl",
+        "dance": "jass:mnb9/urih (S9D) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<30 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-30); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "sectGearXg": "jass:urih L60788 Xg: VrK kiểu T7 (Quang) thay vì fZ."
+      },
+      "dance": {
+        "manaPerPulse": 30,
+        "pulseEffectIndex": 0
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Radius",
+          "op": "add",
+          "scale": 0.5
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 9,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 9,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Buff.NegateControlsChancePct",
+          "op": "set",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Buff.NegateKnockbackChancePct",
+          "op": "set",
+          "slot": 4
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Quang",
+          "op": "enable"
+        }
+      ]
     },
     "9": {
       "passive": true,
@@ -442,8 +817,53 @@
         }
       ],
       "sources": {
-        "passiveMods": "jass:zwA A1==9 z8C/z8A(10+2L), wm/wO/EB/wB(.17+.03L)"
-      }
+        "passiveMods": "jass:zwA A1==9 z8C/z8A(10+2L), wm/wO/EB/wB(.17+.03L)",
+        "reactiveBuff": "jass:kNyg uO ô 9 khi múa, z8q ≤ 40 → zc4 z8A/z8C(10qo) 160 flaj, S9K khóa 800 flaj"
+      },
+      "reactiveBuff": {
+        "enabled": false,
+        "onAttacked": true,
+        "hpPctAtMost": 40,
+        "requireBuffId": "thuy_yen_vu_dao",
+        "cooldownKey": "thuy_yen_09_thien_lai",
+        "cooldownBase": 25,
+        "buff": {
+          "id": "thuy_yen_thien_lai_yeu_quyet",
+          "name": "Thiên Lại Yếu Quyết",
+          "duration": 5,
+          "modifiers": [
+            {
+              "source": "thuy_yen_thien_lai_yeu_quyet",
+              "stat": "NgoaiPhong",
+              "value": 0
+            },
+            {
+              "source": "thuy_yen_thien_lai_yeu_quyet",
+              "stat": "NoiPhong",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "matTich": [
+        {
+          "path": "ReactiveBuff.Enabled",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "ReactiveBuff.Buff.Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 10
+        },
+        {
+          "path": "ReactiveBuff.Buff.Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 10
+        }
+      ]
     },
     "10": {
       "tags": [
@@ -513,7 +933,42 @@
           ],
           "sources": {
             "damage": "jass:hI1j5/jsrjt 5 đợt 1.0s, r=400wc3 (6.25m), z8U(7.7+3.3L) (L1=1100%), zz5(30, 1.5s), aura -30% tốc đánh, hết múa hồi 30% HP; proc *2.0",
-            "unmodeled": "Tiêu hao 35 nội lực mỗi giây khi nhảy múa; hồi 30% sinh lực khi kết thúc."
+            "matTich": "jass:jsrjt uO SJ6×(1+qo%) mỗi nhịp; hI1j5 W9 z8M(R2I(qd%×BlzGetUnitBaseDamage)) suốt múa; DI9 R2I(5/F9)"
+          },
+          "delay": 1
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thuy_yen_vu_dao",
+            "name": "Vũ Đạo",
+            "duration": 6,
+            "endsWithDance": true,
+            "negateControls": "Stun, Seal",
+            "negateControlsChancePct": 0,
+            "negateKnockbackChancePct": 0,
+            "modifiers": [
+              {
+                "source": "thuy_yen_vu_dao",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ],
+            "scaledMods": [
+              {
+                "stat": "NgoaiCong",
+                "base": 0,
+                "perLevel": 0,
+                "pctOfStat": true
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
           }
         }
       ],
@@ -522,8 +977,78 @@
         "anim": "Spell"
       },
       "sources": {
-        "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl"
-      }
+        "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl",
+        "dance": "jass:hI1j5/jsrjt (S4j) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<35 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-35); kết thúc (cả khi bị ngắt) z8w(.3); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "sectGearXF": "jass:67744 hI1j5 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:hI1j5 L67743 SJ6×(1+.1Nx[30])."
+      },
+      "dance": {
+        "manaPerPulse": 35,
+        "pulseEffectIndex": 0,
+        "endHealPctMaxHp": 0.3
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].WaveGrowthPct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 9,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 9,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Buff.NegateControlsChancePct",
+          "op": "set",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Buff.NegateKnockbackChancePct",
+          "op": "set",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].Buff.ScaledMods[0].Base",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -566,7 +1091,27 @@
           "buff": {
             "id": "thien_hoa_diem_huong",
             "name": "Thiên Hỏa Diễm Hương",
-            "duration": 60
+            "duration": 60,
+            "scaledMods": [
+              {
+                "stat": "NgoaiCong",
+                "base": 0.1,
+                "perLevel": 0.01,
+                "pctOfStat": true
+              }
+            ],
+            "modifiers": [
+              {
+                "source": "thien_hoa_diem_huong",
+                "stat": "BoQuaNeTranhPct",
+                "value": 0
+              },
+              {
+                "source": "thien_hoa_diem_huong",
+                "stat": "VoCuPct",
+                "value": 0
+              }
+            ]
           },
           "procs": [
             {
@@ -590,7 +1135,8 @@
           ],
           "sources": {
             "buff": "jass:vG7r9/vqn1/zBa channel 2s, r=800wc3 (12.5m), 60s: công gốc +(10+1L)%, Bc +(15+5L)%; proc ES +20%.",
-            "unmodeled": "Tăng thêm (10+1L)% công kích ngoại công cơ bản (BlzGetUnitBaseDamage)."
+            "baseDamage": "jass:vqn1/zBa mỗi đồng minh anh hùng trong 800wc3: z8M(floor((.1+.01L) × BlzGetUnitBaseDamage của chính người nhận)) (+công kích gốc = Ngoại công).",
+            "matTich": "jass:vG7r9 Se7=qd11 → zBa z8m(wg); Se8=qo11% → z8m(co)"
           },
           "buffMods": [
             {
@@ -599,6 +1145,33 @@
               "perLevel": 0.05
             }
           ]
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thuy_yen_vu_dao",
+            "name": "Vũ Đạo",
+            "duration": 2,
+            "endsWithDance": false,
+            "negateControls": "Stun, Seal",
+            "negateControlsChancePct": 0,
+            "negateKnockbackChancePct": 0,
+            "modifiers": [
+              {
+                "source": "thuy_yen_vu_dao",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ],
+            "scaledMods": []
+          },
+          "sources": {
+            "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
+          }
         }
       ],
       "cast": {
@@ -607,8 +1180,55 @@
         "channelSeconds": 2
       },
       "sources": {
-        "vfx": "jass:vG7r9/vqn1 SeH=TYVT_effect19.mdl, Sei=TYVT_thienhoa5.mdl, SeX=TYVT_target1.mdl"
-      }
+        "vfx": "jass:vG7r9/vqn1 SeH=TYVT_effect19.mdl, Sei=TYVT_thienhoa5.mdl, SeX=TYVT_target1.mdl",
+        "castBlockedWhileDancing": "jass:VWC(lk,false) tắt ô 3,5,7,8,10,11,13,14 khi đang múa"
+      },
+      "castBlockedWhileDancing": true,
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set"
+        },
+        {
+          "path": "Effects[0].Buff.Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 9,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 9,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Buff.NegateControlsChancePct",
+          "op": "set",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Buff.NegateKnockbackChancePct",
+          "op": "set",
+          "slot": 4
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -635,7 +1255,7 @@
           "kind": "Dash",
           "shape": "Line",
           "dashDistance": 11.72,
-          "dashSpeed": 25.0,
+          "dashSpeed": 25,
           "sources": {
             "dash": "jass:egrs/zcr/ox6q cự li tối đa 250+50L wc3 (3.9..11.72m), tốc xpxd=50/flaj (25m/s)"
           }
@@ -652,11 +1272,17 @@
                 "source": "dap_van_xao_bo",
                 "stat": "ControlImmunePct",
                 "value": 100
+              },
+              {
+                "source": "dap_van_xao_bo",
+                "stat": "DamageAmplificationPct",
+                "value": 0
               }
             ]
           },
           "sources": {
-            "buff": "jass:egrs/zca 1.0+0.2L giây miễn nhiễm sát thương và trạng thái bất lợi."
+            "buff": "jass:egrs/zca 1.0+0.2L giây miễn nhiễm sát thương và trạng thái bất lợi.",
+            "matTich": "jass:zca uO z8m(wn, qo%)"
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -671,7 +1297,15 @@
       },
       "sources": {
         "vfx": "jass:zcr"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].Buff.Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -703,27 +1337,6 @@
       },
       "effects": [
         {
-          "kind": "ApplyBuff",
-          "shape": "SelfCircle",
-          "buff": {
-            "id": "loan_phung_hoi_mau",
-            "name": "Loan Phụng Cửu Thiên",
-            "duration": 9
-          },
-          "sources": {
-            "buff": "jass:iq7m mỗi giây hồi 15% MaxHP (z8w .15)"
-          },
-          "targetTeam": "Self",
-          "radius": 0.1,
-          "buffMods": [
-            {
-              "stat": "HpRegenPct",
-              "base": 0.15,
-              "perLevel": 0
-            }
-          ]
-        },
-        {
           "kind": "AoE",
           "damageKind": "Physical",
           "element": "Hoa",
@@ -736,10 +1349,38 @@
           "nonBossTargetHpLossPct": 10,
           "sources": {
             "damage": "jass:wI8kd/iq7m 9 đợt 1.0s, r=600wc3 (9.375m), z8U(7+3L) (L1=1000%), aS=true, zz3 Hỏa (+50% non-boss), zdk(-10% HP hiện tại non-boss).",
-            "unmodeled": "Tiêu hao 40 nội lực mỗi giây khi nhảy múa. Bị động: mọi vũ đạo đánh trúng có (10+3L)% (13..40%) hồi 3% sinh lực bản thân (VWA)."
+            "matTich": "jass:iq7m z8w(.15+qd%); wI8kd uO SMV×(1+qo%); DI9 R2I(9/F9)"
           },
           "ignoreDodge": true,
-          "nonBossDamageMult": 1.5
+          "nonBossDamageMult": 1.5,
+          "delay": 1
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "thuy_yen_vu_dao",
+            "name": "Vũ Đạo",
+            "duration": 10,
+            "endsWithDance": true,
+            "negateControls": "Stun, Seal",
+            "negateControlsChancePct": 0,
+            "negateKnockbackChancePct": 0,
+            "modifiers": [
+              {
+                "source": "thuy_yen_vu_dao",
+                "stat": "MienDichPct",
+                "value": 0
+              }
+            ],
+            "scaledMods": []
+          },
+          "sources": {
+            "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
+          }
         }
       ],
       "cast": {
@@ -747,8 +1388,72 @@
         "anim": "Spell"
       },
       "sources": {
-        "vfx": "jass:wI8kd SMg=TYVT_tranphai.mdl, SMF=TYLN_LoanPhuongCuuThien.mdl"
-      }
+        "vfx": "jass:wI8kd SMg=TYVT_tranphai.mdl, SMF=TYLN_LoanPhuongCuuThien.mdl",
+        "dance": "jass:wI8kd/iq7m (SMS) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<40 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-40); mỗi nhịp z8w(.15); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "danceHitHeal": "jass:VWA → chory: mỗi kẻ địch trúng nhịp vũ đạo, cấp ô 13>0 và GetRandomReal(0,100)<=10+3L thì z8w(.03)"
+      },
+      "dance": {
+        "manaPerPulse": 40,
+        "pulseEffectIndex": 0,
+        "pulseHealPctMaxHp": 0.15
+      },
+      "danceHitHeal": {
+        "chanceBase": 10,
+        "chancePerLevel": 3,
+        "healPctMaxHp": 0.03
+      },
+      "matTich": [
+        {
+          "path": "Dance.PulseHealPctMaxHp",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 9,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[1].Buff.Modifiers[0].Value",
+          "op": "set",
+          "slot": 9,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Buff.NegateControlsChancePct",
+          "op": "set",
+          "slot": 2
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "slot": 4
+        },
+        {
+          "path": "Effects[1].Buff.NegateKnockbackChancePct",
+          "op": "set",
+          "slot": 4
+        }
+      ]
     },
     "14": {
       "tags": [
@@ -841,8 +1546,10 @@
         }
       ],
       "sources": {
-        "handler": "jass:DVq7/kAqn/zE5 + oJ0mi B2==16"
-      }
+        "handler": "jass:DVq7/kAqn/zE5 + oJ0mi B2==16",
+        "castBlockedWhileDancing": "jass:VWC(lk,false) tắt ô 3,5,7,8,10,11,13,14 khi đang múa"
+      },
+      "castBlockedWhileDancing": true
     }
   }
 }

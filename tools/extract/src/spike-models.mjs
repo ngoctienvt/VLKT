@@ -13,7 +13,7 @@ import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
  *  5) Effect with particle emitters (effect có particle)
  */
 async function main() {
-  const outDir = 'E:/VoLamKyTruyen/spikes/models';
+  const outDir = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/spikes/models';
   fs.mkdirSync(outDir, { recursive: true });
   const resolver = new AssetResolver();
   await resolver.open();

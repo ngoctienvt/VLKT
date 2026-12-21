@@ -66,7 +66,8 @@
     },
     "3": {
       "tags": [
-        "con"
+        "con",
+        "cbq_tuy_diep"
       ],
       "range": 2.34,
       "vfx": {
@@ -113,7 +114,27 @@
       },
       "sources": {
         "vfx": "jass:kD6cg Djx=CBB_targeteffect41.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": false,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "4": {
       "tags": [
@@ -172,7 +193,25 @@
           ],
           "sources": {
             "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-            "unmodeled": "Xác suất 25% trộm 1 vật phẩm thu thập từ quái khu luyện công. Bonus trang bị Xg>0 (z1L): gây độc sát 99*Thân pháp + Độc sát trong 15s."
+            "unmodeled": "Bonus trang bị Xg>0 (z1L): gây độc sát 99*Thân pháp + Độc sát trong 15s. Mật tịch uO/qo ô 4.",
+            "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
+          },
+          "stealItemChancePct": 25
+        },
+        {
+          "kind": "Damage",
+          "damageKind": "Poison",
+          "shape": "Single",
+          "statScale": 99,
+          "statScalePerLevel": 0,
+          "dotPotentialKind": "ThanPhap",
+          "waves": 15,
+          "waveInterval": 1,
+          "delay": 1,
+          "ignoreDodge": true,
+          "enabled": false,
+          "sources": {
+            "damage": "jass:z1L/uaiw (Xg>0, B2==11): 15 nhịp mỗi 32 flaj (1s) VrK(ur) 99×Thân pháp + Độc sát"
           }
         }
       ],
@@ -183,8 +222,22 @@
         "hasteScaled": true
       },
       "sources": {
-        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl"
-      }
+        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
+        "unmodeled": "Mật tịch uO/qo ô 4.",
+        "sectGearXg": "jass:lPxu6 L90248 B2==11 và Xg>0: z1L độc 15s."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StealItemChancePct",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        }
+      ]
     },
     "5": {
       "tags": [
@@ -213,7 +266,9 @@
           "buff": {
             "id": "ne_thu_cong",
             "name": "Nê Thu Công",
-            "duration": 180
+            "duration": 180,
+            "tickInterval": 0.09375,
+            "cleanseControls": "Slow, Stun, Seal"
           },
           "procs": [
             {
@@ -237,7 +292,8 @@
           ],
           "sources": {
             "buff": "jass:zde/pF57 180s: ED +(10+3L)%; proc Od +30%",
-            "unmodeled": "Mỗi điểm Thân pháp tăng thêm 1 Né tránh (dynamic stat conversion). Mỗi 3s có xác suất (25+5L)% (30..75%) xóa chậm/choáng/điểm huyệt."
+            "buffThanPhap": "jass:zde SJO=(.1+.03L)×ED + BH: cộng thêm Thân pháp (chụp lúc thi triển) vào Né tránh",
+            "cleanse": "jass:zde SJB=25+5L, pF57 mỗi flaj đếm SJn, cứ 3 nhịp (3/32s) GetRandomReal(0,100)<=SJB thì gỡ Mf (chậm, zzT), fy (choáng, zzQ), ap (phong bế, zzj)"
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -246,8 +302,23 @@
               "stat": "NeTranhPct",
               "base": 0.1,
               "perLevel": 0.03
+            },
+            {
+              "stat": "NeTranh",
+              "base": 0,
+              "perLevel": 0,
+              "perStat": "ThanPhap",
+              "stepBase": 1,
+              "perStep": 1
+            },
+            {
+              "stat": "DodgeCapBonus",
+              "base": 0,
+              "perLevel": 0
             }
-          ]
+          ],
+          "buffCleanseChanceBase": 25,
+          "buffCleanseChancePerLevel": 5
         }
       ],
       "cast": {
@@ -257,7 +328,23 @@
       },
       "sources": {
         "vfx": "jass:zwV DJ1=CBB_buff7.mdx"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].BuffMods[0].Base",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "set"
+        },
+        {
+          "path": "Effects[0].Buff.DamageNegateChancePct",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -316,12 +403,66 @@
           },
           "sources": {
             "buff": "jass:qhdr/mKp9t/zB0/zBw channel 2s (haste), học trộm buff chủ động đồng đội (r=400wc3) hoặc ngẫu nhiên 1/9 buff môn phái khác trong 10+2L giây.",
-            "unmodeled": "Sao chép buff chủ động của 9 môn phái khác (VW5)."
+            "copyBuff": "jass:mKp9t/zB0 đồng minh anh hùng đầu tiên trong 400wc3 → zBw: B2 1,2,3,4,5,8,10,15,16 → D4i 1..9, không thì GetRandomInt(1,9); zw2 c2=min(L7,8), F9=10+2L: zdY TLVT12, znK TLTT9, zEm DGT8, zEG DGC9, zdv NMK7, zle VDB11, zOy CBQ12, zdS CLTS12, zBr(zBa) TYVT11, tất cả chỉ lên người thi triển",
+            "matTich": "jass:zw2 uO F9 += qo"
           },
           "targetTeam": "Self",
           "radius": 0.1,
           "buffDurationBase": 10,
-          "buffDurationPerLevel": 2
+          "buffDurationPerLevel": 2,
+          "copyBuff": {
+            "radius": 6.25,
+            "levelCap": 8,
+            "durationBase": 10,
+            "durationPerLevel": 2,
+            "sources": [
+              {
+                "sectId": "thieu_lam",
+                "branch": "vo_tong",
+                "skillId": "thieu_lam_vt_12"
+              },
+              {
+                "sectId": "thieu_lam",
+                "branch": "thien_tong",
+                "skillId": "thieu_lam_tt_09"
+              },
+              {
+                "sectId": "duong_gia",
+                "branch": "thuong_ky",
+                "skillId": "duong_gia_08"
+              },
+              {
+                "sectId": "duong_gia",
+                "branch": "cung_ky",
+                "skillId": "duong_gia_ck_09"
+              },
+              {
+                "sectId": "nga_my",
+                "branch": "phat_gia",
+                "skillId": "nga_my_07"
+              },
+              {
+                "sectId": "vo_dang",
+                "branch": "tuc_gia",
+                "skillId": "vo_dang_tg_11"
+              },
+              {
+                "sectId": "cai_bang",
+                "branch": "tinh_y",
+                "skillId": "cai_bang_ty_12"
+              },
+              {
+                "sectId": "con_lon",
+                "branch": "thien_su",
+                "skillId": "con_lon_12"
+              },
+              {
+                "sectId": "thuy_yen",
+                "branch": "vu_tien",
+                "skillId": "thuy_yen_11"
+              }
+            ]
+          }
         }
       ],
       "cast": {
@@ -332,7 +473,14 @@
       },
       "sources": {
         "vfx": "jass:mKp9t SQU=CBB_thaulong.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].CopyBuff.DurationBase",
+          "op": "add",
+          "caoCap": true
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -368,30 +516,54 @@
                 "stat": "ControlImmunePct",
                 "value": 100
               }
+            ],
+            "tickInterval": 1,
+            "victimStatPctMods": [
+              {
+                "stat": "NgoaiPhong",
+                "pct": 0,
+                "add": true
+              },
+              {
+                "stat": "NoiPhong",
+                "pct": 0,
+                "add": true
+              }
             ]
           },
           "sources": {
             "buff": "jass:lKcp/ukh9 180s: hồi (10+1L)% MaxHP/s + fT +100 (miễn nhiễm trạng thái xấu).",
-            "unmodeled": "Di chuyển sẽ ngắt trạng thái thi triển."
+            "channel": "jass:lKcp VaE 180s, giữ lệnh fanofknives; ukh9 mỗi 32 nhịp (1s) còn đúng lệnh thì hồi (.1+.01L)×MaxHP, đổi lệnh (đi/đánh/chiêu khác) thì kết thúc và gỡ fT; W9 Sag/Sal = R2I(qd%×giáp / E2)"
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "buffMods": [
-            {
-              "stat": "HpRegenPct",
-              "base": 0.1,
-              "perLevel": 0.01
-            }
-          ]
+          "buffMods": [],
+          "buffTickHealPctBase": 0.1,
+          "buffTickHealPctPerLevel": 0.01
         }
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "channelSeconds": 180,
+        "buffEndsWithChannel": true,
+        "barLabel": "Khất Thiên Thảo Địa"
       },
       "sources": {
         "vfx": "jass:lKcp Sai=Abilities/Spells/Other/Drain/DrainTarget.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "9": {
       "passive": true,
@@ -464,7 +636,48 @@
                 {
                   "source": "ba_vuong_ta_giap",
                   "stat": "TakeExtraNgoaiPct",
-                  "value": 0.12000000000000001
+                  "value": 0.1
+                }
+              ],
+              "modifierPerLevel": 0.02
+            },
+            {
+              "id": "ba_vuong_ta_giap_noi",
+              "name": "Bá Vương Tạ Giáp: chịu thêm nội công",
+              "isDebuff": true,
+              "duration": 30,
+              "skipWhenZero": true,
+              "modifiers": [
+                {
+                  "source": "ba_vuong_ta_giap_noi",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "id": "ba_vuong_ta_giap_bk",
+              "name": "Bá Vương Tạ Giáp: giảm phòng thủ bạo kích",
+              "isDebuff": true,
+              "duration": 30,
+              "victimStatPctMods": [
+                {
+                  "stat": "PhongThuBaoKich",
+                  "pct": 0
+                }
+              ]
+            },
+            {
+              "id": "ba_vuong_ta_giap_ev",
+              "name": "Bá Vương Tạ Giáp: giảm kháng sát thương bạo kích",
+              "isDebuff": true,
+              "duration": 30,
+              "skipWhenZero": true,
+              "modifiers": [
+                {
+                  "source": "ba_vuong_ta_giap_ev",
+                  "stat": "GiamStBaoKichPct",
+                  "value": 0
                 }
               ]
             }
@@ -491,7 +704,8 @@
             }
           ],
           "sources": {
-            "buff": "jass:zZ2pa/kM03y/zFn channel 1s (haste), 30s: Og +(10+2L)%; proc EV -30%"
+            "buff": "jass:zZ2pa/kM03y/zFn channel 1s (haste), 30s: Og +(10+2L)%; proc EV -30%",
+            "matTich": "jass:zFn Og .1+.02L+qd%, OF qd%; uO E8 −R2I(qo%×E8)"
           }
         }
       ],
@@ -502,12 +716,39 @@
         "hasteScaled": true
       },
       "sources": {
-        "vfx": "jass:zFn SnL=CBB_effect3.mdl"
-      }
+        "vfx": "jass:zFn SnL=CBB_effect3.mdl",
+        "kinhMachNx30": "jass:zFn L56500 Snz=.08Nx[30]: mục tiêu EV −Snz trong 30s."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].HitBuffs[2].VictimStatPctMods[0].Pct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].HitBuffs[3].Modifiers[0].Value",
+          "op": "set",
+          "base": 0,
+          "scale": -0.08
+        }
+      ]
     },
     "11": {
       "tags": [
-        "con"
+        "con",
+        "cbq_tuy_diep"
       ],
       "range": 7.8125,
       "vfx": {
@@ -554,12 +795,16 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "damageMultiplier": 1
+              "damageMultiplier": 1,
+              "damageStat": "ThanPhap",
+              "damageStatStep": 15,
+              "damageStatMultCap": 2.5
             }
           ],
           "sources": {
             "damage": "jass:aaqjk/ft9k8 thức 1: 4 đợt 0.24s, r=280wc3 (4.375m), z8U(5.6+2.4L) (L1=800%), zzQ(30, 1.0s) (mô tả ghi 2s — theo JASS)",
-            "unmodeled": "Thiên Hạ Vô Cẩu: mỗi 15 Thân pháp tăng +1% lực tấn công, tối đa +250% (hàm zc1)."
+            "unresolved": "Thiên Hạ Vô Cẩu trong JASS lăn một lần và nhân cả thức 1 lẫn thức 2 (SCP, SCM); port mới gắn hệ số zc1 vào thức 1.",
+            "thienHaVoCau": "jass:aaqjk/zc1 khi phát động Thiên Hạ Vô Cẩu (7+L% , trần 80%) sát thương ×(1+floor(BH/15)×0.01), trần ×2.5"
           },
           "hitBuffs": [
             {
@@ -600,8 +845,54 @@
         "anim": "Spell Five"
       },
       "sources": {
-        "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl"
-      }
+        "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl",
+        "sectGearXF": "jass:59472 aaqjk XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+      },
+      "castImmunity": {
+        "enabled": false,
+        "controls": "Seal, Confuse",
+        "knockback": true
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -633,14 +924,47 @@
             "duration": 20
           },
           "sources": {
-            "buff": "jass:wty0/oRc0 channel 1.5s (haste), 20s (tối đa 60s): hóa giải (69+3L)% sát thương nội ngoại công (72..99%).",
-            "unmodeled": "Hóa giải riêng (30+3L)% sát thương độc (33..60%)."
+            "buff": "jass:wty0/oRc0/zBb channel 1.5s (haste), thời gian zV8(20) tối đa 60s: z8m(Ab,.69+.03L) giảm cố định mọi sát thương ×(1−Ab) (không phải xác suất), z8m(DsW,.3+.03L) giảm thêm sát thương độc (zqi L105740)."
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "damageNegateBase": 69,
-          "damageNegatePerLevel": 3,
-          "buffDurationCap": 60
+          "buffDurationCap": 60,
+          "buffMods": [
+            {
+              "stat": "MienDichPct",
+              "base": 0.69,
+              "perLevel": 0.03
+            },
+            {
+              "stat": "PoisonTakenReducePct",
+              "base": 0.3,
+              "perLevel": 0.03
+            }
+          ]
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buffDurationCap": 60,
+          "buff": {
+            "id": "thau_thien_hoan_nhat_uo",
+            "name": "Thâu Thiên Hoán Nhật: miễn khống chế",
+            "duration": 20,
+            "immuneControls": "Stun, Root, Seal, Confuse",
+            "modifiers": [
+              {
+                "source": "thau_thien_hoan_nhat_uo",
+                "stat": "KnockbackResistPct",
+                "value": 1
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:zBb uO z8d f5/WL/a8/af/Wf"
+          }
         }
       ],
       "cast": {
@@ -651,12 +975,35 @@
       },
       "sources": {
         "vfx": "jass:wty0"
-      }
+      },
+      "castImmunity": {
+        "enabled": false,
+        "controls": "Slow, Stun, Root, Wounded, Seal, Confuse",
+        "knockback": true
+      },
+      "matTich": [
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[0].BuffMods[1].Base",
+          "op": "add",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable",
+          "caoCap": true
+        }
+      ]
     },
     "13": {
       "tags": [
         "con",
-        "tran_phai"
+        "tran_phai",
+        "cbq_tuy_diep"
       ],
       "range": 9.375,
       "vfx": {
@@ -748,7 +1095,26 @@
       },
       "sources": {
         "vfx": "jass:zcK/zAg7 SAO=CBB_thienhavc1.mdl, SA1=CBB_thienhavc3.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].Radius",
+          "op": "add",
+          "scale": 0.03125
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [

@@ -26,6 +26,10 @@ public sealed class ProgressionState
     public int MilitaryRank { get; set; }
     public int MilitaryExchanges { get; set; }
     public RepeatableQuestState Repeatable { get; set; } = new();
+    /// <summary>Cổ Mẫu (Ngũ Độc Cổ Sư): hệ, độ đói khát, số Cổ.</summary>
+    public CoMauState CoMau { get; set; } = new();
+    /// <summary>Linh Điêu (Thúy Yên Linh Nữ): cấp, độ đói khát, ngũ hành.</summary>
+    public LinhDieuState LinhDieu { get; set; } = new();
     public Dictionary<string,int> GatherLevels { get; set; } = new();
     public Dictionary<string,int> GatherExperience { get; set; } = new();
     public Dictionary<int, int> MilitarySupplies { get; set; } = new();
@@ -65,6 +69,12 @@ public sealed class ProgressionState
     public long TotalHoatBat { get; set; }
     public int HoatBat { get; set; } = 0;        // Điểm Hoạt Bát
     public int NguSacChiTinh { get; set; } = 0;  // Ngũ Sắc Chi Tinh
+    /// <summary>Gk: Ngọn Lửa đã tích theo màu 1..5 (Thánh Hỏa Đàn).</summary>
+    public Dictionary<int, int> ThanhHoaFlames { get; set; } = new();
+    /// <summary>cD: Túi Dụng Cụ 1..8 (Yến Tiệc Bang Hội).</summary>
+    public Dictionary<int, int> ToolBag { get; set; } = new();
+    /// <summary>cu: Lệnh Bài Bang Hội.</summary>
+    public int GuildTokens { get; set; }
     public long ChanKhi { get; set; } = 0;
 
     public int GetPoint(string key) => key switch
@@ -166,6 +176,18 @@ public sealed class ProgressionState
     public int TranPhaiBookLevel { get; set; } = 0; // CS4+
     /// <summary>Bậc Mật Tịch môn phái (map gốc qL: 0 = chưa có, 1 = Sơ Cấp, 2 = Cao Cấp).</summary>
     public HashSet<int> JianghuTomes { get; set; } = new();
+    /// <summary>Mật Tịch Giang Hồ: cấp từng cuốn (map gốc Ni[c8], 1..10). Cuốn có trong JianghuTomes mà thiếu ở đây coi là cấp 1.</summary>
+    public Dictionary<int, int> JianghuTomeLevels { get; set; } = new();
+    /// <summary>Cuốn Mật Tịch Giang Hồ đang dùng (map gốc DPI, 0 = không).</summary>
+    public int JianghuEquipped { get; set; }
+    /// <summary>Danh hiệu đã kích hoạt (D32), xem TitleRules.</summary>
+    public List<int> Titles { get; set; } = new();
+    /// <summary>SDK: danh hiệu đang hiển thị (0 = tắt).</summary>
+    public int DisplayTitle { get; set; }
+    /// <summary>wL − FD: số lần vượt qua phụ bản.</summary>
+    public int DungeonClears { get; set; }
+    /// <summary>Ah: tự động nuôi dưỡng Cây Tứ Linh (thiết lập ô 8 của map gốc).</summary>
+    public bool TuLinhAuto { get; set; }
     public int MatTichTier { get; set; } = 0;
     /// <summary>Cấp tu luyện Mật Tịch môn phái (map gốc qV: 0..100). Mỗi 10 cấp mở 1 tầng kỹ năng ô 14.</summary>
     public int MatTichLevel { get; set; } = 0;
@@ -174,6 +196,10 @@ public sealed class ProgressionState
     /// <summary>Tầng phụ Mật Tịch Cao Cấp theo JASS oJ0mi: rl[lk] = qV / 10 khi qL == 2 (0..10).</summary>
     public int MatTichCaoCapLevel => MatTichTier >= 2 ? Math.Clamp(MatTichLevel / 10, 0, 10) : 0;
     public HashSet<string> ClaimedRewards { get; set; } = new();
+    /// <summary>Yếu quyết đã nâng Cao Cấp (map gốc qn == 2), theo chỉ số 1..12.</summary>
+    public List<int> YeuQuyetCaoCap { get; set; } = new();
+    /// <summary>Yếu quyết đang khảm vào 5 ô mật tịch (map gốc ql[1..5]; 0 = trống).</summary>
+    public List<int> YeuQuyetSlots { get; set; } = new();
 
     public static long ExpRequiredForLevel(int level) => 100L * level * level;
 
@@ -405,6 +431,8 @@ public sealed class ProgressionState
     public List<StatModifier> GetProgressionModifiers(string? sectId = null, string? branchId = null)
     {
         var mods = new List<StatModifier>();
+        mods.AddRange(JianghuTomeRules.Modifiers(this));
+        mods.AddRange(TitleRules.Modifiers(this));
         if (ChuyenSinh > 0)
         {
             // Theo bản gốc z1K (war3map.deob.j:91097): mọi hướng +35*CS cả 4 tiềm năng + hiệu ứng theo nhánh

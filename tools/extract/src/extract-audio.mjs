@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { AssetResolver } from './archive.mjs';
 
-const ROOT = 'E:/VoLamKyTruyen';
+const ROOT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '';
 const JASS_PATH = path.join(ROOT, 'data/raw/war3map.readable.j');
 const OUT_ROOT = path.join(ROOT, 'data/raw/audio');
 const OUT_SKILLS = path.join(OUT_ROOT, 'skills');
@@ -29,7 +29,7 @@ const reAll = /"([^"]+\.mp3)"/gi;
 while ((m = reAll.exec(jass)) !== null) {
   const mp3Path = m[1].replace(/\\\\/g, '\\');
   if (mp3Path.toLowerCase().includes('vlktmusic')) continue;
-  const base = path.basename(mp3Path).toLowerCase();
+  const base = path.win32.basename(mp3Path).toLowerCase();
   if (!skillSounds.has(base)) {
     skillSounds.set(base, {
       mp3Path,

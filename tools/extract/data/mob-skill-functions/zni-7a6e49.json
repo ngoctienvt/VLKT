@@ -1,0 +1,41 @@
+{
+  "functionName": "znI",
+  "template": "area",
+  "jass": "znI → mWekt: ảo ảnh e00K 1.6s, nhịp đầu (0.4s) gọi zgi; zgi → ure7: 30 nhịp cách 0.15s tại điểm đích r160, FE nội, Choáng 50%/1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 2.5,
+    "damageKind": "Internal",
+    "waves": 30,
+    "waveInterval": 0.15,
+    "delay": 0.55,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_zgi",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 50,
+        "duration": 1
+      }
+    ],
+    "fixedPoint": true
+  },
+  "vfx": [
+    {
+      "kind": "scatter",
+      "model": "VDK_trienmongbuff.mdl",
+      "anchor": "target",
+      "square": true,
+      "radius": 3.4375,
+      "repeat": 30,
+      "at": 0.55,
+      "every": 0.15
+    }
+  ],
+  "sources": {
+    "timer": "jass:znI V5a .4 → mWekt, j9=4; j9==4 → zgi",
+    "zgi": "như zgi: V5a .15 ×30, r160 tại yB/yO, VrK WV FE, zzQ 50/1",
+    "image": "jass:znI CreateUnit e00K (ThienDien_2) chỉ để hiển thị"
+  }
+}

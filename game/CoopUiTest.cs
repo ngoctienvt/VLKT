@@ -93,7 +93,7 @@ public partial class MainController
     {
         string who = host ? "host" : "client";
         var t = GetTree();
-        Net.OnDeathStateChanged += (dead, cd, killer) => GD.Print($"[COOP_DEATH] {who} nhận trạng thái của chính mình: dead={dead} đếm ngược={cd:F1} kẻ hạ gục='{killer}'");
+        Net.OnDeathStateChanged += (dead, cd, killer, _) => GD.Print($"[COOP_DEATH] {who} nhận trạng thái của chính mình: dead={dead} đếm ngược={cd:F1} kẻ hạ gục='{killer}'");
         if (!host) t.CreateTimer(14).Timeout += () => { Net.SendChatOrCommand("/die"); GD.Print("[COOP_DEATH] client tự /die"); };
         if (!host) t.CreateTimer(17).Timeout += () => { GD.Print($"[COOP_DEATH] client thấy: {PartyHp()}"); CoopShot("coop-death-client-self"); };
         if (!host) t.CreateTimer(20).Timeout += () => { var r = Net.DoUiAction("respawn_town"); GD.Print($"[COOP_DEATH] client chọn về thành ok={r.Ok} msg={r.Message}"); };

@@ -2,7 +2,7 @@
 import fs from 'fs';
 import { iconPathFor, dropModelFor } from './item-icon-map.mjs';
 
-const file = 'E:/VoLamKyTruyen/game/Content/items.json';
+const file = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/game/Content/items.json';
 const items = JSON.parse(fs.readFileSync(file, 'utf8'));
 for (const it of items) {
   it.iconPath = iconPathFor(it);

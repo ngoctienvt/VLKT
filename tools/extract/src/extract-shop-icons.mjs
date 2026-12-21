@@ -10,7 +10,7 @@ import { AssetResolver } from './archive.mjs';
 import { parseObjectMod, parseIniTxt } from './parsers/objects.mjs';
 import { textureToPngBuffer } from './parsers/blp.mjs';
 
-const ROOT = 'E:/VoLamKyTruyen';
+const ROOT = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '';
 const OUT_DIR = path.join(ROOT, 'data/raw/icons/shop');
 const CATALOG_PATH = path.join(ROOT, 'game/Content/npc-catalog.json');
 const ITEMS_PATH = path.join(ROOT, 'game/Content/items.json');

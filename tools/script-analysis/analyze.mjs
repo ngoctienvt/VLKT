@@ -9,9 +9,9 @@
 import fs from 'fs';
 import path from 'path';
 
-const DEOB_FILE = 'E:/VoLamKyTruyen/data/_spike/war3map.deob.j';
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
-const RENAME_MAP_FILE = 'E:/VoLamKyTruyen/tools/script-analysis/rename-map.json';
+const DEOB_FILE = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/war3map.deob.j';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
+const RENAME_MAP_FILE = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/tools/script-analysis/rename-map.json';
 
 function loadJsonSafe(p, fallback = {}) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fallback; }

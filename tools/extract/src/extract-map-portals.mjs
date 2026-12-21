@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const jass = fs.readFileSync(path.join(RAW_DIR, 'war3map.readable.j'), 'utf8');
 const lines = jass.split(/\r?\n/);
 

@@ -4,7 +4,7 @@
  */
 import fs from 'fs';
 
-export const JASS_PATH = 'E:/VoLamKyTruyen/data/raw/war3map.readable.j';
+export const JASS_PATH = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/war3map.readable.j';
 
 /** Tách file thành { name, header, body, startLine } cho từng function. */
 export function loadJass(path = JASS_PATH) {

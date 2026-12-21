@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '');
 const RAW=path.join(ROOT,'data/raw');
 const OUT=path.join(RAW,'sandbox-dump');
 const catalog=JSON.parse(fs.readFileSync(path.join(RAW,'mob-catalog.json'),'utf8'));

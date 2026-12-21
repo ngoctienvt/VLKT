@@ -1,0 +1,44 @@
+{
+  "functionName": "znW",
+  "template": "area",
+  "jass": "znW → pZb7: 10 nhịp mỗi flaj, mỗi nhịp tiến 150wc3 theo cS từ chỗ boss lúc thi triển và gọi zF6 (Bách Điệp Nghênh Hương) tại đó: 6 nhịp cách 0.1667s r210, FE nội; Thanh Tuyền Điệp Phi 7% ×2",
+  "effect": {
+    "shape": "TargetCircle",
+    "damageKind": "Internal",
+    "feMult": 0,
+    "radius": 0.01,
+    "waves": 10,
+    "delay": 0.03125,
+    "waveInterval": 0.03125,
+    "waveAngleDeg": 0,
+    "waveAdvance": 2.34375,
+    "missileStartOffset": 0,
+    "onWave": [
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "damageKind": "Internal",
+        "feMult": 1,
+        "radius": 3.28125,
+        "waves": 6,
+        "delay": 0.1667,
+        "waveInterval": 0.1667,
+        "procs": [
+          {
+            "name": "Thanh Tuyền Điệp Phi",
+            "chanceBase": 7,
+            "chancePerLevel": 0,
+            "chanceCap": 80,
+            "damageMultiplier": 2
+          }
+        ]
+      }
+    ]
+  },
+  "advanceModel": "TYLN_effect13.mdl",
+  "sources": {
+    "timer": "jass:znW V5a flaj → pZb7, DXK=10, wV1ir=150 theo DXo",
+    "zone": "jass:zF6/hR1f5 QJ=6, QU=.1667, r210 VrK WV FE×(1+XF); boss không có Linh Điêu (VWH=fZ)",
+    "proc": "jass:zF6 ysdc=7 → Qt×2"
+  }
+}

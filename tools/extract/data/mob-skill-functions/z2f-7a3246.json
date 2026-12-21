@@ -1,0 +1,54 @@
+{
+  "functionName": "z2F",
+  "template": "branch",
+  "jass": "z2F → yW4s: 30 đợt cách 0.2s, mỗi đợt 4 đạn cS+0/90/180/270 từ chỗ boss đứng lúc thi triển; z2l → tZkn: 18wc3/flaj, 71 nhịp (1280/18), r100, mỗi mục tiêu một lần: FE nội, Choáng 100%/2s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 30,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "branchAnglesDeg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "liveFacingVolley": true,
+    "lockCastDirection": true,
+    "launchFromCastOrigin": true,
+    "length": 19.96875,
+    "travelSpeed": 9.0,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "stun_boss_z2F",
+        "name": "Choáng",
+        "isDebuff": true,
+        "control": "Stun",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "FarseerMissile.mdl",
+      "from": "caster",
+      "distance": 19.96875,
+      "speed": 9.0,
+      "heightOffset": 1.5625,
+      "scale": 0.6
+    }
+  ],
+  "sources": {
+    "timer": "jass:z2F V5a .2 → yW4s, D_1=30",
+    "geometry": "jass:z2F chốt D_X/D_K = vị trí boss lúc thi triển; z2l(cS+0/90/180/270), D_W=R2I(sD1g 1280/xQ63 18)=71, r100 D_N",
+    "damage": "jass:tZkn VrK WV FE",
+    "control": "jass:tZkn zzQ 100/2",
+    "vfx": "jass:z2l D_f=FarseerMissile.mdl scale .6 Z+100"
+  }
+}

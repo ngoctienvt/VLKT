@@ -95,10 +95,13 @@ public sealed partial class CombatWorld
             ? stop - double.Hypot(v.X - p.OriginX, v.Z - p.OriginZ) : eff.KnockbackDistance;
         if (distance == 0 || v.IsBoss) return;
         if (eff.KnockbackFinalWaveOnly && p.Wave < p.TotalWaves - 1) return;
+        if (eff.KnockbackMinDistance > 0 && double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) < eff.KnockbackMinDistance) return;
         double chance = p.KnockbackGuaranteed ? 100.0 : eff.KnockbackChancePct;
         if (chance <= 0 || chance < 100.0 && Rng.NextDouble() * 100.0 > chance) return;
         var st = v.GetEffectiveStats();
         if (Rng.NextDouble() * 100 < st.ControlImmunePct || Rng.NextDouble() < st.KnockbackResistPct) return;
+        foreach (var nb in v.Buffs.ActiveBuffs)
+            if (nb.Def.NegateKnockbackChancePct > 0 && Rng.NextDouble() * 100 <= nb.Def.NegateKnockbackChancePct) return;
         double dx, dz;
         if (eff.KnockbackDirection == "cast") { dx = p.DirX; dz = p.DirZ; }
         else
@@ -121,16 +124,21 @@ public sealed partial class CombatWorld
     private void ScheduleChildren(PendingStrike parent, List<SkillEffectDef> kids, double cx, double cz, CombatEntity? target)
     {
         foreach (var kid in kids)
+        {
+            if (!kid.Enabled) continue;
             for (int w = 0; w < Math.Max(1, kid.Waves); w++)
             {
                 var c = new PendingStrike
                 {
-                    CastId = parent.CastId, StrikeIndex = NextStrikeIndex(parent.CastId), EffectIndex = parent.EffectIndex, Wave = w,
+                    CastId = parent.CastId, StrikeIndex = NextStrikeIndex(parent.CastId), EffectIndex = parent.EffectIndex, Wave = w, PulseCharged = true,
                     Level = parent.Level, DueAt = Time + kid.Delay + w * kid.WaveInterval, Caster = parent.Caster, Skill = parent.Skill,
                     Effect = kid, OriginX = cx, OriginZ = cz, DirX = parent.DirX, DirZ = parent.DirZ, CenterX = cx, CenterZ = cz,
                     PoisonSourceStrike = parent.StrikeIndex,
-                    DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = parent.DamageMult
+                    DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = kid.OwnDamageMult ? 1.0 : parent.DamageMult,
+                    TotalWaves = Math.Max(1, kid.Waves)
                 };
+                if (kid.WaveAdvance > 0)
+                    (c.CenterX, c.CenterZ) = SkillHitShapeResolver.WaveCenter(kid, w, cx, cz, parent.DirX, parent.DirZ);
                 if (kid.ReverseFlight)
                 {
                     c.Wave = parent.Wave;
@@ -141,5 +149,6 @@ public sealed partial class CombatWorld
                 if (c.DueAt <= Time) ExecuteStrike(c);
                 else _pending.Add(c);
             }
+        }
     }
 }

@@ -1,0 +1,48 @@
+{
+  "functionName": "zge",
+  "template": "area",
+  "jass": "zge → hTqn: 15 nhịp cách 0.2s; 14 nhịp đầu boss dịch tới điểm ngẫu nhiên ±400wc3 quanh chỗ đứng lúc thi triển, nổ r200 Tê liệt 100%/2s + FE ngoại; nhịp cuối về chỗ cũ",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Physical",
+    "waves": 14,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "scatterSquareHalf": 6.25,
+    "casterTeleportsToCenter": true,
+    "casterReturnAfterSeconds": 0.2,
+    "waveAnim": "attack",
+    "waveAnimSpeed": 3,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zge",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "CBQ_luchopquyenphap.mdl",
+      "effectIndex": 0
+    },
+    {
+      "kind": "hit",
+      "model": "CBQ_luchopquyenphap.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zge V5a .2 → hTqn, Dq9=15, đánh khi Dq9>1 (14 nhịp)",
+    "geometry": "jass:hTqn GetRandomReal(DqC±400, DqA±400) quanh vị trí lúc thi triển; SetUnitX/Y boss tới đó; r200",
+    "damage": "jass:hTqn VrK fW FE",
+    "control": "jass:hTqn zz5 100/2",
+    "end": "jass:hTqn Dq9<=0: SetUnitX/Y(DqC,DqA), timescale 1",
+    "anim": "jass:zge SetUnitTimeScale 3, hTqn SetUnitAnimation attack"
+  }
+}

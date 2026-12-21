@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 
 namespace VLKT.Core;
@@ -22,6 +23,22 @@ public static class SkillTargeting
 public sealed class SkillCastSpec
 {
     public bool RequiresMount { get; set; }
+    /// <summary>Không thi triển được khi người thi triển đang mang một trong các buff này (vd. Dương Gia Cung trong Kỳ Môn Thuẫn KDRh).</summary>
+    public List<string> BlockedByCasterBuffs { get; set; } = new();
+    /// <summary>Ngắt gồng thì huỷ mọi đòn chưa tới của lần thi triển (map gốc: vòng lặp kiểm tra GetUnitCurrentOrder rồi dừng).</summary>
+    public bool CancelStrikesOnInterrupt { get; set; }
+    /// <summary>Cầm khúc (map gốc: vòng lặp đếm nhịp, mỗi nhịp kiểm tra GetUnitCurrentOrder): các đợt của Effects[PulseEffectIndex]
+    /// chỉ ra khi còn đang gồng chính lần thi triển đó; -1 = không phải cầm khúc.</summary>
+    public int PulseEffectIndex { get; set; } = -1;
+    /// <summary>Mỗi nhịp trừ chừng này nội lực; không đủ thì map gốc ra lệnh "stop" và khúc bị ngắt ngay nhịp đó.</summary>
+    public double PulseManaCost { get; set; }
+    /// <summary>Thời gian gồng = Delay + (số nhịp − 1) × WaveInterval của Effects[PulseEffectIndex] (đổi theo cấp ô kéo dài khúc).</summary>
+    public bool HoldFromPulses { get; set; }
+    /// <summary>Bị ngắt giữa chừng: lăn (0–100) ≤ tỉ lệ này thì hồi InterruptHealPctMaxHp sinh lực tối đa (NMD zcM).</summary>
+    public double InterruptHealChancePct { get; set; }
+    public double InterruptHealPctMaxHp { get; set; }
+    /// <summary>Hết khúc hoặc bị ngắt: hồi tỉ lệ sinh lực tối đa này (NMD Thiên Âm 100%, Ô Dạ Đề uO qo%).</summary>
+    public double EndHealPctMaxHp { get; set; }
     public string Targeting { get; set; } = SkillTargeting.Point;
     /// <summary>Bán kính tối đa của điểm chuột (m); 0 = không giới hạn.</summary>
     public double PointRange { get; set; }
@@ -29,6 +46,8 @@ public sealed class SkillCastSpec
     public double ChannelSeconds { get; set; }
     /// <summary>Đúng: hiệu ứng chỉ ra sau <see cref="GateSeconds"/> nếu không bị huỷ; sai: ra ngay, gồng chỉ giữ tư thế.</summary>
     public bool Gated { get; set; }
+    /// <summary>Buff tự thân của chiêu chỉ tồn tại khi còn gồng: hết gồng hoặc bị ngắt (đi, ra lệnh khác) thì gỡ (CBB Khất Thiên Thảo Địa ukh9).</summary>
+    public bool BuffEndsWithChannel { get; set; }
     /// <summary>Thời điểm chiêu bùng phát khi <see cref="Gated"/> (s); 0 = bằng <see cref="ChannelSeconds"/>.</summary>
     public double GateSeconds { get; set; }
     /// <summary>Tên clip animation của nhân vật khi thi triển, ví dụ "Spell Six".</summary>

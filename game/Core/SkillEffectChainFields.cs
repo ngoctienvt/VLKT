@@ -18,6 +18,8 @@ public sealed partial class SkillEffectDef
     public double KnockbackChancePct { get; set; } = 100;
     /// <summary>Chỉ đẩy lùi ở đợt cuối cùng (vd. Chích Phong Tuyền đợt 5/5).</summary>
     public bool KnockbackFinalWaveOnly { get; set; }
+    /// <summary>Chỉ đẩy / kéo nạn nhân cách tâm đòn ít nhất chừng này mét (Thiên Âm W9: kéo kẻ ở xa ≥ 200wc3).</summary>
+    public double KnockbackMinDistance { get; set; }
 
     /// <summary>Dash: thời gian lướt/nhảy tới điểm đích (0 = dịch ngay). Map gốc Ven(lA, x, y, cao, giây).</summary>
     public double DashSeconds { get; set; }
@@ -77,6 +79,10 @@ public sealed partial class SkillEffectDef
     public double OnHitChancePct { get; set; } = 100;
     public bool OnHitOnDodge { get; set; }
     public List<SkillEffectDef> OnHit { get; set; } = new();
+    /// <summary>Hiệu ứng con OnHit chỉ gắn một lần cho mỗi nạn nhân trong một lần thi triển (vd. Vô Ảnh Ma Cổ znl).</summary>
+    public bool OnHitOncePerTarget { get; set; }
+    /// <summary>Xác suất (%) trộm vật phẩm thu thập của quái khu luyện công (Diệu Thủ Quyết z1H: 25).</summary>
+    public double StealItemChancePct { get; set; }
 
     /// <summary>Hiệu ứng con chạy tại điểm cuối của đạn bay dần (điểm dừng hoặc hết tầm).</summary>
     public List<SkillEffectDef> OnEnd { get; set; } = new();

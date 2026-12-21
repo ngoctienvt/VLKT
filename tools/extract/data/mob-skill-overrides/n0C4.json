@@ -16,6 +16,11 @@
       "fn": "zgb",
       "feCoef": 6,
       "feSource": "jass:tUknf n0C4 fw*OV*nI0o8*6 → zgb(lA,FE,BL)"
+    },
+    "instant": {
+      "fn": "zgf",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0C4: FE = BaseDamage*OV*nI0o8*16 → zgf(lA,FE)"
     }
   }
 }

@@ -1,0 +1,52 @@
+{
+  "functionName": "zly",
+  "template": "branch",
+  "jass": "zly: 3 lốc xoáy từ boss theo cS, cS±45; zlU 15wc3/flaj, 53 nhịp (800/15), r100 mỗi mục tiêu một lần: FE nội, Phong bế 100%/2s, MP về 0",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "delay": 0.03125,
+    "branchAnglesDeg": [
+      0,
+      -45,
+      45
+    ],
+    "length": 12.421875,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "targetManaLossPct": 1,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zly",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_gioloc.mdl",
+      "from": "caster",
+      "distance": 12.421875,
+      "speed": 7.5,
+      "scale": 1,
+      "angles": [
+        0,
+        -45,
+        45
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zly zlU(cS), zlU(cS±45); DVf=R2I(800/15)=53, gn9sp r100 nhóm DVr",
+    "hit": "jass:gn9sp VrK WV FE, zzj 100/2, SetUnitState MANA 0"
+  }
+}

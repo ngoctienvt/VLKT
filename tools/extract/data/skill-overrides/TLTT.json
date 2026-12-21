@@ -109,8 +109,25 @@
         "anim": "Attack 1"
       },
       "sources": {
-        "vfx": "jass:zmY DTc=TLTT_phuhokhicong.mdl"
-      }
+        "vfx": "jass:zmY DTc=TLTT_phuhokhicong.mdl",
+        "matTich": "jass:zm3 OV = qd (W9) + qo (uO), ysdc = L+7+KP+OV, chỉ kẹp 80 khi không có uO."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
+        }
+      ]
     },
     "3": {
       "passive": true,
@@ -171,8 +188,29 @@
           },
           "sources": {
             "debuff": "jass:eCvm/zmg duy trì 60s (L1-5: 30s, L6-10: 60s)",
-            "unmodeled": "Chuyển đổi ngũ hành mục tiêu và tiêu hao 1 Thiên Phật Châu"
-          }
+            "element": "jass:eCvm/zmg: đổi thuộc tính mục tiêu sang GH[L] (L≤5) hoặc GH[L−5] (Kim, Mộc, Thủy, Hỏa, Thổ), 30s (L1-5) hoặc 60s (L6-10); mục tiêu đã có Std thì zmi đổi Kim→Hỏa→Thủy→Thổ→Mộc→Kim, giữ thời gian; hết thì trả thuộc tính cũ",
+            "cost": "jass:eCvm bv>=2 (1 Thiên Phật Châu), cấm mục tiêu Âm hoặc đang có A027 Phá Ma Chú"
+          },
+          "buffElementByLevel": true,
+          "buffDurationByLevel": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "buffElementCycle": [
+            "Kim",
+            "Hoa",
+            "Thuy",
+            "Tho",
+            "Moc"
+          ]
         }
       ],
       "cast": {
@@ -180,8 +218,30 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:eCvm StE=TLTT_nguchuyenchi.mdl tại ngực mục tiêu"
-      }
+        "vfx": "jass:eCvm StE=TLTT_nguchuyenchi.mdl tại ngực mục tiêu",
+        "matTich": "jass:eCvm W9: F9 += qd giây. uO: giãn cách 15 − qo (hàm khảm)."
+      },
+      "itemCost": {
+        "itemId": "orig_10_thien_phat_chau",
+        "count": 1,
+        "message": "Cần 1 Thiên Phật Châu để thi triển kỹ năng!"
+      },
+      "targetRequirements": [
+        {
+          "lacksBuffId": "debuff_tltt_pha_ma_chu",
+          "message": "Mục tiêu đang trúng Phá Ma chú!"
+        },
+        {
+          "elementNot": "AmHe",
+          "message": "Ngũ Chuyển Chỉ không tác dụng lên thuộc tính Âm!"
+        }
+      ],
+      "matTich": [
+        {
+          "path": "Effects[0].BuffDurationByLevel[*]",
+          "op": "add"
+        }
+      ]
     },
     "5": {
       "tags": [
@@ -254,8 +314,27 @@
         "barLabel": "Đà Lôi Phá"
       },
       "sources": {
-        "vfx": "jass:hWcmc/zcp TLTT_loianpha.mdl tại điểm đích"
-      }
+        "vfx": "jass:hWcmc/zcp TLTT_loianpha.mdl tại điểm đích",
+        "matTich": "jass:hWcmc W9: Sqw×(1+qd%); zcp uO ô 5: OV = qo của ô 2 (map gốc đọc nhầm ô 2), ysdc += OV."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "valueFrom": "qo:2",
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        }
+      ]
     },
     "6": {
       "tags": [
@@ -292,6 +371,13 @@
                 "stat": "TocChayPct",
                 "value": -0.2
               }
+            ],
+            "overrideElement": "VoHe",
+            "victimStatPctMods": [
+              {
+                "stat": "NoiPhong",
+                "pct": 0
+              }
             ]
           },
           "buffDurationBase": 18,
@@ -314,8 +400,10 @@
           ],
           "sources": {
             "debuff": "jass:tnidv/zmx 18+2L giây giảm 20% tốc chạy; proc Kim Chử Trấn Ma zzj(100%,5s) + duy trì 60s",
-            "unmodeled": "Chuyển mục tiêu thuộc tính Âm thành Vô thuộc tính và tiêu hao vật phẩm Phá Ma Chú"
-          }
+            "element": "jass:tnidv chỉ lên mục tiêu Âm (z8c==fY); zmx gỡ GH[6] (Âm thành Vô thuộc tính) trong thời gian hiệu lực; bP>=2 (1 Phá Ma Chú), Thủ Lĩnh cần 20 (10 Phá Ma Chú)",
+            "level": "jass:tnidv F9=18+2×cấp ô 4, ysdc=cấp ô 4+7+KP; mục tiêu đã có A027 thì \"Trượt!\" (không lặp lại được vì zmx gỡ GH[6] nên mục tiêu hết là Âm)."
+          },
+          "levelFromSkillId": "thieu_lam_tt_04"
         }
       ],
       "cast": {
@@ -323,8 +411,28 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:tnidv SZs=TLTT_phamachu.mdl"
-      }
+        "vfx": "jass:tnidv SZs=TLTT_phamachu.mdl",
+        "matTich": "jass:tnidv W9: lu = qd% → zmx z8A(−R2I(lu × E2)) suốt thời gian Phá Ma Chú. uO: giãn cách 15 − qo."
+      },
+      "itemCost": {
+        "itemId": "orig_11_pha_ma_chu",
+        "count": 1,
+        "bossTargetCount": 10,
+        "message": "Yêu cầu Phá Ma Chú để thi triển kỹ năng !"
+      },
+      "targetRequirements": [
+        {
+          "elementIs": "AmHe",
+          "message": "Kỹ năng chỉ có thể thi triển lên quái vật thuộc tính Âm!"
+        }
+      ],
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "7": {
       "passive": true,
@@ -333,7 +441,50 @@
       ],
       "passiveMods": [],
       "sources": {
-        "unmodeled": "jass:L105920 A020 Kim Cang Bất Hoại: mỗi 15 Nội công giảm 1% sát thương nhận vào, tối đa 9+3L% (L1=12%, L10=39%)"
+        "aura": "jass:L118428 học ô 7 thêm A020 (Aspb chứa A021 Endurance Aura, area 900wc3=14.0625m, buff B00J). zqd L105919: anh hùng mang B00J chịu sát thương ÷(1+min(floor(Nội công/15), 9+3L+12×Xg)%), L là cấp ô 7 của chính người bị đánh. Xg (trang bị môn phái của người mang) cộng trần 12% (capPerSectGear).",
+        "matTich": "jass:kLbf/kLq1 (UbXT khi khảm ô 7): đang có A020 mà bị đánh, GetRandomReal(0,100) ≤ qd và chưa có Vgi → znC z8A(R2I(.3 × E2)) 10s. uO: Xz += qo% (hàm khảm)."
+      },
+      "aura": {
+        "radius": 14.0625,
+        "heroesOnly": true,
+        "buff": {
+          "id": "kim_cang_bat_hoai",
+          "name": "Kim Cang Bất Hoại",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 1000000000,
+          "scaledMods": [
+            {
+              "stat": "DamageTakenDivPct",
+              "base": 0,
+              "perLevel": 0,
+              "perStat": "NoiCong",
+              "stepBase": 15,
+              "perStep": 0.01,
+              "capBase": 0.09,
+              "capPerLevel": 0.03,
+              "capPerSectGear": 0.12
+            }
+          ],
+          "scaledModsLevelSkillId": "thieu_lam_tt_07"
+        }
+      },
+      "reactiveBuff": {
+        "onAttacked": true,
+        "yeuQuyetSlot": 7,
+        "requireBuffId": "kim_cang_bat_hoai",
+        "buff": {
+          "id": "tltt_kim_cang_yq",
+          "name": "Kim Cang Yếu Quyết",
+          "isDebuff": false,
+          "duration": 10
+        },
+        "ownStatPctMods": [
+          {
+            "stat": "NoiPhong",
+            "pct": 0.3
+          }
+        ]
       }
     },
     "8": {
@@ -387,6 +538,12 @@
           "sources": {
             "damage": "jass:bR0y z8y(4.2+1.8L) (L1=600%, L10=2220%), iM80c/oRzg 4 đợt + zzy($C8=200wc3=3.125m, 0.5s)",
             "proc": "jass:zFf ysdc=L+7 cap80 → *1.5 (gần 300wc3 *2.0)"
+          },
+          "wavesFromCasterBuff": {
+            "buffId": "tltt_minh_chu_phoi_hop",
+            "base": 5,
+            "stacksDiv": 4,
+            "cap": 10
           }
         }
       ],
@@ -395,8 +552,36 @@
         "anim": "Spell Two"
       },
       "sources": {
-        "vfx": "jass:zFf DSi=TLTT_casanew.mdl, iM80c DSB=TLTT_targeteffect1.mdl"
-      }
+        "vfx": "jass:zFf DSi=TLTT_casanew.mdl, iM80c DSB=TLTT_targeteffect1.mdl",
+        "matTich": "jass:zFf uO: DSc += qo×30, đường bay R2I((ptqs0+DSc)/hEp7); DSd (cửa sổ zFd của Minh Chú Quyết): DSc += qd ô 11 × 30, Fj = 3 + DSm/4 + 2 (zFp trần 10)."
+      },
+      "matTich": [
+        {
+          "caoCap": true,
+          "path": "Effects[0].LineWidth",
+          "op": "add",
+          "scale": 0.9375
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Length",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Length",
+          "op": "const",
+          "base": 3.125
+        },
+        {
+          "slot": 11,
+          "requireCasterBuff": "tltt_minh_chu_phoi_hop",
+          "path": "Effects[0].LineWidth",
+          "op": "add",
+          "scale": 0.9375
+        }
+      ]
     },
     "9": {
       "tags": [
@@ -406,7 +591,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "chest",
+        "buffModel": "TLTT_votuongbuff.mdl"
       },
       "effects": [
         {
@@ -436,18 +622,33 @@
             {
               "stat": "NgoaiPhong",
               "base": 7,
-              "perLevel": 3
+              "perLevel": 3,
+              "perStat": "GanCot",
+              "stepBase": 12,
+              "perStep": 1,
+              "capBase": 30,
+              "capPerLevel": 5
             },
             {
               "stat": "NoiPhong",
               "base": 7,
               "perLevel": 3
+            },
+            {
+              "stat": "TrietTieuNgoaiPct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "GiamStBaoKichPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 30,
           "sources": {
             "buff": "jass:znK 30s z8C(7+3L), z8A(7+3L), miễn làm chậm và điểm huyệt",
-            "unmodeled": "Mỗi 12 Gân cốt tăng thêm 1 Ngoại phòng (tối đa 30+5L)"
+            "buffPerGanCot": "jass:znK D4q=7+3L+min(floor(GetHeroStr/12), 30+5L) cho Ngoại phòng (z8C); Nội phòng (z8A) chỉ 7+3L. Str = Gân cốt (z8k)."
           }
         }
       ],
@@ -456,8 +657,26 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:znK không có model riêng"
-      }
+        "vfx": "jass:znK không có model riêng",
+        "matTich": "jass:znK uO (B2==2): z8m(X2, qo%) trong lúc buff. W9: giãn cách 120 − qd (hàm khảm).",
+        "kinhMachNx15": "jass:znK L79699 D40=.05Nx[15]: EV +D40 trong lúc buff.",
+        "vfxBuffArt": "object data: A024→A025→A026 AOae TargetArt (chest) (data/raw/ability-art.json)"
+      },
+      "matTich": [
+        {
+          "caoCap": true,
+          "path": "Effects[0].BuffMods[2].Base",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "base": 0,
+          "scale": 0.05
+        }
+      ]
     },
     "10": {
       "tags": [
@@ -523,8 +742,30 @@
         "animSpeed": 2
       },
       "sources": {
-        "vfx": "jass:em8s DCM=TLTT_stheffect.mdl; âm thanh sutuhongsound.mp3"
-      }
+        "vfx": "jass:em8s DCM=TLTT_stheffect.mdl; âm thanh sutuhongsound.mp3",
+        "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm).",
+        "sectGearXF": "jass:71480 bl6i XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+      },
+      "matTich": [
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -578,6 +819,27 @@
           "sources": {
             "damage": "jass:zFB/shtdj gồng 2.5/(1+Bu)s, mỗi 2s (6s = 3 nhịp) z8y(7+3L) (L1=1000%, L10=3700%), VrK(...,WV,Dab,T7=Quang), zz5(100%,1s)",
             "proc": "jass:zFm ysdc=L+7 cap80 → *2.0"
+          },
+          "bonusVsElement": "AmHe",
+          "bonusVsElementMult": 1
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "fireOnInterrupt": true,
+          "interruptOnly": true,
+          "buffStacksFromEnemiesRadius": 4.6875,
+          "buff": {
+            "id": "tltt_minh_chu_phoi_hop",
+            "name": "Minh Chú phối hợp",
+            "isDebuff": false,
+            "duration": 1.25
+          },
+          "sources": {
+            "buff": "jass:qjkd W9: đổi lệnh trong lúc gồng → zFd(zFE(điểm, 300+qd×30)) mở DSd 40 nhịp, DSm = số kẻ địch."
           }
         }
       ],
@@ -593,8 +855,50 @@
         "barLabel": "Bất Động Minh Vương"
       },
       "sources": {
-        "vfx": "jass:zFm Dau=TLTT_batdongminhvuong.mdl; âm thanh batdongsound.mp3"
-      }
+        "vfx": "jass:zFm Dau=TLTT_batdongminhvuong.mdl; âm thanh batdongsound.mp3",
+        "itemCost": "jass:fcvlx bv>=2 (1 Thiên Phật Châu) trừ lúc thi triển",
+        "matTich": "jass:zFm W9: DaN += qd×30; uO: Dab×(1+qo%), Daf → mục tiêu có fk (Âm) ×1.5; qjkd: ngắt gồng có W9 thì mở cửa sổ phối hợp cho Cà Sa Phục Ma."
+      },
+      "itemCost": {
+        "itemId": "orig_10_thien_phat_chau",
+        "count": 1,
+        "message": "Cần 1 Thiên Phật Châu để thi triển kỹ năng!"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Radius",
+          "op": "add",
+          "scale": 0.46875
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].BonusVsElementMult",
+          "op": "set",
+          "base": 1.5,
+          "scale": 0
+        },
+        {
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "path": "Effects[1].BuffStacksFromEnemiesRadius",
+          "op": "add",
+          "scale": 0.46875
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -648,6 +952,29 @@
             "timing": "jass:zcq rp=10, lJez --rp every flaj"
           },
           "delay": 0.3125
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "tltt_kim_cang_chi_yq",
+            "name": "Kim Cang Chỉ Quyết",
+            "isDebuff": false,
+            "duration": 10
+          },
+          "buffMods": [
+            {
+              "stat": "TangStNoiPct",
+              "base": 0,
+              "perLevel": 0
+            }
+          ],
+          "sources": {
+            "buff": "jass:zcq uO: chưa có rr thì zcA 10s z8m(Bw, qo%)."
+          }
         }
       ],
       "cast": {
@@ -662,8 +989,52 @@
         "barLabel": "Đại Lực Kim Cang"
       },
       "sources": {
-        "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl"
-      }
+        "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl",
+        "matTich": "jass:zcq W9: ysdc += qd, không kẹp 80; uO: zcA tăng sát thương nội công qo% 10s.",
+        "kinhMachNx30": "jass:zcq L59783 rN=2, rt=.2Nx[30]: đợt 2 sau 10 flaj, sát thương ×rt."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[1].Enabled",
+          "op": "enable"
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[1].BuffMods[0].Base",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "base": 2,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].WaveInterval",
+          "op": "set",
+          "base": 0.3125,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].LaterWavesMult",
+          "op": "set",
+          "base": 0,
+          "scale": 0.2
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -715,8 +1086,14 @@
                 "source": "buff_tltt_tay_tuy_kinh",
                 "stat": "ControlImmunePct",
                 "value": 100
+              },
+              {
+                "source": "buff_tltt_tay_tuy_kinh",
+                "stat": "MienDichPct",
+                "value": 0
               }
-            ]
+            ],
+            "tickInterval": 1
           },
           "sources": {
             "buff": "jass:kRd0 z8m(fT,+100) suốt 10s"
@@ -774,8 +1151,22 @@
         "barLabel": "Tẩy Tủy Kinh"
       },
       "sources": {
-        "vfx": "jass:kRd0/zBc TLTT_taytuykinh.mdl + TLTT_tranphaiphat.mdl + TLTT_targeteffect5.mdl; âm thanh batdongsound.mp3"
-      }
+        "vfx": "jass:kRd0/zBc TLTT_taytuykinh.mdl + TLTT_tranphaiphat.mdl + TLTT_targeteffect5.mdl; âm thanh batdongsound.mp3",
+        "matTich": "jass:ehk6 W9: mỗi 32 nhịp hồi qd% sinh lực tối đa khi còn gồng; kRd0 uO: z8m(Ab, qo%) suốt 10s."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.TickHealPctMaxHp",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "caoCap": true,
+          "path": "Effects[0].Buff.Modifiers[1].Value",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [
@@ -790,7 +1181,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "TLTT_buffmattich.mdl"
       },
       "cast": {
         "targeting": "self"
@@ -867,7 +1259,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:WYu7/znX + oJ0mi B2==2"
+        "handler": "jass:WYu7/znX + oJ0mi B2==2",
+        "vfxBuffArt": "object data: WYu7→WBku→QGmG AOae TargetArt (data/raw/ability-art.json)"
       }
     }
   }

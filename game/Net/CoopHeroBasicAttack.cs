@@ -52,6 +52,9 @@ public partial class CoopNetworkManager
         swing.Begin(hero, mob, curStats);
         // Sự kiện "bị công kích" bắn lúc bắt đầu vung (boss hẹn chiêu, quái rảnh quay sang đánh trả).
         ai.OnAttackedBy(hero);
+        Combat?.OnHeroBasicAttackSwing(hero, mob);
+        ApplyJianghuBasicAttack(s, mob);
+        if (!mob.IsAlive) return;
         var instant = swing.Advance(hero, delta, reach);
         if (instant != null) LandHeroBasicAttack(s, instant);
     }
@@ -72,7 +75,9 @@ public partial class CoopNetworkManager
         var res = DamageCalculator.Calculate(
             heroStats, tst, DamageKind.Physical,
             0, 1.0, mob.Buffs.IsWounded, oneHit ? 1.0 : _rng.NextDouble(), _rng.NextDouble(),
-            ignoreDodgeRoll: !oneHit && tst.BoQuaNeTranhPct > 0 ? _rng.NextDouble() : 1.0);
+            ignoreDodgeRoll: !oneHit && tst.BoQuaNeTranhPct > 0 ? _rng.NextDouble() : 1.0,
+            blockRoll: !oneHit && tst.BlockChancePct > 0 ? _rng.NextDouble() : 1.0,
+            procDamageRoll: heroStats.ProcDamageBonusPct > 0 ? _rng.NextDouble() : 1.0);
         double dealt = res.IsDodged ? 0 : (oneHit ? Math.Max(res.FinalDamage, mob.CurrentHp) : res.FinalDamage);
         if (!res.IsDodged)
         {
@@ -84,6 +89,7 @@ public partial class CoopNetworkManager
 
         // Map gốc gọi hàm phóng kỹ năng trong cùng sự kiện sát thương (zqB), nên kỹ năng ra cả khi đòn này kết liễu.
         FireAutoCastSkill(s, mob);
+        if (!res.IsDodged) Combat?.OnHeroBasicAttackHit(hero, mob);
 
         if (!mob.IsAlive)
         {
@@ -102,6 +108,7 @@ public partial class CoopNetworkManager
         if (Combat.TryHeroAttackProc(s.Entity, skill, mob))
         {
             HeroBasicAttackRules.PayAutoCast(s.Entity);
+            HeroBasicAttackRules.PayAutoCastItem(s.Entity, skill);
             OnAudioEvent?.Invoke("skill");
         }
     }

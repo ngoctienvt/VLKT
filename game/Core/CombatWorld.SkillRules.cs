@@ -11,6 +11,39 @@ namespace VLKT.Core;
 public sealed partial class CombatWorld
 {
     /// <summary>Tung xác suất từng phụ hiệu: (cấp + gốc) %, cộng tỉ lệ phát động phụ, tối đa 80%.</summary>
+    /// <summary>Buff phụ hiệu gắn lên mục tiêu, tính sát thương độc theo chỉ số người thi triển lúc phát động.</summary>
+    private static BuffDefinition? ProcTargetBuff(CombatEntity caster, SkillDefinition skill, ProcDef proc)
+    {
+        if (proc.TargetBuff == null || (proc.TargetDotNoiCongScale <= 0 && !proc.TargetBuffFirstVictimOnly && proc.TargetCastHpLossPotentialScale <= 0))
+            return proc.TargetBuff;
+        var c = proc.TargetBuff.CloneDefinition();
+        if (proc.TargetCastHpLossPotentialScale > 0)
+        {
+            var st = caster.GetEffectiveStats();
+            c.CastHpLoss = proc.TargetCastHpLossPotentialScale * (st.SucManhTotal + st.NoiCongTotal + st.GanCotTotal + st.ThanPhapTotal);
+        }
+        if (proc.TargetDotNoiCongScale > 0)
+        {
+            int basePot = caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
+            c.TickDamage = proc.TargetDotNoiCongScale * (caster.Potentials.NoiCong + basePot) + caster.GetEffectiveStats().DocSat;
+            if (proc.TargetDotUsesTagMult) c.TickDamage *= caster.GetTagDamageMultiplier(skill.Tags);
+        }
+        if (proc.TargetBuffFirstVictimOnly) _onceBuffs.Add(c, new OnceFlag());
+        return c;
+    }
+
+    private sealed class OnceFlag { public bool Claimed; }
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BuffDefinition, OnceFlag> _onceBuffs = new();
+
+    /// <summary>Buff phụ hiệu TargetBuffFirstVictimOnly chỉ gắn cho mục tiêu đầu tiên; buff thường luôn trả true.</summary>
+    private static bool TryClaimProcBuff(BuffDefinition b)
+    {
+        if (!_onceBuffs.TryGetValue(b, out var f)) return true;
+        if (f.Claimed) return false;
+        f.Claimed = true;
+        return true;
+    }
+
     private List<ProcDef> RollProcs(CombatEntity caster, SkillEffectDef eff, int lv, SkillCastResult? cast = null)
     {
         var hit = new List<ProcDef>();
@@ -18,7 +51,10 @@ public sealed partial class CombatWorld
         var stats = caster.GetEffectiveStats();
         foreach (var proc in eff.Procs)
         {
-            double chance = Math.Clamp(proc.Chance(lv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 0.80);
+            int procLv = proc.ChanceLevelSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(proc.ChanceLevelSkillId, 0) : lv;
+            double chance = proc.NoCap
+                ? Math.Clamp((proc.ChanceBase + proc.ChancePerLevel * procLv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 1.0)
+                : Math.Clamp(proc.Chance(procLv) / 100.0 + stats.TiLePhatDongPhuPct, 0.0, 0.80);
             double roll;
             if (cast != null && eff.SharedProcKey.Length > 0)
             {
@@ -66,6 +102,27 @@ public sealed partial class CombatWorld
                         DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
                     }, res, immediate);
                 }
+            }
+            return;
+        }
+        if (eff.RandomOriginSquareHalf > 0)
+        {
+            // zLN: mỗi đạn xuất phát ở điểm ngẫu nhiên trong hình vuông quanh caster, bay theo góc ngẫu nhiên 0..360°.
+            double h = eff.RandomOriginSquareHalf;
+            for (int wave = 0; wave < Math.Max(1, eff.Waves); wave++)
+            {
+                double ox = res.OriginX + (2 * Rng.NextDouble() - 1) * h, oz = res.OriginZ + (2 * Rng.NextDouble() - 1) * h;
+                double deg = Rng.NextDouble() * 360, a = deg * Math.PI / 180.0;
+                ((res.Geometry ??= new()).Angles ??= new()).Add(deg);
+                (res.Geometry.MissileOrigins ??= new()).Add(new(ox, oz));
+                AddStrike(new PendingStrike
+                {
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = wave, Level = lv,
+                    DueAt = Time + eff.Delay + wave * eff.WaveInterval, Caster = caster, Skill = skill, Target = target,
+                    OriginX = ox, OriginZ = oz, DirX = Math.Cos(a), DirZ = -Math.Sin(a),
+                    CenterX = ox, CenterZ = oz, DashStartX = ox, DashStartZ = oz,
+                    DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff
+                }, res, immediate);
             }
             return;
         }
@@ -188,9 +245,10 @@ public sealed partial class CombatWorld
         int waves = Math.Max(1, eff.Waves);
         for (int w = 0; w < waves; w++)
         {
-            double a = (eff.RingStartDeg + eff.RingStepDeg * w) * Math.PI / 180.0;
+            double a = (eff.RingRandomAngle ? Rng.NextDouble() * 360 : eff.RingStartDeg + eff.RingStepDeg * w) * Math.PI / 180.0;
             double ox = res.TargetX + Math.Cos(a) * eff.RingRadius, oz = res.TargetZ - Math.Sin(a) * eff.RingRadius;
             double dx = res.TargetX - ox, dz = res.TargetZ - oz, d = Math.Max(1e-6, double.Hypot(dx, dz));
+            if (eff.RingRandomAngle) ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(ox, oz));
             AddStrike(new PendingStrike
             {
                 CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, Level = lv,
@@ -254,6 +312,7 @@ public sealed partial class CombatWorld
 
     private void AddStrike(PendingStrike p, SkillCastResult res, List<PendingStrike> immediate)
     {
+        if (double.IsNaN(p.ReturnX)) (p.ReturnX, p.ReturnZ) = (p.Caster.X, p.Caster.Z);
         if (p.DueAt <= Time) immediate.Add(p);
         else { _pending.Add(p); res.ScheduledStrikes++; }
     }
@@ -276,7 +335,16 @@ public sealed partial class CombatWorld
     /// <summary>Phụ hiệu của buff tự thân: cộng thêm OwnStatPct × chỉ số hiện có hoặc cộng thẳng FlatStatValue.</summary>
     private BuffDefinition WithBuffProcs(CombatEntity caster, SkillEffectDef eff, int lv, BuffDefinition def)
     {
-        var procs = RollProcs(caster, eff, lv)
+        var rolled = RollProcs(caster, eff, lv);
+        foreach (var p in rolled)
+        {
+            if (p.SelfBuff != null) GiveBuff(caster, caster, p.SelfBuff, null);
+            if (p.AreaBuff != null && p.AreaBuffRadius > 0)
+                foreach (var e in AllEntities().Where(e => e.IsAlive && SkillHitShapeResolver.TeamMatches(caster, e, TargetTeam.Enemy)
+                             && double.Hypot(e.X - caster.X, e.Z - caster.Z) <= p.AreaBuffRadius).ToList())
+                    GiveBuff(caster, e, p.AreaBuff, null);
+        }
+        var procs = rolled
             .Where(p => (p.OwnStat != null && p.OwnStatPct != 0) || (p.FlatStat != null && p.FlatStatValue != 0)
                 || p.TargetBuff != null || p.ExtraDuration != 0 || p.TickMpPctMaxMp != 0)
             .ToList();
@@ -308,6 +376,7 @@ public sealed partial class CombatWorld
     public bool TryMobCast(CombatEntity mob, SkillDefinition skill, CombatEntity target)
     {
         if (!Catalog.ContainsKey(skill.Id)) return false;
+        if (mob.IsBoss && mob.Buffs.ActiveBuffs.Any(b => b.Def.LocksBossSkills)) return false;
         mob.SkillLevels[skill.Id] = 1;
         Register(mob);
         return TryCast(mob, skill, target, target.X, target.Z, out _, out _);
@@ -338,7 +407,31 @@ public sealed partial class CombatWorld
         return true;
     }
 
-    private void FireAttackProc(CombatEntity caster, SkillDefinition skill, CombatEntity target, int level)
+    /// <summary>Anh hùng bắt đầu vung đòn đánh thường vào target (sự kiện "bị công kích" của map gốc).</summary>
+    public void OnHeroBasicAttackSwing(CombatEntity hero, CombatEntity target)
+    {
+        hero.Buffs.BreakStealth();
+        FireBasicAttackProcs(hero, target, bp => !bp.OnHit && !bp.WhenAttacked);
+    }
+
+    /// <summary>Đòn đánh thường của anh hùng trúng target.</summary>
+    public void OnHeroBasicAttackHit(CombatEntity hero, CombatEntity target) => FireBasicAttackProcs(hero, target, bp => bp.OnHit && !bp.WhenAttacked);
+
+    private void FireBasicAttackProcs(CombatEntity hero, CombatEntity target, Func<BasicAttackProcDef, bool> match)
+    {
+        if (!hero.IsAlive || !target.IsAlive || hero.SkillCatalog == null || hero.Team == target.Team) return;
+        foreach (var (sid, lv) in hero.SkillLevels.ToList())
+        {
+            if (lv <= 0 || !hero.SkillCatalog.TryGetValue(sid, out var sk) || sk.BasicAttackProc is not { } bp || !match(bp)) continue;
+            if (sk.Effects.Count == 0 || !Catalog.ContainsKey(sid)) continue;
+            if (bp.RequireBuffId.Length > 0 && !hero.Buffs.ActiveBuffs.Any(b => b.Def.Id == bp.RequireBuffId)) continue;
+            if (bp.RequireUoSlot > 0 && !hero.MatTich.UO(bp.RequireUoSlot)) continue;
+            if (Rng.NextDouble() * 100.0 > bp.Chance(lv)) continue;
+            FireAttackProc(hero, MatTichSkillMods.Apply(sk, hero, () => Rng.NextDouble() * 100), target, lv, bp.EffectIndices);
+        }
+    }
+
+    private void FireAttackProc(CombatEntity caster, SkillDefinition skill, CombatEntity target, int level, List<int>? effectIndices = null)
     {
         Register(caster);
         double dx = target.X - caster.X, dz = target.Z - caster.Z, d = double.Hypot(dx, dz);
@@ -349,7 +442,9 @@ public sealed partial class CombatWorld
             TargetX = target.X, TargetZ = target.Z, TargetId = target.Id
         };
         var immediate = new List<PendingStrike>();
-        for (int i = 0; i < skill.Effects.Count; i++) BuildEffect(caster, skill, skill.Effects[i], i, level, target, res, immediate);
+        for (int i = 0; i < skill.Effects.Count; i++)
+            if (effectIndices is { Count: > 0 } ? effectIndices.Contains(i) : !skill.IsProcOnlyEffect(i))
+                BuildEffect(caster, skill, skill.Effects[i], i, level, target, res, immediate);
         OnCast?.Invoke(res);
         foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
     }
@@ -362,6 +457,18 @@ public sealed partial class CombatWorld
             foreach (var (sid, lv) in attacker.SkillLevels)
                 if (lv > 0 && attacker.SkillCatalog.TryGetValue(sid, out var sk) && sk.BasicAttackNoKhiGain != 0)
                     attacker.AddNoKhi(sk.BasicAttackNoKhiGain);
+        }
+        if (victim.IsPlayer) FireBasicAttackProcs(victim, attacker, bp => bp.WhenAttacked);
+        foreach (var b in victim.Buffs.ActiveBuffs.Where(b => b.Def.AttackedReflectGanCotScale > 0 || b.Def.AttackedHealChancePct > 0).ToList())
+        {
+            if (!victim.IsAlive || !attacker.IsAlive || double.Hypot(attacker.X - victim.X, attacker.Z - victim.Z) > b.Def.AttackedReflectRange + 1e-9) continue;
+            if (b.Def.AttackedReflectGanCotScale > 0)
+                Sink.Apply(victim, attacker, b.Def.AttackedReflectGanCotScale * victim.GetEffectiveStats().GanCotTotal, "reflect");
+            if (victim.IsAlive && b.Def.AttackedHealChancePct > 0 && Rng.NextDouble() * 100 < b.Def.AttackedHealChancePct)
+            {
+                double mx = victim.GetEffectiveStats().MaxHp;
+                victim.CurrentHp = Math.Min(mx, victim.CurrentHp + b.Def.AttackedHealPctMaxHp * mx);
+            }
         }
         var stun = AttackedReactionRules.OnAttacked(attacker, victim, Rng);
         if (stun != null) RaiseBuffGiven(attacker, stun, null);
@@ -405,6 +512,8 @@ public sealed partial class CombatWorld
         StatKey.NoiKich => s.NoiKich,
         StatKey.NgoaiCong => s.NgoaiCong,
         StatKey.BaoKich => s.BaoKich,
+        StatKey.ChinhXac => s.ChinhXac,
+        StatKey.PhongThuBaoKich => s.PhongThuBaoKich,
         StatKey.NgoaiPhong => s.NgoaiPhong,
         StatKey.NoiPhong => s.NoiPhong,
         StatKey.MaxHp => s.MaxHp,

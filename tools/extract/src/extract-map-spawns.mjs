@@ -10,7 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const jassPath = path.join(RAW_DIR, 'war3map.readable.j');
 const unitsPath = path.join(RAW_DIR, 'unit-types.json');
 

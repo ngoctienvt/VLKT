@@ -11,8 +11,8 @@ import fs from 'fs';
 import path from 'path';
 import { iconPathFor } from './item-icon-map.mjs';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
-const CONTENT_DIR = 'E:/VoLamKyTruyen/game/Content';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
+const CONTENT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/game/Content';
 
 function loadJson(p, fallback = {}) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fallback; }

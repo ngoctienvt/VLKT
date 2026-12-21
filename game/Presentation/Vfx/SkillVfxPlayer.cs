@@ -10,7 +10,8 @@ namespace VLKT.Presentation.Vfx;
 /// <summary>Bối cảnh một lần thi triển để dựng hiệu ứng: người thi triển, điểm đích và (tuỳ chọn) danh sách vị trí kẻ bị trúng.</summary>
 /// <summary>Dir: hướng thi triển host đã tính (Core); thiếu thì lấy từ người thi triển tới điểm đích.</summary>
 public sealed record VfxCastContext(Node3D? Caster, Vector3 CasterPos, float CasterScale, Vector3 TargetPos,
-    Func<IReadOnlyList<Vector3>>? HitPoints, Vector3? Dir = null, CastGeometry? Geometry = null, Func<double, double, Vector3>? Ground = null);
+    Func<IReadOnlyList<Vector3>>? HitPoints, Vector3? Dir = null, CastGeometry? Geometry = null, Func<double, double, Vector3>? Ground = null,
+    int Level = 1);
 
 /// <summary>
 /// Chạy chuỗi hiệu ứng của một kỹ năng đúng trình tự map gốc: gồng đứng (model gắn người thi triển + hoạt hoạ Spell),
@@ -188,7 +189,8 @@ public sealed class SkillVfxPlayer
         var centre = Anchor(st, c);
         for (int k = 0; k < st.Count; k++)
         {
-            Place(st.Model, centre + WorldDir((float)(st.StartDeg + st.RotationStepDeg * repetition + st.StepDeg * k)) * (float)st.Radius, st.Scale);
+            Place(st.Model, centre + WorldDir((float)(st.StartDeg + st.RotationStepDeg * repetition + st.StepDeg * k)) * (float)st.Radius, st.Scale,
+                hold: (float)(st.Hold + st.HoldPerLevel * c.Level));
         }
         if (!string.IsNullOrEmpty(st.CentreModel)) Place(st.CentreModel, centre, st.Scale);
     }

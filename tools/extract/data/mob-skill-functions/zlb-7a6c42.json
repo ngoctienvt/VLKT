@@ -1,0 +1,46 @@
+{
+  "functionName": "zlB",
+  "template": "area",
+  "jass": "zlB → iHyub: 10 nhịp cách 0.3s; 9 nhịp đầu boss dịch tới tâm, nổ r200 Tê liệt 100%/2s + FE ngoại, rồi tâm mới = anh hùng trong r800 quanh tâm",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Physical",
+    "waves": 9,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "casterTeleportsToCenter": true,
+    "chaseHeroRadius": 12.5,
+    "waveAnim": "attack",
+    "waveAnimSpeed": 3,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zlB",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "VDB_thieuduongtarget.mdl",
+      "effectIndex": 0
+    },
+    {
+      "kind": "hit",
+      "model": "VDB_thieuduongtarget.mdl",
+      "anchor": "origin"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlB V5a .3 → iHyub, đếm 10, đánh khi >1 (9 nhịp)",
+    "geometry": "jass:iHyub SetUnitX/Y boss tới tâm; r200; GroupEnumUnitsInRange 800 IsUnitType HERO → tâm mới (map gốc lấy anh hùng cuối nhóm, port lấy anh hùng gần nhất)",
+    "damage": "jass:iHyub VrK fW FE",
+    "control": "jass:iHyub zz5 100/2",
+    "anim": "jass:zlB SetUnitTimeScale 3, SetUnitAnimation attack"
+  }
+}

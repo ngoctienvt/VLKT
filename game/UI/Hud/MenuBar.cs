@@ -34,7 +34,7 @@ public partial class MenuBar : VBoxContainer
         row.AddThemeConstantOverride("separation", 4);
 
         // 6 nút cốt lõi theo đúng thứ tự VLKT 2.396 + Kinh Mạch — dùng icon PNG gốc từ data/raw
-        AddIconBtn(row, "character", "Nhân Vật", "B", "icons/items/helm.png");
+        AddIconBtn(row, "character", "Nhân Vật", "B", "icons/shop/KX_cuonghoa_ao.png");
         AddIconBtn(row, "inventory", "Hành Trang", "I", "icons/shop/BTNruonghoatbat1.png");
         AddIconBtn(row, "skills", "Kỹ Năng", "K", "icons/shop/BTNButton_kythuat.png");
         AddIconBtn(row, "mattich", "Mật Tịch", "Y", "ui/items/mattich_1_1.png");
@@ -81,7 +81,8 @@ public partial class MenuBar : VBoxContainer
     {
         var b = new Button
         {
-            CustomMinimumSize = new Vector2(54, 52),
+            CustomMinimumSize = new Vector2(64, 54),
+            ClipContents = true,
             FocusMode = FocusModeEnum.None,
             ThemeTypeVariation = "SlotButton"
         };
@@ -99,20 +100,28 @@ public partial class MenuBar : VBoxContainer
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
             MouseFilter = MouseFilterEnum.Ignore
         };
-        var lbl = ScreenKit.Text("", VlktTheme.FontTiny - 1, UiColors.GoldBright, true, HorizontalAlignment.Center);
+        // Tên nằm gọn dưới icon (cắt nếu dài), phím tắt là nhãn nhỏ ở góc trên phải: trước đây "Tên(Phím)" rộng hơn nút nên chữ các nút đè lên nhau.
+        var lbl = ScreenKit.Text(name, VlktTheme.FontTiny - 1, UiColors.GoldBright, true, HorizontalAlignment.Center);
         lbl.MouseFilter = MouseFilterEnum.Ignore;
+        lbl.ClipText = true;
+        lbl.CustomMinimumSize = new Vector2(60, 0);
+        var hkLbl = ScreenKit.Text("", VlktTheme.FontTiny - 2, Colors.White, true, HorizontalAlignment.Right);
+        hkLbl.MouseFilter = MouseFilterEnum.Ignore;
+        hkLbl.SetAnchorsAndOffsetsPreset(LayoutPreset.TopRight);
+        hkLbl.OffsetLeft = -24; hkLbl.OffsetRight = -3; hkLbl.OffsetTop = 1; hkLbl.OffsetBottom = 14;
 
         void SyncLabel()
         {
             string hk = Keybinds.Defaults.Any(d => d.action == id) ? Keybinds.Label(id) : defaultHk;
-            lbl.Text = string.IsNullOrEmpty(hk) ? name : $"{name}({hk})";
+            hkLbl.Text = hk;
         }
         SyncLabel();
-        if (Keybinds.Defaults.Any(d => d.action == id)) Keybinds.Changed += () => { if (IsInstanceValid(lbl)) SyncLabel(); };
+        if (Keybinds.Defaults.Any(d => d.action == id)) Keybinds.Changed += () => { if (IsInstanceValid(hkLbl)) SyncLabel(); };
 
         v.AddChild(ic);
         v.AddChild(lbl);
         b.AddChild(v);
+        b.AddChild(hkLbl);
         b.Pressed += () => OnMenu?.Invoke(id);
         TooltipService.Attach(b, () =>
         {

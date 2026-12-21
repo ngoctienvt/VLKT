@@ -1,0 +1,48 @@
+{
+  "functionName": "z2P",
+  "template": "area",
+  "jass": "z2P → egd2e: nhát chém bắt đầu +100wc3 theo hướng cS, 50wc3/flaj, 24 nhịp (1200/50), r200 mỗi mục tiêu một lần: FE ngoại, rồi HP ×0.5, Đánh ngã 100%/5s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Physical",
+    "delay": 0.03125,
+    "missileStartOffset": 1.5625,
+    "length": 20.3125,
+    "travelSpeed": 25.0,
+    "lineWidth": 6.25,
+    "sampleMissileDisc": true,
+    "postDamageHpLossPct": 0.5,
+    "hitBuffs": [
+      {
+        "id": "knockdown_boss_z2P",
+        "name": "Đánh ngã",
+        "isDebuff": true,
+        "control": "Knockdown",
+        "controlRatePct": 100,
+        "duration": 5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_daotram.mdl",
+      "from": "caster",
+      "distance": 18.75,
+      "speed": 25.0,
+      "scale": 1,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    }
+  ],
+  "sources": {
+    "geometry": "jass:z2P DXD/DXS = boss +100 theo cS, DX7=R2I(1200/50)=24, egd2e r200 nhóm DX2",
+    "damage": "jass:egd2e VrK fW FE rồi SetUnitState LIFE ×.5",
+    "control": "jass:egd2e zLD 100/5",
+    "vfx": "jass:z2P DXL=EFF_daotram.mdl"
+  }
+}

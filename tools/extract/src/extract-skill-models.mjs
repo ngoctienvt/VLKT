@@ -6,8 +6,9 @@ import fs from 'fs';
 import path from 'path';
 import { AssetResolver } from './archive.mjs';
 import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
+import { parseIniTxt } from './parsers/objects.mjs';
 
-const RAW = 'E:/VoLamKyTruyen/data/raw';
+const RAW = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const VFX = path.join(RAW, 'vfx');
 const src = JSON.parse(fs.readFileSync(path.join(RAW, 'skill-sources.json'), 'utf8'));
 const force = process.argv.includes('--force');
@@ -34,8 +35,41 @@ if (!only)
 // choáng (effect_choang 'CjLf' = Storm Bolt, buff B006 không đổi art) → ThunderclapTarget gắn "overhead".
 const ENGINE_BUFF_ART = ['Abilities\\Spells\\Human\\Thunderclap\\ThunderclapTarget.mdl'];
 if (!only) for (const mp of ENGINE_BUFF_ART) if (!paths.has(mp)) paths.set(mp, 'engine-buff');
+// Model của đơn vị do kỹ năng tạo ra mà chỉ hiện như hiệu ứng (DMAK zBt: 18 trụ e003 Thiên La Địa Võng).
+const SKILL_UNIT_ART = ['Abilities\\Spells\\Undead\\Web\\WebTarget.mdl'];
+if (!only) for (const mp of SKILL_UNIT_ART) if (!paths.has(mp)) paths.set(mp, 'skill-unit');
 const resolver = new AssetResolver();
 await resolver.open();
+// Art của object data (CampaignAbilityFunc/Strings…): buff kỹ năng phái là spellbook chứa aura AOae/AHad mà TargetArt là
+// hiệu ứng gắn lên nhân vật suốt thời gian buff (Kim Chung Tráo → TLTG_kimchungbuff4…), không có AddSpecialEffect trong JASS.
+// Lấy art của mọi ability/buff tên kiểu phái (PREFIX_…_Buff/_Abi hoặc PREFIXnn_…) và ghi bảng ability-art.json.
+const ART_FIELDS = ['targetart', 'casterart', 'specialart', 'effectart', 'areaeffectart'];
+const abilJson = JSON.parse(fs.readFileSync(path.join(RAW, 'abilities.json'), 'utf8'));
+const objIni = {};
+for (const race of ['Campaign', 'Common', 'Human', 'Item', 'Neutral', 'NightElf', 'Orc', 'Undead'])
+  for (const k of ['Func', 'Strings']) {
+    const res = resolver.read(`units\\${race}Ability${k}.txt`, { trackMissing: false });
+    if (!res) continue;
+    for (const [id, sec] of Object.entries(parseIniTxt(res.buffer))) objIni[id] = Object.assign(objIni[id] ?? {}, sec);
+  }
+const abilityArt = {};
+const sectName = /^[A-Z]{2,5}\d\d_|^[A-Z]{2,5}_[A-Za-z]+_(Abi|Buff+\d*)$/;
+for (const [id, a] of Object.entries(abilJson)) {
+  if (!sectName.test(a.name ?? '')) continue;
+  const sec = objIni[id] ?? {};
+  const art = {};
+  for (const [k, v] of Object.entries(sec)) if (ART_FIELDS.includes(k.toLowerCase()) && /\.md[lx]$/i.test(v) && !/^x\.mdl$/i.test(v)) art[k] = v;
+  for (const [k, v] of Object.entries(sec)) if (/attach$/i.test(k) && Object.keys(art).length) art[k] = v;
+  const buffs = [...new Set((a.levelData ?? []).map(l => l.buffId).filter(Boolean).flatMap(b => String(b).split(',')))];
+  const buffArt = {};
+  for (const b of buffs) { const t = objIni[b]?.TargetArt ?? objIni[b]?.Targetart; if (t && !/^x\.mdl$/i.test(t)) buffArt[b] = t; }
+  const inner = a.code === 'Aspb' ? (a.levelData?.[0]?.dataA ?? '') : '';
+  if (!Object.keys(art).length && !Object.keys(buffArt).length && !inner) continue;
+  abilityArt[id] = { name: a.name, code: a.code, art, ...(Object.keys(buffArt).length ? { buffArt } : {}), ...(inner ? { spellbook: String(inner).split(',') } : {}) };
+  if (!only) for (const mp of [...Object.entries(art).filter(([k]) => !/attach/i.test(k)).map(([, v]) => v), ...Object.values(buffArt)].flatMap(v => v.split(',')))
+    if (!paths.has(mp)) paths.set(mp.replace(/\\+/g, '\\'), `object-art:${id}`);
+}
+if (!only) fs.writeFileSync(path.join(RAW, 'ability-art.json'), JSON.stringify(abilityArt, null, 1));
 fs.mkdirSync(VFX, { recursive: true });
 const report = { ok: [], missing: [], failed: [] };
 for (const [mp, who] of paths) {

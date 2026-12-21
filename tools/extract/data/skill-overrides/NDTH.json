@@ -46,7 +46,11 @@
       ],
       "sources": {
         "passiveMods": "jass:zwl A1==1 z8m(Oz,.17+.03L), z8m(OL,.17+.03L), z8m(Ot,500+100L)",
-        "unmodeled": "Tạo ra Tà Linh = (5+L) * Thân pháp để triệu hồi Cương Thi."
+        "taLinh": "jass:cHwm/zmm Tà Linh=(5+L1)*z8o(BH) so với SkG của loại Cương Thi (Vek)"
+      },
+      "taLinh": {
+        "base": 5,
+        "perLevel": 1
       }
     },
     "2": {
@@ -71,30 +75,53 @@
       },
       "effects": [
         {
-          "kind": "ApplyBuff",
-          "shape": "SelfCircle",
-          "buff": {
-            "id": "ngu_thi_thuat",
-            "name": "Ngự Thi Thuật",
-            "duration": 180
+          "kind": "RaiseCorpse",
+          "shape": "TargetCircle",
+          "targetTeam": "Self",
+          "radius": 3.125,
+          "raiseCorpse": {
+            "radius": 3.125,
+            "statBase": 0.9,
+            "statPerLevel": 0.1,
+            "petKind": "cuong_thi"
           },
           "sources": {
-            "buff": "jass:cHwm/vtkaq/zmO channel 1.5s (haste), r=200wc3 hồi sinh thi thể thành Cương Thi (tối đa 1, HP/ATK/DEF 90+10L%).",
-            "unmodeled": "Hệ thống Thi Phù và AI triệu hồi Cương Thi từ thi thể."
-          },
-          "targetTeam": "Self",
-          "radius": 0.1
+            "all": "jass:cHwm/vtkaq gồng 1.5s/(1+Bu); zmO tìm thi thể của mình trong 200wc3, tối đa 1 Cương Thi; zmm Tà Linh>=SkG; zmB máu/sát thương/phòng theo Vek x(.9+.1L)",
+            "matTich": "jass:zmB máu ×(1+qd2%), công ×(1+qo2%), phòng ×(1+qd6%)"
+          }
         }
       ],
       "cast": {
         "targeting": "point",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Ngự Thi Thuật",
+        "pointRange": 4.69
       },
       "sources": {
         "vfx": "jass:cHwm/zmO"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].RaiseCorpse.HpMult",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].RaiseCorpse.DamageMult",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].RaiseCorpse.DefenseMult",
+          "op": "mul",
+          "slot": 6,
+          "scale": 0.01
+        }
+      ]
     },
     "3": {
       "passive": true,
@@ -110,8 +137,36 @@
       ],
       "sources": {
         "passiveMods": "jass:zwl A1==3 z8X(17+3L)",
-        "unmodeled": "Đánh thường gây độc sát (4+L)*Nội công trong 2 giây."
-      }
+        "basicAttackProc": "jass:uDt7l/nShul EVENT_PLAYER_UNIT_ATTACKED khi có StK, kẻ địch: zml(lA,lk,BL,FE,2)"
+      },
+      "basicAttackProc": {
+        "onHit": false,
+        "chanceBase": 100
+      },
+      "effects": [
+        {
+          "kind": "ApplyBuff",
+          "shape": "Single",
+          "targetTeam": "Enemy",
+          "damageKind": "Internal",
+          "buff": {
+            "id": "dot_ndth_doc_danh_thuong",
+            "name": "Trúng độc",
+            "isDebuff": true,
+            "duration": 2,
+            "tickInterval": 1,
+            "tickDamageKind": "Poison",
+            "independentInstances": true
+          },
+          "dotScaleBase": 4,
+          "dotScalePerLevel": 1,
+          "dotPotentialKind": "NoiCong",
+          "dotPlusDocSat": true,
+          "sources": {
+            "dot": "jass:vQtw FE=(4+L)×GetHeroInt+Ot; zml mỗi 32×flaj=1s VrK(độc) 2 lần (Fj=2), mỗi lần trúng một bộ đếm riêng"
+          }
+        }
+      ]
     },
     "4": {
       "tags": [
@@ -154,8 +209,9 @@
             "duration": 3
           },
           "sources": {
-            "buff": "jass:zwl A1==4 passive ED(30+20L), z8K(35+5L); active chỉ định mục tiêu/vị trí cho Cương Thi trong 800wc3.",
-            "unmodeled": "Điều khiển mục tiêu/di chuyển Cương Thi."
+            "buff": "jass:zwl A1==4 passive ED(30+20L), z8K(35+5L).",
+            "command": "jass:qy8qe: trỏ quái thì Cương Thi đánh quái đó (DkK), ra khoảng trống trong 800wc3 thì bỏ mục tiêu và đi tới điểm; xey1 mỗi 2s.",
+            "unmodeledMatTich": "zF3 uO: đòn Cương Thi ×(1+qo%) lên mục tiêu Dẫn Hồn (DkC); chưa có mục tiêu Dẫn Hồn."
           },
           "targetTeam": "Self",
           "radius": 0.1
@@ -167,7 +223,8 @@
       },
       "sources": {
         "vfx": "jass:OHe6"
-      }
+      },
+      "commandsPet": "cuong_thi"
     },
     "5": {
       "tags": [
@@ -197,25 +254,59 @@
           "damageKind": "Poison",
           "element": "Moc",
           "shape": "TargetCircle",
-          "statScale": 0.5,
-          "statScalePerLevel": 0.3,
-          "radius": 3.5,
+          "statScale": 5,
+          "statScalePerLevel": 3,
+          "radius": 2.34375,
           "duration": 10,
           "sources": {
-            "damage": "jass:SyU6 khói độc 10s, mỗi giây gây độc sát (5+3L)*Nội công (8..35*Nội công).",
-            "unmodeled": "Thi Bộc Thuật: dùng lên Cương Thi <15% HP phát nổ 1000..3700% ngoại công +100% độc sát."
+            "damage": "jass:zBN/mw0o khói độc 10s tại mục tiêu, mỗi 1s độc sát (5+3L)*GetHeroInt+Ot lên kẻ địch trong 150wc3",
+            "detonate": "jass:tl467 chỉ định Cương Thi của mình có máu<=20% (z8q): nổ 250wc3 gây z8U(7+3L) (×công kích gốc, ngoại công), xoá Cương Thi, khói độc ×2",
+            "unmodeled": "z8U 10% nhân (1+U7) chưa có.",
+            "matTich": "jass:zBN SjO=10+qd, Sjn ×(1+qo%)"
           },
           "waves": 10,
-          "waveInterval": 1
+          "waveInterval": 1,
+          "dotPotentialKind": "NoiCong",
+          "petDetonate": {
+            "petKind": "cuong_thi",
+            "maxHpPct": 20,
+            "radius": 3.90625,
+            "scaleBase": 7,
+            "scalePerLevel": 3,
+            "damageKind": "Physical",
+            "thenDamageMult": 2
+          }
         }
       ],
       "cast": {
-        "targeting": "point",
+        "targeting": "unit",
         "anim": "Spell"
       },
       "sources": {
         "vfx": "jass:SyU6"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Duration",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Waves",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -225,8 +316,16 @@
       "passiveMods": [],
       "sources": {
         "passiveMods": "jass:zBS z8m(ST7, Ab, .08+.02L)",
-        "unmodeled": "Cương Thi nhận hiệu quả triệt tiêu (8+2L)% sát thương (10..28%)."
-      }
+        "petMods": "jass:zmB WG6>0 z8m(Cương Thi, Ab, .08+.02L)"
+      },
+      "petMods": [
+        {
+          "petKind": "cuong_thi",
+          "stat": "MienDichPct",
+          "base": 0.08,
+          "perLevel": 0.02
+        }
+      ]
     },
     "7": {
       "tags": [
@@ -291,13 +390,26 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "damageMultiplier": 1
+              "damageMultiplier": 1,
+              "targetDotNoiCongScale": 50,
+              "targetBuff": {
+                "id": "dot_ndth_am_phong",
+                "name": "Âm Phong Bát Diện",
+                "isDebuff": true,
+                "duration": 3,
+                "tickInterval": 1,
+                "tickDamageKind": "Poison",
+                "independentInstances": true
+              }
             }
           ],
           "sources": {
             "damage": "jass:sMhgg/kMndv/zn6/iSys thức 1: 5 đợt 0.2s, tI5m=700wc3 (10.94m), r=100wc3, z8U(1.4+0.6L) (L1=200%)",
-            "unmodeled": "Proc Âm Phong Bát Diện: gây độc sát 50*Nội công + Độc sát mỗi giây trong 3s (zOs)."
-          }
+            "unmodeled": "Hệ số XF và Nx ô 30 chưa port.",
+            "proc": "jass:zn6 mỗi phi đao lăn ysdc=L+7+KP+qd (tối đa 80): Tr=50×GetHeroInt+Ot (×(1+XF)); iSys trúng thì zOs(...,Tr,3): độc mỗi 1s, 3 lần",
+            "matTich": "jass:zn6 ysdc+qd; sMhgg ×(1+qo%)"
+          },
+          "procPerWave": true
         },
         {
           "kind": "Projectile",
@@ -319,8 +431,52 @@
         "anim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl"
-      }
+        "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl",
+        "sectGearXF": "jass:77886 zn6/sMhgg XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:zn6 L77876 Ta×(1+.1Nx[30])."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -346,33 +502,69 @@
         {
           "kind": "ApplyBuff",
           "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
           "buff": {
             "id": "am_ta_hap_hon_khi",
             "name": "Âm Tà Hấp Hồn Khí",
-            "duration": 10
+            "duration": 10,
+            "tickInterval": 1,
+            "drainPetKind": "cuong_thi",
+            "victimStatPctMods": [
+              {
+                "stat": "NgoaiPhong",
+                "pct": 0,
+                "add": true
+              },
+              {
+                "stat": "NoiPhong",
+                "pct": 0,
+                "add": true
+              }
+            ]
           },
+          "buffDrainPetPctBase": 0.02,
+          "buffDrainPetPctPerLevel": 0.01,
           "sources": {
-            "buff": "jass:D6Pv 10s hồi (2+1L)% HP/s (3..12%).",
-            "unmodeled": "Hấp thụ linh khí từ Cương Thi; thi triển lên bản thân sẽ ngồi thiền 300s."
-          },
-          "targetTeam": "Self",
-          "radius": 0.1,
-          "buffMods": [
-            {
-              "stat": "HpRegenPct",
-              "base": 0.02,
-              "perLevel": 0.01
-            }
-          ]
+            "buff": "jass:jhhh8/zlj/mhwjl chỉ khi chỉ định Cương Thi của mình; 10s vận \"acidbomb\", mỗi 1s nếu %máu Cương Thi > w (w=.02+.01L) thì Cương Thi mất w×máu tối đa của nó, chủ hồi đúng lượng đó; ngưng vận thì dừng.",
+            "matTich": "jass:zlj Sdw+qo%, Sdf/SdW R2I(qd%×giáp/E2); mhwjl uO z8x(Sdw×max mana)"
+          }
         }
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "channelSeconds": 10,
+        "buffEndsWithChannel": true,
+        "barLabel": "Âm Tà Hấp Hồn Khí"
       },
       "sources": {
         "vfx": "jass:D6Pv"
-      }
+      },
+      "requiresPet": "cuong_thi",
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].BuffDrainPetPctBase",
+          "op": "add",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.DrainPetRestoresMp",
+          "op": "enable",
+          "caoCap": true
+        }
+      ]
     },
     "9": {
       "tags": [
@@ -402,7 +594,11 @@
           "buff": {
             "id": "thoi_thi_ta_khi",
             "name": "Thôi Thi Tà Khí",
-            "duration": 300
+            "duration": 300,
+            "allyAuraRadius": 14.0625,
+            "allyAuraStats": [
+              "TocDanhPct"
+            ]
           },
           "procs": [
             {
@@ -410,7 +606,7 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "selfBuff": {
+              "targetBuff": {
                 "id": "tam_am_nghich_nguyen",
                 "name": "Tam Âm Nghịch Nguyên",
                 "duration": 300,
@@ -425,16 +621,23 @@
             }
           ],
           "sources": {
-            "buff": "jass:zOD/rDq2/zBe channel 2s (haste), 300s: tăng công Cương Thi (13+2L)% +1%/65 Thân pháp; proc +20% tốc đánh Cương Thi.",
-            "unmodeled": "Áp dụng lên Cương Thi (Dkm[lk]) thay vì chủ nhân; +1% mỗi 65 Thân pháp."
+            "buff": "jass:vTmo chỉ định Cương Thi của mình, zOD gồng 2s/(1+Bu), zO6/zBe 300s (zV7): công kích gốc Cương Thi +R2I((.13+.02L+floor(Thân pháp chủ/65)×.01)×công kích gốc); lại thi triển thì gỡ rồi gắn lại (zBs).",
+            "proc": "jass:zBe tỉ lệ L9+7+KP (trần 80) Tam Âm Nghịch Nguyên: FHIe/WPFf hào quang +20% tốc đánh (thường Z3Gc/YEL5 +0).",
+            "unmodeled": "Oán Hồn dùng SKX.",
+            "aura": "jass:FHIe/WPFf AOae 900wc3: hào quang tốc đánh cho đồng minh quanh Cương Thi.",
+            "matTich": "jass:zO6 hồi qd%×máu tối đa; iXub uO mỗi 64 flaj hồi qo%"
           },
           "targetTeam": "Self",
           "radius": 0.1,
-          "buffMods": [
+          "applyToPet": "cuong_thi",
+          "petBuffPctMods": [
             {
-              "stat": "TangStNgoaiPct",
+              "stat": "NgoaiCong",
               "base": 0.13,
-              "perLevel": 0.02
+              "perLevel": 0.02,
+              "perStat": "ThanPhap",
+              "stepBase": 65,
+              "perStep": 0.01
             }
           ]
         }
@@ -443,11 +646,41 @@
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 2,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Thôi Thi Tà Khí"
       },
       "sources": {
-        "vfx": "jass:zBe"
-      }
+        "vfx": "jass:zBe",
+        "sectGearXg": "jass:zBe L74663 V6E = .13+.02L+.1×Xg (chủ)."
+      },
+      "requiresPet": "cuong_thi",
+      "matTich": [
+        {
+          "path": "Effects[0].PetHealPctMaxHpOnApply",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.TickInterval",
+          "op": "set",
+          "caoCap": true,
+          "base": 2,
+          "scale": 0
+        },
+        {
+          "path": "Effects[0].Buff.TickHealPctMaxHp",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].PetBuffPctMods[0].Base",
+          "op": "add",
+          "scale": 0.1
+        }
+      ]
     },
     "10": {
       "tags": [
@@ -471,30 +704,58 @@
       },
       "effects": [
         {
-          "kind": "ApplyBuff",
+          "kind": "SummonPet",
           "shape": "SelfCircle",
-          "buff": {
-            "id": "ta_linh_dai_phap",
-            "name": "Tà Linh Đại Pháp",
-            "duration": 180
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "summonPet": {
+            "unitId": "n003",
+            "petKind": "cuong_thi",
+            "unique": true,
+            "forwardWc3": 200,
+            "hpFlat": 500000,
+            "hpPerLevel": 40000,
+            "defBase": 40,
+            "defPerLevel": 10,
+            "controlImmune": true
           },
           "sources": {
-            "buff": "jass:vzyy/fi8re/zB7/zBS channel 1.5s (haste), triệu hồi Oán Hồn (n003): phòng ngự 40+10L, đánh 2 lần 300..1110% nội công Âm hệ, miễn trạng thái, 15% điểm huyệt 3s, 10% đẩy lui.",
-            "unmodeled": "AI và đơn vị triệu hồi [Thi] Oán Hồn (n003)."
-          },
-          "targetTeam": "Self",
-          "radius": 0.1
+            "summon": "jass:vzyy/fi8re gồng 1.5s/(1+Bu); zB7 đã có Cương Thi thì báo \"Cương thi đang được triệu hồi!\"; zBS tạo n003 cách 200wc3 trước mặt, chiếm chỗ Cương Thi (Dkm), phòng ngoại/nội 40+10L, máu 5×dF+4×FZ×L = 500000+40000L, Ab .08+.02L6 (Tạp Thi), miễn nhiễm trạng thái (LWnQ), hồi đầy máu",
+            "attack": "jass:zcg/qG7sb mỗi đòn: z8y(chủ, 2.1+.9L)×1.5 (×1+SKX khi có Thôi Thi) nội công Âm, r=250wc3 2 đợt .6s, zzj 15% 3s, đợt đầu 10% đẩy lùi 150wc3",
+            "matTich": "jass:zBS máu ×(1+qd%); zcg SK1 ×(1+qd%); uO SKK=(30+3qo)×Int+Ot, zFU 5s, zci 5s"
+          }
         }
       ],
       "cast": {
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Tà Linh Đại Pháp"
       },
       "sources": {
         "vfx": "jass:zBS STz=VDB_luckhihoangoc.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].SummonPet.HpMult",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].SummonPet.AttackMult",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].SummonPet.AttackPoisonScale",
+          "op": "set",
+          "caoCap": true,
+          "base": 30,
+          "scale": 3
+        }
+      ]
     },
     "11": {
       "tags": [
@@ -524,25 +785,71 @@
           "buff": {
             "id": "ta_doc_cong",
             "name": "Tà Độc Công",
-            "duration": 180
+            "duration": 180,
+            "tickInterval": 1,
+            "auraRadius": 7.8125,
+            "auraMaxTargets": 10,
+            "modifiers": [
+              {
+                "source": "ta_doc_cong",
+                "stat": "ConfuseImmunePct",
+                "value": 0
+              },
+              {
+                "source": "ta_doc_cong",
+                "stat": "SealImmunePct",
+                "value": 0
+              },
+              {
+                "source": "ta_doc_cong",
+                "stat": "KnockbackResistPct",
+                "value": 0
+              }
+            ]
           },
           "sources": {
-            "buff": "jass:zBD/wfq42/zB6 channel 2s (haste), cd 15s (mô tả ghi 30s — theo JASS), 180s: aura Cương Thi gây (8+2L)*Nội công độc sát/s tối đa 10 mục tiêu.",
-            "unmodeled": "Aura độc sát gắn lên Cương Thi."
+            "buff": "jass:fVr5a/zBD gồng 2s/(1+Bu), zB6/zme 180s (zV7): mỗi 1s Cương Thi gây (8+2L)*GetHeroInt+Ot độc sát (tính cho chủ) lên tối đa 10 kẻ địch trong 500wc3; lại thi triển thì gỡ rồi gắn lại (zms).",
+            "matTich": "jass:zme Wp/WH/aW +qd, uO DsN +qo trên Cương Thi"
           },
           "targetTeam": "Self",
-          "radius": 0.1
+          "radius": 0.1,
+          "applyToPet": "cuong_thi",
+          "buffAuraPoisonNoiCongBase": 8,
+          "buffAuraPoisonNoiCongPerLevel": 2
         }
       ],
       "cast": {
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 2,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Tà Độc Công"
       },
       "sources": {
         "vfx": "jass:zBD"
-      }
+      },
+      "requiresPet": "cuong_thi",
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set"
+        },
+        {
+          "path": "Effects[0].Buff.Modifiers[1].Value",
+          "op": "set"
+        },
+        {
+          "path": "Effects[0].Buff.Modifiers[2].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.DamageNegateChancePct",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "12": {
       "tags": [
@@ -572,7 +879,12 @@
           "buff": {
             "id": "thi_liet_ma_cong",
             "name": "Thi Liệt Ma Công",
-            "duration": 30
+            "duration": 30,
+            "allyAuraRadius": 14.0625,
+            "allyAuraStats": [
+              "TocChayPct",
+              "TocDanhPct"
+            ]
           },
           "procs": [
             {
@@ -580,7 +892,7 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "selfBuff": {
+              "targetBuff": {
                 "id": "ngu_the_bat_te",
                 "name": "Ngũ Thể Bất Tề",
                 "duration": 30,
@@ -595,8 +907,10 @@
             }
           ],
           "sources": {
-            "buff": "jass:zBj/xEmd/zB5 channel 2s (haste), 30s: phòng ngự +10L, tốc chạy +50%, tốc đánh +40%, giảm thời gian khống chế (17+3L)%; proc Xz +90%.",
-            "unmodeled": "Áp dụng lên Cương Thi và tăng sát thương Cương Thi (12+3L)%."
+            "buff": "jass:vpsa8 chỉ định Cương Thi của mình, zBj gồng 2s/(1+Bu), zB5 30s (zV7): EE/Ed/Em/EB/wB/wE +(.17+.03L), ngoại/nội phòng +10L, Gvxy/Rv3J hào quang +50% tốc chạy +40% tốc đánh; lại thi triển thì gỡ rồi gắn lại (zBQ).",
+            "proc": "jass:zB5 tỉ lệ L9+7+KP (trần 80) Ngũ Thể Bất Tề Xz +.9",
+            "aura": "jass:Gvxy/Rv3J AOae 900wc3: +50% tốc chạy, +40% tốc đánh cho đồng minh quanh Cương Thi.",
+            "matTich": "jass:zB5 uO Sss=R2I(qo%×(công gốc+EF chủ)), trừ n003"
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -626,6 +940,10 @@
               "base": 0.17,
               "perLevel": 0.03
             }
+          ],
+          "applyToPet": "cuong_thi",
+          "petBuffOwnerAttackExcludeUnits": [
+            "n003"
           ]
         }
       ],
@@ -633,11 +951,22 @@
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 2,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Thi Liệt Ma Công"
       },
       "sources": {
         "vfx": "jass:zB5"
-      }
+      },
+      "requiresPet": "cuong_thi",
+      "matTich": [
+        {
+          "path": "Effects[0].PetBuffOwnerAttackPct",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "13": {
       "tags": [
@@ -663,32 +992,47 @@
       },
       "effects": [
         {
-          "kind": "AoE",
-          "damageKind": "Internal",
-          "element": "AmHe",
-          "shape": "TargetCircle",
-          "statScale": 4,
-          "statScalePerLevel": 1,
-          "radius": 5,
-          "duration": 15,
-          "sources": {
-            "damage": "jass:hBhrt/sKc3/znB/ihs3 channel 3s (haste), triệu hồi Địa Ngục Quỷ Vương (n08Y) 15s, sát thương Âm hệ + độc sát (40+10L)*(SM+TP+NC+GC), +50% non-boss.",
-            "unmodeled": "AI đơn vị Địa Ngục Quỷ Vương bất tử di chuyển tự do và công thức độc sát theo tổng 4 tiềm năng."
+          "kind": "SummonPet",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "summonPet": {
+            "unitId": "n08Y",
+            "petKind": "quy_vuong",
+            "unique": false,
+            "forwardWc3": 150,
+            "lifetime": 15,
+            "invulnerable": true,
+            "hpFlat": 10000,
+            "diesWithOwner": true
           },
-          "nonBossDamageMult": 1.5,
-          "waves": 15,
-          "waveInterval": 1
+          "sources": {
+            "summon": "jass:hBhrt/sKc3 gồng 3s/(1+Bu); znB tạo Địa Ngục Thi Vương n08Y (Aloc, Avul) cách 150wc3 trước mặt, 15s rồi biến mất (ihs3)",
+            "attack": "jass:tB0c mỗi đòn (0.5s, tầm tìm 1500wc3): (40+10L)×(SM+TP+NC+Gân cốt)+Ot độc sát r=150wc3 quanh mục tiêu, zz3 ×1.5 với không phải boss/anh hùng",
+            "owner": "jass:ihs3 VjQ(V2J): chủ chết thì RemoveUnit Thi Vương.",
+            "matTich": "jass:tB0c uO FE ×(1+qo%); W9 To không được dùng (r150)"
+          }
         }
       ],
       "cast": {
-        "targeting": "facing",
+        "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 3,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true,
+        "barLabel": "Vô Thiên Ma Công"
       },
       "sources": {
         "vfx": "jass:hBhrt/znB V2P=NDTH_vothieneffect.mdx"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].SummonPet.AttackMult",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [
@@ -726,23 +1070,20 @@
       },
       "effects": [
         {
-          "kind": "Summon",
+          "kind": "SealCorpse",
           "shape": "TargetCircle",
           "targetTeam": "Self",
           "radius": 3.125,
-          "summon": {
-            "unitId": "cuong_thi",
-            "count": 1,
-            "lifetime": 30
+          "sealCorpse": {
+            "radius": 3.125
           },
           "sources": {
-            "all": "jass:urx6c/qCemb + oJ0mi B2==12 (mana 200+100L, cd 15s, channel 1.5s/(1+Bu), r=200wc3)"
+            "seal": "jass:urx6c/qCemb gồng 1.5s/(1+Bu); xác đầu tiên trong 200wc3 có T6aG (boss) hoặc IG6y (Cương Thi) → z1d: boss theo bảng (cấp ô 14 hoặc rl cho bậc 15–19), xác Cương Thi bậc i cho Thi Phù bậc i với tỉ lệ 10×rl; hành trang đầy (dP>=40) báo \"Hành trang không đủ chỗ trống.\"; được thì \"Nhận được 1 Thi Phù!\" và xoá xác"
           }
         }
       ],
       "sources": {
-        "handler": "jass:DHkD/urx6c + oJ0mi B2==12",
-        "unmodeled": "Phong ấn thi thể Boss thành vật phẩm Thi Phù trong hành trang (z1d)"
+        "handler": "jass:DHkD/urx6c/qCemb/z1d"
       }
     }
   }

@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const ICON_MANIFEST = 'E:/VoLamKyTruyen/data/raw/icons/items/item-icons.json';
+const ICON_MANIFEST = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/icons/items/item-icons.json';
 let extractedIcons = null;
 function getExtractedIcons() {
   if (!extractedIcons) {

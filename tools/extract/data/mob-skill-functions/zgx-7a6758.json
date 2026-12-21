@@ -1,0 +1,83 @@
+{
+  "functionName": "zgX",
+  "template": "area",
+  "jass": "zgX → cuei: 12 lần cách 0.5s, điểm ngẫu nhiên ±500wc3 quanh boss; zg1 → rMdl: 6 nhịp mỗi 1s r250: FE nội, Tê liệt 100%/2.5s, Làm chậm 100%/4s, trúng độc FE/4 ×4 mỗi 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.90625,
+    "damageKind": "Internal",
+    "waves": 12,
+    "delay": 0.5,
+    "waveInterval": 0.5,
+    "followCaster": true,
+    "scatterSquareHalf": 7.8125,
+    "scatterImpactDelay": 1,
+    "repeatTicks": 5,
+    "repeatInterval": 1,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zgX",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 2.5
+      },
+      {
+        "id": "slow_boss_zgX",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 4,
+        "modifiers": [
+          {
+            "source": "slow_boss_zgX",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zgX",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "ignoreDodge": true,
+        "cleansablePoison": true,
+        "delay": 1.0,
+        "waves": 4,
+        "waveInterval": 1.0,
+        "feMult": 0.25
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "NDTH_buffthilietmacong.mdl",
+      "effectIndex": 0,
+      "hold": 6,
+      "scale": 1.5
+    },
+    {
+      "kind": "hit",
+      "model": "HydraliskImpact.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zgX V5a .5 → cuei, DaS=12",
+    "geometry": "jass:cuei GetRandomReal(x±500,y±500) quanh boss",
+    "zone": "jass:zg1 V5a 1 → rMdl, Da2=6, r250",
+    "damage": "jass:rMdl VrK WV FE; zgo(FE/4, 4) → vyay VrK WV ur mỗi 1s, ấn TrungDoc",
+    "control": "jass:rMdl zz5 100/2.5, zzT 100/4"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "functionName": "zHs",
+  "template": "area",
+  "jass": "zHs → rXqs: vùng cố định tại điểm đích, 8 nhịp cách 1s, r200: Làm chậm 100%/1s, sinh lực ×0.85 rồi FE nội",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Internal",
+    "waves": 8,
+    "delay": 1,
+    "waveInterval": 1,
+    "targetHpLossPct": 0.15,
+    "applyHpLossBeforeRoll": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zHs",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 1,
+        "modifiers": [
+          {
+            "source": "slow_boss_zHs",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zHs",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_huyetlien1.mdl",
+      "anchor": "target",
+      "at": 0,
+      "hold": 8,
+      "heightOffset": 0.78125
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHs V5a 1 → rXqs, y9=8",
+    "area": "jass:rXqs r200",
+    "damage": "jass:rXqs SetUnitState LIFE ×.85 rồi VrK WV FE",
+    "control": "jass:rXqs zzT 100/1",
+    "vfx": "jass:zHs y0=EFF_huyetlien1.mdl Z+50"
+  }
+}

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen'),DIR=path.join(ROOT,'data/raw/sandbox-dump');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''),DIR=path.join(ROOT,'data/raw/sandbox-dump');
 const lines=fs.readFileSync(path.join(ROOT,'data/_spike/war3map.deob.j'),'utf8').split(/\r?\n/);
 const globals=JSON.parse(fs.readFileSync(path.join(DIR,'jass-function-index.json'),'utf8')).globalDeclarations;
 const functions=new Set(JSON.parse(fs.readFileSync(path.join(DIR,'jass-function-source.json'),'utf8')).functions.map(f=>f.name));

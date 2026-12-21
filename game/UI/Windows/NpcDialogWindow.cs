@@ -129,6 +129,14 @@ public partial class NpcDialogWindow : GameWindow
             }
         }
 
+        // Cây Tứ Linh (n08W): kỹ năng YndM Nuôi Dưỡng
+        if (options.Count == 0 && _rawUnitId == "n08W" && _main.Content.NpcCatalog.GetMenuOption(90) is { } nuoi)
+        {
+            options.Add((nuoi.Id, nuoi.Title, nuoi.Description));
+            // Thiết lập ô 8 (Ah): mỗi 15s cây tự Nuôi Dưỡng (hồi 60s), tốn 1 Tiên Lộ.
+            options.Add((-90, "Tự Động Nuôi Dưỡng", "Bật/tắt tự động nuôi dưỡng Cây Tứ Linh bằng Tiên Lộ trong hành trang"));
+        }
+
         // Fallback cho các NPC không có trong bảng VeJ gốc
         if (options.Count == 0 && _npc != null)
         {
@@ -296,6 +304,53 @@ public partial class NpcDialogWindow : GameWindow
             case 51: // Mật Thất Sư Môn
                 _main.Net.DoUiAction("dungeon", "mat_that_su_mon", "normal");
                 Manager?.Close(WindowId);
+                break;
+            case 74: // Thiết Lập Yến Tiệc Bang Hội (z1O)
+                _main.Net.DoUiAction("yen_tiec", "setup");
+                break;
+            case 75: // Đổi Sách Kỹ Năng Đồng Hành - Sơ (z1o 1)
+            case 76: // Đổi Sách Kỹ Năng Đồng Hành - Cao (z1o 2)
+            case 77: // Đổi Tu Chân Yếu Quyết (z1o 3)
+                _main.Net.DoUiAction("yen_tiec", "exchange", "", optId - 74);
+                break;
+            case 78: // Dâng Món Ăn (z1n)
+                _main.Net.DoUiAction("yen_tiec", "offer");
+                break;
+            case 37: // Tỏa Yêu Chung (zg3)
+            case 54: // Nâng Cấp Trang Bị Tử Quang Viêm Đế (zCC)
+            case 80: // Nâng Cấp Trang Bị Long Đằng (zCA)
+            case 122: // Nâng Cấp Trang Bị Phụng Vũ (zCq)
+            case 100: // Thưởng Tích Lũy Diều Giấy (z13)
+            case 101: // Ghép Kỷ Yếu (z1Z 1)
+            case 102: // Ghép Lưu Bút (z1Z 2)
+            case 103: // Tích Lũy Sử Dụng Kỷ Yếu (z1Y 1)
+            case 104: // Tích Lũy Sử Dụng Lưu Bút (z1Y 2)
+            case 108: // Tuyệt Thế Thần Binh Phù (zC0)
+            case 116: // Đổi Túi Đá Quý Thường (VNS 1)
+            case 117: // Đổi Túi Đá Quý May Mắn (VNS 2)
+            case 136: // Đổi Xâu Tiền Cổ (Vpv)
+            case 137: // Đổi Tiền Xu Cổ (Vpv)
+            case 141: // Nhiệm Vụ Dã Tẩu tại NPC (z19)
+                _main.Net.DoUiAction("event_npc", optId.ToString(), _binding?.UnitId ?? _rawUnitId ?? "");
+                break;
+            case 146: // Ngọn Lửa Ngũ Sắc (z1J)
+                _main.Net.DoUiAction("thanh_hoa");
+                break;
+            case 90: // Nuôi Dưỡng Cây Tứ Linh (cnbo)
+                _main.Net.DoUiAction("tu_linh", "nourish");
+                break;
+            case -90: // Tự động trồng cây Tứ Linh (Ah)
+                _main.Net.DoUiAction("tu_linh", "auto");
+                break;
+            case 21: // Đổi Tiên Linh Quả (z1z)
+                _main.Net.DoUiAction("tu_linh", "exchange");
+                break;
+            case 70: // Khiêu Chiến Cao Thủ Môn Phái (zXz)
+                _main.Net.DoUiAction("cao_thu", _binding?.UnitId ?? _rawUnitId ?? "", "challenge");
+                Manager?.Close(WindowId);
+                break;
+            case 71: // Giảm Cấp Độ Cao Thủ (zX2)
+                _main.Net.DoUiAction("cao_thu", _binding?.UnitId ?? _rawUnitId ?? "", "reduce");
                 break;
             case 72: // Khiêu Chiến Nhất Phẩm Đường
                 _main.Net.DoUiAction("dungeon", "nhat_pham_duong", "normal");

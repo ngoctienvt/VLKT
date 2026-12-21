@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { FS, MPQ } from '@wowserhq/stormjs';
-import casclib from '@jamiephan/casclib';
+let casclib = null; try { casclib = (await import('@jamiephan/casclib')).default; } catch { /* CASC tuỳ chọn */ }
 
 const CASC_PREFIXES = [
   'war3.w3mod:',
@@ -12,10 +12,10 @@ const CASC_PREFIXES = [
 
 export class AssetResolver {
   constructor({
-    rootDir = 'E:/VoLamKyTruyen',
+    rootDir = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '',
     w3xFile = 'VLKT v2.396.w3x',
-    dataPackDir = 'E:/VoLamKyTruyen/VLKT23_Data_Pack',
-    cascDir = 'D:/Downloads/FullW3Upload/Warcraft III'
+    dataPackDir = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/VLKT23_Data_Pack',
+    cascDir = process.env.VLKT_CASC || 'D:/Downloads/FullW3Upload/Warcraft III'
   } = {}) {
     this.rootDir = rootDir;
     this.w3xFile = w3xFile;
@@ -56,7 +56,7 @@ export class AssetResolver {
     }
 
     // Open WC3 CASC storage if available
-    if (fs.existsSync(this.cascDir)) {
+    if (casclib && fs.existsSync(this.cascDir)) {
       try {
         this.casc = await casclib.Storage.open(this.cascDir);
       } catch (err) {
@@ -80,7 +80,7 @@ export class AssetResolver {
 
   readFromDataPack(filePath) {
     const key = filePath.replace(/\//g, '\\').toLowerCase();
-    const hit = this.dataPackMap.get(key) || this.dataPackMap.get(path.basename(key));
+    const hit = this.dataPackMap.get(key) || this.dataPackMap.get(path.win32.basename(key));
     if (hit && fs.existsSync(hit)) {
       return fs.readFileSync(hit);
     }

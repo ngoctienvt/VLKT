@@ -1,0 +1,59 @@
+{
+  "functionName": "zBX",
+  "template": "sect",
+  "sectSkill": "nga_my_09",
+  "skipChannel": true,
+  "jass": "zBX(boss, FE, 0, x, y, .5) = Thanh Âm Phạn Xướng (NMK ô 9): đồng minh r250 ở 0.3125s (giải trừ 0%, phụ hiệu Tiêu Kiếp Độ Nạn 7%: miễn khống chế 4s); địch r250 ở 0.625s: FE nội Quang, zB1 5 nhịp FE mỗi 1s, giảm 50% sát thương gây ra 5s",
+  "effects": [
+    {
+      "delay": 0.625,
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "Single",
+          "quang": true,
+          "waves": 5,
+          "waveInterval": 1,
+          "delay": 1,
+          "feMult": 1
+        }
+      ],
+      "hitBuffs": [
+        {
+          "id": "boss_zBX_suy_cong",
+          "name": "Thanh Âm: giảm lực tấn công",
+          "isDebuff": true,
+          "duration": 5,
+          "noRefresh": true,
+          "modifiers": [
+            {
+              "source": "boss_zBX_suy_cong",
+              "stat": "ReduceNgoaiDmgOutPct",
+              "value": 0.5
+            },
+            {
+              "source": "boss_zBX_suy_cong",
+              "stat": "ReduceNoiDmgOutPct",
+              "value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "delay": 0.3125,
+      "feMult": 0,
+      "cleanseDebuffChanceBase": 0,
+      "cleanseDebuffChancePerLevel": 0
+    }
+  ],
+  "sources": {
+    "args": "jass:z0C n0C9 → zBX(lA,FE,0,c7,cZ,.5)",
+    "reuse": "jass:zBX là handler Thanh Âm Phạn Xướng; dùng lại nga_my_09",
+    "cleanse": "jass:smk6 GetRandomReal(0,100)<=mH=0",
+    "debuff": "jass:zBn(lu,.5) 5s z8m rX/TO +.5 (giảm sát thương ngoại/nội gây ra), không chồng khi có D1xL",
+    "dot": "jass:zB1 → vYzq 5× VrK WV FE T7 mỗi 32 flaj"
+  }
+}

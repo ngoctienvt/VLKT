@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen'),DIR=path.join(ROOT,'data/raw/sandbox-dump');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''),DIR=path.join(ROOT,'data/raw/sandbox-dump');
 const lines=fs.readFileSync(path.join(ROOT,'data/_spike/war3map.deob.j'),'utf8').split(/\r?\n/);
 const functions=[];let current=null;
 for(let i=0;i<lines.length;i++){

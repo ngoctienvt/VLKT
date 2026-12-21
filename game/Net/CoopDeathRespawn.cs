@@ -15,7 +15,7 @@ public partial class CoopNetworkManager
     private static readonly (double x, double z) TownSpawn = (-316.0, 328.0);
 
     /// <summary>Trạng thái chết của người chơi cục bộ: (đã chết, giây đếm ngược, tên kẻ hạ gục).</summary>
-    public event Action<bool, double, string>? OnDeathStateChanged;
+    public event Action<bool, double, string, int>? OnDeathStateChanged;
 
     private bool IsDead(long peerId) => Sessions.TryGetValue(peerId, out var s) && s.Death.IsDead;
 
@@ -35,7 +35,9 @@ public partial class CoopNetworkManager
         s.AutoAttackTargetMobId = "";
         s.Entity.CurrentHp = 0;
         s.Entity.AnimState = "Death";
+        int offer = s.Death.ReviveOfferPct;
         if (DeathRules.Tick(s.Death, delta)) ReviveSession(s, inPlace: false);
+        else if (offer > 0 && s.Death.ReviveOfferPct == 0) SendDeathState(s);
         return s.Death.IsDead;
     }
 
@@ -99,14 +101,41 @@ public partial class CoopNetworkManager
         return "Đã về thành.";
     }
 
+    /// <summary>Đại Bi Chú (zc0/zcw): người chơi trọng thương đầu tiên trong bán kính quanh điểm đích nhận lời mời hồi sinh.</summary>
+    private bool OfferReviveNear(CombatEntity caster, double x, double z, double radius, int pct, double shield)
+    {
+        var casterSession = SessionOfEntity(caster.Id);
+        var target = Sessions.Values.FirstOrDefault(p => p.Death.IsDead && p.Death.ReviveOfferPct == 0 && p.Entity.Id != caster.Id
+            && (casterSession == null || p.ZoneId == casterSession.ZoneId) && p.Entity.Team == caster.Team
+            && double.Hypot(p.Entity.X - x, p.Entity.Z - z) <= radius);
+        if (target == null) return false;
+        if (pct <= 0) return true;
+        if (!DeathRules.OfferRevive(target.Death, pct, shield)) return false;
+        SendDeathState(target);
+        SendSystemMsgToPeer(target.PeerId, $"{caster.Name} thi triển Đại Bi Chú: chấp nhận để hồi sinh với {pct}% sinh lực và nội lực.");
+        return true;
+    }
+
+    /// <summary>Chấp nhận lời mời Đại Bi Chú: hồi sinh tại chỗ.</summary>
+    private string ActionAcceptDaiBi(PlayerSession s)
+    {
+        var st = s.Entity.GetEffectiveStats();
+        if (!DeathRules.AcceptReviveOffer(s.Entity, s.Death, st.MaxHp, st.MaxMp)) return "Không có lời mời Đại Bi Chú.";
+        BroadcastChatAll("[Hệ thống]", $"{s.Entity.Name}: Đại Bi Chú phục sinh!");
+        SendDeathState(s);
+        if (s.PeerId != 1) PushPlayerState(s.PeerId);
+        OnPlayerStateChanged?.Invoke();
+        return "Đại Bi Chú phục sinh!";
+    }
+
     private void SendDeathState(PlayerSession s)
     {
-        if (s.PeerId == 1) OnDeathStateChanged?.Invoke(s.Death.IsDead, s.Death.Countdown, s.Death.KillerName);
-        else RpcId(s.PeerId, MethodName.RpcDeathState, s.Death.IsDead, (float)s.Death.Countdown, s.Death.KillerName);
+        if (s.PeerId == 1) OnDeathStateChanged?.Invoke(s.Death.IsDead, s.Death.Countdown, s.Death.KillerName, s.Death.ReviveOfferPct);
+        else RpcId(s.PeerId, MethodName.RpcDeathState, s.Death.IsDead, (float)s.Death.Countdown, s.Death.KillerName, s.Death.ReviveOfferPct);
     }
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    private void RpcDeathState(bool dead, float countdown, string killer) => OnDeathStateChanged?.Invoke(dead, countdown, killer);
+    private void RpcDeathState(bool dead, float countdown, string killer, int reviveOfferPct) => OnDeathStateChanged?.Invoke(dead, countdown, killer, reviveOfferPct);
 
     /// <summary>Phụ bản thất bại (hết giờ hoặc cả đội trọng thương): dọn quái, hồi sinh mọi người ở thành và báo bảng kết quả thất bại.</summary>
     private void FailDungeon(string reason)

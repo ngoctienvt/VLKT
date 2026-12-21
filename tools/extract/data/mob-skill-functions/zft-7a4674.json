@@ -1,0 +1,22 @@
+{
+  "functionName": "zFt",
+  "template": "sect",
+  "sectSkill": "minh_giao_09",
+  "skipChannel": true,
+  "jass": "zFt = Cuồng Diễm Bôn (MGTC ô 9) bản boss: lướt tới điểm đích 50wc3/flaj (R2I(khoảng cách/50) nhịp, không giới hạn tầm), cuối đường r300: FE ngoại, Tê liệt 100%/3s; Khoa Phụ Trục Nhật 7% ×2",
+  "effects": [
+    {
+      "dashDistance": 100,
+      "dashStep": 0.78125,
+      "dashSpeed": 25.0
+    },
+    {
+      "enabled": false
+    }
+  ],
+  "sources": {
+    "reuse": "jass:zFt là handler MGTC ô 9; dùng lại minh_giao_09",
+    "dash": "jass:zFt DDF=R2I(at/50), at = VQv(boss, điểm đích); lavn 50wc3/flaj",
+    "damage": "jass:lavn VrK fW FE fZ, zz5 100/3; WG=0 nên ysdc=7"
+  }
+}

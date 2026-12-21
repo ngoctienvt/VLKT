@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen'),DIR=path.join(ROOT,'data/raw/sandbox-dump');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''),DIR=path.join(ROOT,'data/raw/sandbox-dump');
 const sourceDump=JSON.parse(fs.readFileSync(path.join(DIR,'jass-function-source.json'),'utf8'));
 const graph=JSON.parse(fs.readFileSync(path.join(DIR,'trigger-callgraphs-source.json'),'utf8'));
 const triggers=JSON.parse(fs.readFileSync(path.join(DIR,'triggers.json'),'utf8'));

@@ -1,0 +1,55 @@
+{
+  "functionName": "zLn",
+  "template": "branch",
+  "jass": "zLn → cF1ok: 3 đợt cách 1s, mỗi đợt 7 đạn từ boss theo hướng mặt 0/±15/±30/±45; zLO +100wc3, 15wc3/flaj, 100 nhịp, mỗi nhịp lệch ngẫu nhiên ±45°, r100 mỗi mục tiêu một lần: FE nội, Thọ thương 100%/2.5s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "waves": 3,
+    "delay": 1,
+    "waveInterval": 1,
+    "branchAnglesDeg": [
+      0,
+      15,
+      30,
+      45,
+      -15,
+      -30,
+      -45
+    ],
+    "liveFacingVolley": true,
+    "missileStartOffset": 1.5625,
+    "length": 25.0,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "turnPerStepDeg": 45,
+    "hitBuffs": [
+      {
+        "id": "wounded_boss_zLn",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 2.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "EFF_kangdao.mdl",
+      "from": "caster",
+      "distance": 25.0,
+      "speed": 7.5,
+      "heightOffset": 0.78125,
+      "scale": 1.5
+    }
+  ],
+  "sources": {
+    "timer": "jass:zLn V5a 1 → cF1ok, DKV=3",
+    "missile": "jass:zLO +100, DKF=100, cQzg dU14=15 ±45°/nhịp r100 nhóm DKB",
+    "hit": "jass:cQzg VrK WV FE, zzh 100/2.5"
+  }
+}

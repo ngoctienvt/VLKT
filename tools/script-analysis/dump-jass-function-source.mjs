@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '');
 const SOURCE=path.join(ROOT,'data/_spike/war3map.deob.j');
 const OUT=path.join(ROOT,'data/raw/sandbox-dump/jass-function-source.json');
 const lines=fs.readFileSync(SOURCE,'utf8').split(/\r?\n/);

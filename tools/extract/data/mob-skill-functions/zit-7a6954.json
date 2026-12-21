@@ -1,0 +1,69 @@
+{
+  "functionName": "ziT",
+  "template": "area",
+  "jass": "ziT → owgou: 20 đạn cách 0.15s, mỗi đạn xuất phát trên vòng 600wc3 quanh điểm đích ở góc ngẫu nhiên, bay về phía tâm; ziU 25wc3/flaj, 50 nhịp (1250wc3), r150 mỗi mục tiêu một lần: FE nội, Làm chậm 100%/3s, Thọ thương 100%/3s, Phong bế 30%/1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "length": 19.53125,
+    "travelSpeed": 12.5,
+    "lineWidth": 4.6875,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_ziT",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_ziT",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_ziT",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "wounded_boss_ziT",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 3
+      },
+      {
+        "id": "seal_boss_ziT",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 30,
+        "duration": 1
+      }
+    ],
+    "ringRadius": 9.375,
+    "ringRandomAngle": true,
+    "waves": 20,
+    "delay": 0.18125,
+    "waveInterval": 0.15
+  },
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "DruidoftheTalonMissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:ziT V5a .15 → owgou, yt=20, cS=GetRandomReal(0,360), ziU(điểm đích+600 theo cS, cS-180)",
+    "missile": "jass:ziU ys=50, xO117 25wc3/nhịp r150 nhóm hD",
+    "hit": "jass:xO117 VrK WV FE, zzT 100/3, zzh 100/3, zzj 30/1"
+  }
+}

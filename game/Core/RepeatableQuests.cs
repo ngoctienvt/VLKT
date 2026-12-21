@@ -31,6 +31,15 @@ public sealed class RepeatableQuestState
     public int TanThuStage { get; set; }                 // lY[15]
     public int TanThuRabbits { get; set; }               // E9[15]
     public bool TanThuRewardGiven { get; set; }          // SSn
+    // Vật phẩm sự kiện (z1U/z13/z1Y) và đổi đá quý (fQio4)
+    public int DieuGiayTotal { get; set; }               // GJ
+    public int KyYeuTotal { get; set; }                  // GM[2k+1]
+    public int LuuButTotal { get; set; }                 // GM[2k+2]
+    public bool DieuGiayClaimed { get; set; }            // SS3
+    public bool KyYeuClaimed { get; set; }               // SDX[2k+1]
+    public bool LuuButClaimed { get; set; }              // SDX[2k+2]
+    public int MountShards { get; set; }                 // Gt Mảnh Thú Cưỡi
+    public int GemAccum { get; set; }                    // nm tích lũy đá quý
 
     // ---- Theo trận (reset khi EnterMatch) ----
     public Guid MatchId { get; set; }
@@ -48,6 +57,10 @@ public sealed class RepeatableQuestState
     public int SuMonRemaining { get; set; }              // SSG
     public int SuMonTier { get; set; }                   // SF8
     public bool SuMonInMatThat { get; set; }             // SHJ
+    public bool DaTauNpcItemGiven { get; set; }          // Sic
+    public int DieuGiayUsed { get; set; }                // G4 (< 10)
+    public int KyYeuLuuButUsed { get; set; }             // GP (< 30)
+    public bool TuyetTheCharm { get; set; }              // S2Y
 
     public bool SuMonActive => SuMonMob != 0 || SuMonBoss != "";
 
@@ -60,6 +73,8 @@ public sealed class RepeatableQuestState
         SuMonAccepted = SuMonCancels = SuMonMob = SuMonRemaining = SuMonTier = 0;
         SuMonBoss = "";
         SuMonInMatThat = false;
+        DaTauNpcItemGiven = TuyetTheCharm = false;
+        DieuGiayUsed = KyYeuLuuButUsed = 0;
     }
 }
 
@@ -220,6 +235,7 @@ public static class DaTauRules
                 return env.Done(false);
             }
             st.DaTauSelector = RollSelector(st, env.Rng);
+            st.DaTauNpcItemGiven = false;
             env.Say($"Tiếp nhận nhiệm vụ Dã Tẩu {st.DaTauDone + 1}/{MaxPerMatch}. Tìm vật phẩm {Hint(st.DaTauSelector)} giao cho Dã Tẩu!");
             return env.Done();
         }
@@ -234,6 +250,7 @@ public static class DaTauRules
         double ov = RewardMultiplier(st.DaTauPoints);
         st.DaTauPoints++;
         st.DaTauSelector = 0;
+        st.DaTauNpcItemGiven = false;
         st.DaTauDone++;
         env.Say($"Hoàn thành nhiệm vụ Dã Tẩu nhận được phần thưởng! Tích lũy: {st.DaTauPoints}");
         env.GiveHoatBat(3);
@@ -289,6 +306,7 @@ public static class DaTauRules
             return env.Done(false);
         }
         st.DaTauSelector = 0;
+        st.DaTauNpcItemGiven = false;
         st.DaTauCancels++;
         if (st.DaTauPoints > 0) st.DaTauPoints--;
         env.Say($"Bạn đã hủy bỏ nhiệm vụ Dã Tẩu hiện tại, số lần hủy nhiệm vụ còn lại: {MaxCancels - st.DaTauCancels}!");

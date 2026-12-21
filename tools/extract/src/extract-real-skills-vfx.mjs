@@ -8,7 +8,7 @@ import { AssetResolver } from './archive.mjs';
 import { textureToPngBuffer } from './parsers/blp.mjs';
 import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const SKILL_ICON_DIR = path.join(RAW_DIR, 'icons', 'skills');
 const VFX_DIR = path.join(RAW_DIR, 'vfx');
 
@@ -59,7 +59,7 @@ async function main() {
   console.log(`Extracted ${iconsOk} real VLKT skill icons across ${Object.keys(skillMap).length} branch prefixes:`, Object.keys(skillMap).slice(0, 30));
 
   // 2. Extract real VFX .mdx models from war3map.deob.j AddSpecialEffect calls
-  const jSrc = fs.readFileSync('E:/VoLamKyTruyen/data/_spike/war3map.deob.j', 'utf8');
+  const jSrc = fs.readFileSync((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/war3map.deob.j', 'utf8');
   const vfxPaths = new Set();
   for (const m of jSrc.matchAll(/AddSpecialEffect(?:Target)?\s*\(\s*"([^"]+\.md[lx])"/gi)) {
     vfxPaths.add(m[1].replace(/\\\\/g, '\\'));

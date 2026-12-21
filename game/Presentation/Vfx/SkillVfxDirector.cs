@@ -112,7 +112,7 @@ public partial class SkillVfxDirector : Node3D
             _player ??= new SkillVfxPlayer(this, _lib);
             var actor = FindActorForEntity(c.CasterId);
             _player.Begin(c.CastId, skill, new VfxCastContext(actor, Ground(c.Ox, c.Oz), actor?.Scale.X ?? 1f, Ground(c.Tx, c.Tz), null,
-                new Vector3((float)c.Dx, 0, (float)c.Dz), c.Geometry, Ground));
+                new Vector3((float)c.Dx, 0, (float)c.Dz), c.Geometry, Ground, c.Level));
             SpawnedTotal++;
             if (!c.Dashed || skill.Effects.FirstOrDefault()?.DashStep is not > 0 || string.IsNullOrEmpty(v.CastModel)) return;
         }
@@ -228,14 +228,24 @@ public partial class SkillVfxDirector : Node3D
             if (roar != null) AttachTimed(actor, roar, 2f, 1f);
             return;
         }
-        // Buff dựng theo kỹ năng có Buff.Id trùng; thiếu thì không hiển thị gì.
+        // Buff dựng theo kỹ năng có Buff.Id trùng. Có BuffModel (TargetArt của aura trong spellbook buff ở object data gốc)
+        // thì gắn suốt thời gian buff tại điểm gắn Targetattach; dùng lại buff thì thay model cũ. Không có thì vòng sáng ngắn cho AuraBuff.
         foreach (var s in _skills.Values)
             foreach (var e in s.Effects)
-                if (e.Buff?.Id == b.BuffId && s.Vfx.Archetype == "AuraBuff")
+                if (e.Buff?.Id == b.BuffId && (s.Vfx.Archetype == "AuraBuff" || !string.IsNullOrEmpty(s.Vfx.BuffModel)))
                 {
                     var tint = VfxModelLibrary.TintFor(s.Vfx.Element);
                     var node = string.IsNullOrEmpty(s.Vfx.BuffModel) ? null : _lib.Spawn(s.Vfx.BuffModel, tint);
-                    AttachTimed(actor, node ?? VfxProcedural.Ring(tint, 1.4f, 1.5f), (float)Math.Min(b.Duration, 8), 1.4f);
+                    if (node == null)
+                    {
+                        AttachTimed(actor, VfxProcedural.Ring(tint, 1.4f, 1.5f), (float)Math.Min(b.Duration, 8), 1.4f);
+                        return;
+                    }
+                    string key = b.EntityId + "|" + b.BuffId;
+                    if (_buffArt.Remove(key, out var old) && IsInstanceValid(old)) old.QueueFree(); // bộ đếm giờ cũ vẫn tự trừ _active
+                    _buffArt[key] = node;
+                    AttachTimed(actor, node, (float)Math.Max(0.5, b.Duration), (float)s.Vfx.Scale);
+                    node.Position = new Vector3(0, AttachHeight(s.Vfx.Attach), 0);
                     return;
                 }
     }
@@ -246,7 +256,9 @@ public partial class SkillVfxDirector : Node3D
         {
             _skills.TryGetValue(t.SkillId, out var s);
             var tint = VfxModelLibrary.TintFor(s?.Vfx.Element ?? "");
-            var n = VfxProcedural.Ring(tint, (float)t.Radius, 4f);
+            var n = (string.IsNullOrEmpty(s?.Vfx.TrapModel) ? null : _lib.Spawn(s!.Vfx.TrapModel, tint))
+                ?? VfxProcedural.Ring(tint, (float)t.Radius, 4f);
+            VfxModelLibrary.PlayFirstAnimation(n);
             AddChild(n); n.GlobalPosition = Ground(t.X, t.Z); _traps[t.TrapId] = n; SpawnedTotal++;
         }
         else if (_traps.Remove(t.TrapId, out var node) && IsInstanceValid(node)) node.QueueFree();
@@ -312,6 +324,14 @@ public partial class SkillVfxDirector : Node3D
         _active++;
         GetTree().CreateTimer(life).Timeout += () => Release(node);
     }
+
+    private readonly Dictionary<string, Node3D> _buffArt = new();
+
+    /// <summary>Điểm gắn WC3 (Targetattach) → độ cao trên người (m).</summary>
+    private static float AttachHeight(string attach) => attach switch
+    {
+        "overhead" => 2.4f, "chest" => 1.3f, "hand" or "weapon" => 1.1f, _ => 0f,
+    };
 
     private void AttachTimed(Node3D parent, Node3D node, float life, float scale)
     {

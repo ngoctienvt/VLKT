@@ -20,7 +20,7 @@ public static class UiAssets
     {
         if (string.IsNullOrWhiteSpace(relPath)) return null;
         if (Cache.TryGetValue(relPath, out var cached)) return cached;
-        string full = Path.Combine(RawDir, relPath);
+        string full = ResolveFile(relPath);
         Texture2D? tex = null;
         if (File.Exists(full))
         {
@@ -29,6 +29,21 @@ public static class UiAssets
         }
         Cache[relPath] = tex;
         return tex;
+    }
+
+    /// <summary>
+    /// Đường dẫn file thật: bản trích icon mới đặt tiền tố "war3mapImported_" cho file nhập từ map
+    /// (icons/shop/war3mapImported_BTNButton_baodanh.png), dữ liệu cũ thì không — thử cả hai dạng.
+    /// </summary>
+    private static string ResolveFile(string relPath)
+    {
+        string full = Path.Combine(RawDir, relPath);
+        if (File.Exists(full)) return full;
+        string dir = Path.GetDirectoryName(relPath) ?? "", name = Path.GetFileName(relPath);
+        const string Prefix = "war3mapImported_";
+        string alt = name.StartsWith(Prefix, System.StringComparison.OrdinalIgnoreCase) ? name[Prefix.Length..] : Prefix + name;
+        string altFull = Path.Combine(RawDir, dir, alt);
+        return File.Exists(altFull) ? altFull : full;
     }
 
     public static Texture2D? Ui(string subPath) => Load("ui/" + subPath);

@@ -1,0 +1,15 @@
+{
+  "functionName": "zmF",
+  "template": "sect",
+  "sectSkill": "con_lon_08",
+  "skipChannel": true,
+  "jass": "zmF = Ngũ Lôi Chính Pháp Phù (CLTS ô 8): 7 nhịp mỗi 1s tại điểm đích r400, FE nội Quang; phụ hiệu Ngũ Lôi Oanh Đỉnh 7% ×1.7 và +3 nhịp",
+  "effect": {
+    "delay": 1
+  },
+  "sources": {
+    "reuse": "jass:zmF là handler Ngũ Lôi Chính Pháp Phù; dùng lại con_lon_08",
+    "damage": "jass:zmF QV=FE; boss WG=0 nên ysdc=7 (KP=0)",
+    "timing": "jass:iAhdj QL=F9=1 → mỗi 1s, Q8=R2I(7/1)=7"
+  }
+}

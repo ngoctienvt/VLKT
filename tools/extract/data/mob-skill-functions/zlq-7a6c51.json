@@ -1,0 +1,179 @@
+{
+  "functionName": "zlQ",
+  "template": "area",
+  "jass": "zlQ → bjtgm: 3 lần cách 0.8s, mỗi lần zl5 từ chỗ boss đứng lúc thi triển theo cS: mỗi 0.25s tiến 150wc3, 10 bước (1500/150), r200 mỗi bước (trúng lại được): FE nội, MP ×0.01, HP ×0.85, Phong bế 100%/2s, Làm chậm 100%/3s, zlT 3 nhịp FE nội mỗi 1s",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.05,
+      "waveInterval": 0.25,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "targetManaLossPct": 0.99,
+      "postDamageHpLossPct": 0.15,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zlQ",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        },
+        {
+          "id": "slow_boss_zlQ",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zlQ",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlQ",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 1.85,
+      "waveInterval": 0.25,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "targetManaLossPct": 0.99,
+      "postDamageHpLossPct": 0.15,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zlQ",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        },
+        {
+          "id": "slow_boss_zlQ",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zlQ",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlQ",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Internal",
+      "waves": 10,
+      "delay": 2.6500000000000004,
+      "waveInterval": 0.25,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "missileStartOffset": 0,
+      "radius": 3.125,
+      "targetManaLossPct": 0.99,
+      "postDamageHpLossPct": 0.15,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zlQ",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        },
+        {
+          "id": "slow_boss_zlQ",
+          "name": "Làm chậm",
+          "isDebuff": true,
+          "control": "Slow",
+          "controlRatePct": 100,
+          "duration": 3,
+          "modifiers": [
+            {
+              "source": "slow_boss_zlQ",
+              "stat": "TocChayPct",
+              "value": -0.9
+            },
+            {
+              "source": "slow_boss_zlQ",
+              "stat": "TocDanhPct",
+              "value": -0.75
+            }
+          ]
+        }
+      ],
+      "onHitOnDodge": true,
+      "onHit": [
+        {
+          "kind": "Damage",
+          "shape": "Single",
+          "damageKind": "Internal",
+          "delay": 1.0,
+          "waves": 3,
+          "waveInterval": 1.0,
+          "feMult": 1
+        }
+      ]
+    }
+  ],
+  "advanceModel": "EFF_luaden.mdl",
+  "sources": {
+    "timer": "jass:zlQ V5a .8 → bjtgm, D1L=3, D1H/D12 = vị trí boss lúc thi triển",
+    "walk": "jass:zl5 D1B=R2I(1500/150)=10, pChmn mỗi .25s +150, r200 không nhóm",
+    "hit": "jass:pChmn VrK WV FE, MANA×.01, LIFE×.85, zzj 100/2, zzT 100/3, zlT/jZvd 3× VrK WV FE mỗi 1s",
+    "vfx": "jass:zlh D1q=EFF_luaden.mdl"
+  }
+}

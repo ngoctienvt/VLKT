@@ -1,0 +1,22 @@
+{
+  "functionName": "zow",
+  "template": "sect",
+  "sectSkill": "thieu_lam_06",
+  "skipChannel": true,
+  "jass": "zow = Xá Thân Quyết (TLTG ô 6) bản boss: lướt tới điểm đích 50wc3/flaj (không giới hạn tầm), cuối đường r300: FE ngoại, đẩy lùi 200wc3/0.5s; Xả Thân Thành Phật 7%: miễn sát thương 5s",
+  "effects": [
+    {
+      "dashDistance": 100,
+      "dashStep": 0.78125,
+      "dashSpeed": 25.0
+    },
+    {
+      "enabled": false
+    }
+  ],
+  "sources": {
+    "reuse": "jass:zow là handler TLTG ô 6; dùng lại thieu_lam_06",
+    "dash": "jass:zow ZZ=R2I(at/50); hVzv 50wc3/flaj",
+    "damage": "jass:hVzv VrK fW FE fZ, zzy(200,.5,Zh); boss không có uO nên không đánh ngã"
+  }
+}

@@ -21,6 +21,8 @@ public sealed class CombatEntity
     /// <summary>Chủ sở hữu (triệu hồi thú); sát thương/EXP quy về chủ.</summary>
     public string OwnerId { get; set; } = "";
     public bool IsSummon { get; set; }
+    /// <summary>Loại thú triệu hồi của người chơi (vd. "cuong_thi"); rỗng nếu không phải.</summary>
+    public string PetKind { get; set; } = "";
     /// <summary>Thời gian sống còn lại của triệu hồi thú (giây); &lt;=0 khi không phải triệu hồi.</summary>
     public double LifetimeRemaining { get; set; }
 
@@ -43,7 +45,9 @@ public sealed class CombatEntity
     public const double StaminaRegenSeconds = 3.0;
     /// <summary>Nộ Khí (Minh Giáo Thánh Chiến DyD, mặc định tối đa 10 ô).</summary>
     public int NoKhi { get; set; }
-    public int MaxNoKhi { get; set; } = 10;
+    private int _maxNoKhi = 10;
+    /// <summary>Ô tụ khí tối đa: gốc 10 cộng yếu quyết (MatTich.NoKhiCapBonus).</summary>
+    public int MaxNoKhi { get => _maxNoKhi + MatTich.NoKhiCapBonus; set => _maxNoKhi = value; }
     public void AddNoKhi(int delta) => NoKhi = Math.Clamp(NoKhi + delta, 0, MaxNoKhi);
 
     public int Level { get; set; } = 1;
@@ -64,10 +68,18 @@ public sealed class CombatEntity
     public CombatDamageSink? DamageSink { get; set; }
     /// <summary>Đang gồng kỹ năng (đồng bộ bởi CombatWorld.Channel để xét miễn khống chế khi gồng).</summary>
     public bool IsChanneling { get; set; }
+    /// <summary>Đang múa (YeC2): id kỹ năng và lần thi triển của điệu múa; rỗng / 0 khi không múa.</summary>
+    public string DanceSkillId { get; set; } = "";
+    public int DanceCastId { get; set; }
+    public bool IsDancing => DanceCastId != 0;
+    /// <summary>Cửa sổ chuỗi chiêu theo id kỹ năng mở cửa sổ: (mở từ, đến) theo đồng hồ CombatWorld.Time.</summary>
+    public Dictionary<string, (double From, double Until)> ComboWindows { get; } = new();
     public bool IsDisplaced { get; internal set; }
     /// <summary>Bậc Mật Tịch (0/1/2 = qL) và tầng phụ Mật Tịch Cao Cấp (0..10 = rl[lk]).</summary>
     public int MatTichTier { get; set; }
     public int MatTichCaoCapLevel { get; set; }
+    /// <summary>Yếu quyết đang khảm (W9/uO/qd/qo theo ô kỹ năng) do host đồng bộ từ tiến trình.</summary>
+    public MatTichMods MatTich { get; set; } = MatTichMods.None;
     /// <summary>Hệ ngũ hành của Trận Kỳ đặt gần nhất (MGTB Phụ Kỳ Lệnh Dyz[DyL[lk]]).</summary>
     public ElementType? LastZoneElement { get; set; }
     /// <summary>Chế độ test: không tốn nội lực, không hồi chiêu.</summary>
@@ -85,6 +97,19 @@ public sealed class CombatEntity
     public double DeathCorpseTimer { get; set; }
     /// <summary>Bất tử (công cụ test /god): không nhận sát thương từ quái.</summary>
     public bool Invulnerable { get; set; }
+    /// <summary>Thú triệu hồi biến mất khi chủ chết (SummonPetDef.DiesWithOwner).</summary>
+    public bool DiesWithOwner { get; set; }
+    /// <summary>Mật tịch của chủ lúc triệu hồi (SummonPetDef): hệ số sát thương đòn, độc theo đòn và thời điểm độc sẵn sàng lại.</summary>
+    public double PetAttackMult { get; set; } = 1;
+    public double PetAttackPoisonScale { get; set; }
+    public int PetAttackPoisonTicks { get; set; }
+    public double PetAttackPoisonCooldown { get; set; }
+    public double PetAttackPoisonReadyAt { get; set; }
+    /// <summary>Xác đã bị Phong Ma Tà Chú phong ấn (RemoveUnit): không phong ấn lại cho tới khi hồi sinh.</summary>
+    public bool CorpseSealed { get; set; }
+    /// <summary>Khung bất tử khi né bằng Khinh Công (giây còn lại): đòn của quái/boss không trúng trong lúc đang nhảy.</summary>
+    public double EvadeTimer { get; set; }
+    public bool IsEvading => EvadeTimer > 0;
     /// <summary>1 hit hạ quái (công cụ test /god): mọi đòn đánh/kỹ năng trúng quái đều hạ gục ngay.</summary>
     public bool OneHitKill { get; set; }
     /// <summary>Tên kẻ đánh cuối cùng gây sát thương lên thực thể này (hiện ở màn trọng thương).</summary>
@@ -116,23 +141,51 @@ public sealed class CombatEntity
         var allMods = new List<StatModifier>(ExternalModifiers);
         allMods.AddRange(Buffs.GetModifiers());
         allMods.AddRange(GetPassiveModifiers());
-        var stats = CombatStats.Compute(BaseStats, Potentials, allMods, SectPotentialRules.For(SectId, Branch),
-            IsPlayer ? JassCombatCurves.StartingPotential : 0);
+        var rules = SectPotentialRules.For(SectId, Branch);
+        int startPot = IsPlayer ? JassCombatCurves.StartingPotential : 0;
+        var stats = CombatStats.Compute(BaseStats, Potentials, allMods, rules, startPot);
+        // Bị động "mỗi N điểm chỉ số" đọc chỉ số đã tính ở lượt đầu rồi tính lại (nguồn là tiềm năng hoặc sinh/nội lực tối đa).
+        var scaled = GetStatScaledPassiveModifiers(stats);
+        if (scaled.Count > 0)
+        {
+            allMods.AddRange(scaled);
+            stats = CombatStats.Compute(BaseStats, Potentials, allMods, rules, startPot);
+        }
         stats.IsStaticDummy = IsStaticDummy;
         foreach (var b in Buffs.ActiveBuffs)
             if (b.Def.OverrideElement is { } ovEl) stats.Element = ovEl;
         return stats;
     }
 
+    private List<StatModifier> GetStatScaledPassiveModifiers(CombatStats stats)
+    {
+        var list = new List<StatModifier>();
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || SkillCatalog == null || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk) || sk.PassiveOnlyWhileChanneling && !IsChanneling) continue;
+            foreach (var pm in sk.PassiveMods)
+                if (pm.PerStat != null)
+                    list.Add(new StatModifier("passive:" + id + ":per", pm.Stat, pm.ValueFor(lv, stats) - pm.At(lv)));
+        }
+        foreach (var b in Buffs.ActiveBuffs)
+        {
+            if (b.Def.ScaledMods.Count == 0) continue;
+            int lv = b.Def.ScaledModsLevelSkillId.Length > 0 ? SkillLevels.GetValueOrDefault(b.Def.ScaledModsLevelSkillId, 0) : b.Def.ScaledModsLevel;
+            foreach (var pm in b.Def.ScaledMods) list.Add(new StatModifier(b.Def.Id, pm.Stat, pm.ValueFor(lv, stats)));
+        }
+        return list;
+    }
+
     /// <summary>Chỉ số cộng vĩnh viễn từ các kỹ năng bị động đã học, theo cấp.</summary>
     public IEnumerable<StatModifier> GetPassiveModifiers()
     {
+        foreach (var m in MatTich.Stats) yield return m;
         if (SkillCatalog == null) yield break;
         int basePot = IsPlayer ? JassCombatCurves.StartingPotential : 0;
         double effTp = Potentials.ThanPhap + basePot;
         foreach (var (id, lv) in SkillLevels)
         {
-            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk)) continue;
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || !IsPassiveCycleOn(id, sk) || sk.PassiveOnlyWhileChanneling && !IsChanneling) continue;
             foreach (var pm in sk.PassiveMods) yield return new StatModifier("passive:" + id, pm.Stat, pm.At(lv));
             if (sk.PassiveThanPhapCritDiv18MinusL)
             {
@@ -153,10 +206,23 @@ public sealed class CombatEntity
         double mult = 1.0;
         if (SkillCatalog == null) return mult;
         var tagSet = new HashSet<string>(tags);
+        CombatStats? stats = null;
         foreach (var (id, lv) in SkillLevels)
         {
             if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.TagDamageBonus == null) continue;
-            if (tagSet.Contains(sk.TagDamageBonus.Tag)) mult += sk.TagDamageBonus.At(lv);
+            // Bị động có yếu quyết (vd. Lôi Tế uO: +.01 × qo ô 2) dùng bản đã áp mật tịch.
+            if (sk.MatTich.Count > 0) sk = MatTichSkillMods.Apply(sk, this, () => Random.Shared.NextDouble() * 100);
+            if (!tagSet.Contains(sk.TagDamageBonus.Tag)) continue;
+            if (sk.TagDamageBonus.PerStat != null || sk.TagDamageBonus.PerMissingHp) stats ??= GetEffectiveStats();
+            double hpFrac = stats != null && stats.MaxHp > 0 ? CurrentHp / stats.MaxHp : 1;
+            mult += sk.TagDamageBonus.ValueFor(lv, stats, hpFrac);
+        }
+        foreach (var b in Buffs.ActiveBuffs)
+        {
+            if (b.Def.TagDamageBonus is not { } tb || !tagSet.Contains(tb.Tag)) continue;
+            stats ??= GetEffectiveStats();
+            double hpFrac = stats.MaxHp > 0 ? CurrentHp / stats.MaxHp : 1;
+            mult += tb.ValueFor(b.Def.ScaledModsLevel, stats, hpFrac);
         }
         return mult;
     }
@@ -214,10 +280,45 @@ public sealed class CombatEntity
 
     public PotionState Potions { get; } = new();
 
+    /// <summary>Bộ đếm của các bị động hồi sinh lực theo chu kỳ, theo id kỹ năng.</summary>
+    public Dictionary<string, double> PeriodicHealTimers { get; } = new();
+    /// <summary>Đồng hồ chu kỳ bị động bật/tắt theo kỹ năng (giây kể từ khi bắt đầu chu kỳ).</summary>
+    public Dictionary<string, double> PassiveCycleTimers { get; } = new();
+    /// <summary>Túi đồ của người chơi (phía host gắn vào), để chiêu tiêu hao vật phẩm như Bao Tên, Thiên Phật Châu.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public Inventory? Inventory { get; set; }
+    /// <summary>Cổ Mẫu của người chơi (host gắn từ tiến trình), để chiêu Cổ Sư trừ Cổ.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public CoMauState? CoMau { get; set; }
+    /// <summary>Linh Điêu của người chơi (host gắn từ tiến trình). Chỉ có hiệu lực ở nhánh có Linh Điêu (xem ActiveLinhDieu).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public LinhDieuState? LinhDieu { get; set; }
+    private string? _linhDieuKey;
+    private bool _linhDieuBranch;
+    /// <summary>Linh Điêu đang có hiệu lực: đã gắn và nhánh hiện tại có Linh Điêu (JASS GetUnitAbilityLevel(HZyi) &gt; 0).</summary>
+    public LinhDieuState? ActiveLinhDieu
+    {
+        get
+        {
+            if (LinhDieu == null) return null;
+            if (SkillCatalog == null) return LinhDieu;
+            string key = SectId + "|" + Branch;
+            if (key != _linhDieuKey) { _linhDieuKey = key; _linhDieuBranch = LinhDieuRules.HasLinhDieu(this, SkillCatalog); }
+            return _linhDieuBranch ? LinhDieu : null;
+        }
+    }
+
+    /// <summary>Bị động có chu kỳ (vd. VDB Quân Tử Công: bật 9s trong mỗi 10s) chỉ cộng chỉ số trong phần bật.</summary>
+    public bool IsPassiveCycleOn(string id, SkillDefinition sk)
+        => sk.PassiveCycle is not { PeriodSeconds: > 0 } c || PassiveCycleTimers.GetValueOrDefault(id, 0) < c.OnSeconds - 1e-9;
+
     public void Tick(double dt)
     {
         Potions.Tick(this, dt);
+        TickPeriodicSelfHeal(dt);
+        TickPassiveCycles(dt);
         if (AttackCooldownTimer > 0) AttackCooldownTimer = Math.Max(0, AttackCooldownTimer - dt);
+        if (EvadeTimer > 0) EvadeTimer = Math.Max(0, EvadeTimer - dt);
         if (ActionLockTimer > 0)
         {
             ActionLockTimer = Math.Max(0, ActionLockTimer - dt);
@@ -233,6 +334,8 @@ public sealed class CombatEntity
             SkillCooldowns[k] = Math.Max(0, SkillCooldowns[k] - dt);
             if (SkillCooldowns[k] <= 0) SkillCooldowns.Remove(k);
         }
+        var pendingCleanse = ControlStatus.None;
+        List<string>? expired = null;
         Buffs.Tick(dt, buff =>
         {
             if (!IsAlive) return;
@@ -247,11 +350,83 @@ public sealed class CombatEntity
             if (buff.Def.TickMpPctMaxMp > 0)
                 CurrentMp = Math.Min(effStats!.MaxMp, CurrentMp + buff.Def.TickMpPctMaxMp * effStats.MaxMp);
             if (buff.Def.TickNoKhiGain != 0) AddNoKhi(buff.Def.TickNoKhiGain);
+            if (buff.Def.DrainPetPct > 0 || buff.Def.AuraPoisonFlat > 0) DamageSink?.OnBuffTick?.Invoke(this, buff);
+            if (buff.Def.TickMpCost > 0)
+            {
+                if (CurrentMp > buff.Def.TickMpCost)
+                {
+                    CurrentMp -= buff.Def.TickMpCost;
+                    if (buff.Def.TickPaidStat is { } ps)
+                    {
+                        int i = buff.Def.Modifiers.FindIndex(m => m.Stat == ps);
+                        if (i >= 0) buff.Def.Modifiers[i] = buff.Def.Modifiers[i] with { Value = buff.Def.Modifiers[i].Value + buff.Def.TickPaidStatGain };
+                        else buff.Def.Modifiers.Add(new StatModifier(buff.Def.Id, ps, buff.Def.TickPaidStatGain));
+                    }
+                }
+                else (expired ??= new()).Add(buff.Def.Id);
+            }
+            if (buff.Def.CleanseControls != ControlStatus.None
+                && (DamageSink?.Roll?.Invoke() ?? Random.Shared.NextDouble()) * 100 <= buff.Def.CleanseChancePct)
+                pendingCleanse |= buff.Def.CleanseControls;
             if (buff.Def.TickDamage > 0)
             {
-                if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, buff.Def.TickDamage, buff.Def.Id);
-                else CurrentHp = Math.Max(0, CurrentHp - buff.Def.TickDamage);
+                double tick = buff.Def.TickDamage * (!IsBoss && !IsPlayer ? buff.Def.NonBossTickMult : 1.0);
+                if (buff.Def.TickBonusIfBearerBuff.Length > 0 && Buffs.ActiveBuffs.Any(b => b.Def.Id == buff.Def.TickBonusIfBearerBuff))
+                    tick *= buff.Def.TickBonusMult;
+                // zqi L105739: độc sát nhận vào ×(1 + Dsf).
+                if (buff.Def.TickDamageKind == DamageKind.Poison) tick *= 1.0 + GetEffectiveStats().TakeExtraPoisonPct;
+                if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, tick, buff.Def.Id);
+                else CurrentHp = Math.Max(0, CurrentHp - tick);
             }
+            if (IsAlive && (buff.Def.TickBearerMpLossPctIfPlayer > 0 || buff.Def.TickSourceHealPctMaxHp > 0 || buff.Def.TickSourceMpPctMaxMp > 0
+                || buff.Def.TickRandomControlRatePct > 0))
+                DamageSink?.OnBuffTick?.Invoke(this, buff);
         });
+        if (expired != null) foreach (var id in expired) Buffs.Remove(id);
+        if (pendingCleanse != ControlStatus.None)
+            foreach (var id in Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && (b.Def.Control & pendingCleanse) != 0).Select(b => b.Def.Id).ToList())
+                Buffs.Remove(id);
+    }
+
+    private void TickPassiveCycles(double dt)
+    {
+        if (SkillCatalog == null) return;
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.PassiveCycle is not { PeriodSeconds: > 0 } c) continue;
+            double t = PassiveCycleTimers.GetValueOrDefault(id, 0) + dt;
+            while (t >= c.PeriodSeconds - 1e-9) t -= c.PeriodSeconds;
+            PassiveCycleTimers[id] = t;
+        }
+    }
+
+    private void TickPeriodicSelfHeal(double dt)
+    {
+        if (SkillCatalog == null) return;
+        foreach (var (id, lv) in SkillLevels)
+        {
+            if (lv <= 0 || !SkillCatalog.TryGetValue(id, out var sk) || sk.PeriodicSelfHeal == null) continue;
+            if (sk.MatTich.Count > 0) sk = MatTichSkillMods.Apply(sk, this, () => Random.Shared.NextDouble() * 100);
+            var ph = sk.PeriodicSelfHeal!;
+            double interval = ph.IntervalAt(lv);
+            if (interval <= 0) continue;
+            double t = PeriodicHealTimers.GetValueOrDefault(id, 0) + dt;
+            if (t >= interval - 1e-9)
+            {
+                t -= interval;
+                if (IsAlive)
+                {
+                    double max = GetEffectiveStats().MaxHp;
+                    double pct = ph.LinhDieuElement is { } le && ActiveLinhDieu?.ElementType == le ? ph.LinhDieuHealPctMaxHp : ph.HealPctMaxHp;
+                    CurrentHp = Math.Min(max, CurrentHp + pct * max);
+                    if (ph.MpPctMaxMp > 0)
+                    {
+                        double maxMp = GetEffectiveStats().MaxMp;
+                        CurrentMp = Math.Min(maxMp, CurrentMp + ph.MpPctMaxMp * maxMp);
+                    }
+                }
+            }
+            PeriodicHealTimers[id] = t;
+        }
     }
 }

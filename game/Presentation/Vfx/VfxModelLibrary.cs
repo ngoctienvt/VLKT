@@ -13,9 +13,12 @@ public sealed class VfxModelLibrary
     public int MissingCount { get; private set; }
     public HashSet<string> MissingNames { get; } = new();
 
+    private readonly string _modelsDir;
+
     public VfxModelLibrary(string rawDataDir)
     {
         _vfxDir = Path.Combine(rawDataDir, "vfx");
+        _modelsDir = Path.Combine(rawDataDir, "models");
         Mdx.MdxMaterials.TextureDir = Path.Combine(_vfxDir, "tex");
     }
 
@@ -23,10 +26,20 @@ public sealed class VfxModelLibrary
     public Mdx.MdxEffect? SpawnEffect(string modelName, float holdSeconds)
     {
         if (string.IsNullOrEmpty(modelName)) return null;
-        string file = Path.Combine(_vfxDir, Path.GetFileNameWithoutExtension(modelName) + ".glb");
+        string file = FileFor(modelName);
         var fx = Mdx.MdxEffect.Create(file, holdSeconds);
         if (fx != null) LoadedCount++; else { MissingCount++; MissingNames.Add(modelName); }
         return fx;
+    }
+
+    /// <summary>data/raw/vfx/&lt;tên&gt;.glb; model WC3 có thư mục mà chưa trích sang vfx thì dùng bản ở data/raw/models/&lt;đường dẫn&gt;.glb.</summary>
+    private string FileFor(string modelName)
+    {
+        string file = Path.Combine(_vfxDir, Path.GetFileNameWithoutExtension(modelName) + ".glb");
+        if (File.Exists(file) || !modelName.Contains('\\')) return file;
+        string rel = Path.ChangeExtension(modelName.Replace('\\', '/'), ".glb");
+        string alt = Path.Combine(_modelsDir, rel);
+        return File.Exists(alt) ? alt : file;
     }
 
     public static Color TintFor(string element) => element switch
@@ -49,7 +62,7 @@ public sealed class VfxModelLibrary
         string key = $"{modelName}|{tint.ToHtml()}";
         if (!_templates.TryGetValue(key, out var tmpl) || (tmpl != null && !GodotObject.IsInstanceValid(tmpl)))
         {
-            string file = Path.Combine(_vfxDir, Path.GetFileNameWithoutExtension(modelName) + ".glb");
+            string file = FileFor(modelName);
             tmpl = VfxSidecarLoader.LoadModelWithVfx(file, isVfxEffect: true, vfxTint: tint);
             _templates[key] = tmpl;
             if (tmpl != null) LoadedCount++; else { MissingCount++; MissingNames.Add(modelName); }

@@ -1,6 +1,6 @@
 import { FS, MPQ } from '@wowserhq/stormjs';
 import fs from 'fs';
-FS.mkdir('/m'); FS.mount(FS.filesystems.NODEFS,{root:'E:/VoLamKyTruyen'},'/m');
+FS.mkdir('/m'); FS.mount(FS.filesystems.NODEFS,{root:(process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''},'/m');
 const mpq = await MPQ.open('/m/VLKT v2.396.w3x','r');
 const tryRead=n=>{try{const f=mpq.openFile(n);const d=f.read();f.close();return Buffer.from(d)}catch{return null}};
 for(const n of ['war3mapSkin.w3d','war3map.w3b','war3mapSkin.w3b','war3mapSkin.w3u','war3mapExtra.txt','war3map.w3a','war3map.w3t','war3map.w3h','war3map.w3q','war3mapSkin.txt','war3mapMisc.txt','war3map.wct','war3map.wtg','war3mapPreview.tga','TerrainArt\\Lordaeron\\Lords_Grass.blp','ReplaceableTextures\\Cliff\\Cliff0.blp','TerrainArt\\Terrain.slk','Doodads\\Doodads.slk'])console.log(n,tryRead(n)?.length??'-');

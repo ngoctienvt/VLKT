@@ -1,0 +1,52 @@
+{
+  "functionName": "zOF",
+  "template": "branch",
+  "jass": "zOF = Tích Dương Kiếm Khí (VDK ô 4) bản boss: kiếm khí từ chỗ boss theo cS 30wc3/flaj, 33 nhịp (1000/30), r100 mỗi mục tiêu một lần: FE nội hệ Hỏa; Trường Hồng Quán Nhật 7%: zOl 5 nhịp 0.8FE nội Hỏa mỗi 1s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "element": "Hoa",
+    "delay": 0.03125,
+    "length": 15.46875,
+    "travelSpeed": 15.0,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1.0,
+        "waves": 5,
+        "waveInterval": 1.0,
+        "feMult": 0.8,
+        "element": "Hoa",
+        "onHitChancePct": 7
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "VDK_tichduongkiem1.mdl",
+      "from": "caster",
+      "distance": 15.46875,
+      "speed": 15.0,
+      "heightOffset": 1.5625,
+      "scale": 1,
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0.03125
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zOF DBW=R2I(1000/30)=33, cWu6v r100 nhóm DBM, dừng khi boss chết",
+    "damage": "jass:cWu6v VrK WV FE f4",
+    "proc": "jass:zOF ysdc=7; zOl/ucg2k 5 lần mỗi 32 flaj VrK WV .8FE f4",
+    "vfx": "jass:zOF DBJ=VDK_tichduongkiem1.mdl Z+100"
+  }
+}

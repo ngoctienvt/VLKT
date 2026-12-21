@@ -21,6 +21,9 @@ public sealed class ActorAnimator
     private readonly List<string> _spellClips = new();
     private readonly string? _deathClip;
 
+    /// <summary>"walk" (uwal) của anh hùng trong UnitUI.slk map gốc: 250 wc3/s.</summary>
+    public const float WalkAnimSpeedMps = 250f / 64f;
+
     private int _lastActionSeq;
     private int _attackVariantIdx;
     private double _actionLockTimer;
@@ -40,6 +43,8 @@ public sealed class ActorAnimator
 
         var all = _ap.GetAnimationList();
         ConfigureLoopModes(_ap, all);
+        // UnitUI.slk "blend" = 0.15s: WC3 trộn chuyển clip trong 0.15 giây.
+        _ap.PlaybackDefaultBlendTime = 0.15;
 
         _standClip = PickBest(all, "stand", exclude: new[] { "hit", "channel", "death", "gold", "defend", "alternate" })
                   ?? PickBest(all, "stand", exclude: new[] { "death" });
@@ -161,7 +166,8 @@ public sealed class ActorAnimator
 
         bool shouldWalk = serverAnim == "Walk" || (string.IsNullOrEmpty(serverAnim) && isMoving);
         string? locoClip = (shouldWalk ? null : ResolveOverride()) ?? (shouldWalk ? (_walkClip ?? _standClip) : _standClip);
-        _ap.SpeedScale = shouldWalk ? Mathf.Clamp(actualSpeedMps / 3.8f, 0.9f, 2.25f) : 1.0f;
+        // WC3: clip walk phát nhanh/chậm theo tốc độ chạy / "walk" của UnitUI.slk (anh hùng H000..H00I = 250 wc3 = 3.906 m/s).
+        _ap.SpeedScale = shouldWalk ? Mathf.Clamp(actualSpeedMps / WalkAnimSpeedMps, 0.9f, 2.25f) : 1.0f;
         if (!string.IsNullOrEmpty(locoClip) && (_ap.CurrentAnimation != locoClip || !_ap.IsPlaying()))
         {
             _ap.Play(locoClip);

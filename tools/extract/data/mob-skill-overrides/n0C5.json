@@ -26,6 +26,11 @@
           30
         ]
       }
+    },
+    "point": {
+      "fn": "zgY",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0C5: FE = BaseDamage*OV*nI0o8*16 → zgY(lA,FE,c7,cZ)"
     }
   }
 }

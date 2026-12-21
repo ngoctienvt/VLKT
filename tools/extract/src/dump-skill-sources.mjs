@@ -10,7 +10,7 @@ import { parseSects, parseSkillRq } from './jass/sect-roster-parser.mjs';
 import { digestHandler } from './jass/handler-digest.mjs';
 import { buildRefCounts, traceHandler, extractFacts, functionsWithString } from './jass/handler-tracer.mjs';
 
-const RAW = 'E:/VoLamKyTruyen/data/raw';
+const RAW = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const abilities = JSON.parse(fs.readFileSync(`${RAW}/abilities.json`, 'utf8'));
 const jass = loadJass();
 const consts = loadConstants(jass.lines);

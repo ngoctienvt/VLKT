@@ -37,6 +37,8 @@ obj/
 # OS
 Thumbs.db
 .DS_Store
+run-vlkt.log
+game-run.log
 
 # Data bundles shared outside git
 *.zip

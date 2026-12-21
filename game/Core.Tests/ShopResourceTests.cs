@@ -281,7 +281,7 @@ public class ShopResourceTests
         state.ChuyenSinh=4;
         state.SuMonPoints=90000;
         Assert.True(Buy(582));
-        Assert.Equal("map_item_418",Assert.Single(inv.Bag).ItemId);
+        Assert.Equal("map_item_417",Assert.Single(inv.Bag).ItemId);
         Assert.Equal(0,state.HiepNghia);
         Assert.True(AdvanceBook(true));
         Assert.Empty(inv.Bag);
@@ -352,9 +352,9 @@ public class ShopResourceTests
     [InlineData("thieu_lam","vo_tong",4901)]
     [InlineData("vo_dang","dao_gia",4907)]
     [InlineData("con_lon","kiem_ton",4907)]
-    [InlineData("cai_bang","tinh_y",4914)]
-    [InlineData("thuy_yen","linh_nu",4915)]
-    [InlineData("thuy_yen","vu_tien",4916)]
+    [InlineData("cai_bang","tinh_y",4910)]
+    [InlineData("thuy_yen","linh_nu",4916)]
+    [InlineData("thuy_yen","vu_tien",4915)]
     [InlineData("minh_giao","tran_binh",4917)]
     [InlineData("minh_giao","thanh_chien",4914)]
     public void AssassinWeaponUsesBranchAndOnlyEnhancesAttack(string sect,string branch,int code)
@@ -385,8 +385,8 @@ public class ShopResourceTests
     [Theory]
     [InlineData("thieu_lam","vo_tong",226)]
     [InlineData("con_lon","kiem_ton",240)]
-    [InlineData("thuy_yen","linh_nu",417)]
-    [InlineData("thuy_yen","vu_tien",418)]
+    [InlineData("thuy_yen","linh_nu",418)]
+    [InlineData("thuy_yen","vu_tien",417)]
     [InlineData("minh_giao","tran_binh",479)]
     [InlineData("minh_giao","thanh_chien",480)]
     public void BookUsesBranchItemAndChargesOncePerLevel(string sect,string branch,int id)
@@ -742,6 +742,19 @@ public class ShopResourceTests
         Assert.Equal(2,Assert.Single(inv.Bag).Quantity);
     }
 
+    [Theory]
+    [InlineData(548,9,2)] [InlineData(554,15,3)]
+    public void EventShopTomesUnlockOnceThenGiveTierFragments(int slot,int tome,int tier)
+    {
+        state.EventPoints=200;
+        Assert.True(Buy(slot));
+        Assert.Equal(1,JianghuTomeRules.Level(state,tome));
+        Assert.Empty(inv.Bag);
+        Assert.True(Buy(slot));
+        Assert.Equal(tier,Assert.Single(inv.Bag,i=>i.ItemId=="map_item_242").Quantity);
+        Assert.Equal(1,JianghuTomeRules.Level(state,tome));
+    }
+
     [Fact]
     public void HerbsUseMilitaryStockAndNotBagSpace()
     {
@@ -784,14 +797,18 @@ public class ShopResourceTests
     [Fact]
     public void FiveColorPointsChargedOnceOnlyAfterSpaceCheck()
     {
-        state.NguSacChiTinh=6;
+        // z14 → VfZ(16): lần đầu mở khóa Mật Tịch Giang Hồ (không cần ô trống), trùng thì 4 Mảnh Mật Tịch cần ô trống.
+        state.NguSacChiTinh=12;
         inv.MaxBagSlots=0;
+        Assert.True(Buy(694));
+        Assert.Equal(6,state.NguSacChiTinh);
+        Assert.Equal(1,JianghuTomeRules.Level(state,16));
         Assert.False(Buy(694));
         Assert.Equal(6,state.NguSacChiTinh);
         inv.MaxBagSlots=1;
         Assert.True(Buy(694));
         Assert.Equal(0,state.NguSacChiTinh);
-        Assert.Single(inv.Bag);
+        Assert.Equal(4,Assert.Single(inv.Bag).Quantity);
     }
     [Fact]
     public void DragonPearlNeedsSixDistinctFragments()
@@ -806,5 +823,25 @@ public class ShopResourceTests
         foreach (var part in parts.Skip(1)) inv.AddItem(part.ItemId);
         Assert.True(Buy(99));
         Assert.Equal(5,inv.Bag.Single(x=>x.ItemId==parts[0].ItemId).Quantity);
+    }
+
+    [Fact]
+    public void MountUnlockSlotsAreGatedByShardsAndLuuBut()
+    {
+        var s561=Db.NpcCatalog.GetShopSlot(561)!; var s562=Db.NpcCatalog.GetShopSlot(562)!;
+        Assert.Equal(7,s561.MountFg); Assert.Equal(8,s562.MountFg);
+        inv.Gold=1_000_000; inv.Silver=1_000_000; inv.MaxBagSlots=10;
+        state.Repeatable.MountShards=99;
+        Assert.False(NpcShopLogic.TryPurchaseOrCraft(s561,player,inv,state,Db,1,out var m1));
+        Assert.Contains("99/100",m1);
+        state.Repeatable.MountShards=100;
+        NpcShopLogic.TryPurchaseOrCraft(s561,player,inv,state,Db,1,out var m2);
+        Assert.DoesNotContain("Mảnh Thú",m2);
+        Assert.Equal(100,state.Repeatable.MountShards);
+        Assert.False(NpcShopLogic.TryPurchaseOrCraft(s562,player,inv,state,Db,1,out var m3));
+        Assert.Contains("Lưu Bút",m3);
+        state.Repeatable.LuuButClaimed=true;
+        NpcShopLogic.TryPurchaseOrCraft(s562,player,inv,state,Db,1,out var m4);
+        Assert.DoesNotContain("Lưu Bút",m4);
     }
 }

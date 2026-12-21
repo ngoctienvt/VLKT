@@ -1,7 +1,7 @@
 /** Write a machine-readable coverage manifest for all generated raw data dumps. */
 import fs from 'node:fs';
 import path from 'node:path';
-const ROOT=path.resolve('E:/VoLamKyTruyen'), DIR=path.join(ROOT,'data/raw/sandbox-dump');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + ''), DIR=path.join(ROOT,'data/raw/sandbox-dump');
 const read=n=>JSON.parse(fs.readFileSync(path.join(DIR,n),'utf8'));
 const quests=read('quest-journal-decoded.json'), questCatalog=read('quests-decoded.json'), npc=read('npc-catalog-decoded.json');
 const mob=read('mob-catalog-decoded.json'), boss=read('boss-skill-functions-source.json');

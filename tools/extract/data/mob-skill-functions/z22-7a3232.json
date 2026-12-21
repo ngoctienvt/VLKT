@@ -1,0 +1,18 @@
+{
+  "functionName": "z22",
+  "template": "z2L",
+  "converge": true,
+  "jass": "z22 → pLi8: 15 đạn z2L cách 0.2s, xuất phát trên vòng 800wc3 quanh điểm đích ở góc 30°×Ir (Ir 15→1), bay về tâm; z2L chờ 16 flaj, 20wc3/flaj, 1200wc3, r100, phong bế 2s + FE nội",
+  "effect": {
+    "ringRadius": 12.5,
+    "ringStartDeg": 450,
+    "ringStepDeg": -30,
+    "waves": 15,
+    "waveInterval": 0.2,
+    "delay": 0.7
+  },
+  "sources": {
+    "geometry": "jass:pLi8 c7=If+800cos(30Ir), cZ=IW+800sin(30Ir), cS=VQr(điểm→tâm); giống n050.point",
+    "missile": "jass:z2L/oDg91 IT>16 rồi 20wc3/flaj, IU=R2I(1200/20), r100, zzj 100/2, VrK WV FE"
+  }
+}

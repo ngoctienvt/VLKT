@@ -23,6 +23,9 @@ public static class Keybinds
         ("activity", "Thời Gian Hoạt Động", Key.Tab), ("guild", "Bang Hội", Key.H),
         ("kinhmach", "Kinh Mạch", Key.L), ("progression", "Tiến Cấp", Key.U), ("map", "Bản Đồ & Phụ Bản", Key.M),
         ("settings", "Cài Đặt", Key.P),
+        ("jianghu_cast", "Mật Tịch Giang Hồ: thi triển", Key.V),
+        ("khinh_cong_alt", "Khinh Công (phím phụ, như ô C)", Key.Space),
+        ("camera_mode", "Đổi chế độ camera (tự do / khóa nhân vật)", Key.F2),
         ("test_sect", "Đổi Phái (test)", Key.F8),
     };
 
@@ -62,6 +65,8 @@ public static class Keybinds
     {
         var cfg = new ConfigFile();
         if (cfg.Load("user://settings.cfg") != Error.Ok) return;
+        // Bỏ qua phím đã lưu từ bản thử WASD (19/12), vì bản đó dời ô W/D/S sang 3/4/5.
+        if ((string)cfg.GetValue("keys", "scheme", "") == "wasd1") return;
         foreach (var d in Defaults)
         {
             var name = (string)cfg.GetValue("keys", d.action, "");

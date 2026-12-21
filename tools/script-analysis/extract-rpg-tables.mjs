@@ -7,9 +7,9 @@
 import fs from 'fs';
 import path from 'path';
 
-const DEOB_FILE = 'E:/VoLamKyTruyen/data/_spike/war3map.deob.j';
-const MAP_DIR = 'E:/VoLamKyTruyen/data/_spike/map';
-const OUT_DIR = 'E:/VoLamKyTruyen/data/raw/sandbox-dump';
+const DEOB_FILE = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/war3map.deob.j';
+const MAP_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/_spike/map';
+const OUT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw/sandbox-dump';
 
 const lines = fs.readFileSync(DEOB_FILE, 'utf8').split(/\r?\n/);
 const stripColor = s => String(s ?? '').replace(/\|c[0-9a-fA-F]{8}/g, '').replace(/\|r/g, '').trim();

@@ -123,11 +123,26 @@
       },
       "sources": {
         "vfx": "jass:znm D5h hand right; znd DQL scale .3 height 100; as0x D5h chest"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].LaterWavesMult",
+          "op": "set",
+          "caoCap": true,
+          "base": 1,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].WaveGrowthPct",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "3": {
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ],
       "range": 9.375,
       "vfx": {
@@ -194,11 +209,20 @@
       },
       "sources": {
         "vfx": "jass:wUvhq Mp=VDK_thaithanhkiem.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "4": {
       "tags": [
-        "hoa"
+        "hoa",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -269,12 +293,47 @@
         "barLabel": "Tích Dương Kiếm Khí"
       },
       "sources": {
-        "vfx": "jass:ms1br/zOF VDK_caster3.mdl + VDK_tichduongkiem1.mdl"
+        "vfx": "jass:ms1br/zOF VDK_caster3.mdl + VDK_tichduongkiem1.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
+      },
+      "matTich": [
+        {
+          "path": "Cast.ChannelSeconds",
+          "op": "mul",
+          "scale": -0.01
+        },
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
+        }
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
       }
     },
     "5": {
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ],
       "range": 9.375,
       "vfx": {
@@ -322,7 +381,24 @@
           ],
           "sources": {
             "damage": "jass:qkkm/yFpk6 z8y(4+2L) (L1=600%), r=$96=150wc3=2.34375m, hệ Thổ, zzy($12C=300wc3,0.5s); proc *2.0 + ngã 1.5s"
-          }
+          },
+          "hitBuffs": [
+            {
+              "id": "vdk_bon_loi_noi_phong",
+              "name": "Bôn Lôi: tăng sát thương nội công nhận vào",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "vdk_bon_loi_noi_phong",
+                  "stat": "TakeExtraNoiPct",
+                  "value": 0
+                }
+              ]
+            }
+          ]
         }
       ],
       "cast": {
@@ -333,7 +409,30 @@
       },
       "sources": {
         "vfx": "jass:yFpk6 Wx=VDK_bonloikiem2.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        }
+      ]
     },
     "6": {
       "passive": true,
@@ -342,12 +441,29 @@
       ],
       "passiveMods": [],
       "sources": {
-        "unmodeled": "jass:L105952 M9Ct Vô Ngã Tâm Pháp: khi nội lực >30%, triệt tiêu tối đa 17+3L% sát thương (mỗi điểm nội lực triệt tiêu 2+L sát thương)"
+        "aura": "jass:L119678 học ô 6 thêm M9Ct (Aspb chứa BHZA Endurance Aura 900wc3, buff B017). zqd L105952: anh hùng mang B017 khi nội lực >30% hút (.17+.03L) sát thương, tốn 1 nội lực mỗi (2+L) sát thương; L là cấp ô 6 của người bị đánh. Giảm tiêu hao theo mật tịch (uO/qo) chưa port."
+      },
+      "aura": {
+        "radius": 14.0625,
+        "heroesOnly": true,
+        "buff": {
+          "id": "vo_nga_tam_phap",
+          "name": "Vô Ngã Tâm Pháp",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 1000000000,
+          "manaShieldAbsorbBase": 0.17,
+          "manaShieldAbsorbPerLevel": 0.03,
+          "manaShieldRatioBase": 2,
+          "manaShieldRatioPerLevel": 1,
+          "manaShieldLevelSkillId": "vo_dang_06"
+        }
       }
     },
     "7": {
       "tags": [
-        "moc"
+        "moc",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -387,6 +503,20 @@
                   "value": -0.3
                 }
               ]
+            },
+            {
+              "id": "vdk_trien_mong_suy_cong",
+              "name": "Triền Mộng: giảm sát thương ngoại công",
+              "isDebuff": true,
+              "duration": 1.001,
+              "skipWhenZero": true,
+              "modifiers": [
+                {
+                  "source": "vdk_trien_mong_suy_cong",
+                  "stat": "ReduceNgoaiDmgOutPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -395,12 +525,15 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "extraWaves": 2
+              "extraWaves": 2,
+              "chanceLevelSkillId": "vo_dang_08"
             }
           ],
           "sources": {
             "damage": "jass:azt5/lhdg 8 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), hệ Mộc, -30% tốc chạy; proc +2 nhịp"
-          }
+          },
+          "delay": 1,
+          "levelFromSkillId": "vo_dang_08"
         }
       ],
       "cast": {
@@ -409,7 +542,19 @@
       },
       "sources": {
         "vfx": "jass:zOI ee=VDK_lacsuongkiem2.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Waves",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "8": {
       "tags": [
@@ -454,6 +599,24 @@
           "sources": {
             "wall": "jass:pc9el/zdi gồng 1.5/(1+Bu)s dựng tường kiếm 10+2L giây, đẩy lùi $64=100wc3 trong r=$A0=160wc3; unmodeled bức tường chắn vật lý"
           }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "vdk_kiem_tran",
+            "name": "Huyền Vũ Kiếm Trận",
+            "isDebuff": false,
+            "duration": 10,
+            "modifiers": []
+          },
+          "buffDurationBase": 10,
+          "buffDurationPerLevel": 2,
+          "sources": {
+            "buff": "jass:zdi SuY=F9×2+qd×2 nhịp 16 flaj, F9=10+2L; Suj đếm trận cho zd2"
+          }
         }
       ],
       "cast": {
@@ -468,12 +631,36 @@
         "barLabel": "Huyền Vũ Kiếm Trận"
       },
       "sources": {
-        "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl"
+        "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].BuffDurationBase",
+          "op": "add"
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
+        }
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
       }
     },
     "9": {
       "tags": [
-        "thuy"
+        "thuy",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -513,6 +700,20 @@
                   "value": -0.3
                 }
               ]
+            },
+            {
+              "id": "vdk_lac_suong_suy_cong",
+              "name": "Lạc Sương: giảm sát thương nội công",
+              "isDebuff": true,
+              "duration": 1.001,
+              "skipWhenZero": true,
+              "modifiers": [
+                {
+                  "source": "vdk_lac_suong_suy_cong",
+                  "stat": "ReduceNoiDmgOutPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -526,7 +727,8 @@
           ],
           "sources": {
             "damage": "jass:uEnu8/pr6a 8 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), hệ Thủy, -30% tốc đánh; proc +2 nhịp"
-          }
+          },
+          "delay": 1
         }
       ],
       "cast": {
@@ -535,11 +737,24 @@
       },
       "sources": {
         "vfx": "jass:uEnu8 Sv7=VDK_huyenanhmtk.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Waves",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "10": {
       "tags": [
-        "tho"
+        "tho",
+        "vdk_chan_vu"
       ],
       "range": 11.71875,
       "vfx": {
@@ -747,12 +962,143 @@
         "barLabel": "Bát Quái Kiếm Khí"
       },
       "sources": {
-        "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl"
+        "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong",
+        "sectGearXF": "jass:81000 zn3 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].Delay",
+          "op": "add",
+          "caoCap": true,
+          "scale": -0.005
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[1].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[1].Delay",
+          "op": "add",
+          "caoCap": true,
+          "scale": -0.01
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[2].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[2].Delay",
+          "op": "add",
+          "caoCap": true,
+          "scale": -0.015
+        },
+        {
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[2].StatScalePerLevel",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[3].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[3].Delay",
+          "op": "add",
+          "caoCap": true,
+          "scale": -0.02
+        },
+        {
+          "path": "Effects[3].StatScale",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "Effects[3].StatScalePerLevel",
+          "op": "mul",
+          "slot": 8,
+          "caoCap": true,
+          "scale": 0.01,
+          "requireCasterBuff": "vdk_kiem_tran"
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        }
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
       }
     },
     "11": {
       "tags": [
-        "kim"
+        "kim",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -828,7 +1174,54 @@
         "barLabel": "Thái Ất Tam Thanh"
       },
       "sources": {
-        "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl"
+        "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl",
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong",
+        "kinhMachNx30": "jass:dLl7s L72439 S5f×(1+.1Nx[30]); vN3o L72384 có Nx30 thì tỉ lệ phụ hiệu không trần 80."
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "CastImmunity.Enabled",
+          "op": "enable",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "path": "CastImmunity.ControlImmunePct",
+          "op": "set",
+          "slot": 12,
+          "caoCap": true
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
+        }
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 0
       }
     },
     "12": {
@@ -845,13 +1238,25 @@
       ],
       "sources": {
         "passiveMods": "jass:zxt A1==12 z8m(Bw,.17+.03L)",
-        "unmodeled": "Mỗi 700 nội lực tối đa tăng 1% sát thương chiêu thức, tối đa 20+4L% (VuA)"
+        "tagDamageBonus": "jass:zxZ (VuA/DtK) mỗi 700 nội lực tối đa +1%, trần .2+.04L (+.05×Xg trang bị, capPerSectGear), nhân sát thương VDK03/04/05/07/09/10/11/13/14"
+      },
+      "tagDamageBonus": {
+        "tag": "vdk_chan_vu",
+        "base": 0,
+        "perLevel": 0,
+        "perStat": "MaxMp",
+        "stepBase": 700,
+        "stepPerLevel": 0,
+        "capBase": 0.2,
+        "capPerLevel": 0.04,
+        "capPerSectGear": 0.05
       }
     },
     "13": {
       "tags": [
         "kiem",
-        "tranphai"
+        "tranphai",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "vfx": {
@@ -893,7 +1298,7 @@
             "id": "buff_vdk_vo_thuong_cc",
             "name": "Vô Thượng Thái Cực",
             "isDebuff": false,
-            "duration": 20,
+            "duration": 22,
             "modifiers": [
               {
                 "source": "buff_vdk_vo_thuong_cc",
@@ -912,32 +1317,64 @@
           "shape": "Line",
           "statScale": 5.6,
           "statScalePerLevel": 2.4,
-          "lineWidth": 4.6875,
-          "length": 12.5,
-          "waves": 20,
+          "lineWidth": 11.875,
+          "length": 18.75,
+          "waves": 66,
           "waveInterval": 0.3,
-          "delay": 0.3,
-          "travelSpeed": 18,
+          "delay": 1.5,
+          "travelSpeed": 25,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
-            "damage": "jass:cK07/pD2q mỗi 0.3s z8y(5.6+2.4L) (L1=800%), bỏ qua né, ×1.5 quái thường"
-          }
+            "damage": "jass:cK07/pD2q mỗi 0.3s z8y(5.6+2.4L) (L1=800%), bỏ qua né, ×1.5 quái thường",
+            "rebuild": "jass:pD2q ViG=70 nhịp .3s, zn1 khi ViG≤66; ovq36 r=$17C, vewz4=$4B0/nK2w=50; mỗi nhịp 300 nội lực (thiếu thì stop)"
+          },
+          "sampleMissileDisc": true,
+          "randomElements": [
+            "Kim",
+            "Moc",
+            "Thuy",
+            "Hoa",
+            "Tho"
+          ]
         }
       ],
       "cast": {
         "targeting": "facing",
-        "channelSeconds": 6,
+        "channelSeconds": 21,
         "anim": "Spell Five",
-        "barLabel": "Vô Thượng Thái Cực"
+        "barLabel": "Vô Thượng Thái Cực",
+        "holdFromPulses": true,
+        "pulseEffectIndex": 1,
+        "pulseManaCost": 300,
+        "buffEndsWithChannel": true
       },
       "sources": {
         "vfx": "jass:cK07/pD2q VDK_vothuongkiemcast.mdl + VDK_vothuongthaicuckiem.mdl"
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[1].ForceCritChancePct",
+          "op": "set"
+        },
+        {
+          "path": "Effects[1].StatScale",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[1].StatScalePerLevel",
+          "op": "mul",
+          "caoCap": true,
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "vdk_chan_vu"
       ],
       "range": 12.5,
       "manaCost": 100,

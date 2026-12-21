@@ -143,6 +143,8 @@ public partial class CoopNetworkManager
             case "mattich_claim": msg = ActionMatTichClaim(s); break;
             case "mattich_train": msg = ActionMatTichTrain(s, Math.Max(1, n)); break;
             case "mattich_breakthrough": msg = ActionMatTichBreakthrough(s); break;
+            case "yeuquyet_toggle": msg = ActionYeuQuyetToggle(s, n); break;
+            case "yeuquyet_upgrade": msg = ActionYeuQuyetUpgrade(s, n); break;
             case "buy": msg = ActionBuyItemQty(peerId, a, Math.Max(1, n)); break;
             case "use": msg = ActionUseOrEquipItem(peerId, a); break;
             case "enhance":
@@ -153,6 +155,7 @@ public partial class CoopNetworkManager
             case "drop": msg = ActionDropItem(peerId, a); break;
             case "respawn_town": msg = ActionRespawn(s, false); break;
             case "respawn_here": msg = ActionRespawn(s, true); break;
+            case "respawn_daibi": msg = ActionAcceptDaiBi(s); break;
             case "move": msg = s.Inventory.TryMoveBagItem(a, n, out var mvErr) ? "" : mvErr; break;
             case "split": msg = s.Inventory.TrySplitStack(a, n, out var spErr) ? "Đã tách chồng vật phẩm." : spErr; break;
             case "sort": s.Inventory.SortBag(Content.Items); msg = "Đã sắp xếp túi."; break;
@@ -196,6 +199,14 @@ public partial class CoopNetworkManager
             case "dungeon_next_stage": msg = ActionDungeonNpcAdvance(peerId); break;
             case "direct_upgrade": msg = ActionDirectNpcUpgrade(peerId, n); break;
             case "npc_talk": msg = ActionNpcTalk(peerId, a); break;
+            case "comau_feed": msg = ActionCoMauFeed(s, a); break;
+            case "cao_thu": msg = ActionCaoThu(s, a, b); break;
+            case "tu_linh": msg = ActionTuLinh(s, a); break;
+            case "thanh_hoa": msg = ActionThanhHoaTurnIn(s); break;
+            case "yen_tiec": msg = ActionYenTiec(s, a, n); break;
+            case "event_npc": msg = ActionEventNpc(s, a, b); break;
+            case "jianghu": msg = ActionJianghu(s, a, n); break;
+            case "danh_hieu": msg = ActionTitle(s, a, n); break;
             case "save": SavePlayer(s); return new UiActionResult(true, "save.ok", "Đã lưu nhân vật.");
             default: return new UiActionResult(false, kind + ".unknown", "Thao tác không được hỗ trợ.");
         }
@@ -220,6 +231,9 @@ public partial class CoopNetworkManager
     }
 
     private string StateSignature(PlayerSession s)
+        => StateSignatureCore(s, includeVitals: true) + "|" + s.Progression.JianghuEquipped + "|" + s.Progression.JianghuTomeLevels.Values.Sum();
+
+    private string StateSignatureCore(PlayerSession s, bool includeVitals)
     {
         var inv = s.Inventory; var p = s.Progression; var e = s.Entity;
         return string.Join('|',
@@ -227,7 +241,7 @@ public partial class CoopNetworkManager
             inv.Silver, inv.Gold, inv.Bag.Count, inv.Bag.Sum(i => (long)i.Quantity), inv.Bag.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
             inv.Equipped.Count, string.Join(',', inv.Equipped.OrderBy(k => k.Key).Select(k => $"{k.Key}:{k.Value.InstanceId}:{k.Value.EnhanceLevel}")),
             e.Potentials.UnspentPoints, e.SkillPoints, e.SkillLevels.Values.Sum(), e.Level, e.Exp,
-            (int)e.CurrentHp, (int)e.CurrentMp,
+            includeVitals ? (int)e.CurrentHp : 0, includeVitals ? (int)e.CurrentMp : 0,
             s.Quests.Count, s.Quests.Count(q => q.TurnedIn), s.ZoneId, s.Companion != null,
             p.ChuyenSinh, p.HoaCanhLevel, p.HoaCanhMeridian, p.HoaCanhExp, p.KinhMachPoints, p.Acupoints.Values.Sum(),
             p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
@@ -692,20 +706,26 @@ public partial class CoopNetworkManager
             SaveJson = JsonSerializer.Serialize(save), ZoneId = s.ZoneId, IsDebugTestMode = s.IsDebugTestMode,
             HasCompanion = s.Companion != null, BaseStats = e.BaseStats, Dungeon = ActiveDungeon == null ? null : BuildDungeonDto(ActiveDungeon),
         };
-        RpcId(peerId, MethodName.RpcPlayerState, JsonSerializer.Serialize(dto));
+        // Nén + kênh riêng: gói nhân vật lớn (vài chục KB) không chặn hàng đợi tin cậy của lệnh ra chiêu / hiệu ứng.
+        RpcId(peerId, MethodName.RpcPlayerState, NetCodec.Pack(JsonSerializer.Serialize(dto)));
+        var (major, minor) = PersistentSignature(s);
+        _lastPushedSignature[peerId] = (major, minor, Time.GetTicksMsec());
     }
 
-    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    private void RpcPlayerState(string json)
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable, TransferChannel = 1)]
+    private void RpcPlayerState(byte[] packed)
     {
         if (IsHost) return;
         try
         {
+            string? json = NetCodec.Unpack(packed);
+            if (json == null) return;
             var dto = JsonSerializer.Deserialize<PlayerStateDto>(json);
             if (dto == null) return;
             var save = JsonSerializer.Deserialize<CharacterSaveData>(dto.SaveJson);
             if (save == null) return;
             _mirrorSession = BuildMirrorSession(save, dto);
+            if (_lastLiveSelf != null) LiveSelfSync.Apply(_mirrorSession.Entity, _lastLiveSelf);
             _mirrorDungeon = dto.Dungeon;
             OnPlayerStateChanged?.Invoke();
         }

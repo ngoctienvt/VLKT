@@ -1,0 +1,79 @@
+{
+  "functionName": "zLm",
+  "template": "area",
+  "jass": "zLm → hXxw4: nhát chém bay từ boss +100wc3 theo cS, 5wc3/flaj trong 240 nhịp; mỗi 32 nhịp (1s) quét r120: FE nội, sinh lực ×0.7, Làm chậm 100%/3s, Tê liệt 100%/2s, zLd 3 nhịp FE nội mỗi 1s",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 1.875,
+    "damageKind": "Internal",
+    "waves": 7,
+    "delay": 1,
+    "waveInterval": 1,
+    "waveAdvance": 2.5,
+    "missileStartOffset": 1.5625,
+    "postDamageHpLossPct": 0.3,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zLm",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 3,
+        "modifiers": [
+          {
+            "source": "slow_boss_zLm",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zLm",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "root_boss_zLm",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 1.0,
+        "waves": 3,
+        "waveInterval": 1.0,
+        "feMult": 1
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "EFF_blueslash.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0,
+      "repeat": 1,
+      "speed": 2.5,
+      "distance": 20.3125,
+      "heightOffset": 0.78125
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zLm gốc +100wc3, aTxk=5/flaj, D1P=R2I(fLboo 1200/5)=240 nhịp; quét khi D1Y về 0 (mỗi 32 nhịp) → 7 lần tại 100+160k wc3",
+    "damage": "jass:hXxw4 r120 VrK WV FE rồi SetUnitState LIFE ×.7; zLd 3× VrK WV FE mỗi 1s",
+    "control": "jass:hXxw4 zzT 100/3, zz5 100/2"
+  }
+}

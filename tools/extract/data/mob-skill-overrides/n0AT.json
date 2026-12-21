@@ -1,0 +1,21 @@
+{
+  "unitId": "n0AT",
+  "name": "Xuân Thập Tam Nương",
+  "abilities": {
+    "instant": {
+      "fn": "zlZ",
+      "feCoef": 16,
+      "feSource": "jass:z0X n0AT: FE = BaseDamage*OV*nI0o8*16 → zlZ(lA,FE)"
+    },
+    "point": {
+      "fn": "zHX",
+      "feCoef": 16,
+      "feSource": "jass:z0C n0AT: FE = BaseDamage*OV*nI0o8*16 → zHX(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "zOF",
+      "feCoef": 16,
+      "feSource": "jass:z0K n0AT: FE = BaseDamage*OV*nI0o8*16 → zOF(lA,FE,f9,fx,cS)"
+    }
+  }
+}

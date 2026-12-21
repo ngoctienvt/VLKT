@@ -9,27 +9,174 @@ public sealed partial class CombatWorld
     /// <summary>Thực thi một đòn: chọn nạn nhân theo shape, tính sát thương qua cổng duy nhất, phát sự kiện.</summary>
     private StrikeRecord? ExecuteStrike(PendingStrike p)
     {
-        var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
-        if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked) return null;
-
-        if ((eff.LaunchFacingJitterDeg > 0 || eff.LiveFacingVolley) && !p.ScatterLocked)
+        if (p.Skill.Cast is { PulseEffectIndex: >= 0 } song && p.EffectIndex == song.PulseEffectIndex && p.CastId != 0
+            && !p.PulseCharged && !SongPulse(p, song)) return null;
+        if (p.Skill.Dance is not { } dance || p.CastId == 0) return ExecuteStrikeCore(p);
+        // Điệu múa đã ngưng (bị choáng, Đoạn Vân Quyết, hết nhịp): các nhịp còn lại không ra.
+        if (p.Caster.DanceCastId != p.CastId) return null;
+        bool pulse = p.EffectIndex == dance.PulseEffectIndex;
+        if (pulse)
         {
-            double heading = (eff.LiveFacingAbsolute || eff.LockCastDirection ? 0 : p.Caster.FacingDeg) + (eff.LiveFacingVolley
-                ? p.WaveAngleDeg
-                : (2 * Rng.NextDouble() - 1) * eff.LaunchFacingJitterDeg);
-            double rad = heading * Math.PI / 180;
-            (p.DirX, p.DirZ) = (Math.Cos(rad), -Math.Sin(rad));
-            p.OriginX = p.Caster.X + p.DirX * eff.MissileStartOffset;
-            p.OriginZ = p.Caster.Z + p.DirZ * eff.MissileStartOffset;
-            if (eff.TurnPerStepDeg > 0)
-                p.Flight = new WanderingMissile(eff, p.MissileSeed, p.Caster.X, p.Caster.Z, rad);
-            p.ScatterLocked = true;
-            OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave,
-                p.OriginX, p.OriginZ, heading));
-            // Disc sampling adds the launch offset to the locked caster position itself.
-            if (eff.SampleMissileDisc && eff.BurstRadius <= 0 && p.Flight == null)
-                (p.OriginX, p.OriginZ) = (p.Caster.X, p.Caster.Z);
-            p.DueAt += MissileStep;
+            if (dance.ManaPerPulse > 0 && p.Caster.CurrentMp >= dance.ManaPerPulse) p.Caster.CurrentMp -= dance.ManaPerPulse;
+            if (dance.PulseHealPctMaxHp > 0) HealPct(p.Caster, dance.PulseHealPctMaxHp);
+        }
+        var rec = ExecuteStrikeCore(p);
+        if (pulse && rec != null) ApplyDanceHitHeal(p.Caster, rec.Hits.Count);
+        if (pulse && p.Wave >= p.TotalWaves - 1) EndDance(p.Caster);
+        return rec;
+    }
+
+    /// <summary>Nhịp cầm khúc: chỉ ra khi còn gồng đúng lần thi triển; trừ nội lực, thiếu thì ngắt khúc (lệnh "stop").</summary>
+    private bool SongPulse(PendingStrike p, SkillCastSpec song)
+    {
+        if (ChannelOf(p.Caster) is not { } ch || ch.Result.CastId != p.CastId) return false;
+        if (song.PulseManaCost > 0 && !p.Caster.FreeCasting)
+        {
+            if (p.Caster.CurrentMp < song.PulseManaCost) { InterruptChannel(p.Caster); return false; }
+            p.Caster.CurrentMp -= song.PulseManaCost;
+        }
+        p.PulseCharged = true;
+        return true;
+    }
+
+    private List<ProcDef> ResolveWaveProcs(PendingStrike p, SkillEffectDef eff)
+    {
+        p.WaveProcResolved = true;
+        var procs = RollProcs(p.Caster, eff, p.Level);
+        foreach (var proc in procs)
+        {
+            p.DamageMult *= proc.DamageMultFor(p.Caster);
+            p.KnockbackGuaranteed |= proc.KnockbackGuaranteed;
+            p.ExtraStun += proc.StunSeconds;
+            if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);
+            if (proc.SelfBuff != null) GiveBuff(p.Caster, p.Caster, proc.SelfBuff, null);
+            p.ExtraBuff ??= ProcTargetBuff(p.Caster, p.Skill, proc);
+        }
+        return procs;
+    }
+
+    private double JitterDeg(SkillEffectDef eff)
+    {
+        if (eff.LaunchFacingJitterStepDeg <= 0) return (2 * Rng.NextDouble() - 1) * eff.LaunchFacingJitterDeg;
+        int n = (int)Math.Round(eff.LaunchFacingJitterDeg / eff.LaunchFacingJitterStepDeg);
+        return Rng.Next(-n, n + 1) * eff.LaunchFacingJitterStepDeg;
+    }
+
+    private void LaunchMissile(PendingStrike p, SkillEffectDef eff, double heading)
+    {
+        double rad = heading * Math.PI / 180;
+        (p.DirX, p.DirZ) = (Math.Cos(rad), -Math.Sin(rad));
+        var (bx, bz) = eff.LaunchFromCastOrigin && !double.IsNaN(p.ReturnX) ? (p.ReturnX, p.ReturnZ) : (p.Caster.X, p.Caster.Z);
+        p.OriginX = bx + p.DirX * eff.MissileStartOffset;
+        p.OriginZ = bz + p.DirZ * eff.MissileStartOffset;
+        if (eff.TurnPerStepDeg > 0)
+            p.Flight = new WanderingMissile(eff, p.MissileSeed, p.Caster.X, p.Caster.Z, rad);
+        p.ScatterLocked = true;
+        OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave,
+            p.OriginX, p.OriginZ, heading));
+        // Disc sampling adds the launch offset to the locked caster position itself.
+        if (eff.SampleMissileDisc && eff.BurstRadius <= 0 && p.Flight == null)
+            (p.OriginX, p.OriginZ) = (bx, bz);
+        p.DueAt += MissileStep;
+    }
+
+    private static void HealPct(CombatEntity e, double pct)
+    {
+        if (!e.IsAlive) return;
+        double max = e.GetEffectiveStats().MaxHp;
+        e.CurrentHp = Math.Min(max, e.CurrentHp + pct * max);
+    }
+
+    /// <summary>VWA: mỗi kẻ địch trúng nhịp vũ đạo, mỗi bị động DanceHitHeal đã học lăn xác suất hồi % sinh lực.</summary>
+    private void ApplyDanceHitHeal(CombatEntity caster, int hits)
+    {
+        if (hits <= 0 || caster.SkillCatalog == null) return;
+        foreach (var (sid, lv) in caster.SkillLevels)
+        {
+            if (lv <= 0 || !caster.SkillCatalog.TryGetValue(sid, out var sk) || sk.DanceHitHeal is not { } dh) continue;
+            for (int i = 0; i < hits; i++)
+                if (Rng.NextDouble() * 100.0 <= dh.ChanceBase + dh.ChancePerLevel * lv) HealPct(caster, dh.HealPctMaxHp);
+        }
+    }
+
+    /// <summary>Kết thúc điệu múa (hết nhịp hoặc bị ngắt): gỡ trạng thái múa và hồi EndHealPctMaxHp.</summary>
+    private static BuffDefinition WithLevelDuration(BuffDefinition hb, int level)
+    {
+        var c = hb.CloneDefinition();
+        c.Duration += hb.DurationPerLevel * level;
+        c.ControlRatePct += hb.ControlRatePctPerLevel * level;
+        if (hb.ModifierPerLevel != 0)
+            c.Modifiers = c.Modifiers.Select(m => m with { Value = m.Value + Math.Sign(m.Value) * hb.ModifierPerLevel * level }).ToList();
+        c.VictimStatPctMods = c.VictimStatPctMods.Select(m => new VictimStatPctDef
+            { Stat = m.Stat, Pct = m.Pct + m.PctPerLevel * level, Add = m.Add }).ToList();
+        return c;
+    }
+
+    /// <summary>
+    /// Mỗi đợt của vùng (trận pháp MGTB eXrx4/jDcrk/qUjo/xTxfu/mOgwc): đồng minh trong Radius quanh tâm vùng nhận buff, hồi máu
+    /// hoặc lăn giải trừ khống chế. EveryNthWave: chỉ đợt thứ N, 2N… (đếm từ 1).
+    /// </summary>
+    private void ApplyAllyPulses(PendingStrike p, SkillEffectDef eff)
+    {
+        foreach (var ap in eff.AllyPulses)
+        {
+            if (!ap.Enabled || ap.EveryNthWave > 1 && (p.Wave + 1) % ap.EveryNthWave != 0) continue;
+            foreach (var a in AllEntities().Where(a => a.IsAlive && a.Team == p.Caster.Team && (!ap.HeroesOnly || a.IsPlayer)
+                && double.Hypot(a.X - p.CenterX, a.Z - p.CenterZ) <= ap.Radius).ToList())
+            {
+                if (ap.Buff is { } b && !(ap.NoRefresh && a.Buffs.ActiveBuffs.Any(x => x.Def.Id == b.Id)))
+                {
+                    a.Buffs.Remove(b.Id);
+                    GiveBuff(p.Caster, a, b, null);
+                }
+                if (ap.HealPctMaxHp > 0)
+                {
+                    double max = a.GetEffectiveStats().MaxHp;
+                    a.CurrentHp = Math.Min(max, a.CurrentHp + ap.HealPctMaxHp * max);
+                }
+                if (ap.CleanseChancePct > 0 && Rng.NextDouble() * 100 <= ap.CleanseChancePct)
+                    foreach (var id in a.Buffs.ActiveBuffs.Where(x => x.Def.IsDebuff && (x.Def.Control & ap.CleanseControls) != 0).Select(x => x.Def.Id).ToList())
+                        a.Buffs.Remove(id);
+            }
+        }
+    }
+
+    public void EndDance(CombatEntity e)
+    {
+        if (!e.IsDancing) return;
+        string sid = e.DanceSkillId;
+        e.DanceSkillId = "";
+        e.DanceCastId = 0;
+        foreach (var id in e.Buffs.ActiveBuffs.Where(b => b.Def.EndsWithDance).Select(b => b.Def.Id).ToList()) e.Buffs.Remove(id);
+        if (Catalog.TryGetValue(sid, out var sk) && sk.Dance is { EndHealPctMaxHp: > 0 } d) HealPct(e, d.EndHealPctMaxHp);
+    }
+
+    private StrikeRecord? ExecuteStrikeCore(PendingStrike p)
+    {
+        var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
+        if (eff.HomingSpeed > 0) { StepHoming(p, eff); return null; }
+        if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked) return null;
+        if (eff.AllyPulses.Count > 0 && p.Caster.IsAlive) ApplyAllyPulses(p, eff);
+
+        if ((eff.LaunchFacingJitterDeg > 0 || eff.LiveFacingVolley || eff.ProcPerWave && eff.Procs.Exists(pr => pr.FanAnglesDeg.Count > 0)) && !p.ScatterLocked)
+        {
+            List<double>? fan = null;
+            if (!eff.LiveFacingVolley && eff.ProcPerWave && !p.WaveProcResolved)
+                fan = ResolveWaveProcs(p, eff).Select(pr => pr.FanAnglesDeg).FirstOrDefault(f => f.Count > 0);
+            double face = eff.LiveFacingAbsolute || eff.LockCastDirection ? 0 : p.Caster.FacingDeg;
+            if (fan != null)
+            {
+                // Phụ hiệu quạt: các đạn lệch cố định thay cho một đạn lệch ngẫu nhiên.
+                for (int k = 1; k < fan.Count; k++)
+                {
+                    var q = p.CopyStrike();
+                    q.StrikeIndex = NextStrikeIndex(p.CastId);
+                    LaunchMissile(q, eff, face + fan[k]);
+                    _pending.Add(q);
+                }
+                LaunchMissile(p, eff, face + fan[0]);
+            }
+            else LaunchMissile(p, eff, face + (eff.LiveFacingVolley ? p.WaveAngleDeg + (eff.LaunchFacingJitterDeg > 0 ? JitterDeg(eff) : 0) : JitterDeg(eff)));
             if (p.DueAt > Time + 1e-9) { _pending.Add(p); return null; }
         }
         if (!eff.LiveFacingVolley && (eff.VolleyRotationMaxDeg > 0 || eff.VolleyRotationsDeg.Count > 0 || eff.UsePreviousFacing))
@@ -49,6 +196,7 @@ public sealed partial class CombatWorld
                 if (p.DueAt > Time + 1e-9) { _pending.Add(p); return null; }
             }
         }
+        if (!CheckBoundStrike(p, eff)) return null;
         if (eff.StopWhenTargetDies)
         {
             if (p.Target is not { IsAlive: true } victim)
@@ -120,6 +268,7 @@ public sealed partial class CombatWorld
                 else p.TravelBlocked = true;
             }
         }
+        ApplyCenterMoves(p, eff);
         var rec = new StrikeRecord
         {
             CastId = p.CastId, StrikeIndex = p.StrikeIndex, CasterId = p.Caster.Id, SkillId = p.Skill.Id,
@@ -146,9 +295,24 @@ public sealed partial class CombatWorld
         if (eff.FirstPlayerOnly) victims = victims.Where(v => v.IsPlayer).Take(1).ToList();
         if (eff.MaxTargets > 0 && victims.Count > eff.MaxTargets)
             victims = victims.OrderBy(_ => Rng.Next()).Take(eff.MaxTargets).ToList();
+        if (eff.OnlyVsElement is { } onlyEl) victims = victims.Where(v => v.GetEffectiveStats().Element == onlyEl).ToList();
+        ApplyWaveChildren(p, eff, victims);
 
         double scale = eff.ScaleAt(p.Level);
         double flat = eff.FlatBase + eff.FlatPerLevel * (p.Level - 1);
+        // SyU6/P2ZE/zcu: độc sát mỗi nhịp = (hệ số) × Nội công (GetHeroInt) + Độc sát; DamageCalculator cộng Độc sát.
+        // VWL: Linh Điêu cộng công kích nội công (z8y) và độc sát (zcu/zO0) cho chiêu Thúy Yên Linh Nữ.
+        var linhDieu = p.EffectIndex == -1 ? null : p.Caster.ActiveLinhDieu;
+        double linhDieuBonus = linhDieu != null ? LinhDieuRules.Bonus(linhDieu) : 0;
+        if (eff.DamageKind == DamageKind.Poison && eff.DotPotentialKind is "NoiCong" or "ThanPhap")
+        {
+            // z1L (CBB Xg): 99 × Thân pháp (z8o BH) + Độc sát mỗi nhịp.
+            double pot = eff.DotPotentialKind == "ThanPhap" ? p.Caster.Potentials.ThanPhap : p.Caster.Potentials.NoiCong;
+            flat += scale * (pot + (p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0)) + linhDieuBonus;
+            scale = 0;
+        }
+        else if (eff.DamageKind == DamageKind.Internal && !eff.ScaleOnBaseAttack && linhDieuBonus > 0)
+            flat += scale * linhDieuBonus;
         if (eff.BonusInternalScale > 0)
             flat += scale * eff.BonusInternalScale * p.Caster.GetEffectiveStats().NoiKich;
         if (eff.ScaleOnBaseAttack)
@@ -159,21 +323,16 @@ public sealed partial class CombatWorld
             scale = 0;
         }
         // zFC lăn phụ hiệu một lần khi tạo sóng, không lăn lại cho mỗi nạn nhân dọc đường.
-        if (eff.ProcPerWave && !p.WaveProcResolved)
-        {
-            p.WaveProcResolved = true;
-            foreach (var proc in RollProcs(p.Caster, eff, p.Level))
-            {
-                p.DamageMult *= proc.DamageMultiplier;
-                p.KnockbackGuaranteed |= proc.KnockbackGuaranteed;
-                p.ExtraStun += proc.StunSeconds;
-                if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);
-                if (proc.SelfBuff != null) GiveBuff(p.Caster, p.Caster, proc.SelfBuff, null);
-                p.ExtraBuff ??= proc.TargetBuff;
-            }
-        }
+        if (eff.ProcPerWave && !p.WaveProcResolved) ResolveWaveProcs(p, eff);
         double tagMult = p.EffectIndex == -1 ? 1 : p.Caster.GetTagDamageMultiplier(p.Skill.Tags);
-        double mult = tagMult * p.DamageMult;
+        double mult = tagMult * p.DamageMult * eff.PowerMult;
+        if (eff.LinhDieuBonusElement is { } ldEl && linhDieu?.ElementType == ldEl) mult *= eff.LinhDieuBonusMult;
+        ElementType? strikeElement = eff.ElementFromLinhDieu ? (linhDieu?.ElementType ?? ElementType.VoHe) : eff.Element;
+        if (eff.RandomElements.Count > 0)
+        {
+            if (p.ElementPick < 0) p.ElementPick = Rng.Next(eff.RandomElements.Count);
+            strikeElement = eff.RandomElements[p.ElementPick];
+        }
         if (eff.AllPotentialBonusDivisor > 0)
         {
             int basePot = p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
@@ -184,6 +343,9 @@ public sealed partial class CombatWorld
             mult *= 1.0 + bonus;
         }
         int rl = p.Caster.MatTichCaoCapLevel;
+        if (p.Wave > 0 && (eff.LaterWavesMult != 1 || eff.WaveGrowthPct != 0))
+            mult *= eff.LaterWavesMult * Math.Pow(1.0 + eff.WaveGrowthPct, p.Wave);
+        if (p.Wave > 0 && eff.WaveLinearGrowthPct != 0) mult *= 1.0 + eff.WaveLinearGrowthPct * p.Wave;
         if (eff.CaoCap is { } ccWave && rl > 0 && ccWave.WaveEscalationPct > 0 && p.Wave > 0)
             mult *= Math.Pow(1.0 + ccWave.WaveEscalationPct, p.Wave);
         double stun = eff.StunSeconds + p.ExtraStun;
@@ -197,16 +359,23 @@ public sealed partial class CombatWorld
             foreach (var v in victims)
             {
                 if (!v.IsAlive) { continue; }
+                // Người chơi đang né (Khinh Công): đòn của quái/boss trượt hẳn, không sát thương, không dính hiệu ứng.
+                if (v.IsPlayer && v.IsEvading && !p.Caster.IsPlayer)
+                {
+                    rec.Hits.Add(new HitEntry(v.Id, 0, false, true, false));
+                    continue;
+                }
                 if (h == 0)
                     foreach (var debuff in eff.PreDamageDebuffs)
                         GiveBuff(p.Caster, v, debuff, null);
                 double directLoss = h == 0 && eff.ApplyHpLossBeforeRoll && !v.Invulnerable
-                    && eff.TargetHpLossPct is > 0 and < 1 ? eff.TargetHpLossPct : 0;
+                    && eff.TargetHpLossPct is > 0 and < 1 && !(eff.TargetHpLossNonBoss && v.IsBoss)
+                    && (eff.TargetHpLossChancePct >= 100 || Rng.NextDouble() * 100 < eff.TargetHpLossChancePct) ? eff.TargetHpLossPct : 0;
                 if (directLoss > 0) v.CurrentHp *= 1 - directLoss;
                 var atk = p.Caster.GetEffectiveStats();
                 // Coating already captured Ot at application; OO and oQ remain live per tick.
                 if (p.EffectIndex == -1) { atk = atk.Clone(); atk.DocSat = 0; }
-                if (eff.Element is { } el && atk.Element != el) { atk = atk.Clone(); atk.Element = el; }
+                if (strikeElement is { } el && atk.Element != el) { atk = atk.Clone(); atk.Element = el; }
                 var def = v.GetEffectiveStats();
                 if (eff.IgnoreDefensePct > 0)
                 {
@@ -217,39 +386,50 @@ public sealed partial class CombatWorld
                 bool oneHit = p.Caster.OneHitKill && !v.IsPlayer && !v.IsStaticDummy;
                 // VrA → zqH: bù ngoại phòng trước VrK, không xuyên vô hạn khi giáp cao.
                 double compensation = eff.ArmorCompensationCap > 0
-                    ? Math.Min(eff.ArmorCompensationCap, 1 + Math.Max(0, def.NgoaiPhong) * .01) : 1;
+                    && (eff.ArmorCompensationChancePct <= 0 || Rng.NextDouble() * 100 <= eff.ArmorCompensationChancePct)
+                    ? Math.Min(eff.ArmorCompensationCap, 1 + eff.ArmorCompensationFactor * Math.Max(0, def.NgoaiPhong) * .01) : 1;
                 var dr = DamageCalculator.Calculate(atk, def, eff.DamageKind, flat * compensation, scale * compensation, v.Buffs.IsWounded,
                     (eff.IgnoreDodge || oneHit) ? 1.0 : Rng.NextDouble(), Rng.NextDouble(), eff.Quang,
-                    ignoreDodgeRoll: def.BoQuaNeTranhPct > 0 ? Rng.NextDouble() : 1.0);
+                    critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : eff.CritChanceBonusPct,
+                    ignoreDodgeRoll: def.BoQuaNeTranhPct > 0 ? Rng.NextDouble() : 1.0,
+                    blockRoll: def.BlockChancePct > 0 ? Rng.NextDouble() : 1.0,
+                    procDamageRoll: atk.ProcDamageBonusPct > 0 ? Rng.NextDouble() : 1.0);
                 double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets;
                 if (eff.FirstTargetDamageMult > 0 && previousTargets == 0) vMult *= eff.FirstTargetDamageMult;
                 previousTargets++;
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
+                if (eff.BonusVsElement is { } bve && def.Element == bve) vMult *= eff.BonusVsElementMult;
+                if (eff.HitMultChancePct > 0 && Rng.NextDouble() * 100 <= eff.HitMultChancePct) vMult *= eff.HitMult;
+                if (eff.MissingHpBonusMult > 0) vMult *= 1.0 + eff.MissingHpBonusMult * (1.0 - Math.Clamp(v.CurrentHp / Math.Max(1.0, def.MaxHp), 0.0, 1.0));
+                if (eff.BonusVsTargetBuff.Length > 0
+                    && ((eff.BonusVsTargetBuffFromAnchor ? p.Target ?? v : v).Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.BonusVsTargetBuff)))
+                    vMult *= eff.BonusVsTargetBuffMult;
+                if (eff.ArmorRatioDamageStat is { } arStat)
+                {
+                    double os = (arStat == StatKey.NoiPhong ? def.NoiPhong : def.NgoaiPhong) * 0.5;
+                    if (os > 0) vMult *= Math.Min(2.0, os * 0.01 / (os * 0.01 + 1));
+                }
                 if (eff.ArmorBonusDamageCap > 0 && def.NgoaiPhong > 0)
                 {
                     double armorRatio = def.NgoaiPhong * 0.01 / (def.NgoaiPhong * 0.01 + 1.0);
-                    vMult *= Math.Min(eff.ArmorBonusDamageCap, 1.0 + armorRatio * 4.0);
+                    vMult *= Math.Min(eff.ArmorBonusDamageCap, 1.0 + armorRatio * eff.ArmorBonusDamageRatioMult);
                 }
                 double dealt = dr.IsDodged ? 0 : (oneHit ? Math.Max(dr.FinalDamage * vMult, v.CurrentHp) : dr.FinalDamage * vMult);
                 // Xác suất hóa giải 100% hoặc giảm 50% (S6V Linh Cổ) sát thương nhận vào.
-                if (dealt > 0 && !oneHit)
-                {
-                    foreach (var b in v.Buffs.ActiveBuffs)
-                    {
-                        if (b.Def.DamageNegateChancePct > 0 && Rng.NextDouble() * 100.0 <= b.Def.DamageNegateChancePct)
-                        {
-                            dealt = 0;
-                            break;
-                        }
-                        if (b.Def.DamageHalveChancePct > 0 && Rng.NextDouble() * 100.0 <= b.Def.DamageHalveChancePct)
-                            dealt *= 0.5;
-                    }
-                }
+                if (dealt > 0 && !oneHit) dealt = DamageNegateRules.Apply(v, dealt, Rng);
+                if (dealt > 0 && !oneHit) dealt = Math.Max(0, ManaShieldRules.Apply(v, dealt));
                 // Đòn không có hệ số (map gốc không gọi VrK, chỉ khống chế / trừ % sinh lực) thì không gây sát thương.
                 bool noDamage = flat == 0 && scale == 0;
                 if (noDamage) dealt = 0;
                 // zgW và zLC: SetUnitState trước VrK, vẫn tôn trọng luật né của game.
                 if (h == 0 && !dr.IsDodged && eff.TargetManaLossPct > 0) v.CurrentMp *= 1.0 - eff.TargetManaLossPct;
+                if (h == 0 && !dr.IsDodged && eff.TargetManaLossOfMaxPct > 0)
+                    v.CurrentMp = Math.Max(0, v.CurrentMp - eff.TargetManaLossOfMaxPct * def.MaxMp);
+                if (h == 0 && p.SourcePet is { IsAlive: true } sp && (eff.SourcePetHealPctMaxHp > 0 || eff.SourcePetHealPctOfFlat > 0))
+                {
+                    double spMax = sp.GetEffectiveStats().MaxHp;
+                    sp.CurrentHp = Math.Min(spMax, sp.CurrentHp + eff.SourcePetHealPctMaxHp * spMax + eff.SourcePetHealPctOfFlat * flat);
+                }
                 if (h == 0 && !dr.IsDodged && !eff.ApplyHpLossBeforeRoll && eff.TargetHpLossPct > 0 && !v.Invulnerable) v.CurrentHp *= 1.0 - eff.TargetHpLossPct;
                 bool killed = !dr.IsDodged && !noDamage && dealt > 0 && Sink.Apply(p.Caster, v, dealt, p.Skill.Id);
                 if (h == 0 && !dr.IsDodged && !killed && !v.Invulnerable && eff.PostDamageHpLossPct > 0)
@@ -258,6 +438,8 @@ public sealed partial class CombatWorld
                 if (dealt > 0 && def.ReflectDamagePct > 0 && p.Caster.IsAlive && !ReferenceEquals(p.Caster, v))
                     Sink.Apply(v, p.Caster, dealt * def.ReflectDamagePct, "reflect");
                 rec.Hits.Add(new HitEntry(v.Id, dealt, dr.IsCrit, dr.IsDodged, killed) { DirectHpLoss = directLoss });
+                if (eff.LifeStealPct > 0 && dealt > 0 && !dr.IsDodged && !noDamage && p.Caster.IsAlive)
+                    p.Caster.CurrentHp = Math.Min(p.Caster.GetEffectiveStats().MaxHp, p.Caster.CurrentHp + dealt * eff.LifeStealPct);
                 if (!v.IsAlive) continue;
                 // Né: không sát thương, không mất sinh lực / nội lực, buff có lợi không áp; debuff (khống chế) vẫn dính
                 // vì trong JASS các zz? gọi độc lập với VrK.
@@ -270,7 +452,7 @@ public sealed partial class CombatWorld
                     Give(lb);
                 }
                 if (p.ExtraBuff != null && h == 0 && (!eff.PreventProcRefresh ||
-                    !v.Buffs.ActiveBuffs.Any(b => b.Def.Id == p.ExtraBuff.Id))) Give(p.ExtraBuff);
+                    !v.Buffs.ActiveBuffs.Any(b => b.Def.Id == p.ExtraBuff.Id)) && TryClaimProcBuff(p.ExtraBuff)) Give(p.ExtraBuff);
                 if (h == 0 && eff.CaoCap is { } ccHit && rl > 0)
                 {
                     if (!dodged && (ccHit.HitHealPctMaxHpBase > 0 || ccHit.HitHealPctMaxHpPerRl > 0) && p.Caster.IsAlive)
@@ -289,12 +471,27 @@ public sealed partial class CombatWorld
                         Give(rdb);
                     }
                 }
-                if (h == 0 && !dodged && eff.NonBossTargetHpLossPct > 0 && !v.IsBoss && !v.Invulnerable
-                    && v.CurrentHp / Math.Max(1.0, def.MaxHp) > eff.NonBossTargetHpLossPct)
-                    v.CurrentHp *= 1.0 - eff.NonBossTargetHpLossPct;
+                if (h == 0 && !dodged && eff.StealItemChancePct > 0) TrySteal(p.Caster, v, eff.StealItemChancePct);
+                double hpLoss = eff.NonBossTargetHpLossPct + eff.NonBossTargetHpLossPerLevel * p.Level;
+                if (h == 0 && !dodged && hpLoss > 0 && !v.IsBoss && !v.Invulnerable
+                    && v.CurrentHp / Math.Max(1.0, def.MaxHp) > hpLoss)
+                    v.CurrentHp *= 1.0 - hpLoss;
+                if (h == 0 && eff.CasterHealPerHitChancePct > 0 && Rng.NextDouble() * 100 < eff.CasterHealPerHitChancePct)
+                    HealPct(p.Caster, eff.CasterHealPerHitPctMaxHp);
+                if (h == 0 && eff.CasterBuffPerHit is { } cbh && eff.CasterBuffPerHitChancePct > 0
+                    && !p.Caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == cbh.Id) && Rng.NextDouble() * 100 < eff.CasterBuffPerHitChancePct)
+                    GiveBuff(p.Caster, p.Caster, cbh, null);
                 if (h == 0)
+                {
                     foreach (var hb in eff.HitBuffs)
-                        if (!(eff.ProcReplacesStun && p.ExtraStun > 0 && hb.Control == ControlStatus.Stun)) Give(hb);
+                        if (!(eff.ProcReplacesStun && p.ExtraStun > 0 && hb.Control == ControlStatus.Stun))
+                        {
+                            var gb = WithDealtReflect(p, eff, v, !hb.ScalesWithLevel ? hb : WithLevelDuration(hb, p.Level));
+                            Give(gb);
+                            RegisterBoundBuff(p, v, gb);
+                        }
+                    if (eff.ConditionalHitBuffs.Count > 0) ApplyConditionalHitBuffs(p, eff, v);
+                }
                 if (stun > 0 && h == 0) Give(StunBuff(stun));
                 if (h == 0)
                 {
@@ -310,12 +507,22 @@ public sealed partial class CombatWorld
                     }
                 }
                 if (h == 0 && (!dodged || eff.OnHitOnDodge) && eff.OnHit.Count > 0
-                    && (eff.OnHitChancePct >= 100 || Rng.NextDouble() * 100 < eff.OnHitChancePct))
+                    && (eff.OnHitChancePct >= 100 || Rng.NextDouble() * 100 < eff.OnHitChancePct)
+                    && (!eff.OnHitOncePerTarget || MarkOnHitOnce(p.CastId, v.Id)))
                     ScheduleChildren(p, eff.OnHit, v.X, v.Z, v);
             }
         }
+        AfterCenterMoves(p, eff);
         OnStrike?.Invoke(rec);
         return rec;
+    }
+
+    // znl / IsUnitInGroup(VHe): mỗi lần thi triển chỉ gắn hiệu ứng con một lần cho mỗi nạn nhân.
+    private readonly HashSet<(int CastId, string VictimId)> _onHitOnce = new();
+    private bool MarkOnHitOnce(int castId, string victimId)
+    {
+        if (_onHitOnce.Count > 20000) _onHitOnce.Clear();
+        return _onHitOnce.Add((castId, victimId));
     }
 
     // zoA and zom start independent timers, even if another poison is already active.

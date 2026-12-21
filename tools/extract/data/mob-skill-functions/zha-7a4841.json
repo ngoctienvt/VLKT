@@ -1,0 +1,256 @@
+{
+  "functionName": "zHA",
+  "template": "area",
+  "jass": "zHA → zHC ×8: điểm cách boss 1000wc3 ở góc tuyệt đối 0..315 mỗi 45°, mỗi 0.5s tiến 200wc3 về phía boss, 4 bước; mỗi bước zHK → zSild: 4 nhịp mỗi 0.5s r250: FE nội, Phong bế 100%/2s",
+  "effects": [
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 180,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 225,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 270,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 315,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 360,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 405,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 450,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.90625,
+      "damageKind": "Internal",
+      "waves": 4,
+      "delay": 1.0,
+      "waveInterval": 0.5,
+      "waveAdvance": 3.125,
+      "missileStartOffset": -15.625,
+      "waveAngleDeg": 495,
+      "waveAngleAbsolute": true,
+      "repeatTicks": 3,
+      "repeatInterval": 0.5,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zHA",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 0,
+      "hold": 0.5
+    },
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 1,
+      "hold": 0.5
+    },
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 2,
+      "hold": 0.5
+    },
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 3,
+      "hold": 0.5
+    },
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 4,
+      "hold": 0.5
+    },
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 5,
+      "hold": 0.5
+    },
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 6,
+      "hold": 0.5
+    },
+    {
+      "kind": "wave",
+      "model": "EFF_flametrike.mdl",
+      "effectIndex": 7,
+      "hold": 0.5
+    }
+  ],
+  "sources": {
+    "geometry": "jass:zHA c7=f9+1000cos(a), a=0..315; zHC hướng VQr(điểm→boss), V5a .5 → hqhhq, DNf=4, cMa3=200",
+    "zone": "jass:zHK V5a .5 → zSild, DNJ=4, r250",
+    "damage": "jass:zSild VrK WV FE",
+    "control": "jass:zSild zzj 100/2",
+    "vfx": "jass:hqhhq DNu=EFF_flametrike.mdx mỗi bước"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "functionName": "zlu",
+  "template": "area",
+  "jass": "zlu → gSyv: mỗi 0.2s tiến 100wc3 theo cS từ boss, tối đa 10 bước, mỗi bước đặt lửa zlp (3 nhịp mỗi 0.5s r140: FE nội, Tê liệt 100%/2s); gặp địch trong r120 thì dừng; zlW tách 6 nhánh cS+30..330, mỗi nhánh từ +30wc3 tiến 100wc3 mỗi 0.3s, 7 bước, mỗi bước một vùng lửa",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 1.875,
+    "damageKind": "Internal",
+    "feMult": 0,
+    "waves": 10,
+    "delay": 0.2,
+    "waveInterval": 0.2,
+    "waveAdvance": 1.5625,
+    "missileStartOffset": 0,
+    "stopAdvanceOnContact": true,
+    "onWave": [
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 2.1875,
+        "damageKind": "Internal",
+        "waves": 3,
+        "delay": 0.5,
+        "waveInterval": 0.5,
+        "feMult": 1,
+        "hitBuffs": [
+          {
+            "id": "root_boss_zlu",
+            "name": "Tê liệt",
+            "isDebuff": true,
+            "control": "Root",
+            "controlRatePct": 100,
+            "duration": 2
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 0,
+        "damageKind": "Internal",
+        "feMult": 0,
+        "waves": 7,
+        "delay": 0.3,
+        "waveInterval": 0.3,
+        "waveAdvance": 1.5625,
+        "waveAngleDeg": 30,
+        "missileStartOffset": 0.46875,
+        "onWave": [
+          {
+            "kind": "AoE",
+            "shape": "TargetCircle",
+            "radius": 2.1875,
+            "damageKind": "Internal",
+            "waves": 3,
+            "delay": 0.5,
+            "waveInterval": 0.5,
+            "feMult": 1,
+            "hitBuffs": [
+              {
+                "id": "root_boss_zlu",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "control": "Root",
+                "controlRatePct": 100,
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 0,
+        "damageKind": "Internal",
+        "feMult": 0,
+        "waves": 7,
+        "delay": 0.3,
+        "waveInterval": 0.3,
+        "waveAdvance": 1.5625,
+        "waveAngleDeg": 90,
+        "missileStartOffset": 0.46875,
+        "onWave": [
+          {
+            "kind": "AoE",
+            "shape": "TargetCircle",
+            "radius": 2.1875,
+            "damageKind": "Internal",
+            "waves": 3,
+            "delay": 0.5,
+            "waveInterval": 0.5,
+            "feMult": 1,
+            "hitBuffs": [
+              {
+                "id": "root_boss_zlu",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "control": "Root",
+                "controlRatePct": 100,
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 0,
+        "damageKind": "Internal",
+        "feMult": 0,
+        "waves": 7,
+        "delay": 0.3,
+        "waveInterval": 0.3,
+        "waveAdvance": 1.5625,
+        "waveAngleDeg": 150,
+        "missileStartOffset": 0.46875,
+        "onWave": [
+          {
+            "kind": "AoE",
+            "shape": "TargetCircle",
+            "radius": 2.1875,
+            "damageKind": "Internal",
+            "waves": 3,
+            "delay": 0.5,
+            "waveInterval": 0.5,
+            "feMult": 1,
+            "hitBuffs": [
+              {
+                "id": "root_boss_zlu",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "control": "Root",
+                "controlRatePct": 100,
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 0,
+        "damageKind": "Internal",
+        "feMult": 0,
+        "waves": 7,
+        "delay": 0.3,
+        "waveInterval": 0.3,
+        "waveAdvance": 1.5625,
+        "waveAngleDeg": 210,
+        "missileStartOffset": 0.46875,
+        "onWave": [
+          {
+            "kind": "AoE",
+            "shape": "TargetCircle",
+            "radius": 2.1875,
+            "damageKind": "Internal",
+            "waves": 3,
+            "delay": 0.5,
+            "waveInterval": 0.5,
+            "feMult": 1,
+            "hitBuffs": [
+              {
+                "id": "root_boss_zlu",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "control": "Root",
+                "controlRatePct": 100,
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 0,
+        "damageKind": "Internal",
+        "feMult": 0,
+        "waves": 7,
+        "delay": 0.3,
+        "waveInterval": 0.3,
+        "waveAdvance": 1.5625,
+        "waveAngleDeg": 270,
+        "missileStartOffset": 0.46875,
+        "onWave": [
+          {
+            "kind": "AoE",
+            "shape": "TargetCircle",
+            "radius": 2.1875,
+            "damageKind": "Internal",
+            "waves": 3,
+            "delay": 0.5,
+            "waveInterval": 0.5,
+            "feMult": 1,
+            "hitBuffs": [
+              {
+                "id": "root_boss_zlu",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "control": "Root",
+                "controlRatePct": 100,
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "AoE",
+        "shape": "TargetCircle",
+        "radius": 0,
+        "damageKind": "Internal",
+        "feMult": 0,
+        "waves": 7,
+        "delay": 0.3,
+        "waveInterval": 0.3,
+        "waveAdvance": 1.5625,
+        "waveAngleDeg": 330,
+        "missileStartOffset": 0.46875,
+        "onWave": [
+          {
+            "kind": "AoE",
+            "shape": "TargetCircle",
+            "radius": 2.1875,
+            "damageKind": "Internal",
+            "waves": 3,
+            "delay": 0.5,
+            "waveInterval": 0.5,
+            "feMult": 1,
+            "hitBuffs": [
+              {
+                "id": "root_boss_zlu",
+                "name": "Tê liệt",
+                "isDebuff": true,
+                "control": "Root",
+                "controlRatePct": 100,
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "LargeBuildingFire1.mdl",
+      "effectIndex": 0,
+      "hold": 0.5,
+      "scale": 1.2
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlu V5a .2 → gSyv, Dli=10, tiến bYui=100",
+    "stop": "jass:gSyv GroupEnumUnitsInRange r120 có địch → GroupClear, Dli=0",
+    "zone": "jass:zlp V5a .5 → vwm8, Dln=3, r140, VrK WV FE, zz5 100/2",
+    "branches": "jass:zlW zlf(cS+30,90,150,210,270,330); zlf gốc +30wc3, V5a .3 → yaan, Dlx=7, mỗi bước zlp",
+    "vfx": "jass:Dll=LargeBuildingFire1.mdl scale 1.2"
+  }
+}

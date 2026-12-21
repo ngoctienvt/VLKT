@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT=path.resolve('E:/VoLamKyTruyen');
+const ROOT=path.resolve((process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '');
 const DIR=path.join(ROOT,'data/raw/sandbox-dump');
 const triggers=JSON.parse(fs.readFileSync(path.join(DIR,'triggers.json'),'utf8'));
 const functions=JSON.parse(fs.readFileSync(path.join(DIR,'jass-function-source.json'),'utf8')).functions;

@@ -955,7 +955,7 @@ public sealed class MobBossAreaSkillTests
     {
         var skill = Kit(id).Point!;
         var hero = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).Skills["thieu_lam_tt_12"];
-        Assert.Equal(10.0 / 32, Assert.Single(hero.Effects).Delay);
+        Assert.Equal(10.0 / 32, hero.Effects[0].Delay);
         foreach (var variant in new[] { hero, skill })
             Assert.Contains(variant.Vfx.Steps, s => s.Kind == "hit" && s.Model == "TLTT_targeteffect1.mdl" && s.Anchor == "chest");
         Assert.Equal(0.051 * coefficient, skill.Effects.Single().ScaleAt(1), 8);

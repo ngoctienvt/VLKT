@@ -1,0 +1,112 @@
+{
+  "functionName": "zlZ",
+  "template": "branch",
+  "jass": "zlZ → mFroc: 20 đạn cách 0.1s từ boss (bỏ nếu boss chết), góc tuyệt đối 30×n (600..30° giảm 30°); zlY → jnxq: 20wc3/flaj, 40 nhịp, r100, mỗi mục tiêu một lần: FE nội hệ Hỏa, Làm chậm 100%/2s",
+  "effect": {
+    "kind": "Projectile",
+    "shape": "Line",
+    "damageKind": "Internal",
+    "element": "Hoa",
+    "waves": 20,
+    "delay": 0.1,
+    "waveInterval": 0.1,
+    "branchAnglesDeg": [
+      0
+    ],
+    "volleyRotationsDeg": [
+      600,
+      570,
+      540,
+      510,
+      480,
+      450,
+      420,
+      390,
+      360,
+      330,
+      300,
+      270,
+      240,
+      210,
+      180,
+      150,
+      120,
+      90,
+      60,
+      30
+    ],
+    "liveFacingVolley": true,
+    "liveFacingAbsolute": true,
+    "length": 12.5,
+    "travelSpeed": 10.0,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zlZ",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 2,
+        "modifiers": [
+          {
+            "source": "slow_boss_zlZ",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zlZ",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "launch",
+      "model": "Phoenix_Missile_mini.mdl",
+      "from": "caster",
+      "angles": [
+        600,
+        570,
+        540,
+        510,
+        480,
+        450,
+        420,
+        390,
+        360,
+        330,
+        300,
+        270,
+        240,
+        210,
+        180,
+        150,
+        120,
+        90,
+        60,
+        30
+      ],
+      "anglesRelative": false,
+      "distance": 12.5,
+      "speed": 10.0,
+      "heightOffset": 0.78125,
+      "scale": 1
+    },
+    {
+      "kind": "hit",
+      "model": "Phoenix_Missile_mini.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlZ V5a .1 → mFroc, Dft=20, góc Dft*30",
+    "geometry": "jass:jnxq 20wc3/flaj, Dfs=40, r100 DWD",
+    "damage": "jass:jnxq VrK WV FE f4 (Hỏa)",
+    "control": "jass:jnxq zzT 100/2"
+  }
+}

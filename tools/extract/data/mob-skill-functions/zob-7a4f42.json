@@ -1,0 +1,46 @@
+{
+  "functionName": "zOB",
+  "template": "area",
+  "jass": "zOB: boss lướt tới điểm đích 50wc3/flaj (dừng nếu chỗ không đi được), rồi zOm tại điểm cuối +80wc3: 4 nhịp cách 0.3s r200, FE nội, Hỗn loạn 100%/2s",
+  "effects": [
+    {
+      "kind": "Dash",
+      "dashDistance": 100,
+      "dashStep": 0.78125,
+      "dashSpeed": 25.0,
+      "dashDamages": false,
+      "feMult": 0
+    },
+    {
+      "shape": "TargetCircle",
+      "radius": 3.125,
+      "damageKind": "Internal",
+      "afterDash": true,
+      "waves": 4,
+      "delay": 0.3,
+      "waveInterval": 0.3,
+      "hitBuffs": [
+        {
+          "id": "confuse_boss_zOB",
+          "name": "Hỗn loạn",
+          "isDebuff": true,
+          "control": "Confuse",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "VDK_caster1.mdl",
+      "effectIndex": 1
+    }
+  ],
+  "sources": {
+    "dash": "jass:zOB Im=R2I(khoảng cách/50), sk84h 50wc3/flaj SetUnitX/Y nếu Vel",
+    "area": "jass:zOm IC=4, nzjer Iw=.3, r200 VrK WV FE, zzs(mH=$64,2)",
+    "vfx": "jass:nzjer I0=VDK_caster1.mdl"
+  }
+}

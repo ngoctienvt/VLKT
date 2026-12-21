@@ -1,0 +1,46 @@
+{
+  "functionName": "zlF",
+  "template": "area",
+  "jass": "zlF → odnqb: 7 nhịp cách 0.3s; 6 nhịp đầu boss dịch tới tâm, nổ r200 Tê liệt 100%/2s + FE ngoại, rồi tâm mới = anh hùng trong r800 quanh tâm",
+  "effect": {
+    "shape": "TargetCircle",
+    "radius": 3.125,
+    "damageKind": "Physical",
+    "waves": 6,
+    "delay": 0.3,
+    "waveInterval": 0.3,
+    "casterTeleportsToCenter": true,
+    "chaseHeroRadius": 12.5,
+    "waveAnim": "attack",
+    "waveAnimSpeed": 3,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zlF",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 2
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "wave",
+      "model": "HydraliskImpact.mdl",
+      "effectIndex": 0
+    },
+    {
+      "kind": "hit",
+      "model": "HydraliskImpact.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zlF V5a .3 → odnqb, đếm 7, đánh khi >1 (6 nhịp)",
+    "geometry": "jass:odnqb SetUnitX/Y boss tới tâm; r200; GroupEnumUnitsInRange 800 IsUnitType HERO → tâm mới (map gốc lấy anh hùng cuối nhóm, port lấy anh hùng gần nhất)",
+    "damage": "jass:odnqb VrK fW FE",
+    "control": "jass:odnqb zz5 100/2",
+    "anim": "jass:zlF SetUnitTimeScale 3, SetUnitAnimation attack"
+  }
+}

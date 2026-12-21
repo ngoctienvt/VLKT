@@ -8,8 +8,8 @@ import path from 'path';
 import { AssetResolver } from './archive.mjs';
 import { convertMdxToGlb, sidecarJson } from './parsers/mdx2glb.mjs';
 
-const RAW_DIR = 'E:/VoLamKyTruyen/data/raw';
-const CONTENT_DIR = 'E:/VoLamKyTruyen/game/Content';
+const RAW_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
+const CONTENT_DIR = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/game/Content';
 const MODELS_DIR = path.join(RAW_DIR, 'models');
 const FORCE = process.argv.includes('--force');
 

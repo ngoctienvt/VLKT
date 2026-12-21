@@ -228,7 +228,7 @@ public class SkillDataAndSimulationTests
         if (s.IsPassive)
         {
             // Passive phải có chỉ số mô hình hoá, hoặc nói rõ phần chưa mô hình hoá trong nguồn.
-            Assert.True(s.PassiveMods.Count > 0 || s.TagDamageBonus != null || s.Sources.ContainsKey("unmodeled") || s.Sources.ContainsKey("note"), s.Id);
+            Assert.True(s.PassiveMods.Count > 0 || s.TagDamageBonus != null || s.Aura != null || s.CoMauBreeder != null || s.TaLinh != null || s.PetMods.Count > 0 || s.ReactiveBuff != null || s.Sources.ContainsKey("unmodeled") || s.Sources.ContainsKey("note"), s.Id);
             return;
         }
         Assert.NotEmpty(s.Effects);
@@ -242,16 +242,20 @@ public class SkillDataAndSimulationTests
     {
         var s = Db.Skills[id];
         if (s.IsPassive) return;
+        if (s.RequiresPet.Length > 0) return; // chiêu chỉ định Cương Thi của mình: xem CuongThiTests
+        if (s.Effects.Any(e => e.CopyBuff != null)) return; // học trộm buff cần chiêu nguồn trong catalog: xem CaiBangSkillTests
         var (world, hero, dummies) = CombatTestKit.Setup(s, 5);
         hero.FreeCasting = true;
         hero.BaseStats.IsMounted = s.Cast?.RequiresMount == true;
         var near = dummies.First(d => d.Id == "left"); // kéo một hình nộm sát người để chiêu quanh người bán kính nhỏ vẫn có mục tiêu
         near.X = 1.5; near.Z = 0.5;
         if (s.Effects.Any(e => e.MatchLastZoneElement)) hero.LastZoneElement = ElementType.Thuy;
+        foreach (var from in s.RequiresComboFrom) hero.ComboWindows[from] = (0, 1e9); // chiêu nối chuỗi: giả lập đã ra chiêu dẫn
+        foreach (var req in s.TargetRequirements) if (req.ElementIs is { } must) dummies[0].BaseStats.Element = must; // chiêu chỉ dùng lên hệ nhất định
         var ok = world.TryCast(hero, s, dummies[0], 4, 0, out var res, out var err);
         Assert.True(ok, err);
         CombatTestKit.Run(world, hero, dummies, 12);
-        bool producesDamage = s.Effects.Any(e =>
+        bool producesDamage = s.Effects.Where((e, i) => e.Enabled && !s.IsProcOnlyEffect(i)).Any(e =>
             (e.Kind is SkillEffectKind.AoE or SkillEffectKind.Projectile or SkillEffectKind.Damage
                 && (e.StatScale > 0 || e.StatScalePerLevel > 0 || e.FlatBase > 0 || e.FlatPerLevel > 0))
             || e.OnEnd.Any(k => k.StatScale > 0 || k.FlatBase > 0)
@@ -264,7 +268,8 @@ public class SkillDataAndSimulationTests
         else
         {
             bool anyControlOrDebuff = dummies.Any(d => d.Buffs.ActiveBuffs.Count > 0) || s.Effects.Any(e => e.HitBuffs.Count > 0 || (e.Buff != null && e.Buff.IsDebuff));
-            Assert.True(res!.Buffs.Count > 0 || res.Summons.Count > 0 || res.Traps.Count > 0 || res.Dashed || res.Heals.Count > 0 || anyControlOrDebuff,
+            Assert.True(res!.Buffs.Count > 0 || res.Summons.Count > 0 || res.Traps.Count > 0 || res.Dashed || res.Heals.Count > 0 || anyControlOrDebuff
+                || s.Effects.Any(e => e.Kind is SkillEffectKind.RaiseCorpse or SkillEffectKind.SealCorpse), // hồi sinh thi thể: xem CuongThiTests
                 $"{id} không có hiệu lực");
         }
     }
@@ -344,7 +349,8 @@ public class SkillIdMigrationTests
                 if (e.Kind == SkillEffectKind.Heal)
                 {
                     if (e.TargetTeam == TargetTeam.Enemy) bad.Add($"{s.Id}.effects[{i}]: Heal nhắm Enemy");
-                    if (e.FlatBase == 0 && e.HealScaleBase == 0 && e.HealScalePerLevel == 0 && e.HealPctMaxHp == 0)
+                    // Hiệu ứng tắt sẵn chỉ bật và nhận giá trị qua yếu quyết (MatTichModDef).
+                    if (e.Enabled && e.FlatBase == 0 && e.HealScaleBase == 0 && e.HealScalePerLevel == 0 && e.HealPctMaxHp == 0)
                         bad.Add($"{s.Id}.effects[{i}]: Heal = 0");
                 }
                 // Ven có thể nhảy thẳng đứng tại chỗ, vẫn phải có độ cao và thời gian hợp lệ.

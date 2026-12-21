@@ -20,6 +20,24 @@ public partial class CoopNetworkManager
         return Content.Items.ContainsKey(gear) ? gear : null;
     }
 
+    private Dictionary<string, int>? _runtimeToJassItem;
+
+    /// <summary>Id runtime → chỉ số vật phẩm JASS (ngược với ResolveJassItem).</summary>
+    internal int? JassIndexOfItem(string runtimeId)
+    {
+        _runtimeToJassItem ??= (Content.Sandbox?.Links ?? Array.Empty<MapItemLink>())
+            .Where(l => l.RuntimeId != null).GroupBy(l => l.RuntimeId!).ToDictionary(g => g.Key, g => g.First().ItemId);
+        return _runtimeToJassItem.TryGetValue(runtimeId, out int j) ? j : null;
+    }
+
+    internal string ActionCoMauFeed(PlayerSession s, string csv)
+    {
+        if (!CoMauRules.HasCoMau(s.Entity, Content.Skills)) return "Chỉ Ngũ Độc Cổ Sư mới nuôi Cổ Mẫu.";
+        var ids = csv.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        return CoMauRules.FeedMany(s.Progression.CoMau, ids, JassIndexOfItem, id => s.Inventory.RemoveItem(id, 1),
+            CoMauRules.KeepLossChancePct(s.Entity), _rng);
+    }
+
     internal string JassUnitName(string unitId)
     {
         if (Content.Sandbox?.Units.TryGetValue(unitId, out var u) == true && !string.IsNullOrWhiteSpace(u.Name)) return u.Name;

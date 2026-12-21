@@ -95,12 +95,24 @@ public static class HeroBasicAttackRules
     {
         int lv = hero.SkillLevels.GetValueOrDefault(skill.Id, 0);
         if (lv <= 0 || !hero.Buffs.CanCast) return false;
-        return hero.FreeCasting || hero.CurrentMp >= AutoCastManaPerShot;
+        if (hero.FreeCasting) return true;
+        if (AutoShotItemCost(skill.Id) is { } ic && (hero.Inventory?.CountOf(ic.ItemId) ?? 0) < ic.Count) return false;
+        return hero.CurrentMp >= AutoCastManaPerShot;
     }
+
+    /// <summary>zEN: Liên Xạ tự động cần br ≥ 2 (1 Bao Tên) và trừ 2 mỗi phát; thiếu thì chỉ đánh thường.</summary>
+    public static (string ItemId, int Count)? AutoShotItemCost(string skillId)
+        => skillId == "duong_gia_ck_03" ? ("orig_12_bao_ten", 1) : null;
 
     /// <summary>Trừ nội lực một phát tự động (chế độ test FreeCasting không tốn).</summary>
     public static void PayAutoCast(CombatEntity hero)
     {
         if (!hero.FreeCasting) hero.CurrentMp = Math.Max(0, hero.CurrentMp - AutoCastManaPerShot);
+    }
+
+    /// <summary>Trừ vật phẩm của một phát tự động (zEN: 1 Bao Tên).</summary>
+    public static void PayAutoCastItem(CombatEntity hero, SkillDefinition skill)
+    {
+        if (!hero.FreeCasting && AutoShotItemCost(skill.Id) is { } ic) hero.Inventory?.TryConsume(ic.ItemId, ic.Count);
     }
 }

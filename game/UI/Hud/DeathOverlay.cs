@@ -18,7 +18,8 @@ public partial class DeathOverlay : Control
 
     private readonly Label _killer = ScreenKit.Text("", VlktTheme.FontHeader, UiColors.Text, true, HorizontalAlignment.Center);
     private readonly Label _count = ScreenKit.Text("", VlktTheme.FontBody, UiColors.Accent, true, HorizontalAlignment.Center);
-    private Button _town = null!, _here = null!;
+    private Button _town = null!, _here = null!, _daiBi = null!;
+    private int _offerPct;
     private double _remaining;
     private double _elapsed;
 
@@ -55,16 +56,20 @@ public partial class DeathOverlay : Control
         v.AddChild(_count);
         _town = ScreenKit.Big("Về thành", () => DoAction("respawn_town"), 420, true);
         _here = ScreenKit.Big("Hồi sinh tại chỗ", () => DoAction("respawn_here"), 420);
+        _daiBi = ScreenKit.Big("Đại Bi Chú phục sinh", () => DoAction("respawn_daibi"), 420);
+        _daiBi.Visible = false;
+        v.AddChild(_daiBi);
         v.AddChild(_town);
         v.AddChild(_here);
         v.AddChild(ScreenKit.Dim("Hồi sinh tại chỗ cần 1 Hồi Sinh Đan (mua ở Chủ Tiệm Dược Phẩm).", VlktTheme.FontSmall));
     }
 
     /// <summary>Nhận trạng thái mới từ host: đã chết hay đã hồi sinh.</summary>
-    public void SetState(bool dead, double countdown, string killer)
+    public void SetState(bool dead, double countdown, string killer, int reviveOfferPct = 0)
     {
         Visible = dead;
         if (!dead) return;
+        _offerPct = reviveOfferPct;
         _remaining = countdown;
         _elapsed = 0;
         _killer.Text = $"Bị {killer} hạ gục";
@@ -85,6 +90,8 @@ public partial class DeathOverlay : Control
         bool townReady = _elapsed >= TownButtonDelay;
         _town.Disabled = !townReady;
         _town.Text = townReady ? "Về thành" : $"Về thành ({Math.Ceiling(TownButtonDelay - _elapsed):0})";
+        _daiBi.Visible = _offerPct > 0;
+        _daiBi.Text = $"Đại Bi Chú phục sinh ({_offerPct}% sinh lực, nội lực)";
         int items = ReviveItemCount();
         _here.Disabled = items <= 0;
         _here.Text = items > 0 ? $"Hồi sinh tại chỗ (Hồi Sinh Đan x{items})" : "Hồi sinh tại chỗ (không có Hồi Sinh Đan)";

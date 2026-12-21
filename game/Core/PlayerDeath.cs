@@ -10,6 +10,12 @@ public sealed class DeathState
     /// <summary>Giây còn lại trước khi tự về thành.</summary>
     public double Countdown { get; set; }
     public string KillerName { get; set; } = "";
+    /// <summary>Đại Bi Chú (zcw): % sinh lực / nội lực khi chấp nhận hồi sinh tại chỗ (SDO), 0 = không có lời mời.</summary>
+    public int ReviveOfferPct { get; set; }
+    /// <summary>Ab (miễn dịch sát thương) 5 giây sau khi chấp nhận lời mời (Đại Bi Chú uO).</summary>
+    public double ReviveOfferShield { get; set; }
+    /// <summary>Lời mời Đại Bi Chú còn hiệu lực bao nhiêu giây (zcw: 30 giây).</summary>
+    public double ReviveOfferSeconds { get; set; }
 }
 
 /// <summary>
@@ -36,8 +42,45 @@ public static class DeathRules
     }
 
     /// <summary>Tăng đếm ngược; trả về true khi hết giờ (host tự cho về thành).</summary>
+    public const double ReviveOfferDuration = 30.0;
+
+    /// <summary>zcw: gửi lời mời hồi sinh pct% cho người đang trọng thương; giữ màn trọng thương ít nhất 30 giây để kịp chấp nhận.</summary>
+    public static bool OfferRevive(DeathState d, int pct, double shield = 0)
+    {
+        if (!d.IsDead || d.ReviveOfferPct > 0) return false;
+        d.ReviveOfferPct = pct;
+        d.ReviveOfferShield = shield;
+        d.ReviveOfferSeconds = ReviveOfferDuration;
+        d.Countdown = Math.Max(d.Countdown, ReviveOfferDuration);
+        return true;
+    }
+
+    /// <summary>Chấp nhận Đại Bi Chú (yjty XC==3 → zqK): hồi sinh tại chỗ với pct% sinh lực và nội lực tối đa.</summary>
+    public static bool AcceptReviveOffer(CombatEntity e, DeathState d, double maxHp, double maxMp)
+    {
+        if (!d.IsDead || d.ReviveOfferPct <= 0) return false;
+        double pct = d.ReviveOfferPct / 100.0;
+        double shield = d.ReviveOfferShield;
+        Revive(e, d, maxHp, maxMp);
+        e.CurrentHp = Math.Max(1, maxHp * pct);
+        e.CurrentMp = maxMp * pct;
+        d.ReviveOfferShield = 0;
+        if (shield > 0)
+            e.Buffs.Replace(new BuffDefinition
+            {
+                Id = "dai_bi_ho_than", Name = "Đại Bi Chú", Duration = 5, Dispellable = false,
+                Modifiers = { new StatModifier("dai_bi_ho_than", StatKey.MienDichPct, shield) }
+            }, e.Id);
+        return true;
+    }
+
     public static bool Tick(DeathState d, double dt)
     {
+        if (d.ReviveOfferSeconds > 0)
+        {
+            d.ReviveOfferSeconds = Math.Max(0, d.ReviveOfferSeconds - dt);
+            if (d.ReviveOfferSeconds <= 0) d.ReviveOfferPct = 0;
+        }
         if (!d.IsDead) return false;
         d.Countdown = Math.Max(0, d.Countdown - dt);
         return d.Countdown <= 0;
@@ -48,6 +91,8 @@ public static class DeathRules
     {
         d.IsDead = false;
         d.Countdown = 0;
+        d.ReviveOfferPct = 0;
+        d.ReviveOfferSeconds = 0;
         d.KillerName = "";
         e.LastAttackerName = "";
         e.CurrentHp = maxHp;

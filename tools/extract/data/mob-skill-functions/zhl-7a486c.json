@@ -1,0 +1,143 @@
+{
+  "functionName": "zHl",
+  "template": "area",
+  "jass": "zHl → eS3fu: 4 lần cách 0.5s, chọn ngẫu nhiên một địch trong 1200wc3 quanh boss; zHg đạn từ boss đuổi mục tiêu 12wc3/flaj tối đa 193 nhịp, chạm r90 → zHi nổ r150: FE nội, Phong bế 100%/1.5s",
+  "effects": [
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 0.53125,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 1.40625,
+      "homingStartAngleDeg": 0,
+      "missileStartOffset": 0,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 2.34375,
+          "damageKind": "Internal",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "seal_boss_zHl",
+              "name": "Phong bế",
+              "isDebuff": true,
+              "control": "Seal",
+              "controlRatePct": 100,
+              "duration": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 1.03125,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 1.40625,
+      "homingStartAngleDeg": 0,
+      "missileStartOffset": 0,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 2.34375,
+          "damageKind": "Internal",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "seal_boss_zHl",
+              "name": "Phong bế",
+              "isDebuff": true,
+              "control": "Seal",
+              "controlRatePct": 100,
+              "duration": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 1.53125,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 1.40625,
+      "homingStartAngleDeg": 0,
+      "missileStartOffset": 0,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 2.34375,
+          "damageKind": "Internal",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "seal_boss_zHl",
+              "name": "Phong bế",
+              "isDebuff": true,
+              "control": "Seal",
+              "controlRatePct": 100,
+              "duration": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "AoE",
+      "shape": "Single",
+      "damageKind": "Internal",
+      "feMult": 0,
+      "delay": 2.03125,
+      "homingSpeed": 6.0,
+      "homingSteps": 193,
+      "homingContactRadius": 1.40625,
+      "homingStartAngleDeg": 0,
+      "missileStartOffset": 0,
+      "onEnd": [
+        {
+          "kind": "AoE",
+          "shape": "TargetCircle",
+          "radius": 2.34375,
+          "damageKind": "Internal",
+          "feMult": 1,
+          "hitBuffs": [
+            {
+              "id": "seal_boss_zHl",
+              "name": "Phong bế",
+              "isDebuff": true,
+              "control": "Seal",
+              "controlRatePct": 100,
+              "duration": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "IllidanMissile.mdl",
+      "anchor": "chest"
+    }
+  ],
+  "sources": {
+    "timer": "jass:zHl V5a .5 → eS3fu, DEC=4, VeD = chọn ngẫu nhiên trong r1200",
+    "missile": "jass:zHg DEv=193, vyp3 xpsf=12 đuổi mục tiêu, r90 chạm thì dừng",
+    "impact": "jass:zHi r150 VrK WV FE, zzj 100/1.5"
+  }
+}

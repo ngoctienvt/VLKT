@@ -144,7 +144,7 @@ public partial class HudRoot : Control
         Death.ReviveItemCount = () => _session?.Inventory.Bag.Where(i => i.ItemId == DeathRules.ReviveItemId).Sum(i => i.Quantity) ?? 0;
         Death.DoAction = k => _main.Net.DoUiAction(k);
         AddChild(Death);
-        _main.Net.OnDeathStateChanged += (dead, cd, killer) => Death.SetState(dead, cd, killer);
+        _main.Net.OnDeathStateChanged += (dead, cd, killer, offer) => Death.SetState(dead, cd, killer, offer);
     }
 
     /// <summary>Bọc minimap trong khung ngọc bích có thanh tiêu đề Võ Lâm Kỳ Truyền & AutoSave.</summary>

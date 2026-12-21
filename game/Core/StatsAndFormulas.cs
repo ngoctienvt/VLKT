@@ -56,7 +56,23 @@ public enum StatKey
     // Giải mã thêm từ JASS: Oz (85), DtJ (93), Og (56), OF (57), TO (55), rX (54), DPZ (35), Dtc (30).
     HpRegenPct, ReflectDamagePct, TakeExtraNgoaiPct, TakeExtraNoiPct, ReduceNgoaiDmgOutPct, ReduceNoiDmgOutPct,
     CritCapBonus, DodgeCapBonus,
-    DamageAmplificationPct, TrapSpeedPct
+    DamageAmplificationPct, TrapSpeedPct,
+    // zqd L105876 DIB/DIO: xác suất (0–100) giảm một phần sát thương nhận vào; L105919 chia sát thương nhận vào (Kim Cang Bất Hoại).
+    BlockChancePct, BlockPct, DamageTakenDivPct,
+    // zqi L105740 DsW: giảm sát thương độc nhận vào, ×(1 − DsW), trần 0,99.
+    PoisonTakenReducePct,
+    // Dsf (58): chịu thêm sát thương độc (phân số), zqi L105739.
+    TakeExtraPoisonPct,
+    // DI9 (yếu quyết TYVT ô 6): rút ngắn thời gian gây sát thương của vũ đạo, F9 × (1 − giá trị).
+    DanceTimeReducePct,
+    // GN (124): sát thương thuộc tính âm — hệ số đánh quái Âm hệ, zqi: max(GN, .5) với Ngũ Hành, max(GN, .1) với Vô hệ.
+    AmDamagePct,
+    /// <summary>JASS Xg: hiệu ứng đặc biệt bộ trang bị môn phái (Ca[B2]), 1 khi đang mặc.</summary>
+    SectGearSpecial,
+    /// <summary>JASS XF: lực tấn công chiêu môn phái riêng (Cr[B2]) tăng, .15 mỗi món.</summary>
+    SectGearSkillBoost,
+    /// <summary>JASS Xl: 15% đòn đánh ×(1 + giá trị).</summary>
+    ProcDamageBonusPct
 }
 
 public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
@@ -107,6 +123,14 @@ public sealed class CombatStats
 
     public double TrapSpeedPct { get; set; }
     public double DamageAmplificationPct { get; set; }
+    public double BlockChancePct { get; set; }
+    public double BlockPct { get; set; }
+    public double DamageTakenDivPct { get; set; }
+    public double PoisonTakenReducePct { get; set; }
+    /// <summary>Dsf (58): độc sát nhận vào ×(1 + giá trị).</summary>
+    public double TakeExtraPoisonPct { get; set; }
+    /// <summary>DI9: thời gian gây sát thương của vũ đạo × (1 − giá trị).</summary>
+    public double DanceTimeReducePct { get; set; }
     public double PhaDichPct { get; set; }
     public double VoCuPct { get; set; }
     public double GiamStPhaiChiuPct { get; set; }
@@ -163,6 +187,22 @@ public sealed class CombatStats
     /// <summary>wg của map gốc (thang 0–100), đọc ở bên bị đánh: trúng thì đòn đó không bị né.</summary>
     public double BoQuaNeTranhPct { get; set; }
     internal bool IsStaticDummy { get; set; }
+
+    /// <summary>Tiềm năng hiệu lực (điểm cộng + trang bị/buff + điểm khởi đầu), map gốc: khóa `BI`/`BO`/`BH`/`BN` qua z8o.</summary>
+    public double SucManhTotal { get; set; }
+    public double NoiCongTotal { get; set; }
+    public double ThanPhapTotal { get; set; }
+    public double GanCotTotal { get; set; }
+
+    /// <summary>Giá trị của một chỉ số dùng làm nguồn cho luật "mỗi N điểm" (tiềm năng hoặc sinh lực/nội lực tối đa).</summary>
+    public double SourceValue(StatKey key) => key switch
+    {
+        StatKey.SucManh => SucManhTotal, StatKey.NoiCong => NoiCongTotal,
+        StatKey.ThanPhap => ThanPhapTotal, StatKey.GanCot => GanCotTotal,
+        StatKey.MaxHp => MaxHp, StatKey.MaxMp => MaxMp,
+        StatKey.NgoaiCong => NgoaiCong, StatKey.NoiKich => NoiKich,
+        _ => 0
+    };
     /// <summary>Nâng trần né Dtc (thang 0–100).</summary>
     public double DodgeCapBonus { get; set; }
 
@@ -176,6 +216,10 @@ public sealed class CombatStats
     public double TiLePhatDongPhuPct { get; set; } // capped at 0.80
     public double MayMan { get; set; }
     public double ExpBonusPct { get; set; }
+    public double AmDamagePct { get; set; }
+    public double SectGearSpecial { get; set; }
+    public double SectGearSkillBoost { get; set; }
+    public double ProcDamageBonusPct { get; set; }
     public double HpRegenPer5s { get; set; }
     public double MpRegenPer5s { get; set; }
     public double AttackBuffDurationPct { get; set; }
@@ -272,6 +316,9 @@ public sealed class CombatStats
             GiamStNoiPct = baseStats.GiamStNoiPct,
             TrapSpeedPct = baseStats.TrapSpeedPct,
             DamageAmplificationPct = baseStats.DamageAmplificationPct,
+            BlockChancePct = baseStats.BlockChancePct, BlockPct = baseStats.BlockPct, DamageTakenDivPct = baseStats.DamageTakenDivPct,
+            PoisonTakenReducePct = baseStats.PoisonTakenReducePct,
+            DanceTimeReducePct = baseStats.DanceTimeReducePct,
             PhaDichPct = baseStats.PhaDichPct,
             VoCuPct = baseStats.VoCuPct,
             GiamStPhaiChiuPct = baseStats.GiamStPhaiChiuPct + 0.01 * Math.Floor(effGc / 24),
@@ -311,6 +358,10 @@ public sealed class CombatStats
             TiLePhatDongPhuPct = baseStats.TiLePhatDongPhuPct,
             MayMan = baseStats.MayMan,
             ExpBonusPct = baseStats.ExpBonusPct,
+            AmDamagePct = baseStats.AmDamagePct,
+            SectGearSpecial = baseStats.SectGearSpecial,
+            SectGearSkillBoost = baseStats.SectGearSkillBoost,
+            ProcDamageBonusPct = baseStats.ProcDamageBonusPct,
             HpRegenPer5s = baseStats.HpRegenPer5s + effSm,
             MpRegenPer5s = baseStats.MpRegenPer5s + effNc * 0.3,
             AttackBuffDurationPct = baseStats.AttackBuffDurationPct,
@@ -335,6 +386,7 @@ public sealed class CombatStats
             AttackSpeedPct = baseStats.AttackSpeedPct,
             Element = baseStats.Element
         };
+        s.SucManhTotal = effSm; s.NoiCongTotal = effNc; s.ThanPhapTotal = effTp; s.GanCotTotal = effGc;
 
         double maxHpPct = 0, maxMpPct = 0;
         double hpPerGanCot = 0, ngoaiPer150Sm = 0, noiPer150Nc = 0, tocChayPct = 0, tocDanhPct = 0;
@@ -371,6 +423,12 @@ public sealed class CombatStats
                 case StatKey.GiamStNoiPct: s.GiamStNoiPct += m.Value; break;
                 case StatKey.TrapSpeedPct: s.TrapSpeedPct += m.Value; break;
                 case StatKey.DamageAmplificationPct: s.DamageAmplificationPct += m.Value; break;
+                case StatKey.BlockChancePct: s.BlockChancePct += m.Value; break;
+                case StatKey.BlockPct: s.BlockPct += m.Value; break;
+                case StatKey.DamageTakenDivPct: s.DamageTakenDivPct += m.Value; break;
+                case StatKey.PoisonTakenReducePct: s.PoisonTakenReducePct += m.Value; break;
+                case StatKey.TakeExtraPoisonPct: s.TakeExtraPoisonPct += m.Value; break;
+                case StatKey.DanceTimeReducePct: s.DanceTimeReducePct += m.Value; break;
                 case StatKey.PhaDichPct: s.PhaDichPct += m.Value; break;
                 case StatKey.VoCuPct: s.VoCuPct += m.Value; break;
                 case StatKey.GiamStPhaiChiuPct: s.GiamStPhaiChiuPct += m.Value; break;
@@ -409,6 +467,10 @@ public sealed class CombatStats
                 case StatKey.MaxHpPct: maxHpPct += m.Value; break;
                 case StatKey.MaxMpPct: maxMpPct += m.Value; break;
                 case StatKey.ExpBonusPct: s.ExpBonusPct += m.Value; break;
+                case StatKey.AmDamagePct: s.AmDamagePct += m.Value; break;
+                case StatKey.SectGearSpecial: s.SectGearSpecial += m.Value; break;
+                case StatKey.SectGearSkillBoost: s.SectGearSkillBoost += m.Value; break;
+                case StatKey.ProcDamageBonusPct: s.ProcDamageBonusPct += m.Value; break;
                 case StatKey.HpRegenPer5s: s.HpRegenPer5s += m.Value; break;
                 case StatKey.MpRegenPer5s: s.MpRegenPer5s += m.Value; break;
                 case StatKey.AttackBuffDurationPct: s.AttackBuffDurationPct += m.Value; break;
