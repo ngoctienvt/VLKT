@@ -491,8 +491,18 @@ export function convertMdxToGlb(mdxBuffer, resolver, { modelName = 'model', scal
 
         // Global-sequence tracks run on their own looping clock, independent of the
         // sequence timeline; tile them across this sequence so the motion survives.
-        const keys = keyframesFor(anim, startMs, endMs, model.globalSequences);
-        if (keys.length < 2) continue;
+        let keys = keyframesFor(anim, startMs, endMs, model.globalSequences);
+        // Mọi track đã có hoạt ảnh phải có kênh trong MỌI sequence: Godot giữ nguyên tư thế của clip trước cho xương
+        // không có kênh trong clip đang phát (WC3 thì về giá trị tĩnh). Thiếu kênh làm xương "kẹt" tư thế đánh/đứng
+        // (ngả người, nhấc chân cao khi chạy). 0 khóa trong đoạn = giá trị tĩnh; 1 khóa = giữ suốt đoạn.
+        const dur = endMs - startMs;
+        if (keys.length === 0) {
+          const rest = pathName === 'rotation' ? [0, 0, 0, 1] : pathName === 'scale' ? [1, 1, 1] : [0, 0, 0];
+          keys = [{ t: 0, v: rest }, { t: dur, v: rest }];
+        } else if (keys.length === 1) {
+          keys = [{ t: 0, v: keys[0].v }, { t: dur, v: keys[0].v }];
+        }
+        if (keys[keys.length - 1].t <= keys[0].t) continue;
 
         const times = new Float32Array(keys.length);
         const compSize = pathName === 'rotation' ? 4 : 3;
