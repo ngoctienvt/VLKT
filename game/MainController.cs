@@ -507,10 +507,12 @@ public partial class MainController : Node3D
 
     /// <summary>Cú nhấn chuột phải hiện tại bắt đầu trong thế giới (không bị HUD nuốt), mới cho giữ chuột để chạy.</summary>
     private bool _rightPressStartedInWorld;
+    private readonly VLKT.Core.MoveOrderThrottle _holdMoveThrottle = new();
 
     public override void _Process(double delta)
     {
         float dt = (float)delta;
+        _holdMoveThrottle.Tick(delta);
 
         // Smooth 60+ FPS interpolation, ground height clamping, crisp rotation, and foot-matched walk speed
         float posAlpha = 1f - Mathf.Exp(-22f * dt);
@@ -519,6 +521,28 @@ public partial class MainController : Node3D
         foreach (var (key, st) in _actorStates)
         {
             if (!_actorNodes.TryGetValue(key, out var node) || !GodotObject.IsInstanceValid(node)) continue;
+
+            // Client: nhân vật mình đi theo dự đoán ngay khi bấm chuột (không chờ ping + snapshot), host vẫn là gốc.
+            bool predicted = false;
+            if (key == _localPeerKey && !Net.IsHost)
+            {
+                var live = Net.LastLiveSelf;
+                bool canMove = live?.CanMove ?? true;
+                if (!canMove) Net.LocalMove.Cancel();
+                Net.LocalMove.Step(Net.Pathing, delta, (live?.MoveSpeed ?? 0) / 64.0, canMove);
+                if (Net.LocalMove.Active)
+                {
+                    float px = (float)Net.LocalMove.X, pz = (float)Net.LocalMove.Z;
+                    st.TargetPos = new Vector3(px, World.SampleActorHeight(px, pz), pz);
+                    if (Net.LocalMove.IsMoving)
+                    {
+                        st.TargetYaw = Mathf.DegToRad((float)Net.LocalMove.FacingDeg);
+                        if (st.AnimState is "Stand" or "Walk") st.AnimState = "Walk";
+                        st.MoveSpeedMps = (float)((live?.MoveSpeed ?? 0) / 64.0);
+                    }
+                    predicted = true;
+                }
+            }
 
             // On host, follow the authoritative local player directly at 60 FPS (zero 20Hz snapshot lag)
             if (key == _localPeerKey && Net.IsHost && Net.Sessions.TryGetValue(1, out var hs))
@@ -536,7 +560,14 @@ public partial class MainController : Node3D
             Vector3 cur = node.GlobalPosition;
             Vector2 horizDiff = new(st.TargetPos.X - cur.X, st.TargetPos.Z - cur.Z);
             float distSq = horizDiff.LengthSquared();
-            if (distSq > 64f || distSq < 0.000225f)
+            if (predicted && distSq <= 64f)
+            {
+                // Vị trí dự đoán đã mượt theo từng khung: đặt thẳng, chỉ làm mượt độ cao lên/xuống cầu.
+                Vector3 next = st.TargetPos;
+                if (World.Terrain != null) next.Y = Mathf.Lerp(cur.Y, next.Y, heightAlpha);
+                node.GlobalPosition = next;
+            }
+            else if (distSq > 64f || distSq < 0.000225f)
             {
                 node.GlobalPosition = st.TargetPos;
             }
@@ -580,8 +611,9 @@ public partial class MainController : Node3D
             {
                 bool onNpc = World.FindNearestNpc(hitPos.Value, 2.2f).HasValue;
                 string nearActor = FindNearestActorKey(hitPos.Value, 2.2f, includePlayer: false);
-                if (!onNpc && string.IsNullOrEmpty(nearActor))
+                if (!onNpc && string.IsNullOrEmpty(nearActor) && _holdMoveThrottle.ShouldSend(hitPos.Value.X, hitPos.Value.Z))
                 {
+                    // Giữ chuột: tối đa 10 lệnh/giây và chỉ khi đích đổi ≥ 0.5m (trước đây gửi mỗi khung hình, host tìm đường A* mỗi lệnh).
                     Net.SendMoveOrder(hitPos.Value.X, hitPos.Value.Z);
                 }
             }
@@ -628,6 +660,7 @@ public partial class MainController : Node3D
                 }
 
                 // 3. Move order
+                _holdMoveThrottle.Force(hitPos.Value.X, hitPos.Value.Z);
                 Net.SendMoveOrder(hitPos.Value.X, hitPos.Value.Z);
                 SpawnMoveIndicator(hitPos.Value);
             }
@@ -796,6 +829,7 @@ public partial class MainController : Node3D
             Vector3 targetPos = new(x, y, z);
             if (key == _localPeerKey)
             {
+                if (!Net.IsHost) Net.LocalMove.Reconcile(x, z);
                 _localLevel = level;
                 _localPos = targetPos;
                 if (kind == "P" && f.Length > 14 && float.TryParse(f[14], NumberStyles.Float, CultureInfo.InvariantCulture, out float stam))

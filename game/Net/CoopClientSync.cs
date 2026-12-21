@@ -17,7 +17,7 @@ public partial class CoopNetworkManager
     public const double LiveSelfInterval = 0.1, DirtyCheckInterval = 0.5;
     private double _liveSelfAccum, _dirtyAccum, _hoangKimAccum;
     private readonly Dictionary<int, (double Seconds, bool Alive, ulong At)> _clientHoangKim = new();
-    private readonly Dictionary<long, string> _lastPushedSignature = new();
+    private readonly Dictionary<long, (string? Major, string? Minor, ulong At)> _lastPushedSignature = new();
 
     private void TickClientSync(double delta)
     {
@@ -39,33 +39,47 @@ public partial class CoopNetworkManager
         if (_dirtyAccum >= DirtyCheckInterval)
         {
             _dirtyAccum = 0;
+            ulong now = Time.GetTicksMsec();
             foreach (var (peer, s) in Sessions.ToList())
             {
                 if (peer == 1) continue;
-                string sig = PersistentSignature(s);
-                if (_lastPushedSignature.TryGetValue(peer, out var old) && old == sig) continue;
+                var (major, minor) = PersistentSignature(s);
+                var last = _lastPushedSignature.GetValueOrDefault(peer);
+                if (last.Major == major && last.Minor == minor) continue;
+                // Túi đồ / kỹ năng / cấp… đổi: đẩy ngay. Chỉ tiến trình, nhiệm vụ đổi (đếm quái mỗi lần giết): gom lại tối đa 1 lần / MinorPushInterval.
+                if (last.Major == major && last.Major != null && (now - last.At) / 1000.0 < MinorPushInterval) continue;
                 PushPlayerState(peer);
             }
         }
     }
 
+    /// <summary>Khoảng tối thiểu giữa hai lần đẩy cả nhân vật khi chỉ tiến trình / nhiệm vụ đổi.</summary>
+    public const double MinorPushInterval = 2.0;
+
     /// <summary>
-    /// Chữ ký mọi thứ lưu được của nhân vật (túi, tiến trình, nhiệm vụ, kỹ năng, tiềm năng…), bỏ máu/nội lực/vị trí
-    /// vì đã đi theo trạng thái sống và snapshot. Dùng toàn bộ JSON nên không sót trường mới thêm vào ProgressionState.
+    /// Chữ ký mọi thứ lưu được của nhân vật, bỏ máu/nội lực/vị trí, kinh nghiệm và bạc/vàng (đã đi theo trạng thái sống
+    /// và snapshot). Major = túi đồ, kỹ năng, tiềm năng, cấp…; Minor = tiến trình + nhiệm vụ (đổi mỗi lần giết quái).
+    /// Dùng JSON nên không sót trường mới thêm vào ProgressionState.
     /// </summary>
-    private string PersistentSignature(PlayerSession s)
+    private (string Major, string Minor) PersistentSignature(PlayerSession s)
     {
         var e = s.Entity;
-        string json = JsonSerializer.Serialize(new
+        var inv = JsonSerializer.SerializeToNode(s.Inventory)!.AsObject();
+        inv.Remove(nameof(Inventory.Silver));
+        inv.Remove(nameof(Inventory.Gold));
+        string major = JsonSerializer.Serialize(new
         {
-            s.Inventory, s.Progression, s.Quests, e.SkillLevels, e.Potentials, e.Level, e.Exp, e.SkillPoints,
+            Inventory = inv, e.SkillLevels, e.Potentials, e.Level, e.SkillPoints,
             s.ZoneId, s.AutoCastSkillId, Dead = s.Death.IsDead, Companion = s.Companion != null, s.IsDebugTestMode,
             Dungeon = ActiveDungeon?.InstanceId, Stage = ActiveDungeon?.CurrentStageIndex, Done = ActiveDungeon?.IsCompleted,
         });
-        return json.Length + ":" + json.GetHashCode();
+        string minor = JsonSerializer.Serialize(new { s.Progression, s.Quests });
+        return (major.Length + ":" + major.GetHashCode(), minor.Length + ":" + minor.GetHashCode());
     }
 
     private LiveSelfDto? _lastLiveSelf;
+    /// <summary>Trạng thái sống mới nhất host gửi (client), null trên host.</summary>
+    public LiveSelfDto? LastLiveSelf => _lastLiveSelf;
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
     private void RpcLiveSelf(string json)

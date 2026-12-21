@@ -29,6 +29,8 @@ public sealed class PlayerSession
     internal string? OpeningChest;
     internal double ChestSeconds;
     internal readonly HeroRecovery Recovery = new();
+    /// <summary>Lệnh đi tới trong lúc còn chờ hồi tìm đường (giữ chuột phải): áp khi hết RepathCooldown, chỉ giữ lệnh mới nhất.</summary>
+    internal (double x, double z)? PendingMove;
     public long PeerId { get; set; }
     public string PlayerId { get; set; } = "";
     public string ZoneId { get; set; } = "bien_kinh";
@@ -73,7 +75,7 @@ public sealed class PlayerSession
 /// </summary>
 public partial class CoopNetworkManager : Node
 {
-    public const string GameVersion = "0.3.0-vlkt";
+    public const string GameVersion = "0.3.1-vlkt";
     public const int DefaultPort = 7777;
     public const int MaxPlayers = 4;
 
@@ -480,6 +482,12 @@ public partial class CoopNetworkManager : Node
             { double c = s.DuongMonClock; DuongMonSupply.Tick(s.Entity, ref c, delta); s.DuongMonClock = c; }
             TickLinhDieu(s, delta);
             if (s.RepathCooldown > 0) s.RepathCooldown = Math.Max(0, s.RepathCooldown - delta);
+            if (s.PendingMove is { } pm && s.RepathCooldown <= 0)
+            {
+                s.PendingMove = null;
+                if (!s.Death.IsDead && s.OpeningChest == null && !s.Entity.IsDancing && string.IsNullOrEmpty(s.AutoAttackTargetMobId))
+                    IssueMoveOrder(s, pm.x, pm.z, forceRecompute: false);
+            }
             if (TickPlayerDeath(s, delta))
             {
                 s.OpeningChest = null;
@@ -811,14 +819,20 @@ public partial class CoopNetworkManager : Node
         }
     }
 
+    // Chuỗi snapshot của từng thực thể dựng một lần mỗi lượt gửi rồi dùng chung cho mọi người chơi
+    // (trước đây mỗi người chơi lại tính GetEffectiveStats của từng quái, tốn CPU host theo số người).
+    private readonly Dictionary<CombatEntity, string> _snapTokenCache = new(ReferenceEqualityComparer.Instance);
+
     private void BroadcastSnapshots()
     {
+        _snapTokenCache.Clear();
         foreach (var (peerId, session) in Sessions)
         {
             var parts = new List<string>();
             foreach (var p in Sessions.Values.Where(p => p.ZoneId == session.ZoneId))
             {
-                parts.Add(FormattableString.Invariant($"P|{p.PeerId}|{p.Entity.Name}|{p.Entity.SectId}|{p.Entity.Level}|{p.Entity.X:F2}|{p.Entity.Z:F2}|{p.Entity.CurrentHp:F0}|{p.Entity.GetEffectiveStats().MaxHp:F0}|{p.Entity.CurrentMp:F0}|{p.Entity.FacingDeg:F0}|{p.Entity.AnimState}|{p.Entity.ActionSeq}|{p.Entity.Branch}|{(Combat?.StaminaProgressOf(p.Entity) ?? CombatEntity.StaminaMax):F2}|{(p.Entity.Buffs.IsStealthed ? 1 : 0)}"));
+                if (_snapTokenCache.TryGetValue(p.Entity, out var ptok)) parts.Add(ptok);
+                else parts.Add(_snapTokenCache[p.Entity] = FormattableString.Invariant($"P|{p.PeerId}|{p.Entity.Name}|{p.Entity.SectId}|{p.Entity.Level}|{p.Entity.X:F2}|{p.Entity.Z:F2}|{p.Entity.CurrentHp:F0}|{p.Entity.GetEffectiveStats().MaxHp:F0}|{p.Entity.CurrentMp:F0}|{p.Entity.FacingDeg:F0}|{p.Entity.AnimState}|{p.Entity.ActionSeq}|{p.Entity.Branch}|{(Combat?.StaminaProgressOf(p.Entity) ?? CombatEntity.StaminaMax):F2}|{(p.Entity.Buffs.IsStealthed ? 1 : 0)}"));
                 if (p.Companion != null)
                 {
                     parts.Add(FormattableString.Invariant($"C|{p.Companion.Id}|{p.Companion.Name}|{p.Entity.Level}|{p.Companion.X:F2}|{p.Companion.Z:F2}|{p.Companion.CurrentHp:F0}|{p.Companion.GetEffectiveStats().MaxHp:F0}|{p.Companion.FacingDeg:F0}|{p.Companion.AnimState}|{p.Companion.ActionSeq}"));
@@ -849,8 +863,13 @@ public partial class CoopNetworkManager : Node
                     inCamRange = cdx * cdx + cdz * cdz <= limitSq;
                 }
                 if (!inHeroRange && !inCamRange) continue;
-                parts.Add(FormattableString.Invariant(
-                    $"M|{m.entity.Id}|{m.entity.Name}|{m.entity.Level}|{m.entity.X:F2}|{m.entity.Z:F2}|{m.entity.CurrentHp:F0}|{m.entity.GetEffectiveStats().MaxHp:F0}|{(m.entity.IsBoss ? 1 : 0)}|{m.entity.UnitTypeId}|{m.entity.FacingDeg:F0}|{m.entity.ChuyenSinh}|{m.entity.AnimState}|{m.entity.ActionSeq}"));
+                if (!_snapTokenCache.TryGetValue(m.entity, out var tok))
+                {
+                    tok = FormattableString.Invariant(
+                        $"M|{m.entity.Id}|{m.entity.Name}|{m.entity.Level}|{m.entity.X:F2}|{m.entity.Z:F2}|{m.entity.CurrentHp:F0}|{m.entity.GetEffectiveStats().MaxHp:F0}|{(m.entity.IsBoss ? 1 : 0)}|{m.entity.UnitTypeId}|{m.entity.FacingDeg:F0}|{m.entity.ChuyenSinh}|{m.entity.AnimState}|{m.entity.ActionSeq}");
+                    _snapTokenCache[m.entity] = tok;
+                }
+                parts.Add(tok);
             }
             foreach (var l in GroundLoots.Values.Where(l => CanSeeLoot(session,l)))
             {
@@ -862,7 +881,7 @@ public partial class CoopNetworkManager : Node
             if (peerId == 1) OnStateSnapshotReceived?.Invoke(payload);
             else
             {
-                byte[] bytes = System.Text.Encoding.UTF8.GetBytes(payload);
+                byte[] bytes = NetCodec.Pack(payload);
                 if (bytes.Length > SnapshotFrames.MaxBytes)
                 {
                     GD.PushError($"[Snapshot] Oversized frame ({bytes.Length} bytes) for peer {peerId}");
@@ -1074,10 +1093,17 @@ public partial class CoopNetworkManager : Node
 
     // ---- Player Movement, Attack, Skills, Loot ----
 
+    /// <summary>Dự đoán di chuyển của nhân vật mình trên máy khách (host không cần: đã đọc thẳng vị trí gốc).</summary>
+    public LocalMovePredictor LocalMove { get; } = new();
+
     public void SendMoveOrder(float x, float z)
     {
         if (IsHost) HandleMoveOrder(1, x, z);
-        else RpcId(1, MethodName.RpcRequestMove, x, z);
+        else
+        {
+            RpcId(1, MethodName.RpcRequestMove, x, z);
+            if (_mirrorSession is { } ms && !ms.Entity.IsDancing && (_lastLiveSelf?.CanMove ?? true)) LocalMove.Order(Pathing, x, z);
+        }
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
@@ -1091,11 +1117,20 @@ public partial class CoopNetworkManager : Node
         if (s.Entity.IsDancing) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = "";
+        // Giữ chuột phải gửi lệnh liên tục: mỗi lệnh là một lần A* (cộng dò cổng dịch chuyển nếu không tới được).
+        // Trong lúc chờ hồi tìm đường chỉ ghi nhận đích mới nhất, khung vật lý sẽ áp khi hết hồi.
+        if (s.RepathCooldown > 0 && s.HasMoveOrder)
+        {
+            s.PendingMove = (x, z);
+            return;
+        }
+        s.PendingMove = null;
         IssueMoveOrder(s, x, z, forceRecompute: false);
     }
 
     public void SendAttackMob(string mobId)
     {
+        LocalMove.Cancel();
         if (IsHost) HandleAttackMob(1, mobId);
         else RpcId(1, MethodName.RpcRequestAttackMob, mobId);
     }
@@ -1111,10 +1146,12 @@ public partial class CoopNetworkManager : Node
         if (s.Entity.IsDancing) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = mobId;
+        s.PendingMove = null;
     }
 
     public void SendPickupLoot(string lootId)
     {
+        LocalMove.Cancel();
         if (IsHost) HandlePickupLoot(1, lootId);
         else RpcId(1, MethodName.RpcRequestPickupLoot, lootId);
     }
@@ -1128,6 +1165,7 @@ public partial class CoopNetworkManager : Node
         if (s.Death.IsDead || s.OpeningChest != null) return;
         if (string.IsNullOrEmpty(lootId) || !GroundLoots.TryGetValue(lootId, out var loot) || !CanSeeLoot(s,loot)) return;
         Combat?.InterruptChannel(s.Entity);
+        s.PendingMove = null;
         if (!(double.Hypot(loot.X - s.Entity.X, loot.Z - s.Entity.Z) <= 6.0))
         {
             AssignMovePath(s, loot.X, loot.Z, forceRecompute: true);
@@ -1180,6 +1218,8 @@ public partial class CoopNetworkManager : Node
         if (Combat != null && Combat.TryCast(s.Entity, skill, target, tx, tz, out var castRes, out err) && castRes != null)
         {
             s.AttackSwing.Cancel(); // lệnh ra chiêu cắt đòn đánh thường đang vung, như WC3
+            // Client: gửi snapshot ngay khung sau để động tác ra chiêu hiện sớm (thay vì chờ tới 50ms của chu kỳ 20 Hz).
+            if (peerId != 1) _snapshotAccum = 1.0 / SnapshotRateHz;
             if (skill.CommandsPet.Length > 0) CommandPet(s, skill.CommandsPet, target, tx, tz);
 
             if (Combat.IsChanneling(s.Entity) || s.Entity.IsDancing)
@@ -1976,7 +2016,7 @@ public partial class CoopNetworkManager : Node
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Unreliable)]
     private void RpcReceiveSnapshot(long sequence, int size, int index, byte[] part)
     {
-        if (_frames.Receive(sequence,size,index,part) is { } payload)
+        if (_frames.ReceiveBytes(sequence,size,index,part) is { } packed && NetCodec.Unpack(packed) is { } payload)
             OnStateSnapshotReceived?.Invoke(payload);
     }
 

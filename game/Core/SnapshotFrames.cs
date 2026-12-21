@@ -22,6 +22,15 @@ public sealed class SnapshotFrames
 
     public string? Receive(long sequence, int size, int index, byte[] part)
     {
+        var bytes = ReceiveBytes(sequence, size, index, part);
+        if (bytes == null) return null;
+        try { return Utf8.GetString(bytes); }
+        catch (DecoderFallbackException) { return null; }
+    }
+
+    /// <summary>Như Receive nhưng trả nguyên byte của khung đã đủ mảnh (dùng cho khung nén, xem NetCodec).</summary>
+    public byte[]? ReceiveBytes(long sequence, int size, int index, byte[] part)
+    {
         if (sequence <= 0 || sequence < _sequence || size is < 0 or > MaxBytes || part == null) return null;
         int count = Math.Max(1,(size+PartSize-1)/PartSize);
         if (index < 0 || index >= count || part.Length != Math.Min(PartSize,size-index*PartSize)) return null;
@@ -36,7 +45,6 @@ public sealed class SnapshotFrames
         part.CopyTo(_buffer,index*PartSize);
         _seen[index] = true;
         if (--_remaining != 0) return null;
-        try { return Utf8.GetString(_buffer); }
-        catch (DecoderFallbackException) { return null; }
+        return _buffer;
     }
 }

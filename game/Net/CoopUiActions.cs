@@ -706,16 +706,20 @@ public partial class CoopNetworkManager
             SaveJson = JsonSerializer.Serialize(save), ZoneId = s.ZoneId, IsDebugTestMode = s.IsDebugTestMode,
             HasCompanion = s.Companion != null, BaseStats = e.BaseStats, Dungeon = ActiveDungeon == null ? null : BuildDungeonDto(ActiveDungeon),
         };
-        RpcId(peerId, MethodName.RpcPlayerState, JsonSerializer.Serialize(dto));
-        _lastPushedSignature[peerId] = PersistentSignature(s);
+        // Nén + kênh riêng: gói nhân vật lớn (vài chục KB) không chặn hàng đợi tin cậy của lệnh ra chiêu / hiệu ứng.
+        RpcId(peerId, MethodName.RpcPlayerState, NetCodec.Pack(JsonSerializer.Serialize(dto)));
+        var (major, minor) = PersistentSignature(s);
+        _lastPushedSignature[peerId] = (major, minor, Time.GetTicksMsec());
     }
 
-    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    private void RpcPlayerState(string json)
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable, TransferChannel = 1)]
+    private void RpcPlayerState(byte[] packed)
     {
         if (IsHost) return;
         try
         {
+            string? json = NetCodec.Unpack(packed);
+            if (json == null) return;
             var dto = JsonSerializer.Deserialize<PlayerStateDto>(json);
             if (dto == null) return;
             var save = JsonSerializer.Deserialize<CharacterSaveData>(dto.SaveJson);

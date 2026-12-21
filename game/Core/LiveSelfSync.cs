@@ -12,6 +12,14 @@ public sealed class LiveSelfDto
     public double Hp { get; set; }
     public double Mp { get; set; }
     public int NoKhi { get; set; }
+    // Giá trị đổi liên tục khi đánh quái: đi theo trạng thái sống thay vì đẩy lại cả file nhân vật.
+    public int Level { get; set; }
+    public long Exp { get; set; }
+    public long Silver { get; set; }
+    public long Gold { get; set; }
+    /// <summary>Tốc độ chạy hiệu lực (đơn vị WC3) và có đi được không: máy khách dùng để dự đoán di chuyển.</summary>
+    public double MoveSpeed { get; set; }
+    public bool CanMove { get; set; } = true;
 }
 
 public sealed class LiveBuffDto
@@ -36,6 +44,9 @@ public static class LiveSelfSync
             Modifiers = b.Def.Modifiers.ToList(),
         }).ToList(),
         Hp = e.CurrentHp, Mp = e.CurrentMp, NoKhi = e.NoKhi,
+        Level = e.Level, Exp = e.Exp, Silver = e.Inventory?.Silver ?? 0, Gold = e.Inventory?.Gold ?? 0,
+        MoveSpeed = e.GetEffectiveStats().EffectiveMoveSpeed,
+        CanMove = e.Buffs.CanMove && !e.IsDisplaced && !e.IsChanneling && !e.IsDancing,
     };
 
     /// <summary>Client: áp trạng thái sống lên thực thể gương (buff chỉ để hiển thị và tính chỉ số trong cửa sổ).</summary>
@@ -54,6 +65,8 @@ public static class LiveSelfSync
         e.CurrentHp = dto.Hp;
         e.CurrentMp = dto.Mp;
         e.NoKhi = dto.NoKhi;
+        if (dto.Level > 0) { e.Level = dto.Level; e.Exp = dto.Exp; }
+        if (e.Inventory != null && dto.Level > 0) { e.Inventory.Silver = dto.Silver; e.Inventory.Gold = dto.Gold; }
     }
 
 }
