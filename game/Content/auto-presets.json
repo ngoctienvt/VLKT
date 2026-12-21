@@ -1,0 +1,414 @@
+{
+  "thieu_lam/tuc_gia": {
+    "roles": {
+      "thieu_lam_04": "toggle",
+      "thieu_lam_13": "burst",
+      "thieu_lam_06": "mobility"
+    },
+    "priority": [
+      "thieu_lam_10",
+      "thieu_lam_11",
+      "thieu_lam_07",
+      "thieu_lam_14",
+      "thieu_lam_08",
+      "thieu_lam_03"
+    ],
+    "resourceBar": ""
+  },
+  "thieu_lam/vo_tong": {
+    "roles": {
+      "thieu_lam_vt_12": "burst",
+      "thieu_lam_vt_13": "burst",
+      "thieu_lam_vt_14": "free_buff"
+    },
+    "priority": [
+      "thieu_lam_vt_11",
+      "thieu_lam_vt_10",
+      "thieu_lam_vt_07",
+      "thieu_lam_vt_08",
+      "thieu_lam_vt_03",
+      "thieu_lam_vt_05",
+      "thieu_lam_vt_02"
+    ],
+    "combos": [
+      {
+        "path": ["thieu_lam_vt_03", "thieu_lam_vt_08", "thieu_lam_vt_10"],
+        "when": "aoe>=3"
+      },
+      {
+        "path": ["thieu_lam_vt_03", "thieu_lam_vt_07", "thieu_lam_vt_11"],
+        "when": "single"
+      },
+      {
+        "path": ["thieu_lam_vt_05", "thieu_lam_vt_07", "thieu_lam_vt_11"],
+        "when": "single"
+      }
+    ],
+    "resourceBar": "nokhi"
+  },
+  "thieu_lam/thien_tong": {
+    "roles": {
+      "thieu_lam_tt_13": "burst",
+      "thieu_lam_tt_09": "defense",
+      "thieu_lam_tt_14": "defense"
+    },
+    "priority": [
+      "thieu_lam_tt_04",
+      "thieu_lam_tt_06",
+      "thieu_lam_tt_11",
+      "thieu_lam_tt_12",
+      "thieu_lam_tt_05",
+      "thieu_lam_tt_08",
+      "thieu_lam_tt_10",
+      "thieu_lam_tt_02"
+    ],
+    "itemWarn": {
+      "orig_10_thien_phat_chau": 10,
+      "orig_11_pha_ma_chu": 10
+    },
+    "resourceBar": "items"
+  },
+  "duong_gia/thuong_ky": {
+    "roles": {
+      "duong_gia_08": "free_buff",
+      "duong_gia_10": "free_buff",
+      "duong_gia_07": "combat_buff",
+      "duong_gia_13": "burst",
+      "duong_gia_14": "burst"
+    },
+    "priority": [
+      "duong_gia_11",
+      "duong_gia_06",
+      "duong_gia_12",
+      "duong_gia_04",
+      "duong_gia_09",
+      "duong_gia_03"
+    ],
+    "resourceBar": "mount"
+  },
+  "duong_gia/cung_ky": {
+    "roles": {
+      "duong_gia_ck_09": "burst",
+      "duong_gia_ck_13": "burst",
+      "duong_gia_ck_10": "defense"
+    },
+    "priority": [
+      "duong_gia_ck_11",
+      "duong_gia_ck_14",
+      "duong_gia_ck_07",
+      "duong_gia_ck_06",
+      "duong_gia_ck_04",
+      "duong_gia_ck_08",
+      "duong_gia_ck_03"
+    ],
+    "itemWarn": {
+      "orig_12_bao_ten": 30
+    },
+    "resourceBar": "mount"
+  },
+  "nga_my/phat_gia": {
+    "roles": {
+      "nga_my_03": "heal",
+      "nga_my_14": "heal",
+      "nga_my_06": "free_buff",
+      "nga_my_07": "free_buff",
+      "nga_my_08": "free_buff",
+      "nga_my_10": "free_buff",
+      "nga_my_11": "free_buff",
+      "nga_my_13": "burst"
+    },
+    "priority": [
+      "nga_my_02"
+    ],
+    "resourceBar": ""
+  },
+  "nga_my/tuc_gia": {
+    "roles": {
+      "nga_my_tg_13": "burst"
+    },
+    "priority": [
+      "nga_my_tg_12",
+      "nga_my_tg_04",
+      "nga_my_tg_10",
+      "nga_my_tg_14",
+      "nga_my_tg_06",
+      "nga_my_tg_09",
+      "nga_my_tg_11",
+      "nga_my_tg_02"
+    ],
+    "resourceBar": ""
+  },
+  "vo_dang/dao_gia": {
+    "roles": {
+      "vo_dang_08": "defense",
+      "vo_dang_13": "burst"
+    },
+    "priority": [
+      "vo_dang_07",
+      "vo_dang_09",
+      "vo_dang_10",
+      "vo_dang_04",
+      "vo_dang_11",
+      "vo_dang_03",
+      "vo_dang_14",
+      "vo_dang_05",
+      "vo_dang_02"
+    ],
+    "resourceBar": ""
+  },
+  "vo_dang/tuc_gia": {
+    "roles": {
+      "vo_dang_tg_11": "free_buff",
+      "vo_dang_tg_13": "burst",
+      "vo_dang_tg_08": "mobility",
+      "vo_dang_tg_05": "heal"
+    },
+    "priority": [
+      "vo_dang_tg_12",
+      "vo_dang_tg_09",
+      "vo_dang_tg_10",
+      "vo_dang_tg_04",
+      "vo_dang_tg_02"
+    ],
+    "resourceBar": ""
+  },
+  "duong_mon/am_khi": {
+    "roles": {
+      "duong_mon_13": "burst"
+    },
+    "priority": [
+      "duong_mon_11",
+      "duong_mon_07",
+      "duong_mon_08",
+      "duong_mon_05",
+      "duong_mon_03",
+      "duong_mon_14",
+      "duong_mon_12",
+      "duong_mon_09",
+      "duong_mon_04"
+    ],
+    "zoneSkills": [
+      "duong_mon_11",
+      "duong_mon_07",
+      "duong_mon_08",
+      "duong_mon_05",
+      "duong_mon_03"
+    ],
+    "itemWarn": {
+      "orig_13_co_quan": 20,
+      "orig_14_am_khi": 30
+    },
+    "keepMobsInZone": true,
+    "resourceBar": "items"
+  },
+  "cai_bang/tinh_y": {
+    "roles": {
+      "cai_bang_ty_05": "free_buff",
+      "cai_bang_ty_12": "combat_buff",
+      "cai_bang_ty_13": "burst"
+    },
+    "priority": [
+      "cai_bang_ty_11",
+      "cai_bang_ty_10",
+      "cai_bang_ty_14",
+      "cai_bang_ty_07",
+      "cai_bang_ty_04",
+      "cai_bang_ty_03"
+    ],
+    "resourceBar": ""
+  },
+  "cai_bang/o_y": {
+    "roles": {
+      "cai_bang_05": "combat_buff",
+      "cai_bang_12": "defense",
+      "cai_bang_07": "burst",
+      "cai_bang_13": "burst"
+    },
+    "priority": [
+      "cai_bang_04",
+      "cai_bang_10",
+      "cai_bang_11",
+      "cai_bang_14",
+      "cai_bang_03"
+    ],
+    "resourceBar": ""
+  },
+  "ngu_doc/ta_hiep": {
+    "roles": {
+      "ngu_doc_02": "summon",
+      "ngu_doc_10": "free_buff",
+      "ngu_doc_09": "combat_buff",
+      "ngu_doc_11": "combat_buff",
+      "ngu_doc_08": "heal",
+      "ngu_doc_12": "burst",
+      "ngu_doc_13": "burst"
+    },
+    "priority": [
+      "ngu_doc_04",
+      "ngu_doc_05",
+      "ngu_doc_07",
+      "ngu_doc_14"
+    ],
+    "resourceBar": "pet"
+  },
+  "ngu_doc/co_su": {
+    "roles": {
+      "ngu_doc_cs_05": "combat_buff",
+      "ngu_doc_cs_08": "combat_buff",
+      "ngu_doc_cs_10": "defense",
+      "ngu_doc_cs_13": "burst",
+      "ngu_doc_cs_14": "free_buff"
+    },
+    "priority": [
+      "ngu_doc_cs_03",
+      "ngu_doc_cs_07",
+      "ngu_doc_cs_11",
+      "ngu_doc_cs_09",
+      "ngu_doc_cs_04",
+      "ngu_doc_cs_06"
+    ],
+    "spread": [
+      "ngu_doc_cs_03",
+      "ngu_doc_cs_07",
+      "ngu_doc_cs_11"
+    ],
+    "resourceBar": "comau"
+  },
+  "con_lon/thien_su": {
+    "roles": {
+      "con_lon_06": "free_buff",
+      "con_lon_12": "free_buff",
+      "con_lon_13": "burst",
+      "con_lon_14": "burst"
+    },
+    "priority": [
+      "con_lon_08",
+      "con_lon_10",
+      "con_lon_11",
+      "con_lon_05",
+      "con_lon_07",
+      "con_lon_03"
+    ],
+    "resourceBar": ""
+  },
+  "con_lon/kiem_ton": {
+    "roles": {
+      "con_lon_06": "free_buff",
+      "con_lon_12": "free_buff",
+      "con_lon_13": "burst",
+      "con_lon_14": "burst"
+    },
+    "priority": [
+      "con_lon_08",
+      "con_lon_10",
+      "con_lon_11",
+      "con_lon_05",
+      "con_lon_07",
+      "con_lon_03"
+    ],
+    "resourceBar": ""
+  },
+  "thuy_yen/vu_tien": {
+    "roles": {
+      "thuy_yen_11": "combat_buff",
+      "thuy_yen_12": "mobility",
+      "thuy_yen_06": "mobility",
+      "thuy_yen_13": "burst"
+    },
+    "priority": [
+      "thuy_yen_10",
+      "thuy_yen_08",
+      "thuy_yen_05",
+      "thuy_yen_07",
+      "thuy_yen_03",
+      "thuy_yen_14"
+    ],
+    "resourceBar": "dance"
+  },
+  "thuy_yen/linh_nu": {
+    "roles": {
+      "thuy_yen_ln_05": "burst",
+      "thuy_yen_ln_08": "heal",
+      "thuy_yen_ln_13": "burst",
+      "thuy_yen_ln_14": "burst"
+    },
+    "priority": [
+      "thuy_yen_ln_02",
+      "thuy_yen_ln_07",
+      "thuy_yen_ln_10",
+      "thuy_yen_ln_11",
+      "thuy_yen_ln_03"
+    ],
+    "resourceBar": ""
+  },
+  "minh_giao/thanh_chien": {
+    "roles": {
+      "minh_giao_04": "free_buff",
+      "minh_giao_06": "defense",
+      "minh_giao_13": "burst",
+      "minh_giao_14": "burst"
+    },
+    "priority": [
+      "minh_giao_11",
+      "minh_giao_10",
+      "minh_giao_08",
+      "minh_giao_07",
+      "minh_giao_05",
+      "minh_giao_09",
+      "minh_giao_03"
+    ],
+    "holdResource": {
+      "skill": "minh_giao_13",
+      "when": "boss"
+    },
+    "resourceBar": "nokhi"
+  },
+  "minh_giao/tran_binh": {
+    "roles": {
+      "minh_giao_tb_06": "defense",
+      "minh_giao_tb_09": "mobility",
+      "minh_giao_tb_12": "mobility",
+      "minh_giao_tb_13": "burst",
+      "minh_giao_tb_14": "combat_buff"
+    },
+    "priority": [
+      "minh_giao_tb_08",
+      "minh_giao_tb_02",
+      "minh_giao_tb_10",
+      "minh_giao_tb_05",
+      "minh_giao_tb_04",
+      "minh_giao_tb_11"
+    ],
+    "zoneSkills": [
+      "minh_giao_tb_08",
+      "minh_giao_tb_02",
+      "minh_giao_tb_10",
+      "minh_giao_tb_05",
+      "minh_giao_tb_04"
+    ],
+    "keepMobsInZone": true,
+    "resourceBar": ""
+  },
+  "minh_giao/huyet_nhan": {
+    "roles": {
+      "minh_giao_04": "free_buff",
+      "minh_giao_06": "defense",
+      "minh_giao_13": "burst",
+      "minh_giao_14": "burst"
+    },
+    "priority": [
+      "minh_giao_11",
+      "minh_giao_10",
+      "minh_giao_08",
+      "minh_giao_07",
+      "minh_giao_05",
+      "minh_giao_09",
+      "minh_giao_03"
+    ],
+    "holdResource": {
+      "skill": "minh_giao_13",
+      "when": "boss"
+    },
+    "resourceBar": "nokhi"
+  }
+}

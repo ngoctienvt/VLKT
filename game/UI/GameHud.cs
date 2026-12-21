@@ -79,6 +79,7 @@ public partial class GameHud : CanvasLayer
         w.Register("socket", () => new SocketWindow(_main));
         w.Register("keybinds", () => new KeybindsWindow());
         w.Register("settings", () => new SettingsWindow(_main));
+        w.Register("autoplay", () => new AutoPlayWindow(_main));
         w.Register("test_sect", () => new DebugSectWindow(_main));
     }
 
@@ -109,6 +110,7 @@ public partial class GameHud : CanvasLayer
 
     private void UsePotion(string itemId)
     {
+        _main.AutoPlay?.NotifyManualInput();
         var inst = _currentSession?.Inventory.Bag.FirstOrDefault(i => i.ItemId == itemId);
         if (inst != null) _main.Net.DoUiAction("use", inst.InstanceId);
         else ToastService.Show("Hết thuốc! Mua thêm ở Chủ Tiệm Dược Phẩm tại Biện Kinh.", ToastKind.Warn);
@@ -119,7 +121,13 @@ public partial class GameHud : CanvasLayer
         if (IsLobbyVisible || IsChatFocused) return;
         if (@event is not InputEventKey { Pressed: true, Echo: false } key) return;
         string id = Keybinds.ActionFor(key.Keycode);
-        if (id is "character" or "inventory" or "skills" or "mattich" or "lifeskill" or "activity" or "guild" or "quests" or "kinhmach" or "progression" or "map" or "settings" or "test_sect")
+        if (id == "auto_toggle")
+        {
+            _main.AutoPlay.ToggleOnOff();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (id is "character" or "inventory" or "skills" or "mattich" or "lifeskill" or "activity" or "guild" or "quests" or "kinhmach" or "progression" or "map" or "settings" or "test_sect" or "autoplay")
         {
             _main.Ui.Windows.Toggle(id);
             GetViewport().SetInputAsHandled();

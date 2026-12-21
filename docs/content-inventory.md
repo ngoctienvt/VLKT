@@ -54,6 +54,7 @@ Trạng thái: `đặc tả` → `code` → `đối chiếu` → `xong`.
 | 12 | Kinh Mạch (L — 6 cảnh giới Đan Điền, 8 điểm/CS) | CS1 | [tinhnang__kinhmach.txt](../reference/wiki/tinhnang__kinhmach.txt) | `code` |
 | 13 | Mật Tịch Môn Phái (Thường / Cao cấp) | Bậc 0 / CS3 | [tinhnang__mattich.txt](../reference/wiki/tinhnang__mattich.txt) | `code` |
 | 14 | Mật Tịch Giang Hồ | Bậc 0 (Lv50+) | [tinhnang__mattichgiangho.txt](../reference/wiki/tinhnang__mattichgiangho.txt) | `code` |
+| 15 | Chế Độ Auto (Sinh tồn / Chiến đấu / Treo máy, 21 nhánh, DPS & Nhật ký) | Bậc 0 | — | `code` ([hướng dẫn](che-do-auto.md)) |
 
 ## 4. Mười Hoạt Động
 1. Nhiệm vụ Tân Thủ & Sư Môn (`hoatdong__nhiemvu.txt`) — Bậc 0

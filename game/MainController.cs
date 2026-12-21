@@ -109,6 +109,7 @@ public partial class MainController : Node3D
     private string _selectedEntityId = "";
     /// <summary>Thông tin thực thể từ snapshot mạng, cho HUD đọc.</summary>
     public ActorInfoStore ActorInfos { get; } = new();
+    public VLKT.AutoPlay.AutoPlayDriver AutoPlay { get; private set; } = null!;
     /// <summary>Khoá thực thể đang chọn (M_xxx, P_xxx...), rỗng nếu không chọn gì.</summary>
     public string SelectedEntityId => _selectedEntityId;
     public string LocalPeerKey => _localPeerKey;
@@ -194,6 +195,9 @@ public partial class MainController : Node3D
 
         Net = new CoopNetworkManager { Name = "CoopNetworkManager", Content = Content };
         AddChild(Net);
+        AutoPlay = new VLKT.AutoPlay.AutoPlayDriver { Name = "AutoPlayDriver" };
+        AddChild(AutoPlay);
+        AutoPlay.Initialize(this);
         Net.OnStateSnapshotReceived += HandleSnapshot;
         Net.OnLocalCastPredicted += HandleLocalCastPredicted;
         Net.OnCombatVfxEvent += SpawnCombatVfx;
@@ -569,7 +573,11 @@ public partial class MainController : Node3D
 
     public void LoadWorldFor(PlayerSession session) => World.LoadZone(session.ZoneId);
 
-    public void EnterWorld(PlayerSession session) => Hud.OnEnteredGame(session);
+    public void EnterWorld(PlayerSession session)
+    {
+        Hud.OnEnteredGame(session);
+        AutoPlay.OnEnteredGame(session);
+    }
 
     /// <summary>
     /// Vào phòng bạn bè: kết nối, gửi handshake khi đã nối, chờ trạng thái nhân vật đầu tiên từ host.
@@ -842,9 +850,9 @@ public partial class MainController : Node3D
         {
             string action = VLKT.UI.Keybinds.ActionFor(key.Keycode);
             if (action == "attack_move") { _attackMoveArmed = true; Hud.PushLog("[color=orange]A-Click: Chọn mục tiêu để tấn công.[/color]"); }
-            else if (action.StartsWith("slot_")) CastHotkeySkill(action[5..]);
-            else if (action == "jianghu_cast") Net.DoUiAction("jianghu", "cast");
-            else if (action == "khinh_cong_alt") CastHotkeySkill("C");
+            else if (action.StartsWith("slot_")) { AutoPlay.NotifyManualInput(); CastHotkeySkill(action[5..]); }
+            else if (action == "jianghu_cast") { AutoPlay.NotifyManualInput(); Net.DoUiAction("jianghu", "cast"); }
+            else if (action == "khinh_cong_alt") { AutoPlay.NotifyManualInput(); CastHotkeySkill("C"); }
             else if (action == "camera_mode")
             {
                 Wc3Cam.LockOnHero = !Wc3Cam.LockOnHero;
@@ -857,6 +865,7 @@ public partial class MainController : Node3D
 
     public void CastHotkeySkill(string hotkey, Vector3? targetPosOverride = null)
     {
+        AutoPlay?.NotifyManualInput();
         var s = Net.LocalSession;
         if (s == null) return;
         var sect = Content.Sects.GetValueOrDefault(s.Entity.SectId);

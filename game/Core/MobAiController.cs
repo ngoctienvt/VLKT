@@ -19,6 +19,8 @@ public sealed class MobAiController
     private readonly Queue<(double x, double z)> _waypoints = new();
     private double _repathTimer;
     private CombatEntity? _target;
+    /// <summary>Id thực thể mà quái đang nhắm đánh (chỉ đọc, phục vụ HUD/Auto).</summary>
+    public string CurrentTargetId => _target is { IsAlive: true } ? _target.Id : "";
 
     /// <summary>Chu kỳ đánh thường WC3 (damage point, backswing, đệm tầm) của quái này.</summary>
     public BasicAttackSwing Swing { get; } = new();

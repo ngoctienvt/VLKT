@@ -24,11 +24,18 @@ public partial class ActionBar : HBoxContainer
     public Action? ToggleCompanion;
     /// <summary>Chuột phải ô kỹ năng chính: bật/tắt tự động dùng khi đánh thường.</summary>
     public Action<string>? ToggleAutoCast;
+    /// <summary>Chuột phải ô kỹ năng: bật/tắt Auto dùng chiêu đó.</summary>
+    public Action<string>? ToggleAutoSkill;
+    /// <summary>Chuyển mức Auto (Tắt / Sinh tồn / Chiến đấu / Treo máy).</summary>
+    public Action? CycleAutoTier;
+    /// <summary>Mở cửa sổ cấu hình Auto.</summary>
+    public Action? OpenAutoWindow;
     public Action? LayoutChanged;
 
     private readonly Dictionary<string, ItemSlot> _slots = new();
     private ItemSlot _hpPot = null!, _mpPot = null!;
     private Button _companion = null!;
+    private Button _autoBtn = null!;
     private ContentDatabase _content = null!;
     private List<SkillDefinition> _branchSkills = new();
     private string _branchKey = "";
@@ -46,6 +53,26 @@ public partial class ActionBar : HBoxContainer
         _companion.Pressed += () => ToggleCompanion?.Invoke();
         TooltipService.Attach(_companion, "[b]Đồng Hành[/b]\nGọi hoặc giải tán người bạn đồng hành.");
         AddChild(_companion);
+
+        _autoBtn = new Button { Text = "Auto\nTắt", CustomMinimumSize = new Vector2(68, SlotSize), FocusMode = FocusModeEnum.None };
+        _autoBtn.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
+        _autoBtn.Pressed += () => CycleAutoTier?.Invoke();
+        _autoBtn.GuiInput += ev =>
+        {
+            if (ev is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true })
+            {
+                OpenAutoWindow?.Invoke();
+                AcceptEvent();
+            }
+        };
+        TooltipService.Attach(_autoBtn, () =>
+            "[b]Chế độ Auto[/b] (F6 bật/tắt · F7 cấu hình)\n" +
+            "• [color=#9fb5b0]Tắt[/color]: Tự chơi hoàn toàn.\n" +
+            "• [color=#7fff00]Sinh tồn[/color]: Tự uống thuốc máu/nội lực và dùng chiêu cứu nguy.\n" +
+            "• [color=#5fa8ff]Chiến đấu[/color]: Giữ buff/toggle và xoay vòng chiêu lên quái bạn chọn (không tự đi).\n" +
+            "• [color=#ffdb66]Treo máy[/color]: Tự tìm quái quanh điểm neo, di chuyển, đánh và nhặt đồ.\n" +
+            "[color=#9fb5b0]Chuột trái: chuyển mức · Chuột phải: mở bảng cấu hình.[/color]");
+        AddChild(_autoBtn);
     }
 
     private ItemSlot MakePotion(string key, Action use)
@@ -66,7 +93,11 @@ public partial class ActionBar : HBoxContainer
         s.RightClicked = () =>
         {
             string? id = Layout.Resolve(key, _branchSkills);
-            if (id != null && HeroBasicAttackRules.IsAutoAttackSkill(id)) ToggleAutoCast?.Invoke(id);
+            if (id == null) return;
+            if (HeroBasicAttackRules.IsAutoAttackSkill(id) && !Input.IsKeyPressed(Key.Shift))
+                ToggleAutoCast?.Invoke(id);
+            else
+                ToggleAutoSkill?.Invoke(id);
         };
         s.CanDrop = d => d.Source is "skill" or "hotbar";
         s.Dropped = d => OnDropped(key, d);
@@ -107,14 +138,24 @@ public partial class ActionBar : HBoxContainer
             var sk = id == null ? null : content.Skills.GetValueOrDefault(id);
             bool isExtra = ExtraKeys.Contains(key);
             slot.Visible = !isExtra || sk != null;
-            RefreshSkillSlot(slot, key, sk, e, target, me, s.AutoCastSkillId);
+            RefreshSkillSlot(slot, key, sk, e, target, me, s.AutoCastSkillId, s.AutoPlay);
         }
         RefreshPotion(_hpPot, "pot_hp_1", s, "Dược Phẩm Hồi Sinh Lực");
         RefreshPotion(_mpPot, "pot_mp_1", s, "Dược Phẩm Hồi Nội Lực");
         _companion.Text = s.Companion != null ? "Giải\ntán" : "Đồng\nhành";
+        var tier = s.AutoPlay.Tier;
+        _autoBtn.Text = "Auto\n" + VLKT.AutoPlay.AutoPlayDriver.TierLabel(tier);
+        _autoBtn.Modulate = tier switch
+        {
+            Core.AutoPlay.AutoPlayTier.Off => Colors.White,
+            Core.AutoPlay.AutoPlayTier.Survival => new Color(0.65f, 1.0f, 0.65f),
+            Core.AutoPlay.AutoPlayTier.Combat => new Color(0.60f, 0.85f, 1.0f),
+            Core.AutoPlay.AutoPlayTier.Afk => new Color(1.0f, 0.88f, 0.45f),
+            _ => Colors.White
+        };
     }
 
-    private void RefreshSkillSlot(ItemSlot slot, string key, SkillDefinition? sk, CombatEntity e, ActorInfo? target, ActorInfo? me, string autoCastId)
+    private void RefreshSkillSlot(ItemSlot slot, string key, SkillDefinition? sk, CombatEntity e, ActorInfo? target, ActorInfo? me, string autoCastId, Core.AutoPlay.AutoPlayConfig autoCfg)
     {
         slot.SetSelected(sk != null && sk.Id == autoCastId);
         if (sk == null)
@@ -144,10 +185,17 @@ public partial class ActionBar : HBoxContainer
         slot.SetCooldown(cd, cdMax);
         slot.DragData = new SlotDragData { Source = "hotbar", Key = key, Icon = UiAssets.Load(sk.IconPath) };
         string state = lv == 0 ? "\n[color=#ffa633]Chưa học[/color]" : noMana ? "\n[color=#5fa8ff]Thiếu nội lực[/color]" : outOfRange ? "\n[color=#ff6b5c]Mục tiêu ngoài tầm[/color]" : "";
+        bool autoEnabled = !sk.IsPassive && !autoCfg.IsSkillDisabled(sk.Id);
+        bool showAutoDot = autoCfg.Tier >= Core.AutoPlay.AutoPlayTier.Combat && lv > 0 && autoEnabled;
+        slot.SetBagCues(false, false, showAutoDot);
         if (canAutoCast)
             state += autoCast
                 ? "\n[color=#ffdb66]Đang tự động dùng khi đánh thường.[/color] Chuột phải để tắt."
-                : "\n[color=#9fb5b0]Chuột phải: tự động dùng kỹ năng này khi đánh thường.[/color]";
+                : "\n[color=#9fb5b0]Chuột phải: tự động dùng kỹ năng này khi đánh thường (Shift+chuột phải: bật/tắt Auto).[/color]";
+        else if (!sk.IsPassive)
+            state += autoEnabled
+                ? "\n[color=#7fff00]Auto: Bật.[/color] [color=#9fb5b0]Chuột phải để tắt auto cho chiêu này.[/color]"
+                : "\n[color=#ffa633]Auto: Tắt (tự bấm).[/color] [color=#9fb5b0]Chuột phải để bật lại.[/color]";
         slot.TooltipWidth = SkillTooltip.Width;
         slot.TooltipProvider = () => SkillTooltip.Build(sk, lv, e, key, state);
     }

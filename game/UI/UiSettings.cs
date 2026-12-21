@@ -76,8 +76,13 @@ public static class UiSettings
     private const float DesignWidth = 1920f, DesignHeight = 1080f;
     /// <summary>Bù tối đa khi cửa sổ nhỏ: giữ chiều cao logic ≥ 900 để các khung HUD vẫn vừa màn.</summary>
     private const float MaxSmallWindowBoost = DesignHeight / 900f;
-    /// <summary>Chiều rộng logic tối thiểu để hàng đáy HUD (thanh kỹ năng + thanh menu + giờ báo danh) không tràn ra ngoài.</summary>
+    /// <summary>Chiều rộng logic tối thiểu mặc định cho hàng đáy HUD (thanh kỹ năng + thanh menu + giờ báo danh).</summary>
     private const float MinLogicalWidth = 1800f;
+    /// <summary>
+    /// Chiều rộng logic thực tế hàng đáy HUD cần (HudRoot đo từ kích thước tối thiểu của hàng, kể cả lề).
+    /// Thêm nút vào thanh kỹ năng/menu sẽ tự nâng giá trị này để giao diện co lại vừa cửa sổ thay vì tràn khỏi cạnh phải.
+    /// </summary>
+    public static float RequiredHudWidth { get; set; } = MinLogicalWidth;
 
     /// <summary>
     /// Hệ số bù để giao diện không co nhỏ quá khi cửa sổ nhỏ hơn 1080p (stretch canvas_items tự co theo cửa sổ),
@@ -93,7 +98,21 @@ public static class UiSettings
         return Mathf.Max(1f, Mathf.Min(Mathf.Min(1f / stretch, MaxSmallWindowBoost), widthLimit));
     }
 
-    /// <summary>Thang giao diện = thang người chơi chọn × hệ số bù cửa sổ nhỏ. Gọi lại khi cửa sổ đổi kích thước.</summary>
+    /// <summary>
+    /// Thang lớn nhất mà hàng đáy HUD (rộng <paramref name="requiredWidth"/> đơn vị logic) còn nằm gọn trong cửa sổ.
+    /// Với stretch canvas_items + aspect expand, chiều rộng logic = cửa sổ.X / (stretch × thang).
+    /// </summary>
+    public static float FitWidthScale(Vector2I windowSize, float requiredWidth)
+    {
+        if (windowSize.X <= 0 || windowSize.Y <= 0 || requiredWidth <= 0f) return float.MaxValue;
+        float stretch = Mathf.Min(windowSize.X / DesignWidth, windowSize.Y / DesignHeight);
+        return windowSize.X / (stretch * requiredWidth);
+    }
+
+    /// <summary>
+    /// Thang giao diện = thang người chơi chọn × hệ số bù cửa sổ nhỏ, nhưng không vượt mức làm hàng đáy HUD tràn khỏi cửa sổ.
+    /// Gọi lại khi cửa sổ đổi kích thước hoặc hàng đáy đổi bề rộng.
+    /// </summary>
     public static void ApplyUiScale(Window window)
-        => window.ContentScaleFactor = UiScale * SmallWindowBoost(window.Size);
+        => window.ContentScaleFactor = Mathf.Min(UiScale * SmallWindowBoost(window.Size), FitWidthScale(window.Size, RequiredHudWidth));
 }
