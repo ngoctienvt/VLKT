@@ -91,6 +91,24 @@ public abstract partial class GameWindow : Control
         AddChild(Body);
 
         Build();
+        // Khung cố định (SetContentSize) nhỏ hơn nội dung thật thì nội dung tràn ra ngoài và đè lên cửa sổ khác:
+        // nới khung theo kích thước tối thiểu của nội dung, cả khi nội dung đổi sau này.
+        Body.MinimumSizeChanged += FitToContent;
+        FitToContent();
+    }
+
+    private const float BodyPadX = 20, BodyPadY = HeaderH + 4 + 10;
+
+    private void FitToContent()
+    {
+        if (Body == null || !IsInstanceValid(Body)) return;
+        var need = Body.GetCombinedMinimumSize() + new Vector2(BodyPadX, BodyPadY);
+        var cur = CustomMinimumSize;
+        var grow = new Vector2(Mathf.Max(cur.X, Mathf.Ceil(need.X)), Mathf.Max(cur.Y, Mathf.Ceil(need.Y)));
+        if (grow == cur) return;
+        CustomMinimumSize = grow;
+        Size = new Vector2(Mathf.Max(Size.X, grow.X), Mathf.Max(Size.Y, grow.Y));
+        PivotOffset = Size / 2;
     }
 
     private Button MakeHit(Vector2 offsetFromRight, string tip, System.Action onClick, string glyph = "")
