@@ -1100,7 +1100,7 @@ public partial class CoopNetworkManager : Node
             SkillPoints = loaded?.SkillPoints ?? 5,
             X = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosX : -316.0,
             Z = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosZ : 328.0,
-            Potentials = loaded?.Potentials ?? new PotentialStats { UnspentPoints = 12 },
+            Potentials = loaded?.Potentials ?? new PotentialStats { UnspentPoints = 4 } /* map gốc: cấp 1 có 4 điểm (qJ), trần 2 (qt) */,
             SkillLevels = loaded?.SkillLevels ?? new Dictionary<string, int>(),
             BaseStats = new CombatStats
             {
@@ -2288,6 +2288,15 @@ public partial class CoopNetworkManager : Node
         if (trimmed.StartsWith("-"))
         {
             var parts = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            // Map gốc zzX: "-sm max" (hoặc "-smmax") cộng hết điểm còn lại, vẫn bị cắt ở trần mỗi thuộc tính.
+            string? maxCode = parts.Length == 2 && parts[1].Equals("max", StringComparison.OrdinalIgnoreCase) ? parts[0]
+                : parts.Length == 1 && parts[0].Length == 6 && parts[0].EndsWith("max", StringComparison.OrdinalIgnoreCase) ? parts[0][..3]
+                : null;
+            if (maxCode != null && PotentialStats.NormalizeCode(maxCode) != null)
+            {
+                SendSystemMsgToPeer(peerId, ActionAllocatePotential(peerId, maxCode, s.Entity.Potentials.UnspentPoints));
+                return;
+            }
             if (parts.Length == 2 && int.TryParse(parts[1], out int amt))
             {
                 SendSystemMsgToPeer(peerId, ActionAllocatePotential(peerId, parts[0], amt));
