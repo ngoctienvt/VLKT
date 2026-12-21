@@ -24,9 +24,9 @@ public partial class ItemSlot : Control
     private readonly Label _hotkey = new() { MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
     private readonly ColorRect _dim = new() { Color = new Color(0, 0, 0, 0.55f), MouseFilter = MouseFilterEnum.Ignore, Visible = false };
     private readonly Label _cdText = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
+    private readonly CooldownSweep _sweep = new();
     private readonly Label _lock = new() { Text = "🔒", HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore, Visible = false };
     private StyleBoxFlat _frame = VlktTheme.Flat(UiColors.SlotBg, UiColors.JadeDark, 3, 2, 0, 0);
-    private double _cdFraction;
     private bool _hover;
     private bool _selected;
     private bool _hasContent;
@@ -80,7 +80,7 @@ public partial class ItemSlot : Control
 
     public override void _Ready()
     {
-        foreach (var c in new Control[] { _icon, _glyph, _dim, _cdText, _lock, _count, _plus, _hotkey })
+        foreach (var c in new Control[] { _icon, _glyph, _dim, _sweep, _cdText, _lock, _count, _plus, _hotkey })
         {
             c.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
             AddChild(c);
@@ -137,22 +137,7 @@ public partial class ItemSlot : Control
         // Viền sáng nội nhẹ trên cạnh trên để tạo khối ngọc
         DrawLine(new Vector2(2, 2), new Vector2(Size.X - 2, 2), new Color(1, 1, 1, 0.08f), 1f);
 
-        if (_cdFraction > 0.001)
-        {
-            // Quét hồi chiêu dạng nan quạt từ trên, theo chiều kim đồng hồ
-            var center = Size / 2;
-            float r = Size.Length();
-            float start = -Mathf.Pi / 2f + (float)(1 - _cdFraction) * Mathf.Tau;
-            var pts = new System.Collections.Generic.List<Vector2> { center };
-            const int steps = 24;
-            for (int i = 0; i <= steps; i++)
-            {
-                float a = start + (-Mathf.Pi / 2f + Mathf.Tau - start) * i / steps;
-                var p = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
-                pts.Add(new Vector2(Mathf.Clamp(p.X, 0, Size.X), Mathf.Clamp(p.Y, 0, Size.Y)));
-            }
-            DrawColoredPolygon(pts.ToArray(), new Color(0, 0, 0, 0.6f));
-        }
+        // Quét hồi chiêu vẽ ở lớp con CooldownSweep (nằm trên icon), không vẽ ở đây vì icon con sẽ che mất.
     }
 
     private Color _frameColor = UiColors.JadeDark;
@@ -186,12 +171,7 @@ public partial class ItemSlot : Control
     public void SetDim(bool dim) => _dim.Visible = dim;
 
     /// <summary>Hồi chiêu: remaining/total giây. total ≤ 0 hoặc remaining ≤ 0 thì tắt.</summary>
-    public void SetCooldown(double remaining, double total)
-    {
-        _cdFraction = remaining > 0.05 && total > 0 ? Math.Clamp(remaining / total, 0, 1) : 0;
-        _cdText.Text = _cdFraction > 0 ? (remaining >= 10 ? $"{remaining:F0}" : $"{remaining:F1}") : "";
-        QueueRedraw();
-    }
+    public void SetCooldown(double remaining, double total) => _sweep.Set(remaining, total, _cdText);
 
     public override void _GuiInput(InputEvent e)
     {
@@ -240,5 +220,98 @@ public partial class ItemSlot : Control
     private partial class DragWrapper : RefCounted
     {
         public SlotDragData Data { get; init; } = null!;
+    }
+
+    /// <summary>
+    /// Quét hồi chiêu kiểu Warcraft III: phần còn hồi phủ tối, vùng sáng lan theo chiều kim đồng hồ từ 12 giờ,
+    /// có vạch sáng ở mép quét; tự đếm lùi mượt giữa các nhịp cập nhật HUD; hồi xong thì ô lóe sáng một nhịp.
+    /// </summary>
+    private partial class CooldownSweep : Control
+    {
+        private double _remaining, _total, _flash;
+        private Label? _text;
+
+        public CooldownSweep() { MouseFilter = MouseFilterEnum.Ignore; }
+
+        public void Set(double remaining, double total, Label text)
+        {
+            _text = text;
+            bool wasCooling = _remaining > 0.05;
+            if (remaining > 0.05 && total > 0)
+            {
+                // Giữ giá trị đếm lùi cục bộ nếu host chỉ lệch chút, tránh giật ngược
+                if (Math.Abs(remaining - _remaining) > 0.15 || total != _total) _remaining = remaining;
+                _total = total;
+            }
+            else
+            {
+                if (wasCooling) _flash = 0.35;
+                _remaining = 0;
+            }
+            UpdateText();
+            QueueRedraw();
+        }
+
+        private void UpdateText()
+        {
+            if (_text == null) return;
+            _text.Text = _remaining > 0.05 ? (_remaining >= 10 ? $"{Math.Ceiling(_remaining):F0}" : $"{_remaining:F1}") : "";
+        }
+
+        public override void _Process(double delta)
+        {
+            if (_remaining > 0)
+            {
+                _remaining = Math.Max(0, _remaining - delta);
+                if (_remaining <= 0.05) { _remaining = 0; _flash = 0.35; }
+                UpdateText();
+                QueueRedraw();
+            }
+            else if (_flash > 0) { _flash -= delta; QueueRedraw(); }
+        }
+
+        public override void _Draw()
+        {
+            var rect = new Rect2(2, 2, Size.X - 4, Size.Y - 4);
+            if (_remaining > 0.05 && _total > 0)
+            {
+                float f = (float)Math.Clamp(_remaining / _total, 0, 1);
+                var c = rect.GetCenter();
+                float top = -Mathf.Pi / 2f, end = top + Mathf.Tau;
+                float start = top + (1 - f) * Mathf.Tau;
+                var angles = new System.Collections.Generic.List<float>();
+                const int steps = 32;
+                for (int i = 0; i <= steps; i++) angles.Add(start + (end - start) * i / steps);
+                // Thêm 4 góc ô để vùng tối phủ kín góc vuông
+                foreach (var corner in new[] { rect.Position, rect.Position + new Vector2(rect.Size.X, 0), rect.End, rect.Position + new Vector2(0, rect.Size.Y) })
+                {
+                    float a = (corner - c).Angle();
+                    while (a < start) a += Mathf.Tau;
+                    if (a < end) angles.Add(a);
+                }
+                angles.Sort();
+                var pts = new System.Collections.Generic.List<Vector2> { c };
+                foreach (float a in angles) pts.Add(Edge(c, rect, a));
+                DrawColoredPolygon(pts.ToArray(), new Color(0, 0, 0, 0.62f));
+                // Vạch sáng ở mép quét
+                DrawLine(c, Edge(c, rect, start), new Color(1f, 0.92f, 0.6f, 0.85f), 1.5f, true);
+            }
+            if (_flash > 0)
+            {
+                float a = (float)(_flash / 0.35);
+                DrawRect(rect, new Color(1f, 0.95f, 0.7f, 0.45f * a));
+                DrawRect(rect, new Color(1f, 0.9f, 0.5f, a), false, 2f);
+            }
+        }
+
+        /// <summary>Giao điểm tia từ tâm theo góc a với cạnh hình chữ nhật.</summary>
+        private static Vector2 Edge(Vector2 c, Rect2 r, float a)
+        {
+            var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+            float hx = r.Size.X / 2f, hy = r.Size.Y / 2f;
+            float tx = Mathf.Abs(d.X) < 1e-5f ? float.MaxValue : hx / Mathf.Abs(d.X);
+            float ty = Mathf.Abs(d.Y) < 1e-5f ? float.MaxValue : hy / Mathf.Abs(d.Y);
+            return c + d * Mathf.Min(tx, ty);
+        }
     }
 }
