@@ -38,6 +38,9 @@ public partial class SkillVfxDirector : Node3D
     {
         _lib?.ClearTemplates();
         _skills = skills; _lib = new VfxModelLibrary(rawDir); _height = height;
+        // VFX đã duyệt trong phòng thử (data/vfx-custom) thay model gốc trong game thật.
+        int ovr = _lib.LoadOverrides(skills.Values);
+        if (ovr > 0) GD.Print($"[VFX] {ovr} VFX thay thế từ {_lib.OverridesDir}");
         _findActor = findActor; _localEntityId = localEntityId; _camera = camera;
     }
 

@@ -17,6 +17,7 @@ public partial class VfxLab
     private readonly List<SkillDefinition> _sectSkills = new();
     private HBoxContainer _bar = null!;
     private RichTextLabel _desc = null!;
+    private PanelContainer _descBox = null!;
     private SkillDefinition? _shown;
     private VLKT.Presentation.Vfx.SkillVfxPlayer? _player;
     private readonly Random _rng = new();
@@ -24,9 +25,8 @@ public partial class VfxLab
 
     private void SetupSkillUi(CanvasLayer layer)
     {
-        _content = ContentDatabase.LoadFromDirectory(ProjectSettings.GlobalizePath("res://Content"));
         _desc = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false, CustomMinimumSize = new Vector2(560, 0), MouseFilter = Control.MouseFilterEnum.Ignore };
-        var descBox = new PanelContainer { AnchorLeft = 1, AnchorRight = 1, OffsetLeft = -590, OffsetRight = -8, OffsetTop = 8, MouseFilter = Control.MouseFilterEnum.Ignore };
+        var descBox = _descBox = new PanelContainer { AnchorLeft = 1, AnchorRight = 1, OffsetLeft = -590, OffsetRight = -8, OffsetTop = 8, MouseFilter = Control.MouseFilterEnum.Ignore };
         descBox.AddChild(_desc);
         layer.AddChild(descBox);
         _bar = new HBoxContainer { AnchorLeft = 0.5f, AnchorRight = 0.5f, AnchorTop = 1, AnchorBottom = 1, OffsetTop = -78, OffsetBottom = -8, OffsetLeft = -430, OffsetRight = 430, GrowHorizontal = Control.GrowDirection.Both };
@@ -34,15 +34,17 @@ public partial class VfxLab
         _desc.Text = "[i]Chọn một phái ở bảng bên trái. Thanh dưới hiện kỹ năng phái đó; bấm phím tắt (Q W E R T D F G Z C…) hoặc click để thi triển. Rê chuột lên ô để xem mô tả.[/i]";
     }
 
-    /// <summary>Chọn phái: dựng nhân vật phái, chỉ nạp kỹ năng của phái đó lên thanh dưới.</summary>
-    private void SelectSect(string sectId)
+    /// <summary>Chọn nhân vật ("phái:nhánh"): chỉ nạp kỹ năng của nhánh đó lên thanh dưới.</summary>
+    private void SelectSect(string sectKey)
     {
+        var kp = sectKey.Split(':', 2);
+        string sectId = kp[0], branch = kp.Length > 1 ? kp[1] : "";
         _sectId = sectId;
         _sectSkills.Clear();
         foreach (var c in _bar.GetChildren()) c.QueueFree();
         _shown = null;
         if (sectId == "") { _desc.Text = ""; return; }
-        _sectSkills.AddRange(_content.Skills.Values.Where(s => s.SectId == sectId).OrderBy(s => s.Slot));
+        _sectSkills.AddRange(_content.Skills.Values.Where(s => s.SectId == sectId && (branch == "" || s.Branch == "" || s.Branch == branch)).OrderBy(s => s.Slot));
         foreach (var s in _sectSkills)
         {
             var sk = s;
@@ -53,7 +55,7 @@ public partial class VfxLab
             if (sk.IsPassive) b.MouseEntered += () => Show(sk);
             _bar.AddChild(b);
         }
-        string name = _content.Sects.TryGetValue(sectId, out var sd) ? sd.Name : sectId;
+        string name = _content.Sects.TryGetValue(sectId, out var sd) ? sd.Name + (sd.Branches.FirstOrDefault(b => b.Id == branch) is { } bd ? " · " + bd.Name : "") : sectId;
         _desc.Text = $"[b]Phái {name}[/b] — {_sectSkills.Count} kỹ năng. Rê chuột lên ô để xem mô tả; bấm phím tắt để thi triển.";
     }
 
@@ -104,6 +106,7 @@ public partial class VfxLab
     private void Cast(SkillDefinition s)
     {
         Show(s);
+        EditSkill(s);
         _player ??= new VLKT.Presentation.Vfx.SkillVfxPlayer(_stage, _lib);
         if (VLKT.Presentation.Vfx.SkillVfxPlayer.Handles(s))
         {
