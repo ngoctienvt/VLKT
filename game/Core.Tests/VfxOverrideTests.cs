@@ -151,4 +151,31 @@ public class VfxOverrideTests
         Assert.Equal(0, set.ApplyTo(db.Skills.Values));
         Assert.Equal(before, s.Vfx.Steps[1].Model);
     }
+
+    [Fact]
+    public void Added_step_appears_on_skill_without_original_vfx_and_goes_away_when_removed()
+    {
+        var a = Skill("C");                       // chiêu kiểu buff, chưa có bước nào
+        var set = new VfxOverrideSet();
+        string key = set.NextAddKey("C");
+        Assert.Equal("C#+1", key);
+        set.Adds[key] = new VfxOverrideEntry { Kind = "flipbook", File = "C/aura.png", StepKind = "attach", Anchor = "origin", At = 0.2, Hold = 3 };
+        Assert.Equal("C#+2", set.NextAddKey("C"));
+
+        Assert.Equal(1, set.ApplyTo(new[] { a }));
+        var st = Assert.Single(a.Vfx.Steps);
+        Assert.Equal(("attach", "@C#+1", "origin", 0.2, 3.0), (st.Kind, st.Model, st.Anchor, st.At, st.Hold));
+        Assert.Equal("C/aura.png", set.Resolve(st.Model, true, out var orig)!.File);
+        Assert.Equal("", orig);                   // tắt thay thế: bản gốc không có gì
+        Assert.Null(set.Resolve(st.Model, false, out _));
+
+        set.Adds[key].At = 0.5;                   // sửa thông số rồi áp lại: cập nhật, không nhân đôi
+        set.ApplyTo(new[] { a });
+        Assert.Equal(0.5, Assert.Single(a.Vfx.Steps).At);
+
+        set.Adds.Remove(key);
+        Assert.Equal(0, set.ApplyTo(new[] { a }));
+        Assert.Empty(a.Vfx.Steps);
+        Assert.Contains("\"adds\"", set.ToJson());
+    }
 }

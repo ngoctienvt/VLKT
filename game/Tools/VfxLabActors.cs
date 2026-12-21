@@ -109,7 +109,7 @@ public partial class VfxLab
         _targetEntry = e;
         _targetActor?.QueueFree(); _targetActor = null;
         if (e == null) { RefreshCompareActors(); return; }
-        _targetActor = LoadActor(e, new Vector3(6, 0, 0), out _targetScale);
+        _targetActor = LoadActor(e, TargetPos, out _targetScale);
         RefreshCompareActors();
         if (_targetActor == null) return;
         _targetActor.RotationDegrees = new Vector3(0, -90, 0);

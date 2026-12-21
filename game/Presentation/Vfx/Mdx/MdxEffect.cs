@@ -277,6 +277,14 @@ public partial class MdxEffect : Node3D
 
     private void ProcessCustom(float dt)
     {
+        // VFX ngoài tính theo mét: gắn vào người (model có scale riêng) thì bù scale của cha để giữ đúng cỡ.
+        if (GetParent() is Node3D par)
+        {
+            var ps = par.GlobalTransform.Basis.Scale;
+            if (ps.X > 1e-4f && ps.Y > 1e-4f && ps.Z > 1e-4f) Scale = new Vector3(1f / ps.X, 1f / ps.Y, 1f / ps.Z);
+        }
+        if (_customT < 0.5f && _customT + dt >= 0.5f && System.Environment.GetEnvironmentVariable("VLKT_FXDEBUG") != null)
+            GD.Print($"[VFX] custom at {GlobalPosition} scale {GlobalTransform.Basis.Scale} visible {IsVisibleInTree()} parent {GetParent()?.Name}");
         _customT += dt;
         _customTick?.Invoke(_customT);
         if (_customEnding)
