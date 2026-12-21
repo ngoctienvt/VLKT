@@ -209,7 +209,22 @@ for (const f of called) {
   };
 }
 
-const out = { source: 'JASS z_y / zfx / zfw (lY = bước nhiệm vụ, E9 / m8 = bộ đếm)', chains, spawns, talk, creepKill, bossKill };
+// Bước nhiệm vụ "đi tới nơi": Vvb(rect, function f) đăng ký TriggerRegisterEnterRegion; thân f có z_k.
+// (z1I = dịch chuyển cổng, game đã làm qua map-portals.json nên bỏ khỏi cây lệnh.)
+const regions = [];
+for (const l of lines) {
+  const r = l.match(/^call Vvb\((\w+),function (\w+)\)$/);
+  if (!r) continue;
+  const body = fnBody(r[2]);
+  if (!body.some(b => b.includes('call z_k('))) continue;
+  const tree = parseBlock(body.filter(b => !/^call z1I\(/.test(b) && !/^set lA=null$/.test(b)));
+  const cond = body.map(b => b.match(/^if LoadInteger\(la,z7w\(lY,lk\),(\d+)\)==(\d+) then$/)).find(Boolean);
+  if (!cond || !rects[r[1]]) throw new Error(`trigger vùng ${r[2]} lạ`);
+  const [x1, y1, x2, y2] = rects[r[1]];
+  regions.push({ fn: r[2], rect: r[1], chain: +cond[1], step: +cond[2], x1, y1, x2, y2, body: tree });
+}
+
+const out = { source: 'JASS z_y / zfx / zfw (lY = bước nhiệm vụ, E9 / m8 = bộ đếm)', chains, spawns, talk, creepKill, bossKill, regions };
 const dest = path.join(root, 'game/Content/story-quests.json');
 fs.writeFileSync(dest, JSON.stringify(out) + '\n');
-console.log(`story-quests.json: ${Object.keys(chains).length} chuỗi, ${Object.keys(spawns).length} boss triệu hồi, ${(fs.statSync(dest).size / 1024).toFixed(0)} KB`);
+console.log(`story-quests.json: ${Object.keys(chains).length} chuỗi, ${Object.keys(spawns).length} boss triệu hồi, ${regions.length} vùng, ${(fs.statSync(dest).size / 1024).toFixed(0)} KB`);

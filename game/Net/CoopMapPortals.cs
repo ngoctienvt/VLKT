@@ -65,6 +65,7 @@ public partial class CoopNetworkManager
 
     private void TickMapPortals(PlayerSession s)
     {
+        StoryRegionTick(s);
         if (!s.Entity.IsAlive || _mapPortals.All.Count == 0) return;
         _insidePortal.TryGetValue(s.PeerId, out var inside);
         var portal = _mapPortals.FindEntered(s.Entity.X, s.Entity.Z, inside);

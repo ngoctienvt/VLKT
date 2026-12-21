@@ -12,6 +12,12 @@ namespace VLKT.UI;
 public partial class QuestTracker : PanelContainer
 {
     public Action? OnClicked;
+    /// <summary>Chỉ đường nhiệm vụ cốt truyện (gán khi thế giới đã nạp).</summary>
+    public StoryQuestGuide? Guide;
+    /// <summary>Vị trí nhân vật trên bản đồ Godot (x, z).</summary>
+    public Func<Vector2?>? PlayerPos;
+    /// <summary>Điểm cần tới của các chuỗi cốt truyện đang làm (minimap vẽ dấu).</summary>
+    public IReadOnlyList<Vector2> TargetPoints { get; private set; } = Array.Empty<Vector2>();
     private readonly RichTextLabel _text = new() { BbcodeEnabled = true, FitContent = true, ScrollActive = false, MouseFilter = MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(230, 0) };
     private string _last = "";
 
@@ -44,13 +50,34 @@ public partial class QuestTracker : PanelContainer
             }
         }
         var extra = RepeatableQuestTracker.Lines(s.Progression.Repeatable, id =>
-            content.Sandbox?.Units.GetValueOrDefault(id)?.Name ?? id);
-        if (content.Story != null) extra.AddRange(StoryQuestRules.TrackerLines(content.Story, s.Progression));
+            Guide?.UnitName(id) ?? content.Sandbox?.Units.GetValueOrDefault(id)?.Name ?? id);
         foreach (var (title, detail) in extra)
         {
             if (shown++ >= 3) break;
             sb.Append(shown > 1 ? "\n" : "").Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{title}[/color][/b]\n  {detail}");
         }
+        var targets = new List<Vector2>();
+        if (Guide != null)
+        {
+            var me = PlayerPos?.Invoke();
+            foreach (var (_, title, lines) in Guide.Active(s))
+            {
+                // Mục tiêu đầu tiên chưa xong là việc cần làm ngay: kèm hướng đi và dấu trên minimap.
+                var main = lines.FirstOrDefault(l => !l.Done && !l.Blocked && l.Target != null);
+                if (main != null && me is { } from && Guide.Nearest(main.Target!, from) is { } at) targets.Add(at);
+                if (shown++ >= 3) continue;
+                sb.Append(shown > 1 ? "\n" : "").Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{title}[/color][/b]");
+                if (lines.Count == 0) sb.Append("\n  [color=#9fb5b0]Mở Sổ Nhiệm Vụ (J) để xem diễn biến[/color]");
+                foreach (var l in lines)
+                {
+                    string col = l.Done ? UiColors.Hex(UiColors.Good) : l.Blocked ? UiColors.Hex(UiColors.Warn) : "e8e2cf";
+                    sb.Append($"\n  [color=#{col}]{(l.Done ? "✔" : "▸")} {l.Text}[/color]");
+                    if (l == main && me is { } p && Guide.Nearest(l.Target!, p) is { } t)
+                        sb.Append($" [color=#{UiColors.Hex(UiColors.Link)}]({StoryQuestGuide.Bearing(p, t)})[/color]");
+                }
+            }
+        }
+        TargetPoints = targets;
         string text = shown == 0 ? "[color=#9fb5b0]Chưa nhận nhiệm vụ nào.\nNói chuyện với NPC có dấu ! để nhận.[/color]" : sb.ToString();
         if (text != _last) { _last = text; _text.Text = text; }
     }

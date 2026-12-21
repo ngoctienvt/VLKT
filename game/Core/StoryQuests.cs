@@ -40,6 +40,14 @@ public sealed class StoryQuestCatalog
     public JsonElement Talk { get; private set; }
     public JsonElement CreepKill { get; private set; }
     public JsonElement BossKill { get; private set; }
+    /// <summary>Trigger vùng (Vvb) có z_k: bước "đi tới nơi".</summary>
+    public List<StoryRegionDef> Regions { get; } = new();
+    /// <summary>Mã quái mà zfw (hạ boss TAUREN) xét: game dùng để chạy zfw cho cả công trình như Tháp Canh / Kho Lương Thực.</summary>
+    public HashSet<string> BossKillUnits { get; } = new();
+
+    private Dictionary<(int Chain, int Step), StoryStepGoal>? _goals;
+    /// <summary>(chuỗi, bước) → việc cần làm, suy ra từ cây lệnh (StoryObjectives.Build).</summary>
+    public IReadOnlyDictionary<(int Chain, int Step), StoryStepGoal> Goals => _goals ??= StoryObjectives.Build(this);
 
     /// <summary>Chuỗi đếm cho danh hiệu Hoàng Kim (z_J): 1..7 và 18.</summary>
     public static readonly int[] HoangKimChains = { 1, 2, 3, 4, 5, 6, 7, 18 };
@@ -59,7 +67,30 @@ public sealed class StoryQuestCatalog
             c.Chains[int.Parse(p.Name)] = p.Value.Deserialize<StoryChainDef>(opts)!;
         foreach (var p in root.GetProperty("spawns").EnumerateObject())
             c.Spawns[p.Name] = p.Value.Deserialize<StorySpawnDef>(opts)!;
+        if (root.TryGetProperty("regions", out var regs))
+            foreach (var r in regs.EnumerateArray())
+            {
+                var def = r.Deserialize<StoryRegionDef>(opts)!;
+                def.Body = r.GetProperty("body").Clone();
+                c.Regions.Add(def);
+            }
+        CollectLw(c.BossKill, c.BossKillUnits);
         return c;
+    }
+
+    private static void CollectLw(JsonElement e, HashSet<string> into)
+    {
+        switch (e.ValueKind)
+        {
+            case JsonValueKind.Array: foreach (var x in e.EnumerateArray()) CollectLw(x, into); break;
+            case JsonValueKind.Object:
+                if (e.TryGetProperty("k", out var k) && k.GetString() == "bin" && e.GetProperty("l") is var l
+                    && l.TryGetProperty("n", out var n) && n.GetString() == "lw" && e.GetProperty("r").TryGetProperty("v", out var v)
+                    && e.GetProperty("r").GetProperty("k").GetString() == "raw")
+                    into.Add(v.GetString()!);
+                foreach (var p in e.EnumerateObject()) CollectLw(p.Value, into);
+                break;
+        }
     }
 
     public int MaxStep(int chain) => Chains.TryGetValue(chain, out var d) ? d.Steps : 0;
@@ -131,8 +162,41 @@ public static class StoryQuestRules
         Run(cat, env, world, cat.Talk, npcUnitId);
 
     /// <summary>Vbf → zfw (boss TAUREN) hoặc Vbu → zfx (quái thường) khi người chơi hạ quái.</summary>
+    /// <remarks>
+    /// zfw chỉ xét quái TAUREN. Game không giữ phân loại TAUREN; quái có boss stats (IsBoss) hoặc là đích của zfw
+    /// (Tháp Canh n037, Kho Lương Thực n038: công trình, không có boss stats) thì chạy zfw.
+    /// </remarks>
     public static RepeatableResult OnKill(StoryQuestCatalog cat, RepeatableQuestEnv env, StoryWorld world, string unitId) =>
-        Run(cat, env, world, world.KilledIsBoss ? cat.BossKill : cat.CreepKill, unitId);
+        Run(cat, env, world, world.KilledIsBoss || cat.BossKillUnits.Contains(unitId) ? cat.BossKill : cat.CreepKill, unitId);
+
+    /// <summary>Trigger vùng (uXu6, iecnq, wMmr, souma): nhân vật đứng trong rect khi đang ở đúng bước.</summary>
+    public static RepeatableResult OnEnterRegion(StoryQuestCatalog cat, RepeatableQuestEnv env, StoryWorld world, double wx, double wz)
+    {
+        bool any = false;
+        int before = env.Lines.Count;
+        foreach (var r in cat.Regions)
+        {
+            if (GetStep(env, r.Chain) != r.Step || !r.ContainsWorld(wx, wz)) continue;
+            var x = new Exec(cat, env, world, "");
+            try { x.Block(r.Body); } catch (ReturnSignal) { }
+            any |= x.Changed;
+        }
+        return env.Done(any || env.Lines.Count > before);
+    }
+
+    /// <summary>
+    /// zKY (JASS 99040): hạ Gia Luật Hạo Thiên, đại phá Thiên Môn Trận khi Thiên Môn Trận đang ở bước 24:
+    /// 6 Kinh Mạch Đồng Nhân ($18C), 1500 kinh nghiệm, sang bước, +3 điểm Kinh Mạch (VaT).
+    /// </summary>
+    public static RepeatableResult ThienMonTranCleared(StoryQuestCatalog cat, RepeatableQuestEnv env)
+    {
+        if (GetStep(env, 4) != 24) return env.Done(false);
+        env.GiveItem(0x18C, 6);
+        env.GiveExp(0x5DC);
+        Advance(cat, env, 4);
+        env.Prog.AddKinhMachPoints(3);
+        return env.Done(true);
+    }
 
     private static RepeatableResult Run(StoryQuestCatalog cat, RepeatableQuestEnv env, StoryWorld world, JsonElement body, string unit)
     {
@@ -206,22 +270,6 @@ public static class StoryQuestRules
             sb.Append(s[i]);
         }
         return sb.ToString();
-    }
-
-    /// <summary>Dòng sổ nhiệm vụ: chuỗi đã nhận, chưa xong (mô tả bước lY-1). Tân Thủ do RepeatableQuestTracker hiện.</summary>
-    public static List<(string Title, string Detail)> TrackerLines(StoryQuestCatalog cat, ProgressionState p)
-    {
-        var l = new List<(string, string)>();
-        foreach (var (id, def) in cat.Chains.OrderBy(k => k.Key))
-        {
-            if (id == 15) continue;
-            int s = GetStep(p, id);
-            if (s <= 0 || s >= def.Steps) continue;
-            string text = s - 1 < def.StepText.Count ? StripColor(def.StepText[s - 1]) : "";
-            int cnt = p.Story.Count.GetValueOrDefault(id);
-            l.Add((def.Name, cnt > 0 ? $"{text} ({cnt})" : text));
-        }
-        return l;
     }
 
     private sealed class ReturnSignal : Exception { }

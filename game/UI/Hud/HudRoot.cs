@@ -147,6 +147,8 @@ public partial class HudRoot : Control
         Actions.OpenAutoWindow = () => _main.Ui.Windows.Toggle("autoplay");
         Actions.LayoutChanged = () => Actions.Layout.Save(_hotbarPath);
         Quests.OnClicked = () => OnMenu?.Invoke("quests");
+        Quests.PlayerPos = () => _main.ActorInfos.Get(_main.LocalPeerKey) is { } me ? new Vector2(me.X, me.Z) : null;
+        Map.QuestTargets = () => Quests.TargetPoints;
 
         // Màn trọng thương nằm trên cùng, trạng thái do host quyết định
         Death.ReviveItemCount = () => _session?.Inventory.Bag.Where(i => i.ItemId == DeathRules.ReviveItemId).Sum(i => i.Quantity) ?? 0;
@@ -220,6 +222,7 @@ public partial class HudRoot : Control
         Party.Refresh(actors, local);
         Target.Refresh(actors, _main.SelectedEntityId);
         Zone.Refresh(s, _main.Net.LocalDungeonState);
+        if (Quests.Guide == null && _main.World.WorldSpawns != null) Quests.Guide = new StoryQuestGuide(_main.Content, _main.World.WorldSpawns);
         Quests.Refresh(s, _main.Content);
         Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId);
         Resources.Refresh(s);

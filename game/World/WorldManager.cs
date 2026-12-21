@@ -149,6 +149,8 @@ public partial class WorldManager : Node3D
     private readonly Dictionary<string, List<(Mesh mesh, Transform3D localXform)>?> _doodadMeshCache = new();
     private SpawnsFile? _spawnsData;
     private WorldSpawnsFile? _worldSpawnsData;
+    /// <summary>NPC / quái / boss đặt sẵn trên bản đồ gốc (data/raw/world-spawns.json), null khi chưa nạp.</summary>
+    public WorldSpawnsFile? WorldSpawns => _worldSpawnsData;
     private List<string> _npcModelPool = new();
     private readonly List<(string npcId, string name, Vector3 pos, Node3D node)> _interactiveNpcs = new();
     private readonly Dictionary<(int, int), List<(string npcId, string name, Vector3 pos, string rawUnitId)>> _chunkInteractiveNpcs = new();

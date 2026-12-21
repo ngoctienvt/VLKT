@@ -25,6 +25,7 @@ public partial class CoopNetworkManager
     /// <summary>Vượt ải phụ bản: cùng chỗ JASS gọi Vbd trong khối "if cS==N".</summary>
     private void HkhOnStage(PlayerSession member, string dungeonId, int stage)
     {
+        StoryDungeonCleared(member, dungeonId, stage);
         if (dungeonId == "cuu_tang_yeu_thap")
         {
             if (HiepKhachHanhRules.YeuThapCounts(member.Progression.HiepKhach, stage)) HkhRecord(member, 10);

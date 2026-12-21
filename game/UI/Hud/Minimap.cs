@@ -21,6 +21,8 @@ public partial class Minimap : Control
     public Func<ContentDatabase>? Content;
     public Func<VLKT.Net.PlayerSession?>? Session;
     public Func<System.Collections.Generic.IReadOnlyList<(string npcId, string name, Vector3 pos)>>? Npcs;
+    /// <summary>Điểm cần tới của nhiệm vụ cốt truyện đang làm: vẽ ngôi sao vàng, ra ngoài khung thì ghim ở mép.</summary>
+    public Func<System.Collections.Generic.IReadOnlyList<Vector2>>? QuestTargets;
 
     private Texture2D? _map;
     private int _zoom = 1;
@@ -97,6 +99,13 @@ public partial class Minimap : Control
                 char mark = NpcQuestMarker.For(n.npcId, Session?.Invoke(), content);
                 if (mark != '\0') DrawString(ThemeDB.FallbackFont, lp + new Vector2(-4, -7), mark.ToString(), HorizontalAlignment.Left, -1, 18, mark == '!' ? new Color(1f, 0.85f, 0.2f) : new Color(0.45f, 0.9f, 1f));
             }
+        if (QuestTargets?.Invoke() is { Count: > 0 } targets)
+            foreach (var t in targets)
+            {
+                var lp = ToLocal(t.X, t.Y);
+                var c = new Vector2(Mathf.Clamp(lp.X, 8, Size.X - 8), Mathf.Clamp(lp.Y, 8, Size.Y - 8));
+                DrawStar(c, c == lp ? 8 : 6, new Color(1f, 0.85f, 0.2f));
+            }
         string localKey = LocalKey?.Invoke() ?? "";
         if (store != null)
         {
@@ -116,6 +125,21 @@ public partial class Minimap : Control
             if (me != null) DrawArrow(ToLocal(me.X, me.Z), _yaw);
         }
         DrawRect(new Rect2(Vector2.Zero, Size), new Color(UiColors.Jade, 0.8f), false, 2);
+    }
+
+    private void DrawStar(Vector2 c, float r, Color col)
+    {
+        var pts = new Vector2[10];
+        for (int i = 0; i < 10; i++)
+        {
+            float a = -Mathf.Pi / 2 + i * Mathf.Pi / 5;
+            pts[i] = c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (i % 2 == 0 ? r : r * 0.45f);
+        }
+        DrawColoredPolygon(pts, col);
+        var outline = new Vector2[11];
+        System.Array.Copy(pts, outline, 10);
+        outline[10] = pts[0];
+        DrawPolyline(outline, new Color(0.25f, 0.15f, 0f), 1.2f);
     }
 
     private static Color NpcColor(ContentDatabase c, string npcId)

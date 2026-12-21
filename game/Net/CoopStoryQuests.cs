@@ -85,4 +85,29 @@ public partial class CoopNetworkManager
         if (res.Lines.Count > 0) SendSystemMsgToPeer(killer.PeerId, res.Message);
         if (res.Ok) RefreshEntityModifiers(killer);
     }
+
+    /// <summary>Trigger vùng của chuỗi cốt truyện (uXu6 / iecnq / wMmr / souma): xét trước khi cổng dịch chuyển đưa nhân vật đi.</summary>
+    private void StoryRegionTick(PlayerSession s)
+    {
+        if (Content.Story is not { Regions.Count: > 0 } cat || !s.Entity.IsAlive) return;
+        bool near = false;
+        foreach (var r in cat.Regions)
+            if (StoryQuestRules.GetStep(s.Progression, r.Chain) == r.Step && r.ContainsWorld(s.Entity.X, s.Entity.Z)) { near = true; break; }
+        if (!near) return;
+        var res = StoryQuestRules.OnEnterRegion(cat, BuildRepeatableEnv(s), BuildStoryWorld(s, null), s.Entity.X, s.Entity.Z);
+        if (res.Lines.Count > 0) SendSystemMsgToPeer(s.PeerId, res.Message);
+        if (res.Ok) { RefreshEntityModifiers(s); OnAudioEvent?.Invoke("quest_complete"); }
+    }
+
+    /// <summary>
+    /// zKY: đại phá Thiên Môn Trận (ải 5). JASS chỉ trao cho người ra đòn cuối; game trao cho mọi thành viên trong phụ bản
+    /// để người cùng tổ đội không bị kẹt ở bước 24 của chuỗi Thiên Môn Trận.
+    /// </summary>
+    private void StoryDungeonCleared(PlayerSession member, string dungeonId, int stage)
+    {
+        if (Content.Story == null || dungeonId != "thien_mon_tran" || stage != 5) return;
+        var res = StoryQuestRules.ThienMonTranCleared(Content.Story, BuildRepeatableEnv(member));
+        if (res.Lines.Count > 0) SendSystemMsgToPeer(member.PeerId, res.Message);
+        if (res.Ok) RefreshEntityModifiers(member);
+    }
 }
