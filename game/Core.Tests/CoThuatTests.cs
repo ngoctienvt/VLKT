@@ -117,7 +117,7 @@ public class CoThuatTests
         Cast(w, hero, "ngu_doc_cs_05", null);
         CombatTestKit.Run(w, hero, all.Skip(1), 2);
         Cast(w, hero, "ngu_doc_cs_10", null);
-        CombatTestKit.Run(w, hero, all.Skip(1), 1.6);
+        CombatTestKit.Run(w, hero, all.Skip(1), 2.1);           // zd6 gồng 2s rồi pvoe mới phát
         Assert.False(Has(hero, "huong_co"));
         var st = hero.GetEffectiveStats();
         Assert.Equal(0.99, st.MienDichPct, 6);

@@ -129,6 +129,9 @@ public partial class ActionBar : HBoxContainer
         int lv = e.SkillLevels.GetValueOrDefault(sk.Id, 0);
         double cd = e.SkillCooldowns.GetValueOrDefault(sk.Id, 0);
         bool noMana = lv > 0 && e.CurrentMp < sk.ManaCost;
+        // Thiếu Cổ (Ngũ Độc Cổ Sư) / vật phẩm tiêu hao: làm mờ như thiếu nội lực.
+        bool noCost = lv > 0 && (sk.CoCost is { } cc && e.CoMau != null && e.CoMau.Count(cc.Kind) < cc.CountAt(lv)
+                                 || sk.ItemCost is { } ic && e.Inventory != null && e.Inventory.CountOf(ic.ItemId) < ic.CountFor(null));
         bool outOfRange = lv > 0 && target != null && me != null && sk.Range > 0 && !sk.IsPassive
                           && new Vector2(target.X - me.X, target.Z - me.Z).Length() > sk.Range;
         bool autoCast = sk.Id == autoCastId;
@@ -136,7 +139,7 @@ public partial class ActionBar : HBoxContainer
         var frame = outOfRange ? UiColors.Error : noMana ? UiColors.Mp : autoCast ? UiColors.GoldBright : UiColors.Jade;
         slot.SetContent(UiAssets.Load(sk.IconPath), sk.Name.Length > 0 ? sk.Name[..1] : "?", frame, 0, 0, lv == 0);
         slot.SetLocked(lv == 0);
-        slot.SetDim(noMana);
+        slot.SetDim(noMana || noCost);
         double cdMax = sk.CooldownFor(e);
         slot.SetCooldown(cd, cdMax);
         slot.DragData = new SlotDragData { Source = "hotbar", Key = key, Icon = UiAssets.Load(sk.IconPath) };

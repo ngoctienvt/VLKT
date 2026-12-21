@@ -69,14 +69,21 @@
         "attach": "origin",
         "steps": [
           {
-            "kind": "point",
+            "kind": "attach",
             "model": "NDTH_thoithitakhi.mdl",
-            "anchor": "target",
-            "at": 0
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
           },
           {
             "kind": "hit",
-            "model": "NDTH_thoithitakhi.mdl"
+            "model": "NDTH_doceffect.mdl",
+            "anchor": "chest"
           }
         ]
       },
@@ -126,13 +133,16 @@
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Độc Cổ"
+        "barLabel": "Độc Cổ",
+        "gated": true,
+        "endAnim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:P2ZE",
+        "vfx": "jass:zoD Vc1=NDTH_thoithitakhi hai tay lúc gồng; bbsvn \"spell one\", zns Vcv=NDTH_doceffect ngực mục tiêu",
         "coCost": "jass:bqtf DIZ[1] 1/2/3 theo cấp <5/5-8/>=9",
         "castBar": "jass:VaE thanh thi triển \"Độc Cổ\"",
-        "kinhMachNx30": "jass:zB8 (ych1 / zoX)"
+        "kinhMachNx30": "jass:zB8 (ych1 / zoX)",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Doc",
@@ -214,6 +224,18 @@
             "model": "NDCS_sau7.mdl",
             "effectIndex": 0,
             "heightOffset": 1.25
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
           }
         ]
       },
@@ -261,15 +283,17 @@
         "channelSeconds": 1.5,
         "hasteScaled": true,
         "barLabel": "Phong Cổ",
-        "endAnim": "Spell One"
+        "endAnim": "Spell One",
+        "gated": true
       },
       "sources": {
-        "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl",
+        "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl; zmM Syi=NDTH_thoithitakhi hai tay lúc gồng, sl992 phóng đạn khi gồng xong",
         "coCost": "jass:ed36 DIZ[7] 1",
         "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg); Xg>0 thì đạn đuổi mục tiêu ngắm (SteerToAimTarget).",
         "castBar": "jass:VaE thanh thi triển \"Phong Cổ\"",
         "animSteps": "jass:sl992 hết gồng \"spell one\"",
-        "vfxHoming": "jass:zmv DHf=Z+80, model DHr bay theo xgul (đuổi khi có Xg)"
+        "vfxHoming": "jass:zmv DHf=Z+80, model DHr bay theo xgul (đuổi khi có Xg)",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Co",
@@ -327,9 +351,20 @@
           {
             "kind": "attach",
             "model": "NDTH_thoithitakhi.mdl",
-            "anchor": "origin",
-            "at": 0,
-            "hold": 1.5
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDCS_effect2.mdl",
+            "anchor": "chest",
+            "at": 0
           }
         ]
       },
@@ -376,12 +411,15 @@
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Hương Cổ"
+        "barLabel": "Hương Cổ",
+        "gated": true,
+        "endAnim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:EpUc",
+        "vfx": "jass:zEe SfT=NDTH_thoithitakhi hai tay lúc gồng; mH5j \"spell one\", zEQ SWV=NDCS_effect2 ngực",
         "coCost": "jass:gXj0 DIZ[2] 1/2/3",
-        "castBar": "jass:VaE thanh thi triển \"Hương Cổ\""
+        "castBar": "jass:VaE thanh thi triển \"Hương Cổ\"",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Huong",
@@ -517,14 +555,21 @@
         "attach": "origin",
         "steps": [
           {
-            "kind": "point",
+            "kind": "attach",
             "model": "NDTH_thoithitakhi.mdl",
-            "anchor": "target",
-            "at": 0
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
           },
           {
             "kind": "hit",
-            "model": "NDTH_thoithitakhi.mdl"
+            "model": "NDTH_cast.mdl",
+            "anchor": "chest"
           }
         ]
       },
@@ -601,13 +646,16 @@
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Thi Cổ"
+        "barLabel": "Thi Cổ",
+        "gated": true,
+        "endAnim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:O2wd",
+        "vfx": "jass:zoC Vdh=NDTH_thoithitakhi hai tay lúc gồng; axj8 \"spell one\", zoX VmF=NDTH_cast ngực mục tiêu",
         "coCost": "jass:rD2av DIZ[3] 1/2/3",
         "castBar": "jass:VaE thanh thi triển \"Thi Cổ\"",
-        "kinhMachNx30": "jass:zB8 (ych1 / zoX)"
+        "kinhMachNx30": "jass:zB8 (ych1 / zoX)",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Thi",
@@ -686,9 +734,20 @@
           {
             "kind": "attach",
             "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDCS_effect1.mdl",
             "anchor": "origin",
-            "at": 0,
-            "hold": 1.5
+            "at": 0
           }
         ]
       },
@@ -721,12 +780,15 @@
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Yêu Cổ"
+        "barLabel": "Yêu Cổ",
+        "gated": true,
+        "endAnim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:BMBL",
+        "vfx": "jass:znN Vlz=NDTH_thoithitakhi hai tay lúc gồng; nAa9 \"spell one\", zn0 VlE=NDCS_effect1 origin",
         "coCost": "jass:aWv8g DIZ[4] 1/2/3",
-        "castBar": "jass:VaE thanh thi triển \"Yêu Cổ\""
+        "castBar": "jass:VaE thanh thi triển \"Yêu Cổ\"",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Yeu",
@@ -843,7 +905,8 @@
         "channelSeconds": 1.5,
         "hasteScaled": true,
         "barLabel": "Vạn Cổ Thực Thiên",
-        "endAnim": "Spell One"
+        "endAnim": "Spell One",
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zOj kP=NDCS_vanco2.mdl; zOe Vzz=NDTH_thoithitakhi gắn hai tay suốt lúc gồng",
@@ -851,7 +914,8 @@
         "sectGearXF": "jass:77740 zOe XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1.",
         "castBar": "jass:VaE thanh thi triển \"Vạn Cổ Thực Thiên\"",
-        "animSteps": "jass:lEugl hết gồng \"spell one\""
+        "animSteps": "jass:lEugl hết gồng \"spell one\"",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Co",
@@ -905,9 +969,20 @@
           {
             "kind": "attach",
             "model": "NDTH_thoithitakhi.mdl",
-            "anchor": "origin",
-            "at": 0,
-            "hold": 1.5
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDCS_effect3.mdl",
+            "anchor": "chest",
+            "at": 0
           }
         ]
       },
@@ -961,12 +1036,14 @@
         "anim": "Spell Two",
         "channelSeconds": 2,
         "hasteScaled": true,
-        "barLabel": "Huyễn Cổ"
+        "barLabel": "Huyễn Cổ",
+        "gated": true
       },
       "sources": {
-        "vfx": "jass:X4PH",
+        "vfx": "jass:zd6 SW1=NDTH_thoithitakhi hai tay lúc gồng 2s; pvoe zEs SWx=NDCS_effect3 ngực",
         "coCost": "jass:wnnvi DIZ[6] 1/2/3",
-        "castBar": "jass:VaE thanh thi triển \"Huyễn Cổ\""
+        "castBar": "jass:VaE thanh thi triển \"Huyễn Cổ\"",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Huyen",
@@ -1010,14 +1087,21 @@
         "attach": "origin",
         "steps": [
           {
-            "kind": "point",
-            "model": "NDCS_vanco2.mdl",
-            "anchor": "target",
-            "at": 0
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
           },
           {
             "kind": "hit",
-            "model": "NDCS_vanco2.mdl"
+            "model": "NDTH_cast.mdl",
+            "anchor": "chest"
           }
         ]
       },
@@ -1172,12 +1256,15 @@
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Tàm Cổ"
+        "barLabel": "Tàm Cổ",
+        "gated": true,
+        "endAnim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:RWA7",
+        "vfx": "jass:zBz STB=NDTH_thoithitakhi hai tay lúc gồng; bvgmz \"spell one\", zBV STb=NDTH_cast ngực mục tiêu",
         "coCost": "jass:vRo8g DIZ[5] 1/2/3",
-        "castBar": "jass:VaE thanh thi triển \"Tàm Cổ\""
+        "castBar": "jass:VaE thanh thi triển \"Tàm Cổ\"",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)"
       },
       "coCost": {
         "kind": "Tam",
@@ -1289,20 +1376,42 @@
         "attach": "origin",
         "steps": [
           {
-            "kind": "point",
+            "kind": "attach",
+            "model": "NDCS_voanhco3.mdl",
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDCS_voanhco3.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
+          },
+          {
+            "kind": "sweep",
             "model": "NDCS_voanhco2.mdl",
-            "anchor": "target",
-            "at": 0,
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 1.5,
+            "distance": 22.5,
+            "heightOffset": 0.78125,
+            "at": 0
+          },
+          {
+            "kind": "advance",
+            "model": "NDCS_voanhco3.mdl",
+            "effectIndex": 0,
+            "at": 1,
             "every": 1,
             "repeat": 15
           },
           {
-            "kind": "point",
-            "model": "NDCS_voanhco3.mdl",
-            "anchor": "target",
-            "at": 1,
-            "every": 1,
-            "repeat": 15
+            "kind": "hit",
+            "model": "DemonHunterMissile.mdl",
+            "anchor": "chest"
           }
         ]
       },
@@ -1342,7 +1451,8 @@
                 "damage": "jass:znF VHQ=(100+10L)×GetHeroInt+Ot; nGvz lần đầu trúng (VHe) → znl: 10 nhịp mỗi 1s"
               }
             }
-          ]
+          ],
+          "delay": 1
         }
       ],
       "cast": {
@@ -1351,13 +1461,16 @@
         "channelSeconds": 1.5,
         "hasteScaled": true,
         "barLabel": "Vô Ảnh Ma Cổ",
-        "endAnim": "Spell Two"
+        "endAnim": "Spell Two",
+        "gated": true
       },
       "sources": {
-        "vfx": "jass:znc/znF/nGvz V2D=NDCS_voanhco2.mdl, VH4=NDCS_voanhco3.mdl",
+        "vfx": "jass:znc VH4=NDCS_voanhco3 hai tay lúc gồng; znF V2D=NDCS_voanhco2 (lưới) đi từ chỗ đứng về trước 3wc3/flaj (1.5m/s) suốt 15s; nGvz mỗi 32 tick VH4 tại tâm lưới, zVT(V28=DemonHunterMissile) trên địch trúng",
         "coCost": "jass:lmq7 DIZ[9] 30",
         "castBar": "jass:VaE thanh thi triển \"Vô Ảnh Ma Cổ\"",
-        "animSteps": "jass:kuva hết gồng \"spell two\""
+        "animSteps": "jass:kuva hết gồng \"spell two\"",
+        "gate": "jass: VaE gồng (1.5s, Huyễn Cổ 2s; chia 1+tốc xuất chiêu) rồi mới phát ở hàm cuối kênh; đổi lệnh thì huỷ (cổ đã trừ lúc bắt đầu)",
+        "timing": "jass:znF V2S=32 → đợt đầu sau 1s, tâm cách gốc 1.5m"
       },
       "coCost": {
         "kind": "VoAnh",
