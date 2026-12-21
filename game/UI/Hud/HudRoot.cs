@@ -221,7 +221,7 @@ public partial class HudRoot : Control
         Target.Refresh(actors, _main.SelectedEntityId);
         Zone.Refresh(s, _main.Net.LocalDungeonState);
         Quests.Refresh(s, _main.Content);
-        Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId);
+        Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId, _main.AutoPlay.State.Sequence.BossActive);
         Resources.Refresh(s);
         Exp.Refresh(s);
         Currency.Refresh(s);
