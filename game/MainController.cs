@@ -131,6 +131,7 @@ public partial class MainController : Node3D
     }
     private bool _attackMoveArmed;
     private VLKT.Presentation.Vfx.SkillVfxDirector _vfxDirector = null!;
+    private BuffFeedback _buffFeedback = null!;
     private string _localPeerKey = "P_1";
     private int _localLevel = 1;
     /// <summary>Thể lực Khinh Công của nhân vật cục bộ theo snapshot host: phần nguyên = điểm đầy, phần lẻ = tiến độ hồi.</summary>
@@ -209,9 +210,16 @@ public partial class MainController : Node3D
         _vfxDirector.DirectHpLoss += (pos, pct) =>
             _floatText.Spawn(pos + Vector3.Up, VLKT.Presentation.FloatKind.HpPercent, pct);
         _vfxDirector.Setup(Content.Skills, World.RawDataDir, (x, z) => World.SampleActorHeight(x, z),
-            id => id.StartsWith("player_") && _actorNodes.TryGetValue("P_" + id.Substring(7), out var n) ? n : (_actorNodes.TryGetValue(id, out var m) ? m : null),
+            ActorNodeForEntity,
             () => $"player_{Multiplayer.GetUniqueId()}", Wc3Cam.Camera);
         Net.OnCombatNetEvent += _vfxDirector.OnCombatEvent;
+        _buffFeedback = new BuffFeedback { Name = "BuffFeedback" };
+        AddChild(_buffFeedback);
+        _buffFeedback.Setup(Content, model => _vfxDirector.Library.Spawn(model, Colors.White), _vfxDirector.HasBuffArt);
+        Net.OnCombatNetEvent += (kind, json) =>
+        {
+            if (!Net.IsHost && kind == CombatNetEvents.Buff && CombatNetEvents.Deserialize<BuffEventDto>(json) is { } be) _buffFeedback.OnBuffEvent(be);
+        };
         _vfxDirector.LocalChannel += (label, seconds, phase) =>
         {
             var bar = Hud.NewHud?.Cast;
@@ -750,6 +758,7 @@ public partial class MainController : Node3D
             }
         }
 
+        UpdateBuffFeedback(delta);
         World.UpdateStreamingAround(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
         Net.ViewFocusPos = new Vector2(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
 
@@ -1112,6 +1121,47 @@ public partial class MainController : Node3D
 
         var localSession = Net.LocalSession;
         if (localSession != null) Hud.RefreshStats(localSession);
+    }
+
+    /// <summary>
+    /// Nút của một thực thể trận đấu: người chơi "player_X" ↔ khoá "P_X", quái "id" ↔ "M_id" (trước đây quái không khớp
+    /// nên hình gắn vào quái — trúng đòn ở ngực, choáng, hào quang địch — không bao giờ hiện).
+    /// </summary>
+    private Node3D? ActorNodeForEntity(string id)
+    {
+        if (id.StartsWith("player_") && _actorNodes.TryGetValue("P_" + id.Substring(7), out var n)) return n;
+        if (_actorNodes.TryGetValue(id, out var m)) return m;
+        return _actorNodes.TryGetValue("M_" + id, out var mob) ? mob : null;
+    }
+
+    /// <summary>Hiệu ứng buff / debuff trên người (BuffFeedback): quét 10 lần/giây các người gần mình.</summary>
+    private void UpdateBuffFeedback(double delta)
+    {
+        if (!_buffFeedback.BeginPass(delta)) return;
+        var localEnt = Net.LocalSession?.Entity;
+        Dictionary<string, CombatEntity>? byId = null;
+        if (Net.IsHost && Net.Combat != null)
+        {
+            byId = new Dictionary<string, CombatEntity>(StringComparer.Ordinal);
+            foreach (var e in Net.Combat.AllEntities()) byId.TryAdd(e.Id, e);
+        }
+        foreach (var (key, node) in _actorNodes)
+        {
+            if (!GodotObject.IsInstanceValid(node) || !node.Visible) continue;
+            bool isMob = key.StartsWith("M_"), isPlayer = key.StartsWith("P_");
+            if (!isMob && !isPlayer) continue;
+            if (new Vector2(node.GlobalPosition.X - _localPos.X, node.GlobalPosition.Z - _localPos.Z).LengthSquared() > 40f * 40f) continue;
+            if (isMob && ActorInfos.Get(key) is { Hp: <= 0 }) continue;
+            string entityId = isMob ? key[2..] : "player_" + key[2..];
+            bool isLocal = key == _localPeerKey;
+            IEnumerable<SeenBuff> buffs;
+            if (isLocal && localEnt != null) buffs = localEnt.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining));
+            else if (byId != null && byId.TryGetValue(entityId, out var ent)) buffs = ent.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining));
+            else buffs = _buffFeedback.EventBuffsOf(entityId);
+            bool names = key == _selectedEntityId || isMob && ActorInfos.Get(key) is { IsBoss: true };
+            _buffFeedback.Observe(entityId, node, buffs, isLocal, names, debuffsOnly: isMob);
+        }
+        _buffFeedback.EndPass();
     }
 
     /// <summary>Nhân vật mình: luôn có thanh nội lực dưới thanh máu và các thanh debuff đếm ngược trên đầu.</summary>
