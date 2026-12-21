@@ -132,6 +132,20 @@ public class ChannelBarLifecycleTests
         Assert.Equal("end", ch.Last().Phase);
     }
 
+    [Fact]
+    public void ThatBao_ChannelEndsAfterSixSeconds()
+    {
+        // BRDy là ANcl follow-through 6 s: gyvv chỉ tích khi lệnh thunderclap còn → tối đa 6 s dù yếu quyết nâng trần.
+        var (w, hero, all, _) = World("thieu_lam", "vt");
+        hero.SkillLevels["thieu_lam_vt_02"] = 1;
+        hero.MaxNoKhi = 40;
+        hero.NoKhi = 0;
+        Assert.True(w.TryCast(hero, Db.Skills["thieu_lam_vt_02"], null, 0, 0, out _, out var err), err);
+        CombatTestKit.Run(w, hero, all.Skip(1), 6.2);
+        Assert.False(w.IsChanneling(hero));
+        Assert.InRange(hero.NoKhi, 15, 25); // 1 + 15 nhịp .4 s (+ Nhập Thần Tọa Chiếu)
+    }
+
     [Theory]
     [InlineData("thuy_yen_03", "Linh Miêu Vận", 5)]
     [InlineData("thuy_yen_05", "Mị Hoa", 3)]

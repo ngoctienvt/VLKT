@@ -25965,7 +25965,7 @@
       "targeting": "self",
       "anim": "Spell Four",
       "animSpeed": 2,
-      "channelSeconds": 15,
+      "channelSeconds": 6,
       "noKhiTickSeconds": 0.4,
       "noKhiTickMinSeconds": 0.1875
     },
@@ -26065,7 +26065,7 @@
       "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff.",
       "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80).",
       "vfxBuffArt": "object data: BRDy→OdaB→A01P AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)",
-      "channel": "jass:tjtpe/zBG/gyvv gồng tối đa 15s, mỗi F9=.4/(1+Bu)≥.1875 +1 ô Tụ Khí (+proc), đầy ô hoặc đổi lệnh thì dừng",
+      "channel": "object BRDy ANcl follow-through (Ncl1) = 6s, order thunderclap; gyvv chỉ tích khi lệnh còn là thunderclap → tích tối đa 6s (bộ đếm SQx 15s của zBG không bao giờ chạm). Đi/đánh/thi triển chiêu khác thì dừng.",
       "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%",
       "basicAttackProc": "jass:qGlqx: đòn đánh thường khi mang OdaB (lúc vung đòn, không cần trúng)"
     }
