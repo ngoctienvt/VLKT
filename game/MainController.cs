@@ -1093,6 +1093,7 @@ public partial class MainController : Node3D
             {
                 var ctx = new VLKT.Presentation.OverheadContext(_localPeerKey, _selectedEntityId, HoverKey, _localLevel, _localPos);
                 VLKT.Presentation.ActorOverhead.Update(node, kind, key, name, level, chuyenSinh, hp, maxHp, isBoss, ctx);
+                if (key == _localPeerKey) UpdateLocalOverheadExtras(node);
             }
         }
 
@@ -1111,6 +1112,18 @@ public partial class MainController : Node3D
 
         var localSession = Net.LocalSession;
         if (localSession != null) Hud.RefreshStats(localSession);
+    }
+
+    /// <summary>Nhân vật mình: luôn có thanh nội lực dưới thanh máu và các thanh debuff đếm ngược trên đầu.</summary>
+    private void UpdateLocalOverheadExtras(Node3D node)
+    {
+        var bar = node.GetNodeOrNull<OverheadHpBar>(OverheadHpBar.NodeName);
+        var e = Net.LocalSession?.Entity;
+        if (bar == null) return;
+        if (e == null) { bar.SetMana(null); bar.SetDebuffs(System.Array.Empty<BuffInstance>()); return; }
+        double maxMp = e.GetEffectiveStats().MaxMp;
+        bar.SetMana(maxMp > 0 ? e.CurrentMp / maxMp : 0);
+        bar.SetDebuffs(e.Buffs.ActiveBuffs);
     }
 
     private string ResolveLootModelPath(string lootItemId, out float dropScale)
