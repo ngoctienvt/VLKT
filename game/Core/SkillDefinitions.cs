@@ -74,6 +74,11 @@ public sealed class VfxChannel
 public sealed class VfxStep
 {
     public bool OnChannelPulse { get; set; }
+    /// <summary>
+    /// Hiện ngay khi bắt đầu gồng và huỷ lúc gồng xong / bị ngắt (map gốc AddSpecialEffect(Target) ở hàm bắt đầu kênh, DestroyEffect ở cuối kênh).
+    /// Chỉ dùng cho attach (gắn người thi triển tại Anchor) và point (đặt tại Anchor). Hold &gt; 0 = huỷ sớm sau Hold giây.
+    /// </summary>
+    public bool DuringChannel { get; set; }
     public string Kind { get; set; } = "point";
     public string Model { get; set; } = "";
     public string Anchor { get; set; } = "target";   // chest | origin | overhead | target | caster
@@ -100,6 +105,8 @@ public sealed class VfxStep
     public double StopRadius { get; set; }
     public double Scale { get; set; } = 1.0;
     public string EndModel { get; set; } = "";
+    /// <summary>sweep: các model đặt thêm tại điểm dừng cùng EndModel (map gốc zmo: TLTG_effect2 + effect1 + BuddhistRoar).</summary>
+    public List<string> EndModels { get; set; } = new();
     public List<double> BranchAngles { get; set; } = new();
     public double BranchScale { get; set; } = 1.0;
     public double? BranchHeightOffset { get; set; }
@@ -870,8 +877,12 @@ public sealed class SkillDefinition
     public Dictionary<string, string> Sources { get; set; } = new();
 
     public double ManaAtLevel(int level) => ManaCost + ManaCostPerLevel * Math.Max(0, level - 1);
+    /// <summary>Giãn cách tăng/giảm theo cấp: Cooldown + CooldownPerLevel × (cấp − 1) (VDB Tàn Ảnh Quyết 52−2L: 50 → 32 giây).</summary>
+    public double CooldownPerLevel { get; set; }
+    public double CooldownAtLevel(int level) => Math.Max(0, Cooldown + CooldownPerLevel * Math.Max(0, level - 1));
     public double CooldownFor(CombatEntity e) =>
-        e.MatTich.CooldownOf(Slot) ?? ((CaoCapCooldown > 0 && e.MatTichTier >= 2) ? CaoCapCooldown : Cooldown);
+        e.MatTich.CooldownOf(Slot) ?? ((CaoCapCooldown > 0 && e.MatTichTier >= 2) ? CaoCapCooldown
+            : CooldownAtLevel(Math.Max(1, e.SkillLevels.GetValueOrDefault(Id, 1))));
 }
 
 public interface ISkillHook

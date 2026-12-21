@@ -342,7 +342,7 @@ public class SkillIdMigrationTests
                 var e = s.Effects[i];
                 if (e.Kind == SkillEffectKind.ApplyBuff)
                 {
-                    if (e.Buff == null) bad.Add($"{s.Id}.effects[{i}]: ApplyBuff thiếu buff");
+                    if (e.Buff == null) { if (e.RemoveTargetBuffIds.Count == 0 && e.CopyBuff == null) bad.Add($"{s.Id}.effects[{i}]: ApplyBuff thiếu buff"); }
                     else if (!e.Buff.IsDebuff && e.TargetTeam == TargetTeam.Enemy) bad.Add($"{s.Id}.effects[{i}]: buff có lợi nhắm Enemy");
                     else if (e.Buff.IsDebuff && e.TargetTeam == TargetTeam.Self) bad.Add($"{s.Id}.effects[{i}]: debuff nhắm Self");
                 }

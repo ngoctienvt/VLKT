@@ -541,7 +541,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Channel",
         "channelSeconds": 180,
         "buffEndsWithChannel": true,
         "barLabel": "Khất Thiên Thảo Địa"
@@ -905,10 +905,8 @@
           {
             "kind": "point",
             "model": "CBQ_khatthien.mdl",
-            "anchor": "target",
-            "at": 0,
-            "every": 0.15,
-            "repeat": 17
+            "anchor": "caster",
+            "at": 0
           },
           {
             "kind": "sweep",
@@ -935,6 +933,18 @@
             "at": 3,
             "speed": 15,
             "distance": 23.4375
+          },
+          {
+            "kind": "attach",
+            "model": "Phoenix_Missile_mini.mdl",
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "Phoenix_Missile_mini.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
           }
         ]
       },
@@ -1032,7 +1042,7 @@
         ]
       },
       "sources": {
-        "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl",
+        "vfx": "jass:fjjt SNT=CBQ_khatthien một lần tại chỗ người thi triển; SNy=Phoenix_Missile_mini gắn hai tay tới hết chiêu (nfk4z); zEM SpF=CBQ_gianglong mỗi chưởng, Spg=EFF_hoalong2 chưởng cuối",
         "castBar": "jass:VaE thanh thi triển \"Giáng Long Thập Bát\"",
         "animSteps": "jass:nfk4z SNP==3 (nhịp 18 × .15s) \"spell three\""
       },

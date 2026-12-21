@@ -70,6 +70,14 @@
             "every": 0.3125,
             "repeatFromCast": true,
             "distance": 12.5
+          },
+          {
+            "kind": "attach",
+            "model": "FireBallMissile.mdl",
+            "anchor": "hand right",
+            "at": 0.3125,
+            "every": 0.3125,
+            "repeatFromCast": true
           }
         ]
       },
@@ -109,7 +117,7 @@
         "anim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zmY DTc=TLTT_phuhokhicong.mdl",
+        "vfx": "jass:zmY DTc=TLTT_phuhokhicong.mdl; zm3 DTd=FireBallMissile gắn tay phải mỗi lần phóng",
         "matTich": "jass:zm3 OV = qd (W9) + qo (uO), ysdc = L+7+KP+OV, chỉ kẹp 80 khi không có uO."
       },
       "matTich": [
@@ -928,6 +936,18 @@
             "kind": "hit",
             "anchor": "chest",
             "model": "TLTT_targeteffect1.mdl"
+          },
+          {
+            "kind": "attach",
+            "model": "TLTT_daloipha.mdl",
+            "anchor": "origin",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "TLVT_cadiepthoai.mdl",
+            "anchor": "origin",
+            "at": 0
           }
         ]
       },
@@ -993,7 +1013,7 @@
         "barLabel": "Đại Lực Kim Cang"
       },
       "sources": {
-        "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl",
+        "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl; dOhzy SAf=TLTT_daloipha gắn origin suốt lúc gồng (huỷ ở hj8od); hj8od gồng xong SAW=TLVT_cadiepthoai gắn origin",
         "matTich": "jass:zcq W9: ysdc += qd, không kẹp 80; uO: zcA tăng sát thương nội công qo% 10s.",
         "kinhMachNx30": "jass:zcq L59783 rN=2, rt=.2Nx[30]: đợt 2 sau 10 flaj, sát thương ×rt."
       },
@@ -1068,6 +1088,23 @@
           {
             "kind": "hit",
             "model": "TLTT_targeteffect5.mdl",
+            "at": 1,
+            "every": 1,
+            "repeat": 10
+          },
+          {
+            "kind": "attach",
+            "model": "TLTT_nguchuyenchi.mdl",
+            "anchor": "chest",
+            "at": 1,
+            "every": 1,
+            "repeat": 10
+          },
+          {
+            "kind": "scatter",
+            "model": "TLTT_loianpha.mdl",
+            "anchor": "caster",
+            "radius": 6.25,
             "at": 1,
             "every": 1,
             "repeat": 10
@@ -1155,7 +1192,7 @@
         "barLabel": "Tẩy Tủy Kinh"
       },
       "sources": {
-        "vfx": "jass:kRd0/zBc TLTT_taytuykinh.mdl + TLTT_tranphaiphat.mdl + TLTT_targeteffect5.mdl; âm thanh batdongsound.mp3",
+        "vfx": "jass:kRd0/zBc TLTT_taytuykinh.mdl + TLTT_tranphaiphat.mdl + TLTT_targeteffect5.mdl; âm thanh batdongsound.mp3; ehk6 mỗi 32 tick S5q=TLTT_nguchuyenchi gắn ngực; tqnb mỗi 32 tick S5A=TLTT_loianpha ngẫu nhiên ±200wc3 quanh tượng phật xoay bán kính 200wc3",
         "matTich": "jass:ehk6 W9: mỗi 32 nhịp hồi qd% sinh lực tối đa khi còn gồng; kRd0 uO: z8m(Ab, qo%) suốt 10s."
       },
       "matTich": [

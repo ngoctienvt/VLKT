@@ -552,7 +552,16 @@
             "speed": 15,
             "distance": 14.0625,
             "stopRadius": 1.5625,
-            "endModel": "TLTG_BuddhistRoar.mdl"
+            "endModel": "TLTG_BuddhistRoar.mdl",
+            "endModels": [
+              "TLTG_effect2.mdl",
+              "TLTG_effect1.mdl"
+            ]
+          },
+          {
+            "kind": "hit",
+            "model": "TLVT_effect1.mdl",
+            "anchor": "target"
           }
         ]
       },
@@ -604,7 +613,7 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:qw3yj SkT=TLTG_BuddhaSpirit.mdl; zm1 Dfn=TLTG_nhienmocdp3.mdl; zmo DfX/DfK/DfC=TLTG_effect2/effect1/BuddhistRoar.mdl"
+        "vfx": "jass:qw3yj SkT=TLTG_BuddhaSpirit.mdl; zm1 Dfn=TLTG_nhienmocdp3.mdl; zmo DfX/DfK/DfC=TLTG_effect2/effect1/BuddhistRoar.mdl; zmo đặt cả 3 model tại điểm nổ, zV5(DfA=TLVT_effect1) tại mỗi địch trúng"
       }
     },
     "8": {

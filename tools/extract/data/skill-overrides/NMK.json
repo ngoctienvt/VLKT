@@ -538,6 +538,12 @@
             "model": "NMK_buffcast2.mdl",
             "anchor": "target",
             "at": 0
+          },
+          {
+            "kind": "attach",
+            "model": "ManaDrainCaster.mdl",
+            "anchor": "origin",
+            "duringChannel": true
           }
         ]
       },
@@ -612,7 +618,7 @@
         "barLabel": "Lưu Thủy Quyết"
       },
       "sources": {
-        "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl",
+        "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl; gd8vn SIp=ManaDrainCaster gắn origin suốt lúc gồng",
         "kinhMachNx15": "jass:zdQ L67294 ysdc = L+7+KP+4Nx[15], có Nx15 thì bỏ trần 80."
       },
       "matTich": [

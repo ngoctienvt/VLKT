@@ -206,7 +206,7 @@
             ],
             "anglesRelative": true,
             "at": 0,
-            "speed": 4.0,
+            "speed": 4,
             "distance": 10.78125
           },
           {
@@ -226,7 +226,7 @@
           "statScalePerLevel": 0.9,
           "lineWidth": 3.75,
           "length": 10.78125,
-          "travelSpeed": 4.0,
+          "travelSpeed": 4,
           "sources": {
             "damage": "jass:zmM/sl992/zmv/xgul channel 1.5s (haste), oImzt=640wc3 (10m), r=120wc3, z8y(2.1+0.9L) (L1=300%)",
             "matTich": "jass:zmM si40 −(qd12+qd4)%, Sy8 ×(1+qo4%)",
@@ -787,6 +787,18 @@
             "at": 0,
             "every": 1,
             "repeat": 15
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "NDTH_thoithitakhi.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
           }
         ]
       },
@@ -834,7 +846,7 @@
         "endAnim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:zOj kP=NDCS_vanco2.mdl",
+        "vfx": "jass:zOj kP=NDCS_vanco2.mdl; zOe Vzz=NDTH_thoithitakhi gắn hai tay suốt lúc gồng",
         "coCost": "jass:dWwgf DIZ[7] 5",
         "sectGearXF": "jass:77740 zOe XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1.",

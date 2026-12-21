@@ -1038,6 +1038,22 @@
             "model": "DGC_kymonthuan_buf.mdl",
             "anchor": "origin",
             "hold": 5
+          },
+          {
+            "kind": "attach",
+            "model": "AIilTarget.mdl",
+            "anchor": "origin",
+            "at": 0.03125,
+            "every": 1,
+            "repeat": 5
+          },
+          {
+            "kind": "point",
+            "model": "DGT_effect14.mdl",
+            "anchor": "caster",
+            "at": 0.03125,
+            "every": 1,
+            "repeat": 5
           }
         ]
       },
@@ -1110,7 +1126,7 @@
         ]
       },
       "sources": {
-        "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl",
+        "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl; pGt3 mỗi 32 tick (S0Y=32, 5s): S05=DGT_effect14 tại khiên + S0Q=AIilTarget gắn origin",
         "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\"",
         "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5}",
         "animSteps": "jass:pGt3 S0Y==32 mỗi 32×flaj \"attack\" trong 5s, time scale .5"
@@ -1397,7 +1413,7 @@
         "anim": "Spell Three",
         "animSteps": [
           {
-            "at": 1.0,
+            "at": 1,
             "anim": "Spell Slam",
             "speed": 1
           }

@@ -70,7 +70,7 @@
             "id": "buff_tlvt_that_bao",
             "name": "Thất Bảo Quyền Pháp",
             "isDebuff": false,
-            "duration": 1000000000.0,
+            "duration": 1000000000,
             "modifiers": [
               {
                 "source": "buff_tlvt_that_bao",
@@ -93,7 +93,7 @@
               "perLevel": 1
             }
           ],
-          "buffDurationBase": 1000000000.0,
+          "buffDurationBase": 1000000000,
           "procs": [
             {
               "name": "Nhập Thần Tọa Chiếu",
@@ -1162,22 +1162,82 @@
             "kind": "attach",
             "model": "TLVT_mattichbuff.mdl",
             "anchor": "origin",
-            "hold": 3.45
+            "hold": 2.15625
           },
           {
             "kind": "point",
             "model": "TLVT_tranphaibuddha.mdl",
             "anchor": "caster",
-            "at": 0
+            "at": 0,
+            "hold": 2.15625,
+            "scale": 0.8,
+            "face": true
           },
           {
-            "kind": "scatter",
+            "kind": "sweep",
             "model": "TLVT_tranphaichuong.mdl",
-            "anchor": "target",
-            "radius": 3.125,
-            "at": 0.15,
-            "every": 0.15,
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 23.4375,
+            "scale": 3,
+            "heightOffset": 0.78125,
+            "at": 0.09375,
+            "every": 0.09375,
+            "repeat": 19,
+            "endModel": "TLVT_tranphaitarget.mdl"
+          },
+          {
+            "kind": "sweep",
+            "model": "TLVT_lahantran2.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 23.4375,
+            "heightOffset": 1.875,
+            "at": 0.09375,
+            "every": 0.09375,
             "repeat": 19
+          },
+          {
+            "kind": "sweep",
+            "model": "TLVT_tranphaichuong.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 23.4375,
+            "scale": 4.5,
+            "heightOffset": 0.78125,
+            "at": 2.15625,
+            "endModel": "TLVT_tranphaitarget.mdl"
+          },
+          {
+            "kind": "sweep",
+            "model": "TLVT_lahantran2.mdl",
+            "from": "caster",
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "speed": 15,
+            "distance": 23.4375,
+            "scale": 2,
+            "heightOffset": 2.8125,
+            "at": 2.15625
+          },
+          {
+            "kind": "hit",
+            "model": "TLVT_tranphaitarget.mdl",
+            "anchor": "target"
           }
         ]
       },
@@ -1191,7 +1251,7 @@
             "id": "buff_tlvt_nhu_lai_cc",
             "name": "Như Lai Thần Chưởng",
             "isDebuff": false,
-            "duration": 3.45,
+            "duration": 2.15625,
             "modifiers": [
               {
                 "source": "buff_tlvt_nhu_lai_cc",
@@ -1205,50 +1265,66 @@
           }
         },
         {
-          "kind": "AoE",
+          "kind": "Projectile",
           "damageKind": "Internal",
-          "shape": "TargetCircle",
           "element": "Kim",
           "statScale": 3.5,
           "statScalePerLevel": 1.5,
-          "radius": 3.125,
-          "waves": 19,
-          "waveInterval": 0.15,
-          "delay": 0.15,
+          "delay": 0.09375,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
-            "damage": "jass:lUanf/zmK 19 chưởng z8y(3.5+1.5L) r=200wc3=3.125m, hệ Kim, bỏ qua né, ×1.5 quái thường"
-          }
+            "damage": "jass:iNreb/zmK 19 chưởng (SYL 0..18, mỗi 3 tick = .09375s) z8y(3.5+1.5L); chưởng bay theo hướng thi triển icwrl=30wc3/tick=15m/s, mrhl=$5DC=1500wc3=23.4375m, bắt đầu cách người 100wc3, r=$C8=200wc3 (mỗi chưởng trúng mỗi địch 1 lần), hệ Kim, bỏ qua né, ×1.5 quái thường"
+          },
+          "shape": "Line",
+          "lineWidth": 6.25,
+          "length": 23.4375,
+          "travelSpeed": 15,
+          "missileStartOffset": 1.5625,
+          "waves": 19,
+          "waveInterval": 0.09375
         },
         {
-          "kind": "AoE",
+          "kind": "Projectile",
           "damageKind": "Internal",
-          "shape": "TargetCircle",
           "element": "Kim",
           "statScale": 10.5,
           "statScalePerLevel": 4.5,
-          "radius": 4.6875,
-          "delay": 3.1,
+          "delay": 2.15625,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
-            "damage": "jass:lUanf/zmX Vạn Phật Triều Tôn z8y(10.5+4.5L) r=300wc3=4.6875m, hệ Kim, bỏ qua né, ×1.5 quái thường"
-          }
+            "damage": "jass:iNreb/zmX SYL==22 (2.0625s) Vạn Phật Triều Tôn z8y(10.5+4.5L) bay như chưởng (jG1f), r=$12C=300wc3=4.6875m, hệ Kim, bỏ qua né, ×1.5 quái thường"
+          },
+          "shape": "Line",
+          "lineWidth": 9.375,
+          "length": 23.4375,
+          "travelSpeed": 15,
+          "missileStartOffset": 1.5625
         }
       ],
       "cast": {
         "targeting": "point",
         "pointRange": 9.375,
-        "channelSeconds": 3.45,
+        "channelSeconds": 2.15625,
         "anim": "Spell Four",
         "animSpeed": 4,
         "barLabel": "Như Lai Thần Chưởng",
-        "cancelStrikesOnInterrupt": true
+        "cancelStrikesOnInterrupt": true,
+        "barSeconds": 3.45,
+        "animSteps": [
+          {
+            "at": 0.09375,
+            "anim": "Attack - 1",
+            "every": 0.09375,
+            "count": 23
+          }
+        ]
       },
       "sources": {
-        "vfx": "jass:lUanf TLVT_tranphaibuddha.mdl + TLVT_mattichbuff.mdl + TLVT_tranphaichuong.mdl",
-        "matTich": "jass:lUanf W9: SYz×(1+qd%) (Vạn Phật Triều Tôn); uO: SYV×(1+qo%) (19 chưởng); iNreb: lệnh đổi thì dừng (SYL=23), có uO thì zmX phát ngay."
+        "vfx": "jass:lUanf SYl=TLVT_tranphaibuddha (.8, tới hết chiêu) + SYc=TLVT_mattichbuff; zmK mỗi chưởng SYx=TLVT_tranphaichuong (×3, Z+50) + SY0=TLVT_lahantran2 (×1, Z+120) bay cùng nhau; zmX ×4.5 / ×2 (Z+180); rCj8h/jG1f SYb=TLVT_tranphaitarget tại mỗi địch trúng và điểm cuối",
+        "matTich": "jass:lUanf W9: SYz×(1+qd%) (Vạn Phật Triều Tôn); uO: SYV×(1+qo%) (19 chưởng); iNreb: lệnh đổi thì dừng (SYL=23), có uO thì zmX phát ngay.",
+        "channel": "jass:lUanf VaE 3.45s chỉ là thanh; iNreb dừng khi SYL ≥ 23 (23×3 tick = 2.156s), gỡ fT+100; mỗi nhịp SetUnitAnimation \"attack\" (TimeScale 4)"
       },
       "matTich": [
         {

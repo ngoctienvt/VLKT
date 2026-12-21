@@ -367,6 +367,18 @@
           "sources": {
             "cleanse": "jass:hpjb GetRandomReal(0,100) ≤ 25+5L → UnitRemoveAbility(BL,uW)"
           }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "removeTargetBuffIds": [
+            "vdb_tan_anh_quyet"
+          ],
+          "sources": {
+            "mark": "jass:hpjb/nHzbb UnitRemoveAbility(B01C, Sdy HX6M): gỡ dấu Tàn Ảnh Quyết"
+          }
         }
       ],
       "cast": {
@@ -490,55 +502,32 @@
           "targetTeam": "Self",
           "radius": 0.1,
           "buff": {
-            "id": "buff_vdb_tan_anh",
-            "name": "Tàn Ảnh Quyết (Vô Địch)",
+            "id": "vdb_tan_anh_an_than",
+            "name": "Tàn Ảnh Quyết (ẩn thân)",
             "isDebuff": false,
-            "duration": 6,
-            "modifiers": [
-              {
-                "source": "buff_vdb_tan_anh",
-                "stat": "BaoKich",
-                "value": 999
-              },
-              {
-                "source": "buff_vdb_tan_anh",
-                "stat": "CritCapBonus",
-                "value": 50
-              }
-            ],
-            "victimStatPctMods": [
-              {
-                "stat": "ChinhXac",
-                "pct": 9,
-                "add": true
-              },
-              {
-                "stat": "BaoKich",
-                "pct": 0,
-                "add": true
-              }
-            ]
+            "duration": 45,
+            "modifiers": [],
+            "stealth": true,
+            "stealthFadeSeconds": 0.6
           },
-          "buffMods": [
-            {
-              "stat": "TangStNgoaiPct",
-              "base": 0.5,
-              "perLevel": 0.08
-            },
-            {
-              "stat": "StBaoKichPct",
-              "base": 0,
-              "perLevel": 0
-            },
-            {
-              "stat": "ControlImmunePct",
-              "base": 0,
-              "perLevel": 0
-            }
-          ],
-          "buffDurationBase": 6,
           "sources": {
-            "buff": "jass:zBH/zB2 trạng thái Vô Địch 6s +1000% chính xác, +999 bạo kích, +50+8L% sát thương ngoại; unmodeled ẩn thân 45s"
+            "stealth": "w3a:VqcX gốc AOwk (Wind Walk) 45s, dataA thời gian mờ .6s, buff B01C; ra chiêu / đánh thường thì mất"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "vdb_tan_anh_quyet",
+            "name": "Tàn Ảnh Quyết",
+            "isDebuff": false,
+            "duration": 30,
+            "modifiers": []
+          },
+          "sources": {
+            "mark": "jass:zBH UnitAddAbility(HX6M) STy=R2I(30/flaj) → dấu 30s; Càn Khôn Quyết (bmlk9) gặp dấu thì gỡ và gọi zB2 (Vô Địch); Bắc Đẩu Trận (nHzbb) và Lục Khí Hóa Ngọc Công (hpjb) chỉ gỡ dấu"
           }
         }
       ],
@@ -549,28 +538,10 @@
       },
       "sources": {
         "vfx": "jass:zBH không có model riêng",
-        "animation": "jass:ngqli/zBH L71991-71992"
+        "animation": "jass:ngqli/zBH L71991-71992",
+        "buff": "jass:ngqli/zBH ẩn thân Wind Walk 45s + dấu HX6M 30s; Vô Địch zB2 chuyển sang Càn Khôn Quyết (bmlk9)"
       },
-      "matTich": [
-        {
-          "path": "Effects[0].Buff.VictimStatPctMods[1].Pct",
-          "op": "set",
-          "scale": 0.01
-        },
-        {
-          "path": "Effects[0].BuffMods[1].Base",
-          "op": "set",
-          "caoCap": true,
-          "scale": 0.01
-        },
-        {
-          "path": "Effects[0].BuffMods[2].Base",
-          "op": "set",
-          "caoCap": true,
-          "base": 100,
-          "scale": 0
-        }
-      ]
+      "matTich": []
     },
     "9": {
       "tags": [
@@ -742,6 +713,69 @@
           "sources": {
             "buff": "jass:zne uO ô 3 VFk=qo% → zn5 4s: Og +.2, Bc +VFk"
           }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "buff": {
+            "id": "buff_vdb_tan_anh",
+            "name": "Tàn Ảnh Quyết (Vô Địch)",
+            "isDebuff": false,
+            "duration": 6,
+            "modifiers": [
+              {
+                "source": "buff_vdb_tan_anh",
+                "stat": "BaoKich",
+                "value": 999
+              },
+              {
+                "source": "buff_vdb_tan_anh",
+                "stat": "CritCapBonus",
+                "value": 50
+              }
+            ],
+            "victimStatPctMods": [
+              {
+                "stat": "ChinhXac",
+                "pct": 9,
+                "add": true
+              },
+              {
+                "stat": "BaoKich",
+                "pct": 0,
+                "add": true
+              }
+            ]
+          },
+          "buffMods": [
+            {
+              "stat": "TangStNgoaiPct",
+              "base": 0.5,
+              "perLevel": 0.08
+            },
+            {
+              "stat": "StBaoKichPct",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "ControlImmunePct",
+              "base": 0,
+              "perLevel": 0
+            }
+          ],
+          "buffDurationBase": 6,
+          "sources": {
+            "buff": "jass:zBH/zB2 trạng thái Vô Địch 6s +1000% chính xác, +999 bạo kích, +50+8L% sát thương ngoại; unmodeled ẩn thân 45s",
+            "trigger": "jass:bmlk9 GetUnitAbilityLevel(lA,Sdy)>0 → UnitRemoveAbility(B01C, Sdy) + zB2 (Vô Địch 6s, cấp ô 8)"
+          },
+          "enabled": false,
+          "removeTargetBuffIds": [
+            "vdb_tan_anh_quyet"
+          ],
+          "levelFromSkillId": "vo_dang_tg_08"
         }
       ],
       "cast": {
@@ -786,6 +820,33 @@
           "slot": 3,
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "path": "Effects[2].Enabled",
+          "op": "enable",
+          "always": true,
+          "requireCasterBuff": "vdb_tan_anh_quyet"
+        },
+        {
+          "path": "Effects[2].Buff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "scale": 0.01,
+          "slot": 8
+        },
+        {
+          "path": "Effects[2].BuffMods[1].Base",
+          "op": "set",
+          "caoCap": true,
+          "scale": 0.01,
+          "slot": 8
+        },
+        {
+          "path": "Effects[2].BuffMods[2].Base",
+          "op": "set",
+          "caoCap": true,
+          "base": 100,
+          "scale": 0,
+          "slot": 8
         }
       ]
     },
@@ -846,6 +907,18 @@
           "buffDurationBase": 180,
           "sources": {
             "buff": "jass:zxh A1==11 180s +8+2L% tốc xuất chiêu, +16+2L% ST nội ngoại, +4+1L% tỉ lệ phụ hiệu"
+          }
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "removeTargetBuffIds": [
+            "vdb_tan_anh_quyet"
+          ],
+          "sources": {
+            "mark": "jass:hpjb/nHzbb UnitRemoveAbility(B01C, Sdy HX6M): gỡ dấu Tàn Ảnh Quyết"
           }
         }
       ],
@@ -1060,13 +1133,24 @@
             "kind": "point",
             "model": "VDB_batquaieffect1.mdl",
             "anchor": "caster",
-            "at": 0.4
+            "at": 0.25
           },
           {
             "kind": "point",
             "model": "VDB_thaicucthancong.mdl",
             "anchor": "caster",
-            "at": 1
+            "at": 0.75
+          },
+          {
+            "kind": "point",
+            "model": "VDB_thieuameffect.mdl",
+            "anchor": "caster",
+            "at": 1.375
+          },
+          {
+            "kind": "hit",
+            "model": "VDB_cankhonquyet.mdl",
+            "anchor": "target"
           }
         ]
       },
@@ -1112,12 +1196,13 @@
           "statScalePerLevel": 0.9,
           "radius": 4.6875,
           "waves": 2,
-          "waveInterval": 0.15,
+          "waveInterval": 0.125,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
             "damage": "jass:kXsz/aXxdh thức 1 (Lưỡng Nghi): 2 đợt z8U(2.1+0.9L) (L1=300%) r=$12C=300wc3, hệ Thổ"
-          }
+          },
+          "delay": 0.375
         },
         {
           "kind": "AoE",
@@ -1128,8 +1213,8 @@
           "statScalePerLevel": 1.5,
           "radius": 4.6875,
           "waves": 4,
-          "waveInterval": 0.15,
-          "delay": 0.4,
+          "waveInterval": 0.125,
+          "delay": 0.75,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
@@ -1144,13 +1229,13 @@
           "statScale": 4.9,
           "statScalePerLevel": 2.1,
           "radius": 4.6875,
-          "waves": 8,
-          "waveInterval": 0.15,
-          "delay": 1.1,
+          "waves": 10,
+          "waveInterval": 0.125,
+          "delay": 1.375,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
-            "damage": "jass:kXsz/aXxdh thức 3 (Bát Quái): 8 đợt z8U(4.9+2.1L) (L1=700%) r=$12C=300wc3, hệ Thổ"
+            "damage": "jass:kXsz/aXxdh thức 3 (Bát Quái): VdA 10..1 = 10 đợt (mô tả ghi 8) z8U(4.9+2.1L) (L1=700%) r=$12C=300wc3, hệ Thổ"
           }
         },
         {
@@ -1191,7 +1276,8 @@
         "anim": "Spell Two"
       },
       "sources": {
-        "vfx": "jass:kXsz/aXxdh VDB_thaicucdragon.mdl + VDB_batquaieffect1.mdl + VDB_thaicucthancong.mdl"
+        "vfx": "jass:kXsz Vd9=VDB_thaicucdragon; aXxdh VdA==19 Vda=VDB_batquaieffect1, ==15 Vdv=VDB_thaicucthancong, ==10 VdP=VDB_thieuameffect, mỗi địch trúng zV5(Vdr=VDB_cankhonquyet)",
+        "timing": "jass:aXxdh Vdu=.1 → mỗi 4 tick (.125s), VdA 20→0: 19 Bát Quái hình, 18-17 thức 1, 15-12 thức 2, 10-1 thức 3"
       },
       "matTich": [
         {

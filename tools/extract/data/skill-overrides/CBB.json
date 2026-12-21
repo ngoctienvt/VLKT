@@ -546,7 +546,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Channel",
         "channelSeconds": 180,
         "buffEndsWithChannel": true,
         "barLabel": "Khất Thiên Thảo Địa"

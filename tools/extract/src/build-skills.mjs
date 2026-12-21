@@ -51,6 +51,8 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       requiredChuyenSinh: rq.requiredChuyenSinh ?? 0, requiredLevelBase: rq.baseLevel ?? 0,
       requiredLevelStep: rq.levelStep ?? 0, skillPointCost: rq.skillPointCost ?? 1,
       castTime: 0, cooldown: passive ? 0 : (o.cooldown ?? cd?.[0] ?? slot.objectData.cooldown ?? 0),
+      // levelUp đặt giãn cách theo cấp (VDB Tàn Ảnh Quyết 52-2L): giữ bước tăng mỗi cấp.
+      ...(!passive && (o.cooldownPerLevel ?? (cd?.[1] != null && cd[0] != null ? cd[1] - cd[0] : 0)) ? { cooldownPerLevel: o.cooldownPerLevel ?? cd[1] - cd[0] } : {}),
       ...(o.noKhiCost ? { noKhiCost: o.noKhiCost } : {}),
       ...(o.noKhiGain ? { noKhiGain: o.noKhiGain } : {}),
       ...(o.basicAttackNoKhiGain ? { basicAttackNoKhiGain: o.basicAttackNoKhiGain } : {}),

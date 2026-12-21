@@ -497,7 +497,14 @@ public sealed partial class CombatWorld
         // tnidv: thời gian và xác suất phụ hiệu của Phá Ma Chú lấy cấp ô 4 chứ không phải ô của chính chiêu.
         int lvB = eff.LevelFromSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(eff.LevelFromSkillId, 0) : res.Level;
         if (eff.CopyBuff is { } copy) { ApplyCopiedBuff(caster, copy, res); return; }
-        if (eff.Buff == null) return;
+        if (eff.Buff == null)
+        {
+            // Hiệu lực chỉ gỡ buff (VDB Bắc Đẩu Trận / Lục Khí Hóa Ngọc Công gỡ dấu Tàn Ảnh Quyết HX6M).
+            if (eff.RemoveTargetBuffIds.Count > 0)
+                foreach (var r in HealTargets(caster, eff, res).ToList())
+                    foreach (var id in eff.RemoveTargetBuffIds) r.Buffs.Remove(id);
+            return;
+        }
         if (eff.MatchLastZoneElement && caster.LastZoneElement == null)
         {
             // JASS xkhy: thi triển Phụ Kỳ Lệnh khi chưa có Trận Kỳ sẽ xóa bỏ trạng thái.
