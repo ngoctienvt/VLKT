@@ -1,7 +1,9 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-set "GODOT=%~dp0..\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe"
+set "GODOT=%~dp0Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe"
+if not exist "%GODOT%" set "GODOT=%~dp0..\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe"
+if not exist "%GODOT%" (echo [LOI] Khong tim thay Godot 4.7.2 mono trong thu muc du an hoac thu muc cha & pause & exit /b 1)
 if exist "%~dp0..\_tools\dotnet\dotnet.exe" (set "DOTNET_ROOT=%~dp0..\_tools\dotnet" & set "PATH=%~dp0..\_tools\dotnet;%PATH%" & set "DOTNET_MULTILEVEL_LOOKUP=0")
 where dotnet >nul 2>nul || (echo [LOI] Chua cai .NET SDK. Tai .NET 8 SDK tai https://dotnet.microsoft.com/download & pause & exit /b 1)
 dotnet --list-sdks

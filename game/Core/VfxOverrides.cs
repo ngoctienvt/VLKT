@@ -14,9 +14,11 @@ namespace VLKT.Core;
 /// </summary>
 public sealed class VfxOverrideEntry
 {
-    /// <summary>glb | flipbook</summary>
+    /// <summary>glb | flipbook | preset (hiệu ứng dựng thẳng trong Godot, không cần file: xem <see cref="Preset"/>).</summary>
     public string Kind { get; set; } = "glb";
     public string File { get; set; } = "";
+    /// <summary>preset: tên hiệu ứng dựng sẵn (vd lightning_strike, thunder_nova, wind_aura).</summary>
+    public string Preset { get; set; } = "";
     /// <summary>flipbook: shader .gdshader (tuỳ chọn) dùng thay shader flipbook mặc định; atlas gán vào sampler2D đầu tiên.</summary>
     public string Shader { get; set; } = "";
     public double Scale { get; set; } = 1;

@@ -1,4 +1,18 @@
 {
-  "models": {},
+  "models": {
+    "CLTS_tiaset4": { "kind": "preset", "preset": "lightning_strike" },
+    "CLTS_tiaset6": { "kind": "preset", "preset": "lightning_strike" },
+    "CLTS_tiaset5": { "kind": "preset", "preset": "lightning_strike_heavy" },
+    "CLTS_setnova": { "kind": "preset", "preset": "thunder_nova" },
+    "CLTS_set1": { "kind": "preset", "preset": "thunder_nova" },
+    "CLTS_effect3": { "kind": "preset", "preset": "lightning_burst" },
+    "CLTS_vanloi": { "kind": "preset", "preset": "charge_orb" },
+    "CLTS_monsoonbolt": { "kind": "preset", "preset": "lightning_orb_missile" },
+    "CLTS_vanloitiaset": { "kind": "preset", "preset": "lightning_orb_missile" },
+    "CLTS_vocucbuff": { "kind": "preset", "preset": "storm_aura" },
+    "CLTS_cuuthienphongloi": { "kind": "preset", "preset": "storm_aura" },
+    "CLTS_nguphong": { "kind": "preset", "preset": "wind_aura" },
+    "CLTS_effect1": { "kind": "preset", "preset": "wind_aura" }
+  },
   "steps": {}
 }

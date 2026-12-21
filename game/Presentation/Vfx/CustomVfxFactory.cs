@@ -21,6 +21,8 @@ public static class CustomVfxFactory
 
     public static MdxEffect? Create(VfxOverrideEntry e, string dir, float holdSeconds)
     {
+        // Preset dựng thẳng bằng shader/lưới trong Godot: không có file.
+        if (e.Kind == "preset") return Native.NativeVfxPresets.Effect(e, holdSeconds);
         string file = Path.Combine(dir, e.File);
         if (!File.Exists(file)) { GD.PushWarning($"[VFX] thiếu file thay thế {file}"); return null; }
         if (OS.GetEnvironment("VLKT_FXDEBUG") != "") GD.Print($"[VFX] thay thế {e.Kind} {file} hold={holdSeconds}");
