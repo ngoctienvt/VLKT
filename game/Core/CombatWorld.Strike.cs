@@ -304,9 +304,11 @@ public sealed partial class CombatWorld
         // VWL: Linh Điêu cộng công kích nội công (z8y) và độc sát (zcu/zO0) cho chiêu Thúy Yên Linh Nữ.
         var linhDieu = p.EffectIndex == -1 ? null : p.Caster.ActiveLinhDieu;
         double linhDieuBonus = linhDieu != null ? LinhDieuRules.Bonus(linhDieu) : 0;
-        if (eff.DamageKind == DamageKind.Poison && eff.DotPotentialKind == "NoiCong")
+        if (eff.DamageKind == DamageKind.Poison && eff.DotPotentialKind is "NoiCong" or "ThanPhap")
         {
-            flat += scale * (p.Caster.Potentials.NoiCong + (p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0)) + linhDieuBonus;
+            // z1L (CBB Xg): 99 × Thân pháp (z8o BH) + Độc sát mỗi nhịp.
+            double pot = eff.DotPotentialKind == "ThanPhap" ? p.Caster.Potentials.ThanPhap : p.Caster.Potentials.NoiCong;
+            flat += scale * (pot + (p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0)) + linhDieuBonus;
             scale = 0;
         }
         else if (eff.DamageKind == DamageKind.Internal && !eff.ScaleOnBaseAttack && linhDieuBonus > 0)
@@ -323,7 +325,7 @@ public sealed partial class CombatWorld
         // zFC lăn phụ hiệu một lần khi tạo sóng, không lăn lại cho mỗi nạn nhân dọc đường.
         if (eff.ProcPerWave && !p.WaveProcResolved) ResolveWaveProcs(p, eff);
         double tagMult = p.EffectIndex == -1 ? 1 : p.Caster.GetTagDamageMultiplier(p.Skill.Tags);
-        double mult = tagMult * p.DamageMult;
+        double mult = tagMult * p.DamageMult * eff.PowerMult;
         if (eff.LinhDieuBonusElement is { } ldEl && linhDieu?.ElementType == ldEl) mult *= eff.LinhDieuBonusMult;
         ElementType? strikeElement = eff.ElementFromLinhDieu ? (linhDieu?.ElementType ?? ElementType.VoHe) : eff.Element;
         if (eff.RandomElements.Count > 0)
@@ -390,7 +392,8 @@ public sealed partial class CombatWorld
                     (eff.IgnoreDodge || oneHit) ? 1.0 : Rng.NextDouble(), Rng.NextDouble(), eff.Quang,
                     critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : eff.CritChanceBonusPct,
                     ignoreDodgeRoll: def.BoQuaNeTranhPct > 0 ? Rng.NextDouble() : 1.0,
-                    blockRoll: def.BlockChancePct > 0 ? Rng.NextDouble() : 1.0);
+                    blockRoll: def.BlockChancePct > 0 ? Rng.NextDouble() : 1.0,
+                    procDamageRoll: atk.ProcDamageBonusPct > 0 ? Rng.NextDouble() : 1.0);
                 double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets;
                 if (eff.FirstTargetDamageMult > 0 && previousTargets == 0) vMult *= eff.FirstTargetDamageMult;
                 previousTargets++;

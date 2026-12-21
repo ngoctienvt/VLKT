@@ -197,6 +197,22 @@
             "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
           },
           "stealItemChancePct": 25
+        },
+        {
+          "kind": "Damage",
+          "damageKind": "Poison",
+          "shape": "Single",
+          "statScale": 99,
+          "statScalePerLevel": 0,
+          "dotPotentialKind": "ThanPhap",
+          "waves": 15,
+          "waveInterval": 1,
+          "delay": 1,
+          "ignoreDodge": true,
+          "enabled": false,
+          "sources": {
+            "damage": "jass:z1L/uaiw (Xg>0, B2==11): 15 nhịp mỗi 32 flaj (1s) VrK(ur) 99×Thân pháp + Độc sát"
+          }
         }
       ],
       "cast": {
@@ -206,13 +222,20 @@
         "hasteScaled": true
       },
       "sources": {
-        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl"
+        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
+        "unmodeled": "Mật tịch uO/qo ô 4.",
+        "sectGearXg": "jass:lPxu6 L90248 B2==11 và Xg>0: z1L độc 15s."
       },
       "matTich": [
         {
           "path": "Effects[0].StealItemChancePct",
           "op": "add",
           "caoCap": true
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[1].Enabled",
+          "op": "enable"
         }
       ]
     },
@@ -643,6 +666,20 @@
                   "pct": 0
                 }
               ]
+            },
+            {
+              "id": "ba_vuong_ta_giap_ev",
+              "name": "Bá Vương Tạ Giáp: giảm kháng sát thương bạo kích",
+              "isDebuff": true,
+              "duration": 30,
+              "skipWhenZero": true,
+              "modifiers": [
+                {
+                  "source": "ba_vuong_ta_giap_ev",
+                  "stat": "GiamStBaoKichPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -679,7 +716,8 @@
         "hasteScaled": true
       },
       "sources": {
-        "vfx": "jass:zFn SnL=CBB_effect3.mdl"
+        "vfx": "jass:zFn SnL=CBB_effect3.mdl",
+        "kinhMachNx30": "jass:zFn L56500 Snz=.08Nx[30]: mục tiêu EV −Snz trong 30s."
       },
       "matTich": [
         {
@@ -697,6 +735,13 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].HitBuffs[3].Modifiers[0].Value",
+          "op": "set",
+          "base": 0,
+          "scale": -0.08
         }
       ]
     },
@@ -800,7 +845,8 @@
         "anim": "Spell Five"
       },
       "sources": {
-        "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl"
+        "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl",
+        "sectGearXF": "jass:59472 aaqjk XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "castImmunity": {
         "enabled": false,
@@ -839,6 +885,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },

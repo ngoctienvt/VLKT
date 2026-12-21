@@ -32,6 +32,7 @@ const F = {
   XD: (g, l) => 7 * g + 2 * l + 3, E2: (g, l) => 2 * g + l + 2, EH: (g, l) => 2 * g + l + 2, oQ: (g, l) => 2 * g + l + 3,
   Bc: (g, l) => 2 * g + l + 6, Bw: (g, l) => 2 * g + l + 6, XV: (g, l) => 2 * g + l + 6, X8: (g, l) => 2 * g + l + 6,
   XS: () => 25, XL: (g, l) => 2 * g + l + 2, BJ: (g, l) => g + l + 2, X2: g => 2 + 2 * g, Xi: g => 2 + 2 * g, X7: () => 33,
+  Xl: g => 5 * g + 2, Xg: () => 1, XF: () => 0.15,
 };
 // zoY: chỉ số nhân vật nhận được.
 const S = {
@@ -45,6 +46,7 @@ const S = {
   XD: ['SucManh', 'ThanPhap', 'NoiCong', 'GanCot'], E2: ['NoiPhong'], EH: ['NgoaiPhong'], oQ: ['KhangDocPct'],
   Bc: ['TangStNgoaiPct'], Bw: ['TangStNoiPct'], XV: ['TangStNoiPct'], X8: ['TangStNgoaiPct'], XS: ['ExpBonusPct'],
   XL: ['TangStNgoaiPct', 'TangStNoiPct'], BJ: ['GiamStPhaiChiuPct'], X2: ['TrietTieuNgoaiPct'], Xi: ['TrietTieuNoiPct'], X7: ['MayMan'],
+  Xl: ['ProcDamageBonusPct'], Xg: ['SectGearSpecial'], XF: ['SectGearSkillBoost'],
 };
 const SLOT = { 1: 'Helm', 2: 'Armor', 3: 'Pants', 4: 'Ring1', 5: 'Ring2', 6: 'Weapon' };
 const RARITY = { 1: 'Green', 2: 'Green', 3: 'Purple', 4: 'Gold', 5: 'Platinum', 6: 'Platinum' };

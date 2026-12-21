@@ -431,7 +431,9 @@
         "anim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl"
+        "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl",
+        "sectGearXF": "jass:77886 zn6/sMhgg XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:zn6 L77876 Ta×(1+.1Nx[30])."
       },
       "matTich": [
         {
@@ -461,6 +463,18 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
         }
       ]
     },
@@ -637,7 +651,8 @@
         "barLabel": "Thôi Thi Tà Khí"
       },
       "sources": {
-        "vfx": "jass:zBe"
+        "vfx": "jass:zBe",
+        "sectGearXg": "jass:zBe L74663 V6E = .13+.02L+.1×Xg (chủ)."
       },
       "requiresPet": "cuong_thi",
       "matTich": [
@@ -658,6 +673,12 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].PetBuffPctMods[0].Base",
+          "op": "add",
+          "scale": 0.1
         }
       ]
     },

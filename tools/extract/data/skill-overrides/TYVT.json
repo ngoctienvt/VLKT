@@ -714,7 +714,8 @@
       },
       "sources": {
         "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl",
-        "dance": "jass:mnb9/urih (S9D) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<30 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-30); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+        "dance": "jass:mnb9/urih (S9D) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<30 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-30); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "sectGearXg": "jass:urih L60788 Xg: VrK kiểu T7 (Quang) thay vì fZ."
       },
       "dance": {
         "manaPerPulse": 30,
@@ -770,6 +771,11 @@
           "path": "Effects[1].Buff.NegateKnockbackChancePct",
           "op": "set",
           "slot": 4
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Quang",
+          "op": "enable"
         }
       ]
     },
@@ -972,7 +978,9 @@
       },
       "sources": {
         "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl",
-        "dance": "jass:hI1j5/jsrjt (S4j) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<35 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-35); kết thúc (cả khi bị ngắt) z8w(.3); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+        "dance": "jass:hI1j5/jsrjt (S4j) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<35 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-35); kết thúc (cả khi bị ngắt) z8w(.3); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "sectGearXF": "jass:67744 hI1j5 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:hI1j5 L67743 SJ6×(1+.1Nx[30])."
       },
       "dance": {
         "manaPerPulse": 35,
@@ -1027,6 +1035,18 @@
           "path": "Effects[1].Buff.ScaledMods[0].Base",
           "op": "set",
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
         }
       ]
     },

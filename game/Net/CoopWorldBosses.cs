@@ -122,3 +122,26 @@ public partial class CoopNetworkManager
         mob.CurrentHp = mob.GetEffectiveStats().MaxHp;
     }
 }
+
+public partial class CoopNetworkManager
+{
+    /// <summary>JASS J4Fr: vật phẩm thu thập VmP + phần thưởng Tinh Anh (CreepKillDrops), rơi tại chỗ quái.</summary>
+    private void DropCreepKillItems(PlayerSession killer, CombatEntity mob, string rawUnitId)
+    {
+        bool elite = _eliteBase.ContainsKey(mob.Id);
+        int k = 0;
+        foreach (var d in CreepKillDrops.Roll(rawUnitId, elite, killer.Entity.GetEffectiveStats().MayMan, _rng))
+        {
+            string? id = d.IsGear ? $"map_equip_{d.Index}" : ResolveJassItem(d.Index);
+            if (id == null || !Content.Items.TryGetValue(id, out var def)) { Godot.GD.Print($"[DROP] thiếu vật phẩm JASS {d.Index}"); continue; }
+            var loot = new GroundLoot
+            {
+                ZoneId = killer.ZoneId, ItemId = id, Quantity = 1, DisplayName = def.Name,
+                Rarity = def.Rarity,
+                X = mob.X + Math.Cos(2.4 + k * 1.3) * 1.3, Z = mob.Z + Math.Sin(2.4 + k * 1.3) * 1.3
+            };
+            GroundLoots[loot.LootId] = loot;
+            k++;
+        }
+    }
+}

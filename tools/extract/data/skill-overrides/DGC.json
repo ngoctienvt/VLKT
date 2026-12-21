@@ -910,7 +910,17 @@
             "name": "Huyễn Thần Quyết",
             "isDebuff": false,
             "duration": 30,
-            "modifiers": []
+            "modifiers": [],
+            "scaledMods": [
+              {
+                "stat": "TangStNgoaiPct",
+                "base": 0,
+                "perLevel": 0,
+                "perStat": "ThanPhap",
+                "stepBase": 60,
+                "perStep": 0
+              }
+            ]
           },
           "buffMods": [
             {
@@ -937,6 +947,11 @@
               "stat": "StBaoKichPct",
               "base": 0,
               "perLevel": 0
+            },
+            {
+              "stat": "CritCapBonus",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 30,
@@ -950,7 +965,9 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:zEG không có model riêng"
+        "vfx": "jass:zEG không có model riêng",
+        "sectGearXg": "jass:pxfa1 L62562 zEG(..., 30+10Xg) giây.",
+        "kinhMachNx15": "jass:zEG L62548 Bc +.01Nx[15]×(Thân pháp/60) (ở đây làm tròn xuống theo bước 60), DPZ +10."
       },
       "matTich": [
         {
@@ -963,6 +980,32 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].BuffDurationBase",
+          "op": "add",
+          "scale": 10
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Buff.Duration",
+          "op": "add",
+          "scale": 10
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].Buff.ScaledMods[0].PerStep",
+          "op": "set",
+          "base": 0,
+          "scale": 0.01
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].BuffMods[5].Base",
+          "op": "set",
+          "base": 10,
+          "scale": 0
         }
       ]
     },
@@ -1179,7 +1222,9 @@
         ]
       },
       "sources": {
-        "vfx": "jass:zdh/zdy DGC_tuyetanhcast.mdl + DGC_arrow2.mdl"
+        "vfx": "jass:zdh/zdy DGC_tuyetanhcast.mdl + DGC_arrow2.mdl",
+        "sectGearXF": "jass:67112 zdh XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:uOil L67039 yNpl=.12Nx[30] → Dhf: hồi máu .12Nx × sát thương gây ra."
       },
       "castImmunity": {
         "controls": "Root, Stun, Seal",
@@ -1205,6 +1250,19 @@
           "op": "add",
           "caoCap": true,
           "scale": 0.0625
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].LifeStealPct",
+          "op": "set",
+          "base": 0,
+          "scale": 0.12
         }
       ]
     },

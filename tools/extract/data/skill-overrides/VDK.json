@@ -963,7 +963,8 @@
       },
       "sources": {
         "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl",
-        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong",
+        "sectGearXF": "jass:81000 zn3 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "matTich": [
         {
@@ -1081,6 +1082,12 @@
           "op": "set",
           "slot": 12,
           "caoCap": true
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ],
       "castImmunity": {
@@ -1168,7 +1175,8 @@
       },
       "sources": {
         "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl",
-        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
+        "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong",
+        "kinhMachNx30": "jass:dLl7s L72439 S5f×(1+.1Nx[30]); vN3o L72384 có Nx30 thì tỉ lệ phụ hiệu không trần 80."
       },
       "matTich": [
         {
@@ -1198,6 +1206,17 @@
           "op": "set",
           "slot": 12,
           "caoCap": true
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
         }
       ],
       "castImmunity": {
@@ -1219,7 +1238,7 @@
       ],
       "sources": {
         "passiveMods": "jass:zxt A1==12 z8m(Bw,.17+.03L)",
-        "tagDamageBonus": "jass:zxZ (VuA/DtK) mỗi 700 nội lực tối đa +1%, trần .2+.04L (+.05×Xg trang bị, chưa port), nhân sát thương VDK03/04/05/07/09/10/11/13/14"
+        "tagDamageBonus": "jass:zxZ (VuA/DtK) mỗi 700 nội lực tối đa +1%, trần .2+.04L (+.05×Xg trang bị, capPerSectGear), nhân sát thương VDK03/04/05/07/09/10/11/13/14"
       },
       "tagDamageBonus": {
         "tag": "vdk_chan_vu",
@@ -1229,7 +1248,8 @@
         "stepBase": 700,
         "stepPerLevel": 0,
         "capBase": 0.2,
-        "capPerLevel": 0.04
+        "capPerLevel": 0.04,
+        "capPerSectGear": 0.05
       }
     },
     "13": {

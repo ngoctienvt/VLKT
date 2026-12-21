@@ -169,7 +169,9 @@
         "barLabel": "Kim Tỏa Trận"
       },
       "sources": {
-        "vfx": "jass:zdx/zd9 MGB_trankykim.mdl (scale 0.6) + MGB_cokim.mdl 10s; âm thanh kimtoatransound.mp3"
+        "vfx": "jass:zdx/zd9 MGB_trankykim.mdl (scale 0.6) + MGB_cokim.mdl 10s; âm thanh kimtoatransound.mp3",
+        "sectGearXg": "jass:zdx L65736 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế).",
+        "kinhMachNx15": "jass:zdx L65711 ×zdG = 1+.07Nx[15]."
       },
       "matTich": [
         {
@@ -197,8 +199,23 @@
           "path": "Effects[0].AllyPulses[0].Buff.Modifiers[1].Value",
           "op": "set",
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.07
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 100
+      }
     },
     "3": {
       "passive": true,
@@ -342,7 +359,8 @@
         "barLabel": "Huyền Thủy Trận"
       },
       "sources": {
-        "vfx": "jass:zdH/zdL MGB_trankythuy.mdl + MGB_cothuy.mdl 10s; âm thanh huyenthuytransound.mp3"
+        "vfx": "jass:zdH/zdL MGB_trankythuy.mdl + MGB_cothuy.mdl 10s; âm thanh huyenthuytransound.mp3",
+        "sectGearXg": "jass:zdH L64742 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế)."
       },
       "matTich": [
         {
@@ -358,8 +376,17 @@
           "path": "Effects[0].AllyPulses[0].HealPctMaxHp",
           "op": "set",
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 100
+      }
     },
     "5": {
       "tags": [
@@ -485,7 +512,8 @@
         "barLabel": "Bàn Mộc Trận"
       },
       "sources": {
-        "vfx": "jass:zFL Smj=MGB_trankymoc.mdl 10s; âm thanh banmoctransound.mp3"
+        "vfx": "jass:zFL Smj=MGB_trankymoc.mdl 10s; âm thanh banmoctransound.mp3",
+        "sectGearXg": "jass:zFL L55750 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế)."
       },
       "matTich": [
         {
@@ -501,8 +529,17 @@
           "path": "Effects[0].AllyPulses[0].Buff.Modifiers[0].Value",
           "op": "set",
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 100
+      }
     },
     "6": {
       "tags": [
@@ -719,7 +756,9 @@
         "barLabel": "Nghiệp Hỏa Trận"
       },
       "sources": {
-        "vfx": "jass:zm7/zmS MGB_trankyhoa.mdl + MGB_cohoa.mdl 10s; âm thanh nghiephoatransound.mp3"
+        "vfx": "jass:zm7/zmS MGB_trankyhoa.mdl + MGB_cohoa.mdl 10s; âm thanh nghiephoatransound.mp3",
+        "sectGearXg": "jass:zm7 L68055 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế).",
+        "kinhMachNx15": "jass:zm7 L68030 ×zdG = 1+.07Nx[15]."
       },
       "matTich": [
         {
@@ -748,8 +787,23 @@
           "path": "Effects[0].AllyPulses[0].Buff.Modifiers[0].Value",
           "op": "set",
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.07
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 100
+      }
     },
     "9": {
       "tags": [
@@ -923,7 +977,9 @@
         "barLabel": "Thổ Lao Trận"
       },
       "sources": {
-        "vfx": "jass:zOV V6u=MGB_trankytho.mdl 10s; âm thanh tholaotransound.mp3"
+        "vfx": "jass:zOV V6u=MGB_trankytho.mdl 10s; âm thanh tholaotransound.mp3",
+        "sectGearXg": "jass:zOV L74945 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế).",
+        "kinhMachNx15": "jass:zOV L74920 ×zdG = 1+.07Nx[15]."
       },
       "matTich": [
         {
@@ -945,8 +1001,23 @@
         {
           "path": "Effects[0].AllyPulses[0].CleanseChancePct",
           "op": "set"
+        },
+        {
+          "gate": "Xg",
+          "path": "CastImmunity.Enabled",
+          "op": "enable"
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.07
         }
-      ]
+      ],
+      "castImmunity": {
+        "enabled": false,
+        "controlImmunePct": 100
+      }
     },
     "11": {
       "tags": [
@@ -1055,7 +1126,10 @@
         "barLabel": "Ngũ Linh Tán Nguyên"
       },
       "sources": {
-        "vfx": "jass:uKu10 VdE=MGB_ngulinhcast.mdl; zoo sn=MGB_ngulinhfirst.mdl; zon sf=MGB_ngulinhmissile7.mdl"
+        "vfx": "jass:uKu10 VdE=MGB_ngulinhcast.mdl; zoo sn=MGB_ngulinhfirst.mdl; zon sf=MGB_ngulinhmissile7.mdl",
+        "sectGearXF": "jass:82917 zoo XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "sectGearXg": "jass:uKu10 L82965 c2 = zVz + WG11: cấp tính hiệu lực +1.",
+        "kinhMachNx30": "jass:uKu10 L82989 VdL/VdH ×(1+.09Nx[30])."
       },
       "matTich": [
         {
@@ -1067,6 +1141,24 @@
           "path": "Effects[1].Procs[0].ChanceBase",
           "op": "add",
           "caoCap": true
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Xg",
+          "path": "EffectLevelBonus",
+          "op": "add",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.09
         }
       ]
     },

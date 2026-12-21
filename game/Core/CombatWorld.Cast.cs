@@ -72,12 +72,13 @@ public sealed partial class CombatWorld
             double cd = skill.CooldownFor(caster);
             if (cd > 0) caster.SkillCooldowns[skill.Id] = cd;
             if (skill.StaminaCost > 0) SpendStamina(caster, skill.StaminaCost);
-            if (skill.NoKhiCost > 0) caster.AddNoKhi(-skill.NoKhiCost);
+            if (skill.NoKhiCost > 0 && !(skill.NoKhiFreeChancePct > 0 && Rng.NextDouble() * 100 < skill.NoKhiFreeChancePct)) caster.AddNoKhi(-skill.NoKhiCost);
             if (skill.ItemCost is { } ic2 && caster.Inventory != null && !(ic2.ConsumeOnRelease && spec?.Gated == true))
                 caster.Inventory.TryConsume(ic2.ItemId, ic2.CountFor(target));
             if (skill.CoCost is { } cc2 && caster.CoMau != null) caster.CoMau.Add(cc2.Kind, -cc2.CountAt(lv));
         }
         if (skill.NoKhiGain != 0) caster.AddNoKhi(skill.NoKhiGain);
+        lv += skill.EffectLevelBonus;
         if (skill.EndsDance) EndDance(caster);
         if (skill.ComboOpenSeconds > 0)
             caster.ComboWindows[skill.Id] = (Time + skill.ComboOpenDelay, Time + skill.ComboOpenDelay + skill.ComboOpenSeconds);
@@ -263,6 +264,12 @@ public sealed partial class CombatWorld
             return;
         }
         int waves = Math.Max(1, eff.BaseWavesFor(caster, lv) + extraWaves);
+        if (eff.RepeatWaveChancePct > 0)
+        {
+            // zF6/hR1f5 (Nx30): hết đợt thì lăn GetRandomReal(0,100) < Qy để thêm 1 đợt, Qy −= 10, tối đa 6 lần.
+            double c = eff.RepeatWaveChancePct;
+            for (int k = 0; k < eff.RepeatWaveMax && Rng.NextDouble() * 100 < c; k++, c -= eff.RepeatWaveChanceDecay) waves++;
+        }
         if (eff.SecondStrikeBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.SecondStrikeBuff))
             waves = 2;
         if (skill.Vfx.Steps.Any(step => step.RepeatFromCast && step.EffectIndex == idx))
@@ -660,6 +667,7 @@ public sealed partial class CombatWorld
             }
             if (eff.DotPlusDocSat) c.TickDamage += caster.GetEffectiveStats().DocSat;
         }
+        if (eff.PowerMult != 1) c.TickDamage *= eff.PowerMult;
         if (c.TickBonusIfBearerBuff.Length > 0)
             c.TickBonusMult = c.TickBonusBase + c.TickBonusPerLevel * caster.SkillLevels.GetValueOrDefault(c.TickBonusLevelSkillId);
         if (hasRl)

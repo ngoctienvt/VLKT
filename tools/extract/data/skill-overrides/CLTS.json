@@ -37,7 +37,8 @@
         "perLevel": 0.02
       },
       "sources": {
-        "tagDamageBonus": "jass:1.15+.02L (nhân sát thương hệ lôi)"
+        "tagDamageBonus": "jass:1.15+.02L (nhân sát thương hệ lôi)",
+        "kinhMachNx30": "jass:uws6/xWoj1/bciq/kOys1/zBU/lnoq ×(1.15+.02L+.01qo2+.05Nx[30]) (huyệt Tinh Minh)."
       },
       "matTich": [
         {
@@ -45,6 +46,12 @@
           "op": "add",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "TagDamageBonus.Base",
+          "op": "add",
+          "scale": 0.05
         }
       ]
     },
@@ -506,7 +513,8 @@
       "sources": {
         "vfx": "jass: bciq gồng 1/(1+tốc) giây vanloi ngực; iAhdj mỗi F9 giây 5 tiaset6 vòng 180wc3 + setnova tâm, 7s",
         "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
-        "haste": "jass:si40 = t/(1+Bu)"
+        "haste": "jass:si40 = t/(1+Bu)",
+        "sectGearXg": "jass:bciq L68633 StP×(1+.2Xg)."
       },
       "cast": {
         "targeting": "point",
@@ -552,6 +560,12 @@
           "caoCap": true,
           "base": 6,
           "scale": 0
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.2
         }
       ]
     },
@@ -782,7 +796,8 @@
         "vfx": "jass: lnoq gồng 2s; vanloitiaset 25wc3/nhịp, tới đích nổ effect3 rồi tách 8 nhánh ±10..70°",
         "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
         "haste": "jass:si40 = t/(1+Bu)",
-        "animHaste": "jass:SetUnitTimeScale(1.5*(1+Bu/2))"
+        "animHaste": "jass:SetUnitTimeScale(1.5*(1+Bu/2))",
+        "sectGearXF": "jass:78091 lnoq XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "cast": {
         "targeting": "facing",
@@ -806,6 +821,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },

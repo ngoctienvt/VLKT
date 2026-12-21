@@ -149,7 +149,9 @@
         "anim": "Attack 1"
       },
       "sources": {
-        "vfx": "jass:zmH D5a=NMK_missile.mdl"
+        "vfx": "jass:zmH D5a=NMK_missile.mdl",
+        "sectGearXF": "jass:68344 zm2 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:zm2 L68362 random ≤ 12Nx[30] thì D5B=3 (3 đợt thay vì 2)."
       },
       "matTich": [
         {
@@ -178,6 +180,20 @@
           "op": "mul",
           "scale": 0.01,
           "caoCap": true
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].Waves",
+          "op": "const",
+          "base": 1,
+          "chance": true,
+          "chanceScale": 12
         }
       ]
     },
@@ -431,6 +447,11 @@
               "stat": "ConfuseRateReducePct",
               "base": 0,
               "perLevel": 0
+            },
+            {
+              "stat": "TiLePhatDongPhuPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 30,
@@ -471,7 +492,8 @@
         "barLabel": "Liên Hoa Tâm Kinh"
       },
       "sources": {
-        "vfx": "jass:sKee1/zdv NMK_buffcast4.mdl + NMK_buff7.mdl"
+        "vfx": "jass:sKee1/zdv NMK_buffcast4.mdl + NMK_buff7.mdl",
+        "sectGearXg": "jass:zdv L66222 B2==5 và Xg>0: KP += Xg×15 trong lúc buff (TiLePhatDongPhuPct +.15). Gần đúng: dùng Xg của người thi triển, cộng cho mọi người nhận buff (JASS chỉ người nhận Nga My Kiếm có Xg)."
       },
       "matTich": [
         {
@@ -491,6 +513,13 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].BuffMods[5].Base",
+          "op": "set",
+          "base": 0,
+          "scale": 0.15
         }
       ]
     },
@@ -585,7 +614,8 @@
         "barLabel": "Lưu Thủy Quyết"
       },
       "sources": {
-        "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl"
+        "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl",
+        "kinhMachNx15": "jass:zdQ L67294 ysdc = L+7+KP+4Nx[15], có Nx15 thì bỏ trần 80."
       },
       "matTich": [
         {
@@ -610,6 +640,17 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].Procs[0].ChanceBase",
+          "op": "add",
+          "scale": 4
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].Procs[0].NoCap",
+          "op": "enable"
         }
       ]
     },

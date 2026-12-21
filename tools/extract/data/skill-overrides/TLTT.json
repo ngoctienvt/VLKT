@@ -441,7 +441,7 @@
       ],
       "passiveMods": [],
       "sources": {
-        "aura": "jass:L118428 học ô 7 thêm A020 (Aspb chứa A021 Endurance Aura, area 900wc3=14.0625m, buff B00J). zqd L105919: anh hùng mang B00J chịu sát thương ÷(1+min(floor(Nội công/15), 9+3L+12×Xg)%), L là cấp ô 7 của chính người bị đánh. Xg (trang bị) chưa port.",
+        "aura": "jass:L118428 học ô 7 thêm A020 (Aspb chứa A021 Endurance Aura, area 900wc3=14.0625m, buff B00J). zqd L105919: anh hùng mang B00J chịu sát thương ÷(1+min(floor(Nội công/15), 9+3L+12×Xg)%), L là cấp ô 7 của chính người bị đánh. Xg (trang bị môn phái của người mang) cộng trần 12% (capPerSectGear).",
         "matTich": "jass:kLbf/kLq1 (UbXT khi khảm ô 7): đang có A020 mà bị đánh, GetRandomReal(0,100) ≤ qd và chưa có Vgi → znC z8A(R2I(.3 × E2)) 10s. uO: Xz += qo% (hàm khảm)."
       },
       "aura": {
@@ -462,7 +462,8 @@
               "stepBase": 15,
               "perStep": 0.01,
               "capBase": 0.09,
-              "capPerLevel": 0.03
+              "capPerLevel": 0.03,
+              "capPerSectGear": 0.12
             }
           ],
           "scaledModsLevelSkillId": "thieu_lam_tt_07"
@@ -636,6 +637,11 @@
               "stat": "TrietTieuNgoaiPct",
               "base": 0,
               "perLevel": 0
+            },
+            {
+              "stat": "GiamStBaoKichPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 30,
@@ -651,7 +657,8 @@
       },
       "sources": {
         "vfx": "jass:znK không có model riêng",
-        "matTich": "jass:znK uO (B2==2): z8m(X2, qo%) trong lúc buff. W9: giãn cách 120 − qd (hàm khảm)."
+        "matTich": "jass:znK uO (B2==2): z8m(X2, qo%) trong lúc buff. W9: giãn cách 120 − qd (hàm khảm).",
+        "kinhMachNx15": "jass:znK L79699 D40=.05Nx[15]: EV +D40 trong lúc buff."
       },
       "matTich": [
         {
@@ -659,6 +666,13 @@
           "path": "Effects[0].BuffMods[2].Base",
           "op": "add",
           "scale": 0.01
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "base": 0,
+          "scale": 0.05
         }
       ]
     },
@@ -727,7 +741,8 @@
       },
       "sources": {
         "vfx": "jass:em8s DCM=TLTT_stheffect.mdl; âm thanh sutuhongsound.mp3",
-        "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm)."
+        "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm).",
+        "sectGearXF": "jass:71480 bl6i XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "matTich": [
         {
@@ -741,6 +756,12 @@
           "path": "Effects[0].StatScalePerLevel",
           "op": "mul",
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },
@@ -967,7 +988,8 @@
       },
       "sources": {
         "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl",
-        "matTich": "jass:zcq W9: ysdc += qd, không kẹp 80; uO: zcA tăng sát thương nội công qo% 10s."
+        "matTich": "jass:zcq W9: ysdc += qd, không kẹp 80; uO: zcA tăng sát thương nội công qo% 10s.",
+        "kinhMachNx30": "jass:zcq L59783 rN=2, rt=.2Nx[30]: đợt 2 sau 10 flaj, sát thương ×rt."
       },
       "matTich": [
         {
@@ -988,6 +1010,27 @@
           "path": "Effects[1].BuffMods[0].Base",
           "op": "add",
           "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "base": 2,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].WaveInterval",
+          "op": "set",
+          "base": 0.3125,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].LaterWavesMult",
+          "op": "set",
+          "base": 0,
+          "scale": 0.2
         }
       ]
     },

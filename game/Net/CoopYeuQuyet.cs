@@ -17,7 +17,8 @@ public partial class CoopNetworkManager
     private void SyncYeuQuyet(PlayerSession s)
     {
         int b2 = KinhMachCatalog.ResolveWc3SectIndex(s.Entity.SectId, s.Entity.Branch);
-        s.Entity.MatTich = YeuQuyetRules.Compute(s.Progression, b2);
+        var st = s.Entity.GetEffectiveStats();
+        s.Entity.MatTich = YeuQuyetRules.Compute(s.Progression, b2).WithGates(YeuQuyetRules.Gates(s.Progression, st));
     }
 
     private string ActionYeuQuyetToggle(PlayerSession s, int index)

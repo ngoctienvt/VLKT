@@ -40158,13 +40158,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 1,
-   "jassSet": 68,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 68
   },
   {
    "id": "map_equip_7902",
@@ -40380,13 +40383,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 2,
-   "jassSet": 69,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 69
   },
   {
    "id": "map_equip_7907",
@@ -40602,13 +40608,16 @@
      "stat": "SucManh",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 3,
-   "jassSet": 70,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 70
   },
   {
    "id": "map_equip_7912",
@@ -40824,13 +40833,16 @@
      "stat": "SucManh",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 4,
-   "jassSet": 71,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 71
   },
   {
    "id": "map_equip_7917",
@@ -41046,13 +41058,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 5,
-   "jassSet": 72,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 72
   },
   {
    "id": "map_equip_7922",
@@ -41268,13 +41283,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 6,
-   "jassSet": 73,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 73
   },
   {
    "id": "map_equip_7927",
@@ -41490,13 +41508,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 7,
-   "jassSet": 74,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 74
   },
   {
    "id": "map_equip_7932",
@@ -41712,13 +41733,16 @@
      "stat": "SucManh",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 8,
-   "jassSet": 75,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 75
   },
   {
    "id": "map_equip_7937",
@@ -41934,13 +41958,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 9,
-   "jassSet": 76,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 76
   },
   {
    "id": "map_equip_7942",
@@ -42156,13 +42183,16 @@
      "stat": "SucManh",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 10,
-   "jassSet": 77,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 77
   },
   {
    "id": "map_equip_7947",
@@ -42378,13 +42408,16 @@
      "stat": "ThanPhap",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 11,
-   "jassSet": 78,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 78
   },
   {
    "id": "map_equip_7952",
@@ -42600,13 +42633,16 @@
      "stat": "ThanPhap",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 12,
-   "jassSet": 79,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 79
   },
   {
    "id": "map_equip_7957",
@@ -42822,13 +42858,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 13,
-   "jassSet": 80,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 80
   },
   {
    "id": "map_equip_7962",
@@ -43044,13 +43083,16 @@
      "stat": "SucManh",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 14,
-   "jassSet": 81,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 81
   },
   {
    "id": "map_equip_7967",
@@ -43266,13 +43308,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 15,
-   "jassSet": 82,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 82
   },
   {
    "id": "map_equip_7972",
@@ -43488,13 +43533,16 @@
      "stat": "SucManh",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 16,
-   "jassSet": 83,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 83
   },
   {
    "id": "map_equip_7977",
@@ -43710,13 +43758,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 17,
-   "jassSet": 84,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 84
   },
   {
    "id": "map_equip_7982",
@@ -43932,13 +43983,16 @@
      "stat": "NoiCong",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 18,
-   "jassSet": 91,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 91
   },
   {
    "id": "map_equip_7987",
@@ -44154,13 +44208,16 @@
      "stat": "SucManh",
      "value": 212,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSpecial",
+     "value": 1,
+     "isPercent": false
     }
    ],
    "jassSect": 19,
-   "jassSet": 92,
-   "unmodeled": [
-    "Xg"
-   ]
+   "jassSet": 92
   },
   {
    "id": "map_equip_7992",
@@ -44376,10 +44433,13 @@
      "stat": "NoiCong",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44420,10 +44480,13 @@
      "stat": "NoiCong",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44464,10 +44527,13 @@
      "stat": "SucManh",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44508,10 +44574,13 @@
      "stat": "SucManh",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44552,10 +44621,13 @@
      "stat": "ThanPhap",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44596,10 +44668,13 @@
      "stat": "NoiCong",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44640,10 +44715,13 @@
      "stat": "NoiCong",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44684,10 +44762,13 @@
      "stat": "ThanPhap",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44728,10 +44809,13 @@
      "stat": "DocSat",
      "value": 7400,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44772,10 +44856,13 @@
      "stat": "SucManh",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44816,10 +44903,13 @@
      "stat": "ThanPhap",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44860,10 +44950,13 @@
      "stat": "DocSat",
      "value": 7400,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44904,10 +44997,13 @@
      "stat": "NoiCong",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44948,10 +45044,13 @@
      "stat": "SucManh",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -44992,10 +45091,13 @@
      "stat": "SucManh",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45036,10 +45138,13 @@
      "stat": "NoiCong",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45080,10 +45185,13 @@
      "stat": "NoiCong",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45124,10 +45232,13 @@
      "stat": "SucManh",
      "value": 162,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.22,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45168,10 +45279,13 @@
      "stat": "NoiCong",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45212,10 +45326,13 @@
      "stat": "NoiCong",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45256,10 +45373,13 @@
      "stat": "SucManh",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45300,10 +45420,13 @@
      "stat": "SucManh",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45344,10 +45467,13 @@
      "stat": "ThanPhap",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45388,10 +45514,13 @@
      "stat": "NoiCong",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45432,10 +45561,13 @@
      "stat": "NoiCong",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45476,10 +45608,13 @@
      "stat": "ThanPhap",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45520,10 +45655,13 @@
      "stat": "DocSat",
      "value": 10400,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45564,10 +45702,13 @@
      "stat": "SucManh",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45608,10 +45749,13 @@
      "stat": "ThanPhap",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45652,10 +45796,13 @@
      "stat": "DocSat",
      "value": 10400,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45696,10 +45843,13 @@
      "stat": "NoiCong",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45740,10 +45890,13 @@
      "stat": "SucManh",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45784,10 +45937,13 @@
      "stat": "SucManh",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45828,10 +45984,13 @@
      "stat": "NoiCong",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45872,10 +46031,13 @@
      "stat": "NoiCong",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45916,10 +46078,13 @@
      "stat": "SucManh",
      "value": 224,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.27,
+     "isPercent": true
     }
-   ],
-   "unmodeled": [
-    "Xl"
    ]
   },
   {
@@ -45966,12 +46131,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_trienthu_466.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_trienthu_466.png"
   },
   {
    "id": "map_equip_8302",
@@ -46017,12 +46185,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_truong_604.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_truong_604.png"
   },
   {
    "id": "map_equip_8303",
@@ -46068,12 +46239,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_thuong_605.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_thuong_605.png"
   },
   {
    "id": "map_equip_8304",
@@ -46119,12 +46293,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_cung_606.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_cung_606.png"
   },
   {
    "id": "map_equip_8305",
@@ -46170,12 +46347,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_kiem_607.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_kiem_607.png"
   },
   {
    "id": "map_equip_8306",
@@ -46221,12 +46401,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_dan_608.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_dan_608.png"
   },
   {
    "id": "map_equip_8307",
@@ -46272,12 +46455,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_kiem_607.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_kiem_607.png"
   },
   {
    "id": "map_equip_8308",
@@ -46323,12 +46509,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_but_610.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_but_610.png"
   },
   {
    "id": "map_equip_8309",
@@ -46374,12 +46563,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_amkhi_611.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_amkhi_611.png"
   },
   {
    "id": "map_equip_8310",
@@ -46425,12 +46617,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_trienthu_466.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_trienthu_466.png"
   },
   {
    "id": "map_equip_8311",
@@ -46476,12 +46671,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_bong_612.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_bong_612.png"
   },
   {
    "id": "map_equip_8312",
@@ -46527,12 +46725,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_songdao_613.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_songdao_613.png"
   },
   {
    "id": "map_equip_8313",
@@ -46578,12 +46779,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_songtrao_614.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_songtrao_614.png"
   },
   {
    "id": "map_equip_8314",
@@ -46629,12 +46833,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_dao_615.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_dao_615.png"
   },
   {
    "id": "map_equip_8315",
@@ -46680,12 +46887,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_quat_616.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_quat_616.png"
   },
   {
    "id": "map_equip_8316",
@@ -46731,12 +46941,15 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
+    },
+    {
+     "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
     }
    ],
-   "iconPath": "icons/shop/VK_tieu_617.png",
-   "unmodeled": [
-    "Xl"
-   ]
+   "iconPath": "icons/shop/VK_tieu_617.png"
   },
   {
    "id": "map_equip_8401",
@@ -47076,12 +47289,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 1,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 1
   },
   {
    "id": "map_equip_8602",
@@ -47127,12 +47343,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 2,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 2
   },
   {
    "id": "map_equip_8603",
@@ -47178,12 +47397,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 3,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 3
   },
   {
    "id": "map_equip_8604",
@@ -47229,12 +47451,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 4,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 4
   },
   {
    "id": "map_equip_8605",
@@ -47280,12 +47505,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 5,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 5
   },
   {
    "id": "map_equip_8606",
@@ -47331,12 +47559,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 6,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 6
   },
   {
    "id": "map_equip_8607",
@@ -47382,12 +47613,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 7,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 7
   },
   {
    "id": "map_equip_8608",
@@ -47433,12 +47667,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 8,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 8
   },
   {
    "id": "map_equip_8609",
@@ -47484,12 +47721,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 9,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 9
   },
   {
    "id": "map_equip_8610",
@@ -47535,12 +47775,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 10,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 10
   },
   {
    "id": "map_equip_8611",
@@ -47586,12 +47829,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 11,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 11
   },
   {
    "id": "map_equip_8612",
@@ -47637,12 +47883,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 12,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 12
   },
   {
    "id": "map_equip_8613",
@@ -47688,12 +47937,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 13,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 13
   },
   {
    "id": "map_equip_8614",
@@ -47739,12 +47991,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 14,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 14
   },
   {
    "id": "map_equip_8615",
@@ -47790,12 +48045,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 15,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 15
   },
   {
    "id": "map_equip_8616",
@@ -47841,12 +48099,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 16,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 16
   },
   {
    "id": "map_equip_8617",
@@ -47892,12 +48153,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 17,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 17
   },
   {
    "id": "map_equip_8618",
@@ -47943,12 +48207,15 @@
      "stat": "TangStNoiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 18,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 18
   },
   {
    "id": "map_equip_8619",
@@ -47994,12 +48261,15 @@
      "stat": "TangStNgoaiPct",
      "value": 0.64,
      "isPercent": true
+    },
+    {
+     "source": "equip",
+     "stat": "SectGearSkillBoost",
+     "value": 0.15,
+     "isPercent": false
     }
    ],
-   "jassSect": 19,
-   "unmodeled": [
-    "XF"
-   ]
+   "jassSect": 19
   },
   {
    "id": "map_equip_8701",

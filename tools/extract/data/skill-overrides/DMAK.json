@@ -130,7 +130,8 @@
       },
       "sources": {
         "vfx": "jass:zcy bẫy Đường Môn",
-        "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5"
+        "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5",
+        "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg)."
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -154,6 +155,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.25
         }
       ]
     },
@@ -722,7 +729,9 @@
       "sources": {
         "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl",
         "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv, 3-5 uP (mZ×2°), 1 uM×2 (mZ×4°); proc ×1.75 (×3.5/2); girz bI-10",
-        "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6"
+        "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6",
+        "sectGearXF": "jass:80817 znY XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30])."
       },
       "itemCost": {
         "itemId": "orig_14_am_khi",
@@ -832,6 +841,18 @@
           "op": "const",
           "caoCap": true,
           "base": 3
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
         }
       ]
     },
@@ -1077,7 +1098,8 @@
         "barLabel": "Mãn Thiên Hoa Vũ"
       },
       "sources": {
-        "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt"
+        "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt",
+        "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30])."
       },
       "itemCost": {
         "itemId": "orig_14_am_khi",
@@ -1113,6 +1135,12 @@
           "op": "const",
           "slot": 6,
           "base": 5
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.1
         }
       ]
     },

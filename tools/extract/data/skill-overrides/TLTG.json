@@ -197,7 +197,8 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:zdB không có model riêng (ability ẩn SaY)"
+        "vfx": "jass:zdB không có model riêng (ability ẩn SaY)",
+        "sectGearXg": "jass:mdsy L65347 Xg>0: phản đòn mọi khoảng cách (bỏ điều kiện ≤300wc3), FE×(1+.2Xg). Áp lúc bật Kim Chung Tráo."
       },
       "toggleBuff": true,
       "matTich": [
@@ -209,6 +210,19 @@
           "path": "Effects[0].Buff.AttackedHealChancePct",
           "op": "set",
           "caoCap": true
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Buff.AttackedReflectRange",
+          "op": "set",
+          "base": 1000000,
+          "scale": 0
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].BuffAttackedReflectFactor",
+          "op": "mul",
+          "scale": 0.2
         }
       ]
     },
@@ -707,7 +721,8 @@
         "anim": "Spell Three"
       },
       "sources": {
-        "vfx": "jass:zno Vi7=TLTG_phongmaconeffect.mdl tại bản thân, dD1p6 ViV=TLTG_target2.mdl; âm thanh vothuongcp.mp3"
+        "vfx": "jass:zno Vi7=TLTG_phongmaconeffect.mdl tại bản thân, dD1p6 ViV=TLTG_target2.mdl; âm thanh vothuongcp.mp3",
+        "kinhMachNx15": "jass:zno L79375 V2s×(1+.15Nx[15])."
       },
       "matTich": [
         {
@@ -751,6 +766,12 @@
           "slot": 5,
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.15
         }
       ]
     },
@@ -852,7 +873,8 @@
         "animSpeed": 1.5
       },
       "sources": {
-        "vfx": "jass:zcv/fwup Ud=TLTG_datmavk2.mdl, Um=TLTG_target2.mdl; âm thanh datmavk.mp3"
+        "vfx": "jass:zcv/fwup Ud=TLTG_datmavk2.mdl, Um=TLTG_target2.mdl; âm thanh datmavk.mp3",
+        "sectGearXF": "jass:60600 zcv XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "matTich": [
         {
@@ -894,6 +916,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },

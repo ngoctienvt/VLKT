@@ -31,7 +31,7 @@ public sealed partial class CombatWorld
                 {
                     Id = "dot_pet_attack_" + pet.UnitTypeId, Name = "Trúng độc", IsDebuff = true, Duration = pet.PetAttackPoisonTicks, TickInterval = 1,
                     TickDamageKind = DamageKind.Poison, IndependentInstances = true,
-                    TickDamage = pet.PetAttackPoisonScale * (owner.Potentials.NoiCong + bp) + owner.GetEffectiveStats().DocSat,
+                    TickDamage = (pet.PetAttackPoisonScale * (owner.Potentials.NoiCong + bp) + owner.GetEffectiveStats().DocSat) * PetNx15Mult(owner),
                 },
             };
         }
@@ -64,6 +64,9 @@ public sealed partial class CombatWorld
         }
     }
 
+    /// <summary>zFy…zcd (đòn đánh 20 loại Cương Thi): sát thương ×(1 + .05 × Nx[15]) của chủ (huyệt Bách Li).</summary>
+    public static double PetNx15Mult(CombatEntity owner) => 1 + 0.05 * owner.MatTich.Gate("Nx15");
+
     private static SkillEffectDef BuildPetVolley(CuongThiAttacks.Volley v, CombatEntity pet, CombatEntity owner, double baseDmg, double thiLiet)
     {
         var eff = new SkillEffectDef
@@ -85,6 +88,7 @@ public sealed partial class CombatWorld
         else if (v.UsesOwnerInternal) { eff.StatScale = CuongThiAttacks.OanHonScale(pet, owner) * thiLiet; eff.FlatBase = 0; }
         else { eff.StatScale = 0; eff.FlatBase = baseDmg * v.Scale * thiLiet; }
         eff.SourcePetHealPctOfFlat = v.PetHealPctOfHit;
+        eff.PowerMult = PetNx15Mult(owner);
         eff.FlatBase *= pet.PetAttackMult;
         eff.StatScale *= pet.PetAttackMult;
         if (v.MissileAngles.Count > 0)

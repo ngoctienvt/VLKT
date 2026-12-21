@@ -211,6 +211,8 @@ public sealed class PassiveModDef
     public double PerStep { get; set; } = 1;
     public double CapBase { get; set; }
     public double CapPerLevel { get; set; }
+    /// <summary>Trần cộng thêm × Xg (SectGearSpecial) của người được tính (zqd B00J: 9+3L+12×Xg).</summary>
+    public double CapPerSectGear { get; set; }
     /// <summary>Giá trị = floor(At(L) × chỉ số Stat hiện có), vd. zBa "+floor((.1+.01L) × công kích gốc)" Ngoại công.</summary>
     public bool PctOfStat { get; set; }
     /// <summary>PctOfStat theo chỉ số khác Stat (zPy4 W9: Gân cốt + R2I(qd% × Sức mạnh)).</summary>
@@ -224,7 +226,7 @@ public sealed class PassiveModDef
         double step = StepBase + StepPerLevel * level;
         if (step <= 0) return v;
         double extra = Math.Floor(stats.SourceValue(key) / step) * PerStep;
-        double cap = CapBase + CapPerLevel * level;
+        double cap = CapBase + CapPerLevel * level + CapPerSectGear * stats.SectGearSpecial;
         if (cap > 0) extra = Math.Min(extra, cap);
         return v + extra;
     }
@@ -249,6 +251,8 @@ public sealed class TagDamageBonusDef
     public double PctPerStep { get; set; } = 0.01;
     public double CapBase { get; set; }
     public double CapPerLevel { get; set; }
+    /// <summary>Trần cộng thêm × Xg (SectGearSpecial) của người được tính (zqd B00J +12×Xg, zxZ +.05×Xg).</summary>
+    public double CapPerSectGear { get; set; }
     /// <summary>Thưởng = tỉ lệ sinh lực đã mất (1 − máu/máu tối đa), trần CapBase + CapPerLevel×L (map gốc zV6, Túy Điệp).</summary>
     public bool PerMissingHp { get; set; }
     /// <summary>PerMissingHp: cộng thêm giá trị này khi sinh lực còn ≤ 50% (zV6: CBQ yếu quyết Túy Điệp W9 +qd%).</summary>
@@ -258,7 +262,7 @@ public sealed class TagDamageBonusDef
     {
         if (!PerMissingHp) return ValueFor(level, stats);
         double missing = Math.Clamp(1 - hpFraction, 0, 1);
-        double cap = CapBase + CapPerLevel * level;
+        double cap = CapBase + CapPerLevel * level + CapPerSectGear * (stats?.SectGearSpecial ?? 0);
         double low = LowHpBonus != 0 && hpFraction <= 0.5 ? LowHpBonus : 0;
         return At(level) + (cap > 0 ? Math.Min(missing, cap) : missing) + low;
     }
@@ -270,7 +274,7 @@ public sealed class TagDamageBonusDef
         double step = StepBase + StepPerLevel * level;
         if (step <= 0) return v;
         double bonus = Math.Floor(stats.SourceValue(key) / step) * PctPerStep;
-        double cap = CapBase + CapPerLevel * level;
+        double cap = CapBase + CapPerLevel * level + CapPerSectGear * stats.SectGearSpecial;
         if (cap > 0) bonus = Math.Min(bonus, cap);
         return v + bonus;
     }
@@ -447,6 +451,12 @@ public sealed partial class SkillEffectDef
     public double LifeStealPct { get; set; }
     /// <summary>Các đợt sau đợt đầu (Wave ≥ 1) nhân LaterWavesMult × (1 + WaveGrowthPct)^Wave (Võ Đang Kiếm Pháp: uO sau nhát đầu, W9 dồn mỗi nhát).</summary>
     public double LaterWavesMult { get; set; } = 1;
+    /// <summary>Nhân thẳng sát thương đòn đánh và DoT của hiệu ứng (đặt bởi yếu quyết / Gate: XF trang bị môn phái, Nx Kinh Mạch).</summary>
+    public double PowerMult { get; set; } = 1;
+    /// <summary>Sau đợt cuối lăn RepeatWaveChancePct (%) để thêm 1 đợt, mỗi lần thành công giảm RepeatWaveChanceDecay, tối đa RepeatWaveMax đợt (TYLN zF6 Nx30: 15×Nx, −10, 6).</summary>
+    public double RepeatWaveChancePct { get; set; }
+    public double RepeatWaveChanceDecay { get; set; }
+    public int RepeatWaveMax { get; set; }
     public double WaveGrowthPct { get; set; }
     /// <summary>Đợt thứ k (k ≥ 1) nhân 1 + WaveLinearGrowthPct × k (TYLN hR1f5 uO: Q3 += qo% sau mỗi đợt).</summary>
     public double WaveLinearGrowthPct { get; set; }
@@ -776,6 +786,10 @@ public sealed class SkillDefinition
     public int StaminaCost { get; set; }
     /// <summary>Nộ Khí tiêu hao để thi triển (Minh Giáo Thánh Chiến: 2, 3 hoặc 10 ô).</summary>
     public int NoKhiCost { get; set; }
+    /// <summary>Tỉ lệ (%) không trừ NoKhiCost khi thi triển (Xg Thiếu Lâm Võ Tông: Xg×15).</summary>
+    public double NoKhiFreeChancePct { get; set; }
+    /// <summary>Cấp cộng thêm khi tính hiệu lực (không đổi nội lực tiêu hao): JASS zVz, c2 = Xg + WG.</summary>
+    public int EffectLevelBonus { get; set; }
     /// <summary>Nộ Khí hồi thêm khi thi triển (vd. Thiên Kiếp Phần +1, Cuồng Diễm Bôn +1).</summary>
     public int NoKhiGain { get; set; }
     /// <summary>Bị động: mỗi đòn đánh thường hồi thêm bấy nhiêu ô Nộ Khí (vd. Thánh Hỏa Đao Pháp +1).</summary>

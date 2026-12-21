@@ -130,7 +130,10 @@
       },
       "sources": {
         "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl",
-        "song": "jass: mỗi nhịp F9 trừ 10 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+        "song": "jass: mỗi nhịp F9 trừ 10 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+        "sectGearXF": "jass:77580 pxuc0 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "sectGearXg": "jass:pxuc0 L77581 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+        "kinhMachNx30": "jass:pxuc0 L77600 VVK×(1+.06Nx[30])."
       },
       "castImmunity": {
         "enabled": false,
@@ -168,6 +171,37 @@
           "path": "Effects[0].Procs[0].NoCap",
           "op": "enable",
           "caoCap": true
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].WaveInterval",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Delay",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "base": 15,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.06
         }
       ]
     },
@@ -259,7 +293,9 @@
       },
       "sources": {
         "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl",
-        "song": "jass: mỗi nhịp F9 trừ 15 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+        "song": "jass: mỗi nhịp F9 trừ 15 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+        "sectGearXg": "jass:qS9ix L69065 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+        "kinhMachNx30": "jass:qS9ix L69094 Ska×(1+.06Nx[30])."
       },
       "castImmunity": {
         "enabled": false,
@@ -287,6 +323,31 @@
           "path": "Effects[0].Procs[0].ChanceBase",
           "op": "add",
           "caoCap": true
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].WaveInterval",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Delay",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "base": 9,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.06
         }
       ]
     },
@@ -419,7 +480,9 @@
       },
       "sources": {
         "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl",
-        "song": "jass: mỗi nhịp F9 trừ 20 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+        "song": "jass: mỗi nhịp F9 trừ 20 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+        "sectGearXg": "jass:sxxg L75856 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+        "kinhMachNx30": "jass:sxxg L75889 V7F×(1+.06Nx[30])."
       },
       "castImmunity": {
         "enabled": false,
@@ -437,6 +500,31 @@
           "op": "set",
           "slot": 5,
           "caoCap": true
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].WaveInterval",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Delay",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "base": 7,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.06
         }
       ]
     },
@@ -569,7 +657,8 @@
       },
       "sources": {
         "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl",
-        "song": "jass: mỗi nhịp F9 trừ 25 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+        "song": "jass: mỗi nhịp F9 trừ 25 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+        "sectGearXg": "jass:ysf7 L63193 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
       },
       "castImmunity": {
         "enabled": false,
@@ -598,6 +687,25 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].WaveInterval",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Delay",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "base": 7,
+          "scale": 0
         }
       ]
     },
@@ -813,7 +921,8 @@
       },
       "sources": {
         "vfx": "jass:dsz6 NMD_odade.mdl",
-        "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+        "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+        "sectGearXg": "jass:xU15 L69824 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
       },
       "castImmunity": {
         "enabled": false,
@@ -841,6 +950,25 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[1].WaveInterval",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[1].Delay",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[1].Waves",
+          "op": "set",
+          "base": 7,
+          "scale": 0
         }
       ]
     },
@@ -923,7 +1051,9 @@
       },
       "sources": {
         "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl",
-        "song": "jass: mỗi nhịp F9 trừ 35 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+        "song": "jass: mỗi nhịp F9 trừ 35 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+        "sectGearXg": "jass:bglnh L67461 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+        "kinhMachNx30": "jass:bglnh L67485 S4X×(1+.06Nx[30])."
       },
       "castImmunity": {
         "enabled": false,
@@ -957,6 +1087,31 @@
         {
           "path": "Effects[0].CasterHealPerHitChancePct",
           "op": "set"
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].WaveInterval",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Delay",
+          "op": "mul",
+          "scale": -0.1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Waves",
+          "op": "set",
+          "base": 11,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.06
         }
       ]
     },
@@ -1082,7 +1237,8 @@
       },
       "sources": {
         "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl",
-        "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+        "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+        "kinhMachNx30": "jass:yLa3 L73555 Sjb×(1+.06Nx[30])."
       },
       "castImmunity": {
         "enabled": false,
@@ -1129,6 +1285,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.06
         }
       ]
     },

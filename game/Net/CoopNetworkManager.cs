@@ -45,6 +45,8 @@ public sealed class PlayerSession
     public double RepathCooldown { get; set; }
     /// <summary>Đồng hồ 1 giây của Cổ Mẫu (rFmo/iIu9).</summary>
     public double CoMauClock { get; set; }
+    /// <summary>Đồng hồ 15s tiếp tế ám khí / Cơ Quan của Đường Môn (DuongMonSupply).</summary>
+    public double DuongMonClock { get; set; }
     /// <summary>Đồng hồ 1 giây của Linh Điêu (mquh).</summary>
     public double LinhDieuClock { get; set; }
     public Vector2 LastPathGoal { get; set; }
@@ -475,6 +477,7 @@ public partial class CoopNetworkManager : Node
         {
             s.Entity.Tick(delta);
             TickCoMau(s, delta);
+            { double c = s.DuongMonClock; DuongMonSupply.Tick(s.Entity, ref c, delta); s.DuongMonClock = c; }
             TickLinhDieu(s, delta);
             if (s.RepathCooldown > 0) s.RepathCooldown = Math.Max(0, s.RepathCooldown - delta);
             if (TickPlayerDeath(s, delta))
@@ -1267,6 +1270,7 @@ public partial class CoopNetworkManager : Node
                 }
             }
         }
+        if (!mob.IsStaticDummy) DropCreepKillItems(killer, mob, def?.RawUnitId ?? mob.UnitTypeId);
         if (currencyAwarded)
         {
             PushAllPlayerStates();

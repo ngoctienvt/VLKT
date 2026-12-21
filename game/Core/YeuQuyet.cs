@@ -57,6 +57,20 @@ public sealed class MatTichMods
         else _stats.Add(new StatModifier($"yeu_quyet:{e.Slot}{(e.CaoCap ? "cc" : "")}", e.Stat, v * e.Scale));
     }
 
+    private readonly Dictionary<string, double> _gates = new();
+    /// <summary>Giá trị điều kiện ngoài mật tịch (MatTichModDef.Gate), 0 nếu không có.</summary>
+    public double Gate(string name) => _gates.TryGetValue(name, out var v) ? v : 0;
+    public bool HasGates => _gates.Count > 0;
+
+    /// <summary>Bản có thêm các điều kiện Xg/XF/Nx15/Nx30 (giá trị 0 bị bỏ).</summary>
+    public MatTichMods WithGates(IEnumerable<KeyValuePair<string, double>> gates)
+    {
+        var m = ReferenceEquals(this, None) ? new MatTichMods() : this;
+        foreach (var (k, v) in gates)
+            if (v != 0) m._gates[k] = v; else m._gates.Remove(k);
+        return m;
+    }
+
     internal void Set(int slot, bool caoCap, int qd, int qo)
     {
         _w9[slot] = true; _uo[slot] = caoCap; _qd[slot] = qd; _qo[slot] = caoCap ? qo : 0;
@@ -131,6 +145,15 @@ public static class YeuQuyetRules
         p.YeuQuyetCaoCap.Add(index);
         return "";
     }
+
+    /// <summary>Giá trị điều kiện ngoài mật tịch: Xg/XF của trang bị môn phái, Nx[15]/Nx[30] = cấp huyệt Bách Li / Tinh Minh.</summary>
+    public static Dictionary<string, double> Gates(ProgressionState p, CombatStats st) => new()
+    {
+        ["Xg"] = st.SectGearSpecial,
+        ["XF"] = st.SectGearSkillBoost,
+        ["Nx15"] = p.Acupoints.GetValueOrDefault("nham_15"),
+        ["Nx30"] = p.Acupoints.GetValueOrDefault("doc_15"),
+    };
 
     /// <summary>z_H / z_z / z_L: hiệu lực các yếu quyết đang khảm (ô vượt số ô đang mở thì không tính).</summary>
     public static MatTichMods Compute(ProgressionState p, int b2)

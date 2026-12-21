@@ -455,7 +455,8 @@
         "anim": "Spell"
       },
       "sources": {
-        "vfx": "jass:zOb V8c=TYLN_effect16.mdl"
+        "vfx": "jass:zOb V8c=TYLN_effect16.mdl",
+        "sectGearXg": "jass:zOb L76595 uv,uP ×(1+.3Xg) (trước đây ghi chú 'Xg ×1.3 chưa áp')."
       },
       "matTich": [
         {
@@ -474,6 +475,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.3
         }
       ]
     },
@@ -747,7 +754,9 @@
         "hasteScaled": true
       },
       "sources": {
-        "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl"
+        "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl",
+        "sectGearXF": "jass:55311 zF6 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "kinhMachNx30": "jass:zF6 L55333 Qy=15Nx[30]; hR1f5 hết đợt: random<Qy thì thêm 1 đợt, Qy−=10, tối đa 6."
       },
       "matTich": [
         {
@@ -760,6 +769,32 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].RepeatWaveChancePct",
+          "op": "add",
+          "scale": 15
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].RepeatWaveChanceDecay",
+          "op": "set",
+          "base": 10,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].RepeatWaveMax",
+          "op": "set",
+          "base": 6,
+          "scale": 0
         }
       ]
     },

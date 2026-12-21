@@ -123,7 +123,8 @@
         "anim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl"
+        "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
+        "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "matTich": [
         {
@@ -158,6 +159,12 @@
           "slot": 5,
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },
@@ -384,6 +391,21 @@
                   "value": -0.5
                 }
               ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -425,7 +447,8 @@
       },
       "sources": {
         "vfx": "jass:zOo eb=CBQ_toahaucam.mdl",
-        "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s"
+        "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s",
+        "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s."
       },
       "matTich": [
         {
@@ -439,6 +462,13 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+          "op": "set",
+          "base": 0,
+          "scale": 0.04
         }
       ]
     },
@@ -620,7 +650,8 @@
         "channelSeconds": 0.5
       },
       "sources": {
-        "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl"
+        "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
+        "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg)."
       },
       "matTich": [
         {
@@ -638,6 +669,12 @@
           "op": "const",
           "caoCap": true,
           "base": 3
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.3
         }
       ]
     },

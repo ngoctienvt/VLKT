@@ -240,7 +240,8 @@
       },
       "sources": {
         "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl",
-        "coCost": "jass:ed36 DIZ[7] 1"
+        "coCost": "jass:ed36 DIZ[7] 1",
+        "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg). Phần truy kích (zLL 800, đạn đuổi) chưa làm."
       },
       "coCost": {
         "kind": "Co",
@@ -269,6 +270,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].OnHit[0].PowerMult",
+          "op": "mul",
+          "scale": 0.15
         }
       ]
     },
@@ -777,7 +784,9 @@
       },
       "sources": {
         "vfx": "jass:zOj kP=NDCS_vanco2.mdl",
-        "coCost": "jass:dWwgf DIZ[7] 5"
+        "coCost": "jass:dWwgf DIZ[7] 5",
+        "sectGearXF": "jass:77740 zOe XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1."
       },
       "coCost": {
         "kind": "Co",
@@ -801,6 +810,18 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Xg",
+          "path": "EffectLevelBonus",
+          "op": "add",
+          "scale": 1
         }
       ]
     },

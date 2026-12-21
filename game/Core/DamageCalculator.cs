@@ -60,7 +60,8 @@ public static class DamageCalculator
         bool quang = false,
         double critBonusPct = 0,
         double ignoreDodgeRoll = 1.0,
-        double blockRoll = 1.0)
+        double blockRoll = 1.0,
+        double procDamageRoll = 1.0)
     {
         // zqi L105733: Độc sát (ur) đi nhánh riêng, không nhân hệ số tương khắc ngũ hành.
         double elemMul = (quang || kind == DamageKind.Poison) ? 1.0 : GetElementMultiplier(attacker.Element, defender.Element, attacker.AmDamagePct);
@@ -76,6 +77,8 @@ public static class DamageCalculator
         dmg *= 1.0 - Math.Clamp(defender.MienDichPct, 0.0, 0.999);
         // zqd L105876: random(0,100) < DIB thì nhân (1 − DIO).
         if (blockRoll * 100 < defender.BlockChancePct) dmg *= 1.0 - Math.Clamp(defender.BlockPct, 0.0, 1.0);
+        // zqd L105879 (Xl, trang bị "Tỉ lệ 15% tăng sát thương gây ra"): random(0,100) ≤ 15 thì ×(1 + Xl).
+        if (procDamageRoll * 100 <= 15 && attacker.ProcDamageBonusPct > 0) dmg *= 1.0 + attacker.ProcDamageBonusPct;
         // zqd L105919 (B00J Kim Cang Bất Hoại): chia (1 + %), áp cho anh hùng bị đánh.
         dmg /= 1.0 + Math.Max(0.0, defender.DamageTakenDivPct);
         // Hóa giải ngũ hành chỉ áp lên sát thương mang hệ (không phải Quang, không phải độc).

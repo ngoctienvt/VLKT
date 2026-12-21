@@ -126,7 +126,8 @@
         "anim": "Attack 1"
       },
       "sources": {
-        "vfx": "jass:zBx/zfeb VDB_thattinhquyet5.mdl + VDB_thattinhtarget.mdl"
+        "vfx": "jass:zBx/zfeb VDB_thattinhquyet5.mdl + VDB_thattinhtarget.mdl",
+        "sectGearXF": "jass:73147 zBx XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "matTich": [
         {
@@ -153,6 +154,12 @@
           "path": "Effects[1].BuffMods[0].Base",
           "op": "set",
           "caoCap": true
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },
@@ -241,7 +248,8 @@
         "barLabel": "Thiếu Dương Quyết"
       },
       "sources": {
-        "vfx": "jass:tP75c/zBT VDB_thieuduongcaster21.mdl + VDB_thieuduongwave.mdl + VDB_labua.mdl"
+        "vfx": "jass:tP75c/zBT VDB_thieuduongcaster21.mdl + VDB_thieuduongwave.mdl + VDB_labua.mdl",
+        "sectGearXg": "jass:tP75c L74486 SsG×(1+.2Xg)."
       },
       "matTich": [
         {
@@ -263,6 +271,12 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 0.2
         }
       ]
     },
@@ -886,7 +900,24 @@
           ],
           "sources": {
             "damage": "jass:dGhau/wCvh thức 1: 4 đợt z8U(5.6+2.4L) (L1=800%) r=$A0=160wc3=2.5m"
-          }
+          },
+          "hitBuffs": [
+            {
+              "id": "vdb_thuong_thanh_og",
+              "name": "Thượng Thanh: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "vdb_thuong_thanh_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
+            }
+          ]
         },
         {
           "kind": "AoE",
@@ -898,7 +929,24 @@
           "delay": 0.7,
           "sources": {
             "damage": "jass:dGhau/wCvh thức 2: z8U(7+3L) (L1=1000%) r=$C8=200wc3=3.125m"
-          }
+          },
+          "hitBuffs": [
+            {
+              "id": "vdb_thuong_thanh_og",
+              "name": "Thượng Thanh: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "vdb_thuong_thanh_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
+            }
+          ]
         }
       ],
       "cast": {
@@ -908,7 +956,8 @@
         "animSpeed": 1.5
       },
       "sources": {
-        "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl"
+        "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl",
+        "kinhMachNx30": "jass:dGhau L75341 VS8=.05Nx[30]; trúng đòn: zOg Og +VS8 trong 5s (chưa có VSH mới gắn)."
       },
       "matTich": [
         {
@@ -944,6 +993,20 @@
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "base": 0,
+          "scale": 0.05
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[1].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "base": 0,
+          "scale": 0.05
         }
       ]
     },

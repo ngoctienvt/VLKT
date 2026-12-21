@@ -283,6 +283,11 @@
         "path": "Effects[0].StealItemChancePct",
         "op": "add",
         "caoCap": true
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[1].Enabled",
+        "op": "enable"
       }
     ],
     "effects": [
@@ -323,6 +328,22 @@
           "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
         },
         "stealItemChancePct": 25
+      },
+      {
+        "kind": "Damage",
+        "damageKind": "Poison",
+        "shape": "Single",
+        "statScale": 99,
+        "statScalePerLevel": 0,
+        "dotPotentialKind": "ThanPhap",
+        "waves": 15,
+        "waveInterval": 1,
+        "delay": 1,
+        "ignoreDodge": true,
+        "enabled": false,
+        "sources": {
+          "damage": "jass:z1L/uaiw (Xg>0, B2==11): 15 nhịp mỗi 32 flaj (1s) VrK(ur) 99×Thân pháp + Độc sát"
+        }
       }
     ],
     "audio": {
@@ -334,7 +355,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl"
+      "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
+      "unmodeled": "Mật tịch uO/qo ô 4.",
+      "sectGearXg": "jass:lPxu6 L90248 B2==11 và Xg>0: z1L độc 15s."
     }
   },
   {
@@ -943,6 +966,13 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].HitBuffs[3].Modifiers[0].Value",
+        "op": "set",
+        "base": 0,
+        "scale": -0.08
       }
     ],
     "effects": [
@@ -992,6 +1022,20 @@
                 "pct": 0
               }
             ]
+          },
+          {
+            "id": "ba_vuong_ta_giap_ev",
+            "name": "Bá Vương Tạ Giáp: giảm kháng sát thương bạo kích",
+            "isDebuff": true,
+            "duration": 30,
+            "skipWhenZero": true,
+            "modifiers": [
+              {
+                "source": "ba_vuong_ta_giap_ev",
+                "stat": "GiamStBaoKichPct",
+                "value": 0
+              }
+            ]
           }
         ],
         "procs": [
@@ -1030,7 +1074,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zFn SnL=CBB_effect3.mdl"
+      "vfx": "jass:zFn SnL=CBB_effect3.mdl",
+      "kinhMachNx30": "jass:zFn L56500 Snz=.08Nx[30]: mục tiêu EV −Snz trong 30s."
     }
   },
   {
@@ -1129,6 +1174,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "castImmunity": {
@@ -1206,7 +1257,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl"
+      "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl",
+      "sectGearXF": "jass:59472 aaqjk XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -1793,6 +1845,12 @@
         "slot": 5,
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "effects": [
@@ -1845,7 +1903,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl"
+      "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
+      "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -2196,6 +2255,13 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].HitBuffs[1].Modifiers[0].Value",
+        "op": "set",
+        "base": 0,
+        "scale": 0.04
       }
     ],
     "effects": [
@@ -2220,6 +2286,21 @@
                 "source": "toa_hau_cam_na_slow",
                 "stat": "TocChayPct",
                 "value": -0.5
+              }
+            ]
+          },
+          {
+            "id": "cbq_toa_hau_og",
+            "name": "Tỏa Hầu: chịu thêm ngoại công",
+            "isDebuff": true,
+            "duration": 5,
+            "skipWhenZero": true,
+            "noRefresh": true,
+            "modifiers": [
+              {
+                "source": "cbq_toa_hau_og",
+                "stat": "TakeExtraNgoaiPct",
+                "value": 0
               }
             ]
           }
@@ -2266,7 +2347,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zOo eb=CBQ_toahaucam.mdl",
-      "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s"
+      "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s",
+      "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s."
     }
   },
   {
@@ -2526,6 +2608,12 @@
         "op": "const",
         "caoCap": true,
         "base": 3
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.3
       }
     ],
     "effects": [
@@ -2571,7 +2659,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl"
+      "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
+      "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg)."
     }
   },
   {
@@ -3353,6 +3442,12 @@
         "op": "add",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Nx30",
+        "path": "TagDamageBonus.Base",
+        "op": "add",
+        "scale": 0.05
       }
     ],
     "effects": [],
@@ -3365,7 +3460,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "tagDamageBonus": "jass:1.15+.02L (nhân sát thương hệ lôi)"
+      "tagDamageBonus": "jass:1.15+.02L (nhân sát thương hệ lôi)",
+      "kinhMachNx30": "jass:uws6/xWoj1/bciq/kOys1/zBU/lnoq ×(1.15+.02L+.01qo2+.05Nx[30]) (huyệt Tinh Minh)."
     }
   },
   {
@@ -4035,6 +4131,12 @@
         "caoCap": true,
         "base": 6,
         "scale": 0
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.2
       }
     ],
     "effects": [
@@ -4080,7 +4182,8 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass: bciq gồng 1/(1+tốc) giây vanloi ngực; iAhdj mỗi F9 giây 5 tiaset6 vòng 180wc3 + setnova tâm, 7s",
       "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
-      "haste": "jass:si40 = t/(1+Bu)"
+      "haste": "jass:si40 = t/(1+Bu)",
+      "sectGearXg": "jass:bciq L68633 StP×(1+.2Xg)."
     }
   },
   {
@@ -4382,6 +4485,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "effects": [
@@ -4440,7 +4549,8 @@
       "vfx": "jass: lnoq gồng 2s; vanloitiaset 25wc3/nhịp, tới đích nổ effect3 rồi tách 8 nhánh ±10..70°",
       "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
       "haste": "jass:si40 = t/(1+Bu)",
-      "animHaste": "jass:SetUnitTimeScale(1.5*(1+Bu/2))"
+      "animHaste": "jass:SetUnitTimeScale(1.5*(1+Bu/2))",
+      "sectGearXF": "jass:78091 lnoq XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -6067,6 +6177,32 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].BuffDurationBase",
+        "op": "add",
+        "scale": 10
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Buff.Duration",
+        "op": "add",
+        "scale": 10
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].Buff.ScaledMods[0].PerStep",
+        "op": "set",
+        "base": 0,
+        "scale": 0.01
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].BuffMods[5].Base",
+        "op": "set",
+        "base": 10,
+        "scale": 0
       }
     ],
     "effects": [
@@ -6080,7 +6216,17 @@
           "name": "Huyễn Thần Quyết",
           "isDebuff": false,
           "duration": 30,
-          "modifiers": []
+          "modifiers": [],
+          "scaledMods": [
+            {
+              "stat": "TangStNgoaiPct",
+              "base": 0,
+              "perLevel": 0,
+              "perStat": "ThanPhap",
+              "stepBase": 60,
+              "perStep": 0
+            }
+          ]
         },
         "buffMods": [
           {
@@ -6107,6 +6253,11 @@
             "stat": "StBaoKichPct",
             "base": 0,
             "perLevel": 0
+          },
+          {
+            "stat": "CritCapBonus",
+            "base": 0,
+            "perLevel": 0
           }
         ],
         "buffDurationBase": 30,
@@ -6124,7 +6275,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zEG không có model riêng"
+      "vfx": "jass:zEG không có model riêng",
+      "sectGearXg": "jass:pxfa1 L62562 zEG(..., 30+10Xg) giây.",
+      "kinhMachNx15": "jass:zEG L62548 Bc +.01Nx[15]×(Thân pháp/60) (ở đây làm tròn xuống theo bước 60), DPZ +10."
     }
   },
   {
@@ -6361,6 +6514,19 @@
         "op": "add",
         "caoCap": true,
         "scale": 0.0625
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].LifeStealPct",
+        "op": "set",
+        "base": 0,
+        "scale": 0.12
       }
     ],
     "castImmunity": {
@@ -6434,7 +6600,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zdh/zdy DGC_tuyetanhcast.mdl + DGC_arrow2.mdl"
+      "vfx": "jass:zdh/zdy DGC_tuyetanhcast.mdl + DGC_arrow2.mdl",
+      "sectGearXF": "jass:67112 zdh XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "kinhMachNx30": "jass:uOil L67039 yNpl=.12Nx[30] → Dhf: hồi máu .12Nx × sát thương gây ra."
     }
   },
   {
@@ -7436,6 +7604,25 @@
         "path": "Effects[0].BuffMods[2].Base",
         "op": "add",
         "caoCap": true
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].BuffDurationBase",
+        "op": "add",
+        "scale": 1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Buff.Duration",
+        "op": "add",
+        "scale": 1
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].BuffMods[3].Base",
+        "op": "set",
+        "base": 0,
+        "scale": 0.1
       }
     ],
     "effects": [
@@ -7464,6 +7651,11 @@
           },
           {
             "stat": "BaoKich",
+            "base": 0,
+            "perLevel": 0
+          },
+          {
+            "stat": "StBaoKichPct",
             "base": 0,
             "perLevel": 0
           }
@@ -7510,7 +7702,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zEu không có model riêng"
+      "vfx": "jass:zEu không có model riêng",
+      "sectGearXg": "jass:zEu L63030 thời gian (3+Xg) giây.",
+      "kinhMachNx15": "jass:zEu L63054 Sbk=.1Nx[15]: E7 +Sbk trong lúc buff."
     }
   },
   {
@@ -8038,6 +8232,12 @@
         "op": "scale",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "effects": [
@@ -8127,7 +8327,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:nb2tk DpJ=DGT_effect17.mdl tại bản thân"
+      "vfx": "jass:nb2tk DpJ=DGT_effect17.mdl tại bản thân",
+      "sectGearXF": "jass:82128 zoH XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -8828,6 +9029,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.25
       }
     ],
     "effects": [
@@ -8869,7 +9076,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zcy bẫy Đường Môn",
-      "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5"
+      "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5",
+      "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg)."
     }
   },
   {
@@ -9636,6 +9844,18 @@
         "op": "const",
         "caoCap": true,
         "base": 3
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.1
       }
     ],
     "effects": [
@@ -9755,7 +9975,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl",
       "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv, 3-5 uP (mZ×2°), 1 uM×2 (mZ×4°); proc ×1.75 (×3.5/2); girz bI-10",
-      "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6"
+      "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6",
+      "sectGearXF": "jass:80817 znY XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30])."
     }
   },
   {
@@ -10100,6 +10322,12 @@
         "op": "const",
         "slot": 6,
         "base": 5
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.1
       }
     ],
     "effects": [
@@ -10141,7 +10369,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt"
+      "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt",
+      "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30])."
     }
   },
   {
@@ -10687,8 +10916,23 @@
         "path": "Effects[0].AllyPulses[0].Buff.Modifiers[1].Value",
         "op": "set",
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "CastImmunity.Enabled",
+        "op": "enable"
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.07
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 100
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -10775,7 +11019,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zdx/zd9 MGB_trankykim.mdl (scale 0.6) + MGB_cokim.mdl 10s; âm thanh kimtoatransound.mp3"
+      "vfx": "jass:zdx/zd9 MGB_trankykim.mdl (scale 0.6) + MGB_cokim.mdl 10s; âm thanh kimtoatransound.mp3",
+      "sectGearXg": "jass:zdx L65736 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế).",
+      "kinhMachNx15": "jass:zdx L65711 ×zdG = 1+.07Nx[15]."
     }
   },
   {
@@ -10932,8 +11178,17 @@
         "path": "Effects[0].AllyPulses[0].HealPctMaxHp",
         "op": "set",
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "CastImmunity.Enabled",
+        "op": "enable"
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 100
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -11007,7 +11262,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zdH/zdL MGB_trankythuy.mdl + MGB_cothuy.mdl 10s; âm thanh huyenthuytransound.mp3"
+      "vfx": "jass:zdH/zdL MGB_trankythuy.mdl + MGB_cothuy.mdl 10s; âm thanh huyenthuytransound.mp3",
+      "sectGearXg": "jass:zdH L64742 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế)."
     }
   },
   {
@@ -11088,8 +11344,17 @@
         "path": "Effects[0].AllyPulses[0].Buff.Modifiers[0].Value",
         "op": "set",
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "CastImmunity.Enabled",
+        "op": "enable"
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 100
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -11184,7 +11449,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zFL Smj=MGB_trankymoc.mdl 10s; âm thanh banmoctransound.mp3"
+      "vfx": "jass:zFL Smj=MGB_trankymoc.mdl 10s; âm thanh banmoctransound.mp3",
+      "sectGearXg": "jass:zFL L55750 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế)."
     }
   },
   {
@@ -11473,8 +11739,23 @@
         "path": "Effects[0].AllyPulses[0].Buff.Modifiers[0].Value",
         "op": "set",
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "CastImmunity.Enabled",
+        "op": "enable"
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.07
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 100
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -11537,7 +11818,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zm7/zmS MGB_trankyhoa.mdl + MGB_cohoa.mdl 10s; âm thanh nghiephoatransound.mp3"
+      "vfx": "jass:zm7/zmS MGB_trankyhoa.mdl + MGB_cohoa.mdl 10s; âm thanh nghiephoatransound.mp3",
+      "sectGearXg": "jass:zm7 L68055 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế).",
+      "kinhMachNx15": "jass:zm7 L68030 ×zdG = 1+.07Nx[15]."
     }
   },
   {
@@ -11726,8 +12009,23 @@
       {
         "path": "Effects[0].AllyPulses[0].CleanseChancePct",
         "op": "set"
+      },
+      {
+        "gate": "Xg",
+        "path": "CastImmunity.Enabled",
+        "op": "enable"
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.07
       }
     ],
+    "castImmunity": {
+      "enabled": false,
+      "controlImmunePct": 100
+    },
     "effects": [
       {
         "kind": "AoE",
@@ -11802,7 +12100,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zOV V6u=MGB_trankytho.mdl 10s; âm thanh tholaotransound.mp3"
+      "vfx": "jass:zOV V6u=MGB_trankytho.mdl 10s; âm thanh tholaotransound.mp3",
+      "sectGearXg": "jass:zOV L74945 Xg>0: z8m(fT,+100) trong lúc gồng trận pháp (không bị khống chế).",
+      "kinhMachNx15": "jass:zOV L74920 ×zdG = 1+.07Nx[15]."
     }
   },
   {
@@ -11894,6 +12194,24 @@
         "path": "Effects[1].Procs[0].ChanceBase",
         "op": "add",
         "caoCap": true
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Xg",
+        "path": "EffectLevelBonus",
+        "op": "add",
+        "scale": 1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.09
       }
     ],
     "effects": [
@@ -11958,7 +12276,10 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:uKu10 VdE=MGB_ngulinhcast.mdl; zoo sn=MGB_ngulinhfirst.mdl; zon sf=MGB_ngulinhmissile7.mdl"
+      "vfx": "jass:uKu10 VdE=MGB_ngulinhcast.mdl; zoo sn=MGB_ngulinhfirst.mdl; zon sf=MGB_ngulinhmissile7.mdl",
+      "sectGearXF": "jass:82917 zoo XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "sectGearXg": "jass:uKu10 L82965 c2 = zVz + WG11: cấp tính hiệu lực +1.",
+      "kinhMachNx30": "jass:uKu10 L82989 VdL/VdH ×(1+.09Nx[30])."
     }
   },
   {
@@ -12522,6 +12843,12 @@
         "op": "const",
         "caoCap": true,
         "base": 2
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "effects": [
@@ -12583,7 +12910,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zdM Ds9=MGD_lietdiemtram.mdl tại mục tiêu"
+      "vfx": "jass:zdM Ds9=MGD_lietdiemtram.mdl tại mục tiêu",
+      "sectGearXF": "jass:66343 zdM XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -12773,6 +13101,18 @@
         "path": "Effects[0].Waves",
         "op": "add",
         "caoCap": true
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].PowerMult",
+        "op": "mul",
+        "scale": 0.25
+      },
+      {
+        "gate": "Xg",
+        "path": "NoKhiGain",
+        "op": "add",
+        "scale": 2
       }
     ],
     "effects": [
@@ -12815,7 +13155,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:pX908 DDp=LargeBuildingFire1.mdl gắn origin mục tiêu mỗi 1s; âm thanh thienkiepphansound.mp3",
-      "note": "Khí Hóa Du Long kích hoạt khi thi triển: mô hình ở reactiveBuff của minh_giao_12."
+      "note": "Khí Hóa Du Long kích hoạt khi thi triển: mô hình ở reactiveBuff của minh_giao_12.",
+      "sectGearXg": "jass:ms7n L73927 Xg: zBP(FE×1.25), zBA(lk,3) thay vì 1."
     }
   },
   {
@@ -13587,6 +13928,12 @@
         "op": "set",
         "base": 0.5,
         "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].PowerMult",
+        "op": "mul",
+        "scale": 0.13
       }
     ],
     "effects": [
@@ -13637,7 +13984,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zEv DKk=MGD_duongviembao.mdl + DKY=MGD_duongviemeffect.mdl tại điểm đích"
+      "vfx": "jass:zEv DKk=MGD_duongviembao.mdl + DKY=MGD_duongviemeffect.mdl tại điểm đích",
+      "kinhMachNx30": "jass:qnx6 L63281 FE×(1+.13Nx[30])."
     }
   },
   {
@@ -14337,6 +14685,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].OnHit[0].PowerMult",
+        "op": "mul",
+        "scale": 0.15
       }
     ],
     "effects": [
@@ -14382,7 +14736,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl",
-      "coCost": "jass:ed36 DIZ[7] 1"
+      "coCost": "jass:ed36 DIZ[7] 1",
+      "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg). Phần truy kích (zLL 800, đạn đuổi) chưa làm."
     }
   },
   {
@@ -15037,6 +15392,18 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Xg",
+        "path": "EffectLevelBonus",
+        "op": "add",
+        "scale": 1
       }
     ],
     "effects": [
@@ -15084,7 +15451,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zOj kP=NDCS_vanco2.mdl",
-      "coCost": "jass:dWwgf DIZ[7] 5"
+      "coCost": "jass:dWwgf DIZ[7] 5",
+      "sectGearXF": "jass:77740 zOe XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1."
     }
   },
   {
@@ -16442,6 +16811,18 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.1
       }
     ],
     "effects": [
@@ -16507,7 +16888,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl"
+      "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl",
+      "sectGearXF": "jass:77886 zn6/sMhgg XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "kinhMachNx30": "jass:zn6 L77876 Ta×(1+.1Nx[30])."
     }
   },
   {
@@ -16705,6 +17088,12 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].PetBuffPctMods[0].Base",
+        "op": "add",
+        "scale": 0.1
       }
     ],
     "requiresPet": "cuong_thi",
@@ -16772,7 +17161,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zBe"
+      "vfx": "jass:zBe",
+      "sectGearXg": "jass:zBe L74663 V6E = .13+.02L+.1×Xg (chủ)."
     }
   },
   {
@@ -17566,6 +17956,37 @@
         "path": "Effects[0].Procs[0].NoCap",
         "op": "enable",
         "caoCap": true
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].WaveInterval",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Delay",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Waves",
+        "op": "set",
+        "base": 15,
+        "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.06
       }
     ],
     "castImmunity": {
@@ -17624,7 +18045,10 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl",
-      "song": "jass: mỗi nhịp F9 trừ 10 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+      "song": "jass: mỗi nhịp F9 trừ 10 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+      "sectGearXF": "jass:77580 pxuc0 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "sectGearXg": "jass:pxuc0 L77581 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+      "kinhMachNx30": "jass:pxuc0 L77600 VVK×(1+.06Nx[30])."
     }
   },
   {
@@ -17766,6 +18190,31 @@
         "path": "Effects[0].Procs[0].ChanceBase",
         "op": "add",
         "caoCap": true
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].WaveInterval",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Delay",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Waves",
+        "op": "set",
+        "base": 9,
+        "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.06
       }
     ],
     "castImmunity": {
@@ -17815,7 +18264,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl",
-      "song": "jass: mỗi nhịp F9 trừ 15 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+      "song": "jass: mỗi nhịp F9 trừ 15 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+      "sectGearXg": "jass:qS9ix L69065 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+      "kinhMachNx30": "jass:qS9ix L69094 Ska×(1+.06Nx[30])."
     }
   },
   {
@@ -17953,6 +18404,31 @@
         "op": "set",
         "slot": 5,
         "caoCap": true
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].WaveInterval",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Delay",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Waves",
+        "op": "set",
+        "base": 7,
+        "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.06
       }
     ],
     "castImmunity": {
@@ -18037,7 +18513,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl",
-      "song": "jass: mỗi nhịp F9 trừ 20 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+      "song": "jass: mỗi nhịp F9 trừ 20 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+      "sectGearXg": "jass:sxxg L75856 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+      "kinhMachNx30": "jass:sxxg L75889 V7F×(1+.06Nx[30])."
     }
   },
   {
@@ -18221,6 +18699,25 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].WaveInterval",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Delay",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Waves",
+        "op": "set",
+        "base": 7,
+        "scale": 0
       }
     ],
     "castImmunity": {
@@ -18308,7 +18805,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl",
-      "song": "jass: mỗi nhịp F9 trừ 25 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+      "song": "jass: mỗi nhịp F9 trừ 25 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+      "sectGearXg": "jass:ysf7 L63193 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
     }
   },
   {
@@ -18517,6 +19015,25 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[1].WaveInterval",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[1].Delay",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[1].Waves",
+        "op": "set",
+        "base": 7,
+        "scale": 0
       }
     ],
     "castImmunity": {
@@ -18619,7 +19136,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:dsz6 NMD_odade.mdl",
-      "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+      "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+      "sectGearXg": "jass:xU15 L69824 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
     }
   },
   {
@@ -18707,6 +19225,31 @@
       {
         "path": "Effects[0].CasterHealPerHitChancePct",
         "op": "set"
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].WaveInterval",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Delay",
+        "op": "mul",
+        "scale": -0.1
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Waves",
+        "op": "set",
+        "base": 11,
+        "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.06
       }
     ],
     "castImmunity": {
@@ -18769,7 +19312,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl",
-      "song": "jass: mỗi nhịp F9 trừ 35 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+      "song": "jass: mỗi nhịp F9 trừ 35 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+      "sectGearXg": "jass:bglnh L67461 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+      "kinhMachNx30": "jass:bglnh L67485 S4X×(1+.06Nx[30])."
     }
   },
   {
@@ -18881,6 +19426,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.06
       }
     ],
     "castImmunity": {
@@ -18975,7 +19526,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl",
-      "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng"
+      "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
+      "kinhMachNx30": "jass:yLa3 L73555 Sjb×(1+.06Nx[30])."
     }
   },
   {
@@ -19285,6 +19837,20 @@
         "op": "mul",
         "scale": 0.01,
         "caoCap": true
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].Waves",
+        "op": "const",
+        "base": 1,
+        "chance": true,
+        "chanceScale": 12
       }
     ],
     "effects": [
@@ -19349,7 +19915,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zmH D5a=NMK_missile.mdl"
+      "vfx": "jass:zmH D5a=NMK_missile.mdl",
+      "sectGearXF": "jass:68344 zm2 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "kinhMachNx30": "jass:zm2 L68362 random ≤ 12Nx[30] thì D5B=3 (3 đợt thay vì 2)."
     }
   },
   {
@@ -19762,6 +20330,13 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].BuffMods[5].Base",
+        "op": "set",
+        "base": 0,
+        "scale": 0.15
       }
     ],
     "effects": [
@@ -19802,6 +20377,11 @@
             "stat": "ConfuseRateReducePct",
             "base": 0,
             "perLevel": 0
+          },
+          {
+            "stat": "TiLePhatDongPhuPct",
+            "base": 0,
+            "perLevel": 0
           }
         ],
         "buffDurationBase": 30,
@@ -19840,7 +20420,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:sKee1/zdv NMK_buffcast4.mdl + NMK_buff7.mdl"
+      "vfx": "jass:sKee1/zdv NMK_buffcast4.mdl + NMK_buff7.mdl",
+      "sectGearXg": "jass:zdv L66222 B2==5 và Xg>0: KP += Xg×15 trong lúc buff (TiLePhatDongPhuPct +.15). Gần đúng: dùng Xg của người thi triển, cộng cho mọi người nhận buff (JASS chỉ người nhận Nga My Kiếm có Xg)."
     }
   },
   {
@@ -19923,6 +20504,17 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].Procs[0].ChanceBase",
+        "op": "add",
+        "scale": 4
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable"
       }
     ],
     "effects": [
@@ -19993,7 +20585,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl"
+      "vfx": "jass:gd8vn/zdQ NMK_buffcast2.mdl + NMK_buffcast8.mdl",
+      "kinhMachNx15": "jass:zdQ L67294 ysdc = L+7+KP+4Nx[15], có Nx15 thì bỏ trần 80."
     }
   },
   {
@@ -21182,6 +21775,19 @@
         "path": "Effects[0].Buff.AttackedHealChancePct",
         "op": "set",
         "caoCap": true
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Buff.AttackedReflectRange",
+        "op": "set",
+        "base": 1000000,
+        "scale": 0
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].BuffAttackedReflectFactor",
+        "op": "mul",
+        "scale": 0.2
       }
     ],
     "effects": [
@@ -21235,7 +21841,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zdB không có model riêng (ability ẩn SaY)"
+      "vfx": "jass:zdB không có model riêng (ability ẩn SaY)",
+      "sectGearXg": "jass:mdsy L65347 Xg>0: phản đòn mọi khoảng cách (bỏ điều kiện ≤300wc3), FE×(1+.2Xg). Áp lúc bật Kim Chung Tráo."
     }
   },
   {
@@ -21886,6 +22493,12 @@
         "slot": 5,
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.15
       }
     ],
     "effects": [
@@ -21988,7 +22601,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zno Vi7=TLTG_phongmaconeffect.mdl tại bản thân, dD1p6 ViV=TLTG_target2.mdl; âm thanh vothuongcp.mp3"
+      "vfx": "jass:zno Vi7=TLTG_phongmaconeffect.mdl tại bản thân, dD1p6 ViV=TLTG_target2.mdl; âm thanh vothuongcp.mp3",
+      "kinhMachNx15": "jass:zno L79375 V2s×(1+.15Nx[15])."
     }
   },
   {
@@ -22085,6 +22699,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "effects": [
@@ -22165,7 +22785,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zcv/fwup Ud=TLTG_datmavk2.mdl, Um=TLTG_target2.mdl; âm thanh datmavk.mp3"
+      "vfx": "jass:zcv/fwup Ud=TLTG_datmavk2.mdl, Um=TLTG_target2.mdl; âm thanh datmavk.mp3",
+      "sectGearXF": "jass:60600 zcv XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -23216,7 +23837,8 @@
             "stepBase": 15,
             "perStep": 0.01,
             "capBase": 0.09,
-            "capPerLevel": 0.03
+            "capPerLevel": 0.03,
+            "capPerSectGear": 0.12
           }
         ],
         "scaledModsLevelSkillId": "thieu_lam_tt_07"
@@ -23249,7 +23871,7 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "aura": "jass:L118428 học ô 7 thêm A020 (Aspb chứa A021 Endurance Aura, area 900wc3=14.0625m, buff B00J). zqd L105919: anh hùng mang B00J chịu sát thương ÷(1+min(floor(Nội công/15), 9+3L+12×Xg)%), L là cấp ô 7 của chính người bị đánh. Xg (trang bị) chưa port.",
+      "aura": "jass:L118428 học ô 7 thêm A020 (Aspb chứa A021 Endurance Aura, area 900wc3=14.0625m, buff B00J). zqd L105919: anh hùng mang B00J chịu sát thương ÷(1+min(floor(Nội công/15), 9+3L+12×Xg)%), L là cấp ô 7 của chính người bị đánh. Xg (trang bị môn phái của người mang) cộng trần 12% (capPerSectGear).",
       "matTich": "jass:kLbf/kLq1 (UbXT khi khảm ô 7): đang có A020 mà bị đánh, GetRandomReal(0,100) ≤ qd và chưa có Vgi → znC z8A(R2I(.3 × E2)) 10s. uO: Xz += qo% (hàm khảm)."
     }
   },
@@ -23429,6 +24051,13 @@
         "path": "Effects[0].BuffMods[2].Base",
         "op": "add",
         "scale": 0.01
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].BuffMods[3].Base",
+        "op": "set",
+        "base": 0,
+        "scale": 0.05
       }
     ],
     "effects": [
@@ -23475,6 +24104,11 @@
             "stat": "TrietTieuNgoaiPct",
             "base": 0,
             "perLevel": 0
+          },
+          {
+            "stat": "GiamStBaoKichPct",
+            "base": 0,
+            "perLevel": 0
           }
         ],
         "buffDurationBase": 30,
@@ -23494,7 +24128,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:znK không có model riêng",
-      "matTich": "jass:znK uO (B2==2): z8m(X2, qo%) trong lúc buff. W9: giãn cách 120 − qd (hàm khảm)."
+      "matTich": "jass:znK uO (B2==2): z8m(X2, qo%) trong lúc buff. W9: giãn cách 120 − qd (hàm khảm).",
+      "kinhMachNx15": "jass:znK L79699 D40=.05Nx[15]: EV +D40 trong lúc buff."
     }
   },
   {
@@ -23562,6 +24197,12 @@
         "path": "Effects[0].StatScalePerLevel",
         "op": "mul",
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "effects": [
@@ -23610,7 +24251,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:em8s DCM=TLTT_stheffect.mdl; âm thanh sutuhongsound.mp3",
-      "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm)."
+      "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm).",
+      "sectGearXF": "jass:71480 bl6i XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -23863,6 +24505,27 @@
         "path": "Effects[1].BuffMods[0].Base",
         "op": "add",
         "scale": 0.01
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].Waves",
+        "op": "set",
+        "base": 2,
+        "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].WaveInterval",
+        "op": "set",
+        "base": 0.3125,
+        "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].LaterWavesMult",
+        "op": "set",
+        "base": 0,
+        "scale": 0.2
       }
     ],
     "effects": [
@@ -23925,7 +24588,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl",
-      "matTich": "jass:zcq W9: ysdc += qd, không kẹp 80; uO: zcA tăng sát thương nội công qo% 10s."
+      "matTich": "jass:zcq W9: ysdc += qd, không kẹp 80; uO: zcA tăng sát thương nội công qo% 10s.",
+      "kinhMachNx30": "jass:zcq L59783 rN=2, rt=.2Nx[30]: đợt 2 sau 10 flaj, sát thương ×rt."
     }
   },
   {
@@ -25236,6 +25900,18 @@
         "path": "Effects[2].StatScalePerLevel",
         "op": "mul",
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Xg",
+        "path": "NoKhiFreeChancePct",
+        "op": "add",
+        "scale": 15
       }
     ],
     "effects": [
@@ -25357,7 +26033,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zng/vspv TLVT_caster.mdl + TLVT_vac.mdl",
-      "matTich": "jass:zng W9: To += qd×30 (tâm To/2, bán kính To), VHE = .17 − qd×.01 (số nhịp R2I(VHE/flaj)); uO: VHX/VHK/VHC ×(1+qo%)."
+      "matTich": "jass:zng W9: To += qd×30 (tâm To/2, bán kính To), VHE = .17 − qd×.01 (số nhịp R2I(VHE/flaj)); uO: VHX/VHK/VHC ×(1+qo%).",
+      "sectGearXF": "jass:78722 zng XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "sectGearXg": "jass:zng L78726 GetRandomReal(0,100) < Xg×15 thì không trừ 3 nộ khí."
     }
   },
   {
@@ -25436,6 +26114,18 @@
         "caoCap": true,
         "path": "Effects[0].Procs[0].NoCap",
         "op": "enable"
+      },
+      {
+        "gate": "Xg",
+        "path": "NoKhiFreeChancePct",
+        "op": "add",
+        "scale": 15
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].PowerMult",
+        "op": "mul",
+        "scale": 0.12
       }
     ],
     "effects": [
@@ -25487,7 +26177,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl",
       "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
-      "matTich": "jass:zcN W9: GetRandomReal(0,100) ≤ qd thì Sq1 → ac → Dh0 bạo kích chắc chắn; uO: ysdc += qo và không kẹp 80. hQqbv/oc2vw: cần SqV (Vi Đà Quyền)."
+      "matTich": "jass:zcN W9: GetRandomReal(0,100) ≤ qd thì Sq1 → ac → Dh0 bạo kích chắc chắn; uO: ysdc += qo và không kẹp 80. hQqbv/oc2vw: cần SqV (Vi Đà Quyền).",
+      "sectGearXg": "jass:zcN L60083 GetRandomReal(0,100) < Xg×15 thì không trừ 2 nộ khí.",
+      "kinhMachNx30": "jass:zcN L60111 Sqd×(1+.12Nx[30])."
     }
   },
   {
@@ -25553,6 +26245,13 @@
         "caoCap": true,
         "path": "Effects[0].BuffMods[3].Base",
         "op": "add"
+      },
+      {
+        "gate": "Nx15",
+        "path": "Effects[0].BuffMods[4].Base",
+        "op": "set",
+        "base": 0,
+        "scale": 0.1
       }
     ],
     "effects": [
@@ -25586,6 +26285,11 @@
           },
           {
             "stat": "BaoKich",
+            "base": 0,
+            "perLevel": 0
+          },
+          {
+            "stat": "StBaoKichPct",
             "base": 0,
             "perLevel": 0
           }
@@ -25640,7 +26344,8 @@
       "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl",
       "basicAttackProc": "jass:gyzeo/swkx0 EVENT_PLAYER_UNIT_ATTACKED khi có D4n (A01Q, gắn trong thời gian Long Trảo Thủ), kẻ địch: zdZ",
       "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port.",
-      "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo)."
+      "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo).",
+      "kinhMachNx15": "jass:zdY L66768 D41=.1Nx[15]: E7 + D41 trong lúc buff."
     }
   },
   {
@@ -26605,6 +27310,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.3
       }
     ],
     "effects": [
@@ -26695,7 +27406,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zOb V8c=TYLN_effect16.mdl"
+      "vfx": "jass:zOb V8c=TYLN_effect16.mdl",
+      "sectGearXg": "jass:zOb L76595 uv,uP ×(1+.3Xg) (trước đây ghi chú 'Xg ×1.3 chưa áp')."
     }
   },
   {
@@ -27082,6 +27794,32 @@
         "op": "set",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].RepeatWaveChancePct",
+        "op": "add",
+        "scale": 15
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].RepeatWaveChanceDecay",
+        "op": "set",
+        "base": 10,
+        "scale": 0
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].RepeatWaveMax",
+        "op": "set",
+        "base": 6,
+        "scale": 0
       }
     ],
     "effects": [
@@ -27121,7 +27859,9 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl"
+      "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl",
+      "sectGearXF": "jass:55311 zF6 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "kinhMachNx30": "jass:zF6 L55333 Qy=15Nx[30]; hR1f5 hết đợt: random<Qy thì thêm 1 đợt, Qy−=10, tối đa 6."
     }
   },
   {
@@ -28374,6 +29114,11 @@
         "path": "Effects[1].Buff.NegateKnockbackChancePct",
         "op": "set",
         "slot": 4
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[0].Quang",
+        "op": "enable"
       }
     ],
     "effects": [
@@ -28454,7 +29199,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl",
-      "dance": "jass:mnb9/urih (S9D) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<30 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-30); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+      "dance": "jass:mnb9/urih (S9D) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<30 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-30); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+      "sectGearXg": "jass:urih L60788 Xg: VrK kiểu T7 (Quang) thay vì fZ."
     }
   },
   {
@@ -28688,6 +29434,18 @@
         "path": "Effects[1].Buff.ScaledMods[0].Base",
         "op": "set",
         "scale": 0.01
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.1
       }
     ],
     "effects": [
@@ -28783,7 +29541,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl",
-      "dance": "jass:hI1j5/jsrjt (S4j) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<35 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-35); kết thúc (cả khi bị ngắt) z8w(.3); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+      "dance": "jass:hI1j5/jsrjt (S4j) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<35 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-35); kết thúc (cả khi bị ngắt) z8w(.3); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+      "sectGearXF": "jass:67744 hI1j5 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "kinhMachNx30": "jass:hI1j5 L67743 SJ6×(1+.1Nx[30])."
     }
   },
   {
@@ -29620,6 +30380,12 @@
         "path": "Effects[1].BuffMods[0].Base",
         "op": "set",
         "caoCap": true
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "effects": [
@@ -29689,7 +30455,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zBx/zfeb VDB_thattinhquyet5.mdl + VDB_thattinhtarget.mdl"
+      "vfx": "jass:zBx/zfeb VDB_thattinhquyet5.mdl + VDB_thattinhtarget.mdl",
+      "sectGearXF": "jass:73147 zBx XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -29830,6 +30597,12 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Xg",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 0.2
       }
     ],
     "effects": [
@@ -29870,7 +30643,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:tP75c/zBT VDB_thieuduongcaster21.mdl + VDB_thieuduongwave.mdl + VDB_labua.mdl"
+      "vfx": "jass:tP75c/zBT VDB_thieuduongcaster21.mdl + VDB_thieuduongwave.mdl + VDB_labua.mdl",
+      "sectGearXg": "jass:tP75c L74486 SsG×(1+.2Xg)."
     }
   },
   {
@@ -30775,6 +31549,20 @@
         "op": "mul",
         "caoCap": true,
         "scale": 0.01
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].HitBuffs[0].Modifiers[0].Value",
+        "op": "set",
+        "base": 0,
+        "scale": 0.05
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[1].HitBuffs[0].Modifiers[0].Value",
+        "op": "set",
+        "base": 0,
+        "scale": 0.05
       }
     ],
     "effects": [
@@ -30806,7 +31594,24 @@
         ],
         "sources": {
           "damage": "jass:dGhau/wCvh thức 1: 4 đợt z8U(5.6+2.4L) (L1=800%) r=$A0=160wc3=2.5m"
-        }
+        },
+        "hitBuffs": [
+          {
+            "id": "vdb_thuong_thanh_og",
+            "name": "Thượng Thanh: chịu thêm ngoại công",
+            "isDebuff": true,
+            "duration": 5,
+            "skipWhenZero": true,
+            "noRefresh": true,
+            "modifiers": [
+              {
+                "source": "vdb_thuong_thanh_og",
+                "stat": "TakeExtraNgoaiPct",
+                "value": 0
+              }
+            ]
+          }
+        ]
       },
       {
         "kind": "AoE",
@@ -30818,7 +31623,24 @@
         "delay": 0.7,
         "sources": {
           "damage": "jass:dGhau/wCvh thức 2: z8U(7+3L) (L1=1000%) r=$C8=200wc3=3.125m"
-        }
+        },
+        "hitBuffs": [
+          {
+            "id": "vdb_thuong_thanh_og",
+            "name": "Thượng Thanh: chịu thêm ngoại công",
+            "isDebuff": true,
+            "duration": 5,
+            "skipWhenZero": true,
+            "noRefresh": true,
+            "modifiers": [
+              {
+                "source": "vdb_thuong_thanh_og",
+                "stat": "TakeExtraNgoaiPct",
+                "value": 0
+              }
+            ]
+          }
+        ]
       }
     ],
     "audio": {
@@ -30830,7 +31652,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl"
+      "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl",
+      "kinhMachNx30": "jass:dGhau L75341 VS8=.05Nx[30]; trúng đòn: zOg Og +VS8 trong 5s (chưa có VSH mới gắn)."
     }
   },
   {
@@ -32413,6 +33236,12 @@
         "op": "set",
         "slot": 12,
         "caoCap": true
+      },
+      {
+        "gate": "XF",
+        "path": "Effects[*].PowerMult",
+        "op": "mul",
+        "scale": 1
       }
     ],
     "castImmunity": {
@@ -32560,7 +33389,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl",
-      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
+      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong",
+      "sectGearXF": "jass:81000 zn3 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
     }
   },
   {
@@ -32660,6 +33490,17 @@
         "op": "set",
         "slot": 12,
         "caoCap": true
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].PowerMult",
+        "op": "mul",
+        "scale": 0.1
+      },
+      {
+        "gate": "Nx30",
+        "path": "Effects[0].Procs[0].NoCap",
+        "op": "enable"
       }
     ],
     "castImmunity": {
@@ -32711,7 +33552,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:dLl7s/zBE VDK_thaiatcaster.mdl + VDK_tamthanhkiem.mdl",
-      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
+      "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong",
+      "kinhMachNx30": "jass:dLl7s L72439 S5f×(1+.1Nx[30]); vN3o L72384 có Nx30 thì tỉ lệ phụ hiệu không trần 80."
     }
   },
   {
@@ -32762,7 +33604,8 @@
       "stepBase": 700,
       "stepPerLevel": 0,
       "capBase": 0.2,
-      "capPerLevel": 0.04
+      "capPerLevel": 0.04,
+      "capPerSectGear": 0.05
     },
     "effects": [],
     "audio": {
@@ -32775,7 +33618,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zxt A1==12 z8m(Bw,.17+.03L)",
-      "tagDamageBonus": "jass:zxZ (VuA/DtK) mỗi 700 nội lực tối đa +1%, trần .2+.04L (+.05×Xg trang bị, chưa port), nhân sát thương VDK03/04/05/07/09/10/11/13/14"
+      "tagDamageBonus": "jass:zxZ (VuA/DtK) mỗi 700 nội lực tối đa +1%, trần .2+.04L (+.05×Xg trang bị, capPerSectGear), nhân sát thương VDK03/04/05/07/09/10/11/13/14"
     }
   },
   {

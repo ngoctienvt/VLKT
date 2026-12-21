@@ -76,7 +76,8 @@ public partial class CoopNetworkManager
             heroStats, tst, DamageKind.Physical,
             0, 1.0, mob.Buffs.IsWounded, oneHit ? 1.0 : _rng.NextDouble(), _rng.NextDouble(),
             ignoreDodgeRoll: !oneHit && tst.BoQuaNeTranhPct > 0 ? _rng.NextDouble() : 1.0,
-            blockRoll: !oneHit && tst.BlockChancePct > 0 ? _rng.NextDouble() : 1.0);
+            blockRoll: !oneHit && tst.BlockChancePct > 0 ? _rng.NextDouble() : 1.0,
+            procDamageRoll: heroStats.ProcDamageBonusPct > 0 ? _rng.NextDouble() : 1.0);
         double dealt = res.IsDodged ? 0 : (oneHit ? Math.Max(res.FinalDamage, mob.CurrentHp) : res.FinalDamage);
         if (!res.IsDodged)
         {
@@ -107,6 +108,7 @@ public partial class CoopNetworkManager
         if (Combat.TryHeroAttackProc(s.Entity, skill, mob))
         {
             HeroBasicAttackRules.PayAutoCast(s.Entity);
+            HeroBasicAttackRules.PayAutoCastItem(s.Entity, skill);
             OnAudioEvent?.Invoke("skill");
         }
     }

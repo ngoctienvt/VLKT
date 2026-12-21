@@ -66,7 +66,13 @@ public enum StatKey
     // DI9 (yếu quyết TYVT ô 6): rút ngắn thời gian gây sát thương của vũ đạo, F9 × (1 − giá trị).
     DanceTimeReducePct,
     // GN (124): sát thương thuộc tính âm — hệ số đánh quái Âm hệ, zqi: max(GN, .5) với Ngũ Hành, max(GN, .1) với Vô hệ.
-    AmDamagePct
+    AmDamagePct,
+    /// <summary>JASS Xg: hiệu ứng đặc biệt bộ trang bị môn phái (Ca[B2]), 1 khi đang mặc.</summary>
+    SectGearSpecial,
+    /// <summary>JASS XF: lực tấn công chiêu môn phái riêng (Cr[B2]) tăng, .15 mỗi món.</summary>
+    SectGearSkillBoost,
+    /// <summary>JASS Xl: 15% đòn đánh ×(1 + giá trị).</summary>
+    ProcDamageBonusPct
 }
 
 public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
@@ -211,6 +217,9 @@ public sealed class CombatStats
     public double MayMan { get; set; }
     public double ExpBonusPct { get; set; }
     public double AmDamagePct { get; set; }
+    public double SectGearSpecial { get; set; }
+    public double SectGearSkillBoost { get; set; }
+    public double ProcDamageBonusPct { get; set; }
     public double HpRegenPer5s { get; set; }
     public double MpRegenPer5s { get; set; }
     public double AttackBuffDurationPct { get; set; }
@@ -350,6 +359,9 @@ public sealed class CombatStats
             MayMan = baseStats.MayMan,
             ExpBonusPct = baseStats.ExpBonusPct,
             AmDamagePct = baseStats.AmDamagePct,
+            SectGearSpecial = baseStats.SectGearSpecial,
+            SectGearSkillBoost = baseStats.SectGearSkillBoost,
+            ProcDamageBonusPct = baseStats.ProcDamageBonusPct,
             HpRegenPer5s = baseStats.HpRegenPer5s + effSm,
             MpRegenPer5s = baseStats.MpRegenPer5s + effNc * 0.3,
             AttackBuffDurationPct = baseStats.AttackBuffDurationPct,
@@ -456,6 +468,9 @@ public sealed class CombatStats
                 case StatKey.MaxMpPct: maxMpPct += m.Value; break;
                 case StatKey.ExpBonusPct: s.ExpBonusPct += m.Value; break;
                 case StatKey.AmDamagePct: s.AmDamagePct += m.Value; break;
+                case StatKey.SectGearSpecial: s.SectGearSpecial += m.Value; break;
+                case StatKey.SectGearSkillBoost: s.SectGearSkillBoost += m.Value; break;
+                case StatKey.ProcDamageBonusPct: s.ProcDamageBonusPct += m.Value; break;
                 case StatKey.HpRegenPer5s: s.HpRegenPer5s += m.Value; break;
                 case StatKey.MpRegenPer5s: s.MpRegenPer5s += m.Value; break;
                 case StatKey.AttackBuffDurationPct: s.AttackBuffDurationPct += m.Value; break;

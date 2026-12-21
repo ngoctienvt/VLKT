@@ -471,6 +471,11 @@
               "stat": "BaoKich",
               "base": 0,
               "perLevel": 0
+            },
+            {
+              "stat": "StBaoKichPct",
+              "base": 0,
+              "perLevel": 0
             }
           ],
           "buffDurationBase": 3,
@@ -512,13 +517,34 @@
         "requiresMount": true
       },
       "sources": {
-        "vfx": "jass:zEu không có model riêng"
+        "vfx": "jass:zEu không có model riêng",
+        "sectGearXg": "jass:zEu L63030 thời gian (3+Xg) giây.",
+        "kinhMachNx15": "jass:zEu L63054 Sbk=.1Nx[15]: E7 +Sbk trong lúc buff."
       },
       "matTich": [
         {
           "path": "Effects[0].BuffMods[2].Base",
           "op": "add",
           "caoCap": true
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].BuffDurationBase",
+          "op": "add",
+          "scale": 1
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].Buff.Duration",
+          "op": "add",
+          "scale": 1
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].BuffMods[3].Base",
+          "op": "set",
+          "base": 0,
+          "scale": 0.1
         }
       ]
     },
@@ -976,7 +1002,8 @@
         "requiresMount": true
       },
       "sources": {
-        "vfx": "jass:nb2tk DpJ=DGT_effect17.mdl tại bản thân"
+        "vfx": "jass:nb2tk DpJ=DGT_effect17.mdl tại bản thân",
+        "sectGearXF": "jass:82128 zoH XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "matTich": [
         {
@@ -1000,6 +1027,12 @@
           "op": "scale",
           "caoCap": true,
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },

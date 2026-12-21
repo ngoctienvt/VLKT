@@ -709,7 +709,9 @@
       },
       "sources": {
         "vfx": "jass:zng/vspv TLVT_caster.mdl + TLVT_vac.mdl",
-        "matTich": "jass:zng W9: To += qd×30 (tâm To/2, bán kính To), VHE = .17 − qd×.01 (số nhịp R2I(VHE/flaj)); uO: VHX/VHK/VHC ×(1+qo%)."
+        "matTich": "jass:zng W9: To += qd×30 (tâm To/2, bán kính To), VHE = .17 − qd×.01 (số nhịp R2I(VHE/flaj)); uO: VHX/VHK/VHC ×(1+qo%).",
+        "sectGearXF": "jass:78722 zng XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "sectGearXg": "jass:zng L78726 GetRandomReal(0,100) < Xg×15 thì không trừ 3 nộ khí."
       },
       "requiresComboFrom": [
         "thieu_lam_vt_07",
@@ -812,6 +814,18 @@
           "path": "Effects[2].StatScalePerLevel",
           "op": "mul",
           "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "gate": "Xg",
+          "path": "NoKhiFreeChancePct",
+          "op": "add",
+          "scale": 15
         }
       ]
     },
@@ -886,7 +900,9 @@
       "sources": {
         "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl",
         "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
-        "matTich": "jass:zcN W9: GetRandomReal(0,100) ≤ qd thì Sq1 → ac → Dh0 bạo kích chắc chắn; uO: ysdc += qo và không kẹp 80. hQqbv/oc2vw: cần SqV (Vi Đà Quyền)."
+        "matTich": "jass:zcN W9: GetRandomReal(0,100) ≤ qd thì Sq1 → ac → Dh0 bạo kích chắc chắn; uO: ysdc += qo và không kẹp 80. hQqbv/oc2vw: cần SqV (Vi Đà Quyền).",
+        "sectGearXg": "jass:zcN L60083 GetRandomReal(0,100) < Xg×15 thì không trừ 2 nộ khí.",
+        "kinhMachNx30": "jass:zcN L60111 Sqd×(1+.12Nx[30])."
       },
       "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
       "requiresComboFrom": [
@@ -908,6 +924,18 @@
           "caoCap": true,
           "path": "Effects[0].Procs[0].NoCap",
           "op": "enable"
+        },
+        {
+          "gate": "Xg",
+          "path": "NoKhiFreeChancePct",
+          "op": "add",
+          "scale": 15
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.12
         }
       ]
     },
@@ -953,6 +981,11 @@
             },
             {
               "stat": "BaoKich",
+              "base": 0,
+              "perLevel": 0
+            },
+            {
+              "stat": "StBaoKichPct",
               "base": 0,
               "perLevel": 0
             }
@@ -1003,7 +1036,8 @@
         "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl",
         "basicAttackProc": "jass:gyzeo/swkx0 EVENT_PLAYER_UNIT_ATTACKED khi có D4n (A01Q, gắn trong thời gian Long Trảo Thủ), kẻ địch: zdZ",
         "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port.",
-        "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo)."
+        "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo).",
+        "kinhMachNx15": "jass:zdY L66768 D41=.1Nx[15]: E7 + D41 trong lúc buff."
       },
       "basicAttackProc": {
         "chanceBase": 100,
@@ -1027,6 +1061,13 @@
           "caoCap": true,
           "path": "Effects[0].BuffMods[3].Base",
           "op": "add"
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].BuffMods[4].Base",
+          "op": "set",
+          "base": 0,
+          "scale": 0.1
         }
       ]
     },

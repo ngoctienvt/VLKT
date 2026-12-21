@@ -53,6 +53,7 @@ public static class StatLabels
         StatKey.ThanPhap => "Thân pháp", StatKey.GanCot => "Gân cốt",
         StatKey.MaxHpPct => "Sinh lực tối đa (%)", StatKey.MaxMpPct => "Nội lực tối đa (%)",
         StatKey.ExpBonusPct => "Kinh nghiệm tiêu diệt", StatKey.AmDamagePct => "Sát thương thuộc tính âm",
+        StatKey.SectGearSpecial => "Hiệu ứng đặc biệt môn phái", StatKey.SectGearSkillBoost => "Lực tấn công chiêu môn phái", StatKey.ProcDamageBonusPct => "15% tăng sát thương gây ra",
         StatKey.HpRegenPer5s => "Hồi sinh lực / 5 giây", StatKey.MpRegenPer5s => "Hồi nội lực / 5 giây",
         StatKey.AttackBuffDurationPct => "Thời gian hỗ trợ tấn công",
         StatKey.DefenseBuffDurationPct => "Thời gian hỗ trợ phòng thủ",

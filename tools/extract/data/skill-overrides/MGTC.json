@@ -131,7 +131,8 @@
         "anim": "Attack 1"
       },
       "sources": {
-        "vfx": "jass:zdM Ds9=MGD_lietdiemtram.mdl tại mục tiêu"
+        "vfx": "jass:zdM Ds9=MGD_lietdiemtram.mdl tại mục tiêu",
+        "sectGearXF": "jass:66343 zdM XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
       },
       "matTich": [
         {
@@ -157,6 +158,12 @@
           "op": "const",
           "caoCap": true,
           "base": 2
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[*].PowerMult",
+          "op": "mul",
+          "scale": 1
         }
       ]
     },
@@ -302,7 +309,8 @@
       },
       "sources": {
         "vfx": "jass:pX908 DDp=LargeBuildingFire1.mdl gắn origin mục tiêu mỗi 1s; âm thanh thienkiepphansound.mp3",
-        "note": "Khí Hóa Du Long kích hoạt khi thi triển: mô hình ở reactiveBuff của minh_giao_12."
+        "note": "Khí Hóa Du Long kích hoạt khi thi triển: mô hình ở reactiveBuff của minh_giao_12.",
+        "sectGearXg": "jass:ms7n L73927 Xg: zBP(FE×1.25), zBA(lk,3) thay vì 1."
       },
       "matTich": [
         {
@@ -321,6 +329,18 @@
           "path": "Effects[0].Waves",
           "op": "add",
           "caoCap": true
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.25
+        },
+        {
+          "gate": "Xg",
+          "path": "NoKhiGain",
+          "op": "add",
+          "scale": 2
         }
       ]
     },
@@ -911,7 +931,8 @@
         "animSpeed": 3
       },
       "sources": {
-        "vfx": "jass:zEv DKk=MGD_duongviembao.mdl + DKY=MGD_duongviemeffect.mdl tại điểm đích"
+        "vfx": "jass:zEv DKk=MGD_duongviembao.mdl + DKY=MGD_duongviemeffect.mdl tại điểm đích",
+        "kinhMachNx30": "jass:qnx6 L63281 FE×(1+.13Nx[30])."
       },
       "matTich": [
         {
@@ -939,6 +960,12 @@
           "op": "set",
           "base": 0.5,
           "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.13
         }
       ]
     },

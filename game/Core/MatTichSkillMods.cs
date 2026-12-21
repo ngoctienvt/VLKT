@@ -37,6 +37,9 @@ public sealed class MatTichModDef
     /// <summary>Không cần yếu quyết (v = 1): hiệu lực của chính chiêu, thường đi với RequireCasterBuff
     /// (vd. Toái Kim Tiễn trong cửa sổ Hồi Long Tiễn S0x: gồng /10, sát thương ×2).</summary>
     public bool Always { get; set; }
+    /// <summary>Điều kiện ngoài mật tịch, thay cho W9/uO: "Xg"/"XF" (hiệu ứng đặc biệt trang bị môn phái),
+    /// "Nx15"/"Nx30" (cấp huyệt Bách Li / Tinh Minh của Kinh Mạch). Giá trị v là giá trị của điều kiện; 0 thì bỏ qua.</summary>
+    public string Gate { get; set; } = "";
 }
 
 public static class MatTichSkillMods
@@ -74,9 +77,10 @@ public static class MatTichSkillMods
         foreach (var mod in skill.MatTich)
         {
             int slot = mod.Slot > 0 ? mod.Slot : skill.Slot;
-            if (!mod.Always && (mod.CaoCap ? !m.UO(slot) : !m.W9(slot))) continue;
+            if (mod.Gate.Length > 0) { if (m.Gate(mod.Gate) == 0) continue; }
+            else if (!mod.Always && (mod.CaoCap ? !m.UO(slot) : !m.W9(slot))) continue;
             if (mod.RequireCasterBuff.Length > 0 && (hasBuff == null || !hasBuff(mod.RequireCasterBuff))) continue;
-            double v = mod.Always ? 1 : ValueOf(mod, slot, m);
+            double v = mod.Always ? 1 : mod.Gate.Length > 0 && mod.ValueFrom.Length == 0 ? m.Gate(mod.Gate) : ValueOf(mod, slot, m);
             if (mod.Chance)
             {
                 bool pass;

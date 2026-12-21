@@ -245,7 +245,8 @@ public sealed class MobAiController
             st, tst, dmgKind,
             0, 1.0, target.Buffs.IsWounded, rng.NextDouble(), rng.NextDouble(),
             ignoreDodgeRoll: tst.BoQuaNeTranhPct > 0 ? rng.NextDouble() : 1.0,
-            blockRoll: tst.BlockChancePct > 0 ? rng.NextDouble() : 1.0);
+            blockRoll: tst.BlockChancePct > 0 ? rng.NextDouble() : 1.0,
+            procDamageRoll: st.ProcDamageBonusPct > 0 ? rng.NextDouble() : 1.0);
         if (!res.IsDodged && !target.Invulnerable)
         {
             double dealt = DamageNegateRules.Apply(target, res.FinalDamage, rng);
