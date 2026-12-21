@@ -702,9 +702,9 @@
             "kind": "point",
             "model": "TLTT_stheffect.mdl",
             "anchor": "caster",
-            "at": 0,
-            "every": 0.5,
-            "repeat": 4
+            "at": 0.3,
+            "every": 0.3,
+            "repeat": 3
           }
         ]
       },
@@ -717,7 +717,7 @@
           "statScalePerLevel": 3,
           "radius": 9.375,
           "waves": 4,
-          "waveInterval": 0.5,
+          "waveInterval": 0.3,
           "hitBuffs": [
             {
               "id": "stun_tltt_su_tu_hong",
@@ -741,7 +741,8 @@
           "sources": {
             "damage": "jass:bl6i/zmj 4 đợt z8y(7+3L) (L1=1000%, L10=3700%), r=$258=600wc3=9.375m, zzQ(36+4L%,2s)",
             "proc": "jass:zmj ysdc=L+7 cap80 → *2.0 + choáng 3s"
-          }
+          },
+          "delay": 0.9
         }
       ],
       "cast": {
@@ -756,7 +757,8 @@
         "vfx": "jass:em8s DCM=TLTT_stheffect.mdl; âm thanh sutuhongsound.mp3",
         "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm).",
         "sectGearXF": "jass:71480 bl6i XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "channel": "jass:bl6i/em8s 6 nhịp .3/(1+Bu) howlofterror; đổi lệnh → dừng"
+        "channel": "jass:bl6i/em8s 6 nhịp .3/(1+Bu) howlofterror; đổi lệnh → dừng",
+        "timing": "jass:bl6i/em8s nhịp .3/(1+Bu)s, ShB 6→1: nhịp 1-3 hiện DCM=TLTT_stheffect, nhịp 3-6 zmj (sát thương 0.9/1.2/1.5/1.8s; port chưa co theo tốc xuất chiêu)"
       },
       "matTich": [
         {

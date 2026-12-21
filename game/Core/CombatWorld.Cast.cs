@@ -119,10 +119,9 @@ public sealed partial class CombatWorld
         }
         var immediate = new List<PendingStrike>();
         bool gated = spec != null && spec.Gated;
-        if (!gated)
-            for (int i = 0; i < skill.Effects.Count; i++)
-                if (!skill.IsProcOnlyEffect(i))
-                    BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
+        for (int i = 0; i < skill.Effects.Count; i++)
+            if ((!gated || skill.Effects[i].FireAtCastStart) && !skill.IsProcOnlyEffect(i))
+                BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
 
         if (skill.Dance != null)
         {

@@ -718,6 +718,9 @@ public sealed partial class SkillEffectDef
     public bool DotPlusDocSat { get; set; }
     /// <summary>Tâm vùng đặt cố định CenterForward mét trước người thi triển theo hướng thi triển (vd. La Hán Quyền zdu: 80wc3).</summary>
     public double CenterForward { get; set; }
+    /// <summary>Chiêu có cổng gồng: hiệu lực này vẫn phát ngay lúc bắt đầu gồng thay vì lúc bùng phát
+    /// (vd. Thiên Hỏa Diễm Hương: Vũ Đạo bảo hộ trong lúc múa, buff đội ngũ ở cuối 2 s).</summary>
+    public bool FireAtCastStart { get; set; }
     public TrapDef? Trap { get; set; }
     public SummonDef? Summon { get; set; }
     public RaiseCorpseDef? RaiseCorpse { get; set; }

@@ -239,12 +239,14 @@
         "hasteScaled": true,
         "barLabel": "Diệu Thủ Quyết",
         "animSpeed": 0.5,
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
         "castBar": "jass:VaE thanh thi triển \"Diệu Thủ Quyết\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5, \"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5, \"animHasteFactor\": 0.5}",
+        "gate": "jass:pBvez/lPxu6 → z1H z1L: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -450,12 +452,14 @@
       "cast": {
         "targeting": "facing",
         "anim": "Spell Three",
-        "channelSeconds": 0.5
+        "channelSeconds": 0.5,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zOo eb=CBQ_toahaucam.mdl",
         "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s",
-        "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s."
+        "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s.",
+        "gate": "jass:vj28/zIu6a 16 flaj → zOo: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -657,12 +661,14 @@
         "targeting": "facing",
         "anim": "Spell Two",
         "channelSeconds": 0.5,
-        "animSpeed": 2
+        "animSpeed": 2,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
         "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg).",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}",
+        "gate": "jass:qRp7i/dlw20 16 flaj → zd3: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -757,10 +763,12 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Five",
-        "channelSeconds": 0.5
+        "channelSeconds": 0.5,
+        "gated": true
       },
       "sources": {
-        "vfx": "jass:zOT DC4=CBQ_tuyquyen2.mdl"
+        "vfx": "jass:zOT DC4=CBQ_tuyquyen2.mdl",
+        "gate": "jass:iT1vn/bKa5p 16 flaj → zOT: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {

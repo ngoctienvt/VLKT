@@ -1081,14 +1081,13 @@
             "kind": "attach",
             "model": "TYVT_effect19.mdl",
             "anchor": "origin",
-            "at": 0,
-            "hold": 2
+            "duringChannel": true
           },
           {
             "kind": "attach",
             "model": "TYVT_thienhoa5.mdl",
             "anchor": "origin",
-            "at": 2,
+            "at": 0,
             "hold": 2
           },
           {
@@ -1192,19 +1191,22 @@
           },
           "sources": {
             "buff": "jass:YeC2 nhảy múa: uO ô 9 z8m(Ab, qo9%) gỡ khi hết múa; zwb (W9 ô 2) GetRandomReal ≤ qd2 hóa giải choáng/phong bế; zwN (W9 ô 4) ≤ qd4 hóa giải đẩy lùi"
-          }
+          },
+          "fireAtCastStart": true
         }
       ],
       "cast": {
         "targeting": "self",
         "anim": "Stand",
         "channelSeconds": 2,
-        "barLabel": "Thiên Hỏa Diễm Hương"
+        "barLabel": "Thiên Hỏa Diễm Hương",
+        "gated": true
       },
       "sources": {
         "vfx": "jass:vG7r9/vqn1 SeH=TYVT_effect19.mdl, Sei=TYVT_thienhoa5.mdl, SeX=TYVT_target1.mdl",
         "castBlockedWhileDancing": "jass:VWC(lk,false) tắt ô 3,5,7,8,10,11,13,14 khi đang múa",
-        "castBar": "jass:VaE thanh thi triển \"Thiên Hỏa Diễm Hương\""
+        "castBar": "jass:VaE thanh thi triển \"Thiên Hỏa Diễm Hương\"",
+        "gate": "jass:vG7r9/vqn1 múa 4×.5s (YeC2) → zBv/zBa cho đồng đội 800wc3: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát; Vũ Đạo (Ab uO) gắn ngay lúc bắt đầu múa"
       },
       "castBlockedWhileDancing": true,
       "matTich": [

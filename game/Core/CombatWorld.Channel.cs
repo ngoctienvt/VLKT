@@ -211,7 +211,7 @@ public sealed partial class CombatWorld
             ch.Caster.Inventory.TryConsume(ic.ItemId, ic.CountFor(ch.Target));
         var immediate = new List<PendingStrike>();
         for (int i = 0; i < ch.Skill.Effects.Count; i++)
-            if (!ch.Skill.IsProcOnlyEffect(i))
+            if (!ch.Skill.IsProcOnlyEffect(i) && !ch.Skill.Effects[i].FireAtCastStart)
                 BuildEffect(ch.Caster, ch.Skill, ch.Skill.Effects[i], i, ch.Level, ch.Target, ch.Result, immediate);
         RaiseChannel(ch, "release");
         foreach (var p in immediate) ExecuteStrike(p);
