@@ -70,6 +70,14 @@
             "every": 0.3125,
             "repeatFromCast": true,
             "distance": 12.5
+          },
+          {
+            "kind": "attach",
+            "model": "FireBallMissile.mdl",
+            "anchor": "hand right",
+            "at": 0.3125,
+            "every": 0.3125,
+            "repeatFromCast": true
           }
         ]
       },
@@ -109,7 +117,7 @@
         "anim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zmY DTc=TLTT_phuhokhicong.mdl",
+        "vfx": "jass:zmY DTc=TLTT_phuhokhicong.mdl; zm3 DTd=FireBallMissile gắn tay phải mỗi lần phóng",
         "matTich": "jass:zm3 OV = qd (W9) + qo (uO), ysdc = L+7+KP+OV, chỉ kẹp 80 khi không có uO."
       },
       "matTich": [
@@ -694,9 +702,9 @@
             "kind": "point",
             "model": "TLTT_stheffect.mdl",
             "anchor": "caster",
-            "at": 0,
-            "every": 0.5,
-            "repeat": 4
+            "at": 0.3,
+            "every": 0.3,
+            "repeat": 3
           }
         ]
       },
@@ -709,7 +717,7 @@
           "statScalePerLevel": 3,
           "radius": 9.375,
           "waves": 4,
-          "waveInterval": 0.5,
+          "waveInterval": 0.3,
           "hitBuffs": [
             {
               "id": "stun_tltt_su_tu_hong",
@@ -733,7 +741,8 @@
           "sources": {
             "damage": "jass:bl6i/zmj 4 đợt z8y(7+3L) (L1=1000%, L10=3700%), r=$258=600wc3=9.375m, zzQ(36+4L%,2s)",
             "proc": "jass:zmj ysdc=L+7 cap80 → *2.0 + choáng 3s"
-          }
+          },
+          "delay": 0.9
         }
       ],
       "cast": {
@@ -748,7 +757,8 @@
         "vfx": "jass:em8s DCM=TLTT_stheffect.mdl; âm thanh sutuhongsound.mp3",
         "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm).",
         "sectGearXF": "jass:71480 bl6i XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "channel": "jass:bl6i/em8s 6 nhịp .3/(1+Bu) howlofterror; đổi lệnh → dừng"
+        "channel": "jass:bl6i/em8s 6 nhịp .3/(1+Bu) howlofterror; đổi lệnh → dừng",
+        "timing": "jass:bl6i/em8s nhịp .3/(1+Bu)s, ShB 6→1: nhịp 1-3 hiện DCM=TLTT_stheffect, nhịp 3-6 zmj (sát thương 0.9/1.2/1.5/1.8s; port chưa co theo tốc xuất chiêu)"
       },
       "matTich": [
         {
@@ -928,6 +938,18 @@
             "kind": "hit",
             "anchor": "chest",
             "model": "TLTT_targeteffect1.mdl"
+          },
+          {
+            "kind": "attach",
+            "model": "TLTT_daloipha.mdl",
+            "anchor": "origin",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "TLVT_cadiepthoai.mdl",
+            "anchor": "origin",
+            "at": 0
           }
         ]
       },
@@ -993,7 +1015,7 @@
         "barLabel": "Đại Lực Kim Cang"
       },
       "sources": {
-        "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl",
+        "vfx": "jass:dOhzy/zcq TLTT_daloipha.mdl + TLVT_daitudichuong2.mdl; âm thanh dailucsound1/2.mp3; zcq ra facing +180; lJez zVT(rY) chest TLTT_targeteffect1.mdl; dOhzy SAf=TLTT_daloipha gắn origin suốt lúc gồng (huỷ ở hj8od); hj8od gồng xong SAW=TLVT_cadiepthoai gắn origin",
         "matTich": "jass:zcq W9: ysdc += qd, không kẹp 80; uO: zcA tăng sát thương nội công qo% 10s.",
         "kinhMachNx30": "jass:zcq L59783 rN=2, rt=.2Nx[30]: đợt 2 sau 10 flaj, sát thương ×rt."
       },
@@ -1068,6 +1090,23 @@
           {
             "kind": "hit",
             "model": "TLTT_targeteffect5.mdl",
+            "at": 1,
+            "every": 1,
+            "repeat": 10
+          },
+          {
+            "kind": "attach",
+            "model": "TLTT_nguchuyenchi.mdl",
+            "anchor": "chest",
+            "at": 1,
+            "every": 1,
+            "repeat": 10
+          },
+          {
+            "kind": "scatter",
+            "model": "TLTT_loianpha.mdl",
+            "anchor": "caster",
+            "radius": 6.25,
             "at": 1,
             "every": 1,
             "repeat": 10
@@ -1155,7 +1194,7 @@
         "barLabel": "Tẩy Tủy Kinh"
       },
       "sources": {
-        "vfx": "jass:kRd0/zBc TLTT_taytuykinh.mdl + TLTT_tranphaiphat.mdl + TLTT_targeteffect5.mdl; âm thanh batdongsound.mp3",
+        "vfx": "jass:kRd0/zBc TLTT_taytuykinh.mdl + TLTT_tranphaiphat.mdl + TLTT_targeteffect5.mdl; âm thanh batdongsound.mp3; ehk6 mỗi 32 tick S5q=TLTT_nguchuyenchi gắn ngực; tqnb mỗi 32 tick S5A=TLTT_loianpha ngẫu nhiên ±200wc3 quanh tượng phật xoay bán kính 200wc3",
         "matTich": "jass:ehk6 W9: mỗi 32 nhịp hồi qd% sinh lực tối đa khi còn gồng; kRd0 uO: z8m(Ab, qo%) suốt 10s."
       },
       "matTich": [

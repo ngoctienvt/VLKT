@@ -45,6 +45,8 @@ public partial class VfxLab : Node3D
         SetupOverrides(raw);
         _all = Directory.GetFiles(Path.Combine(raw, "vfx"), "*.glb").Select(f => Path.GetFileNameWithoutExtension(f)).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
         LoadActorLists(raw);
+        var a0 = OS.GetCmdlineUserArgs();
+        if (float.TryParse(a0.FirstOrDefault(a => a.StartsWith("target-dist="))?[12..], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var td)) _targetDist = td;
         SetupWorld();
         SetupUi();
         Refill();
@@ -63,6 +65,11 @@ public partial class VfxLab : Node3D
             && double.IsFinite(seconds) && seconds >= 0) _fx.DestroyAfter(seconds);
         string? mobCast = args.FirstOrDefault(a => a.StartsWith("mob-cast="))?[9..];
         if (!string.IsNullOrEmpty(mobCast)) PreviewMobCast(mobCast, raw);
+        string castId = args.FirstOrDefault(a => a.StartsWith("cast-id="))?[8..] ?? "";
+        if (castId != "") GetTree().CreateTimer(0.8).Timeout += () => CastById(castId);
+        if (float.TryParse(args.FirstOrDefault(a => a.StartsWith("quit="))?[5..], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var quitAt))
+            GetTree().CreateTimer(quitAt).Timeout += () => GetTree().Quit();
+        if (args.Contains("video")) SetupVideo(args);
         string castKey = args.FirstOrDefault(a => a.StartsWith("cast="))?.Substring(5) ?? "";
         if (castKey != "") GetTree().CreateTimer(0.6).Timeout += () => { var sk = _sectSkills.FirstOrDefault(x => x.Hotkey == castKey); if (sk != null) Cast(sk); };
         float shotAt = float.TryParse(args.FirstOrDefault(a => a.StartsWith("at="))?.Substring(3), out var sa) ? sa : 1.2f;
@@ -104,7 +111,7 @@ public partial class VfxLab : Node3D
 
     private void SetupUi()
     {
-        var layer = new CanvasLayer();
+        var layer = _uiLayer = new CanvasLayer();
         AddChild(layer);
         var panel = new PanelContainer { Position = new Vector2(8, 8), CustomMinimumSize = new Vector2(330, 0) };
         layer.AddChild(panel);
@@ -202,6 +209,32 @@ public partial class VfxLab : Node3D
             else if (w.ButtonIndex == MouseButton.Left) CancelChannel(); // click đất = lệnh đi: huỷ gồng
         }
         else if (e is InputEventKey k && k.Pressed && !k.Echo) { if (k.Keycode == Key.Space) Play(); else if (k.Keycode == Key.Escape) CancelChannel(); else TryHotkey(k.Keycode); }
+    }
+
+    private CanvasLayer _uiLayer = null!;
+
+    /// <summary>
+    /// Quay video duyệt VFX (Godot --write-movie): ẩn bảng điều khiển, khung hình nhìn cả hai hàng (mới / gốc),
+    /// dòng tiêu đề trên cùng lấy từ tham số caption= (gạch dưới = dấu cách).
+    /// </summary>
+    private void SetupVideo(string[] args)
+    {
+        foreach (var c in _uiLayer.GetChildren()) if (c is CanvasItem ci) ci.Visible = false;
+        string caption = (args.FirstOrDefault(a => a.StartsWith("caption="))?[8..] ?? "").Replace('_', ' ');
+        var box = new PanelContainer { Position = new Vector2(12, 10) };
+        box.AddChild(new Label { Text = caption, LabelSettings = new LabelSettings { FontSize = 26, OutlineSize = 4, OutlineColor = Colors.Black } });
+        if (caption != "") _uiLayer.AddChild(box);
+        float mid = _mode != null && _mode.Selected == 2 ? CompareZ / 2 : 0;
+        _target = new Vector3(_targetDist / 2, 1.2f, mid);
+        _dist = _mode != null && _mode.Selected == 2 ? 17f : 12f;
+        _yaw = 0.42f; _pitch = 0.5f;
+        if (float.TryParse(args.FirstOrDefault(a => a.StartsWith("cam-dist="))?[9..], System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var cd)) _dist = cd;
+        if (float.TryParse(args.FirstOrDefault(a => a.StartsWith("cam-yaw="))?[8..], System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var cy)) _yaw = cy;
+        if (float.TryParse(args.FirstOrDefault(a => a.StartsWith("cam-pitch="))?[10..], System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var cp)) _pitch = cp;
+        UpdateCam();
     }
 
     private void UpdateCam()

@@ -347,6 +347,12 @@
             "model": "VDK_bonloikiem2.mdl",
             "anchor": "target",
             "at": 0
+          },
+          {
+            "kind": "attach",
+            "model": "BoltImpact.mdl",
+            "anchor": "origin",
+            "at": 0
           }
         ]
       },
@@ -408,7 +414,7 @@
         "animSpeed": 1.5
       },
       "sources": {
-        "vfx": "jass:yFpk6 Wx=VDK_bonloikiem2.mdl"
+        "vfx": "jass:yFpk6 Wx=VDK_bonloikiem2.mdl; hnawk VFX=BoltImpact gắn origin lúc thi triển"
       },
       "matTich": [
         {
@@ -568,10 +574,27 @@
         "attach": "ground",
         "steps": [
           {
+            "kind": "attach",
+            "model": "VDK_chanvuthattiet.mdl",
+            "anchor": "origin",
+            "duringChannel": true
+          },
+          {
             "kind": "point",
             "model": "VDK_chanvuthattiet.mdl",
             "anchor": "target",
-            "at": 0
+            "duringChannel": true
+          },
+          {
+            "kind": "point",
+            "model": "InvisibilityTarget.mdl",
+            "anchor": "target",
+            "at": 0,
+            "dirOffsetDeg": 90,
+            "forwardOffset": 4.6875,
+            "stepForward": -0.78125,
+            "every": 0,
+            "repeat": 13
           }
         ]
       },
@@ -631,7 +654,7 @@
         "barLabel": "Huyền Vũ Kiếm Trận"
       },
       "sources": {
-        "vfx": "jass:zdi SuQ=VDK_chanvuthattiet.mdl",
+        "vfx": "jass:pc9el SuP=VDK_chanvuthattiet gắn origin + đặt tại điểm chọn suốt lúc gồng (huỷ ở xZqj); zdg đặt kiếm trên đường vuông góc hướng thi triển từ +300 tới −300wc3 mỗi 50wc3, zdi SuQ=InvisibilityTarget tại mỗi kiếm",
         "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong"
       },
       "matTich": [
@@ -1295,6 +1318,12 @@
             "repeat": 20,
             "speed": 18,
             "distance": 12.5
+          },
+          {
+            "kind": "attach",
+            "model": "VDK_chanvuthattiet.mdl",
+            "anchor": "origin",
+            "duringChannel": true
           }
         ]
       },
@@ -1367,7 +1396,7 @@
         ]
       },
       "sources": {
-        "vfx": "jass:cK07/pD2q VDK_vothuongkiemcast.mdl + VDK_vothuongthaicuckiem.mdl",
+        "vfx": "jass:cK07/pD2q VDK_vothuongkiemcast.mdl + VDK_vothuongthaicuckiem.mdl; cK07 Vip=VDK_chanvuthattiet gắn origin suốt chiêu (huỷ ở pD2q)",
         "animSteps": "jass:pD2q mỗi 4 nhịp .3s \"spell six\""
       },
       "matTich": [

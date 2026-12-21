@@ -71,7 +71,11 @@ function keyframesFor(anim, startMs, endMs, globalSequences) {
   if (!frames.length) return [];
   const gsId = anim.globalSequenceId ?? -1;
   const period = gsId >= 0 ? Number(globalSequences?.[gsId] || 0) : 0;
-  if (gsId >= 0 && period <= 0) return [];
+  // Global sequence dài 0 (Ngũ Độc Cổ Sư: scale 0.8 ở xương gốc): đồng hồ của nó đứng ở 0 nên WC3 giữ giá trị tại 0 suốt mọi clip.
+  if (gsId >= 0 && period <= 0) {
+    const v = sampleAt(frames, values, 0);
+    return [{ t: 0, v }, { t: endMs - startMs, v }];
+  }
   if (period <= 0) {
     const keys = [];
     frames.forEach((f, i) => { if (f >= startMs && f <= endMs) keys.push({ t: f - startMs, v: values[i] }); });

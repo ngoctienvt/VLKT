@@ -1316,7 +1316,9 @@ public partial class MainController : Node3D
             float rawH = ModelBounds.MeasureInStandPose(realModel, this, out float rawMinY, out float _);
             if (kind == "P")
             {
-                float targetH = (float)ActorVisualSize.Height(glbRel.Contains("ride", StringComparison.OrdinalIgnoreCase) ? ActorVisualSize.RiderHeight : ActorVisualSize.HeroHeight);
+                // "-ride" trong tên file (Thiếu Lâm Thiền Tông, Cái Bang Tịnh Y, Ngũ Độc Cổ Sư) không phải cưỡi thú: map gốc vẽ ba nhánh này
+                // cùng cỡ các nhánh đi bộ khác (~2,35m), nên mọi anh hùng dùng chung một chiều cao.
+                float targetH = (float)ActorVisualSize.Height(ActorVisualSize.HeroHeight);
                 modelScale = rawH > 0.1f ? Mathf.Clamp(targetH / rawH, 0.15f, 4.0f) : 0.72f;
             }
             else if (kind == "C")

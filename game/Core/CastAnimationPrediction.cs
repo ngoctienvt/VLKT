@@ -2,7 +2,7 @@ namespace VLKT.Core;
 
 /// <summary>
 /// Máy khách đoán trước động tác ra chiêu của chính mình để diễn ngay khi bấm, không chờ host.
-/// Chỉ đoán khi chắc host sẽ nhận (đã học, không bị động, hết hồi, đủ nội lực, có mục tiêu khi cần);
+/// Chỉ đoán khi chắc host sẽ nhận (đã học, không bị động, hết hồi, đủ nội lực / Cổ / vật phẩm, có mục tiêu khi cần);
 /// host vẫn quyết định thật, đoán sai thì máy khách huỷ động tác khi hết hạn chờ.
 /// Động tác giống host: clip gốc của chiêu (nếu có) hoặc "Spell" (xem CombatWorld.TryCast).
 /// </summary>
@@ -23,6 +23,9 @@ public static class CastAnimationPrediction
             if (caster.SkillCooldowns.GetValueOrDefault(skill.Id, 0) > 0) return null;
             if (caster.CurrentMp < skill.ManaAtLevel(lv)) return null;
             if (skill.NoKhiCost > 0 && caster.NoKhi < skill.NoKhiCost) return null;
+            // Thiếu Cổ / vật phẩm thì host từ chối (CombatWorld.TryCast): không diễn động tác.
+            if (skill.CoCost is { } cc && caster.CoMau != null && caster.CoMau.Count(cc.Kind) < cc.CountAt(lv)) return null;
+            if (skill.ItemCost is { } ic && caster.Inventory != null && caster.Inventory.CountOf(ic.ItemId) < ic.CountFor(null)) return null;
         }
         if (spec != null && spec.Anim != "")
             return SkillCastSpec.ClipState(spec.Anim, spec.AnimSpeedFor(caster.GetEffectiveStats().TocDoXuatChieuPct));

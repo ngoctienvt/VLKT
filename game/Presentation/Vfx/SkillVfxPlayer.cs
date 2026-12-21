@@ -36,6 +36,8 @@ public sealed class SkillVfxPlayer
         public VfxCastContext Ctx = null!;
         public float? PreviousFacing;
         public MdxEffect? ChannelFx;
+        /// <summary>Model của các bước DuringChannel: huỷ cùng model gồng.</summary>
+        public readonly List<MdxEffect> ChannelExtras = new();
         public bool Cancelled, Released;
     }
 
@@ -127,6 +129,9 @@ public sealed class SkillVfxPlayer
         bool gated = spec?.Gated ?? false;
         if (ch != null && !string.IsNullOrEmpty(ch.Model))
             cast.ChannelFx = Attach(ch.Model, ch.Attach, gated ? -1f : (float)ch.Seconds, c);
+        // Chiêu gồng: model của map gốc chỉ tồn tại trong lúc gồng (huỷ khi Release/Interrupt; chiêu không cổng thì theo thời gian giữ).
+        float extraLife = gated || spec?.HoldFromPulses == true ? -1f : (float)Math.Max(spec?.HoldSeconds ?? 0, ch?.Seconds ?? 0);
+        foreach (var st in s.Vfx.Steps.Where(x => x.DuringChannel)) StartChannelStep(cast, st, extraLife);
         if (gated) return;
         RunSteps(cast);
         // Nhịp đàn có thể kéo dài theo cấp tâm pháp. Host báo end/interrupt.
@@ -161,7 +166,35 @@ public sealed class SkillVfxPlayer
     {
         var fx = cast.ChannelFx;
         cast.ChannelFx = null;
+        DestroyFx(fx);
+        foreach (var extra in cast.ChannelExtras) DestroyFx(extra);
+        cast.ChannelExtras.Clear();
+    }
+
+    private static void DestroyFx(MdxEffect? fx)
+    {
         if (GodotObject.IsInstanceValid(fx) && !fx!.IsQueuedForDeletion()) fx.Destroy();
+    }
+
+    /// <summary>Bước DuringChannel: gắn (attach) hoặc đặt (point) model lúc bắt đầu gồng; life &lt; 0 = tới khi gồng xong.</summary>
+    private void StartChannelStep(Cast cast, VfxStep st, float life)
+    {
+        var c = cast.Ctx;
+        MdxEffect? fx;
+        if (st.Kind == "attach") fx = Attach(st.Model, st.Anchor, -1f, c);
+        else
+        {
+            fx = Spawn(st.Model, Anchor(st, c) + Vector3.Up * (float)st.HeightOffset, -1f);
+            if (fx != null)
+            {
+                if (Math.Abs(st.Scale - 1) > 1e-3) fx.Scale = Vector3.One * (float)st.Scale;
+                if (st.Face) fx.Rotation = new Vector3(0, Mathf.DegToRad(BaseDeg(c) + (float)st.YawOffsetDeg), 0);
+            }
+        }
+        if (fx == null) return;
+        cast.ChannelExtras.Add(fx);
+        float hold = st.Hold > 0 ? (float)st.Hold : life;
+        if (hold > 0) After(hold, () => DestroyFx(fx));
     }
 
     private void Forget(int castId, Cast cast, float after) =>
@@ -177,7 +210,7 @@ public sealed class SkillVfxPlayer
     private void RunSteps(Cast cast)
     {
         // Tâm pulse chỉ xác định lúc host phát HitEventDto.
-        foreach (var st in cast.Skill.Vfx.Steps.Where(s => !s.OnChannelPulse && s.Kind is not ("pulse" or "wave" or "launch" or "homing")))
+        foreach (var st in cast.Skill.Vfx.Steps.Where(s => !s.OnChannelPulse && !s.DuringChannel && s.Kind is not ("pulse" or "wave" or "launch" or "homing")))
             for (int k = 0; k < (st.RepeatFromCast ? cast.Ctx.Geometry?.ProjectileWaves ?? 1 : Math.Max(1, st.Repeat)); k++)
             {
                 var step = st; int idx = k;
@@ -395,6 +428,7 @@ public sealed class SkillVfxPlayer
         {
             fx.Destroy();
             if (!string.IsNullOrEmpty(st.EndModel)) Place(st.EndModel, end, 1);
+            foreach (var extra in st.EndModels) Place(extra, end, 1);
             var branchOrigin = end;
             if (st.BranchHeightOffset is double height)
                 branchOrigin = (c.Ground?.Invoke(end.X, end.Z) ?? end - Vector3.Up * (float)st.HeightOffset)

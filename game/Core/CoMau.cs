@@ -203,9 +203,20 @@ public static class CoMauRules
     }
 
     /// <summary>Dòng "Mỗi N giây sinh sản: ..." của zFP.</summary>
-    public static string BreedLine(CoMauState st, int intervalSeconds)
+    public static string BreedLine(CoMauState st, int intervalSeconds, bool uo2 = false)
     {
-        var parts = new List<string> { $"{st.LineageSum / 32 + 4} Cổ" };
+        int sum = st.LineageSum;
+        if (uo2 && sum >= 300)
+        {
+            // zFP: Dưỡng Cổ cao cấp thay phần sinh theo hệ bằng Cổ Thần / Kim Cổ Vương.
+            var king = new List<string> { sum == 4 * LineageMax
+                ? $"{sum / 32 + 8} Cổ, 4 cổ tất cả loại Độc, Hương, Thi, Yêu, Tàm, Huyễn"
+                : $"{sum / 32 + 6} Cổ, 5 cổ ngẫu nhiên 3 loại Độc, Hương, Thi, Yêu, Tàm, Huyễn" };
+            if (st.Linh == LineageMax) king.Add("1 Linh Cổ");
+            if (st.Sa == LineageMax) king.Add("1 Vô Ảnh Cổ");
+            return $"Mỗi {intervalSeconds} giây sinh sản: {string.Join(", ", king)}";
+        }
+        var parts = new List<string> { $"{sum / 32 + 4} Cổ" };
         int max = Math.Max(Math.Max(st.Doc, st.Huyet), Math.Max(st.Linh, st.Sa));
         if (max != 0 && max == st.Doc && st.Doc >= 20) parts.Add($"{st.Doc / 20} Độc Cổ");
         else if (max != 0 && max == st.Huyet && st.Huyet >= 20) parts.Add($"{st.Huyet / 20} Thi Cổ");

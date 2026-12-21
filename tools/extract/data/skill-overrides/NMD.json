@@ -860,6 +860,12 @@
             "model": "NMD_odade.mdl",
             "anchor": "caster",
             "onChannelPulse": true
+          },
+          {
+            "kind": "point",
+            "model": "AIilTarget.mdl",
+            "anchor": "caster",
+            "onChannelPulse": true
           }
         ]
       },
@@ -968,7 +974,7 @@
         "barFromPulses": true
       },
       "sources": {
-        "vfx": "jass:dsz6 NMD_odade.mdl",
+        "vfx": "jass:dsz6 NMD_odade.mdl; dsz6 mỗi nhịp SZZ=AIilTarget gắn origin",
         "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
         "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
         "animation": "jass:SetUnitAnimation L69740, flaj, z8e",

@@ -90,13 +90,15 @@
         "barLabel": "Đào Hoa Chương",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
-        "endAnim": "Attack"
+        "endAnim": "Attack",
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zcW SGD=TYLN_effect1.mdl",
         "castBar": "jass:VaE thanh thi triển \"Đào Hoa Chương\"",
         "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
-        "animSteps": "jass:jNdyw xong gồng \"attack\""
+        "animSteps": "jass:jNdyw xong gồng \"attack\"",
+        "gate": "jass:zcu/jNdyw → \"attack\" + zcW: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -571,11 +573,13 @@
         "anim": "Spell One",
         "channelSeconds": 1.2,
         "hasteScaled": true,
-        "barLabel": "Hoàn Thần Thuật"
+        "barLabel": "Hoàn Thần Thuật",
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zEZ Sfd=TYLN_effect11.mdl",
-        "castBar": "jass:VaE thanh thi triển \"Hoàn Thần Thuật\""
+        "castBar": "jass:VaE thanh thi triển \"Hoàn Thần Thuật\"",
+        "gate": "jass:zE3/oEiy → zEZ: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -696,13 +700,15 @@
         "barLabel": "Ngọc Long Xuyên Nguyệt",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
-        "endAnim": "Attack"
+        "endAnim": "Attack",
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zm8 DXM=TYLN_effect6.mdl, DXk=TYLN_effect7.mdl",
         "castBar": "jass:VaE thanh thi triển \"Ngọc Long Xuyên Nguyệt\"",
         "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
-        "animSteps": "jass:xKo3z xong gồng \"attack\""
+        "animSteps": "jass:xKo3z xong gồng \"attack\"",
+        "gate": "jass:zmV/xKo3z → \"attack\" + zm8: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -793,7 +799,8 @@
         "barLabel": "Bách Điệp Nghênh Hương",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
-        "endAnim": "Attack"
+        "endAnim": "Attack",
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl",
@@ -801,7 +808,8 @@
         "kinhMachNx30": "jass:zF6 L55333 Qy=15Nx[30]; hR1f5 hết đợt: random<Qy thì thêm 1 đợt, Qy−=10, tối đa 6.",
         "castBar": "jass:VaE thanh thi triển \"Bách Điệp Nghênh Hương\"",
         "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
-        "animSteps": "jass:qavx xong gồng \"attack\""
+        "animSteps": "jass:qavx xong gồng \"attack\"",
+        "gate": "jass:zFD/qavx → \"attack\" + zF6: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -883,6 +891,14 @@
         "attach": "origin",
         "steps": [
           {
+            "kind": "point",
+            "anchor": "caster",
+            "model": "TYLN_buffcuuvy.mdx",
+            "duringChannel": true,
+            "scale": 1.5,
+            "heightOffset": 2.34375
+          },
+          {
             "kind": "attach",
             "model": "TYLN_buffcuuvy.mdx",
             "anchor": "origin",
@@ -950,13 +966,15 @@
         "barLabel": "Cửu Vỹ Hoa Tiên",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
-        "endAnim": "Attack"
+        "endAnim": "Attack",
+        "gated": true
       },
       "sources": {
-        "vfx": "jass:zco SCX=TYLN_buffcuuvy.mdx",
+        "vfx": "jass:zco SC1=TYLN_buffcuuvy tại chỗ, scale 1.5, Z+150 trong lúc gồng",
         "castBar": "jass:VaE thanh thi triển \"Cửu Vỹ Hoa Tiên\"",
         "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
-        "animSteps": "jass:oBiaa xong gồng \"attack\""
+        "animSteps": "jass:oBiaa xong gồng \"attack\"",
+        "gate": "jass:zco/oBiaa → \"attack\" + zcn: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {

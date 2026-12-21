@@ -239,12 +239,14 @@
         "hasteScaled": true,
         "barLabel": "Diệu Thủ Quyết",
         "animSpeed": 0.5,
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
         "castBar": "jass:VaE thanh thi triển \"Diệu Thủ Quyết\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5, \"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5, \"animHasteFactor\": 0.5}",
+        "gate": "jass:pBvez/lPxu6 → z1H z1L: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -450,12 +452,14 @@
       "cast": {
         "targeting": "facing",
         "anim": "Spell Three",
-        "channelSeconds": 0.5
+        "channelSeconds": 0.5,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zOo eb=CBQ_toahaucam.mdl",
         "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s",
-        "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s."
+        "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s.",
+        "gate": "jass:vj28/zIu6a 16 flaj → zOo: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -541,7 +545,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Channel",
         "channelSeconds": 180,
         "buffEndsWithChannel": true,
         "barLabel": "Khất Thiên Thảo Địa"
@@ -657,12 +661,14 @@
         "targeting": "facing",
         "anim": "Spell Two",
         "channelSeconds": 0.5,
-        "animSpeed": 2
+        "animSpeed": 2,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
         "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg).",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}",
+        "gate": "jass:qRp7i/dlw20 16 flaj → zd3: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -757,10 +763,12 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Five",
-        "channelSeconds": 0.5
+        "channelSeconds": 0.5,
+        "gated": true
       },
       "sources": {
-        "vfx": "jass:zOT DC4=CBQ_tuyquyen2.mdl"
+        "vfx": "jass:zOT DC4=CBQ_tuyquyen2.mdl",
+        "gate": "jass:iT1vn/bKa5p 16 flaj → zOT: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -905,10 +913,8 @@
           {
             "kind": "point",
             "model": "CBQ_khatthien.mdl",
-            "anchor": "target",
-            "at": 0,
-            "every": 0.15,
-            "repeat": 17
+            "anchor": "caster",
+            "at": 0
           },
           {
             "kind": "sweep",
@@ -935,6 +941,18 @@
             "at": 3,
             "speed": 15,
             "distance": 23.4375
+          },
+          {
+            "kind": "attach",
+            "model": "Phoenix_Missile_mini.mdl",
+            "anchor": "hand right",
+            "duringChannel": true
+          },
+          {
+            "kind": "attach",
+            "model": "Phoenix_Missile_mini.mdl",
+            "anchor": "hand left",
+            "duringChannel": true
           }
         ]
       },
@@ -1032,7 +1050,7 @@
         ]
       },
       "sources": {
-        "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl",
+        "vfx": "jass:fjjt SNT=CBQ_khatthien một lần tại chỗ người thi triển; SNy=Phoenix_Missile_mini gắn hai tay tới hết chiêu (nfk4z); zEM SpF=CBQ_gianglong mỗi chưởng, Spg=EFF_hoalong2 chưởng cuối",
         "castBar": "jass:VaE thanh thi triển \"Giáng Long Thập Bát\"",
         "animSteps": "jass:nfk4z SNP==3 (nhịp 18 × .15s) \"spell three\""
       },

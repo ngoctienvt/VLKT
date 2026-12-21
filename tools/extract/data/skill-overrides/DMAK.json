@@ -1147,6 +1147,19 @@
           {
             "kind": "wave",
             "model": "DMB_manthieneffect1.mdl"
+          },
+          {
+            "kind": "point",
+            "model": "DMB_manthieneffect2.mdl",
+            "anchor": "caster",
+            "duringChannel": true,
+            "hold": 0.01
+          },
+          {
+            "kind": "point",
+            "model": "DMB_manthieneffect2.mdl",
+            "anchor": "target",
+            "at": 0
           }
         ]
       },
@@ -1195,7 +1208,7 @@
         "endAnim": "Spell Three"
       },
       "sources": {
-        "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt",
+        "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt; zoO VEs=DMB_manthieneffect2 tại người lúc bắt đầu gồng, dwqdn tại điểm chọn lúc gồng xong",
         "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30]).",
         "animSteps": "jass:dwqdn xong gồng \"spell three\""
       },

@@ -252,7 +252,7 @@ public class SkillDataAndSimulationTests
         if (s.Effects.Any(e => e.MatchLastZoneElement)) hero.LastZoneElement = ElementType.Thuy;
         foreach (var from in s.RequiresComboFrom) hero.ComboWindows[from] = (0, 1e9); // chiêu nối chuỗi: giả lập đã ra chiêu dẫn
         foreach (var req in s.TargetRequirements) if (req.ElementIs is { } must) dummies[0].BaseStats.Element = must; // chiêu chỉ dùng lên hệ nhất định
-        var ok = world.TryCast(hero, s, dummies[0], 4, 0, out var res, out var err);
+        var ok = world.TryCast(hero, s, s.Cast?.Targeting == SkillTargeting.Ally ? null : dummies[0], 4, 0, out var res, out var err);
         Assert.True(ok, err);
         CombatTestKit.Run(world, hero, dummies, 12);
         bool producesDamage = s.Effects.Where((e, i) => e.Enabled && !s.IsProcOnlyEffect(i)).Any(e =>
@@ -331,7 +331,7 @@ public class SkillIdMigrationTests
     public void EverySkill_HasValidCastTargetingAndEffectParameters()
     {
         var validTargeting = new HashSet<string>(StringComparer.Ordinal)
-            { SkillTargeting.Point, SkillTargeting.Facing, SkillTargeting.Self, SkillTargeting.Unit };
+            { SkillTargeting.Point, SkillTargeting.Facing, SkillTargeting.Self, SkillTargeting.Unit, SkillTargeting.Ally };
         var bad = new List<string>();
         foreach (var s in Db.Skills.Values)
         {
@@ -342,7 +342,7 @@ public class SkillIdMigrationTests
                 var e = s.Effects[i];
                 if (e.Kind == SkillEffectKind.ApplyBuff)
                 {
-                    if (e.Buff == null) bad.Add($"{s.Id}.effects[{i}]: ApplyBuff thiếu buff");
+                    if (e.Buff == null) { if (e.RemoveTargetBuffIds.Count == 0 && e.CopyBuff == null) bad.Add($"{s.Id}.effects[{i}]: ApplyBuff thiếu buff"); }
                     else if (!e.Buff.IsDebuff && e.TargetTeam == TargetTeam.Enemy) bad.Add($"{s.Id}.effects[{i}]: buff có lợi nhắm Enemy");
                     else if (e.Buff.IsDebuff && e.TargetTeam == TargetTeam.Self) bad.Add($"{s.Id}.effects[{i}]: debuff nhắm Self");
                 }

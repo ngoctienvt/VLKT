@@ -82,11 +82,15 @@ public class YeuQuyetVoDangKhiTests
     {
         var (w, hero, all) = World();
         hero.SkillLevels["vo_dang_tg_08"] = 1;
+        hero.SkillLevels["vo_dang_tg_10"] = 1;
         hero.BaseStats.ChinhXac = 100; hero.BaseStats.BaoKich = 200;
         var m = Equip((7, true));                   // qd = 33, qo = 30
         hero.MatTich = m;
         var before = hero.GetEffectiveStats();
         Assert.True(w.TryCast(hero, Db.Skills["vo_dang_tg_08"], null, 0, 0, out _, out var err), err);
+        CombatTestKit.Run(w, hero, all.Skip(1), 0.2);
+        // Vô Địch (zB2) chỉ phát khi Càn Khôn Quyết thi triển lúc còn dấu Tàn Ảnh (bmlk9).
+        Assert.True(w.TryCast(hero, Db.Skills["vo_dang_tg_10"], null, 5, 0, out _, out err), err);
         CombatTestKit.Run(w, hero, all.Skip(1), 0.2);
         var s = hero.GetEffectiveStats();
         Assert.Equal(before.ChinhXac + Math.Floor(9 * before.ChinhXac), s.ChinhXac, 6);

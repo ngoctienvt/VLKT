@@ -51,7 +51,8 @@ public partial class VfxLab
         var mouse = MouseGround();
         switch (spec.Targeting)
         {
-            case SkillTargeting.Self: return Vector3.Zero;
+            case SkillTargeting.Self:
+            case SkillTargeting.Ally: return Vector3.Zero;
             case SkillTargeting.Unit: return _targetActor != null ? TargetPos : null;
             case SkillTargeting.Point:
                 var flat = new Vector3(mouse.X, 0, mouse.Z);

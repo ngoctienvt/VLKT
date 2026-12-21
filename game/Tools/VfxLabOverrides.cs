@@ -35,7 +35,13 @@ public partial class VfxLab
     private LineEdit _tint = null!;
 
     /// <summary>Một chỗ đặt model của chiêu: bước i (model / centre / end), model gồng, hoặc model cũ cast/missile/impact/buff (chỉ thay theo model).</summary>
-    private sealed record Slot(string Label, string Model, string? StepKey);
+    private sealed record Slot(string Label, string Model, string? StepKey, bool IsAdd = false);
+    private OptionButton _addKind = null!;
+    private bool _pendingAdd;
+    private static readonly (string Label, string Kind, string Anchor)[] AddKinds =
+    {
+        ("Trúng mục tiêu", "hit", "target"), ("Gắn người thi triển", "attach", "origin"), ("Dưới chân người thi triển", "point", "caster"), ("Tại điểm đích", "point", "target"),
+    };
 
     private void SetupOverrides(string raw)
     {
@@ -81,9 +87,17 @@ public partial class VfxLab
 
         var row = new HBoxContainer();
         v.AddChild(row);
-        Btn(row, "Chọn file…", () => { if (CurrentSlot() != null) _fileDlg.PopupCentered(new Vector2I(900, 600)); });
+        Btn(row, "Chọn file…", () => { if (CurrentSlot() != null) { _pendingAdd = false; _fileDlg.PopupCentered(new Vector2I(900, 600)); } });
         Btn(row, "Bỏ thay", RemoveCurrent);
         Btn(row, "Thi triển lại", () => { if (_editSkill != null) Cast(_editSkill); });
+
+        // Chiêu chưa có model gốc (buff, khinh công…) hoặc muốn thêm hiệu ứng trúng địch: thêm hẳn một bước VFX mới.
+        var addRow = new HBoxContainer();
+        v.AddChild(addRow);
+        _addKind = new OptionButton();
+        foreach (var k in AddKinds) _addKind.AddItem(k.Label);
+        addRow.AddChild(_addKind);
+        Btn(addRow, "Thêm bước mới…", () => { if (_editSkill != null) { _pendingAdd = true; _fileDlg.PopupCentered(new Vector2I(900, 600)); } });
 
         _fileDlg = new FileDialog
         {
@@ -105,6 +119,7 @@ public partial class VfxLab
         NumField(grid, "rows", "Hàng", 1, 64, 1);
         NumField(grid, "frames", "Số khung (0=đủ)", 0, 4096, 1);
         NumField(grid, "fps", "FPS", 1, 240, 1);
+        NumField(grid, "at", "Bước mới: sau (s)", 0, 30, 0.05);
         _loopBox = new CheckBox { Text = "Lặp" };
         _loopBox.Toggled += _ => FromEditor();
         _addBox = new CheckBox { Text = "Cộng sáng (additive)" };
@@ -178,10 +193,16 @@ public partial class VfxLab
         _slots.Clear(); _slotList.Clear();
         var s = _editSkill;
         if (s == null) { _ovrTitle.Text = "Thi triển một chiêu để chọn chiêu cần thay."; return; }
-        _ovrTitle.Text = $"{s.Name} ({s.Id}) · {_ovr.Steps.Count} bước + {_ovr.Models.Count} model đang thay trong cả game";
+        _ovrTitle.Text = $"{s.Name} ({s.Id}) · {_ovr.Steps.Count} bước thay + {_ovr.Adds.Count} bước thêm + {_ovr.Models.Count} model trong cả game";
         for (int i = 0; i < s.Vfx.Steps.Count; i++)
         {
             var st = s.Vfx.Steps[i];
+            if (st.Model.StartsWith("@" + s.Id + "#+", StringComparison.Ordinal) && _ovr.Adds.TryGetValue(st.Model[1..], out var added))
+            {
+                _slotList.Add(new Slot($"bước mới {st.Model[(s.Id.Length + 2)..]}", "", st.Model[1..], true));
+                _slots.AddItem($"＋ {added.StepKind}/{added.Anchor} sau {added.At:0.##}s  ⇒ {added.File}");
+                continue;
+            }
             Add($"#{i} {st.Kind} sau {st.At:0.##}s", st.Model, VfxOverrideSet.StepKey(s.Id, i));
             Add($"#{i} {st.Kind} tâm", st.CentreModel, VfxOverrideSet.StepKey(s.Id, i, "centre"));
             Add($"#{i} {st.Kind} cuối", st.EndModel, VfxOverrideSet.StepKey(s.Id, i, "end"));
@@ -221,6 +242,7 @@ public partial class VfxLab
         key = ""; byStep = false;
         var slot = CurrentSlot();
         if (slot == null) return null;
+        if (slot.IsAdd) { byStep = true; key = slot.StepKey!; return _ovr.Adds.TryGetValue(key, out var a) ? a : null; }
         byStep = _scope.Selected == 0 && slot.StepKey != null;
         if (byStep) { key = slot.StepKey!; return _ovr.Steps.TryGetValue(key, out var e) ? e : null; }
         key = VfxOverrideSet.ModelKey(slot.Model);
@@ -231,11 +253,13 @@ public partial class VfxLab
     {
         var slot = CurrentSlot();
         if (slot != null && slot.StepKey == null && _scope.Selected == 0) _scope.Select(1);
+        _scope.Disabled = slot?.IsAdd == true;
         var e = CurrentEntry(out string key, out bool byStep);
         _syncing = true;
         var d = e ?? new VfxOverrideEntry();
         _num["scale"].Value = d.Scale; _num["offsetY"].Value = d.OffsetY; _num["life"].Value = d.Life; _num["size"].Value = d.Size;
         _num["cols"].Value = d.Cols; _num["rows"].Value = d.Rows; _num["frames"].Value = d.Frames; _num["fps"].Value = d.Fps;
+        _num["at"].Value = d.At; ((SpinBox)_num["at"]).Editable = slot?.IsAdd == true;
         _loopBox.ButtonPressed = d.Loop; _addBox.ButtonPressed = d.Additive; _tint.Text = d.Tint;
         _billboard.Select(Math.Max(0, Array.IndexOf(new[] { "camera", "y", "ground", "none" }, d.Billboard)));
         _syncing = false;
@@ -254,6 +278,7 @@ public partial class VfxLab
         e.Cols = (int)_num["cols"].Value; e.Rows = (int)_num["rows"].Value; e.Frames = (int)_num["frames"].Value; e.Fps = _num["fps"].Value;
         e.Loop = _loopBox.ButtonPressed; e.Additive = _addBox.ButtonPressed; e.Tint = _tint.Text.Trim();
         e.Billboard = _billboard.GetItemText(_billboard.Selected);
+        if (CurrentSlot()?.IsAdd == true) { e.At = _num["at"].Value; _ovr.ApplyTo(_content.Skills.Values); }
         MarkDirty();
         LoadSlotEditor();
     }
@@ -262,8 +287,10 @@ public partial class VfxLab
     private void ImportFiles(string[] files)
     {
         var slot = CurrentSlot();
-        if (slot == null || files.Length == 0) return;
-        var old = CurrentEntry(out string key, out bool byStep);
+        bool adding = _pendingAdd && _editSkill != null;
+        if ((slot == null && !adding) || files.Length == 0) return;
+        string key = ""; bool byStep = true; VfxOverrideEntry? old = null;
+        if (!adding) old = CurrentEntry(out key, out byStep);
         string sub = byStep ? Safe(_editSkill?.Id ?? "skill") : "models";
         string dir = Path.Combine(_lib.OverridesDir, sub);
         Directory.CreateDirectory(dir);
@@ -302,8 +329,18 @@ public partial class VfxLab
         }
         else if (shader != null && old is { Kind: "flipbook" }) { old.Shader = Copy(shader); MarkDirty(); RefreshSlots(); return; }
         else { _ovrInfo.Text = "Cần chọn một file .glb hoặc một ảnh atlas (.png/.webp/.jpg)."; return; }
-        if (old != null) { e.Scale = old.Scale; e.OffsetY = old.OffsetY; }
-        if (byStep) { e.Original = slot.Model; _ovr.Steps[key] = e; }
+        if (old != null) { e.Scale = old.Scale; e.OffsetY = old.OffsetY; e.StepKind = old.StepKind; e.Anchor = old.Anchor; e.At = old.At; e.Hold = old.Hold; }
+        if (adding)
+        {
+            var k = AddKinds[Math.Max(0, _addKind.Selected)];
+            e.StepKind = k.Kind; e.Anchor = k.Anchor; e.At = _num["at"].Value;
+            // Hiệu ứng bám người hoặc vùng dưới chân: mặc định nằm phẳng / lặp suốt thời gian buff.
+            if (k.Kind != "hit" && e.Kind == "flipbook") e.Billboard = "camera";
+            _ovr.Adds[_ovr.NextAddKey(_editSkill!.Id)] = e;
+            _pendingAdd = false;
+        }
+        else if (slot!.IsAdd) _ovr.Adds[key] = e;
+        else if (byStep) { e.Original = slot.Model; _ovr.Steps[key] = e; }
         else _ovr.Models[key] = e;
         _ovr.ApplyTo(_content.Skills.Values);
         CustomVfxFactory.ClearCache();
@@ -316,7 +353,8 @@ public partial class VfxLab
     {
         var e = CurrentEntry(out string key, out bool byStep);
         if (e == null) return;
-        if (byStep) _ovr.RemoveStep(key); else _ovr.Models.Remove(key);
+        if (CurrentSlot()?.IsAdd == true) _ovr.Adds.Remove(key);
+        else if (byStep) _ovr.RemoveStep(key); else _ovr.Models.Remove(key);
         _ovr.ApplyTo(_content.Skills.Values);
         MarkDirty();
         RefreshSlots();
@@ -355,7 +393,7 @@ public partial class VfxLab
         }
         if (_targetEntry != null)
         {
-            _target2 = LoadActor(_targetEntry, new Vector3(6, 0, CompareZ), out _);
+            _target2 = LoadActor(_targetEntry, TargetPos + new Vector3(0, 0, CompareZ), out _);
             if (_target2 != null) _target2.RotationDegrees = new Vector3(0, -90, 0);
         }
         _tagNew = new Label3D { Text = "MỚI", Position = new Vector3(-2, 3, 0), Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, FontSize = 64, Modulate = new Color(0.5f, 1f, 0.6f) };

@@ -40,6 +40,16 @@ public sealed class VfxOverrideEntry
     public double Inset { get; set; }
     /// <summary>Màu nhân (#rrggbb hoặc #rrggbbaa); trống = trắng.</summary>
     public string Tint { get; set; } = "";
+    /// <summary>Chỉ cho bước thêm mới (Adds): kiểu bước (hit = tại từng kẻ trúng, attach = gắn người thi triển, point = đặt tại Anchor).</summary>
+    public string StepKind { get; set; } = "hit";
+    /// <summary>Chỉ cho bước thêm mới: origin | chest | overhead (attach), target | caster (point).</summary>
+    public string Anchor { get; set; } = "target";
+    /// <summary>Chỉ cho bước thêm mới: giây sau khi thi triển (hoặc sau khi gồng xong).</summary>
+    public double At { get; set; }
+    /// <summary>Chỉ cho bước thêm mới: giữ pha (giây) — với VFX thay thế là thời gian sống tối thiểu.</summary>
+    public double Hold { get; set; }
+    public int Repeat { get; set; } = 1;
+    public double Every { get; set; }
     /// <summary>Model gốc mà khoá bước chiêu đã thay (điền khi áp vào dữ liệu chiêu, không lưu).</summary>
     [JsonIgnore] public string Original { get; set; } = "";
 
@@ -77,6 +87,8 @@ public sealed class VfxOverrideSet
     public const string FileName = "overrides.json";
     public Dictionary<string, VfxOverrideEntry> Models { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, VfxOverrideEntry> Steps { get; set; } = new(StringComparer.Ordinal);
+    /// <summary>Bước VFX thêm mới cho chiêu (chiêu chưa có model gốc, hoặc thêm hiệu ứng trúng địch): khoá "&lt;skillId&gt;#+&lt;tên&gt;".</summary>
+    public Dictionary<string, VfxOverrideEntry> Adds { get; set; } = new(StringComparer.Ordinal);
 
     private static readonly JsonSerializerOptions Json = new()
     {
@@ -92,6 +104,7 @@ public sealed class VfxOverrideSet
         var s = JsonSerializer.Deserialize<VfxOverrideSet>(json, Json) ?? new VfxOverrideSet();
         s.Models = new Dictionary<string, VfxOverrideEntry>(s.Models ?? new(), StringComparer.OrdinalIgnoreCase);
         s.Steps = new Dictionary<string, VfxOverrideEntry>(s.Steps ?? new(), StringComparer.Ordinal);
+        s.Adds = new Dictionary<string, VfxOverrideEntry>(s.Adds ?? new(), StringComparer.Ordinal);
         return s;
     }
 
@@ -99,6 +112,7 @@ public sealed class VfxOverrideSet
     {
         models = Models.OrderBy(k => k.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(k => k.Key, k => k.Value),
         steps = Steps.OrderBy(k => k.Key, StringComparer.Ordinal).ToDictionary(k => k.Key, k => k.Value),
+        adds = Adds.OrderBy(k => k.Key, StringComparer.Ordinal).ToDictionary(k => k.Key, k => k.Value),
     }, Json);
 
     /// <summary>Đọc &lt;dir&gt;/overrides.json; thiếu file thì trả bộ rỗng.</summary>
@@ -123,6 +137,14 @@ public sealed class VfxOverrideSet
 
     public static string ChannelKey(string skillId) => $"{skillId}#channel";
 
+    public static string AddKey(string skillId, string name) => $"{skillId}#+{name}";
+
+    /// <summary>Tên bước thêm mới chưa dùng của chiêu (1, 2, …).</summary>
+    public string NextAddKey(string skillId)
+    {
+        for (int i = 1; ; i++) if (!Adds.ContainsKey(AddKey(skillId, i.ToString()))) return AddKey(skillId, i.ToString());
+    }
+
     /// <summary>
     /// Áp các bước thay thế vào dữ liệu chiêu: tên model của bước thành "@khoá", ghi model gốc vào Original.
     /// Gọi lại được nhiều lần; bước bị bỏ thay (không còn khoá) được trả về model gốc. Trả số bước đang bị thay.
@@ -135,11 +157,24 @@ public sealed class VfxOverrideSet
             for (int i = 0; i < s.Vfx.Steps.Count; i++)
             {
                 var st = s.Vfx.Steps[i];
+                if (st.Model.StartsWith("@" + s.Id + "#+", StringComparison.Ordinal)) continue;
                 st.Model = Swap(st.Model, StepKey(s.Id, i));
                 st.CentreModel = Swap(st.CentreModel, StepKey(s.Id, i, "centre"));
                 st.EndModel = Swap(st.EndModel, StepKey(s.Id, i, "end"));
             }
             if (s.Vfx.Channel is { } ch) ch.Model = Swap(ch.Model, ChannelKey(s.Id));
+            // Bước thêm mới: bỏ bước đã gỡ, thêm/cập nhật bước còn khoá.
+            string prefix = "@" + s.Id + "#+";
+            s.Vfx.Steps.RemoveAll(st => st.Model.StartsWith(prefix, StringComparison.Ordinal) && !Adds.ContainsKey(st.Model[1..]));
+            foreach (var (key, e) in Adds)
+            {
+                if (!key.StartsWith(s.Id + "#+", StringComparison.Ordinal)) continue;
+                var step = s.Vfx.Steps.FirstOrDefault(st => st.Model == "@" + key);
+                if (step == null) { step = new VfxStep { Model = "@" + key }; s.Vfx.Steps.Add(step); }
+                step.Kind = e.StepKind; step.Anchor = e.Anchor; step.At = e.At; step.Hold = e.Hold;
+                step.Repeat = Math.Max(1, e.Repeat); step.Every = e.Every; step.Count = 1;
+                n++;
+            }
         }
         return n;
 
@@ -180,6 +215,7 @@ public sealed class VfxOverrideSet
         originalModel = OriginalOf(model);
         if (!useOverrides) return null;
         if (!string.IsNullOrEmpty(model) && model[0] == '@' && Steps.TryGetValue(model[1..], out var se)) return se;
+        if (!string.IsNullOrEmpty(model) && model[0] == '@' && Adds.TryGetValue(model[1..], out var ae)) return ae;
         return !string.IsNullOrEmpty(originalModel) && Models.TryGetValue(Path.GetFileNameWithoutExtension(originalModel), out var me) ? me : null;
     }
 

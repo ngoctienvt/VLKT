@@ -24,6 +24,7 @@ public partial class HudRoot : Control
     public ChatBox Chat { get; } = new();
     public CastBar Cast { get; } = new();
     public ActionBar Actions { get; } = new();
+    public SectResourceBar Resources { get; } = new();
     public ExpBar Exp { get; } = new();
     public CurrencyPanel Currency { get; } = new();
     public MenuBar Menu { get; } = new();
@@ -112,7 +113,7 @@ public partial class HudRoot : Control
         Cast.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
         var actionFrame = new PanelContainer { ThemeTypeVariation = "HudPanel", MouseFilter = MouseFilterEnum.Ignore };
         actionFrame.AddChild(Actions);
-        bcBox.AddChild(Cast); bcBox.AddChild(actionFrame); bcBox.AddChild(Exp);
+        bcBox.AddChild(Cast); bcBox.AddChild(Resources); bcBox.AddChild(actionFrame); bcBox.AddChild(Exp);
         bottomRow.AddChild(bcBox);
 
         bottomRow.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
@@ -204,6 +205,7 @@ public partial class HudRoot : Control
         Zone.Refresh(s, _main.Net.LocalDungeonState);
         Quests.Refresh(s, _main.Content);
         Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId);
+        Resources.Refresh(s);
         Exp.Refresh(s);
         Currency.Refresh(s);
         if (s.Entity.Level > _lastLevel)

@@ -1339,6 +1339,7 @@ public partial class CoopNetworkManager : Node
 
         CombatEntity? target = null;
         if (!string.IsNullOrEmpty(targetId) && Mobs.TryGetValue(targetId, out var mt)) target = mt.entity;
+        else if (targetId?.StartsWith("player_") == true) target = Sessions.Values.FirstOrDefault(o => o.Entity.Id == targetId)?.Entity;
         else if (!string.IsNullOrEmpty(targetId)) target = Combat?.Summons.FirstOrDefault(p => p.Id == targetId && p.IsAlive);
 
         string err = "";

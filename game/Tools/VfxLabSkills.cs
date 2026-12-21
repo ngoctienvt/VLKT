@@ -89,6 +89,13 @@ public partial class VfxLab
         if (s != null) Cast(s);
     }
 
+    /// <summary>Thi triển theo mã chiêu (tham số cast-id= khi quay video).</summary>
+    private void CastById(string id)
+    {
+        if (_content.Skills.TryGetValue(id, out var s)) Cast(s);
+        else _status.Text = "Không có chiêu " + id;
+    }
+
     private MdxEffect? Spawn(string model, Vector3 at, float hold)
     {
         if (string.IsNullOrEmpty(model)) return null;
@@ -100,7 +107,9 @@ public partial class VfxLab
     }
 
     private Vector3 Chest => new(0, 1.2f * _casterScale, 0);
-    private static readonly Vector3 TargetPos = new(6, 0, 0);
+    /// <summary>Khoảng cách mục tiêu (mét, mặc định 6; tham số target-dist= khi quay chiêu vùng quanh người).</summary>
+    private float _targetDist = 6f;
+    private Vector3 TargetPos => new(_targetDist, 0, 0);
 
     /// <summary>Thi triển theo dữ liệu kỹ năng: cast gắn ngực người thi triển; missile giữ ở ngực (hoặc bay tới mục tiêu nếu là đạn); impact rơi từng đợt quanh mục tiêu.</summary>
     private void Cast(SkillDefinition s)
