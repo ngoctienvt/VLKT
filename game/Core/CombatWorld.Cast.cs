@@ -14,6 +14,8 @@ public sealed partial class CombatWorld
         result = null;
         if (!caster.IsAlive) { error = "Nhân vật đã tử vong."; return false; }
         if (!caster.Buffs.CanCast) { error = "Đang bị khống chế, không thể xuất chiêu."; return false; }
+        if (skill.Slot is >= 2 and <= 14 && ChannelOf(caster)?.Skill.Cast?.LocksSkillSlots == true)
+        { error = "Đang diễn tấu cầm khúc!"; return false; }
         if (FormBlocksCast(caster, out error)) return false;
         if (skill.IsPassive) { error = "Kỹ năng bị động, không thể thi triển."; return false; }
         if (caster.IsDancing && (skill.CastBlockedWhileDancing || skill.Dance != null)) { error = "Đang thi triển kỹ năng!"; return false; }
@@ -277,6 +279,9 @@ public sealed partial class CombatWorld
         double secondScale = eff.SecondStrikeScale;
         if (eff.SecondStrikeSkill.Length > 0)
             secondScale += eff.SecondStrikePerLevel * caster.SkillLevels.GetValueOrDefault(eff.SecondStrikeSkill);
+        double delay = eff.Delay, interval = eff.WaveInterval;
+        if (skill.Cast is { PulseTimerStep: > 0 } pulse && pulse.PulseEffectIndex == idx)
+            delay = interval = pulse.PulsePeriod(interval);
         PendingStrike? previousLaunch = null;
         for (int w = 0; w < waves; w++)
         {
@@ -363,7 +368,7 @@ public sealed partial class CombatWorld
             var p = new PendingStrike
             {
                 CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, Level = lv,
-                DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + eff.Delay + w * eff.WaveInterval, Caster = caster, Skill = skill,
+                DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + delay + w * interval, Caster = caster, Skill = skill,
                 OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
                 CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
                 Target = target, DamageMult = (w == 1 ? dmgMult * secondScale : dmgMult) / (eff.ProcFinalWaveOnly && w < waves - 1 ? procMult : 1.0), ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,

@@ -120,7 +120,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Attack"
+        "anim": "Attack - 1"
       },
       "sources": {
         "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
@@ -232,7 +232,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell",
+        "anim": "Spell Three",
         "channelSeconds": 1,
         "hasteScaled": true
       },
@@ -293,7 +293,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 0.5
       },
       "sources": {
@@ -442,7 +442,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell",
+        "anim": "Spell Three",
         "channelSeconds": 0.5
       },
       "sources": {
@@ -646,7 +646,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 0.5
       },
       "sources": {
@@ -745,7 +745,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Five",
         "channelSeconds": 0.5
       },
       "sources": {
@@ -859,7 +859,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell One",
         "channelSeconds": 1.5
       },
       "sources": {
@@ -1011,7 +1011,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Three",
+        "anim": "Spell Two",
         "channelSeconds": 3
       },
       "sources": {
@@ -1072,7 +1072,8 @@
       },
       "cast": {
         "targeting": "point",
-        "pointRange": 9.375
+        "pointRange": 9.375,
+        "anim": "Spell Four"
       },
       "effects": [
         {

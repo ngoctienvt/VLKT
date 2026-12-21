@@ -108,7 +108,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Attack 1"
+        "anim": "Attack"
       },
       "sources": {
         "vfx": "jass:cQ63g DeL=TLTG_target2.mdl tại nạn nhân; âm thanh trammasound.mp3"
@@ -195,7 +195,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell Two"
       },
       "sources": {
         "vfx": "jass:zdB không có model riêng (ability ẩn SaY)",
@@ -345,7 +345,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 9.375,
-        "anim": "Spell Four"
+        "anim": "Attack Slam"
       },
       "sources": {
         "vfx": "jass:zow ZT=TLTG_BuddhaSpirit.mdl xuất phát, hVzv UD=TLTG_buffcast1.mdl điểm đáp, US=TLTT_targeteffect1.mdl"
@@ -447,7 +447,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Two"
+        "anim": "Spell One"
       },
       "sources": {
         "vfx": "jass:qw3yj SkT=TLTG_BuddhaSpirit.mdl; zm1 Dfn=TLTG_nhienmocdp3.mdl; zmo DfX/DfK/DfC=TLTG_effect2/effect1/BuddhistRoar.mdl"
@@ -540,7 +540,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Attack 2"
+        "anim": "Attack"
       },
       "sources": {
         "vfx": "jass:zm4 Den=TLTG_datmavk1.mdl tại mục tiêu, ehh3f Deo=TLTG_target2.mdl; âm thanh phongmacp.mp3"
@@ -871,7 +871,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 3.125,
-        "anim": "Spell One",
+        "anim": "Spell Three",
         "animSpeed": 1.5
       },
       "sources": {
@@ -1063,7 +1063,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Five"
+        "anim": "Spell Two"
       },
       "sources": {
         "vfx": "jass:zPy4 SGy=TLTG_tranphai.mdl 3s; vzdz mỗi 1s SG5=TLTG_tranphai4.mdl origin + SGQ=TLTG_BuddhaSpirit.mdl tại nạn nhân; âm thanh batdongsound.mp3"
@@ -1134,7 +1134,8 @@
         ]
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell Two"
       },
       "effects": [
         {

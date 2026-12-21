@@ -76,13 +76,15 @@ public partial class VfxLab
         if (spec is { FormSeconds: > 0 }) BeginForm(id, spec);
         if (spec == null || spec.HoldSeconds <= 0) return;
         _channelCast = id; _channelSkill = s;
-        if (spec.BarLabel != "") _castBar.Begin(spec.BarLabel, spec.BarSeconds > 0 ? spec.BarSeconds : spec.HoldSeconds);
+        if (spec.HoldFromPulses) _castBar.Begin(s.Name, spec.HoldSeconds);
+        else if (spec.BarLabel != "") _castBar.Begin(spec.BarLabel, spec.BarSeconds > 0 ? spec.BarSeconds : spec.HoldSeconds);
         _status.Text = $"{s.Name}: gồng {spec.HoldSeconds:0.##} s — click đất hoặc Esc để huỷ.";
         if (spec.Gated)
             After((float)spec.EffectiveGate, () => { if (_channelCast == id) _player.Release(id, driveAnimation: true); });
         After((float)spec.HoldSeconds, () =>
         {
             if (_channelCast != id) return;
+            if (spec.HoldFromPulses) _player.Interrupt(id);
             _channelCast = 0; _channelSkill = null;
             if (spec.EndAnim == "") PlayStand();
         });
@@ -95,7 +97,7 @@ public partial class VfxLab
         var s = _channelSkill;
         _player.Interrupt(_channelCast);
         _channelCast = 0; _channelSkill = null;
-        if (s?.Cast is { Gated: true }) _castBar.Cancel();
+        if (s?.Cast is { Gated: true } or { HoldFromPulses: true }) _castBar.Cancel();
         PlayStand();
         _status.Text = $"Đã huỷ gồng {s?.Name}.";
         return true;

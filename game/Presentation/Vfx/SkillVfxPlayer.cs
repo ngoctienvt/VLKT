@@ -45,14 +45,16 @@ public sealed class SkillVfxPlayer
     public void LaunchFromHost(MissileLaunchDto launch, VfxStep step, Vector3 origin, SkillEffectDef effect)
     {
         var key = (launch.CastId, launch.EffectIndex, launch.Wave);
-        if (step.Speed <= 0 || _contactFlights.ContainsKey(key)) return;
+        // Các tia xuyên mục tiêu trong một quạt dùng chung số nhịp, không dùng chung vòng đời.
+        bool contact = effect.StopOnFirstHit || effect.BurstRadius > 0;
+        if (step.Speed <= 0 || (contact && _contactFlights.ContainsKey(key))) return;
         var context = new VfxCastContext(null, origin, 1f, origin, null);
         double distance = step.Distance;
         if (effect.SampleMissileDisc && effect.BurstRadius <= 0 && effect.TurnPerStepDeg <= 0)
             distance -= effect.MissileStartOffset;
         Launch(step, origin, (float)launch.AngleDeg, context, step.Scale, step.BranchAngles, distance,
-            onLaunch: stop => _contactFlights[key] = stop);
-        After((float)(distance / step.Speed + .1), () => _contactFlights.Remove(key));
+            onLaunch: contact ? stop => _contactFlights[key] = stop : null);
+        if (contact) After((float)(distance / step.Speed + .1), () => _contactFlights.Remove(key));
     }
 
     public void EndContactFlight(HitEventDto hit)
@@ -77,7 +79,11 @@ public sealed class SkillVfxPlayer
         bool gated = spec?.Gated ?? false;
         if (ch != null && !string.IsNullOrEmpty(ch.Model))
             cast.ChannelFx = Attach(ch.Model, ch.Attach, gated ? -1f : (float)ch.Seconds, c);
-        if (!gated) { RunSteps(cast); Forget(castId, cast, (float)Math.Max(spec?.HoldSeconds ?? 0, ch?.Seconds ?? 0)); }
+        if (gated) return;
+        RunSteps(cast);
+        // Nhịp đàn có thể kéo dài theo cấp tâm pháp. Host báo end/interrupt.
+        if (spec?.HoldFromPulses != true)
+            Forget(castId, cast, (float)Math.Max(spec?.HoldSeconds ?? 0, ch?.Seconds ?? 0));
     }
 
     /// <summary>Gồng đủ: tắt model gồng (map gốc huỷ ở cuối kênh) và chạy các bước bùng phát.</summary>
@@ -113,10 +119,17 @@ public sealed class SkillVfxPlayer
     private void Forget(int castId, Cast cast, float after) =>
         After(after + 0.05f, () => { if (_casts.TryGetValue(castId, out var c) && c == cast) _casts.Remove(castId); });
 
+    public void Pulse(int castId)
+    {
+        if (!_casts.TryGetValue(castId, out var cast)) return;
+        foreach (var step in cast.Skill.Vfx.Steps)
+            if (step.OnChannelPulse) Run(step, 0, cast);
+    }
+
     private void RunSteps(Cast cast)
     {
         // Tâm pulse chỉ xác định lúc host phát HitEventDto.
-        foreach (var st in cast.Skill.Vfx.Steps.Where(s => s.Kind is not ("pulse" or "wave" or "launch")))
+        foreach (var st in cast.Skill.Vfx.Steps.Where(s => !s.OnChannelPulse && s.Kind is not ("pulse" or "wave" or "launch")))
             for (int k = 0; k < (st.RepeatFromCast ? cast.Ctx.Geometry?.ProjectileWaves ?? 1 : Math.Max(1, st.Repeat)); k++)
             {
                 var step = st; int idx = k;
@@ -135,7 +148,16 @@ public sealed class SkillVfxPlayer
         var c = cast.Ctx;
         switch (st.Kind)
         {
-            case "attach": Attach(st.Model, st.Anchor, (float)st.Hold, c); break;
+            case "channelPoint":
+                cast.ChannelFx = Spawn(st.Model, c.CasterPos, -1);
+                if (cast.ChannelFx != null) cast.ChannelFx.Scale = Vector3.One * (float)st.Scale;
+                break;
+            case "attach":
+                if (cast.Skill.Cast?.HoldFromPulses == true)
+                    cast.ChannelFx = Attach(st.Model, st.Anchor, -1f, c);
+                else
+                    Attach(st.Model, st.Anchor, (float)st.Hold, c);
+                break;
             case "point":
                 if (cast.Skill.Effects.ElementAtOrDefault(st.EffectIndex)?.UsePreviousFacing == true && st.Face)
                 {
@@ -459,7 +481,8 @@ public sealed class SkillVfxPlayer
         string? clip = ap?.GetAnimationList().FirstOrDefault(a => string.Equals(a.Trim(), name, StringComparison.OrdinalIgnoreCase))
                        ?? ap?.GetAnimationList().FirstOrDefault(a => a.Contains(name, StringComparison.OrdinalIgnoreCase));
         if (ap == null || clip == null) return;
-        ap.GetAnimation(clip).LoopMode = Animation.LoopModeEnum.None;
+        if (!clip.StartsWith("stand", StringComparison.OrdinalIgnoreCase))
+            ap.GetAnimation(clip).LoopMode = Animation.LoopModeEnum.None;
         ap.SpeedScale = speed;
         ap.Stop();
         ap.Play(clip);

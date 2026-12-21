@@ -134,7 +134,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell Two",
         "animSpeed": 0.5,
         "barLabel": "Độc Thích Cốt"
       },
@@ -263,7 +263,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack 1"
+        "anim": "Attack"
       },
       "sources": {
         "vfx": "zo9 DQp both hands; zoG DQZ height 100; zoq chest"
@@ -371,7 +371,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell Two",
         "animSpeed": 0.5,
         "barLabel": "Câu Hồn Tĩnh"
       },
@@ -482,7 +482,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell Two",
         "animSpeed": 0.5,
         "barLabel": "Xuyên Tâm Thích"
       },
@@ -596,7 +596,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell Two",
         "animSpeed": 0.5,
         "barLabel": "Đoạt Phách Phiên"
       },
@@ -771,7 +771,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Two",
+        "anim": "Spell One",
         "animSpeed": 1.25
       },
       "sources": {
@@ -1040,7 +1040,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell Two",
         "animSpeed": 0.5,
         "barLabel": "Tỏa Mệnh Châm"
       },
@@ -1152,7 +1152,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Four",
+        "anim": "Spell Two",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
         "barLabel": "Mãn Thiên Hoa Vũ"
@@ -1310,7 +1310,7 @@
         "pointRange": 7.8125,
         "channelSeconds": 0.9375,
         "gated": true,
-        "anim": "Spell Five",
+        "anim": "Spell One",
         "barLabel": "Hấp Tinh Trận"
       },
       "sources": {
@@ -1389,7 +1389,8 @@
         "gated": true,
         "gateSeconds": 1,
         "hasteScaled": true,
-        "channelSeconds": 1
+        "channelSeconds": 1,
+        "anim": "Spell Three"
       },
       "effects": [
         {

@@ -67,7 +67,20 @@ public static class MatTichSkillMods
 
     /// <summary>Bản sao kỹ năng đã áp các yếu quyết đang khảm; trả lại chính nó nếu không có gì đổi.</summary>
     public static SkillDefinition Apply(SkillDefinition skill, CombatEntity caster, Func<double> roll100)
-        => Apply(skill, caster.MatTich, roll100, id => caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == id));
+    {
+        var modified = Apply(skill, caster.MatTich, roll100, id => caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == id));
+        if (skill.Cast is not { ScaleSongInterval: true } spec) return modified;
+        var reduction = caster.GetEffectiveStats().SongTimeReducePct;
+        if (reduction <= 0) return modified;
+        // F9 = base × (1 - DtG - .1 Xg). Xg đã được áp trong Apply.
+        int i = spec.PulseEffectIndex;
+        var copy = (SkillDefinition)Clone.Invoke(modified, null)!;
+        copy.Effects = new List<SkillEffectDef>(modified.Effects);
+        var e = (SkillEffectDef)Clone.Invoke(modified.Effects[i], null)!;
+        e.Delay = e.WaveInterval = Math.Max(spec.PulseTimerStep, e.WaveInterval - skill.Effects[i].WaveInterval * reduction);
+        copy.Effects[i] = e;
+        return copy;
+    }
 
     public static SkillDefinition Apply(SkillDefinition skill, MatTichMods m, Func<double> roll100, Func<string, bool>? hasBuff = null)
     {

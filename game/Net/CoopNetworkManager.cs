@@ -207,7 +207,14 @@ public partial class CoopNetworkManager : Node
     }
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    private void RpcCombatEvent(string kind, string json) => OnCombatNetEvent?.Invoke(kind, json);
+    private void RpcCombatEvent(string kind, string json)
+    {
+        if (kind == CombatNetEvents.Channel && _mirrorSession is { } session &&
+            CombatNetEvents.Deserialize<ChannelEventDto>(json) is { Phase: "start" } channel &&
+            channel.CasterId == session.Entity.Id)
+            LocalMove.Cancel();
+        OnCombatNetEvent?.Invoke(kind, json);
+    }
 
     private void AssignMovePath(PlayerSession s, double goalX, double goalZ, bool forceRecompute)
     {
@@ -1194,7 +1201,12 @@ public partial class CoopNetworkManager : Node
     public void SendCastSkill(string skillId, string targetId, float tx, float tz)
     {
         if (IsHost) HandleCastSkill(1, skillId, targetId, tx, tz);
-        else RpcId(1, MethodName.RpcRequestCastSkill, skillId, targetId, tx, tz);
+        else
+        {
+            if (Content.Skills.GetValueOrDefault(skillId)?.Cast is { HoldSeconds: > 0 })
+                LocalMove.Cancel();
+            RpcId(1, MethodName.RpcRequestCastSkill, skillId, targetId, tx, tz);
+        }
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -1224,7 +1236,11 @@ public partial class CoopNetworkManager : Node
 
             if (Combat.IsChanneling(s.Entity) || s.Entity.IsDancing)
             {
-                // Lệnh gồng thay mọi lệnh đi/đánh đang có: nhân vật đứng tại chỗ.
+                // Lệnh gồng thay mọi lệnh đi/đánh đang có, kể cả lệnh chờ tìm đường và đích qua cổng.
+                if (s.IsDebugTestMode && (s.HasMoveOrder || s.PendingMove.HasValue))
+                    GD.Print($"[CAST_MOVE_CANCEL] peer={peerId} skill={skillId} pending={s.PendingMove.HasValue}");
+                _portalPendingGoal.Remove(peerId);
+                s.PendingMove = null;
                 s.HasMoveOrder = false;
                 s.MoveWaypoints.Clear();
                 s.AutoAttackTargetMobId = "";

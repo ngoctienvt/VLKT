@@ -72,7 +72,8 @@ public enum StatKey
     /// <summary>JASS XF: lực tấn công chiêu môn phái riêng (Cr[B2]) tăng, .15 mỗi món.</summary>
     SectGearSkillBoost,
     /// <summary>JASS Xl: 15% đòn đánh ×(1 + giá trị).</summary>
-    ProcDamageBonusPct
+    ProcDamageBonusPct,
+    SongTimeReducePct
 }
 
 public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
@@ -131,6 +132,7 @@ public sealed class CombatStats
     public double TakeExtraPoisonPct { get; set; }
     /// <summary>DI9: thời gian gây sát thương của vũ đạo × (1 − giá trị).</summary>
     public double DanceTimeReducePct { get; set; }
+    public double SongTimeReducePct { get; set; }
     public double PhaDichPct { get; set; }
     public double VoCuPct { get; set; }
     public double GiamStPhaiChiuPct { get; set; }
@@ -318,6 +320,7 @@ public sealed class CombatStats
             DamageAmplificationPct = baseStats.DamageAmplificationPct,
             BlockChancePct = baseStats.BlockChancePct, BlockPct = baseStats.BlockPct, DamageTakenDivPct = baseStats.DamageTakenDivPct,
             PoisonTakenReducePct = baseStats.PoisonTakenReducePct,
+            SongTimeReducePct = baseStats.SongTimeReducePct,
             DanceTimeReducePct = baseStats.DanceTimeReducePct,
             PhaDichPct = baseStats.PhaDichPct,
             VoCuPct = baseStats.VoCuPct,
@@ -428,6 +431,7 @@ public sealed class CombatStats
                 case StatKey.DamageTakenDivPct: s.DamageTakenDivPct += m.Value; break;
                 case StatKey.PoisonTakenReducePct: s.PoisonTakenReducePct += m.Value; break;
                 case StatKey.TakeExtraPoisonPct: s.TakeExtraPoisonPct += m.Value; break;
+                case StatKey.SongTimeReducePct: s.SongTimeReducePct += m.Value; break;
                 case StatKey.DanceTimeReducePct: s.DanceTimeReducePct += m.Value; break;
                 case StatKey.PhaDichPct: s.PhaDichPct += m.Value; break;
                 case StatKey.VoCuPct: s.VoCuPct += m.Value; break;

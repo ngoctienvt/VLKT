@@ -539,11 +539,12 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Two",
+        "anim": "Spell Three",
         "animSpeed": 3
       },
       "sources": {
-        "vfx": "jass:zBH không có model riêng"
+        "vfx": "jass:zBH không có model riêng",
+        "animation": "jass:ngqli/zBH L71991-71992"
       },
       "matTich": [
         {
@@ -638,7 +639,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 7.8125,
-        "anim": "Spell Three"
+        "anim": "Spell One"
       },
       "sources": {
         "vfx": "jass:qZtc DAz=VDB_thieuameffect2.mdl"
@@ -741,7 +742,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 9.375,
-        "anim": "Spell Four",
+        "anim": "Spell Two",
         "animSpeed": 2
       },
       "sources": {
@@ -845,7 +846,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell Three"
       },
       "sources": {
         "vfx": "jass:không có model riêng",
@@ -962,7 +963,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 4.6875,
-        "anim": "Spell Five",
+        "anim": "Spell Two",
         "animSpeed": 1.5
       },
       "sources": {
@@ -1172,7 +1173,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Five"
+        "anim": "Spell Two"
       },
       "sources": {
         "vfx": "jass:kXsz/aXxdh VDB_thaicucdragon.mdl + VDB_batquaieffect1.mdl + VDB_thaicucthancong.mdl"

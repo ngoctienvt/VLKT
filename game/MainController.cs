@@ -72,6 +72,7 @@ public partial class MainController : Node3D
     /// <summary>Khoá thực thể đang chọn (M_xxx, P_xxx...), rỗng nếu không chọn gì.</summary>
     public string SelectedEntityId => _selectedEntityId;
     public string LocalPeerKey => _localPeerKey;
+    internal Node3D? LocalActor => _actorNodes.GetValueOrDefault(_localPeerKey);
 
     public void ClearSelection()
     {
@@ -162,8 +163,13 @@ public partial class MainController : Node3D
         {
             var bar = Hud.NewHud?.Cast;
             if (bar == null) return;
-            if (phase == "start") bar.Begin(label, seconds);
-            else if (phase == "interrupt") bar.Cancel();
+            if (phase == "start")
+            {
+                _rightPressStartedInWorld = false;
+                bar.Begin(label, seconds);
+            }
+            else if (phase is "interrupt" or "end")
+                bar.Cancel();
         };
         _vfxDirector.ActorForm += (actor, spec, seconds) =>
         {
@@ -722,6 +728,8 @@ public partial class MainController : Node3D
         string? skillId = layout.Resolve(hotkey.ToUpperInvariant(), branchSkills);
         var skill = skillId == null ? null : Content.Skills.GetValueOrDefault(skillId);
         if (skill == null) return;
+        // Giữ chuột từ trước không được phát lệnh đi mới trong lúc chờ host nhận chiêu.
+        if (skill.Cast?.HoldFromPulses == true) _rightPressStartedInWorld = false;
 
         var heroPos = new Vector3((float)s.Entity.X, 0, (float)s.Entity.Z);
         if (!targetPosOverride.HasValue && ResolveSkillTarget(skill, heroPos, out var point, out var mobId))

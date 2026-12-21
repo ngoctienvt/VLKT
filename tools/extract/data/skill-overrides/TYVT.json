@@ -134,7 +134,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Stand"
       },
       "sources": {
         "vfx": "jass:zdt SPh=TYVT_effect11.mdl",
@@ -297,7 +297,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Stand"
       },
       "sources": {
         "vfx": "jass:gmav0/uRks S4U=TYVT_effect1.mdl, S4y=TYVT_target1.mdl",
@@ -418,7 +418,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Stand"
       },
       "sources": {
         "vfx": "jass:yXzkd"
@@ -560,7 +560,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Stand"
       },
       "sources": {
         "vfx": "jass:vw0et/wDie VDN=TYVT_effect14_2.mdl, VDM=TYVT_target1.mdl",
@@ -710,7 +710,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Stand"
       },
       "sources": {
         "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl",
@@ -974,7 +974,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Stand"
       },
       "sources": {
         "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl",
@@ -1176,7 +1176,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Stand",
         "channelSeconds": 2
       },
       "sources": {
@@ -1293,7 +1293,7 @@
       ],
       "cast": {
         "targeting": "point",
-        "anim": "Spell"
+        "anim": "Attack 1"
       },
       "sources": {
         "vfx": "jass:zcr"
@@ -1385,7 +1385,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Stand"
       },
       "sources": {
         "vfx": "jass:wI8kd SMg=TYVT_tranphai.mdl, SMF=TYLN_LoanPhuongCuuThien.mdl",
@@ -1487,7 +1487,8 @@
         ]
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell"
       },
       "effects": [
         {

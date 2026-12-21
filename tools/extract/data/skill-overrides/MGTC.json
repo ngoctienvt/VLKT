@@ -128,7 +128,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Attack 1"
+        "anim": "Attack - 1"
       },
       "sources": {
         "vfx": "jass:zdM Ds9=MGD_lietdiemtram.mdl tại mục tiêu",
@@ -222,7 +222,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell"
       },
       "sources": {
         "vfx": "jass:kTcs8 không có special effect; âm thanh kimlohothesound.mp3",
@@ -307,7 +307,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell Two"
+        "anim": "Spell Throw"
       },
       "sources": {
         "vfx": "jass:pX908 DDp=LargeBuildingFire1.mdl gắn origin mục tiêu mỗi 1s; âm thanh thienkiepphansound.mp3",
@@ -400,7 +400,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell"
       },
       "sources": {
         "vfx": "jass:yBu3e không có model riêng; âm thanh ngunghoasound.mp3",
@@ -482,7 +482,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Three",
+        "anim": "Spell Throw",
         "animSpeed": 3
       },
       "sources": {
@@ -577,7 +577,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack Slam",
+        "anim": "Spell",
         "animSpeed": 2
       },
       "sources": {
@@ -689,7 +689,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 10.9375,
-        "anim": "Spell Four"
+        "anim": "Attack - 1"
       },
       "sources": {
         "vfx": "jass:lavn DDm=LargeBuildingFire1.mdl dọc đường, DDO=MGD_effect2.mdl điểm đáp; âm thanh cuongdiembonsound.mp3"
@@ -820,7 +820,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 9.375,
-        "anim": "Spell Five",
+        "anim": "Spell Throw",
         "animSpeed": 3
       },
       "sources": {
@@ -931,7 +931,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 3.125,
-        "anim": "Spell Six",
+        "anim": "Spell Slam",
         "animSpeed": 3
       },
       "sources": {
@@ -1071,7 +1071,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Five"
+        "anim": "Spell Channel"
       },
       "sources": {
         "vfx": "jass:zFw không gắn special effect riêng (ability ẩn P9M6)",
@@ -1106,7 +1106,8 @@
         "buffModel": "MGD_buff2.mdl"
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell"
       },
       "effects": [
         {

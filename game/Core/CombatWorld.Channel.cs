@@ -16,6 +16,8 @@ public sealed class ActiveChannel
     /// <summary>Hệ số thời gian gồng: 1 / (1 + tốc độ xuất chiêu) khi chiêu chịu ảnh hưởng tốc độ xuất chiêu.</summary>
     public double TimeScale = 1.0;
     public double Gate => Skill.Cast!.EffectiveGate * TimeScale;
+    public bool MovedDuringSong => Skill.Cast!.HoldFromPulses &&
+        (Caster.X != Result.OriginX || Caster.Z != Result.OriginZ);
     public double HoldOverride;
     public double Hold => HoldOverride > 0 ? HoldOverride : Skill.Cast!.HoldSeconds * TimeScale;
 }
@@ -59,6 +61,9 @@ public sealed partial class CombatWorld
     {
         int castId = ch.Result.CastId;
         if (ch.Skill.Cast!.CancelStrikesOnInterrupt) _pending.RemoveAll(p => p.CastId == castId);
+        // Dừng các nhịp chưa phát, giữ đạn đã rời đàn.
+        else if (ch.Skill.Cast.HoldFromPulses)
+            _pending.RemoveAll(p => p.CastId == castId && !p.PulseCharged);
         // Chiêu có cổng: chỉ khi bị ngắt trước lúc bùng phát (qjkd: đổi lệnh trong lúc gồng).
         if (ch.Skill.Cast.Gated && ch.Released) return;
         var immediate = new List<PendingStrike>();
@@ -93,7 +98,11 @@ public sealed partial class CombatWorld
         if (spec.HoldFromPulses && spec.PulseEffectIndex >= 0 && spec.PulseEffectIndex < skill.Effects.Count)
         {
             var pe = skill.Effects[spec.PulseEffectIndex];
-            ch.HoldOverride = pe.Delay + (Math.Max(1, pe.BaseWavesFor(caster, lv)) - 1) * pe.WaveInterval + 1e-6;
+            int waves = Math.Max(1, pe.BaseWavesFor(caster, lv));
+            ch.HoldOverride = spec.PulseTimerStep > 0
+                ? waves * spec.PulsePeriod(pe.WaveInterval)
+                : pe.Delay + (waves - 1) * pe.WaveInterval + 1e-6;
+            caster.ActionLockTimer = ch.Hold;
         }
         _channels.Add(ch);
         caster.IsChanneling = true;
@@ -105,7 +114,7 @@ public sealed partial class CombatWorld
         foreach (var ch in _channels.ToArray())
         {
             var e = ch.Caster;
-            if (!e.IsAlive || !e.Buffs.CanCast) { InterruptChannel(e); continue; }
+            if (!e.IsAlive || !e.Buffs.CanCast || ch.MovedDuringSong) { InterruptChannel(e); continue; }
             ch.Elapsed += dt;
             var spec = ch.Skill.Cast!;
             if (!ch.Released && ch.Elapsed >= ch.Gate) Release(ch);
@@ -158,6 +167,13 @@ public sealed partial class CombatWorld
 
     private void RaiseChannel(ActiveChannel ch, string phase)
     {
-        OnChannel?.Invoke(new ChannelRecord(ch.Result.CastId, ch.Caster.Id, ch.Skill.Id, phase, ch.Hold, ch.Gate, phase == "release" ? ch.Result.Geometry : null));
+        double seconds = ch.Hold;
+        // VaE nhận SN6, Vac đóng thanh khi hết nhịp.
+        if (phase == "start" && ch.Skill.Cast is { PulseTimerStep: > 0 } spec)
+        {
+            double duration = ch.Skill.Effects[spec.PulseEffectIndex].WaveDuration(ch.Caster);
+            seconds = duration > 0 ? duration : spec.ChannelSeconds;
+        }
+        OnChannel?.Invoke(new ChannelRecord(ch.Result.CastId, ch.Caster.Id, ch.Skill.Id, phase, seconds, ch.Gate, phase == "release" ? ch.Result.Geometry : null));
     }
 }

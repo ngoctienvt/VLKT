@@ -108,7 +108,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One",
+        "anim": "Spell Four",
         "animSpeed": 2
       },
       "sources": {
@@ -199,7 +199,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack",
+        "anim": "Attack - 1",
         "animSpeed": 3.5
       },
       "sources": {
@@ -311,7 +311,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Attack 1",
+        "anim": "Spell Two",
         "animSpeed": 1.5
       },
       "sources": {
@@ -416,7 +416,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Attack 2",
+        "anim": "Spell One",
         "animSpeed": 2
       },
       "sources": {
@@ -897,7 +897,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Four"
+        "anim": "Attack - 2"
       },
       "sources": {
         "vfx": "jass:zcN/zcu2g SqO=TLVT_daitudichuong.mdl",
@@ -1032,7 +1032,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell Four"
       },
       "sources": {
         "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl",
@@ -1171,7 +1171,7 @@
         "targeting": "point",
         "pointRange": 9.375,
         "channelSeconds": 3.45,
-        "anim": "Spell Five",
+        "anim": "Spell Four",
         "animSpeed": 4,
         "barLabel": "Như Lai Thần Chưởng",
         "cancelStrikesOnInterrupt": true
@@ -1227,7 +1227,8 @@
         "buffModel": "TLVT_mattichbuff3.mdl"
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Attack - 1"
       },
       "effects": [
         {

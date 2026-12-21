@@ -113,7 +113,7 @@ public sealed class VfxDataTests
     public void EveryVfxStep_HasValidKindAndParameters()
     {
         var validKinds = new HashSet<string>(StringComparer.Ordinal)
-            { "attach", "point", "scatter", "ring", "sweep", "converge", "hit", "advance", "pulse", "wave", "launch" };
+            { "attach", "channelPoint", "point", "scatter", "ring", "sweep", "converge", "hit", "advance", "pulse", "wave", "launch" };
         var validDirectorArchetypes = new HashSet<string>(StringComparer.Ordinal)
             { "NoVisual", "ConeSlash", "Whirl360", "GroundSlam", "MultiWaveAoE", "LinearProjectile", "LineWave",
               "DashTrail", "PoisonCloud", "TranPhaiUltimate", "AuraBuff", "TrapDeploy" };
@@ -138,8 +138,17 @@ public sealed class VfxDataTests
                     bad.Add($"{s.Id} step[{i}]: kind '{st.Kind}' không được SkillVfxPlayer hỗ trợ");
                 if (string.IsNullOrEmpty(st.Model))
                     bad.Add($"{s.Id} step[{i}]: thiếu model");
+                if ((st.Kind == "channelPoint" || st.OnChannelPulse) &&
+                    (s.Cast is not { HoldFromPulses: true, PulseTimerStep: > 0, PulseAnim.Length: > 0 } channel ||
+                     (uint)channel.PulseEffectIndex >= (uint)s.Effects.Count ||
+                     s.Effects[channel.PulseEffectIndex].WaveInterval <= 0 || st.Scale <= 0 ||
+                     st.OnChannelPulse && (st.Kind != "point" || st.Every != 0 || st.Repeat > 1)))
+                    bad.Add($"{s.Id} step[{i}]: invalid channel or pulse timeline");
                 if (st.Kind == "launch" && ((uint)st.EffectIndex >= (uint)s.Effects.Count ||
                     (s.Effects[st.EffectIndex] is not { LaunchFacingJitterDeg: > 0, BurstRadius: > 0, Waves: > 0 } &&
+                     !(s.Cast is { HoldFromPulses: true } song && song.PulseEffectIndex == st.EffectIndex &&
+                       s.Effects[st.EffectIndex] is { LaunchFacingJitterDeg: > 0, TravelSpeed: > 0,
+                           Waves: > 0, ProcPerWave: true } missile && missile.Procs.Any(p => p.FanAnglesDeg.Count > 1)) &&
                      s.Effects[st.EffectIndex] is not { LiveFacingVolley: true, SampleMissileDisc: true, Waves: > 0 } &&
                      s.Effects[st.EffectIndex] is not { LiveFacingVolley: true, BurstRadius: > 0, Waves: > 0 } &&
                      (s.Effects[st.EffectIndex].RandomBranchAngleRangesDeg.Count < 4 ||
@@ -147,7 +156,7 @@ public sealed class VfxDataTests
                       !s.Effects[st.EffectIndex].BranchDirectionReversed)) ||
                     st.Speed <= 0 || st.Distance <= 0 || st.Speed != s.Effects[st.EffectIndex].TravelSpeed ||
                     st.Distance != s.Effects[st.EffectIndex].Length))
-                    bad.Add($"{s.Id} step[{i}]: host launch needs a matching burst trajectory");
+                    bad.Add($"{s.Id} step[{i}]: host launch needs a matching missile trajectory");
                 if (st.Kind == "ring" && st.Count > 1 && Math.Abs(st.StepDeg) < 1e-6)
                     bad.Add($"{s.Id} step[{i}]: ring count={st.Count} nhưng stepDeg=0");
                 if (st.Kind == "wave" && ((uint)st.EffectIndex >= (uint)s.Effects.Count || st.WaveStride < 1 ||

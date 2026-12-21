@@ -5,6 +5,7 @@
  * Chạy: node tools/extract/src/dump-skill-sources.mjs [--show PREFIX SLOT]
  */
 import fs from 'fs';
+import { parseW3o } from '../../script-analysis/w3a.mjs';
 import { loadJass, loadConstants } from './jass/jass-functions.mjs';
 import { parseSects, parseSkillRq } from './jass/sect-roster-parser.mjs';
 import { digestHandler } from './jass/handler-digest.mjs';
@@ -12,6 +13,16 @@ import { buildRefCounts, traceHandler, extractFacts, functionsWithString } from 
 
 const RAW = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
 const abilities = JSON.parse(fs.readFileSync(`${RAW}/abilities.json`, 'utf8'));
+// Một số ability chỉ nằm trong bảng object nhị phân (C4B3, AisA).
+const {objects} = parseW3o(fs.readFileSync(RAW + '/../_spike/map/war3map.w3a'));
+for (const [id, {base, mods}] of Object.entries(objects)) {
+  if (abilities[id]) continue;
+  const f = Object.fromEntries(mods.filter(m => m.level <= 1).map(m => [m.field, m.value]));
+  if (!f.aret) continue;
+  abilities[id] = { code: base, art: f.aart, hotkey: f.ahky, researchTip: f.aret,
+    researchUbertip: f.arut?.replace(/\r\n/g, '\n'), levels: f.alev, levelData: [{cooldown: f.acdn, manaCost: f.amcs,
+      range: f.aran, area: f.aare, duration: f.adur, dataA: f.Ncl1}] };
+}
 const jass = loadJass();
 const consts = loadConstants(jass.lines);
 const refCounts = buildRefCounts(jass);

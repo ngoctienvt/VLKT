@@ -157,7 +157,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Attack"
+      "anim": "Attack 1"
     },
     "tags": [
       "con",
@@ -269,7 +269,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell",
+      "anim": "Spell Three",
       "channelSeconds": 1,
       "hasteScaled": true
     },
@@ -403,7 +403,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Three",
       "channelSeconds": 0.5
     },
     "tags": [
@@ -608,7 +608,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 2,
       "hasteScaled": true
     },
@@ -941,7 +941,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 1,
       "hasteScaled": true
     },
@@ -1134,7 +1134,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Five"
+      "anim": "Spell Two"
     },
     "tags": [
       "con",
@@ -1304,7 +1304,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -1594,7 +1594,8 @@
     "cast": {
       "targeting": "point",
       "pointRange": 5.47,
-      "animSpeed": 2
+      "animSpeed": 2,
+      "anim": "Spell One"
     },
     "tags": [
       "mat_tich"
@@ -1805,7 +1806,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Attack"
+      "anim": "Attack - 1"
     },
     "tags": [
       "quyen"
@@ -1953,7 +1954,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell",
+      "anim": "Spell Three",
       "channelSeconds": 1,
       "hasteScaled": true
     },
@@ -2062,7 +2063,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 0.5
     },
     "tags": [
@@ -2234,7 +2235,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell",
+      "anim": "Spell Three",
       "channelSeconds": 0.5
     },
     "tags": [
@@ -2583,7 +2584,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 0.5
     },
     "tags": [
@@ -2705,7 +2706,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Five",
       "channelSeconds": 0.5
     },
     "tags": [
@@ -2835,7 +2836,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell One",
       "channelSeconds": 1.5
     },
     "tags": [
@@ -3003,7 +3004,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Three",
+      "anim": "Spell Two",
       "channelSeconds": 3
     },
     "tags": [
@@ -3175,7 +3176,8 @@
     },
     "cast": {
       "targeting": "point",
-      "pointRange": 9.375
+      "pointRange": 9.375,
+      "anim": "Spell Four"
     },
     "tags": [
       "mat_tich",
@@ -4853,7 +4855,8 @@
       "buffModel": "CLTS_cuuthienphongloi.mdl"
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell Four"
     },
     "tags": [
       "buff",
@@ -5147,7 +5150,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack 1",
+      "anim": "Attack",
       "animSpeed": 3
     },
     "tags": [
@@ -5392,7 +5395,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell One",
+      "anim": "Attack",
       "animSpeed": 2,
       "requiresMount": true,
       "blockedByCasterBuffs": [
@@ -5622,7 +5625,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 12.5,
-      "anim": "Spell Two",
+      "anim": "Attack",
       "animSpeed": 3,
       "requiresMount": true,
       "blockedByCasterBuffs": [
@@ -5891,7 +5894,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Three",
+      "anim": "Attack",
       "animSpeed": 0.32,
       "animHasteFactor": 0.5,
       "barLabel": "Toái Kim Tiễn",
@@ -6163,7 +6166,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell Five"
     },
     "tags": [
       "buff"
@@ -6327,7 +6330,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Four",
+      "anim": "Spell One",
       "requiresMount": true
     },
     "tags": [
@@ -6484,7 +6487,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Five",
+      "anim": "Spell Four",
       "animSpeed": 1.5,
       "channelSeconds": 2,
       "cancelStrikesOnInterrupt": true,
@@ -6730,7 +6733,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Five"
+      "anim": "Spell Three"
     },
     "tags": [
       "hoa",
@@ -6859,7 +6862,8 @@
       "targeting": "point",
       "pointRange": 12.5,
       "animSpeed": 3,
-      "requiresMount": true
+      "requiresMount": true,
+      "anim": "Spell Three"
     },
     "tags": [
       "mat_tich"
@@ -7238,7 +7242,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 3.90625,
-      "anim": "Spell One",
+      "anim": "Spell Three",
       "requiresMount": true
     },
     "tags": [
@@ -7415,7 +7419,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Two",
+      "anim": "Spell Four",
       "requiresMount": true
     },
     "tags": [
@@ -7755,7 +7759,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell Five"
     },
     "tags": [
       "buff"
@@ -7944,7 +7948,7 @@
       "targeting": "point",
       "requiresMount": true,
       "pointRange": 7.8125,
-      "anim": "Spell Three"
+      "anim": "Spell One"
     },
     "tags": [
       "thuong"
@@ -8086,7 +8090,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell Six"
     },
     "tags": [
       "buff"
@@ -8218,7 +8222,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Four",
+      "anim": "Spell Two",
       "requiresMount": true
     },
     "tags": [
@@ -8397,7 +8401,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Five",
+      "anim": "Attack 1",
       "animSpeed": 2,
       "requiresMount": true
     },
@@ -8575,7 +8579,7 @@
     "cast": {
       "targeting": "self",
       "channelSeconds": 10,
-      "anim": "Spell Five",
+      "anim": "Attack 1",
       "animSpeed": 3,
       "barLabel": "Liên Hoàn Toàn Long",
       "requiresMount": true
@@ -8697,7 +8701,8 @@
       "buffModel": "DGT_tranquanbuff.mdl"
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell Two"
     },
     "tags": [
       "buff",
@@ -9026,7 +9031,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell Two",
       "animSpeed": 0.5,
       "barLabel": "Độc Thích Cốt"
     },
@@ -9177,7 +9182,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack 1"
+      "anim": "Attack"
     },
     "tags": [
       "am_khi"
@@ -9314,7 +9319,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell Two",
       "animSpeed": 0.5,
       "barLabel": "Câu Hồn Tĩnh"
     },
@@ -9510,7 +9515,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell Two",
       "animSpeed": 0.5,
       "barLabel": "Xuyên Tâm Thích"
     },
@@ -9639,7 +9644,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell Two",
       "animSpeed": 0.5,
       "barLabel": "Đoạt Phách Phiên"
     },
@@ -9794,7 +9799,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Two",
+      "anim": "Spell One",
       "animSpeed": 1.25
     },
     "tags": [
@@ -10181,7 +10186,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell Two",
       "animSpeed": 0.5,
       "barLabel": "Tỏa Mệnh Châm"
     },
@@ -10356,7 +10361,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Four",
+      "anim": "Spell Two",
       "animSpeed": 0.4,
       "animHasteFactor": 0.5,
       "barLabel": "Mãn Thiên Hoa Vũ"
@@ -10531,7 +10536,7 @@
       "pointRange": 7.8125,
       "channelSeconds": 0.9375,
       "gated": true,
-      "anim": "Spell Five",
+      "anim": "Spell One",
       "barLabel": "Hấp Tinh Trận"
     },
     "tags": [
@@ -10686,7 +10691,8 @@
       "gated": true,
       "gateSeconds": 1,
       "hasteScaled": true,
-      "channelSeconds": 1
+      "channelSeconds": 1,
+      "anim": "Spell Three"
     },
     "tags": [
       "control",
@@ -10957,7 +10963,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell",
       "animSpeed": 0.4,
       "animHasteFactor": 0.5,
       "barLabel": "Kim Tỏa Trận"
@@ -11231,7 +11237,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell",
       "animSpeed": 0.4,
       "animHasteFactor": 0.5,
       "barLabel": "Huyền Thủy Trận"
@@ -11397,7 +11403,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell",
       "animSpeed": 0.4,
       "animHasteFactor": 0.5,
       "barLabel": "Bàn Mộc Trận"
@@ -11574,7 +11580,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 12.5,
-      "anim": "Spell Two"
+      "anim": "Spell Throw"
     },
     "tags": [
       "control"
@@ -11779,7 +11785,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell",
       "animSpeed": 0.4,
       "animHasteFactor": 0.5,
       "barLabel": "Nghiệp Hỏa Trận"
@@ -12056,7 +12062,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell",
       "animSpeed": 0.4,
       "animHasteFactor": 0.5,
       "barLabel": "Thổ Lao Trận"
@@ -12252,7 +12258,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Five",
+      "anim": "Spell Throw",
       "animSpeed": 0.3,
       "animHasteFactor": 0.5,
       "barLabel": "Ngũ Linh Tán Nguyên"
@@ -12403,7 +12409,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 11.71875,
-      "anim": "Spell Two"
+      "anim": "Spell"
     },
     "tags": [
       "utility"
@@ -12571,7 +12577,7 @@
       "targeting": "self",
       "channelSeconds": 2,
       "gated": true,
-      "anim": "Spell Five",
+      "anim": "Spell",
       "animSpeed": 1.5,
       "barLabel": "Quang Minh Ngũ Hành"
     },
@@ -12685,7 +12691,8 @@
       ]
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell Throw"
     },
     "tags": [
       "buff",
@@ -12892,7 +12899,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Attack 1"
+      "anim": "Attack - 1"
     },
     "tags": [
       "hoa"
@@ -13028,7 +13035,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell"
     },
     "tags": [
       "buff"
@@ -13159,7 +13166,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell Two"
+      "anim": "Spell Throw"
     },
     "tags": [
       "hoa"
@@ -13275,7 +13282,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell"
     },
     "tags": [
       "buff"
@@ -13395,7 +13402,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Three",
+      "anim": "Spell Throw",
       "animSpeed": 3
     },
     "tags": [
@@ -13531,7 +13538,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack Slam",
+      "anim": "Spell",
       "animSpeed": 2
     },
     "tags": [
@@ -13644,7 +13651,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 10.9375,
-      "anim": "Spell Four"
+      "anim": "Attack - 1"
     },
     "tags": [
       "hoa"
@@ -13786,7 +13793,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 9.375,
-      "anim": "Spell Five",
+      "anim": "Spell Throw",
       "animSpeed": 3
     },
     "tags": [
@@ -13978,7 +13985,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 3.125,
-      "anim": "Spell Six",
+      "anim": "Spell Slam",
       "animSpeed": 3
     },
     "tags": [
@@ -14189,7 +14196,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Five"
+      "anim": "Spell Channel"
     },
     "tags": [
       "buff",
@@ -14293,7 +14300,8 @@
       "buffModel": "MGD_buff2.mdl"
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell"
     },
     "tags": [
       "buff",
@@ -14590,7 +14598,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell",
+      "anim": "Stand Ready",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -14743,7 +14751,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell One",
+      "anim": "Stand Ready",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -14879,7 +14887,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Stand Ready",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -15014,7 +15022,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Attack 1"
+      "anim": "Attack - 1"
     },
     "tags": [
       "trao",
@@ -15139,7 +15147,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell",
+      "anim": "Stand Ready",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -15326,7 +15334,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Stand Ready",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -15455,7 +15463,7 @@
     },
     "cast": {
       "targeting": "point",
-      "anim": "Spell One",
+      "anim": "Stand Ready",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -15595,7 +15603,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 2,
       "hasteScaled": true
     },
@@ -15736,7 +15744,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell",
+      "anim": "Stand Ready",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -16215,7 +16223,8 @@
       "gateSeconds": 1.5,
       "hasteScaled": true,
       "endAnim": "spell one",
-      "channelSeconds": 1.5
+      "channelSeconds": 1.5,
+      "anim": "Stand Ready"
     },
     "tags": [
       "buff",
@@ -16396,7 +16405,7 @@
     },
     "cast": {
       "targeting": "point",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 1.5,
       "hasteScaled": true,
       "gated": true,
@@ -16582,7 +16591,7 @@
     },
     "cast": {
       "targeting": "point",
-      "anim": "Spell"
+      "anim": "Spell Five"
     },
     "tags": [
       "ta_chu"
@@ -16675,7 +16684,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell"
+      "anim": "Spell Three"
     },
     "tags": [
       "ta_chu",
@@ -16871,7 +16880,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack"
+      "anim": "Attack - 1"
     },
     "tags": [
       "dao",
@@ -17031,7 +17040,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell One",
       "channelSeconds": 10,
       "buffEndsWithChannel": true,
       "barLabel": "Âm Tà Hấp Hồn Khí"
@@ -17154,7 +17163,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 2,
       "hasteScaled": true,
       "gated": true,
@@ -17303,7 +17312,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 1.5,
       "hasteScaled": true,
       "gated": true,
@@ -17413,7 +17422,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 2,
       "hasteScaled": true,
       "gated": true,
@@ -17541,7 +17550,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 2,
       "hasteScaled": true,
       "gated": true,
@@ -17693,7 +17702,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell Two",
       "channelSeconds": 3,
       "hasteScaled": true,
       "gated": true,
@@ -17797,7 +17806,8 @@
       "animSpeed": 1,
       "animHasteFactor": 0.5,
       "endAnim": "spell five",
-      "channelSeconds": 1.5
+      "channelSeconds": 1.5,
+      "anim": "Spell Two"
     },
     "tags": [
       "summon",
@@ -17985,22 +17995,13 @@
       "attach": "ground",
       "steps": [
         {
-          "kind": "point",
-          "model": "NMD_tuyycaster.mdl",
-          "anchor": "caster",
-          "at": 0
+          "kind": "channelPoint",
+          "model": "NMD_tuyycaster.mdl"
         },
         {
-          "kind": "sweep",
+          "kind": "launch",
           "model": "NMD_tuyykhuc.mdl",
           "from": "caster",
-          "angles": [
-            0
-          ],
-          "anglesRelative": true,
-          "at": 0,
-          "every": 0.7,
-          "repeat": 6,
           "speed": 15,
           "distance": 10.9375
         }
@@ -18008,13 +18009,19 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell One",
-      "animSpeed": 2,
+      "anim": "Spell Three",
+      "animSpeed": 1,
       "channelSeconds": 10,
       "holdFromPulses": true,
       "pulseEffectIndex": 0,
       "pulseManaCost": 10,
-      "interruptHealPctMaxHp": 0.1
+      "interruptHealPctMaxHp": 0.1,
+      "locksSkillSlots": true,
+      "pulseTimerStep": 0.03125,
+      "pulseAnim": "Attack",
+      "scaleSongInterval": true,
+      "pulseAnimAfterSeconds": 1,
+      "pulseAnimSpeed": 2
     },
     "tags": [
       "cam"
@@ -18143,8 +18150,9 @@
       "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl",
       "song": "jass: mỗi nhịp F9 trừ 10 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
       "sectGearXF": "jass:77580 pxuc0 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-      "sectGearXg": "jass:pxuc0 L77581 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-      "kinhMachNx30": "jass:pxuc0 L77600 VVK×(1+.06Nx[30])."
+      "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
+      "kinhMachNx30": "jass:pxuc0 L77600 VVK×(1+.06Nx[30]).",
+      "animation": "jass:SetUnitAnimation L77514, flaj, z8e"
     }
   },
   {
@@ -18182,7 +18190,7 @@
     ],
     "passiveMods": [
       {
-        "stat": "TocDoXuatChieuPct",
+        "stat": "SongTimeReducePct",
         "base": 0.22,
         "perLevel": 0.03
       }
@@ -18198,7 +18206,7 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "passiveMods": "jass:zxM A1==3 z8m(DtG,.22+.03L) rút ngắn thời gian xuất chiêu cầm khí 22+3L%"
+      "passiveMods": "jass:zxM DtG=.22+.03L, F9 (Q/W/E/R/F/T)"
     }
   },
   {
@@ -18244,21 +18252,25 @@
           "kind": "point",
           "model": "NMD_nguyetthuckhuc.mdl",
           "anchor": "caster",
-          "at": 1.2,
-          "every": 1.2,
-          "repeat": 8
+          "onChannelPulse": true
         }
       ]
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Two",
-      "animSpeed": 2,
+      "anim": "Spell One",
+      "animSpeed": 1,
       "channelSeconds": 10,
       "holdFromPulses": true,
       "pulseEffectIndex": 0,
       "pulseManaCost": 15,
-      "interruptHealPctMaxHp": 0.1
+      "interruptHealPctMaxHp": 0.1,
+      "locksSkillSlots": true,
+      "pulseTimerStep": 0.03125,
+      "pulseAnim": "Attack",
+      "scaleSongInterval": true,
+      "pulseAnimAfterSeconds": 1,
+      "pulseAnimSpeed": 2
     },
     "tags": [
       "cam"
@@ -18361,8 +18373,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl",
       "song": "jass: mỗi nhịp F9 trừ 15 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-      "sectGearXg": "jass:qS9ix L69065 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-      "kinhMachNx30": "jass:qS9ix L69094 Ska×(1+.06Nx[30])."
+      "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
+      "kinhMachNx30": "jass:qS9ix L69094 Ska×(1+.06Nx[30]).",
+      "animation": "jass:SetUnitAnimation L68986, flaj, z8e"
     }
   },
   {
@@ -18465,24 +18478,33 @@
       "attach": "origin",
       "steps": [
         {
+          "kind": "channelPoint",
+          "model": "NMD_effectdan3.mdl",
+          "scale": 0.8
+        },
+        {
           "kind": "point",
           "model": "NMD_soundeffect.mdl",
           "anchor": "caster",
-          "at": 0,
-          "every": 1.5,
-          "repeat": 6
+          "onChannelPulse": true
         }
       ]
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Two",
-      "animSpeed": 2,
+      "anim": "Spell Four",
+      "animSpeed": 1,
       "channelSeconds": 10,
       "holdFromPulses": true,
       "pulseEffectIndex": 0,
       "pulseManaCost": 20,
-      "interruptHealPctMaxHp": 0.1
+      "interruptHealPctMaxHp": 0.1,
+      "locksSkillSlots": true,
+      "pulseTimerStep": 0.03125,
+      "pulseAnim": "Attack",
+      "scaleSongInterval": true,
+      "pulseAnimAfterSeconds": 1,
+      "pulseAnimSpeed": 2
     },
     "tags": [
       "cam"
@@ -18610,8 +18632,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl",
       "song": "jass: mỗi nhịp F9 trừ 20 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-      "sectGearXg": "jass:sxxg L75856 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-      "kinhMachNx30": "jass:sxxg L75889 V7F×(1+.06Nx[30])."
+      "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
+      "kinhMachNx30": "jass:sxxg L75889 V7F×(1+.06Nx[30]).",
+      "animation": "jass:SetUnitAnimation L75772, flaj, z8e"
     }
   },
   {
@@ -18752,21 +18775,25 @@
           "kind": "point",
           "model": "NMD_duongquantamdiep6.mdl",
           "anchor": "caster",
-          "at": 0,
-          "every": 1.5,
-          "repeat": 6
+          "onChannelPulse": true
         }
       ]
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Three",
-      "animSpeed": 2,
+      "anim": "Spell One",
+      "animSpeed": 1,
       "channelSeconds": 10,
       "holdFromPulses": true,
       "pulseEffectIndex": 0,
       "pulseManaCost": 25,
-      "interruptHealPctMaxHp": 0.1
+      "interruptHealPctMaxHp": 0.1,
+      "locksSkillSlots": true,
+      "pulseTimerStep": 0.03125,
+      "pulseAnim": "Spell One",
+      "scaleSongInterval": true,
+      "pulseAnimAfterSeconds": 1,
+      "pulseAnimSpeed": 2
     },
     "tags": [
       "cam"
@@ -18902,7 +18929,8 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl",
       "song": "jass: mỗi nhịp F9 trừ 25 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-      "sectGearXg": "jass:ysf7 L63193 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
+      "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
+      "animation": "jass:SetUnitAnimation L63128, flaj, z8e"
     }
   },
   {
@@ -18953,7 +18981,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Four",
+      "anim": "Spell Three",
       "animSpeed": 2
     },
     "tags": [
@@ -19068,22 +19096,26 @@
           "kind": "point",
           "model": "NMD_odade.mdl",
           "anchor": "caster",
-          "at": 0,
-          "every": 1.5,
-          "repeat": 6
+          "onChannelPulse": true
         }
       ]
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Four",
-      "animSpeed": 2,
+      "anim": "Spell Three",
+      "animSpeed": 1,
       "channelSeconds": 10,
       "holdFromPulses": true,
       "pulseEffectIndex": 1,
       "pulseManaCost": 30,
       "interruptHealPctMaxHp": 0.1,
-      "buffEndsWithChannel": true
+      "buffEndsWithChannel": true,
+      "locksSkillSlots": true,
+      "pulseTimerStep": 0.03125,
+      "pulseAnim": "Attack",
+      "scaleSongInterval": true,
+      "pulseAnimAfterSeconds": 1,
+      "pulseAnimSpeed": 2
     },
     "tags": [
       "cam"
@@ -19233,7 +19265,8 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:dsz6 NMD_odade.mdl",
       "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-      "sectGearXg": "jass:xU15 L69824 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
+      "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
+      "animation": "jass:SetUnitAnimation L69740, flaj, z8e"
     }
   },
   {
@@ -19270,24 +19303,36 @@
       "attach": "origin",
       "steps": [
         {
+          "kind": "channelPoint",
+          "model": "NMK_buff1.mdl"
+        },
+        {
           "kind": "point",
           "model": "NMD_MeTamPhieuHuong_new2.mdl",
           "anchor": "caster",
-          "at": 0,
-          "every": 1,
-          "repeat": 10
+          "onChannelPulse": true
+        },
+        {
+          "kind": "hit",
+          "model": "NMD_metamtarget.mdl",
+          "anchor": "origin"
         }
       ]
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Five",
+      "anim": "Attack",
       "animSpeed": 2,
       "channelSeconds": 10,
       "holdFromPulses": true,
       "pulseEffectIndex": 0,
       "pulseManaCost": 35,
-      "interruptHealPctMaxHp": 0.1
+      "interruptHealPctMaxHp": 0.1,
+      "locksSkillSlots": true,
+      "pulseTimerStep": 0.03125,
+      "pulseAnim": "Attack",
+      "scaleSongInterval": true,
+      "flyHeight": 1.5625
     },
     "tags": [
       "cam"
@@ -19409,8 +19454,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl",
       "song": "jass: mỗi nhịp F9 trừ 35 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-      "sectGearXg": "jass:bglnh L67461 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-      "kinhMachNx30": "jass:bglnh L67485 S4X×(1+.06Nx[30])."
+      "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
+      "kinhMachNx30": "jass:bglnh L67485 S4X×(1+.06Nx[30]).",
+      "animation": "jass:SetUnitAnimation L67381, flaj, z8e"
     }
   },
   {
@@ -19447,25 +19493,21 @@
       "attach": "origin",
       "steps": [
         {
-          "kind": "attach",
-          "model": "NMD_thienamcaster.mdl",
-          "anchor": "origin",
-          "hold": 12
+          "kind": "channelPoint",
+          "model": "NMD_thienamcaster.mdl"
         },
         {
           "kind": "point",
           "model": "NMD_thienam2.mdl",
           "anchor": "caster",
-          "at": 0.6,
-          "every": 0.6,
-          "repeat": 20
+          "onChannelPulse": true
         }
       ]
     },
     "cast": {
       "targeting": "self",
       "channelSeconds": 12,
-      "anim": "Spell Five",
+      "anim": "Spell Three",
       "animSpeed": 1.5,
       "barLabel": "Thiên Âm Trấn Hồn",
       "holdFromPulses": true,
@@ -19473,7 +19515,11 @@
       "pulseManaCost": 105,
       "interruptHealPctMaxHp": 0.1,
       "buffEndsWithChannel": true,
-      "endHealPctMaxHp": 1
+      "endHealPctMaxHp": 1,
+      "locksSkillSlots": true,
+      "pulseTimerStep": 0.03125,
+      "pulseAnim": "Spell Two",
+      "flyHeight": 1.5625
     },
     "tags": [
       "thuy",
@@ -19623,7 +19669,8 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl",
       "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-      "kinhMachNx30": "jass:yLa3 L73555 Sjb×(1+.06Nx[30])."
+      "kinhMachNx30": "jass:yLa3 L73555 Sjb×(1+.06Nx[30]).",
+      "animation": "jass:SetUnitAnimation L73453, flaj, z8e"
     }
   },
   {
@@ -19685,7 +19732,8 @@
       ]
     },
     "cast": {
-      "targeting": "facing"
+      "targeting": "facing",
+      "anim": "Spell One"
     },
     "tags": [
       "mat_tich"
@@ -20063,7 +20111,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell One",
+      "anim": "Spell Four",
       "animSpeed": 0.3,
       "animHasteFactor": 0.5,
       "barLabel": "Phổ Tế Chúng Sinh"
@@ -20400,7 +20448,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Two",
+      "anim": "Spell Four",
       "animSpeed": 0.3,
       "animHasteFactor": 0.5,
       "barLabel": "Liên Hoa Tâm Kinh"
@@ -20569,7 +20617,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Two",
+      "anim": "Attack 1",
       "animSpeed": 0.3,
       "animHasteFactor": 0.5,
       "barLabel": "Lưu Thủy Quyết"
@@ -20734,7 +20782,7 @@
       "channelSeconds": 1,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Three",
+      "anim": "Spell Four",
       "animSpeed": 0.3,
       "animHasteFactor": 0.5,
       "barLabel": "Thanh Âm Phạn Xướng"
@@ -20905,7 +20953,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Four",
+      "anim": "Spell One",
       "animSpeed": 0.3,
       "animHasteFactor": 0.5,
       "barLabel": "Bất Diệt Tâm Pháp"
@@ -21025,7 +21073,7 @@
       "channelSeconds": 3,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Five",
+      "anim": "Attack 1",
       "animSpeed": 0.2,
       "animHasteFactor": 0.5,
       "barLabel": "Phật Âm Chiến Ý"
@@ -21175,7 +21223,7 @@
       "channelSeconds": 4,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Five",
+      "anim": "Spell One",
       "animSpeed": 1,
       "animHasteFactor": 0.5,
       "barLabel": "Đại Bi Chú"
@@ -21293,7 +21341,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Five"
+      "anim": "Spell One"
     },
     "tags": [
       "quang",
@@ -21457,7 +21505,8 @@
       "hasteScaled": true,
       "animSpeed": 1,
       "animHasteFactor": 0.5,
-      "channelSeconds": 1
+      "channelSeconds": 1,
+      "anim": "Spell One"
     },
     "tags": [
       "mat_tich"
@@ -21746,7 +21795,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Attack 1"
+      "anim": "Attack"
     },
     "tags": [
       "dao"
@@ -21857,7 +21906,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell Two"
     },
     "tags": [
       "buff"
@@ -22054,7 +22103,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 9.375,
-      "anim": "Spell Four"
+      "anim": "Attack Slam"
     },
     "tags": [
       "kim"
@@ -22212,7 +22261,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Two"
+      "anim": "Spell One"
     },
     "tags": [
       "dao",
@@ -22323,7 +22372,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Attack 2"
+      "anim": "Attack"
     },
     "tags": [
       "con"
@@ -22751,7 +22800,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 3.125,
-      "anim": "Spell One",
+      "anim": "Spell Three",
       "animSpeed": 1.5
     },
     "tags": [
@@ -23022,7 +23071,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Five"
+      "anim": "Spell Two"
     },
     "tags": [
       "quang",
@@ -23184,7 +23233,8 @@
       ]
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell Two"
     },
     "tags": [
       "control",
@@ -23372,7 +23422,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack 1"
+      "anim": "Attack"
     },
     "tags": [
       "kim"
@@ -23672,7 +23722,7 @@
       "channelSeconds": 1,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Two",
+      "anim": "Spell Three",
       "animSpeed": 0.5,
       "animHasteFactor": 0.5,
       "barLabel": "Đà Lôi Phá"
@@ -24023,7 +24073,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Two"
+      "anim": "Spell Three"
     },
     "tags": [
       "kim"
@@ -24139,7 +24189,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell Three"
     },
     "tags": [
       "buff"
@@ -24279,7 +24329,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Three",
+      "anim": "Spell One",
       "animSpeed": 2
     },
     "tags": [
@@ -24403,7 +24453,7 @@
       "channelSeconds": 2.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Four",
+      "anim": "Spell One",
       "animSpeed": 0.5,
       "animHasteFactor": 0.5,
       "barLabel": "Bất Động Minh Vương"
@@ -24578,7 +24628,7 @@
       "channelSeconds": 2,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Five",
+      "anim": "Spell Two",
       "animSpeed": 0.3,
       "animHasteFactor": 0.5,
       "barLabel": "Đại Lực Kim Cang"
@@ -24751,7 +24801,7 @@
     "cast": {
       "targeting": "self",
       "channelSeconds": 10,
-      "anim": "Spell Five",
+      "anim": "Spell One",
       "barLabel": "Tẩy Tủy Kinh"
     },
     "tags": [
@@ -24893,7 +24943,8 @@
       "buffModel": "TLTT_buffmattich.mdl"
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell One"
     },
     "tags": [
       "buff",
@@ -25084,7 +25135,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One",
+      "anim": "Spell Four",
       "animSpeed": 2
     },
     "tags": [
@@ -25204,7 +25255,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack",
+      "anim": "Attack - 1",
       "animSpeed": 3.5
     },
     "tags": [
@@ -25400,7 +25451,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Attack 1",
+      "anim": "Spell Two",
       "animSpeed": 1.5
     },
     "tags": [
@@ -25577,7 +25628,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Attack 2",
+      "anim": "Spell One",
       "animSpeed": 2
     },
     "tags": [
@@ -26193,7 +26244,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Spell Four"
+      "anim": "Attack - 2"
     },
     "tags": [
       "kim"
@@ -26322,7 +26373,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell Four"
     },
     "tags": [
       "buff"
@@ -26516,7 +26567,7 @@
       "targeting": "point",
       "pointRange": 9.375,
       "channelSeconds": 3.45,
-      "anim": "Spell Five",
+      "anim": "Spell Four",
       "animSpeed": 4,
       "barLabel": "Như Lai Thần Chưởng",
       "cancelStrikesOnInterrupt": true
@@ -26658,7 +26709,8 @@
       "buffModel": "TLVT_mattichbuff3.mdl"
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Attack - 1"
     },
     "tags": [
       "buff",
@@ -26901,7 +26953,7 @@
     },
     "cast": {
       "targeting": "point",
-      "anim": "Spell",
+      "anim": "Spell One",
       "channelSeconds": 1.5,
       "hasteScaled": true
     },
@@ -27006,7 +27058,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Attack"
+      "anim": "Attack 1"
     },
     "tags": [
       "linh_dieu"
@@ -27215,7 +27267,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Spell One"
     },
     "tags": [
       "buff"
@@ -27394,7 +27446,7 @@
     },
     "cast": {
       "targeting": "unit",
-      "anim": "Spell"
+      "anim": "Attack 1"
     },
     "tags": [
       "linh_dieu",
@@ -27562,7 +27614,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Spell One",
       "channelSeconds": 1.2,
       "hasteScaled": true
     },
@@ -27762,7 +27814,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack",
+      "anim": "Spell One",
       "channelSeconds": 1,
       "hasteScaled": true
     },
@@ -27883,7 +27935,7 @@
     },
     "cast": {
       "targeting": "point",
-      "anim": "Spell",
+      "anim": "Spell One",
       "channelSeconds": 0.6,
       "hasteScaled": true
     },
@@ -28082,7 +28134,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Attack",
+      "anim": "Spell One",
       "channelSeconds": 3,
       "hasteScaled": true
     },
@@ -28204,7 +28256,8 @@
       "buffModel": "TYLN_buff4.mdl"
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell One"
     },
     "tags": [
       "control",
@@ -28429,7 +28482,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Stand"
     },
     "tags": [
       "vu_dao"
@@ -28664,7 +28717,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Stand"
     },
     "tags": [
       "vu_dao"
@@ -28831,7 +28884,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Stand"
     },
     "tags": [
       "buff"
@@ -28947,7 +29000,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Stand"
     },
     "tags": [
       "vu_dao"
@@ -29164,7 +29217,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Stand"
     },
     "tags": [
       "vu_dao"
@@ -29485,7 +29538,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Stand"
     },
     "tags": [
       "vu_dao"
@@ -29711,7 +29764,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell",
+      "anim": "Stand",
       "channelSeconds": 2
     },
     "tags": [
@@ -29913,7 +29966,7 @@
     },
     "cast": {
       "targeting": "point",
-      "anim": "Spell"
+      "anim": "Attack 1"
     },
     "tags": [
       "dash",
@@ -30032,7 +30085,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell"
+      "anim": "Stand"
     },
     "tags": [
       "vu_dao",
@@ -30212,7 +30265,8 @@
       ]
     },
     "cast": {
-      "targeting": "self"
+      "targeting": "self",
+      "anim": "Spell"
     },
     "tags": [
       "control",
@@ -31088,7 +31142,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Two",
+      "anim": "Spell Three",
       "animSpeed": 3
     },
     "tags": [
@@ -31184,7 +31238,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zBH không có model riêng"
+      "vfx": "jass:zBH không có model riêng",
+      "animation": "jass:ngqli/zBH L71991-71992"
     }
   },
   {
@@ -31229,7 +31284,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 7.8125,
-      "anim": "Spell Three"
+      "anim": "Spell One"
     },
     "tags": [
       "but",
@@ -31346,7 +31401,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 9.375,
-      "anim": "Spell Four",
+      "anim": "Spell Two",
       "animSpeed": 2
     },
     "tags": [
@@ -31514,7 +31569,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell One"
+      "anim": "Spell Three"
     },
     "tags": [
       "buff"
@@ -31627,7 +31682,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 4.6875,
-      "anim": "Spell Five",
+      "anim": "Spell Two",
       "animSpeed": 1.5
     },
     "tags": [
@@ -31832,7 +31887,7 @@
     },
     "cast": {
       "targeting": "self",
-      "anim": "Spell Five"
+      "anim": "Spell Two"
     },
     "tags": [
       "tho",
@@ -32221,7 +32276,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "anim": "Attack 1"
+      "anim": "Attack"
     },
     "tags": [
       "kiem"
@@ -32324,7 +32379,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 9.375,
-      "anim": "Spell One",
+      "anim": "Spell Three",
       "animSpeed": 1.5
     },
     "tags": [
@@ -32584,7 +32639,7 @@
     "cast": {
       "targeting": "point",
       "pointRange": 9.375,
-      "anim": "Spell Three",
+      "anim": "Spell One",
       "animSpeed": 1.5
     },
     "tags": [
@@ -32919,7 +32974,7 @@
       "channelSeconds": 1.5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Four",
+      "anim": "Spell Five",
       "animSpeed": 1,
       "animHasteFactor": 0.5,
       "barLabel": "Huyền Vũ Kiếm Trận"
@@ -33230,7 +33285,7 @@
       "channelSeconds": 5,
       "gated": true,
       "hasteScaled": true,
-      "anim": "Spell Five",
+      "anim": "Spell Two",
       "animSpeed": 0.2,
       "animHasteFactor": 0.5,
       "barLabel": "Bát Quái Kiếm Khí"
@@ -33800,7 +33855,7 @@
     "cast": {
       "targeting": "facing",
       "channelSeconds": 21,
-      "anim": "Spell Five",
+      "anim": "Spell Two",
       "barLabel": "Vô Thượng Thái Cực",
       "holdFromPulses": true,
       "pulseEffectIndex": 1,
@@ -33937,7 +33992,8 @@
     },
     "cast": {
       "targeting": "point",
-      "pointRange": 12.5
+      "pointRange": 12.5,
+      "anim": "Attack"
     },
     "tags": [
       "mat_tich",

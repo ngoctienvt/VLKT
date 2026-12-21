@@ -26,7 +26,7 @@ public class YeuQuyetNgaMyDanTests
     private static (CombatWorld w, CombatEntity hero, List<CombatEntity> all) World(params CombatEntity[] others)
     {
         var hero = CombatTestKit.Caster();
-        hero.SectId = "nga_my"; hero.Branch = "tg"; hero.CurrentMp = 1e6;
+        hero.SectId = "nga_my"; hero.Branch = "tuc_gia"; hero.CurrentMp = 1e6;
         hero.BaseStats.TiLePhatDongPhuPct = -1;
         hero.SkillCatalog = Db.Skills;
         var all = new List<CombatEntity> { hero };
@@ -43,6 +43,36 @@ public class YeuQuyetNgaMyDanTests
         return hits;
     }
 
+    [Theory]
+    [InlineData("nga_my_tg_02", 10)]
+    [InlineData("nga_my_tg_04", 10)]
+    [InlineData("nga_my_tg_06", 10)]
+    [InlineData("nga_my_tg_09", 10)]
+    [InlineData("nga_my_tg_11", 10)]
+    [InlineData("nga_my_tg_12", 10)]
+    [InlineData("nga_my_tg_13", 12)]
+    public void Song_MovementBeforeFirstPulse_InterruptsAndStopsTimer(string id, double duration)
+    {
+        var (world, hero, _) = World(CombatTestKit.Dummy("target", 2, 0));
+        var skill = Db.Skills[id];
+        hero.SkillLevels[id] = 1;
+        var phases = new List<ChannelRecord>();
+        world.OnChannel += phases.Add;
+        Assert.True(world.TryCast(hero, skill, null, 3, 0, out _, out var error), error);
+        Assert.Equal(duration, Assert.Single(phases).Seconds, 6);
+        Assert.False(LiveSelfSync.Build(hero).CanMove);
+        double mana = hero.CurrentMp;
+        hero.X += 0.25;
+        world.Tick(skill.Effects[skill.Cast!.PulseEffectIndex].Delay);
+        Assert.False(world.IsChanneling(hero));
+        Assert.True(LiveSelfSync.Build(hero).CanMove);
+        Assert.Equal(new[] { "start", "interrupt" }, phases.Select(p => p.Phase));
+        Assert.Equal(phases[0].CastId, phases[1].CastId);
+        Assert.Equal(0, world.PendingCount);
+        world.Tick(duration);
+        Assert.Equal(mana, hero.CurrentMp);
+    }
+
     [Fact]
     public void NguyetThuc_PulsesAfterF9_EachCosts15Mana_StopsWhenManaRunsOut()
     {
@@ -54,7 +84,7 @@ public class YeuQuyetNgaMyDanTests
         hero.CurrentMp = cost + 3 * 15 + 5;
         Assert.True(w.TryCast(hero, Db.Skills["nga_my_tg_04"], null, 0, 0, out _, out var err), err);
         Assert.True(w.IsChanneling(hero));
-        Assert.Equal(9.6 + 1e-6, w.ChannelOf(hero)!.Hold, 6);
+        Assert.Equal(8 * 39.0 / 32, w.ChannelOf(hero)!.Hold, 6);
         CombatTestKit.Run(w, hero, all.Skip(1), 1.1);
         Assert.Empty(hits);
         CombatTestKit.Run(w, hero, all.Skip(1), 3.6);
@@ -64,6 +94,60 @@ public class YeuQuyetNgaMyDanTests
         Assert.False(w.IsChanneling(hero));
         CombatTestKit.Run(w, hero, all.Skip(1), 6);
         Assert.Equal(3, hits.Count);
+    }
+
+    [Theory]
+    [InlineData("02", "Spell Three", "Attack", 23, 2)]
+    [InlineData("04", "Spell One", "Attack", 39, 1)]
+    [InlineData("06", "Spell Four", "Attack", 48, 1)]
+    [InlineData("09", "Spell One", "Spell One", 48, 1)]
+    [InlineData("11", "Spell Three", "Attack", 48, 1)]
+    [InlineData("12", "Attack", "Attack", 32, 2)]
+    [InlineData("13", "Spell Three", "Spell Two", 20, 1.5)]
+    public void Song_OpeningAndPulseAreSeparate(string slot, string opening, string beat, int ticks, double speed)
+    {
+        var (w, hero, _) = World();
+        var skill = Db.Skills["nga_my_tg_" + slot];
+        hero.SkillLevels[skill.Id] = 1;
+        hero.SkillLevels["nga_my_tg_10"] = 1;
+        var phases = new List<string>();
+        w.OnChannel += c => phases.Add(c.Phase);
+        Assert.True(w.TryCast(hero, skill, null, 1, 0, out _, out var err), err);
+        Assert.Equal(SkillCastSpec.ClipState(opening, slot is "12" or "13" ? speed : 1), hero.AnimState);
+        int seq = hero.ActionSeq;
+        Assert.False(w.TryCast(hero, Db.Skills["nga_my_tg_10"], null, 1, 0, out _, out _));
+        w.Tick((ticks - 1) / 32.0);
+        Assert.Equal(seq, hero.ActionSeq);
+        w.Tick(1.0 / 32);
+        Assert.Equal(SkillCastSpec.ClipState(beat, speed), hero.AnimState);
+        w.Tick(ticks / 32.0);
+        Assert.Equal(seq + 2, hero.ActionSeq);
+        Assert.Equal(new[] { "start", "pulse", "pulse" }, phases);
+    }
+
+    [Fact]
+    public void Song_DurationCountsRawIntervalsButPulsesOnTimerTicks()
+    {
+        var (w, hero, _) = World();
+        hero.SkillLevels["nga_my_tg_03"] = 10;
+        hero.SkillLevels["nga_my_tg_04"] = 1;
+        hero.SkillLevels["nga_my_tg_07"] = 10;
+        hero.MatTich = MatTichMods.None.WithGates(new Dictionary<string, double> { ["Xg"] = 1 });
+        var events = new List<ChannelRecord>();
+        w.OnChannel += events.Add;
+        Assert.True(w.TryCast(hero, Db.Skills["nga_my_tg_04"], null, 0, 0, out _, out var err), err);
+        Assert.Equal(15, Assert.Single(events).Seconds);
+        var ch = w.ChannelOf(hero)!;
+        Assert.Equal(.456, ch.Skill.Effects[0].WaveInterval, 9);
+        Assert.Equal(32 * 15.0 / 32, ch.Hold);
+        w.Tick(15.0 / 32);
+        Assert.Equal("Clip:Spell One*1", hero.AnimState);
+        w.Tick(15.0 / 32);
+        Assert.Equal("Clip:Attack*2", hero.AnimState);
+        w.Tick(15 - 30.0 / 32);
+        Assert.Equal(32, events.Count(c => c.Phase == "pulse"));
+        Assert.Equal("end", events.Last().Phase);
+        Assert.Equal(1.2, Db.Skills["nga_my_tg_04"].Effects[0].WaveInterval);
     }
 
     [Fact]
@@ -127,8 +211,8 @@ public class YeuQuyetNgaMyDanTests
         double cost = Db.Skills["nga_my_tg_13"].ManaAtLevel(1);
         hero.CurrentMp = cost + 20 * 105;
         Assert.True(w.TryCast(hero, Db.Skills["nga_my_tg_13"], null, 0, 0, out _, out var err), err);
-        Assert.Equal(12 + 1e-6, w.ChannelOf(hero)!.Hold, 6);
-        CombatTestKit.Run(w, hero, all.Skip(1), 12.2);
+        Assert.Equal(20 * 20.0 / 32, w.ChannelOf(hero)!.Hold, 6);
+        CombatTestKit.Run(w, hero, all.Skip(1), 12.51);
         Assert.False(w.IsChanneling(hero));
         Assert.Equal(0, hero.CurrentMp, 6);
         Assert.Equal(max, hero.CurrentHp, 3);

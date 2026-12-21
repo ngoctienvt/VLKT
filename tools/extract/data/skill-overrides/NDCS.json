@@ -120,7 +120,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell",
+        "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -234,7 +234,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell One",
+        "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -340,7 +340,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -443,7 +443,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Attack 1"
+        "anim": "Attack - 1"
       },
       "sources": {
         "vfx": "jass:vasq3 DjJ=NDCS_cuongphongtrao5.mdl"
@@ -560,7 +560,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell",
+        "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -671,7 +671,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -778,7 +778,7 @@
       ],
       "cast": {
         "targeting": "point",
-        "anim": "Spell One",
+        "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -893,7 +893,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 2,
         "hasteScaled": true
       },
@@ -1091,7 +1091,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell",
+        "anim": "Stand Ready",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -1333,7 +1333,8 @@
         "gateSeconds": 1.5,
         "hasteScaled": true,
         "endAnim": "spell one",
-        "channelSeconds": 1.5
+        "channelSeconds": 1.5,
+        "anim": "Stand Ready"
       },
       "effects": [
         {

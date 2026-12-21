@@ -12,6 +12,8 @@ public partial class CastBar : Control
     private readonly TextureRect _frame = new() { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
     private readonly Label _name = ScreenKit.Text("", VlktTheme.FontSmall, Colors.White, true, HorizontalAlignment.Center);
     private double _total, _elapsed;
+    private string _skillName = "";
+    private int _tenths;
     private readonly Texture2D?[] _frames = new Texture2D?[FrameCount];
 
     public override void _Ready()
@@ -30,7 +32,9 @@ public partial class CastBar : Control
     {
         if (seconds <= 0) return;
         _total = seconds; _elapsed = 0;
-        _name.Text = skillName;
+        _skillName = skillName;
+        _tenths = -1;
+        UpdateCountdown();
         Visible = true;
         SetFrame(0);
     }
@@ -42,7 +46,16 @@ public partial class CastBar : Control
         if (!Visible) return;
         _elapsed += delta;
         if (_elapsed >= _total) { Visible = false; return; }
+        UpdateCountdown();
         SetFrame((int)(_elapsed / _total * (FrameCount - 1)));
+    }
+
+    private void UpdateCountdown()
+    {
+        int remaining = (int)System.Math.Ceiling((_total - _elapsed) * 10 - 0.0001);
+        if (_tenths == remaining) return;
+        _tenths = remaining;
+        _name.Text = $"{_skillName}  ·  {remaining / 10.0:0.0} s";
     }
 
     private void SetFrame(int i)

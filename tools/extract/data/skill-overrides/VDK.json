@@ -119,7 +119,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack 1"
+        "anim": "Attack"
       },
       "sources": {
         "vfx": "jass:znm D5h hand right; znd DQL scale .3 height 100; as0x D5h chest"
@@ -204,7 +204,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 9.375,
-        "anim": "Spell One",
+        "anim": "Spell Three",
         "animSpeed": 1.5
       },
       "sources": {
@@ -404,7 +404,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 9.375,
-        "anim": "Spell Three",
+        "anim": "Spell One",
         "animSpeed": 1.5
       },
       "sources": {
@@ -625,7 +625,7 @@
         "channelSeconds": 1.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Four",
+        "anim": "Spell Five",
         "animSpeed": 1,
         "animHasteFactor": 0.5,
         "barLabel": "Huyền Vũ Kiếm Trận"
@@ -956,7 +956,7 @@
         "channelSeconds": 5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Five",
+        "anim": "Spell Two",
         "animSpeed": 0.2,
         "animHasteFactor": 0.5,
         "barLabel": "Bát Quái Kiếm Khí"
@@ -1342,7 +1342,7 @@
       "cast": {
         "targeting": "facing",
         "channelSeconds": 21,
-        "anim": "Spell Five",
+        "anim": "Spell Two",
         "barLabel": "Vô Thượng Thái Cực",
         "holdFromPulses": true,
         "pulseEffectIndex": 1,
@@ -1397,7 +1397,8 @@
       },
       "cast": {
         "targeting": "point",
-        "pointRange": 12.5
+        "pointRange": 12.5,
+        "anim": "Attack"
       },
       "effects": [
         {

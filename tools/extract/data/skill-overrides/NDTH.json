@@ -93,7 +93,7 @@
       ],
       "cast": {
         "targeting": "point",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 1.5,
         "hasteScaled": true,
         "gated": true,
@@ -219,7 +219,7 @@
       ],
       "cast": {
         "targeting": "point",
-        "anim": "Spell"
+        "anim": "Spell Five"
       },
       "sources": {
         "vfx": "jass:OHe6"
@@ -280,7 +280,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell"
+        "anim": "Spell Three"
       },
       "sources": {
         "vfx": "jass:SyU6"
@@ -428,7 +428,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack"
+        "anim": "Attack - 1"
       },
       "sources": {
         "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl",
@@ -533,7 +533,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell One",
         "channelSeconds": 10,
         "buffEndsWithChannel": true,
         "barLabel": "Âm Tà Hấp Hồn Khí"
@@ -644,7 +644,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 2,
         "hasteScaled": true,
         "gated": true,
@@ -728,7 +728,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 1.5,
         "hasteScaled": true,
         "gated": true,
@@ -820,7 +820,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 2,
         "hasteScaled": true,
         "gated": true,
@@ -949,7 +949,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 2,
         "hasteScaled": true,
         "gated": true,
@@ -1016,7 +1016,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 3,
         "hasteScaled": true,
         "gated": true,
@@ -1066,7 +1066,8 @@
         "animSpeed": 1,
         "animHasteFactor": 0.5,
         "endAnim": "spell five",
-        "channelSeconds": 1.5
+        "channelSeconds": 1.5,
+        "anim": "Spell Two"
       },
       "effects": [
         {

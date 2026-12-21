@@ -165,7 +165,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack 1",
+        "anim": "Attack",
         "animSpeed": 3
       },
       "sources": {
@@ -369,7 +369,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell One",
+        "anim": "Attack",
         "animSpeed": 2,
         "requiresMount": true,
         "blockedByCasterBuffs": [
@@ -517,7 +517,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 12.5,
-        "anim": "Spell Two",
+        "anim": "Attack",
         "animSpeed": 3,
         "requiresMount": true,
         "blockedByCasterBuffs": [
@@ -783,7 +783,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Three",
+        "anim": "Attack",
         "animSpeed": 0.32,
         "animHasteFactor": 0.5,
         "barLabel": "Toái Kim Tiễn",
@@ -962,7 +962,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell Five"
       },
       "sources": {
         "vfx": "jass:zEG không có model riêng",
@@ -1084,7 +1084,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Four",
+        "anim": "Spell One",
         "requiresMount": true
       },
       "sources": {
@@ -1212,7 +1212,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Five",
+        "anim": "Spell Four",
         "animSpeed": 1.5,
         "channelSeconds": 2,
         "cancelStrikesOnInterrupt": true,
@@ -1368,7 +1368,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Five"
+        "anim": "Spell Three"
       },
       "sources": {
         "vfx": "jass:zFX DGC_phuonghoang5.mdl + DGC_bavuongtieneffect2.mdl"
@@ -1430,7 +1430,8 @@
         "targeting": "point",
         "pointRange": 12.5,
         "animSpeed": 3,
-        "requiresMount": true
+        "requiresMount": true,
+        "anim": "Spell Three"
       },
       "effects": [
         {

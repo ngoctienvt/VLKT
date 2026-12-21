@@ -34,6 +34,23 @@ public sealed class SkillCastSpec
     public double PulseManaCost { get; set; }
     /// <summary>Thời gian gồng = Delay + (số nhịp − 1) × WaveInterval của Effects[PulseEffectIndex] (đổi theo cấp ô kéo dài khúc).</summary>
     public bool HoldFromPulses { get; set; }
+    public bool LocksSkillSlots { get; set; }
+    public bool ScaleSongInterval { get; set; }
+    public double PulseTimerStep { get; set; }
+    public string PulseAnim { get; set; } = "";
+    public double PulseAnimAfterSeconds { get; set; }
+    public double PulseAnimSpeed { get; set; } = 1;
+
+    // JASS đặt lại F9 sau mỗi lần bộ đếm xuống <= 0, không giữ phần dư.
+    public double PulsePeriod(double interval) => PulseTimerStep > 0
+        ? Math.Ceiling(interval / PulseTimerStep - 1e-9) * PulseTimerStep : interval;
+
+    public double PulseSpeed(int pulse, double interval)
+    {
+        int first = (int)(PulseAnimAfterSeconds / interval);
+        if (pulse < first) return 0;
+        return first == 0 ? AnimSpeed : PulseAnimSpeed;
+    }
     /// <summary>Bị ngắt giữa chừng: lăn (0–100) ≤ tỉ lệ này thì hồi InterruptHealPctMaxHp sinh lực tối đa (NMD zcM).</summary>
     public double InterruptHealChancePct { get; set; }
     public double InterruptHealPctMaxHp { get; set; }

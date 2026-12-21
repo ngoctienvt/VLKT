@@ -30,12 +30,24 @@ public sealed partial class CombatWorld
     private bool SongPulse(PendingStrike p, SkillCastSpec song)
     {
         if (ChannelOf(p.Caster) is not { } ch || ch.Result.CastId != p.CastId) return false;
+        // Tick xử lý đòn đến hạn trước TickChannels.
+        if (ch.MovedDuringSong || !p.Caster.IsAlive || !p.Caster.Buffs.CanCast)
+        {
+            InterruptChannel(p.Caster);
+            return false;
+        }
         if (song.PulseManaCost > 0 && !p.Caster.FreeCasting)
         {
             if (p.Caster.CurrentMp < song.PulseManaCost) { InterruptChannel(p.Caster); return false; }
             p.Caster.CurrentMp -= song.PulseManaCost;
         }
         p.PulseCharged = true;
+        if (song.PulseAnim.Length > 0)
+        {
+            double speed = song.PulseSpeed(p.Wave + 1, p.Skill.Effects[p.EffectIndex].WaveInterval);
+            if (speed > 0) PlayClip(p.Caster, song.PulseAnim, speed, ch.Hold - ch.Elapsed);
+            RaiseChannel(ch, "pulse");
+        }
         return true;
     }
 

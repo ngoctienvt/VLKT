@@ -1046,7 +1046,8 @@
         "buffModel": "CLTS_cuuthienphongloi.mdl"
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell Four"
       },
       "effects": [
         {

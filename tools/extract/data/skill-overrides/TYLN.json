@@ -84,7 +84,7 @@
       ],
       "cast": {
         "targeting": "point",
-        "anim": "Spell",
+        "anim": "Spell One",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -171,7 +171,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Attack"
+        "anim": "Attack 1"
       },
       "sources": {
         "vfx": "jass:xmn7 De3=TYLN_effect14.mdl"
@@ -312,7 +312,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell One"
       },
       "sources": {
         "vfx": "jass:zOE"
@@ -452,7 +452,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell"
+        "anim": "Attack 1"
       },
       "sources": {
         "vfx": "jass:zOb V8c=TYLN_effect16.mdl",
@@ -549,7 +549,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell One",
         "channelSeconds": 1.2,
         "hasteScaled": true
       },
@@ -664,7 +664,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack",
+        "anim": "Spell One",
         "channelSeconds": 1,
         "hasteScaled": true
       },
@@ -749,7 +749,7 @@
       ],
       "cast": {
         "targeting": "point",
-        "anim": "Spell",
+        "anim": "Spell One",
         "channelSeconds": 0.6,
         "hasteScaled": true
       },
@@ -900,7 +900,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Attack",
+        "anim": "Spell One",
         "channelSeconds": 3,
         "hasteScaled": true
       },
@@ -941,7 +941,8 @@
         "buffModel": "TYLN_buff4.mdl"
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell One"
       },
       "effects": [
         {

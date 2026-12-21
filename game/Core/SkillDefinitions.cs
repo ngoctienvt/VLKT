@@ -62,6 +62,7 @@ public sealed class VfxChannel
 /// </summary>
 public sealed class VfxStep
 {
+    public bool OnChannelPulse { get; set; }
     public string Kind { get; set; } = "point";
     public string Model { get; set; } = "";
     public string Anchor { get; set; } = "target";   // chest | origin | overhead | target | caster
@@ -497,8 +498,13 @@ public sealed partial class SkillEffectDef
         if (WavesFromCasterBuff is { } wb && caster.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == wb.BuffId) is { } held)
             return 1 + Math.Min(wb.Cap, wb.Base + held.Stacks / Math.Max(1, wb.StacksDiv));
         if (DurationWavesSeconds <= 0 || WaveInterval <= 0) return Waves + WavesPerLevel * level;
+        return (int)Math.Floor(WaveDuration(caster) / WaveInterval + 1e-9);
+    }
+
+    public double WaveDuration(CombatEntity caster)
+    {
         int bonusLv = DurationBonusSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(DurationBonusSkillId, 0) : 0;
-        return (int)Math.Floor((DurationWavesSeconds + DurationBonusPerLevel * bonusLv) / WaveInterval + 1e-9);
+        return DurationWavesSeconds + DurationBonusPerLevel * bonusLv;
     }
     public double WaveInterval { get; set; }
     /// <summary>Vùng nổ tiến một bước trước mỗi nhịp, tính từ điểm xuất chiêu cố định.</summary>

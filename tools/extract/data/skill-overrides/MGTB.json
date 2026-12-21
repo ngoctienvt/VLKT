@@ -163,7 +163,7 @@
         "channelSeconds": 1.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
         "barLabel": "Kim Tỏa Trận"
@@ -353,7 +353,7 @@
         "channelSeconds": 1.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
         "barLabel": "Huyền Thủy Trận"
@@ -506,7 +506,7 @@
         "channelSeconds": 1.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
         "barLabel": "Bàn Mộc Trận"
@@ -603,7 +603,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 12.5,
-        "anim": "Spell Two"
+        "anim": "Spell Throw"
       },
       "sources": {
         "vfx": "jass:zma SUt=MGB_phongbinhlenh.mdl tại điểm đích; âm thanh phongbinhsound.mp3"
@@ -750,7 +750,7 @@
         "channelSeconds": 1.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
         "barLabel": "Nghiệp Hỏa Trận"
@@ -971,7 +971,7 @@
         "channelSeconds": 1.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell One",
+        "anim": "Spell",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
         "barLabel": "Thổ Lao Trận"
@@ -1120,7 +1120,7 @@
         "channelSeconds": 1.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Five",
+        "anim": "Spell Throw",
         "animSpeed": 0.3,
         "animHasteFactor": 0.5,
         "barLabel": "Ngũ Linh Tán Nguyên"
@@ -1267,7 +1267,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 11.71875,
-        "anim": "Spell Two"
+        "anim": "Spell"
       },
       "sources": {
         "vfx": "jass:zFN/fN9o5 So5=AIilTarget.mdl tại origin"
@@ -1358,7 +1358,7 @@
         "targeting": "self",
         "channelSeconds": 2,
         "gated": true,
-        "anim": "Spell Five",
+        "anim": "Spell",
         "animSpeed": 1.5,
         "barLabel": "Quang Minh Ngũ Hành"
       },
@@ -1404,7 +1404,8 @@
         ]
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell Throw"
       },
       "effects": [
         {

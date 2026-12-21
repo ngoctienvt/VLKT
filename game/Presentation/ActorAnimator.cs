@@ -125,7 +125,13 @@ public sealed class ActorAnimator
             return;
         }
         if (isClip) return;
-        if (_clipMode) { _clipMode = false; _actionLockTimer = 0; }
+        if (_clipMode)
+        {
+            _clipMode = false;
+            _actionLockTimer = 0;
+            // Hủy gồng cũng tăng ActionSeq. Lệnh đứng/đi không được phát thêm một đòn đánh.
+            if (serverAnim is "Stand" or "Walk") _lastActionSeq = actionSeq;
+        }
 
         // New attack or spell swing triggered by host
         if (actionSeq != _lastActionSeq)

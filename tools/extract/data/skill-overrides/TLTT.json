@@ -106,7 +106,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack 1"
+        "anim": "Attack"
       },
       "sources": {
         "vfx": "jass:zmY DTc=TLTT_phuhokhicong.mdl",
@@ -308,7 +308,7 @@
         "channelSeconds": 1,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Two",
+        "anim": "Spell Three",
         "animSpeed": 0.5,
         "animHasteFactor": 0.5,
         "barLabel": "Đà Lôi Phá"
@@ -549,7 +549,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Two"
+        "anim": "Spell Three"
       },
       "sources": {
         "vfx": "jass:zFf DSi=TLTT_casanew.mdl, iM80c DSB=TLTT_targeteffect1.mdl",
@@ -654,7 +654,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell Three"
       },
       "sources": {
         "vfx": "jass:znK không có model riêng",
@@ -738,7 +738,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Three",
+        "anim": "Spell One",
         "animSpeed": 2
       },
       "sources": {
@@ -849,7 +849,7 @@
         "channelSeconds": 2.5,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Four",
+        "anim": "Spell One",
         "animSpeed": 0.5,
         "animHasteFactor": 0.5,
         "barLabel": "Bất Động Minh Vương"
@@ -983,7 +983,7 @@
         "channelSeconds": 2,
         "gated": true,
         "hasteScaled": true,
-        "anim": "Spell Five",
+        "anim": "Spell Two",
         "animSpeed": 0.3,
         "animHasteFactor": 0.5,
         "barLabel": "Đại Lực Kim Cang"
@@ -1147,7 +1147,7 @@
       "cast": {
         "targeting": "self",
         "channelSeconds": 10,
-        "anim": "Spell Five",
+        "anim": "Spell One",
         "barLabel": "Tẩy Tủy Kinh"
       },
       "sources": {
@@ -1185,7 +1185,8 @@
         "buffModel": "TLTT_buffmattich.mdl"
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell One"
       },
       "effects": [
         {

@@ -226,7 +226,7 @@
       "cast": {
         "targeting": "point",
         "pointRange": 3.90625,
-        "anim": "Spell One",
+        "anim": "Spell Three",
         "requiresMount": true
       },
       "sources": {
@@ -395,7 +395,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Two",
+        "anim": "Spell Four",
         "requiresMount": true
       },
       "sources": {
@@ -647,7 +647,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell Five"
       },
       "sources": {
         "vfx": "jass:không có model riêng",
@@ -783,7 +783,7 @@
         "targeting": "point",
         "requiresMount": true,
         "pointRange": 7.8125,
-        "anim": "Spell Three"
+        "anim": "Spell One"
       },
       "sources": {
         "vfx": "jass:nI8b DGT_slide.mdl + DGT_effect16.mdl"
@@ -893,7 +893,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell Six"
       },
       "sources": {
         "vfx": "jass:không có model riêng"
@@ -1010,7 +1010,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Four",
+        "anim": "Spell Two",
         "requiresMount": true
       },
       "sources": {
@@ -1154,7 +1154,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Five",
+        "anim": "Attack 1",
         "animSpeed": 2,
         "requiresMount": true
       },
@@ -1269,7 +1269,7 @@
       "cast": {
         "targeting": "self",
         "channelSeconds": 10,
-        "anim": "Spell Five",
+        "anim": "Attack 1",
         "animSpeed": 3,
         "barLabel": "Liên Hoàn Toàn Long",
         "requiresMount": true
@@ -1314,7 +1314,8 @@
         "buffModel": "DGT_tranquanbuff.mdl"
       },
       "cast": {
-        "targeting": "self"
+        "targeting": "self",
+        "anim": "Spell Two"
       },
       "effects": [
         {

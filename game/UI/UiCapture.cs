@@ -62,6 +62,46 @@ public partial class UiCapture : Node
 
     private void BuildSteps()
     {
+        if (OS.GetCmdlineUserArgs().Contains("song"))
+        {
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-song-" + Guid.NewGuid().ToString("N"));
+            _steps.Add(("", () => _main.StartHostGame("song", "Tester", "nga_my", "tuc_gia"), 2));
+            _steps.Add(("", () =>
+            {
+                _main.Hud.NewHud?.HideTutorial();
+                var hero = _main.Net.LocalSession!.Entity;
+                _main.Net.SendMoveOrder((float)hero.X + 8, (float)hero.Z);
+            }, 0.3));
+            _steps.Add(("song-start", () =>
+            {
+                _main.CastHotkeySkill("W");
+                var actor = _main.LocalActor!;
+                var cam = new Camera3D { Fov = 40 };
+                AddChild(cam);
+                cam.GlobalPosition = actor.GlobalPosition + new Vector3(3, 2, 4);
+                cam.LookAt(actor.GlobalPosition + Vector3.Up * 0.6f);
+                cam.MakeCurrent();
+            }, 0.5));
+            _steps.Add(("song-playing", () => { }, 0.9));
+            _steps.Add(("song-repeat", () =>
+            {
+                var actor = _main.LocalActor!;
+                var ap = Presentation.ActorAnimator.FindAnimationPlayer(actor);
+                GD.Print($"[SONG] clip={ap?.AssignedAnimation} speed={ap?.SpeedScale} state={_main.Net.LocalSession!.Entity.AnimState}");
+            }, 1.1));
+            _steps.Add(("song-interrupted", () =>
+            {
+                var hero = _main.Net.LocalSession!.Entity;
+                var channel = _main.Net.Combat!.ChannelOf(hero);
+                bool playing = channel?.Skill.Id == "nga_my_tg_04" && !channel.MovedDuringSong &&
+                    _main.Hud.NewHud!.Cast.IsVisibleInTree();
+                _main.Net.SendMoveOrder((float)hero.X - 5, (float)hero.Z);
+                bool stopped = !hero.IsChanneling && !_main.Hud.NewHud!.Cast.Visible;
+                GD.Print($"[SONG] playing={playing} duration={channel?.Hold} stopped={stopped}");
+                if (!playing || !stopped) GetTree().Quit(1);
+            }, 0.5));
+            return;
+        }
         if (OS.GetCmdlineUserArgs().Contains("sandbox-shop"))
         {
             _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-ui-"+Guid.NewGuid().ToString("N"));

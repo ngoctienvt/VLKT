@@ -1372,6 +1372,21 @@
                   "value": -0.5
                 }
               ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -2168,6 +2183,21 @@
                   "source": "toa_hau_cam_na_slow",
                   "stat": "TocChayPct",
                   "value": -0.5
+                }
+              ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
                 }
               ]
             }
@@ -4038,6 +4068,21 @@
                   "source": "toa_hau_cam_na_slow",
                   "stat": "TocChayPct",
                   "value": -0.5
+                }
+              ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
                 }
               ]
             }
@@ -22075,6 +22120,21 @@
                   "value": -0.5
                 }
               ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -28472,6 +28532,21 @@
                   "value": -0.5
                 }
               ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -32566,6 +32641,21 @@
                   "value": -0.5
                 }
               ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -34972,6 +35062,21 @@
                   "source": "toa_hau_cam_na_slow",
                   "stat": "TocChayPct",
                   "value": -0.5
+                }
+              ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
                 }
               ]
             }
@@ -42612,6 +42717,21 @@
                   "value": -0.5
                 }
               ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
+                }
+              ]
             }
           ],
           "procs": [
@@ -44662,6 +44782,21 @@
                   "source": "toa_hau_cam_na_slow",
                   "stat": "TocChayPct",
                   "value": -0.5
+                }
+              ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
                 }
               ]
             }
@@ -47142,6 +47277,21 @@
                   "source": "toa_hau_cam_na_slow",
                   "stat": "TocChayPct",
                   "value": -0.5
+                }
+              ]
+            },
+            {
+              "id": "cbq_toa_hau_og",
+              "name": "Tỏa Hầu: chịu thêm ngoại công",
+              "isDebuff": true,
+              "duration": 5,
+              "skipWhenZero": true,
+              "noRefresh": true,
+              "modifiers": [
+                {
+                  "source": "cbq_toa_hau_og",
+                  "stat": "TakeExtraNgoaiPct",
+                  "value": 0
                 }
               ]
             }

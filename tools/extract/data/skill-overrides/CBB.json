@@ -110,7 +110,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Attack"
+        "anim": "Attack 1"
       },
       "sources": {
         "vfx": "jass:kD6cg Djx=CBB_targeteffect41.mdl"
@@ -217,7 +217,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell",
+        "anim": "Spell Three",
         "channelSeconds": 1,
         "hasteScaled": true
       },
@@ -323,7 +323,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Three",
         "channelSeconds": 0.5
       },
       "sources": {
@@ -467,7 +467,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 2,
         "hasteScaled": true
       },
@@ -711,7 +711,7 @@
       ],
       "cast": {
         "targeting": "unit",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 1,
         "hasteScaled": true
       },
@@ -842,7 +842,7 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Five"
+        "anim": "Spell Two"
       },
       "sources": {
         "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl",
@@ -969,7 +969,7 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell",
+        "anim": "Spell Two",
         "channelSeconds": 1.5,
         "hasteScaled": true
       },
@@ -1142,7 +1142,8 @@
       "cast": {
         "targeting": "point",
         "pointRange": 5.47,
-        "animSpeed": 2
+        "animSpeed": 2,
+        "anim": "Spell One"
       },
       "effects": [
         {
