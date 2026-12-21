@@ -218,11 +218,13 @@
         "targeting": "unit",
         "anim": "Spell Three",
         "channelSeconds": 1,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
-        "sectGearXg": "jass:lPxu6 L90248 B2==11 và Xg>0: z1L độc 15s."
+        "sectGearXg": "jass:lPxu6 L90248 B2==11 và Xg>0: z1L độc 15s.",
+        "gate": "jass:pBvez/lPxu6 → z1H z1L: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -469,12 +471,14 @@
         "channelSeconds": 2,
         "hasteScaled": true,
         "barLabel": "Thâu Long Chuyển Phụng",
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:mKp9t SQU=CBB_thaulong.mdl",
         "castBar": "jass:VaE thanh thi triển \"Thâu Long Chuyển Phụng\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5}",
+        "gate": "jass:qhdr/mKp9t → zB0: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -717,13 +721,15 @@
         "channelSeconds": 1,
         "hasteScaled": true,
         "barLabel": "Bá Vương Tá Giáp",
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:zFn SnL=CBB_effect3.mdl",
         "kinhMachNx30": "jass:zFn L56500 Snz=.08Nx[30]: mục tiêu EV −Snz trong 30s.",
         "castBar": "jass:VaE thanh thi triển \"Bá Vương Tá Giáp\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5}",
+        "gate": "jass:zZ2pa/kM03y → zFn: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "matTich": [
         {
@@ -1000,12 +1006,14 @@
         "channelSeconds": 1.5,
         "hasteScaled": true,
         "barLabel": "Thâu Thiên Hoán Nhật",
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "gated": true
       },
       "sources": {
         "vfx": "jass:wty0",
         "castBar": "jass:VaE thanh thi triển \"Thâu Thiên Hoán Nhật\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5}",
+        "gate": "jass:wty0/oRc0 → zBb: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
       },
       "castImmunity": {
         "enabled": false,
@@ -1116,7 +1124,8 @@
               "control": "Stun",
               "controlRatePct": 100
             }
-          ]
+          ],
+          "delay": 0.6
         }
       ],
       "cast": {
@@ -1137,7 +1146,8 @@
         "vfx": "jass:zcK/zAg7 SAO=CBB_thienhavc1.mdl, SA1=CBB_thienhavc3.mdl",
         "castBar": "jass:VaE thanh thi triển \"Đả Cẩu Côn Trận\"",
         "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}",
-        "animSteps": "jass:vKaqe mỗi .3s SetUnitAnimation \"spell two\" (22 nhịp)"
+        "animSteps": "jass:vKaqe mỗi .3s SetUnitAnimation \"spell two\" (22 nhịp)",
+        "timing": "jass:vKaqe nhịp .3s, zcC gọi khi SAV==20 (nhịp thứ 2 = 0.6s), trùng vòng trụ VFX"
       },
       "matTich": [
         {

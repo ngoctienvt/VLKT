@@ -28,7 +28,8 @@ public sealed class BossPoisonCleanseTests
 
     [Theory]
     [InlineData("n08G", false, 20)]
-    [InlineData("n0BI", true, 5)]
+    // Hoàn Thần Thuật gồng 1.2 s rồi mới giải độc (JASS zE3/oEiy → zEZ cuối kênh): bước 1 s nên giải ở t=4.
+    [InlineData("n0BI", true, 8)]
     [InlineData("n0DS", false, 20)]
     public void IndependentPoisonTimers(string id, bool cleanse, int expected)
     {

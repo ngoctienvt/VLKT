@@ -548,7 +548,7 @@
         "but",
         "vdb_but_phap"
       ],
-      "range": 7.8125,
+      "range": 4.6875,
       "vfx": {
         "archetype": "GroundSlam",
         "element": "Tho",
@@ -607,18 +607,18 @@
           "sources": {
             "damage": "jass:aixo 7+3L; zBh → qZtc 10 × flaj, 150 wc3, VrA(1,3), zz5 2s"
           },
-          "delay": 0.3125,
-          "waveAdvance": 2.34375,
-          "armorCompensationCap": 3
+          "delay": 0.3,
+          "armorCompensationCap": 3,
+          "centerForward": 2.34375
         }
       ],
       "cast": {
-        "targeting": "point",
-        "pointRange": 7.8125,
+        "targeting": "facing",
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:qZtc DAz=VDB_thieuameffect2.mdl"
+        "vfx": "jass:qZtc DAz=VDB_thieuameffect2.mdl",
+        "aim": "jass:aixo tâm = vị trí bản thân + 150wc3 theo hướng chuột (zL7), r=150wc3 (DA7), nổ sau .3s (qZtc) — đánh ngay trước mặt, không phải tại điểm xa"
       },
       "matTich": [
         {
@@ -943,7 +943,7 @@
         "but",
         "vdb_but_phap"
       ],
-      "range": 4.6875,
+      "range": 4.375,
       "vfx": {
         "archetype": "MultiWaveAoE",
         "element": "Tho",
@@ -953,17 +953,39 @@
         "steps": [
           {
             "kind": "point",
+            "anchor": "caster",
             "model": "VDB_ThuongThanhVoCuc2.mdl",
-            "anchor": "target",
-            "at": 0,
-            "every": 0.15,
+            "at": 0.2,
+            "forwardOffset": 1.875,
+            "face": true,
+            "every": 0.2,
             "repeat": 4
           },
           {
             "kind": "point",
+            "anchor": "caster",
+            "model": "VDB_thuongthanhbut.mdl",
+            "at": 0.2,
+            "forwardOffset": 1.875,
+            "face": true,
+            "every": 0.2,
+            "repeat": 4
+          },
+          {
+            "kind": "point",
+            "anchor": "caster",
             "model": "VDB_ThuongThanhVoCuc3.mdl",
-            "anchor": "target",
-            "at": 0.7
+            "at": 1.2,
+            "forwardOffset": 1.875,
+            "face": true
+          },
+          {
+            "kind": "point",
+            "anchor": "caster",
+            "model": "VDB_thuongthanhbut.mdl",
+            "at": 1.2,
+            "forwardOffset": 1.875,
+            "face": true
           }
         ]
       },
@@ -976,7 +998,7 @@
           "statScalePerLevel": 2.4,
           "radius": 2.5,
           "waves": 4,
-          "waveInterval": 0.15,
+          "waveInterval": 0.2,
           "procs": [
             {
               "name": "Chính Khí Bát Phương",
@@ -1013,7 +1035,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "centerForward": 1.875,
+          "delay": 0.2
         },
         {
           "kind": "AoE",
@@ -1022,7 +1046,7 @@
           "statScale": 7,
           "statScalePerLevel": 3,
           "radius": 3.125,
-          "delay": 0.7,
+          "delay": 1.2,
           "sources": {
             "damage": "jass:dGhau/wCvh thức 2: z8U(7+3L) (L1=1000%) r=$C8=200wc3=3.125m"
           },
@@ -1042,12 +1066,12 @@
                 }
               ]
             }
-          ]
+          ],
+          "centerForward": 1.875
         }
       ],
       "cast": {
-        "targeting": "point",
-        "pointRange": 4.6875,
+        "targeting": "facing",
         "anim": "Spell Two",
         "animSpeed": 1.5,
         "channelSeconds": 1.2,
@@ -1056,7 +1080,8 @@
       "sources": {
         "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl",
         "kinhMachNx30": "jass:dGhau L75341 VS8=.05Nx[30]; trúng đòn: zOg Og +VS8 trong 5s (chưa có VSH mới gắn).",
-        "channel": "jass:dGhau/wCvh 6 nhịp .2s fanofknives; đổi lệnh → dừng"
+        "channel": "jass:dGhau/wCvh 6 nhịp .2s fanofknives; đổi lệnh → dừng",
+        "aim": "jass:dGhau tâm = bản thân + 120wc3 theo hướng chuột (zL7); wCvh nhịp .2s: VDQ 6..3 → 4 đòn r=160 (0.2/0.4/0.6/0.8s), VDQ 1 → đòn r=200 lúc 1.2s; mỗi đòn VSz/VSE + VSL=VDB_thuongthanhbut tại tâm"
       },
       "matTich": [
         {
