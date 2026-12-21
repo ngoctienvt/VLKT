@@ -121,6 +121,11 @@ public class VfxOverrideTests
         var b = VfxOverrideSet.GuessFlipbook("fire.png", """{ "flipbook": { "columns": 5, "rows": "3", "frameCount": 13, "fps": 30 }, "loop": true, "blending": "normal" }""");
         Assert.Equal((5, 3, 13, 30.0, true, false), (b.Cols, b.Rows, b.FrameCount, b.Fps, b.Loop, b.Additive));
 
+        // Gói "Engine shaders" của Eteru-ThreeJS-VFX: effect.json không có fps, có duration/size/pad.
+        var eteru = VfxOverrideSet.GuessFlipbook("atlas.png", """{ "id": 726, "columns": 6, "rows": 6, "size": 256, "pad": 4, "frames": 36, "loop": false, "duration": 1.5, "name": "Sacred Bell", "phases": [] }""");
+        Assert.Equal((6, 6, 36, 24.0, 1.5, false), (eteru.Cols, eteru.Rows, eteru.FrameCount, eteru.Fps, eteru.Life, eteru.Loop));
+        Assert.Equal(4.0 / 256, eteru.Inset, 9);
+
         var c = VfxOverrideSet.GuessFlipbook("x.png", "not json");
         Assert.Equal((1, 1, 24.0), (c.Cols, c.Rows, c.Fps));
     }

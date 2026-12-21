@@ -68,14 +68,33 @@ public static class CustomVfxFactory
             mat.SetShaderParameter("rows", e.Rows);
             mat.SetShaderParameter("billboard", e.Billboard switch { "camera" => 1, "y" => 2, _ => 0 });
             mat.SetShaderParameter("tint", ParseTint(e.Tint));
+            mat.SetShaderParameter("inset", (float)e.Inset);
         }
         var mi = new MeshInstance3D { Mesh = mesh, MaterialOverride = mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
         if (e.Billboard == "ground") mi.Position = new Vector3(0, 0.03f, 0);
         inner.AddChild(mi);
         var frameParams = custom ? FindParams(mat, "frame", "current_frame", "frame_index") : new List<string> { "frame" };
+        // Shader của Eteru tự chạy theo uniform age_seconds (không dùng TIME): đẩy thời gian hiệu ứng vào mỗi khung.
+        var ageParams = custom ? FindParams(mat, "age_seconds", "age", "elapsed", "time_seconds") : new List<string>();
+        // Shader ngoài thường vẽ lên mặt phẳng cố định: tự xoay quad về camera theo kiểu billboard đã chọn.
+        bool faceCamera = custom && e.Billboard is "camera" or "y";
         int last = -1;
         void Tick(float t)
         {
+            foreach (var p in ageParams) mat.SetShaderParameter(p, t);
+            if (faceCamera && mi.IsInsideTree() && mi.GetViewport().GetCamera3D() is { } cam)
+            {
+                var to = cam.GlobalPosition - mi.GlobalPosition;
+                if (e.Billboard == "y") to.Y = 0;
+                if (to.LengthSquared() > 1e-6f)
+                {
+                    var z = to.Normalized();
+                    var up = Mathf.Abs(z.Dot(Vector3.Up)) > 0.99f ? Vector3.Forward : Vector3.Up;
+                    var x = up.Cross(z).Normalized();
+                    var sc = mi.GlobalBasis.Scale;
+                    mi.GlobalBasis = new Basis(x * sc.X, z.Cross(x) * sc.Y, z * sc.Z);
+                }
+            }
             int f = e.FrameAt(t);
             if (f == last) return;
             last = f;
@@ -145,6 +164,7 @@ uniform int rows = 1;
 uniform int frame = 0;
 uniform int billboard = 1;
 uniform vec4 tint : source_color = vec4(1.0);
+uniform float inset = 0.0;
 
 void vertex() {
     if (billboard == 1) {
@@ -164,7 +184,8 @@ void fragment() {
     int c = max(cols, 1);
     int r = max(rows, 1);
     vec2 cell = vec2(1.0 / float(c), 1.0 / float(r));
-    vec2 uv = (vec2(float(frame % c), float(frame / c)) + clamp(UV, vec2(0.001), vec2(0.999))) * cell;
+    vec2 local = vec2(inset) + clamp(UV, vec2(0.001), vec2(0.999)) * (1.0 - 2.0 * inset);
+    vec2 uv = (vec2(float(frame % c), float(frame / c)) + local) * cell;
     vec4 col = texture(atlas, uv) * tint;
     ALBEDO = col.rgb;
     ALPHA = col.a;

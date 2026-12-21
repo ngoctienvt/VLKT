@@ -36,6 +36,8 @@ public sealed class VfxOverrideEntry
     public double Size { get; set; } = 2;
     /// <summary>flipbook: trộn cộng sáng (lửa, sét) thay vì trộn alpha thường.</summary>
     public bool Additive { get; set; } = true;
+    /// <summary>flipbook: lề mỗi ô atlas tính theo tỉ lệ cạnh ô (Eteru: pad / size) để không lem sang ô bên cạnh.</summary>
+    public double Inset { get; set; }
     /// <summary>Màu nhân (#rrggbb hoặc #rrggbbaa); trống = trắng.</summary>
     public string Tint { get; set; } = "";
     /// <summary>Model gốc mà khoá bước chiêu đã thay (điền khi áp vào dữ liệu chiêu, không lưu).</summary>
@@ -207,6 +209,9 @@ public sealed class VfxOverrideSet
                     if (Num(root, "fps", "frameRate", "framerate", "speed") is { } f) e.Fps = f;
                     if (Num(root, "frames", "frameCount", "totalFrames", "frame_count") is { } n) e.Frames = (int)n;
                     if (Num(root, "duration", "life", "lifetime") is { } d) e.Life = d;
+                    // Bộ xuất Eteru-ThreeJS-VFX (effect.json): columns, rows, frames, duration, loop, size, pad; không có fps.
+                    if (Num(root, "fps", "frameRate", "framerate", "speed") == null && e.Frames > 0 && e.Life > 0) e.Fps = e.Frames / e.Life;
+                    if (Num(root, "pad", "padding", "gutter") is { } pad && Num(root, "size", "tileSize", "tile_size") is { } tile && tile > 0) e.Inset = Math.Clamp(pad / tile, 0, 0.45);
                     if (Bool(root, "loop", "looping") is { } l) e.Loop = l;
                     if (Bool(root, "additive") is { } a) e.Additive = a;
                     if (Str(root, "blend", "blending") is { } b) e.Additive = b.Contains("add", StringComparison.OrdinalIgnoreCase);

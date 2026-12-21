@@ -281,10 +281,23 @@ public partial class VfxLab
         if (glb != null) e = new VfxOverrideEntry { Kind = "glb", File = Copy(glb) };
         else if (img != null)
         {
-            json ??= new[] { Path.ChangeExtension(img, ".json"), img + ".json" }.FirstOrDefault(File.Exists);
+            // Gói "Engine shaders" của Eteru: atlas.png + effect.json cùng thư mục.
+            json ??= new[] { Path.ChangeExtension(img, ".json"), img + ".json", Path.Combine(Path.GetDirectoryName(img) ?? "", "effect.json") }.FirstOrDefault(File.Exists);
             e = VfxOverrideSet.GuessFlipbook(Path.GetFileName(img), json != null ? File.ReadAllText(json) : null);
-            e.File = Copy(img);
-            if (json != null) Copy(json);
+            // atlas.png của mọi gói Eteru trùng tên: đặt theo tên thư mục gói để không đè nhau.
+            if (Path.GetFileName(img).Equals("atlas.png", StringComparison.OrdinalIgnoreCase))
+            {
+                string pack = Safe(Path.GetFileName(Path.GetDirectoryName(img) ?? "") ?? "eteru");
+                string dest = Path.Combine(dir, pack + "_atlas.png");
+                File.Copy(img, dest, true);
+                e.File = Path.GetRelativePath(_lib.OverridesDir, dest).Replace('\\', '/');
+                if (json != null) File.Copy(json, Path.Combine(dir, pack + "_effect.json"), true);
+            }
+            else
+            {
+                e.File = Copy(img);
+                if (json != null) Copy(json);
+            }
             if (shader != null) e.Shader = Copy(shader);
         }
         else if (shader != null && old is { Kind: "flipbook" }) { old.Shader = Copy(shader); MarkDirty(); RefreshSlots(); return; }
