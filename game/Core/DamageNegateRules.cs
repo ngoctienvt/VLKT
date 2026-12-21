@@ -14,7 +14,7 @@ public static class DamageNegateRules
     public static double Apply(CombatEntity victim, double dealt, Func<double> roll)
     {
         if (dealt <= 0) return dealt;
-        if (victim.IsPlayer) ReactiveBuffRules.OnDamaged(victim);
+        if (victim.IsPlayer) { ReactiveBuffRules.OnDamaged(victim); TheVanTungRules.OnDamaged(victim); }
         foreach (var b in victim.Buffs.ActiveBuffs)
         {
             if (b.Def.DamageNegateChancePct > 0 && roll() * 100.0 <= b.Def.DamageNegateChancePct)

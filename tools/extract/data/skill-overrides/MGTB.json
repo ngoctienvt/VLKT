@@ -330,7 +330,8 @@
             "radius": "jass:jDcrk $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
             "slow": "jass:zdL dummy e00N aura -16% tốc chạy (không qua zzT)",
             "proc": "jass:jDcrk mỗi nhịp 1s ysdc=L+7+KP+qo (tối đa 80) → zdV: địch trong trận chưa có LLHj nhận 15s; zdH SWj=80×(Str+Agi+Int+BH) chụp lúc thi triển; tSfhj (SPELL_EFFECT) mỗi lần mục tiêu ra chiêu mất SWj máu (không xuống dưới mức tối thiểu)",
-            "matTich": "jass:jDcrk ysdc+qo4; W9 SuE 2 nhịp → zdz hồi qd%×MaxHP"
+            "matTich": "jass:jDcrk ysdc+qo4; W9 SuE 2 nhịp → zdz hồi qd%×MaxHP",
+            "kinhMachNx15": "jass:zdH ×Vkw = oGu01: Nx[15]>0 thì ×(1+.07×Nx[15])"
           },
           "procPerWave": true,
           "preventProcRefresh": true,
@@ -393,6 +394,12 @@
           "gate": "Xg",
           "path": "CastImmunity.Enabled",
           "op": "enable"
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.07
         }
       ],
       "castImmunity": {
@@ -489,7 +496,8 @@
             "radius": "jass:qUjo $1F4=500wc3/64=7.8125m, 10 nhịp mỗi 1s",
             "debuff": "jass:dummy SBi aura -25% tốc đánh",
             "proc": "jass:qUjo/zF8 ysdc=L+7 cap80 mỗi nhịp → z8m(rX,.15) + z8m(TO,.15) trong 10s",
-            "matTich": "jass:qUjo ysdc+qo5; W9 zFV r1000 zF7 EV+qd% 94 flaj nếu chưa có SBF"
+            "matTich": "jass:qUjo ysdc+qo5; W9 zFV r1000 zF7 EV+qd% 94 flaj nếu chưa có SBF",
+            "kinhMachNx15": "jass:zFL ×Vkw = oGu01: Nx[15]>0 thì ×(1+.07×Nx[15])"
           },
           "allyPulses": [
             {
@@ -546,6 +554,12 @@
           "gate": "Xg",
           "path": "CastImmunity.Enabled",
           "op": "enable"
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.07
         }
       ],
       "castImmunity": {
@@ -1095,8 +1109,10 @@
           "sources": {
             "damage": "jass:uKu10 z8y(7+3L) (L1=1000%, L10=3700%), cwxkr sE==8 (2*flaj=0.0625s) bán kính $FA=250wc3=3.90625m, VrK(...,WV,sd,fZ)",
             "proc": "jass:zoo ysdc=L+7 cap80 → *1.5 + zzQ(100%,2s)",
-            "matTich": "jass:zoo ysdc+qo11"
-          }
+            "matTich": "jass:zoo ysdc+qo11",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "Projectile",
@@ -1122,8 +1138,10 @@
           ],
           "sources": {
             "damage": "jass:uKu10 z8y(3.5+1.5L) (L1=500%, L10=1850%), cwxkr sE==0 (10*flaj=0.3125s) bắn 5 quang cầu (0, 72, 144, 216, 286°)",
-            "missile": "jass:zon/rHb0w krjl=$320=800wc3=12.5m, zFllr=12wc3/flaj=6m/s, bán kính $A0=160wc3 (rộng 5m)"
-          }
+            "missile": "jass:zon/rHb0w krjl=$320=800wc3=12.5m, zFllr=12wc3/flaj=6m/s, bán kính $A0=160wc3 (rộng 5m)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {

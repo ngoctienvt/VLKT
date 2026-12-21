@@ -810,7 +810,8 @@
           "sources": {
             "damage": "jass:aaqjk/ft9k8 thức 1: 4 đợt 0.24s, r=280wc3 (4.375m), z8U(5.6+2.4L) (L1=800%), zzQ(30, 1.0s) (mô tả ghi 2s — theo JASS)",
             "unresolved": "Thiên Hạ Vô Cẩu trong JASS lăn một lần và nhân cả thức 1 lẫn thức 2 (SCP, SCM); port mới gắn hệ số zc1 vào thức 1.",
-            "thienHaVoCau": "jass:aaqjk/zc1 khi phát động Thiên Hạ Vô Cẩu (7+L% , trần 80%) sát thương ×(1+floor(BH/15)×0.01), trần ×2.5"
+            "thienHaVoCau": "jass:aaqjk/zc1 khi phát động Thiên Hạ Vô Cẩu (7+L% , trần 80%) sát thương ×(1+floor(BH/15)×0.01), trần ×2.5",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "hitBuffs": [
             {
@@ -821,7 +822,8 @@
               "control": "Stun",
               "controlRatePct": 30
             }
-          ]
+          ],
+          "element": "VoHe"
         },
         {
           "kind": "AoE",
@@ -832,7 +834,8 @@
           "radius": 5.625,
           "delay": 1.44,
           "sources": {
-            "damage": "jass:aaqjk/ft9k8 thức 2 (SCr==1): r=360wc3 (5.625m), z8U(8.4+3.6L) (L1=1200%), zzQ(100, 2.0s)"
+            "damage": "jass:aaqjk/ft9k8 thức 2 (SCr==1): r=360wc3 (5.625m), z8U(8.4+3.6L) (L1=1200%), zzQ(100, 2.0s)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "hitBuffs": [
             {
@@ -843,7 +846,8 @@
               "control": "Stun",
               "controlRatePct": 100
             }
-          ]
+          ],
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1207,13 +1211,15 @@
             }
           ],
           "sources": {
-            "all": "jass:fV76/zm5 + oJ0mi B2==11 (mana 30+10L, cd 10s, offset 350wc3, r=450wc3, z8U(10.5+4.5L), armor bonus cap 3x, kb 300wc3 0.5s, proc 1.7x + stun 2s)"
+            "all": "jass:fV76/zm5 + oJ0mi B2==11 (mana 30+10L, cd 10s, offset 350wc3, r=450wc3, z8U(10.5+4.5L), armor bonus cap 3x, kb 300wc3 0.5s, proc 1.7x + stun 2s)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "caoCap": {
             "targetKnockdownChanceBase": 20,
             "targetKnockdownChancePerRl": 5,
             "targetKnockdownSeconds": 3
-          }
+          },
+          "element": "VoHe"
         }
       ],
       "sources": {

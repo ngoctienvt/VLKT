@@ -292,6 +292,11 @@ public sealed partial class CombatWorld
             double along = (v.X - p.OriginX) * p.DirX + (v.Z - p.OriginZ) * p.DirZ - eff.LineWidth / 2.0 - eff.MissileStartOffset;
             if (along >= from && along < to && p.TravelHits.Add(v.Id)) hits.Add(v);
         }
+        if (p.SteerTicksLeft >= 0)
+        {
+            if (p.SteerTicksLeft > 0) { p.DueAt += eff.MissileInterval; _pending.Add(p); }
+            return hits;
+        }
         // Đạn dừng ở lượt trúng đầu tiên: chỉ một nạn nhân (GroupClear), nổ OnEnd tại đầu đạn.
         bool stopped = eff.StopOnFirstHit && hits.Count > 0;
         if (stopped && hits.Count > 1) hits = hits.GetRange(0, 1);

@@ -316,7 +316,8 @@
             "damage": "jass:vu80h z8U(7+3L) (L1=1000%, L10=3700%), hVzv bán kính $12C=300wc3=4.6875m, VrK(...,fW,ZU,fZ)",
             "knockback": "jass:hVzv zzy($C8=200wc3=3.125m, 0.5s, Zh) + IssueImmediateOrder stop",
             "proc": "jass:hVzv/zox ysdc=L+7 cap80 → miễn sát thương 5s (Ab+1)",
-            "matTich": "jass:hVzv uO zLD(qo,2s); W9 z89(qd%×máu tối đa)"
+            "matTich": "jass:hVzv uO zLD(qo,2s); W9 z89(qd%×máu tối đa)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "hitBuffs": [
             {
@@ -327,7 +328,8 @@
               "control": "Knockdown",
               "controlRatePct": 0
             }
-          ]
+          ],
+          "element": "VoHe"
         },
         {
           "kind": "Heal",
@@ -340,6 +342,82 @@
           "sources": {
             "heal": "jass:hVzv W9 z89(qd%×máu tối đa)"
           }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 0,
+          "statScalePerLevel": 0,
+          "radius": 3.75,
+          "delay": 0.35,
+          "skillTag": "dao",
+          "hitBuffs": [
+            {
+              "id": "stun_thieu_lam_dat_ma",
+              "name": "Choáng",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Stun",
+              "controlRatePct": 30
+            }
+          ],
+          "procs": [
+            {
+              "name": "Đạt Ma Vô Lượng Kình",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "stunSeconds": 2,
+              "chanceLevelSkillId": "thieu_lam_11"
+            }
+          ],
+          "sources": {
+            "followUp": "jass:hVzv cuối Xả Thân: Nx[30]>0 thì zcP(cấp = 3×Nx30) → zcv thức 1 tại +200wc3 theo hướng lướt: z8U(5.6+2.4×3Nx30)×(1+qo11%)×(1.08+.02L2 qua tag dao), tỉ lệ phụ hiệu theo cấp ô 11"
+          },
+          "sharedProcKey": "tltg_xa_than_dat_ma",
+          "enabled": false,
+          "afterDash": true,
+          "dashForwardOffset": 3.125
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
+          "statScale": 0,
+          "statScalePerLevel": 0,
+          "radius": 3.75,
+          "delay": 0.75625,
+          "skillTag": "dao",
+          "hitBuffs": [
+            {
+              "id": "stun_thieu_lam_dat_ma_2",
+              "name": "Choáng",
+              "isDebuff": true,
+              "duration": 2,
+              "control": "Stun",
+              "controlRatePct": 30
+            }
+          ],
+          "procs": [
+            {
+              "name": "Đạt Ma Vô Lượng Kình",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 2,
+              "stunSeconds": 2,
+              "chanceLevelSkillId": "thieu_lam_11"
+            }
+          ],
+          "sources": {
+            "followUp": "jass:hVzv cuối Xả Thân: Nx[30]>0 thì zcP(cấp = 3×Nx30) → zcv thức 2 tại +200wc3 theo hướng lướt: z8U(10.5+4.5×3Nx30)×(1+qo11%)×(1.08+.02L2 qua tag dao), tỉ lệ phụ hiệu theo cấp ô 11"
+          },
+          "sharedProcKey": "tltg_xa_than_dat_ma",
+          "enabled": false,
+          "afterDash": true,
+          "dashForwardOffset": 3.125
         }
       ],
       "cast": {
@@ -348,7 +426,9 @@
         "anim": "Spell Four"
       },
       "sources": {
-        "vfx": "jass:zow ZT=TLTG_BuddhaSpirit.mdl xuất phát, hVzv UD=TLTG_buffcast1.mdl điểm đáp, US=TLTT_targeteffect1.mdl"
+        "vfx": "jass:zow ZT=TLTG_BuddhaSpirit.mdl xuất phát, hVzv UD=TLTG_buffcast1.mdl điểm đáp, US=TLTT_targeteffect1.mdl",
+        "kinhMachNx30": "jass:hVzv L83539 Nx[30]>0 → zcP(ZJ, Zy, 3×Nx30, Zh): tung Đạt Ma Vô Lượng Kình ở điểm đáp",
+        "castImmunity": "jass:zow/hVzv: z8m(fT,+100) + UnitAddAbility(Wu DANG_LUOT) lúc bắt đầu lướt, trả −100 khi hết bước lướt"
       },
       "matTich": [
         {
@@ -364,8 +444,82 @@
           "path": "Effects[1].HealPctMaxHp",
           "op": "set",
           "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[2].Enabled",
+          "op": "enable"
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[2].StatScale",
+          "op": "set",
+          "base": 5.6,
+          "scale": 7.2
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[3].Enabled",
+          "op": "enable"
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[3].StatScale",
+          "op": "set",
+          "base": 10.5,
+          "scale": 13.5
+        },
+        {
+          "slot": 11,
+          "caoCap": true,
+          "path": "Effects[2].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[2].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "slot": 11,
+          "path": "Effects[2].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "slot": 11,
+          "caoCap": true,
+          "path": "Effects[3].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "gate": "XF",
+          "path": "Effects[3].PowerMult",
+          "op": "mul",
+          "scale": 1
+        },
+        {
+          "slot": 11,
+          "path": "Effects[3].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
+          "slot": 11,
+          "path": "Effects[2].Procs[0].NoCap",
+          "op": "enable"
+        },
+        {
+          "slot": 11,
+          "path": "Effects[3].Procs[0].NoCap",
+          "op": "enable"
         }
-      ]
+      ],
+      "castImmunity": {
+        "controlImmunePct": 100,
+        "dashOnly": true
+      }
     },
     "7": {
       "tags": [
@@ -826,13 +980,16 @@
               "chancePerLevel": 1,
               "chanceCap": 80,
               "damageMultiplier": 2,
-              "stunSeconds": 2
+              "stunSeconds": 2,
+              "chanceLevelSkillId": "thieu_lam_11"
             }
           ],
           "sources": {
             "damage": "jass:zcP/zcv thức 1 z8U(5.6+2.4L) (L1=800%, L10=2960%) tại +200wc3, bán kính $F0=240wc3=3.75m, zzQ(30%,2s)",
-            "matTich": "jass:zcv ysdc+qd (W9 không trần 80); zcP uv/uP ×(1+qo%)"
-          }
+            "matTich": "jass:zcv ysdc+qd (W9 không trần 80); zcP uv/uP ×(1+qo%)",
+            "sharedProc": "jass:zcv lăn phụ hiệu một lần cho cả hai thức (Ul, UF ×2 cùng lúc, UE=100)"
+          },
+          "sharedProcKey": "tltg_dat_ma"
         },
         {
           "kind": "AoE",
@@ -860,12 +1017,14 @@
               "chancePerLevel": 1,
               "chanceCap": 80,
               "damageMultiplier": 2,
-              "stunSeconds": 2
+              "stunSeconds": 2,
+              "chanceLevelSkillId": "thieu_lam_11"
             }
           ],
           "sources": {
             "damage": "jass:zcP/fwup thức 2 sau 13*flaj=0.40625s z8U(10.5+4.5L) (L1=1500%, L10=5550%), bán kính $F0=240wc3=3.75m, zzQ(30%,2s)"
-          }
+          },
+          "sharedProcKey": "tltg_dat_ma"
         }
       ],
       "cast": {

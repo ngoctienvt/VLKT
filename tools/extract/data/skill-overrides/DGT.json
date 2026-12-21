@@ -184,42 +184,68 @@
         "attach": "origin",
         "steps": [
           {
-            "kind": "point",
+            "kind": "sweep",
             "model": "DGT_bonlangthuong.mdl",
-            "anchor": "target",
-            "at": 0.2
+            "from": "caster",
+            "distance": 5.46875,
+            "speed": 25.0,
+            "scale": 3.5,
+            "angles": [
+              0
+            ],
+            "anglesRelative": true,
+            "at": 0.03125
           }
         ]
       },
       "effects": [
         {
-          "kind": "Dash",
+          "kind": "Projectile",
           "damageKind": "Physical",
-          "shape": "TargetCircle",
-          "dashDistance": 3.90625,
-          "dashSeconds": 0.2,
-          "dashDamages": true,
+          "shape": "Line",
+          "element": "VoHe",
           "statScale": 7,
           "statScalePerLevel": 3,
-          "radius": 4.6875,
+          "delay": 0.03125,
+          "length": 5.46875,
+          "travelSpeed": 25.0,
+          "lineWidth": 9.375,
+          "sampleMissileDisc": true,
+          "missileCarriesCaster": true,
+          "missileCarryMaxDistance": 4.6875,
+          "damagePerPreviousTarget": 0.2,
           "procs": [
             {
               "name": "Trường Khu Trực Nhập",
               "chanceBase": 7,
               "chancePerLevel": 1,
-              "chanceCap": 80,
-              "targetBuff": {
-                "id": "dot_dgt_bon_lang",
-                "name": "Trường Khu Trực Nhập",
-                "isDebuff": true,
-                "duration": 5,
-                "tickInterval": 1,
-                "tickDamageKind": "Physical"
+              "chanceCap": 80
+            }
+          ],
+          "procPerWave": true,
+          "onHitOnDodge": true,
+          "onHitRequiresProc": true,
+          "onHit": [
+            {
+              "kind": "Damage",
+              "shape": "Single",
+              "damageKind": "Physical",
+              "element": "Thuy",
+              "statScale": 5.6,
+              "statScalePerLevel": 2.4,
+              "delay": 1.0,
+              "waves": 5,
+              "waveInterval": 1.0,
+              "sources": {
+                "damage": "jass:zoS/dpf4 5 lần mỗi 32 flaj VrK(fW, .8×FE, fM) = 0.8×z8U(7+3L) ngoại, hệ Thủy"
               }
             }
           ],
           "sources": {
-            "damage": "jass:gq27 z8U(7+3L) (L1=1000%), iekxp r=$12C=300wc3=4.6875m, xung kích 250wc3=3.90625m"
+            "damage": "jass:gq27 FE=z8U(7+3L)×zEW (L1=1000%), W9 ×(1+qd%); zo7/iekxp 7 nhịp mỗi flaj tiến 50wc3 theo hướng zL7, quét r=$12C=300wc3 mỗi nhịp, mỗi mục tiêu một lần, FE×Dor với Dor bắt đầu 1 và +.2 sau mỗi mục tiêu",
+            "movement": "jass:iekxp SetUnitX/Y khi Dob>=2 và Vel/zVV: người thi triển đi theo 6 nhịp (300wc3), chỗ không đi được thì dừng",
+            "proc": "jass:zo7 ysdc=L+7+KP (+qo khi uO) tối đa 80, lăn một lần lúc thi triển (DoP): mọi mục tiêu trúng đều dính zoS",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           }
         }
       ],
@@ -240,6 +266,16 @@
         },
         {
           "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnHit[0].StatScalePerLevel",
           "op": "mul",
           "scale": 0.01
         },
@@ -318,10 +354,12 @@
             }
           ],
           "sources": {
-            "damage": "jass:zol/zghsn đòn 1: 4 đợt z8U(2.1+0.9L) (L1=300%), r=$12C=300wc3=4.6875m, bỏ qua né"
+            "damage": "jass:zol/zghsn đòn 1: 4 đợt z8U(2.1+0.9L) (L1=300%), r=$12C=300wc3=4.6875m, bỏ qua né",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "delay": 0.3125,
-          "sharedProcKey": "dgt_thien_hoanh"
+          "sharedProcKey": "dgt_thien_hoanh",
+          "element": "VoHe"
         },
         {
           "kind": "AoE",
@@ -338,7 +376,8 @@
           "sources": {
             "damage": "jass:zol/zghsn đòn 2: z8U(8.4+3.6L) (L1=1200%), r=$190=400wc3=6.25m, zzy($C8=200wc3,0.5s)",
             "timing": "jass:zol Vcy=5 Vch=10 flaj: đòn nhỏ 0.3125..1.25s, đòn lớn 1.5625s",
-            "yeuQuyet": "jass:zghsn W9 zog(mH=qd%) rX 5s, không gắn lại khi còn VED"
+            "yeuQuyet": "jass:zghsn W9 zog(mH=qd%) rX 5s, không gắn lại khi còn VED",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "sharedProcKey": "dgt_thien_hoanh",
           "procs": [
@@ -367,7 +406,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",
@@ -759,8 +799,10 @@
             "movement": "jass:hpi2p KW, zoV R2I(at/vsc11), nI8b 50wc3/flaj=25m/s",
             "order": "jass:nI8b mH+=.15; hpi2p vD=13+2L stop",
             "damage": "jass:hpi2p z8U(10.5+4.5L) (L1=1500%), nI8b r=$12C=300wc3=4.6875m",
-            "proc": "jass:nI8b ysdc=L+7 cap80 → *1.7 + zzy($C8=200wc3,0.5s)"
-          }
+            "proc": "jass:nI8b ysdc=L+7 cap80 → *1.7 + zzy($C8=200wc3,0.5s)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "AoE",
@@ -989,7 +1031,8 @@
           ],
           "sources": {
             "damage": "jass:nn0n z8U(12.6+5.4L) (L1=1800%), nb2tk r=$1F4=500wc3=7.8125m, zzT(17+3L%,4s)",
-            "proc": "jass:zoH/nb2tk ysdc=L+7 cap80 → *1.7 + zzy($C8=200wc3,0.5s)"
+            "proc": "jass:zoH/nb2tk ysdc=L+7 cap80 → *1.7 + zzy($C8=200wc3,0.5s)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "onHitOnDodge": true,
           "onHit": [
@@ -1010,7 +1053,8 @@
             }
           ],
           "delay": 0.8125,
-          "fireOnInterrupt": true
+          "fireOnInterrupt": true,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1122,8 +1166,11 @@
           "waveInterval": 0.5,
           "followCaster": true,
           "sources": {
-            "damage": "jass:zny/vpkv 6 nhịp mỗi 0.5s z8U(2.8+1.2L) (L1=400%), r=$FA=250wc3=3.90625m"
-          }
+            "damage": "jass:zny/vpkv 6 nhịp mỗi 0.5s z8U(2.8+1.2L) (L1=400%), r=$FA=250wc3=3.90625m",
+            "kinhMachNx30": "jass:vpkv Vle=.15×Nx[30] → VrA(lu, Vle, 2.5) = zqH: ×min(2.5, 1+Vle×giáp×.01)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "AoE",
@@ -1156,8 +1203,11 @@
             }
           ],
           "sources": {
-            "damage": "jass:zny/vpkv Phi Tinh Quyết z8U(21+9L) (L1=3000%), r=$FA=250wc3=3.90625m"
-          }
+            "damage": "jass:zny/vpkv Phi Tinh Quyết z8U(21+9L) (L1=3000%), r=$FA=250wc3=3.90625m",
+            "kinhMachNx30": "jass:vpkv Vle=.15×Nx[30] → VrA(lu, Vle, 2.5) = zqH: ×min(2.5, 1+Vle×giáp×.01)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1205,6 +1255,32 @@
           "path": "Effects[2].StatScalePerLevel",
           "op": "mul",
           "scale": 0.01
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[1].ArmorCompensationCap",
+          "op": "set",
+          "base": 2.5,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[1].ArmorCompensationFactor",
+          "op": "set",
+          "scale": 0.15
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[2].ArmorCompensationCap",
+          "op": "set",
+          "base": 2.5,
+          "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[2].ArmorCompensationFactor",
+          "op": "set",
+          "scale": 0.15
         }
       ]
     },

@@ -31,7 +31,8 @@
         }
       }
     ],
-    "armorBonusDamageCap": 3
+    "armorBonusDamageCap": 3,
+    "element": "VoHe"
   },
   "vfx": [
     {
@@ -45,6 +46,7 @@
     "damage": "jass:zm5 r450; VrK fW FE × min(3,1+4×OS*.01/(OS*.01+1))",
     "knockback": "jass:zm5 zzy 300/.5 lahm (zL7); miễn TAUREN",
     "control": "jass:zm5 proc zzQ 100/2; cao cấp zLD (20+5×rl)%/3s",
-    "vfx": "jass:zm5 AddSpecialEffect CBB_slam.mdl"
+    "vfx": "jass:zm5 AddSpecialEffect CBB_slam.mdl",
+    "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN → Vô hệ (bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ boss)"
   }
 }

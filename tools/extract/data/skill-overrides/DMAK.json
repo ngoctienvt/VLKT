@@ -253,7 +253,9 @@
           "sources": {
             "damage": "jass:zo9 2.1+.9L + 3%/WG2; zoG ×1.5, nc2v 30wc3/flaj ×30 r50, zoq r100 zzy(150,.5)",
             "origin": "fux4: .3 → 10 flaj, 30wc3 at mZ*15 degrees (-6..6)",
-            "coating": "jass:zoq → zoA → dogw: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur"
+            "coating": "jass:zoq → zoA → dogw: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur",
+            "kinhMachNx30": "jass:zo9 L83458 DQN×zBI×(1+.1Nx[30])",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "delay": 0.03125,
           "sampleMissileDisc": true,
@@ -261,7 +263,8 @@
           "burstRadius": 1.5625,
           "procPerWave": true,
           "repeatOriginRadius": 0.46875,
-          "coatingChancePct": 10
+          "coatingChancePct": 10,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -299,6 +302,12 @@
           "op": "const",
           "slot": 6,
           "base": 5
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.1
         }
       ]
     },
@@ -1165,10 +1174,12 @@
           "sources": {
             "damage": "jass:zoO/aftvq gồng 2/(1+Bu)s, 10 nhịp mỗi 0.3s z8U(2.8+1.2L) (L1=400%), r=$15E=350wc3=5.46875m; proc *1.7 + 5 nhịp",
             "timing": "jass:zoB/aftvq .3 giảm flaj đến <=0: 10 nhịp, 10 hoặc 15 đợt",
-            "coating": "jass:aftvq → zom → ft6ze: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur"
+            "coating": "jass:aftvq → zom → ft6ze: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "delay": 0.3125,
-          "coatingChancePct": 10
+          "coatingChancePct": 10,
+          "element": "VoHe"
         }
       ],
       "cast": {

@@ -274,7 +274,8 @@
             "scaleBase": 7,
             "scalePerLevel": 3,
             "damageKind": "Physical",
-            "thenDamageMult": 2
+            "thenDamageMult": 2,
+            "element": "VoHe"
           }
         }
       ],
@@ -406,9 +407,11 @@
           "sources": {
             "damage": "jass:sMhgg/kMndv/zn6/iSys thức 1: 5 đợt 0.2s, tI5m=700wc3 (10.94m), r=100wc3, z8U(1.4+0.6L) (L1=200%)",
             "proc": "jass:zn6 mỗi phi đao lăn ysdc=L+7+KP+qd (tối đa 80): Tr=50×GetHeroInt+Ot (×(1+XF)); iSys trúng thì zOs(...,Tr,3): độc mỗi 1s, 3 lần",
-            "matTich": "jass:zn6 ysdc+qd; sMhgg ×(1+qo%)"
+            "matTich": "jass:zn6 ysdc+qd; sMhgg ×(1+qo%)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "procPerWave": true
+          "procPerWave": true,
+          "element": "VoHe"
         },
         {
           "kind": "Projectile",
@@ -421,8 +424,10 @@
           "delay": 1.4,
           "travelSpeed": 18,
           "sources": {
-            "damage": "jass:sMhgg/kMndv thức 2 (VzO==1): z8U(2.8+1.2L) (L1=400%)"
-          }
+            "damage": "jass:sMhgg/kMndv thức 2 (VzO==1): z8U(2.8+1.2L) (L1=400%)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {

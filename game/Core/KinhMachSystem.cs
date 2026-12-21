@@ -384,7 +384,7 @@ public static class KinhMachCatalog
             switch (b2)
             {
                 case 6: Add("km:nham_15", StatKey.BaoKichPct, 0.05 * lv); break; // JASS: On +0,05
-                // phái 8: JASS thêm ability XQX4 (Thể Vân Tung), không phải chỉ số; chưa port.
+                // phái 8: JASS thêm ability XQX4 (Thể Vân Tung): không phải chỉ số, xử lý khi nhận sát thương (TheVanTungRules).
                 case 9: Add("km:nham_15", StatKey.TiLeDocSatPct, 0.10 * lv); break;
                 case 11: Add("km:nham_15", StatKey.MaxHp, 6000 * lv); break;
                 case 12: case 13: case 17: Add("km:nham_15", StatKey.DocSat, 1000 * lv); break;

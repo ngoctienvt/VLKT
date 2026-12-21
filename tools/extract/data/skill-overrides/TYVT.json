@@ -1125,6 +1125,11 @@
                 "source": "thien_hoa_diem_huong",
                 "stat": "VoCuPct",
                 "value": 0
+              },
+              {
+                "source": "thien_hoa_diem_huong",
+                "stat": "StBaoKichPct",
+                "value": 0
               }
             ]
           },
@@ -1151,7 +1156,8 @@
           "sources": {
             "buff": "jass:vG7r9/vqn1/zBa channel 2s, r=800wc3 (12.5m), 60s: công gốc +(10+1L)%, Bc +(15+5L)%; proc ES +20%.",
             "baseDamage": "jass:vqn1/zBa mỗi đồng minh anh hùng trong 800wc3: z8M(floor((.1+.01L) × BlzGetUnitBaseDamage của chính người nhận)) (+công kích gốc = Ngoại công).",
-            "matTich": "jass:vG7r9 Se7=qd11 → zBa z8m(wg); Se8=qo11% → z8m(co)"
+            "matTich": "jass:vG7r9 Se7=qd11 → zBa z8m(wg); Se8=qo11% → z8m(co)",
+            "kinhMachNx15": "jass:vG7r9 SeV=.06×Nx[15] → zBa z8m(E7) cho mỗi đồng minh nhận buff"
           },
           "buffMods": [
             {
@@ -1244,6 +1250,12 @@
           "path": "Effects[1].Buff.NegateKnockbackChancePct",
           "op": "set",
           "slot": 4
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[0].Buff.Modifiers[2].Value",
+          "op": "set",
+          "scale": 0.06
         }
       ]
     },

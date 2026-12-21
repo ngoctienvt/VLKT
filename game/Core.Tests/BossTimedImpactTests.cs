@@ -64,7 +64,8 @@ public sealed class BossTimedImpactTests
             world.Tick(1);
             Assert.Equal(i + 1, strikes.Count);
             var hit = Assert.Single(strikes[i].Hits);
-            if (hit.IsDodged) { dodged++; Assert.Equal(hp, victim.CurrentHp); }
+            // oRkcz: SetUnitState(LIFE ×.95) đứng ngoài VrK nên né vẫn mất 5%.
+            if (hit.IsDodged) { dodged++; Assert.Equal(hp * .95, victim.CurrentHp, 5); }
             else Assert.Equal((hp - hit.Damage) * .95, victim.CurrentHp, 5);
         }
         Assert.InRange(dodged, 1, 7);

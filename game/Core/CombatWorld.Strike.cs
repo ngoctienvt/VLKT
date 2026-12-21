@@ -45,6 +45,7 @@ public sealed partial class CombatWorld
     {
         p.WaveProcResolved = true;
         var procs = RollProcs(p.Caster, eff, p.Level);
+        p.WaveProcHit = procs.Count > 0;
         foreach (var proc in procs)
         {
             p.DamageMult *= proc.DamageMultFor(p.Caster);
@@ -68,7 +69,7 @@ public sealed partial class CombatWorld
     {
         double rad = heading * Math.PI / 180;
         (p.DirX, p.DirZ) = (Math.Cos(rad), -Math.Sin(rad));
-        var (bx, bz) = eff.LaunchFromCastOrigin && !double.IsNaN(p.ReturnX) ? (p.ReturnX, p.ReturnZ) : (p.Caster.X, p.Caster.Z);
+        var (bx, bz) = (eff.LaunchFromCastOrigin || eff.LaunchOriginLeadSeconds > 0) && !double.IsNaN(p.ReturnX) ? (p.ReturnX, p.ReturnZ) : (p.Caster.X, p.Caster.Z);
         p.OriginX = bx + p.DirX * eff.MissileStartOffset;
         p.OriginZ = bz + p.DirZ * eff.MissileStartOffset;
         if (eff.TurnPerStepDeg > 0)
@@ -260,12 +261,13 @@ public sealed partial class CombatWorld
             flight.Advance();
             (p.CenterX, p.CenterZ) = (flight.X, flight.Z);
         }
+        else if (eff.SteerToAimTarget && eff.SampleMissileDisc && SteerMissile(p, eff)) { }
         else if (eff.SampleMissileDisc && eff.TravelSpeed > 0 && eff.Shape == SkillShape.Line)
         {
             double head = Math.Min(eff.Length, eff.MissileStartOffset + Math.Max(0, p.TravelFrom) + eff.TravelSpeed * eff.MissileInterval);
             p.CenterX = p.OriginX + p.DirX * head;
             p.CenterZ = p.OriginZ + p.DirZ * head;
-            if (eff.MissileCarriesCaster)
+            if (eff.MissileCarriesCaster && (eff.MissileCarryMaxDistance <= 0 || head <= eff.MissileCarryMaxDistance + 1e-9))
             {
                 if (Pathing == null || Pathing.IsWalkable(p.CenterX, p.CenterZ, 0))
                     (p.Caster.X, p.Caster.Z) = (p.CenterX, p.CenterZ);
@@ -428,18 +430,19 @@ public sealed partial class CombatWorld
                 // Đòn không có hệ số (map gốc không gọi VrK, chỉ khống chế / trừ % sinh lực) thì không gây sát thương.
                 bool noDamage = flat == 0 && scale == 0;
                 if (noDamage) dealt = 0;
-                // zgW và zLC: SetUnitState trước VrK, vẫn tôn trọng luật né của game.
-                if (h == 0 && !dr.IsDodged && eff.TargetManaLossPct > 0) v.CurrentMp *= 1.0 - eff.TargetManaLossPct;
-                if (h == 0 && !dr.IsDodged && eff.TargetManaLossOfMaxPct > 0)
+                // SetUnitState của map gốc đứng ngoài VrK: hàm boss (LossIgnoresDodge) trừ cả khi né.
+                bool lossLands = !dr.IsDodged || eff.LossIgnoresDodge;
+                if (h == 0 && lossLands && eff.TargetManaLossPct > 0) v.CurrentMp *= 1.0 - eff.TargetManaLossPct;
+                if (h == 0 && lossLands && eff.TargetManaLossOfMaxPct > 0)
                     v.CurrentMp = Math.Max(0, v.CurrentMp - eff.TargetManaLossOfMaxPct * def.MaxMp);
                 if (h == 0 && p.SourcePet is { IsAlive: true } sp && (eff.SourcePetHealPctMaxHp > 0 || eff.SourcePetHealPctOfFlat > 0))
                 {
                     double spMax = sp.GetEffectiveStats().MaxHp;
                     sp.CurrentHp = Math.Min(spMax, sp.CurrentHp + eff.SourcePetHealPctMaxHp * spMax + eff.SourcePetHealPctOfFlat * flat);
                 }
-                if (h == 0 && !dr.IsDodged && !eff.ApplyHpLossBeforeRoll && eff.TargetHpLossPct > 0 && !v.Invulnerable) v.CurrentHp *= 1.0 - eff.TargetHpLossPct;
+                if (h == 0 && lossLands && !eff.ApplyHpLossBeforeRoll && eff.TargetHpLossPct > 0 && !v.Invulnerable) v.CurrentHp *= 1.0 - eff.TargetHpLossPct;
                 bool killed = !dr.IsDodged && !noDamage && dealt > 0 && Sink.Apply(p.Caster, v, dealt, p.Skill.Id);
-                if (h == 0 && !dr.IsDodged && !killed && !v.Invulnerable && eff.PostDamageHpLossPct > 0)
+                if (h == 0 && lossLands && !killed && !v.Invulnerable && eff.PostDamageHpLossPct > 0)
                     v.CurrentHp *= 1.0 - eff.PostDamageHpLossPct;
                 // Phản đòn sát thương kỹ năng (DtJ = 93: La Hán Trận, Càn Khôn Đại Na Di).
                 if (dealt > 0 && def.ReflectDamagePct > 0 && p.Caster.IsAlive && !ReferenceEquals(p.Caster, v))
@@ -514,7 +517,7 @@ public sealed partial class CombatWorld
                     }
                 }
                 if (h == 0 && (!dodged || eff.OnHitOnDodge) && eff.OnHit.Count > 0
-                    && (eff.OnHitChancePct >= 100 || Rng.NextDouble() * 100 < eff.OnHitChancePct)
+                    && OnHitChanceRoll(p, eff) && (!eff.OnHitRequiresProc || p.WaveProcHit)
                     && (!eff.OnHitOncePerTarget || MarkOnHitOnce(p.CastId, v.Id)))
                     ScheduleChildren(p, eff.OnHit, v.X, v.Z, v);
             }
@@ -522,6 +525,57 @@ public sealed partial class CombatWorld
         AfterCenterMoves(p, eff);
         OnStrike?.Invoke(rec);
         return rec;
+    }
+
+    /// <summary>xgul: quay về mục tiêu (nếu còn sống) rồi tiến TravelSpeed×nhịp; trả false khi không có mục tiêu để bay thẳng.</summary>
+    private bool SteerMissile(PendingStrike p, SkillEffectDef eff)
+    {
+        if (p.SteerTicksLeft == -2) return false;
+        if (p.SteerTicksLeft == -1)
+        {
+            double ax = p.CenterX, az = p.CenterZ;
+            double dx0 = ax - p.Caster.X, dz0 = az - p.Caster.Z, d0 = double.Hypot(dx0, dz0);
+            if (d0 > eff.SteerPointMaxRange && d0 > 1e-9)
+                (ax, az) = (p.Caster.X + dx0 / d0 * eff.SteerPointMaxRange, p.Caster.Z + dz0 / d0 * eff.SteerPointMaxRange);
+            // zmP: duyệt địch trong r quanh điểm ngắm, gặp boss (TAUREN) thì chốt luôn, không thì giữ con cuối.
+            CombatEntity? pick = null;
+            foreach (var v in AllEntities())
+            {
+                if (!v.IsAlive || v.Invulnerable || !SkillHitShapeResolver.TeamMatches(p.Caster, v, TargetTeam.Enemy)) continue;
+                if (double.Hypot(v.X - ax, v.Z - az) > eff.SteerPickRadius) continue;
+                pick = v;
+                if (v.IsBoss) break;
+            }
+            if (pick == null) { p.SteerTicksLeft = -2; return false; }
+            p.SteerTarget = pick;
+            p.SteerTicksLeft = eff.SteerMaxTicks;
+            p.SteerX = p.OriginX + p.DirX * eff.MissileStartOffset;
+            p.SteerZ = p.OriginZ + p.DirZ * eff.MissileStartOffset;
+        }
+        if (p.SteerTarget is { IsAlive: true } t)
+        {
+            double dx = t.X - p.SteerX, dz = t.Z - p.SteerZ, d = double.Hypot(dx, dz);
+            if (d > 1e-9) (p.DirX, p.DirZ) = (dx / d, dz / d);
+            if (d < eff.SteerArrivalRadius && !p.SteerArrived) { p.SteerArrived = true; p.SteerTicksLeft = eff.SteerTailTicks; }
+        }
+        else if (!p.SteerArrived) { p.SteerArrived = true; p.SteerTicksLeft = eff.SteerTailTicks; }
+        double step = eff.TravelSpeed * eff.MissileInterval;
+        p.SteerX += p.DirX * step;
+        p.SteerZ += p.DirZ * step;
+        (p.CenterX, p.CenterZ) = (p.SteerX, p.SteerZ);
+        p.SteerTicksLeft--;
+        return true;
+    }
+
+    private readonly Dictionary<(int CastId, int Effect), bool> _onHitCastRolls = new();
+    private bool OnHitChanceRoll(PendingStrike p, SkillEffectDef eff)
+    {
+        if (eff.OnHitChancePct >= 100) return true;
+        if (!eff.OnHitChanceOncePerCast) return Rng.NextDouble() * 100 < eff.OnHitChancePct;
+        if (_onHitCastRolls.Count > 5000) _onHitCastRolls.Clear();
+        var key = (p.CastId, p.EffectIndex);
+        if (!_onHitCastRolls.TryGetValue(key, out bool ok)) _onHitCastRolls[key] = ok = Rng.NextDouble() * 100 <= eff.OnHitChancePct;
+        return ok;
     }
 
     // znl / IsUnitInGroup(VHe): mỗi lần thi triển chỉ gắn hiệu ứng con một lần cho mỗi nạn nhân.

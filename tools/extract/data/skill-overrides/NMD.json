@@ -107,7 +107,8 @@
           ],
           "sources": {
             "damage": "jass:pxuc0 z8y(2.8+1.2L) (L1=400%), vAexr r=$78=120wc3 (rộng 3.75m), mỗi 0.7s trong 10s",
-            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=0.7×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=0.7×(1−DtG−.1Xg), số đợt R2I(SN6/F9)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "durationWavesSeconds": 10,
           "durationBonusSkillId": "nga_my_tg_07",
@@ -115,7 +116,8 @@
           "delay": 0.7,
           "procPerWave": true,
           "launchFacingJitterDeg": 45,
-          "launchFacingJitterStepDeg": 15
+          "launchFacingJitterStepDeg": 15,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -277,14 +279,16 @@
           ],
           "sources": {
             "damage": "jass:qS9ix/sivvt z8y(1.4+0.6L) (L1=200%) mỗi 1.2s trong 10s + đốt 3.5+0.5L% máu địch không phải Thủ Lĩnh",
-            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.2×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.2×(1−DtG−.1Xg), số đợt R2I(SN6/F9)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "durationWavesSeconds": 10,
           "durationBonusSkillId": "nga_my_tg_07",
           "durationBonusPerLevel": 0.5,
           "delay": 1.2,
           "procPerWave": true,
-          "nonBossTargetHpLossPerLevel": 0.005
+          "nonBossTargetHpLossPerLevel": 0.005,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -469,14 +473,16 @@
           ],
           "sources": {
             "control": "jass:jMvv/zOO mỗi 1.5s zzj(46+4L%,2s) + z8m(TO/rX, 18+2L%) 7.5s; proc zzj(100%,4s)",
-            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.5×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1.5×(1−DtG−.1Xg), số đợt R2I(SN6/F9)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "durationWavesSeconds": 10,
           "durationBonusSkillId": "nga_my_tg_07",
           "durationBonusPerLevel": 0.5,
           "delay": 1.5,
           "procPerWave": true,
-          "procReplacesStun": false
+          "procReplacesStun": false,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -795,8 +801,10 @@
             }
           ],
           "sources": {
-            "damage": "jass:dDish/fp198 z8y(7+3L) (L1=1000%) + zzy($C8=200wc3,0.5s); proc *2.0 + zzQ(100%,2s)"
-          }
+            "damage": "jass:dDish/fp198 z8y(7+3L) (L1=1000%) + zzy($C8=200wc3,0.5s); proc *2.0 + zzQ(100%,2s)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1054,7 +1062,8 @@
           ],
           "sources": {
             "damage": "jass:bglnh/nQdw 10 nhịp mỗi 1s z8y(3.5+1.5L) (L1=500%), r=$258=600wc3=9.375m, tối đa 15 mục tiêu, zzQ(17+3L%,2s); proc *2.0 + choáng 3s",
-            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1×(1−DtG−.1Xg), số đợt R2I(SN6/F9)"
+            "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=1×(1−DtG−.1Xg), số đợt R2I(SN6/F9)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "durationWavesSeconds": 10,
           "durationBonusSkillId": "nga_my_tg_07",
@@ -1062,7 +1071,8 @@
           "delay": 1,
           "procPerWave": true,
           "procReplacesStun": true,
-          "casterHealPerHitPctMaxHp": 0.03
+          "casterHealPerHitPctMaxHp": 0.03,
+          "element": "VoHe"
         }
       ],
       "cast": {

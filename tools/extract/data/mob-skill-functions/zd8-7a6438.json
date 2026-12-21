@@ -8,7 +8,8 @@
     "damageKind": "Internal",
     "waves": 10,
     "waveInterval": 1,
-    "delay": 1
+    "delay": 1,
+    "element": "Thuy"
   },
   "vfx": [
     {
@@ -40,6 +41,7 @@
   "sources": {
     "geometry": "jass:zd8 sQ/sj; z0X f9,fx; z0C c7,cZ",
     "damage": "jass:rvz5 VrK WV se=10 every 1s",
-    "vfx": "jass:zd8 DD8 scale .6 z-10; DDD=e00N"
+    "vfx": "jass:zd8 DD8 scale .6 z-10; DDD=e00N",
+    "element": "jass:rvz5 VrK(...,fM) → hệ Thủy cố định, không theo hệ boss"
   }
 }

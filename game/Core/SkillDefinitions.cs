@@ -877,6 +877,8 @@ public sealed class CastImmunityDef
     public bool Knockback { get; set; }
     /// <summary>fT cộng thêm (0–100) suốt lần thi triển (VDK uO ô 12 VuO/Vun: z8m(fT, qo12)).</summary>
     public double ControlImmunePct { get; set; }
+    /// <summary>Chỉ trong lúc lướt (zFt/zow: z8m(fT,+100) khi bắt đầu, −100 khi hết bước lướt).</summary>
+    public bool DashOnly { get; set; }
 }
 
 public sealed class ItemCostDef

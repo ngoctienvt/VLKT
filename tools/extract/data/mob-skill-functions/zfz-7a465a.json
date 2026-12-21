@@ -7,9 +7,29 @@
     "reuse": "jass:zFZ NDCS ô 6",
     "timing": "jass:vasq3 DjI=8, flaj=1/32s",
     "damage": "jass:zFZ FE thay sát thương theo cấp",
-    "unmodeled": "zFY: Phi Sa Tẩu Thạch phụ thuộc chỉ số anh hùng và Ot, chưa xác định trên boss"
+    "proc": "jass:zFZ trên boss: Dja = người chơi của boss nên WG=0, KP=0 → ysdc=7; DjM=(30×GetHeroInt(boss)=0 + Ot của boss=0)×zVS=1 → zFY(...,0,3): chỉ gắn trạng thái trúng độc uW 3s cho mục tiêu đầu tiên, mỗi giây VrK 0"
   },
   "effect": {
-    "procs": []
+    "procs": [
+      {
+        "name": "Phi Sa Tẩu Thạch",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "damageMultiplier": 1,
+        "targetDotNoiCongScale": 30,
+        "targetDotUsesTagMult": true,
+        "targetBuffFirstVictimOnly": true,
+        "targetBuff": {
+          "id": "dot_ndcs_phi_sa",
+          "name": "Phi Sa Tẩu Thạch",
+          "isDebuff": true,
+          "duration": 3,
+          "tickInterval": 1,
+          "tickDamageKind": "Poison",
+          "independentInstances": true
+        }
+      }
+    ]
   }
 }

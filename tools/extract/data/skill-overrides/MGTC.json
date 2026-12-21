@@ -476,8 +476,10 @@
             "waves": "jass:zFv/hM1ig DrE=5, mỗi 4*flaj=0.125s",
             "knockback": "jass:hM1ig DrE==1 80% (100% khi proc) zzy($C8=200wc3=3.125m, 0.3s)",
             "proc": "jass:zFv ysdc=L+7 cap80 → *2.0, DrB=100",
-            "matTich": "jass:zFv Drd×(1+qd%), Drm×(1+qo%)"
-          }
+            "matTich": "jass:zFv Drd×(1+qd%), Drm×(1+qo%)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -571,8 +573,10 @@
             "damage": "jass:um3g z8U(8.4+3.6L) (L1=1200%, L10=4440%), VrK(...,fW,Sm9,fZ)",
             "missile": "jass:zFS/sEbzf start +50wc3, qatx3=$384=900wc3, xHit=32wc3/flaj=16m/s, bán kính $96=150wc3 (rộng 4.6875m)",
             "proc": "jass:zFS ysdc=L+7 cap80 → *1.75 + zzQ(100%,2s)",
-            "matTich": "jass:zFS Sm9×(1+qo%), ysdc+qd"
-          }
+            "matTich": "jass:zFS Sm9×(1+qo%), ysdc+qd",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -660,8 +664,10 @@
             "root": "jass:lavn zz5(100%,3s)",
             "noKhi": "jass:lavn VJ9(lk,1) (+2 khi proc Khoa Phụ Trục Nhật)",
             "proc": "jass:lavn ysdc=L+7 cap80 → *2.0 + thêm 1 Nộ Khí",
-            "matTich": "jass:lavn uO yNpl=qo% → Dhf; W9 zFJ fT+qd 4s"
-          }
+            "matTich": "jass:lavn uO yNpl=qo% → Dhf; W9 zFJ fT+qd 4s",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",
@@ -692,7 +698,8 @@
         "anim": "Spell Four"
       },
       "sources": {
-        "vfx": "jass:lavn DDm=LargeBuildingFire1.mdl dọc đường, DDO=MGD_effect2.mdl điểm đáp; âm thanh cuongdiembonsound.mp3"
+        "vfx": "jass:lavn DDm=LargeBuildingFire1.mdl dọc đường, DDO=MGD_effect2.mdl điểm đáp; âm thanh cuongdiembonsound.mp3",
+        "castImmunity": "jass:zFt/lavn: z8m(fT,+100) + UnitAddAbility(Wu DANG_LUOT) lúc bắt đầu lướt, trả −100 khi hết bước lướt"
       },
       "matTich": [
         {
@@ -709,7 +716,11 @@
           "path": "Effects[1].Buff.Modifiers[0].Value",
           "op": "set"
         }
-      ]
+      ],
+      "castImmunity": {
+        "controlImmunePct": 100,
+        "dashOnly": true
+      }
     },
     "10": {
       "tags": [
@@ -784,8 +795,10 @@
             "cost": "jass:bome9 DyD>=3 → VJ9(lk,-3)",
             "damage": "jass:bome9 z8U(21+9L) (L1=3000%, L10=11100%), zFg bán kính $FA=250wc3=3.90625m, VrK(...,fW,FE,fZ)",
             "debuff": "jass:zFi z8m(Og,0.18) 5s; proc Toái Ngọc Băng Thiên +0.12 Og",
-            "matTich": "jass:zFg W9 vw05=qd → Dhp; uO zFi Og/OF +qo% 5s cho bản thân và kẻ trúng"
-          }
+            "matTich": "jass:zFg W9 vw05=qd → Dhp; uO zFi Og/OF +qo% 5s cho bản thân và kẻ trúng",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",

@@ -636,7 +636,8 @@
             }
           ],
           "sources": {
-            "damage": "jass:qRp7i/dlw20/zd3 offset 100wc3, r=200wc3 (3.125m), z8U(7+3L) (L1=1000%), zzQ(30, 1.0s); proc *1.7 + 100% Stun 2s"
+            "damage": "jass:qRp7i/dlw20/zd3 offset 100wc3, r=200wc3 (3.125m), z8U(7+3L) (L1=1000%), zzQ(30, 1.0s); proc *1.7 + 100% Stun 2s",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "hitBuffs": [
             {
@@ -648,7 +649,8 @@
               "controlRatePct": 30
             }
           ],
-          "armorCompensationFactor": 0.5
+          "armorCompensationFactor": 0.5,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1101,10 +1103,12 @@
           "statScale": 0,
           "flatBase": 0,
           "sources": {
-            "dash": "jass:cb2o/zET at<=600wc3 speed=50/flaj"
+            "dash": "jass:cb2o/zET at<=600wc3 speed=50/flaj",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "dashStep": 0.78125,
-          "dashSpeed": 25
+          "dashSpeed": 25,
+          "element": "VoHe"
         },
         {
           "kind": "AoE",
@@ -1156,7 +1160,8 @@
           ],
           "sources": {
             "all": "jass:cb2o/zET/zEh/nT64 + oJ0mi B2==10 (mana 30+10L, cd 20s, dash 600wc3, 5 waves/0.2s r=150wc3, z8U(3.5+1.5L), proc Og/rX +15% ED/E6 -15% 5s)",
-            "timing": "jass:ysc9 → zEh centre=landing+80wc3; nT64 .2/flaj rounded up to 7 ticks, Attack x3, rc chest, zEy only without rE"
+            "timing": "jass:ysc9 → zEh centre=landing+80wc3; nT64 .2/flaj rounded up to 7 ticks, Attack x3, rc chest, zEy only without rE",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "allPotentialBonusDivisor": 15,
           "allPotentialBonusCap": 2.5,
@@ -1168,7 +1173,8 @@
           "dashForwardOffset": 1.25,
           "waveAnim": "Attack",
           "waveAnimSpeed": 3,
-          "preventProcRefresh": true
+          "preventProcRefresh": true,
+          "element": "VoHe"
         }
       ],
       "sources": {

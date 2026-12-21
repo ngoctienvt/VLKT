@@ -966,7 +966,8 @@
         "vfx": "jass:uEihh/ggfk VDK_batquaicaster2.mdl + VDK_batquai7/2/4/5.mdl",
         "castImmunity": "jass:VuO/kWqj uO ô 12 z8m(fT, qo12) suốt chiêu, Vun/oDt1 gỡ khi xong",
         "sectGearXF": "jass:81000 zn3 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "animSteps": "jass:yull2 xong gồng \"spell one\""
+        "animSteps": "jass:yull2 xong gồng \"spell one\"",
+        "kinhMachNx15": "jass:zn3 ue: Nx[15]>0 và GetRandomReal(0,100) ≤ 150×Nx[15] (luôn đúng) → aS=true trước mỗi VrK: không thể né"
       },
       "matTich": [
         {
@@ -1090,6 +1091,11 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 1
+        },
+        {
+          "gate": "Nx15",
+          "path": "Effects[*].IgnoreDodge",
+          "op": "enable"
         }
       ],
       "castImmunity": {

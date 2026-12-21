@@ -91,9 +91,11 @@
           ],
           "sources": {
             "damage": "jass:zBx/zfeb 3 lần z8U(1.75+0.75L) (L1=250%); proc *1.5 + zz5(100%,3s)",
-            "timing": "jass:zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s"
+            "timing": "jass:zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "delay": 0.1875
+          "delay": 0.1875,
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",
@@ -232,9 +234,11 @@
             }
           ],
           "sources": {
-            "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường"
+            "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "procPerWave": true
+          "procPerWave": true,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -426,8 +430,10 @@
           ],
           "sources": {
             "damage": "jass:zBd S53=z8U(1.75+.75L)*zVD, VrK(fW=false, fZ); proc ysdc=L+7+KP (tối đa 80) ×1.5",
-            "timing": "jass:iVn3 S5Z=2 đòn, S5y=.3 giây mỗi đòn"
-          }
+            "timing": "jass:iVn3 S5Z=2 đòn, S5y=.3 giây mỗi đòn",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "matTich": [

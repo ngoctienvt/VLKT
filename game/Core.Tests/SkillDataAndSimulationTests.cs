@@ -228,7 +228,7 @@ public class SkillDataAndSimulationTests
         if (s.IsPassive)
         {
             // Passive phải có chỉ số mô hình hoá, hoặc nói rõ phần chưa mô hình hoá trong nguồn.
-            Assert.True(s.PassiveMods.Count > 0 || s.TagDamageBonus != null || s.Aura != null || s.CoMauBreeder != null || s.TaLinh != null || s.PetMods.Count > 0 || s.ReactiveBuff != null || s.BasicAttackProc != null || s.Sources.ContainsKey("unmodeled") || s.Sources.ContainsKey("note"), s.Id);
+            Assert.True(s.PassiveMods.Count > 0 || s.TagDamageBonus != null || s.Aura != null || s.CoMauBreeder != null || s.TaLinh != null || s.PetMods.Count > 0 || s.ReactiveBuff != null || s.BasicAttackProc != null || s.PeriodicSelfHeal != null || s.Sources.ContainsKey("unmodeled") || s.Sources.ContainsKey("note"), s.Id);
             return;
         }
         Assert.NotEmpty(s.Effects);
