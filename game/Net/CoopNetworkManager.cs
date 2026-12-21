@@ -1222,6 +1222,9 @@ public partial class CoopNetworkManager : Node
 
     public void SendCastSkill(string skillId, string targetId, float tx, float tz)
     {
+        // Chiêu gồng / vũ đạo: nhân vật đứng tại chỗ ngay, không chờ host báo CanMove=false.
+        if (Content.Skills.TryGetValue(skillId, out var castSk) && (castSk.Cast is { ChannelSeconds: > 0 } || castSk.Dance != null))
+            LocalMove.Cancel();
         if (IsHost) HandleCastSkill(1, skillId, targetId, tx, tz);
         else RpcId(1, MethodName.RpcRequestCastSkill, skillId, targetId, tx, tz);
     }

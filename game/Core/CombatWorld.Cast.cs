@@ -84,7 +84,12 @@ public sealed partial class CombatWorld
             caster.ComboWindows[skill.Id] = (Time + skill.ComboOpenDelay, Time + skill.ComboOpenDelay + skill.ComboOpenSeconds);
         ReactiveBuffRules.OnCast(caster, skill.Id);
         if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
-        if (spec != null && spec.Anim != "") PlayClip(caster, spec.Anim, spec.AnimSpeedFor(caster.GetEffectiveStats().TocDoXuatChieuPct), Math.Max(0.58, spec.HoldSeconds));
+        if (spec != null && spec.Anim != "")
+        {
+            var st = caster.GetEffectiveStats();
+            double animHaste = st.TocDoXuatChieuPct + (spec.AnimHasteTrapSpeed ? st.TrapSpeedPct : 0);
+            PlayClip(caster, spec.Anim, spec.AnimSpeedFor(animHaste), Math.Max(0.58, spec.HoldSeconds));
+        }
         else caster.TriggerAction("Spell", 0.58);
 
         var res = new SkillCastResult
@@ -112,7 +117,13 @@ public sealed partial class CombatWorld
                 if (!skill.IsProcOnlyEffect(i))
                     BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
 
-        if (skill.Dance != null) { caster.DanceSkillId = skill.Id; caster.DanceCastId = res.CastId; }
+        if (skill.Dance != null)
+        {
+            caster.DanceSkillId = skill.Id; caster.DanceCastId = res.CastId;
+            // Thanh VaE của vũ đạo (Linh Miêu Vận 5 s, Mị Hoa 3 s...): độ dài cố định, tắt khi vũ đạo kết thúc.
+            if (skill.Cast is { BarLabel.Length: > 0 } bs)
+                OnChannel?.Invoke(new ChannelRecord(res.CastId, caster.Id, skill.Id, "dance", bs.BarSeconds, 0, null, bs.BarSeconds));
+        }
         OnCast?.Invoke(res);
         if (spec != null && spec.HoldSeconds > 0) StartChannel(caster, skill, res, target, lv);
         if (spec != null && spec.FormSeconds > 0) StartForm(caster, skill, res.CastId);

@@ -17,11 +17,14 @@ public sealed class ActiveChannel
     public double TimeScale = 1.0;
     public double Gate => Skill.Cast!.EffectiveGate * TimeScale;
     public double HoldOverride;
+    /// <summary>Đồng hồ nhịp hồi Nộ Khí khi gồng (<see cref="SkillCastSpec.NoKhiTickSeconds"/>).</summary>
+    public double NoKhiTickTimer;
     public double Hold => HoldOverride > 0 ? HoldOverride : Skill.Cast!.HoldSeconds * TimeScale;
 }
 
-/// <summary>Sự kiện gồng gửi cho client: "start" | "release" (bùng phát) | "end" (gồng xong) | "interrupt" (bị huỷ).</summary>
-public sealed record ChannelRecord(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null);
+/// <summary>Sự kiện gồng gửi cho client: "start" | "release" (bùng phát) | "end" (gồng xong) | "interrupt" (bị huỷ)
+/// | "dance" / "danceend" (vũ đạo Thúy Yên). BarSeconds: độ dài thanh thi triển VaE (0 = bằng Seconds).</summary>
+public sealed record ChannelRecord(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null, double BarSeconds = 0);
 
 public sealed partial class CombatWorld
 {
@@ -108,15 +111,45 @@ public sealed partial class CombatWorld
             if (!e.IsAlive || !e.Buffs.CanCast) { InterruptChannel(e); continue; }
             ch.Elapsed += dt;
             var spec = ch.Skill.Cast!;
+            if (spec.NoKhiTickSeconds > 0 && !TickNoKhi(ch, dt)) { EndChannel(ch); continue; }
             if (!ch.Released && ch.Elapsed >= ch.Gate) Release(ch);
             if (ch.Elapsed < ch.Hold) continue;
-            _channels.Remove(ch);
-            e.IsChanneling = false;
-            FinishPose(e, spec);
-            EndChannelBuffs(ch);
-            RaiseChannel(ch, "end");
-            if (spec.EndHealPctMaxHp > 0) HealPct(e, spec.EndHealPctMaxHp);
+            EndChannel(ch);
         }
+    }
+
+    private void EndChannel(ActiveChannel ch)
+    {
+        var e = ch.Caster;
+        var spec = ch.Skill.Cast!;
+        _channels.Remove(ch);
+        e.IsChanneling = false;
+        FinishPose(e, spec);
+        EndChannelBuffs(ch);
+        RaiseChannel(ch, "end");
+        if (spec.EndHealPctMaxHp > 0) HealPct(e, spec.EndHealPctMaxHp);
+    }
+
+    /// <summary>Chu kỳ nhịp hồi Nộ Khí: NoKhiTickSeconds / (1 + tốc độ xuất chiêu), không dưới NoKhiTickMinSeconds (TLVT gyvv F9=.4/(1+Bu) ≥ .1875).</summary>
+    public static double NoKhiTickPeriod(SkillCastSpec spec, double tocDoXuatChieuPct) =>
+        Math.Max(spec.NoKhiTickMinSeconds, spec.NoKhiTickSeconds / (1.0 + Math.Max(0.0, tocDoXuatChieuPct)));
+
+    /// <summary>Gồng tích Nộ Khí: mỗi nhịp +1 ô và lăn các proc NoKhiGain của Effects[0]; trả false khi đã đầy ô (map gốc dừng gồng).</summary>
+    private bool TickNoKhi(ActiveChannel ch, double dt)
+    {
+        var e = ch.Caster;
+        if (e.NoKhi >= e.MaxNoKhi) return false;
+        double period = NoKhiTickPeriod(ch.Skill.Cast!, e.GetEffectiveStats().TocDoXuatChieuPct);
+        ch.NoKhiTickTimer += dt;
+        while (ch.NoKhiTickTimer >= period && e.NoKhi < e.MaxNoKhi)
+        {
+            ch.NoKhiTickTimer -= period;
+            e.AddNoKhi(1);
+            if (ch.Skill.Effects.Count > 0 && e.NoKhi < e.MaxNoKhi)
+                foreach (var proc in RollProcs(e, ch.Skill.Effects[0], ch.Level))
+                    if (proc.NoKhiGain != 0) e.AddNoKhi(proc.NoKhiGain);
+        }
+        return true;
     }
 
     /// <summary>Gồng đủ thời gian: dựng và thi hành mọi hiệu ứng của chiêu tại điểm đã chọn lúc bắt đầu.</summary>
@@ -158,6 +191,18 @@ public sealed partial class CombatWorld
 
     private void RaiseChannel(ActiveChannel ch, string phase)
     {
-        OnChannel?.Invoke(new ChannelRecord(ch.Result.CastId, ch.Caster.Id, ch.Skill.Id, phase, ch.Hold, ch.Gate, phase == "release" ? ch.Result.Geometry : null));
+        OnChannel?.Invoke(new ChannelRecord(ch.Result.CastId, ch.Caster.Id, ch.Skill.Id, phase, ch.Hold, ch.Gate, phase == "release" ? ch.Result.Geometry : null,
+            BarSecondsFor(ch.Caster, ch.Skill)));
+    }
+
+    /// <summary>Độ dài thanh thi triển (VaE): cầm khúc NMD = SN6 = 10 + 0,5 × cấp Dư Âm (dài hơn số nhịp × F9, nên thanh tắt ở ~96%);
+    /// có BarSeconds thì dùng số đó; 0 = bằng thời gian gồng.</summary>
+    public static double BarSecondsFor(CombatEntity caster, SkillDefinition skill)
+    {
+        var spec = skill.Cast;
+        if (spec == null) return 0;
+        if (spec.BarFromPulses && spec.PulseEffectIndex >= 0 && spec.PulseEffectIndex < skill.Effects.Count)
+            return skill.Effects[spec.PulseEffectIndex].DurationSecondsFor(caster);
+        return spec.BarSeconds;
     }
 }

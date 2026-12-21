@@ -30,6 +30,10 @@ public sealed class SkillCastSpec
     /// <summary>Cầm khúc (map gốc: vòng lặp đếm nhịp, mỗi nhịp kiểm tra GetUnitCurrentOrder): các đợt của Effects[PulseEffectIndex]
     /// chỉ ra khi còn đang gồng chính lần thi triển đó; -1 = không phải cầm khúc.</summary>
     public int PulseEffectIndex { get; set; } = -1;
+    /// <summary>Clip phát lại ở mỗi nhịp cầm khúc (NMD: SetUnitAnimation "attack" mỗi nhịp sau R2I(1/F9) nhịp); rỗng = giữ Anim.</summary>
+    public string PulseAnim { get; set; } = "";
+    /// <summary>Tốc độ clip nhịp (SetUnitTimeScale đổi ở nhịp đầu, NMD Tùy Ý Khúc 2); 0 = bằng AnimSpeed.</summary>
+    public double PulseAnimSpeed { get; set; }
     /// <summary>Mỗi nhịp trừ chừng này nội lực; không đủ thì map gốc ra lệnh "stop" và khúc bị ngắt ngay nhịp đó.</summary>
     public double PulseManaCost { get; set; }
     /// <summary>Thời gian gồng = Delay + (số nhịp − 1) × WaveInterval của Effects[PulseEffectIndex] (đổi theo cấp ô kéo dài khúc).</summary>
@@ -60,6 +64,12 @@ public sealed class SkillCastSpec
     public string BarLabel { get; set; } = "";
     /// <summary>Độ dài thanh (s); 0 = bằng thời gian gồng. Vô Cực Phong Lôi hiện 10 s dù chỉ gồng 1 s.</summary>
     public double BarSeconds { get; set; }
+    /// <summary>Thanh dài bằng thời lượng khúc của Effects[PulseEffectIndex] (NMD VaE(SN6)), không phải số nhịp × F9.</summary>
+    public bool BarFromPulses { get; set; }
+    /// <summary>Gồng tích Nộ Khí (TLVT Thất Bảo gyvv): mỗi nhịp này (s, chia 1 + tốc xuất chiêu) +1 ô; đầy ô thì dừng gồng.</summary>
+    public double NoKhiTickSeconds { get; set; }
+    /// <summary>Chu kỳ tối thiểu của nhịp Nộ Khí (map gốc .1875).</summary>
+    public double NoKhiTickMinSeconds { get; set; }
 
     /// <summary>Thời gian trạng thái biến thân sau khi thi triển (s); 0 = không có. Vô Cực Phong Lôi: 10 s.</summary>
     public double FormSeconds { get; set; }
@@ -77,6 +87,8 @@ public sealed class SkillCastSpec
     public bool HasteScaled { get; set; }
     /// <summary>Tốc độ diễn hoạt × (1 + tốc xuất chiêu × AnimHasteFactor); map gốc SetUnitTimeScale(1.5*(1+Bu/2)) → 0.5.</summary>
     public double AnimHasteFactor { get; set; }
+    /// <summary>Tốc độ diễn hoạt tính cả tốc độ đặt bẫy (DMAK: SetUnitTimeScale(.5*(1+(os+Bu)/2))).</summary>
+    public bool AnimHasteTrapSpeed { get; set; }
     /// <summary>Khi tốc xuất chiêu ≥ 2: diễn hoạt × thêm (1 + tốc xuất chiêu × AnimHasteHighFactor) (Bạo Lôi Phù: 1/8).</summary>
     public double AnimHasteHighFactor { get; set; }
 

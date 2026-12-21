@@ -1085,11 +1085,13 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Four",
-        "requiresMount": true
+        "requiresMount": true,
+        "animSpeed": 0.5
       },
       "sources": {
         "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl",
-        "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\""
+        "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5}"
       },
       "itemCost": {
         "itemId": "orig_12_bao_ten",

@@ -428,12 +428,16 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Attack"
+        "anim": "Attack",
+        "channelSeconds": 1.4,
+        "cancelStrikesOnInterrupt": true,
+        "animSpeed": 3
       },
       "sources": {
         "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl",
         "sectGearXF": "jass:77886 zn6/sMhgg XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "kinhMachNx30": "jass:zn6 L77876 Ta×(1+.1Nx[30])."
+        "kinhMachNx30": "jass:zn6 L77876 Ta×(1+.1Nx[30]).",
+        "channel": "jass:kMndv 7 nhịp .2s taunt, SetUnitTimeScale 3; đổi lệnh → dừng"
       },
       "matTich": [
         {
@@ -1020,10 +1024,12 @@
         "channelSeconds": 3,
         "hasteScaled": true,
         "gated": true,
-        "barLabel": "Vô Thiên Ma Công"
+        "barLabel": "Vô Thiên Ma Công",
+        "animSpeed": 0.7
       },
       "sources": {
-        "vfx": "jass:hBhrt/znB V2P=NDTH_vothieneffect.mdx"
+        "vfx": "jass:hBhrt/znB V2P=NDTH_vothieneffect.mdx",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.7}"
       },
       "matTich": [
         {
@@ -1066,7 +1072,8 @@
         "animSpeed": 1,
         "animHasteFactor": 0.5,
         "endAnim": "spell five",
-        "channelSeconds": 1.5
+        "channelSeconds": 1.5,
+        "barLabel": "Phong Ma Tà Chú"
       },
       "effects": [
         {
@@ -1083,7 +1090,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:DHkD/urx6c/qCemb/z1d"
+        "handler": "jass:DHkD/urx6c/qCemb/z1d",
+        "castBar": "jass:VaE thanh thi triển \"Phong Ma Tà Chú\""
       }
     }
   }

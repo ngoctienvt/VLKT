@@ -396,10 +396,13 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Two",
-        "requiresMount": true
+        "requiresMount": true,
+        "channelSeconds": 1.5625,
+        "cancelStrikesOnInterrupt": true
       },
       "sources": {
-        "vfx": "jass:zol/zghsn DGT_effect4.mdl + DGT_effect12.mdl"
+        "vfx": "jass:zol/zghsn DGT_effect4.mdl + DGT_effect12.mdl",
+        "channel": "jass:zghsn 5 nhịp 10×flaj (.3125s) taunt; đổi lệnh → dừng"
       },
       "matTich": [
         {
@@ -1005,17 +1008,22 @@
                 "damage": "jass:zoz/tehqo 4 lần mỗi 32 flaj VrK(DpI), DpI = Dpf × qo%"
               }
             }
-          ]
+          ],
+          "delay": 0.8125,
+          "fireOnInterrupt": true
         }
       ],
       "cast": {
         "targeting": "self",
         "anim": "Spell Four",
-        "requiresMount": true
+        "requiresMount": true,
+        "channelSeconds": 0.8125,
+        "cancelStrikesOnInterrupt": true
       },
       "sources": {
         "vfx": "jass:nb2tk DpJ=DGT_effect17.mdl tại bản thân",
-        "sectGearXF": "jass:82128 zoH XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+        "sectGearXF": "jass:82128 zoH XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "channel": "jass:nb2tk 2 nhịp 13×flaj (.8125s) avatar; đổi lệnh → nổ ngay"
       },
       "matTich": [
         {

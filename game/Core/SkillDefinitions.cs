@@ -492,13 +492,19 @@ public sealed partial class SkillEffectDef
     public string DurationBonusSkillId { get; set; } = "";
     public double DurationBonusPerLevel { get; set; }
 
+    /// <summary>DurationWavesSeconds + DurationBonusPerLevel × cấp DurationBonusSkillId (NMD SN6).</summary>
+    public double DurationSecondsFor(CombatEntity caster)
+    {
+        int bonusLv = DurationBonusSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(DurationBonusSkillId, 0) : 0;
+        return DurationWavesSeconds + DurationBonusPerLevel * bonusLv;
+    }
+
     public int BaseWavesFor(CombatEntity caster, int level)
     {
         if (WavesFromCasterBuff is { } wb && caster.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == wb.BuffId) is { } held)
             return 1 + Math.Min(wb.Cap, wb.Base + held.Stacks / Math.Max(1, wb.StacksDiv));
         if (DurationWavesSeconds <= 0 || WaveInterval <= 0) return Waves + WavesPerLevel * level;
-        int bonusLv = DurationBonusSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(DurationBonusSkillId, 0) : 0;
-        return (int)Math.Floor((DurationWavesSeconds + DurationBonusPerLevel * bonusLv) / WaveInterval + 1e-9);
+        return (int)Math.Floor(DurationSecondsFor(caster) / WaveInterval + 1e-9);
     }
     public double WaveInterval { get; set; }
     /// <summary>Vùng nổ tiến một bước trước mỗi nhịp, tính từ điểm xuất chiêu cố định.</summary>

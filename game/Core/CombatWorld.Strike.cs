@@ -35,6 +35,8 @@ public sealed partial class CombatWorld
             if (p.Caster.CurrentMp < song.PulseManaCost) { InterruptChannel(p.Caster); return false; }
             p.Caster.CurrentMp -= song.PulseManaCost;
         }
+        if (song.PulseAnim != "")
+            PlayClip(p.Caster, song.PulseAnim, song.PulseAnimSpeed > 0 ? song.PulseAnimSpeed : song.AnimSpeed, Math.Max(0.1, ch.Hold - ch.Elapsed));
         p.PulseCharged = true;
         return true;
     }
@@ -145,8 +147,10 @@ public sealed partial class CombatWorld
     {
         if (!e.IsDancing) return;
         string sid = e.DanceSkillId;
+        int danceCast = e.DanceCastId;
         e.DanceSkillId = "";
         e.DanceCastId = 0;
+        OnChannel?.Invoke(new ChannelRecord(danceCast, e.Id, sid, "danceend", 0, 0));
         foreach (var id in e.Buffs.ActiveBuffs.Where(b => b.Def.EndsWithDance).Select(b => b.Def.Id).ToList()) e.Buffs.Remove(id);
         if (Catalog.TryGetValue(sid, out var sk) && sk.Dance is { EndHealPctMaxHp: > 0 } d) HealPct(e, d.EndHealPctMaxHp);
     }

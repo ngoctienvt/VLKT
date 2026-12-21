@@ -845,11 +845,18 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell One"
+        "anim": "Spell One",
+        "barLabel": "Bắc Đẩu Trận",
+        "channelSeconds": 2,
+        "gated": true,
+        "gateSeconds": 2,
+        "hasteScaled": true
       },
       "sources": {
         "vfx": "jass:không có model riêng",
-        "vfxCasterArt": "object data: TQTU CasterArt (data/raw/ability-art.json)"
+        "vfxCasterArt": "object data: TQTU CasterArt (data/raw/ability-art.json)",
+        "castBar": "jass:VaE thanh thi triển \"Bắc Đẩu Trận\"",
+        "channel": "jass:nHzbb/aju43 si40=2/(1+Bu) thunderclap; GetUnitCurrentOrder khác → huỷ, không buff"
       }
     },
     "12": {
@@ -963,11 +970,14 @@
         "targeting": "point",
         "pointRange": 4.6875,
         "anim": "Spell Five",
-        "animSpeed": 1.5
+        "animSpeed": 1.5,
+        "channelSeconds": 1.2,
+        "cancelStrikesOnInterrupt": true
       },
       "sources": {
         "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl",
-        "kinhMachNx30": "jass:dGhau L75341 VS8=.05Nx[30]; trúng đòn: zOg Og +VS8 trong 5s (chưa có VSH mới gắn)."
+        "kinhMachNx30": "jass:dGhau L75341 VS8=.05Nx[30]; trúng đòn: zOg Og +VS8 trong 5s (chưa có VSH mới gắn).",
+        "channel": "jass:dGhau/wCvh 6 nhịp .2s fanofknives; đổi lệnh → dừng"
       },
       "matTich": [
         {

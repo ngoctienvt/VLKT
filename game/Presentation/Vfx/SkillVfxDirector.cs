@@ -88,8 +88,18 @@ public partial class SkillVfxDirector : Node3D
         if (c.CasterId != _localEntityId() || !_skills.TryGetValue(c.SkillId, out var skill)) return;
         var spec = skill.Cast;
         if (spec == null || spec.BarLabel == "") return; // map gốc chỉ hiện thanh cho chiêu gọi VaE
-        if (c.Phase == "interrupt" && !spec.Gated) return; // thanh thời lượng (Vô Cực Phong Lôi) không gắn với gồng
-        LocalChannel?.Invoke(spec.BarLabel, spec.BarSeconds > 0 ? spec.BarSeconds : c.Seconds, c.Phase);
+        double barSeconds = c.BarSeconds > 0 ? c.BarSeconds : spec.BarSeconds > 0 ? spec.BarSeconds : c.Seconds;
+        switch (c.Phase)
+        {
+            case "start" or "dance":
+                LocalChannel?.Invoke(spec.BarLabel, barSeconds, "start");
+                break;
+            case "interrupt" or "end" or "danceend":
+                // Map gốc: Vac khi hết gồng / bị ngắt thì tắt thanh (NMD tắt ở 14,4/15 s). Thanh biến thân (Vô Cực Phong Lôi) chạy hết.
+                if (spec.FormSeconds > 0) return;
+                LocalChannel?.Invoke(spec.BarLabel, barSeconds, "interrupt");
+                break;
+        }
     }
 
     private Vector3 Ground(double x, double z) => new((float)x, _height((float)x, (float)z) + 0.1f, (float)z);

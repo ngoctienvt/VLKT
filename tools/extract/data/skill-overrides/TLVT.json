@@ -109,13 +109,17 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell One",
-        "animSpeed": 2
+        "animSpeed": 2,
+        "channelSeconds": 15,
+        "noKhiTickSeconds": 0.4,
+        "noKhiTickMinSeconds": 0.1875
       },
       "sources": {
         "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3",
         "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff.",
         "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80).",
-        "vfxBuffArt": "object data: BRDy→OdaB→A01P AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)"
+        "vfxBuffArt": "object data: BRDy→OdaB→A01P AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)",
+        "channel": "jass:tjtpe/zBG/gyvv gồng tối đa 15s, mỗi F9=.4/(1+Bu)≥.1875 +1 ô Tụ Khí (+proc), đầy ô hoặc đổi lệnh thì dừng"
       },
       "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
       "controlImmuneSeconds": 15,
@@ -707,13 +711,16 @@
         "targeting": "point",
         "pointRange": 4.6875,
         "anim": "Spell Three",
-        "animSpeed": 3
+        "animSpeed": 3,
+        "channelSeconds": 1.19,
+        "cancelStrikesOnInterrupt": true
       },
       "sources": {
         "vfx": "jass:zng/vspv TLVT_caster.mdl + TLVT_vac.mdl",
         "matTich": "jass:zng W9: To += qd×30 (tâm To/2, bán kính To), VHE = .17 − qd×.01 (số nhịp R2I(VHE/flaj)); uO: VHX/VHK/VHC ×(1+qo%).",
         "sectGearXF": "jass:78722 zng XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "sectGearXg": "jass:zng L78726 GetRandomReal(0,100) < Xg×15 thì không trừ 3 nộ khí."
+        "sectGearXg": "jass:zng L78726 GetRandomReal(0,100) < Xg×15 thì không trừ 3 nộ khí.",
+        "channel": "jass:zng/vspv 7 nhịp .17s avatar; đổi lệnh → dừng"
       },
       "requiresComboFrom": [
         "thieu_lam_vt_07",

@@ -92,6 +92,8 @@ public class YeuQuyetDuongGiaThuongTests
         var hits = new List<double>();
         w.OnStrike += r => hits.AddRange(r.Hits.Where(h => h.VictimId == "m").Select(h => h.Damage));
         Assert.True(w.TryCast(hero, Db.Skills["duong_gia_11"], null, 0, 0, out _, out var err), err);
+        Assert.Empty(hits); // nb2tk: gồng 2 × 13 × flaj = .8125 s rồi mới nổ
+        CombatTestKit.Run(w, hero, all.Skip(1), 0.85);
         Assert.Equal(0.30, mob.GetEffectiveStats().TakeExtraNgoaiPct, 6);
         CombatTestKit.Run(w, hero, all.Skip(1), 4.5);
         Assert.Equal(5, hits.Count);

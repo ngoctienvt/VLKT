@@ -122,11 +122,13 @@
         "targeting": "unit",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Độc Cổ"
       },
       "sources": {
         "vfx": "jass:P2ZE",
-        "coCost": "jass:bqtf DIZ[1] 1/2/3 theo cấp <5/5-8/>=9"
+        "coCost": "jass:bqtf DIZ[1] 1/2/3 theo cấp <5/5-8/>=9",
+        "castBar": "jass:VaE thanh thi triển \"Độc Cổ\""
       },
       "coCost": {
         "kind": "Doc",
@@ -236,12 +238,14 @@
         "targeting": "facing",
         "anim": "Spell One",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Phong Cổ"
       },
       "sources": {
         "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl",
         "coCost": "jass:ed36 DIZ[7] 1",
-        "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg). Phần truy kích (zLL 800, đạn đuổi) chưa làm."
+        "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg). Phần truy kích (zLL 800, đạn đuổi) chưa làm.",
+        "castBar": "jass:VaE thanh thi triển \"Phong Cổ\""
       },
       "coCost": {
         "kind": "Co",
@@ -342,11 +346,13 @@
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Hương Cổ"
       },
       "sources": {
         "vfx": "jass:EpUc",
-        "coCost": "jass:gXj0 DIZ[2] 1/2/3"
+        "coCost": "jass:gXj0 DIZ[2] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Hương Cổ\""
       },
       "coCost": {
         "kind": "Huong",
@@ -562,11 +568,13 @@
         "targeting": "unit",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Thi Cổ"
       },
       "sources": {
         "vfx": "jass:O2wd",
-        "coCost": "jass:rD2av DIZ[3] 1/2/3"
+        "coCost": "jass:rD2av DIZ[3] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Thi Cổ\""
       },
       "coCost": {
         "kind": "Thi",
@@ -673,11 +681,13 @@
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Yêu Cổ"
       },
       "sources": {
         "vfx": "jass:BMBL",
-        "coCost": "jass:aWv8g DIZ[4] 1/2/3"
+        "coCost": "jass:aWv8g DIZ[4] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Yêu Cổ\""
       },
       "coCost": {
         "kind": "Yeu",
@@ -780,13 +790,15 @@
         "targeting": "point",
         "anim": "Spell One",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Vạn Cổ Thực Thiên"
       },
       "sources": {
         "vfx": "jass:zOj kP=NDCS_vanco2.mdl",
         "coCost": "jass:dWwgf DIZ[7] 5",
         "sectGearXF": "jass:77740 zOe XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1."
+        "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1.",
+        "castBar": "jass:VaE thanh thi triển \"Vạn Cổ Thực Thiên\""
       },
       "coCost": {
         "kind": "Co",
@@ -895,11 +907,13 @@
         "targeting": "self",
         "anim": "Spell",
         "channelSeconds": 2,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Huyễn Cổ"
       },
       "sources": {
         "vfx": "jass:X4PH",
-        "coCost": "jass:wnnvi DIZ[6] 1/2/3"
+        "coCost": "jass:wnnvi DIZ[6] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Huyễn Cổ\""
       },
       "coCost": {
         "kind": "Huyen",
@@ -1093,11 +1107,13 @@
         "targeting": "unit",
         "anim": "Spell",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Tàm Cổ"
       },
       "sources": {
         "vfx": "jass:RWA7",
-        "coCost": "jass:vRo8g DIZ[5] 1/2/3"
+        "coCost": "jass:vRo8g DIZ[5] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Tàm Cổ\""
       },
       "coCost": {
         "kind": "Tam",
@@ -1269,11 +1285,13 @@
         "targeting": "facing",
         "anim": "Spell Two",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Vô Ảnh Ma Cổ"
       },
       "sources": {
         "vfx": "jass:znc/znF/nGvz V2D=NDCS_voanhco2.mdl, VH4=NDCS_voanhco3.mdl",
-        "coCost": "jass:lmq7 DIZ[9] 30"
+        "coCost": "jass:lmq7 DIZ[9] 30",
+        "castBar": "jass:VaE thanh thi triển \"Vô Ảnh Ma Cổ\""
       },
       "coCost": {
         "kind": "VoAnh",
@@ -1333,7 +1351,8 @@
         "gateSeconds": 1.5,
         "hasteScaled": true,
         "endAnim": "spell one",
-        "channelSeconds": 1.5
+        "channelSeconds": 1.5,
+        "barLabel": "Linh Cổ"
       },
       "effects": [
         {
@@ -1382,7 +1401,8 @@
       ],
       "sources": {
         "handler": "jass:EnNq/zdJ/zdI + oJ0mi B2==13",
-        "coCost": "jass:mw38y DIZ[8] 1"
+        "coCost": "jass:mw38y DIZ[8] 1",
+        "castBar": "jass:VaE thanh thi triển \"Linh Cổ\""
       },
       "coCost": {
         "kind": "Linh",

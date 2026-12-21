@@ -234,10 +234,15 @@
         "targeting": "unit",
         "anim": "Spell",
         "channelSeconds": 1,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Diệu Thủ Quyết",
+        "animSpeed": 0.5,
+        "animHasteFactor": 0.5
       },
       "sources": {
-        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl"
+        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
+        "castBar": "jass:VaE thanh thi triển \"Diệu Thủ Quyết\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5, \"animHasteFactor\": 0.5}"
       },
       "matTich": [
         {
@@ -647,11 +652,13 @@
       "cast": {
         "targeting": "facing",
         "anim": "Spell",
-        "channelSeconds": 0.5
+        "channelSeconds": 0.5,
+        "animSpeed": 2
       },
       "sources": {
         "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
-        "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg)."
+        "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg).",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}"
       },
       "matTich": [
         {
@@ -1012,10 +1019,12 @@
       "cast": {
         "targeting": "facing",
         "anim": "Spell Three",
-        "channelSeconds": 3
+        "channelSeconds": 3,
+        "barLabel": "Giáng Long Thập Bát"
       },
       "sources": {
-        "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl"
+        "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl",
+        "castBar": "jass:VaE thanh thi triển \"Giáng Long Thập Bát\""
       },
       "matTich": [
         {

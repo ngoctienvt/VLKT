@@ -121,19 +121,25 @@
       "cast": {
         "targeting": "facing",
         "anim": "Spell One",
-        "animSpeed": 2,
+        "animSpeed": 1,
         "channelSeconds": 10,
         "holdFromPulses": true,
         "pulseEffectIndex": 0,
         "pulseManaCost": 10,
-        "interruptHealPctMaxHp": 0.1
+        "interruptHealPctMaxHp": 0.1,
+        "barLabel": "Tùy Ý Khúc",
+        "barFromPulses": true,
+        "pulseAnim": "Attack",
+        "pulseAnimSpeed": 2
       },
       "sources": {
         "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl",
         "song": "jass: mỗi nhịp F9 trừ 10 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
         "sectGearXF": "jass:77580 pxuc0 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "sectGearXg": "jass:pxuc0 L77581 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-        "kinhMachNx30": "jass:pxuc0 L77600 VVK×(1+.06Nx[30])."
+        "kinhMachNx30": "jass:pxuc0 L77600 VVK×(1+.06Nx[30]).",
+        "castBar": "jass:VaE thanh thi triển \"Tùy Ý Khúc\"",
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\", \"pulseAnimSpeed\": 2}"
       },
       "castImmunity": {
         "enabled": false,
@@ -284,18 +290,23 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Two",
-        "animSpeed": 2,
+        "animSpeed": 1,
         "channelSeconds": 10,
         "holdFromPulses": true,
         "pulseEffectIndex": 0,
         "pulseManaCost": 15,
-        "interruptHealPctMaxHp": 0.1
+        "interruptHealPctMaxHp": 0.1,
+        "barLabel": "Nguyệt Thực Khúc",
+        "barFromPulses": true,
+        "pulseAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl",
         "song": "jass: mỗi nhịp F9 trừ 15 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
         "sectGearXg": "jass:qS9ix L69065 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-        "kinhMachNx30": "jass:qS9ix L69094 Ska×(1+.06Nx[30])."
+        "kinhMachNx30": "jass:qS9ix L69094 Ska×(1+.06Nx[30]).",
+        "castBar": "jass:VaE thanh thi triển \"Nguyệt Thực Khúc\"",
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}"
       },
       "castImmunity": {
         "enabled": false,
@@ -471,18 +482,23 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Two",
-        "animSpeed": 2,
+        "animSpeed": 1,
         "channelSeconds": 10,
         "holdFromPulses": true,
         "pulseEffectIndex": 0,
         "pulseManaCost": 20,
-        "interruptHealPctMaxHp": 0.1
+        "interruptHealPctMaxHp": 0.1,
+        "barLabel": "Tĩnh Dạ Tư",
+        "barFromPulses": true,
+        "pulseAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl",
         "song": "jass: mỗi nhịp F9 trừ 20 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
         "sectGearXg": "jass:sxxg L75856 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-        "kinhMachNx30": "jass:sxxg L75889 V7F×(1+.06Nx[30])."
+        "kinhMachNx30": "jass:sxxg L75889 V7F×(1+.06Nx[30]).",
+        "castBar": "jass:VaE thanh thi triển \"Tĩnh Dạ Tư\"",
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}"
       },
       "castImmunity": {
         "enabled": false,
@@ -648,17 +664,22 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Three",
-        "animSpeed": 2,
+        "animSpeed": 1,
         "channelSeconds": 10,
         "holdFromPulses": true,
         "pulseEffectIndex": 0,
         "pulseManaCost": 25,
-        "interruptHealPctMaxHp": 0.1
+        "interruptHealPctMaxHp": 0.1,
+        "barLabel": "Dương Quan Tam Điệp",
+        "barFromPulses": true,
+        "pulseAnim": "Spell One"
       },
       "sources": {
         "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl",
         "song": "jass: mỗi nhịp F9 trừ 25 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-        "sectGearXg": "jass:ysf7 L63193 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
+        "sectGearXg": "jass:ysf7 L63193 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+        "castBar": "jass:VaE thanh thi triển \"Dương Quan Tam Điệp\"",
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Spell One\"}"
       },
       "castImmunity": {
         "enabled": false,
@@ -911,18 +932,23 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell Four",
-        "animSpeed": 2,
+        "animSpeed": 1,
         "channelSeconds": 10,
         "holdFromPulses": true,
         "pulseEffectIndex": 1,
         "pulseManaCost": 30,
         "interruptHealPctMaxHp": 0.1,
-        "buffEndsWithChannel": true
+        "buffEndsWithChannel": true,
+        "barLabel": "Ô Dạ Đề",
+        "barFromPulses": true,
+        "pulseAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:dsz6 NMD_odade.mdl",
         "song": "jass: mỗi nhịp F9 trừ 30 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-        "sectGearXg": "jass:xU15 L69824 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu)."
+        "sectGearXg": "jass:xU15 L69824 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
+        "castBar": "jass:VaE thanh thi triển \"Ô Dạ Đề\"",
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}"
       },
       "castImmunity": {
         "enabled": false,
@@ -1047,13 +1073,18 @@
         "holdFromPulses": true,
         "pulseEffectIndex": 0,
         "pulseManaCost": 35,
-        "interruptHealPctMaxHp": 0.1
+        "interruptHealPctMaxHp": 0.1,
+        "barLabel": "Mê Tâm Phiêu Hương",
+        "barFromPulses": true,
+        "pulseAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl",
         "song": "jass: mỗi nhịp F9 trừ 35 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
         "sectGearXg": "jass:bglnh L67461 nhịp F9 = gốc×(1−DtG−.1Xg), số nhịp R2I(10/F9) (thời gian gảy giữ 10s). Chỉ phần Xg (DtG vẫn là Tốc độ xuất chiêu).",
-        "kinhMachNx30": "jass:bglnh L67485 S4X×(1+.06Nx[30])."
+        "kinhMachNx30": "jass:bglnh L67485 S4X×(1+.06Nx[30]).",
+        "castBar": "jass:VaE thanh thi triển \"Mê Tâm Phiêu Hương\"",
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 2, \"pulseAnim\": \"Attack\"}"
       },
       "castImmunity": {
         "enabled": false,
@@ -1233,12 +1264,14 @@
         "pulseManaCost": 105,
         "interruptHealPctMaxHp": 0.1,
         "buffEndsWithChannel": true,
-        "endHealPctMaxHp": 1
+        "endHealPctMaxHp": 1,
+        "pulseAnim": "Spell Two"
       },
       "sources": {
         "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl",
         "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
-        "kinhMachNx30": "jass:yLa3 L73555 Sjb×(1+.06Nx[30])."
+        "kinhMachNx30": "jass:yLa3 L73555 Sjb×(1+.06Nx[30]).",
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1.5, \"pulseAnim\": \"Spell Two\"}"
       },
       "castImmunity": {
         "enabled": false,

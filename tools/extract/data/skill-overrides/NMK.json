@@ -1239,7 +1239,8 @@
         "hasteScaled": true,
         "animSpeed": 1,
         "animHasteFactor": 0.5,
-        "channelSeconds": 1
+        "channelSeconds": 1,
+        "barLabel": "Kim Đỉnh Công"
       },
       "effects": [
         {
@@ -1295,7 +1296,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:HxCS/pBj2/zmA + oJ0mi B2==5"
+        "handler": "jass:HxCS/pBj2/zmA + oJ0mi B2==5",
+        "castBar": "jass:VaE thanh thi triển \"Kim Đỉnh Công\""
       }
     }
   }

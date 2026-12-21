@@ -134,11 +134,14 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "barLabel": "Linh Miêu Vận",
+        "barSeconds": 5
       },
       "sources": {
         "vfx": "jass:zdt SPh=TYVT_effect11.mdl",
-        "dance": "jass:qym9f/aIy1 (SPP) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<15 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-15); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+        "dance": "jass:qym9f/aIy1 (SPP) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<15 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-15); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "castBar": "jass:VaE thanh thi triển \"Linh Miêu Vận\""
       },
       "dance": {
         "manaPerPulse": 15,
@@ -297,11 +300,14 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "barLabel": "Mị Hoa",
+        "barSeconds": 3
       },
       "sources": {
         "vfx": "jass:gmav0/uRks S4U=TYVT_effect1.mdl, S4y=TYVT_target1.mdl",
-        "dance": "jass:gmav0/uRks (S4v) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<20 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-20); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+        "dance": "jass:gmav0/uRks (S4v) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<20 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-20); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "castBar": "jass:VaE thanh thi triển \"Mị Hoa\""
       },
       "dance": {
         "manaPerPulse": 20,
@@ -560,11 +566,14 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "barLabel": "Thu Nguyệt Phú",
+        "barSeconds": 6
       },
       "sources": {
         "vfx": "jass:vw0et/wDie VDN=TYVT_effect14_2.mdl, VDM=TYVT_target1.mdl",
-        "dance": "jass:vw0et/wDie (VDd) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<25 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-25); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa"
+        "dance": "jass:vw0et/wDie (VDd) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<25 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-25); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
+        "castBar": "jass:VaE thanh thi triển \"Thu Nguyệt Phú\""
       },
       "dance": {
         "manaPerPulse": 25,
@@ -710,12 +719,15 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "barLabel": "Điệp Oán",
+        "barSeconds": 5
       },
       "sources": {
         "vfx": "jass:mnb9/urih S9i=TYVT_effect5.mdl, S9F=TYVT_target1.mdl",
         "dance": "jass:mnb9/urih (S9D) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<30 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-30); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
-        "sectGearXg": "jass:urih L60788 Xg: VrK kiểu T7 (Quang) thay vì fZ."
+        "sectGearXg": "jass:urih L60788 Xg: VrK kiểu T7 (Quang) thay vì fZ.",
+        "castBar": "jass:VaE thanh thi triển \"Điệp Oán\""
       },
       "dance": {
         "manaPerPulse": 30,
@@ -974,13 +986,16 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "barLabel": "Mộng Xà",
+        "barSeconds": 5
       },
       "sources": {
         "vfx": "jass:hI1j5/jsrjt SJz=TYVT_effect18.mdl, SJ2=TYVT_target1.mdl",
         "dance": "jass:hI1j5/jsrjt (S4j) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<35 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-35); kết thúc (cả khi bị ngắt) z8w(.3); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
         "sectGearXF": "jass:67744 hI1j5 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "kinhMachNx30": "jass:hI1j5 L67743 SJ6×(1+.1Nx[30])."
+        "kinhMachNx30": "jass:hI1j5 L67743 SJ6×(1+.1Nx[30]).",
+        "castBar": "jass:VaE thanh thi triển \"Mộng Xà\""
       },
       "dance": {
         "manaPerPulse": 35,
@@ -1177,11 +1192,13 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell",
-        "channelSeconds": 2
+        "channelSeconds": 2,
+        "barLabel": "Thiên Hỏa Diễm Hương"
       },
       "sources": {
         "vfx": "jass:vG7r9/vqn1 SeH=TYVT_effect19.mdl, Sei=TYVT_thienhoa5.mdl, SeX=TYVT_target1.mdl",
-        "castBlockedWhileDancing": "jass:VWC(lk,false) tắt ô 3,5,7,8,10,11,13,14 khi đang múa"
+        "castBlockedWhileDancing": "jass:VWC(lk,false) tắt ô 3,5,7,8,10,11,13,14 khi đang múa",
+        "castBar": "jass:VaE thanh thi triển \"Thiên Hỏa Diễm Hương\""
       },
       "castBlockedWhileDancing": true,
       "matTich": [
@@ -1385,12 +1402,15 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell"
+        "anim": "Spell",
+        "barLabel": "Loan Phụng Cửu Thiên",
+        "barSeconds": 9
       },
       "sources": {
         "vfx": "jass:wI8kd SMg=TYVT_tranphai.mdl, SMF=TYLN_LoanPhuongCuuThien.mdl",
         "dance": "jass:wI8kd/iq7m (SMS) UnitAddAbility YeC2, VWC khóa ô vũ đạo; nhịp đầu sau F9=1s rồi mỗi 1s, mỗi nhịp mana<40 thì chỉ \"stop\" (vẫn múa), đủ thì z8x(-40); mỗi nhịp z8w(.15); zzQ/zzj gỡ YeC2 thì ngưng; zww/Vjf huỷ lệnh đi/đánh khi đang múa",
-        "danceHitHeal": "jass:VWA → chory: mỗi kẻ địch trúng nhịp vũ đạo, cấp ô 13>0 và GetRandomReal(0,100)<=10+3L thì z8w(.03)"
+        "danceHitHeal": "jass:VWA → chory: mỗi kẻ địch trúng nhịp vũ đạo, cấp ô 13>0 và GetRandomReal(0,100)<=10+3L thì z8w(.03)",
+        "castBar": "jass:VaE thanh thi triển \"Loan Phụng Cửu Thiên\""
       },
       "dance": {
         "manaPerPulse": 40,
