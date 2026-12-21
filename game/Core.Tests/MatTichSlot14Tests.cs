@@ -232,7 +232,8 @@ public class MatTichSlot14Tests
             hero.MatTichCaoCapLevel = 10;
             hero.LastZoneElement = ElementType.Thuy;
             hero.BaseStats.IsMounted = true;   // Dương Gia: xemq/he8h4 cần cưỡi ngựa
-            Assert.True(world.TryCast(hero, sk, dummies[0], dummies[0].X, dummies[0].Z, out _, out var err),
+            var tgt = sk.Cast?.Targeting == SkillTargeting.Ally ? null : dummies[0]; // chiêu buff đồng đội: không chọn = bản thân
+            Assert.True(world.TryCast(hero, sk, tgt, dummies[0].X, dummies[0].Z, out _, out var err),
                 $"Failed to cast {sk.Id} ({sk.Name}): {err}");
             for (int i = 0; i < 40; i++) world.Tick(0.1);
         }

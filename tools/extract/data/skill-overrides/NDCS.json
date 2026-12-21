@@ -1518,14 +1518,14 @@
       "manaCost": 300,
       "manaCostPerLevel": 100,
       "cooldown": 3,
-      "description": "Cổ thuật phòng ngự đặc biệt (Mật Tịch) - Tiểu Cổ có linh lực siêu phàm giúp chủ nhân nâng cao thuộc tính.\n- Gồng 1,5 giây (ảnh hưởng tốc độ xuất chiêu)\n- Tất cả 4 tiềm năng (Sức mạnh, Nội công, Gân cốt, Thân pháp) tăng (5 + cấp)%\n- Xác suất (5 + cấp)% giảm một nửa sát thương nhận vào\n- Duy trì 30 giây · Giãn cách 3 giây\n\n[Mật Tịch Cao Cấp] Nội công tăng thêm bằng Thân pháp (tối đa 100 + 50×tầng)",
+      "description": "Cổ thuật phòng ngự đặc biệt (Mật Tịch) - Tiểu Cổ có linh lực siêu phàm giúp chủ nhân nâng cao thuộc tính.\n- Thi triển lên bản thân hoặc một đồng đội (không tác dụng với Cương Thi)\n- Gồng 1,5 giây (ảnh hưởng tốc độ xuất chiêu)\n- Tất cả 4 tiềm năng (Sức mạnh, Nội công, Gân cốt, Thân pháp) tăng (5 + cấp)%\n- Xác suất (5 + cấp)% giảm một nửa sát thương nhận vào\n- Duy trì 30 giây · Giãn cách 3 giây\n\n[Mật Tịch Cao Cấp] Nội công tăng thêm bằng Thân pháp (tối đa 100 + 50×tầng)",
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Moc",
         "attach": "overhead"
       },
       "cast": {
-        "targeting": "self",
+        "targeting": "ally",
         "gated": true,
         "gateSeconds": 1.5,
         "hasteScaled": true,
@@ -1537,9 +1537,8 @@
       "effects": [
         {
           "kind": "ApplyBuff",
-          "shape": "SelfCircle",
+          "shape": "Single",
           "targetTeam": "Ally",
-          "radius": 7.81,
           "buff": {
             "id": "buff_ndcs_linh_co",
             "name": "Linh Cổ",

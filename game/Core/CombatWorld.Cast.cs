@@ -50,6 +50,11 @@ public sealed partial class CombatWorld
         Register(caster);
         var spec = skill.Cast;
         if (spec?.Targeting == SkillTargeting.Unit && target == null) { error = "Cần chọn mục tiêu."; return false; }
+        if (spec?.Targeting == SkillTargeting.Ally)
+        {
+            target ??= caster;
+            if (!target.IsAlive || !target.IsPlayer || target.Team != caster.Team) { error = "Mục tiêu không hợp lệ."; return false; }
+        }
         if (target != null && skill.TargetRequirements.FirstOrDefault(r => !r.IsMet(target, caster)) is { } failed)
         { error = failed.Message.Length > 0 ? failed.Message : "Mục tiêu không hợp lệ."; return false; }
         // vTmo/vpsa8/jhhh8: không trỏ vào Cương Thi của mình thì lệnh bị dừng (không tốn gì).
@@ -534,6 +539,10 @@ public sealed partial class CombatWorld
         if (eff.Buff.IsDebuff && eff.TargetTeam == TargetTeam.Enemy)
             recipients = SkillHitShapeResolver.Select(eff, caster, res.OriginX, res.OriginZ, res.DirX, res.DirZ,
                 res.TargetX, res.TargetZ, target, AllEntities());
+        else if (eff.Shape == SkillShape.Single && eff.TargetTeam == TargetTeam.Ally)
+            // Buff một đồng đội được chọn (Linh Cổ): đúng mục tiêu của lần thi triển, không lan ra xung quanh.
+            recipients = SkillHitShapeResolver.Select(eff, caster, res.OriginX, res.OriginZ, res.DirX, res.DirZ,
+                res.TargetX, res.TargetZ, target ?? caster, AllEntities());
         else
             recipients = HealTargets(caster, eff, res);
         if (eff.RemoveTargetBuffIds.Count > 0)

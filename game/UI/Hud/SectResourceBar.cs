@@ -12,7 +12,7 @@ namespace VLKT.UI;
 /// JASS punx/Vfl(…, DM0, …)). Nộ Khí / Tụ Khí có thêm thanh chia ô theo tối đa (10 + yếu quyết).
 /// Thiếu Lâm Võ Tông: Tụ Khí (Sne, chữ xanh ngọc) · Minh Giáo Thánh Chiến: Nộ Khí (DyD, chữ đỏ) ·
 /// Thiếu Lâm Thiền Tông: Thiên Phật Châu + Phá Ma Chú · Dương Môn Cung Kỵ: Bao Tên · Nga My Phật Gia: Xá Lợi Kim Đơn ·
-/// Đường Môn Ám Khí: Cơ Quan + Ám Khí · Ngũ Độc Tà Hiệp: Trị Tà Linh · Ngũ Độc Cổ Sư: số Cổ đang có.
+/// Đường Môn Ám Khí: Cơ Quan + Ám Khí · Ngũ Độc Tà Hiệp: Trị Tà Linh · Ngũ Độc Cổ Sư: Cổ Mẫu (chân dung, tên theo hệ, số là độ đói khát như zFP: xanh &gt; 50, vàng &gt; 30, đỏ ≤ 30).
 /// </summary>
 public partial class SectResourceBar : HBoxContainer
 {
@@ -43,7 +43,7 @@ public partial class SectResourceBar : HBoxContainer
         },
         ["ngu_doc:ta_hiep"] = new[] { new Spec(Kind.TaLinh, "Trị Tà Linh", "icons/shop/STIButton_TaLinh.png", new Color(0.70f, 0.55f, 1.0f),
             "Điểm yêu cầu để triệu hồi Cương Thi, tăng lên theo chỉ số thân pháp và cấp kỹ năng Tà Linh Tâm Pháp.") },
-        ["ngu_doc:co_su"] = new[] { new Spec(Kind.Co, "Cổ", "ui/comau/CoMau_0.png", UiColors.Good, "Cổ do Cổ Mẫu sinh ra, Ngũ Độc Cổ Sư dùng để thi triển kỹ năng.") },
+        ["ngu_doc:co_su"] = new[] { new Spec(Kind.Co, "Cổ Mẫu", "ui/comau/CoMau_0.png", UiColors.Good, "Cổ Mẫu sinh sản các loại cổ sử dụng thi triển kỹ năng Cổ Sư. Độ đói khát dưới 30 thì không sinh sản.") },
     };
 
     private string _key = "\0";
@@ -84,6 +84,7 @@ public partial class SectResourceBar : HBoxContainer
         private readonly Label _name = new() { MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
         private readonly PipBar? _pips;
         private string _tip = "";
+        private string _portraitKey = "";
 
         public Chip(Spec spec)
         {
@@ -144,9 +145,23 @@ public partial class SectResourceBar : HBoxContainer
                 }
                 case Kind.Co:
                 {
+                    // Ad[3] của map gốc (zFP/oSp6e): icon = chân dung Cổ Mẫu, số = độ đói khát "N/30", tooltip = hệ + số cổ.
                     var st = e.CoMau ?? s.Progression.CoMau;
-                    int n = st == null ? 0 : CoMauRules.DisplayOrder.Sum(st.Count);
-                    SetCount(n, st == null ? "" : "\n" + CoMauRules.CountsText(st));
+                    if (st == null) { SetCount(0, ""); break; }
+                    var (title, portrait) = CoMauRules.Look(st, e.MatTich.UO(2));
+                    if (portrait != _portraitKey)
+                    {
+                        _portraitKey = portrait;
+                        _icon.Texture = UiAssets.Ui($"comau/{portrait}.png") ?? UiAssets.Load(_spec.Icon);
+                    }
+                    int h = st.Hunger;
+                    var hc = h > 50 ? new Color(0.5f, 1f, 0f) : h > CoMauRules.MinHungerToBreed ? new Color(1f, 1f, 0f) : new Color(1f, 0f, 0f);
+                    _num.Text = h.ToString();
+                    _num.AddThemeColorOverride("font_color", hc);
+                    _name.Text = title;
+                    _icon.Modulate = Colors.White;
+                    _tip = $"[b]{title}[/b]  Độ đói khát: [color=#{hc.ToHtml(false)}]{h}/{CoMauRules.MinHungerToBreed}[/color]\n{_spec.Desc}\n\n"
+                        + $"{CoMauRules.LineageText(st)}\n\n{CoMauRules.CountsText(st)}";
                     break;
                 }
             }

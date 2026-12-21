@@ -14,6 +14,9 @@ public static class SkillTargeting
     public const string Self = "self";
     /// <summary>Cần một kẻ địch (đang chọn hoặc gần chuột nhất).</summary>
     public const string Unit = "unit";
+    /// <summary>Một anh hùng phe mình: đồng đội gần chuột / đang chọn, không có thì chính mình (ANcl targs "friend,self",
+    /// JASS lọc IsUnitType HERO, vd. Linh Cổ mw38y).</summary>
+    public const string Ally = "ally";
 }
 
 /// <summary>Một lần đổi động tác giữa chiêu (SetUnitAnimation / SetUnitTimeScale trong vòng lặp của map gốc).</summary>

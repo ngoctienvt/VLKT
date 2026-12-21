@@ -117,13 +117,14 @@ public partial class CoMauWindow : GameWindow
         var s = _main.Net.LocalSession;
         if (s == null || _title == null) return;
         var st = s.Progression.CoMau;
-        var (title, portrait) = CoMauRules.Look(st, s.Entity.MatTich.UO(2));
+        bool uo2 = s.Entity.MatTich.UO(2);
+        var (title, portrait) = CoMauRules.Look(st, uo2);
         _title.Text = title;
         _portrait.Texture = UiAssets.Ui($"comau/{portrait}.png");
         _portrait.Visible = _portrait.Texture != null;
         _hunger.Text = $"Độ đói khát: {st.Hunger}/100";
         string breed = CoMauRules.IntervalFor(s.Entity, _main.Content.Skills) is { } interval
-            ? CoMauRules.BreedLine(st, interval)
+            ? CoMauRules.BreedLine(st, interval, uo2)
             : "Học Dưỡng Cổ Bí Thuật để Cổ Mẫu sinh sản.";
         if (st.Hunger < CoMauRules.MinHungerToBreed) breed += "\nĐộ đói khát thấp hơn 30, Cổ Mẫu không sinh sản!";
         _info.Text = $"{CoMauRules.LineageText(st)}\n\n{breed}\n\n{CoMauRules.CountsText(st)}";
