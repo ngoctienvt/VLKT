@@ -117,9 +117,11 @@
           ],
           "sources": {
             "timing": "jass:rZf4 7 ticks between launches, zmH Z+100, wC5a 22 steps × 40wc3 first collision r100, zmL D5P r140 on victim without W9",
-            "damage": "jass:zm2 z8y(3.5+1.5L) (L1=500%), 2 đợt r=$64=100wc3 (rộng 3.125m), zmz +30 tốc đánh 5s; proc *2.0"
+            "damage": "jass:zm2 z8y(3.5+1.5L) (L1=500%), 2 đợt r=$64=100wc3 (rộng 3.125m), zmz +30 tốc đánh 5s; proc *2.0",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "hitMult": 2
+          "hitMult": 2,
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",
@@ -480,7 +482,8 @@
           ],
           "sources": {
             "buff": "jass:zxa/zdv 30s +13+3L% tốc đánh & tốc xuất chiêu; proc miễn choáng/điểm huyệt"
-          }
+          },
+          "casterKpPerReceiverXg": 0.15
         }
       ],
       "cast": {
@@ -495,7 +498,7 @@
       },
       "sources": {
         "vfx": "jass:sKee1/zdv NMK_buffcast4.mdl + NMK_buff7.mdl",
-        "sectGearXg": "jass:zdv L66222 B2==5 và Xg>0: KP += Xg×15 trong lúc buff (TiLePhatDongPhuPct +.15). Gần đúng: dùng Xg của người thi triển, cộng cho mọi người nhận buff (JASS chỉ người nhận Nga My Kiếm có Xg)."
+        "sectGearXg": "jass:zdv L66222 B2[lk]==5 (người thi triển) và Xg của người nhận (DJ6) > 0: KP[lk] (người thi triển) += 15×Xg người nhận, gỡ khi buff người đó hết."
       },
       "matTich": [
         {
@@ -515,13 +518,6 @@
           "op": "set",
           "caoCap": true,
           "scale": 0.01
-        },
-        {
-          "gate": "Xg",
-          "path": "Effects[0].BuffMods[5].Base",
-          "op": "set",
-          "base": 0,
-          "scale": 0.15
         }
       ]
     },
@@ -1240,7 +1236,8 @@
         "animSpeed": 1,
         "animHasteFactor": 0.5,
         "channelSeconds": 1,
-        "anim": "Spell One"
+        "anim": "Spell One",
+        "barLabel": "Kim Đỉnh Công"
       },
       "effects": [
         {
@@ -1263,7 +1260,8 @@
           "dotScalePerLevel": 6,
           "dotPotentialKind": "NoiCong",
           "sources": {
-            "all": "jass:pBj2/zmA/zmC + oJ0mi B2==5 (mana 80+20L, cd 8s, channel 1s/(1+Bu), r=400wc3, z8y(7+3L), DoT (20+6L)*Int 10s)"
+            "all": "jass:pBj2/zmA/zmC + oJ0mi B2==5 (mana 80+20L, cd 8s, channel 1s/(1+Bu), r=400wc3, z8y(7+3L), DoT (20+6L)*Int 10s)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "procs": [
             {
@@ -1277,7 +1275,8 @@
           "caoCap": {
             "damageMultBase": 1.1,
             "damageMultPerRl": 0.03
-          }
+          },
+          "element": "VoHe"
         },
         {
           "kind": "Heal",
@@ -1296,7 +1295,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:HxCS/pBj2/zmA + oJ0mi B2==5"
+        "handler": "jass:HxCS/pBj2/zmA + oJ0mi B2==5",
+        "castBar": "jass:VaE thanh thi triển \"Kim Đỉnh Công\""
       }
     }
   }

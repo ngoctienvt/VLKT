@@ -86,7 +86,12 @@ public sealed partial class CombatWorld
             caster.ComboWindows[skill.Id] = (Time + skill.ComboOpenDelay, Time + skill.ComboOpenDelay + skill.ComboOpenSeconds);
         ReactiveBuffRules.OnCast(caster, skill.Id);
         if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
-        if (spec != null && spec.Anim != "") PlayClip(caster, spec.Anim, spec.AnimSpeedFor(caster.GetEffectiveStats().TocDoXuatChieuPct), Math.Max(0.58, spec.HoldSeconds));
+        if (spec != null && spec.Anim != "")
+        {
+            var st = caster.GetEffectiveStats();
+            double animHaste = st.TocDoXuatChieuPct + (spec.AnimHasteTrapSpeed ? st.TrapSpeedPct : 0);
+            PlayClip(caster, spec.Anim, spec.AnimSpeedFor(animHaste), Math.Max(0.58, spec.HoldSeconds));
+        }
         else caster.TriggerAction("Spell", 0.58);
 
         var res = new SkillCastResult
@@ -114,10 +119,17 @@ public sealed partial class CombatWorld
                 if (!skill.IsProcOnlyEffect(i))
                     BuildEffect(caster, skill, skill.Effects[i], i, lv, target, res, immediate);
 
-        if (skill.Dance != null) { caster.DanceSkillId = skill.Id; caster.DanceCastId = res.CastId; }
+        if (skill.Dance != null)
+        {
+            caster.DanceSkillId = skill.Id; caster.DanceCastId = res.CastId;
+            // Thanh VaE của vũ đạo (Linh Miêu Vận 5 s, Mị Hoa 3 s...): độ dài cố định, tắt khi vũ đạo kết thúc.
+            if (skill.Cast is { BarLabel.Length: > 0 } bs)
+                OnChannel?.Invoke(new ChannelRecord(res.CastId, caster.Id, skill.Id, "dance", bs.BarSeconds, 0, null, bs.BarSeconds));
+        }
         OnCast?.Invoke(res);
         if (spec != null && spec.HoldSeconds > 0) StartChannel(caster, skill, res, target, lv);
         if (spec != null && spec.FormSeconds > 0) StartForm(caster, skill, res.CastId);
+        if (spec is { AnimSteps.Count: > 0 }) ScheduleAnimSteps(caster, spec, res.CastId);
         foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
         if (skill.ControlImmuneIfCasterBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == skill.ControlImmuneIfCasterBuff))
             GrantCastControlImmunity(caster, skill, res, spec);
@@ -189,6 +201,7 @@ public sealed partial class CombatWorld
         CombatEntity? target, SkillCastResult res, List<PendingStrike> immediate)
     {
         double dmgMult = 1.0, stun = eff.StunSeconds, extraBuffDur = 0;
+        ScheduleOriginCapture(caster, eff, res.CastId, idx);
         if (eff.PetDetonate is { } pd) dmgMult *= TryDetonatePet(caster, skill, pd, lv, target, res, immediate);
         int extraWaves = 0;
         bool kbGuaranteed = false;
@@ -380,6 +393,7 @@ public sealed partial class CombatWorld
                 if (previousLaunch != null) previousLaunch.NextLaunch = p;
                 previousLaunch = p;
             }
+            ScheduleLaunchOriginCapture(p, eff);
             if (p.DueAt <= Time) immediate.Add(p);
             else { _pending.Add(p); res.ScheduledStrikes++; }
         }
@@ -552,6 +566,7 @@ public sealed partial class CombatWorld
                 if (rd == null) continue;
                 r.Buffs.Replace(rd, caster.Id); RaiseBuffGiven(r, rd, res);
             }
+            GrantCasterKpFromReceivers(caster, eff, list, def, res);
             return;
         }
         if ((eff.BuffOwnStatMods.Count > 0 || (eff.CaoCap?.SelfOwnStatMods.Count > 0)) && !eff.Buff.IsDebuff)
@@ -583,6 +598,24 @@ public sealed partial class CombatWorld
             if (eff.BuffStacksFromEnemiesRadius > 0 && r.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == def.Id) is { } inst)
                 inst.Stacks = AllEntities().Count(x => x.IsAlive && x.Team != caster.Team
                     && double.Hypot(x.X - res.TargetX, x.Z - res.TargetZ) <= eff.BuffStacksFromEnemiesRadius);
+        }
+    }
+
+    /// <summary>zdv (NMK ô 7): người nhận có Xg &gt; 0 thì KP của người thi triển +15×Xg người nhận trong thời gian buff.</summary>
+    private void GrantCasterKpFromReceivers(CombatEntity caster, SkillEffectDef eff, List<CombatEntity> receivers, BuffDefinition def, SkillCastResult res)
+    {
+        if (eff.CasterKpPerReceiverXg <= 0) return;
+        foreach (var r in receivers)
+        {
+            double xg = r.GetEffectiveStats().SectGearSpecial;
+            if (xg <= 0) continue;
+            string id = def.Id + ":kp:" + r.Id;
+            var b = new BuffDefinition
+            {
+                Id = id, Name = def.Name, Duration = def.Duration, Dispellable = false, IconPath = def.IconPath,
+                Modifiers = { new StatModifier(id, StatKey.TiLePhatDongPhuPct, eff.CasterKpPerReceiverXg * xg) }
+            };
+            caster.Buffs.Replace(b, caster.Id);
         }
     }
 
@@ -805,7 +838,8 @@ public sealed partial class CombatWorld
         if (ci.Controls == ControlStatus.None && !ci.Knockback && ci.ControlImmunePct == 0) return;
         double last = _pending.Where(p => p.CastId == res.CastId).Select(p => p.DueAt).DefaultIfEmpty(Time).Max();
         double hold = ChannelOf(caster) is { } ch && ch.Skill == skill ? ch.Hold : spec?.HoldSeconds ?? 0;
-        double seconds = Math.Max(Math.Max(last - Time, res.DashSeconds), hold);
+        double seconds = ci.DashOnly ? res.DashSeconds : Math.Max(Math.Max(last - Time, res.DashSeconds), hold);
+        if (ci.DashOnly && seconds <= 0) return;
         string id = CastImmunityBuffId(skill);
         var b = new BuffDefinition
         {

@@ -72,7 +72,8 @@ public sealed class BossPhase5Batch6Tests
         var zo7 = Assert.Single(MobSkillCatalog.For("n0C8")!.Line!.Effects);
         Assert.True(zo7.MissileCarriesCaster);
         Assert.Equal(.2, zo7.DamagePerPreviousTarget, 8);
-        Assert.Equal(7, Assert.Single(zo7.OnHit).OnHitChancePct, 8);
+        Assert.Equal(7, zo7.OnHitChancePct, 8);
+        Assert.True(zo7.OnHitChanceOncePerCast);
 
         var zO = MobSkillCatalog.For("n0DY")!.Line!.Effects;
         Assert.Equal(9, zO.Count);

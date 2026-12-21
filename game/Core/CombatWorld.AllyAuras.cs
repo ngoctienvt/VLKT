@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace VLKT.Core;
@@ -16,6 +17,7 @@ public sealed partial class CombatWorld
         if (_allyAuraTimer > 0) return;
         _allyAuraTimer = AllyAuraRefresh;
         var all = AllEntities().Where(e => e.IsAlive).ToList();
+        TickEnemyAuras(all);
         foreach (var holder in all)
         {
             foreach (var b in holder.Buffs.ActiveBuffs.Where(b => b.Def.AllyAuraRadius > 0 && b.Def.AllyAuraStats.Count > 0).ToList())
@@ -35,6 +37,36 @@ public sealed partial class CombatWorld
                     ally.Buffs.Replace(aura, holder.Id);
                 }
             }
+        }
+    }
+
+    private readonly HashSet<(string entity, string buff)> _enemyAuraShown = new();
+
+    /// <summary>Hào quang âm (BuffDefinition.EnemyAuraRadius): làm mới buff lên kẻ địch trong vùng; báo buff vào/ra để dựng hình.</summary>
+    private void TickEnemyAuras(List<CombatEntity> all)
+    {
+        foreach (var holder in all)
+        {
+            foreach (var b in holder.Buffs.ActiveBuffs.Where(b => b.Def.EnemyAuraRadius > 0 && b.Def.EnemyAuraBuff != null).ToList())
+            {
+                var def = b.Def.EnemyAuraBuff!.CloneDefinition();
+                def.Duration = AllyAuraRefresh * 2;
+                def.Dispellable = false;
+                foreach (var foe in all)
+                {
+                    if (foe.Team == holder.Team) continue;
+                    if (double.Hypot(foe.X - holder.X, foe.Z - holder.Z) > b.Def.EnemyAuraRadius) continue;
+                    foe.Buffs.Replace(def, holder.Id);
+                    if (_enemyAuraShown.Add((foe.Id, def.Id))) RaiseBuff(new BuffRecord(foe.Id, def.Id, b.Remaining, true));
+                }
+            }
+        }
+        foreach (var key in _enemyAuraShown.ToList())
+        {
+            var e = all.FirstOrDefault(x => x.Id == key.entity);
+            if (e != null && e.Buffs.ActiveBuffs.Any(x => x.Def.Id == key.buff)) continue;
+            _enemyAuraShown.Remove(key);
+            RaiseBuff(new BuffRecord(key.entity, key.buff, 0, false));
         }
     }
 }

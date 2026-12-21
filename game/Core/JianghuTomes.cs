@@ -149,6 +149,9 @@ public static class JianghuTomeRules
     /// czx32 (4 Khai Sơn, z8U ngoại), iYqn (1 Thái Tổ Trường Quyền, z8U), xOgu (3 Trung Bình, z8y nội), uHi25 (2 Tượng Hình, z8y):
     /// mỗi lần vung đòn đánh thường gây thêm (1.4 + 0.6×cấp) công kích lên mục tiêu. 1/2 cần cận chiến (DPk), 3/4 cần tầm xa.
     /// </summary>
+    /// <summary>zO3/zO4/zBO/zdl gọi VrK(..., fZ): đòn phụ của phổ 1–4 là Vô hệ.</summary>
+    public const ElementType BasicAttackElement = ElementType.VoHe;
+
     public static (DamageKind Kind, double Mult)? BasicAttackBonus(int c8, int level, int b2)
     {
         if (c8 is < 1 or > 4 || level <= 0) return null;

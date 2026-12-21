@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Godot;
+using VLKT.Core;
 
 namespace VLKT.Tools;
 
@@ -22,10 +23,16 @@ public partial class VfxLab
     {
         _rawDir = raw;
         var opt = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-        string sectFile = Path.Combine(raw, "sect-models.json");
-        if (File.Exists(sectFile))
-            foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(sectFile), opt) ?? new())
-                _heroes.Add(new ActorEntry(kv.Key, kv.Value, 1f, kv.Key));
+        // Mọi nhân vật chơi được: 19 nhánh (unit hero H000..H00I của map gốc), kỹ năng lọc theo nhánh.
+        foreach (var sect in _content.Sects.Values)
+            foreach (var br in sect.Branches)
+            {
+                int b2 = KinhMachCatalog.ResolveWc3SectIndex(sect.Id, br.Id);
+                if (HeroModels.ForB2(b2) is not { } glb) continue;
+                if (!_content.Skills.Values.Any(s => s.SectId == sect.Id && s.Branch == br.Id)) continue;
+                if (_heroes.Any(h => h.Glb == glb)) continue;
+                _heroes.Add(new ActorEntry($"{sect.Name} · {br.Name}", glb, 1f, $"{sect.Id}:{br.Id}"));
+            }
         string unitFile = Path.Combine(raw, "unit-models.json");
         if (File.Exists(unitFile))
             foreach (var kv in JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(File.ReadAllText(unitFile), opt) ?? new())
@@ -39,7 +46,7 @@ public partial class VfxLab
 
     private void SetupActorUi(Container v)
     {
-        v.AddChild(new Label { Text = "Phái (nhân vật + kỹ năng thanh dưới):" });
+        v.AddChild(new Label { Text = "Nhân vật (phái · nhánh, kỹ năng ở thanh dưới):" });
         _heroPick = Pick(v, _heroes, i => { SetCaster(i < 0 ? null : _heroes[i]); SelectSect(i < 0 ? "" : _heroes[i].Id); });
         v.AddChild(new Label { Text = "Mục tiêu / boss (đứng cách 6 m):" });
         _bossPick = Pick(v, _bosses, i => SetTarget(i < 0 ? null : _bosses[i]));
@@ -77,12 +84,16 @@ public partial class VfxLab
         return n;
     }
 
+    private ActorEntry? _casterEntry;
+
     private void SetCaster(ActorEntry? e)
     {
+        _casterEntry = e;
         _caster?.QueueFree(); _caster = null; _anim.Clear();
         if (_dummy != null) _dummy.Visible = e == null;
-        if (e == null) return;
+        if (e == null) { RefreshCompareActors(); return; }
         _caster = LoadActor(e, Vector3.Zero, out _casterScale);
+        RefreshCompareActors();
         if (_caster == null) return;
         _caster.RotationDegrees = new Vector3(0, 90, 0);
         var ap = FindPlayer(_caster);
@@ -91,11 +102,15 @@ public partial class VfxLab
         PlayClip(_caster, _anim, "stand");
     }
 
+    private ActorEntry? _targetEntry;
+
     private void SetTarget(ActorEntry? e)
     {
+        _targetEntry = e;
         _targetActor?.QueueFree(); _targetActor = null;
-        if (e == null) return;
+        if (e == null) { RefreshCompareActors(); return; }
         _targetActor = LoadActor(e, new Vector3(6, 0, 0), out _targetScale);
+        RefreshCompareActors();
         if (_targetActor == null) return;
         _targetActor.RotationDegrees = new Vector3(0, -90, 0);
         var ap = FindPlayer(_targetActor);

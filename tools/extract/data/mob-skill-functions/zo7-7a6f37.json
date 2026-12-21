@@ -23,10 +23,13 @@
         "waves": 5,
         "waveInterval": 1.0,
         "feMult": 0.8,
-        "element": "Thuy",
-        "onHitChancePct": 7
+        "element": "Thuy"
       }
-    ]
+    ],
+    "element": "VoHe",
+    "onHitChancePct": 7,
+    "onHitChanceOncePerCast": true,
+    "missileCarryMaxDistance": 4.6875
   },
   "vfx": [
     {
@@ -47,6 +50,9 @@
     "geometry": "jass:zo7 Dob=7, iekxp aAz1=50wc3/flaj, SetUnitX/Y khi Dob>=2 và Vel, r300 nhóm Doa",
     "damage": "jass:iekxp VrK fW FE×Dor, Dor+=.2 mỗi mục tiêu",
     "proc": "jass:zo7 ysdc=WG(0)+7+KP(0); zoS/dpf4 5 lần mỗi 32 flaj VrK fW .8FE fM",
-    "vfx": "jass:zo7 DoW=DGT_bonlangthuong.mdl scale 3.5; iekxp DoI=DGT_slide.mdl"
+    "vfx": "jass:zo7 DoW=DGT_bonlangthuong.mdl scale 3.5; iekxp DoI=DGT_slide.mdl",
+    "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN → Vô hệ (bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ boss)",
+    "procRoll": "jass:zo7 DoP: ysdc lăn một lần lúc thi triển, phát động thì mọi mục tiêu trúng đều dính DoT",
+    "carry": "jass:iekxp SetUnitX/Y chỉ khi Dob>=2: boss đi theo 6 nhịp đầu (300wc3), nhịp 7 chỉ quét"
   }
 }

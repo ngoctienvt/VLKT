@@ -15,10 +15,31 @@ public sealed class VfxModelLibrary
 
     private readonly string _modelsDir;
 
+    /// <summary>VFX thay thế từ file ngoài (data/vfx-custom/overrides.json); null = không dùng.</summary>
+    public VLKT.Core.VfxOverrideSet? Overrides { get; set; }
+    public string OverridesDir { get; set; } = "";
+    /// <summary>false = luôn dựng model gốc (để so sánh trong phòng thử).</summary>
+    public bool UseOverrides { get; set; } = true;
+
+    /// <summary>Thư mục VFX thay thế mặc định: &lt;repo&gt;/vfx-custom (data/raw là &lt;repo&gt;/data/raw; data/ bị gitignore nên để ngoài).</summary>
+    public static string DefaultOverridesDir(string rawDataDir) =>
+        Path.GetFullPath(Path.Combine(rawDataDir, "..", "..", "vfx-custom"));
+
+    /// <summary>Nạp overrides.json rồi áp các bước thay thế vào dữ liệu chiêu; trả số mục.</summary>
+    public int LoadOverrides(IEnumerable<VLKT.Core.SkillDefinition> skills, string? dir = null)
+    {
+        OverridesDir = dir ?? OverridesDir;
+        try { Overrides = VLKT.Core.VfxOverrideSet.Load(OverridesDir); }
+        catch (System.Exception ex) { GD.PushWarning($"[VFX] overrides.json lỗi: {ex.Message}"); Overrides = null; return 0; }
+        Overrides.ApplyTo(skills);
+        return Overrides.Models.Count + Overrides.Steps.Count;
+    }
+
     public VfxModelLibrary(string rawDataDir)
     {
         _vfxDir = Path.Combine(rawDataDir, "vfx");
         _modelsDir = Path.Combine(rawDataDir, "models");
+        OverridesDir = DefaultOverridesDir(rawDataDir);
         Mdx.MdxMaterials.TextureDir = Path.Combine(_vfxDir, "tex");
     }
 
@@ -26,6 +47,13 @@ public sealed class VfxModelLibrary
     public Mdx.MdxEffect? SpawnEffect(string modelName, float holdSeconds)
     {
         if (string.IsNullOrEmpty(modelName)) return null;
+        if (Overrides != null)
+        {
+            var entry = Overrides.Resolve(modelName, UseOverrides, out string original);
+            if (entry != null && CustomVfxFactory.Create(entry, OverridesDir, holdSeconds) is { } custom) { LoadedCount++; return custom; }
+            modelName = original;
+            if (string.IsNullOrEmpty(modelName)) return null;
+        }
         string file = FileFor(modelName);
         var fx = Mdx.MdxEffect.Create(file, holdSeconds);
         if (fx != null) LoadedCount++; else { MissingCount++; MissingNames.Add(modelName); }
@@ -59,6 +87,13 @@ public sealed class VfxModelLibrary
     public Node3D? Spawn(string modelName, Color tint)
     {
         if (string.IsNullOrEmpty(modelName)) return null;
+        if (Overrides != null)
+        {
+            var entry = Overrides.Resolve(modelName, UseOverrides, out string original);
+            if (entry != null && CustomVfxFactory.Create(entry, OverridesDir, 0) is { } custom) return custom;
+            modelName = original;
+            if (string.IsNullOrEmpty(modelName)) return null;
+        }
         string key = $"{modelName}|{tint.ToHtml()}";
         if (!_templates.TryGetValue(key, out var tmpl) || (tmpl != null && !GodotObject.IsInstanceValid(tmpl)))
         {

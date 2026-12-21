@@ -119,8 +119,10 @@
           ],
           "sources": {
             "damage": "jass:zEb z8U(1.05+0.45L), mũi đầu ở 0",
-            "movement": "jass:zE0 30wc3/flaj=15m/s, tU4o=900wc3, r=80"
-          }
+            "movement": "jass:zE0 30wc3/flaj=15m/s, tU4o=900wc3, r=80",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "Projectile",
@@ -159,8 +161,10 @@
             }
           ],
           "sources": {
-            "timing": "jass:xwe7 DTZ .16 rồi .12 (6 và 4 nhịp flaj), DTY=2, phát động 6"
-          }
+            "timing": "jass:xwe7 DTZ .16 rồi .12 (6 và 4 nhịp flaj), DTY=2, phát động 6",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -348,8 +352,10 @@
             }
           ],
           "sources": {
-            "movement": "jass:aVfqk xz77o=30wc3/flaj=15m/s, fScy=900wc3, r=$64"
-          }
+            "movement": "jass:aVfqk xz77o=30wc3/flaj=15m/s, fScy=900wc3, r=$64",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",
@@ -509,9 +515,11 @@
             }
           ],
           "sources": {
-            "damage": "jass:zEf z8U(5.6+2.4L) (L1=800%), qGklb r=$FA=250wc3=3.90625m, debuff 8s -30% tốc chạy & -9+3L% né tránh"
+            "damage": "jass:zEf z8U(5.6+2.4L) (L1=800%), qGklb r=$FA=250wc3=3.90625m, debuff 8s -30% tốc chạy & -9+3L% né tránh",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "delay": 0.5
+          "delay": 0.5,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -723,8 +731,10 @@
           ],
           "sources": {
             "damage": "jass:zOC z8U(11.2+4.8L)",
-            "movement": "jass:wwrqv eOcb=30wc3/flaj=15m/s, sSq53=1000wc3, DzO=100"
-          }
+            "movement": "jass:wwrqv eOcb=30wc3/flaj=15m/s, sSq53=1000wc3, DzO=100",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "Projectile",
@@ -774,8 +784,10 @@
           "bonusVsTargetBuff": "debuff_dgc_trien_van",
           "bonusVsTargetBuffMult": 1.5,
           "sources": {
-            "proc": "jass:zOK ysdc=L+7+KP cap80 → ×2, DzO=$96 xuyên thấu, OV=1.5 với Dz1"
-          }
+            "proc": "jass:zOK ysdc=L+7+KP cap80 → ×2, DzO=$96 xuyên thấu, OV=1.5 với Dz1",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1085,11 +1097,23 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell One",
-        "requiresMount": true
+        "requiresMount": true,
+        "animSpeed": 0.5,
+        "animSteps": [
+          {
+            "at": 0.03125,
+            "anim": "Attack",
+            "speed": 0.5,
+            "every": 1,
+            "count": 5
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl",
-        "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\""
+        "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5}",
+        "animSteps": "jass:pGt3 S0Y==32 mỗi 32×flaj \"attack\" trong 5s, time scale .5"
       },
       "itemCost": {
         "itemId": "orig_12_bao_ten",
@@ -1184,7 +1208,8 @@
           "sources": {
             "damage": "jass:zdh/uOil z8U(2.1+0.9L) (L1=300%), r=$96=150wc3 (rộng 4.6875m); proc Lưu Quang Tứ Tán *1.7 + zzh(100%,2s)",
             "timing": "jass:qSgi .0625s, SMe=32, SMs=26 → 26 mũi từ .4375s",
-            "movement": "jass:zdy/uOil 30wc3/flaj, aIpll=900wc3, xuất phát 100wc3 lệch mZ×10°"
+            "movement": "jass:zdy/uOil 30wc3/flaj, aIpll=900wc3, xuất phát 100wc3 lệch mZ×10°",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "delay": 0.4375,
           "randomOriginFromCaster": true,
@@ -1207,7 +1232,8 @@
             60
           ],
           "bonusVsTargetBuff": "debuff_dgc_trien_van",
-          "bonusVsTargetBuffMult": 1.5
+          "bonusVsTargetBuffMult": 1.5,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1273,7 +1299,7 @@
       ],
       "sources": {
         "reactiveBuff": "jass:L105911 bộ xử lý sát thương: anh hùng có F21o và máu/máu tối đa <=.2 thì zOJ: gắn XfsF (sát thương = 0) tới khi DsT (=L, trừ 1 mỗi giây) về 0, tức L+1 giây; F21o trở lại sau $B9-5L giây.",
-        "unmodeled": "Mô tả ghi giải hiệu ứng xấu nhưng zOJ không giải. Sát thương độc theo nhịp chưa đi qua bước này."
+        "dotTicks": "jass: độc gây bằng VrK nên cũng qua bộ xử lý sát thương → XfsF chặn cả nhịp độc"
       },
       "reactiveBuff": {
         "onDamaged": true,
@@ -1368,10 +1394,18 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Three"
+        "anim": "Spell Three",
+        "animSteps": [
+          {
+            "at": 1.0,
+            "anim": "Spell Slam",
+            "speed": 1
+          }
+        ]
       },
       "sources": {
-        "vfx": "jass:zFX DGC_phuonghoang5.mdl + DGC_bavuongtieneffect2.mdl"
+        "vfx": "jass:zFX DGC_phuonghoang5.mdl + DGC_bavuongtieneffect2.mdl",
+        "animSteps": "jass:spvl5 SnE==3 (nhịp 2 × 16×flaj) \"spell slam\""
       },
       "matTich": [
         {
@@ -1486,8 +1520,7 @@
         }
       ],
       "sources": {
-        "handler": "jass:Jm6y/znw + oJ0mi B2==4",
-        "unmodeled": "Điều kiện chỉ thi triển khi cưỡi ngựa (KW) chưa ép để tiện kiểm thử"
+        "handler": "jass:Jm6y/znw + oJ0mi B2==4"
       }
     }
   }

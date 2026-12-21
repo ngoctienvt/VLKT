@@ -353,6 +353,9 @@ public partial class NpcDialogWindow : GameWindow
             case 141: // Nhiệm Vụ Dã Tẩu tại NPC (z19)
                 _main.Net.DoUiAction("event_npc", optId.ToString(), _binding?.UnitId ?? _rawUnitId ?? "");
                 break;
+            case 133: // Nhiệm Vụ Bang Hội (z_Q)
+                _main.Net.DoUiAction("guild_quest");
+                break;
             case 146: // Ngọn Lửa Ngũ Sắc (z1J)
                 _main.Net.DoUiAction("thanh_hoa");
                 break;

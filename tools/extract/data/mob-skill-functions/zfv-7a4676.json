@@ -5,11 +5,12 @@
   "jass": "zFv -> hM1ig",
   "effect": {
     "damageKind": "Physical",
-    "element": "Hoa"
+    "element": "VoHe"
   },
   "sources": {
     "damage": "jass:z0X FE x20, hM1ig VrK fW FE fZ; zFv 7% x2",
     "geometry": "zFv DrF/Drc snapshot, r280; hM1ig 5 x 4 ticks, final wave zzy 200/0.3 80% or guaranteed on proc",
-    "vfx": "zFv Dro, hM1ig zVT Dr1 chest"
+    "vfx": "zFv Dro, hM1ig zVT Dr1 chest",
+    "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN → Vô hệ (bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ boss)"
   }
 }

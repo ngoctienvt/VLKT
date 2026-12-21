@@ -136,14 +136,17 @@
         "hasteScaled": true,
         "anim": "Spell Two",
         "animSpeed": 0.5,
-        "barLabel": "Độc Thích Cốt"
+        "barLabel": "Độc Thích Cốt",
+        "animHasteFactor": 0.5,
+        "animHasteTrapSpeed": true
       },
       "sources": {
         "vfx": "jass:zcy bẫy Đường Môn",
         "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5",
         "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg).",
         "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
-        "vfxTrapModel": "jass:zcU AddSpecialEffect DMB_docthichcot.mdl tại vị trí bẫy"
+        "vfxTrapModel": "jass:zcU AddSpecialEffect DMB_docthichcot.mdl tại vị trí bẫy",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5, \"animHasteTrapSpeed\": true}"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -250,7 +253,9 @@
           "sources": {
             "damage": "jass:zo9 2.1+.9L + 3%/WG2; zoG ×1.5, nc2v 30wc3/flaj ×30 r50, zoq r100 zzy(150,.5)",
             "origin": "fux4: .3 → 10 flaj, 30wc3 at mZ*15 degrees (-6..6)",
-            "coating": "jass:zoq → zoA → dogw: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur"
+            "coating": "jass:zoq → zoA → dogw: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur",
+            "kinhMachNx30": "jass:zo9 L83458 DQN×zBI×(1+.1Nx[30])",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "delay": 0.03125,
           "sampleMissileDisc": true,
@@ -258,7 +263,8 @@
           "burstRadius": 1.5625,
           "procPerWave": true,
           "repeatOriginRadius": 0.46875,
-          "coatingChancePct": 10
+          "coatingChancePct": 10,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -296,6 +302,12 @@
           "op": "const",
           "slot": 6,
           "base": 5
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].PowerMult",
+          "op": "mul",
+          "scale": 0.1
         }
       ]
     },
@@ -373,14 +385,17 @@
         "hasteScaled": true,
         "anim": "Spell Two",
         "animSpeed": 0.5,
-        "barLabel": "Câu Hồn Tĩnh"
+        "barLabel": "Câu Hồn Tĩnh",
+        "animHasteFactor": 0.5,
+        "animHasteTrapSpeed": true
       },
       "sources": {
         "vfx": "jass:zFr bẫy Đường Môn",
         "itemCost": "jass:pq5a cần bM>=3 (1 Cơ Quan = 3), tchi trừ 3 khi gồng xong",
         "matTich": "jass:zFu/zFW S_M(COnt AOae 900 -.1) 6s nếu chưa có; W9 Dsf=qd%, uO Og=qo%",
         "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
-        "vfxTrapModel": "jass:zFa AddSpecialEffect DMB_cauhontinh.mdl tại vị trí bẫy"
+        "vfxTrapModel": "jass:zFa AddSpecialEffect DMB_cauhontinh.mdl tại vị trí bẫy",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5, \"animHasteTrapSpeed\": true}"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -484,13 +499,16 @@
         "hasteScaled": true,
         "anim": "Spell Two",
         "animSpeed": 0.5,
-        "barLabel": "Xuyên Tâm Thích"
+        "barLabel": "Xuyên Tâm Thích",
+        "animHasteFactor": 0.5,
+        "animHasteTrapSpeed": true
       },
       "sources": {
         "vfx": "jass:zn9 bẫy Đường Môn",
         "matTich": "jass:znA W9 F9=1-qd%, VgJ=R2I(6/F9); zn9 uO VgK×(1+qo%); nGe5 B01H ×(1.12+.03 WG8); sYksy bM-6, DHV[3]≤2",
         "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
-        "vfxTrapModel": "jass:znG AddSpecialEffect DMB_xuyentamthich.mdl tại vị trí bẫy"
+        "vfxTrapModel": "jass:znG AddSpecialEffect DMB_xuyentamthich.mdl tại vị trí bẫy",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5, \"animHasteTrapSpeed\": true}"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -598,13 +616,16 @@
         "hasteScaled": true,
         "anim": "Spell Two",
         "animSpeed": 0.5,
-        "barLabel": "Đoạt Phách Phiên"
+        "barLabel": "Đoạt Phách Phiên",
+        "animHasteFactor": 0.5,
+        "animHasteTrapSpeed": true
       },
       "sources": {
         "vfx": "jass:zcY bẫy Đường Môn",
         "matTich": "jass:zct r$FA×(1+qd%) W9; zzj 100/5; zcJ S95 5s, uO ED-R2I(qo%×ED) + RXxZ(GrIt AOae 900 -.3); bM-6, DHV[4]≤3",
         "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
-        "vfxTrapModel": "jass:zck AddSpecialEffect DMB_doatphachphien.mdl tại vị trí bẫy"
+        "vfxTrapModel": "jass:zck AddSpecialEffect DMB_doatphachphien.mdl tại vị trí bẫy",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5, \"animHasteTrapSpeed\": true}"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -772,14 +793,24 @@
       "cast": {
         "targeting": "facing",
         "anim": "Spell One",
-        "animSpeed": 1.25
+        "animSpeed": 1.25,
+        "channelSeconds": 1.3125,
+        "cancelStrikesOnInterrupt": true,
+        "animSteps": [
+          {
+            "at": 1.12,
+            "anim": "Attack"
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl",
         "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv, 3-5 uP (mZ×2°), 1 uM×2 (mZ×4°); proc ×1.75 (×3.5/2); girz bI-10",
         "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6",
         "sectGearXF": "jass:80817 znY XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30])."
+        "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30]).",
+        "channel": "jass:znY/jQzce windwalk, đổi lệnh → dừng",
+        "animSteps": "jass:jQzce D_8==1 (nhịp 14 × .08s) \"attack\""
       },
       "itemCost": {
         "itemId": "orig_14_am_khi",
@@ -1042,14 +1073,17 @@
         "hasteScaled": true,
         "anim": "Spell Two",
         "animSpeed": 0.5,
-        "barLabel": "Tỏa Mệnh Châm"
+        "barLabel": "Tỏa Mệnh Châm",
+        "animHasteFactor": 0.5,
+        "animHasteTrapSpeed": true
       },
       "sources": {
         "vfx": "jass:zOx bẫy Đường Môn",
         "trap": "jass:zOx/zOG r$12C, zz5 100/5 + zOq độc 3 nhịp (25+5L)×Int+Ot; ulfjx bM-9, DHV[5]≤2",
         "matTich": "jass:zOx W9 V8D×(1+qd%); zOG uO zOA rX/TO +qo% 5s nếu chưa có DHO",
         "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
-        "vfxTrapModel": "jass:zO9 AddSpecialEffect PossessionTarget.mdl tại vị trí bẫy"
+        "vfxTrapModel": "jass:zO9 AddSpecialEffect PossessionTarget.mdl tại vị trí bẫy",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5, \"animHasteTrapSpeed\": true}"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -1140,10 +1174,12 @@
           "sources": {
             "damage": "jass:zoO/aftvq gồng 2/(1+Bu)s, 10 nhịp mỗi 0.3s z8U(2.8+1.2L) (L1=400%), r=$15E=350wc3=5.46875m; proc *1.7 + 5 nhịp",
             "timing": "jass:zoB/aftvq .3 giảm flaj đến <=0: 10 nhịp, 10 hoặc 15 đợt",
-            "coating": "jass:aftvq → zom → ft6ze: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur"
+            "coating": "jass:aftvq → zom → ft6ze: WG6>0, 10%, ((9+WG6)*Int+Ot)*zBI, 3 × 32 flaj, ur",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "delay": 0.3125,
-          "coatingChancePct": 10
+          "coatingChancePct": 10,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1155,11 +1191,13 @@
         "anim": "Spell Two",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
-        "barLabel": "Mãn Thiên Hoa Vũ"
+        "barLabel": "Mãn Thiên Hoa Vũ",
+        "endAnim": "Spell Three"
       },
       "sources": {
         "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt",
-        "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30])."
+        "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30]).",
+        "animSteps": "jass:dwqdn xong gồng \"spell three\""
       },
       "itemCost": {
         "itemId": "orig_14_am_khi",
@@ -1390,7 +1428,8 @@
         "gateSeconds": 1,
         "hasteScaled": true,
         "channelSeconds": 1,
-        "anim": "Spell Three"
+        "anim": "Spell Three",
+        "barLabel": "Thiên La Liên Châu"
       },
       "effects": [
         {
@@ -1449,7 +1488,8 @@
       "sources": {
         "handler": "jass:FEqJ/zBZ/zBY + oJ0mi B2==9",
         "itemCost": "jass:hyci cần bM>=9 (3 Cơ Quan), mgje trừ 9 khi gồng xong",
-        "vfx": "jass:lXa1 CreateUnit e003 model WebTarget.mdl ×18"
+        "vfx": "jass:lXa1 CreateUnit e003 model WebTarget.mdl ×18",
+        "castBar": "jass:VaE thanh thi triển \"Thiên La Liên Châu\""
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",

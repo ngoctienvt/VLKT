@@ -34,6 +34,9 @@ public sealed partial class SkillEffectDef
     public int HomingSteps { get; set; }
     public double HomingContactRadius { get; set; }
     public double HomingStartAngleDeg { get; set; }
+    /// <summary>&gt; 0: mỗi viên tự chọn ngẫu nhiên một kẻ địch còn sống trong bán kính này quanh người thi triển lúc bắn
+    /// (eS3fu: VeD = chọn ngẫu nhiên trong GroupEnumUnitsInRange 1200wc3, không chỉ anh hùng); không có ai thì không bắn.</summary>
+    public double HomingRandomTargetRadius { get; set; }
     /// <summary>Chỉ đánh kẻ địch mang đúng hệ này (zmk bDm4: z8c(lu) == fY, chỉ địch hệ Âm).</summary>
     public ElementType? OnlyVsElement { get; set; }
     /// <summary>Đạn phóng theo đợt xuất phát từ chỗ người thi triển đứng lúc thi triển, không theo vị trí hiện tại
@@ -43,4 +46,12 @@ public sealed partial class SkillEffectDef
     /// <summary>Mỗi đạn xuất phát ở điểm ngẫu nhiên trong hình vuông cạnh 2×giá trị quanh caster, hướng ngẫu nhiên 0..360° (map gốc zLN ±800wc3).</summary>
     public double RandomOriginSquareHalf { get; set; }
     public bool LaunchFromCastOrigin { get; set; }
+    /// <summary>≥ 0: gốc của các đợt tiến (WaveAdvance) là chỗ người thi triển đứng sau chừng này giây kể từ lúc thi triển
+    /// (z2d → hdddk gọi z2E sau .5s / 1s, z2E lấy GetUnitX/Y(boss) lúc đó), không phải chỗ lúc thi triển.</summary>
+    public double WaveOriginLiveAtSeconds { get; set; } = -1;
+    /// <summary>Hàm boss: SetUnitState (trừ % sinh lực / nội lực) đứng riêng ngoài VrK nên vẫn áp khi đòn bị né.</summary>
+    public bool LossIgnoresDodge { get; set; }
+    /// <summary>&gt; 0: đạn xuất phát từ chỗ người thi triển đứng chừng này giây trước lúc bay (z2L tạo đạn tại vị trí boss
+    /// rồi chờ 16 flaj mới bay), không phải chỗ lúc bay.</summary>
+    public double LaunchOriginLeadSeconds { get; set; }
 }

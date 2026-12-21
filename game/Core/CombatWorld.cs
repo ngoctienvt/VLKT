@@ -21,6 +21,8 @@ public sealed class PendingStrike
     /// <summary>Đòn của thú tính cho chủ (Caster = chủ): thú để hồi máu theo đòn.</summary>
     public CombatEntity? SourcePet;
     public bool WaveProcResolved;
+    /// <summary>Phụ hiệu lăn theo đợt (ProcPerWave) đã phát động: mở OnHit có OnHitRequiresProc.</summary>
+    public bool WaveProcHit;
     /// <summary>Nhịp cầm khúc đã qua kiểm tra gồng / trừ nội lực (đạn bay tiếp không bị tính lại).</summary>
     public bool PulseCharged;
     public int ElementPick = -1;
@@ -31,6 +33,11 @@ public sealed class PendingStrike
     public BuffDefinition? ExtraBuff;
     /// <summary>Đạn bay dần (SkillEffectDef.TravelSpeed): quãng đường đã quét và các mục tiêu đã trúng.</summary>
     public WanderingMissile? Flight;
+    /// <summary>Đạn đuổi mục tiêu ngắm (SteerToAimTarget): −1 chưa xét, −2 không có mục tiêu (bay thẳng), ≥0 số nhịp còn lại.</summary>
+    public int SteerTicksLeft = -1;
+    public bool SteerArrived;
+    public CombatEntity? SteerTarget;
+    public double SteerX, SteerZ;
     public double TravelFrom;
     /// <summary>Đạn kéo người thi triển đã gặp điểm không đi được: quét nốt nhịp này rồi dừng.</summary>
     public bool TravelBlocked;
@@ -93,6 +100,7 @@ public sealed partial class CombatWorld
         Sink.ResolveEntity = FindEntity;
         Sink.Roll = () => Rng.NextDouble();
         Sink.OnBuffTick = OnWorldBuffTick;
+        Sink.DotMult = (src, victim, buffId) => src != null && IsPetDotBuff(buffId) ? DanHonMult(src, victim) : 1.0;
     }
 
     private readonly List<CombatEntity> _tickEntities = new();

@@ -72,6 +72,7 @@ public partial class VfxLab
         int id = ++_castSeq;
         var ctx = new VfxCastContext(_caster, Vector3.Zero, _casterScale, aim.Value, () => new[] { TargetPos });
         _player!.Begin(id, s, ctx, driveAnimation: true);
+        BeginCompare(id, s, aim.Value);
         var spec = s.Cast;
         if (spec is { FormSeconds: > 0 }) BeginForm(id, spec);
         if (spec == null || spec.HoldSeconds <= 0) return;
@@ -80,7 +81,7 @@ public partial class VfxLab
         else if (spec.BarLabel != "") _castBar.Begin(spec.BarLabel, spec.BarSeconds > 0 ? spec.BarSeconds : spec.HoldSeconds);
         _status.Text = $"{s.Name}: gồng {spec.HoldSeconds:0.##} s — click đất hoặc Esc để huỷ.";
         if (spec.Gated)
-            After((float)spec.EffectiveGate, () => { if (_channelCast == id) _player.Release(id, driveAnimation: true); });
+            After((float)spec.EffectiveGate, () => { if (_channelCast == id) { _player.Release(id, driveAnimation: true); _playerOrig?.Release(id, driveAnimation: true); } });
         After((float)spec.HoldSeconds, () =>
         {
             if (_channelCast != id) return;
@@ -96,6 +97,7 @@ public partial class VfxLab
         if (_channelCast == 0 || _player == null) return false;
         var s = _channelSkill;
         _player.Interrupt(_channelCast);
+        _playerOrig?.Interrupt(_channelCast);
         _channelCast = 0; _channelSkill = null;
         if (s?.Cast is { Gated: true } or { HoldFromPulses: true }) _castBar.Cancel();
         PlayStand();

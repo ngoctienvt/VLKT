@@ -14,29 +14,9 @@ namespace VLKT.UI;
 /// </summary>
 public partial class QuestLogWindow : GameWindow
 {
-    private sealed record ClassicQuestEntry(string Id, string Group, string Title, string NpcName, string ZoneName, int ReqLevel, string Guide, string RewardSummary);
-
-    private static readonly ClassicQuestEntry[] ClassicCatalog =
-    {
-        // Nhiệm Vụ Hoàng Kim (chuẩn VLKT 2.396)
-        new("hk_than_the", "hoang_kim", "Thân Thế Chi Mê", "Dã Tẩu", "Biện Kinh", 10, "Tìm gặp Dã Tẩu tại Biện Kinh để điều tra manh mối thân thế và nhận bí kíp sơ nhập.", "Kinh Nghiệm · Bạc · Trang bị Lam"),
-        new("hk_vi_nuoc", "hoang_kim", "Vì Nước Vì Dân", "Tướng Quân Biện Kinh", "Biện Kinh", 20, "Hỗ trợ quân Tống đẩy lùi gian tế và tiễu trừ sơn tặc ở Ngoại Ô Biện Kinh.", "Kinh Nghiệm · Công Trạng · Bạc"),
-        new("hk_hanh_hiep", "hoang_kim", "Hành Hiệp Trượng", "Sứ Giả Tàng Kiếm", "Biện Kinh", 30, "Vượt qua thử thách Tàng Kiếm Sơn Trang lần đầu để chứng tỏ bản lĩnh giang hồ.", "Tích Lũy Tàng Kiếm · Rương Trang Bị"),
-        new("hk_thien_mon", "hoang_kim", "Thiên Môn Trận", "Mục Quế Anh", "Nhạn Môn Quan", 40, "Phá giải bát quái Thiên Môn Trận, tiêu diệt tướng lĩnh địch tại tiền tuyến.", "Kinh Nghiệm lớn · Quân Công · Đá Khảm"),
-        new("hk_lan_theo", "hoang_kim", "Lần Theo Dấu Vết", "Bao Chửng", "Biện Kinh", 50, "Truy tìm tung tích thích khách và thu hồi mật thư thất lạc.", "Kinh Nghiệm · Bạc · Chân Khí"),
-        new("hk_hoang_thanh", "hoang_kim", "Hoàng Thành Tranh", "Triệu Phổ", "Biện Kinh", 60, "Bảo vệ Hoàng Thành trước đợt tập kích của cao thủ hắc đạo.", "Kinh Nghiệm · Kim Nguyên Bảo · Điểm Kinh Mạch"),
-        new("hk_phong_do", "hoang_kim", "Phong Đô Quỷ", "Đạo Sĩ Thanh Vân", "Phong Đô", 70, "Thanh trừ oán khí và hạ gục Quỷ Vương tại Phong Đô Quỷ Thành.", "Trang bị Hoàng Kim · Linh Phách Đơn"),
-        new("hk_phuong_tuong", "hoang_kim", "Phượng Tường Chi", "Tổng Binh Phượng Tường", "Phượng Tường", 80, "Hộ tống lương thảo và giải vây thành Phượng Tường.", "Kinh Nghiệm · Tẩy Tâm Luyện Lô · Danh Vọng"),
-
-        // Nhiệm Vụ Thế Giới (chuẩn VLKT 2.396)
-        new("tg_dan_chieu", "the_gioi", "Dán Chiếu Thư", "Nha Dịch Biện Kinh", "Biện Kinh", 5, "Nhận chiếu thư tại Nha Dịch và dán tại các cổng thành Biện Kinh.", "500 Kinh Nghiệm · 200 Bạc"),
-        new("tg_trung_tri", "the_gioi", "Trừng Trị Côn Đồ", "Chủ Quán Trọ", "Ngoại Ô Biện Kinh", 8, "Đánh đuổi nhóm côn đồ quấy phá thương nhân tại cửa Nam Biện Kinh.", "1.200 Kinh Nghiệm · 400 Bạc"),
-        new("tg_duoi_ho", "the_gioi", "Đuổi Hổ Trị Bệnh", "Chủ Tiệm Dược Phẩm", "Linh Bảo Sơn", 15, "Thu thập thảo dược quý và xua đuổi mãnh hổ quanh chân núi.", "2.000 Kinh Nghiệm · Dược Phẩm Cao Cấp"),
-        new("tg_ao_long_cao", "the_gioi", "Áo Lông Cáo", "Thợ May Biện Kinh", "Hoa Sơn", 22, "Thu thập 10 bộ lông hồ ly trắng để may áo ấm cho dân làng.", "3.000 Kinh Nghiệm · Y Phục Lục"),
-        new("tg_gian_te", "the_gioi", "Gian Tế", "Tuần Tra Thành", "Biện Kinh", 28, "Phát hiện và hạ gục kẻ khả nghi cải trang quanh khu vực Tàng Kiếm.", "4.500 Kinh Nghiệm · 1.000 Bạc"),
-        new("tg_manh_dong", "the_gioi", "Tìm Mảnh Đồng", "Thợ Rèn Biện Kinh", "Ngoại Ô Biện Kinh", 35, "Thu thập mảnh đồng cổ từ quái tinh anh để rèn binh khí.", "6.000 Kinh Nghiệm · Nguyên Liệu Rèn"),
-        new("tg_da_voi", "the_gioi", "Da Voi", "Thương Nhân Tây Vực", "Tây Vực", 45, "Thu thập da voi rừng chế tác giáp hộ thân hạng nặng.", "8.500 Kinh Nghiệm · Đá Cường Hoá"),
-    };
+    /// <summary>Chuỗi cốt truyện JASS: Hoàng Kim (z_J) và Thế Giới.</summary>
+    private static readonly int[] HoangKimChains = { 1, 2, 3, 4, 5, 6, 7, 18 };
+    private static readonly int[] TheGioiChains = { 8, 9, 10, 11, 12, 13, 14 };
 
     private readonly MainController _main;
     private VBoxContainer _treeList = null!;
@@ -102,6 +82,7 @@ public partial class QuestLogWindow : GameWindow
         quickBox.AddChild(MakeQuickBtn("[ Nhiệm Vụ Dã Tẩu ]", "da_tau"));
         quickBox.AddChild(MakeQuickBtn("[ Nhiệm Vụ Sư Môn ]", "su_mon"));
         quickBox.AddChild(MakeQuickBtn("[ Nhiệm Vụ Bang Hội ]", "bang_hoi"));
+        quickBox.AddChild(MakeQuickBtn("[ Hiệp Khách Hành ]", "hkh"));
         rightV.AddChild(quickBox);
 
         rightCard.AddChild(rightV);
@@ -134,7 +115,7 @@ public partial class QuestLogWindow : GameWindow
         {
             var firstActive = allDbQuests.FirstOrDefault(q => progressById.TryGetValue(q.Id, out var p) && !p.TurnedIn);
             var firstAvail = allDbQuests.FirstOrDefault(q => !progressById.ContainsKey(q.Id));
-            _selectedId = firstActive?.Id ?? firstAvail?.Id ?? allDbQuests.FirstOrDefault()?.Id ?? ClassicCatalog[0].Id;
+            _selectedId = firstActive?.Id ?? firstAvail?.Id ?? allDbQuests.FirstOrDefault()?.Id ?? "story:1";
         }
 
         // 1. Nhiệm Vụ Tân Thủ (từ dữ liệu game thật — luôn hiển thị cả Có thể nhận, Đang làm, Đã xong)
@@ -155,23 +136,24 @@ public partial class QuestLogWindow : GameWindow
             AddTreeButton(q.Id, prefix + q.Title, selected ? UiColors.GoldBright : col, selected);
         }
 
-        // 2. Nhiệm Vụ Hoàng Kim
-        _treeList.AddChild(ScreenKit.Text("Nhiệm Vụ Hoàng Kim:", VlktTheme.FontSmall, UiColors.GoldBright, true));
-        foreach (var cq in ClassicCatalog.Where(c => c.Group == "hoang_kim"))
+        // 2-3. Nhiệm Vụ Hoàng Kim / Thế Giới: chuỗi cốt truyện chạy theo JASS (story-quests.json)
+        void Chains(string header, int[] ids)
         {
-            bool selected = _selectedId == cq.Id;
-            bool unlocked = s.Entity.Level >= cq.ReqLevel;
-            AddTreeButton(cq.Id, "▸ " + cq.Title, selected ? UiColors.GoldBright : unlocked ? UiColors.Text : UiColors.TextDim, selected);
+            if (_main.Content.Story is not { } story) return;
+            _treeList.AddChild(ScreenKit.Text(header, VlktTheme.FontSmall, UiColors.GoldBright, true));
+            foreach (int c in ids)
+            {
+                if (!story.Chains.TryGetValue(c, out var def)) continue;
+                string id = "story:" + c;
+                int step = StoryQuestRules.GetStep(s.Progression, c);
+                bool selected = _selectedId == id;
+                string prefix = step >= def.Steps ? "✔ " : step > 0 ? "▶ " : s.Entity.Level >= def.Level ? "! " : "▸ ";
+                Color col = step >= def.Steps ? UiColors.TextDim : step > 0 ? UiColors.GoldBright : s.Entity.Level >= def.Level ? UiColors.Link : UiColors.TextDim;
+                AddTreeButton(id, prefix + def.Name, selected ? UiColors.GoldBright : col, selected);
+            }
         }
-
-        // 3. Nhiệm Vụ Thế Giới
-        _treeList.AddChild(ScreenKit.Text("Nhiệm Vụ Thế Giới:", VlktTheme.FontSmall, UiColors.GoldBright, true));
-        foreach (var cq in ClassicCatalog.Where(c => c.Group == "the_gioi"))
-        {
-            bool selected = _selectedId == cq.Id;
-            bool unlocked = s.Entity.Level >= cq.ReqLevel;
-            AddTreeButton(cq.Id, "▸ " + cq.Title, selected ? UiColors.GoldBright : unlocked ? UiColors.Text : UiColors.TextDim, selected);
-        }
+        Chains("Nhiệm Vụ Hoàng Kim:", HoangKimChains);
+        Chains("Nhiệm Vụ Thế Giới:", TheGioiChains);
 
         // Cột phải: Thông Tin chi tiết
         if (!string.IsNullOrEmpty(_quickGuideKey))
@@ -180,11 +162,8 @@ public partial class QuestLogWindow : GameWindow
             RenderTanThuChainDetail(s);
         else if (_main.Content.Quests.TryGetValue(_selectedId, out var dbQuest))
             RenderRealQuestDetail(dbQuest, progressById.GetValueOrDefault(dbQuest.Id), s);
-        else
-        {
-            var cq = ClassicCatalog.FirstOrDefault(x => x.Id == _selectedId);
-            if (cq != null) RenderClassicQuestDetail(cq, s);
-        }
+        else if (_selectedId.StartsWith("story:") && int.TryParse(_selectedId[6..], out int chain))
+            RenderStoryDetail(chain, s);
     }
 
     private void AddTreeButton(string id, string label, Color color, bool selected)
@@ -250,32 +229,61 @@ public partial class QuestLogWindow : GameWindow
         }
     }
 
-    private void RenderClassicQuestDetail(ClassicQuestEntry cq, PlayerSession s)
+    private void RenderStoryDetail(int chain, PlayerSession s)
     {
-        _detailBox.AddChild(ScreenKit.Text(cq.Title, VlktTheme.FontBody + 2, UiColors.GoldBright, true));
-        bool unlocked = s.Entity.Level >= cq.ReqLevel;
-        _detailBox.AddChild(ScreenKit.Text(
-            unlocked ? $"Yêu cầu: Cấp {cq.ReqLevel} (Đã đạt)" : $"Yêu cầu: Cấp {cq.ReqLevel} (Chưa đủ cấp)",
-            VlktTheme.FontSmall, unlocked ? UiColors.Good : UiColors.Warn, true));
+        if (_main.Content.Story?.Chains.TryGetValue(chain, out var def) != true) return;
+        int step = StoryQuestRules.GetStep(s.Progression, chain);
+        _detailBox.AddChild(ScreenKit.Text(def!.Name, VlktTheme.FontBody + 2, UiColors.GoldBright, true));
+        string status = step >= def.Steps ? "Trạng thái: Đã hoàn thành"
+            : step > 0 ? $"Trạng thái: Đang làm (bước {step}/{def.Steps})"
+            : s.Entity.Level >= def.Level ? $"Trạng thái: Có thể nhận (yêu cầu Cấp {def.Level})" : $"Trạng thái: Chưa đủ cấp (cần Cấp {def.Level})";
+        _detailBox.AddChild(ScreenKit.Text(status, VlktTheme.FontSmall, step >= def.Steps ? UiColors.TextDim : UiColors.Good, true));
+        if (step == 0 && def.Npc != "")
+        {
+            var npcLbl = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false };
+            npcLbl.Text = $"Tới gặp [color=#{UiColors.Hex(UiColors.Good)}][b]{def.Npc}[/b][/color] tại [color=#{UiColors.Hex(UiColors.Link)}]{def.Location}[/color] để tiếp nhận nhiệm vụ.";
+            _detailBox.AddChild(npcLbl);
+        }
+        for (int i = 0; i < System.Math.Min(step, def.StepText.Count); i++)
+        {
+            bool cur = i == step - 1 && step < def.Steps;
+            var t = ScreenKit.Text((cur ? "▶ " : "✔ ") + StoryQuestRules.StripColor(def.StepText[i]), VlktTheme.FontSmall, cur ? UiColors.Text : UiColors.TextDim, false);
+            t.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            _detailBox.AddChild(t);
+        }
+        int cnt = s.Progression.Story.Count.GetValueOrDefault(chain);
+        if (cnt > 0 && step < def.Steps) _detailBox.AddChild(ScreenKit.Text($"Tiến độ: {cnt}", VlktTheme.FontSmall, UiColors.Accent, false));
+        _detailBox.AddChild(ScreenKit.Small("Mở Bản Đồ", () => _main.Ui.Windows.Open("map"), 130));
+    }
 
-        var npcLbl = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false };
-        npcLbl.Text = $"Tới gặp [color=#{UiColors.Hex(UiColors.Good)}][b]{cq.NpcName}[/b][/color] tại [color=#{UiColors.Hex(UiColors.Link)}]{cq.ZoneName}[/color] để tiếp nhận nhiệm vụ.";
-        _detailBox.AddChild(npcLbl);
-
-        var guide = ScreenKit.Text("Hướng dẫn: " + cq.Guide, VlktTheme.FontSmall, UiColors.Text, false);
-        guide.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _detailBox.AddChild(guide);
-
-        var rew = ScreenKit.Text("Phần thưởng: " + cq.RewardSummary, VlktTheme.FontSmall, UiColors.GoldBright, false);
-        rew.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _detailBox.AddChild(rew);
-
-        var mapBtn = ScreenKit.Small("Mở Bản Đồ", () => _main.Ui.Windows.Open("map"), 130);
-        _detailBox.AddChild(mapBtn);
+    private void RenderHiepKhach(PlayerSession s)
+    {
+        var st = s.Progression.HiepKhach;
+        _detailBox.AddChild(ScreenKit.Text("Hiệp Khách Hành", VlktTheme.FontBody + 2, UiColors.GoldBright, true));
+        _detailBox.AddChild(ScreenKit.Text($"Điểm: {st.Points}   Nhận Linh Phách Đơn: {st.LinhPhachDon}/{HiepKhachHanhRules.MaxLinhPhachDon}", VlktTheme.FontSmall, UiColors.Accent, true));
+        int reached = HiepKhachHanhRules.Reached(st.Points);
+        for (int xc = 1; xc <= 7; xc++)
+        {
+            int k = xc;
+            string name = HiepKhachHanhRules.ChestNames[xc - 1];
+            if (xc <= st.Claimed) _detailBox.AddChild(ScreenKit.Text("✔ " + name, VlktTheme.FontSmall, UiColors.TextDim, false));
+            else if (xc == st.Claimed + 1 && reached >= xc)
+                _detailBox.AddChild(ScreenKit.Small("Nhận " + name, () => { _main.Net.DoUiAction("hkh", "claim", "", k); Refresh(); }, 230));
+            else _detailBox.AddChild(ScreenKit.Text("▸ " + name, VlktTheme.FontSmall, UiColors.Text, false));
+        }
+        if (st.LinhPhachDon < HiepKhachHanhRules.MaxLinhPhachDon)
+            _detailBox.AddChild(ScreenKit.Small($"Đổi Linh Phách Đơn ({(st.LinhPhachDon + 1) * 6} điểm)", () => { _main.Net.DoUiAction("hkh", "lpd"); Refresh(); }, 230));
+        for (int fg = 1; fg <= 39; fg++)
+        {
+            var (max, pts) = HiepKhachHanhRules.Rule(fg);
+            int n = st.Tasks.GetValueOrDefault(fg);
+            _detailBox.AddChild(ScreenKit.Text($"{HiepKhachHanhRules.TaskNames[fg - 1]}: {n}/{max} (+{pts * n})", VlktTheme.FontSmall, n >= max ? UiColors.Good : UiColors.Text, false));
+        }
     }
 
     private void RenderQuickGuide(string key)
     {
+        if (key == "hkh" && _main.Net.LocalSession is { } hs) { RenderHiepKhach(hs); return; }
         var (title, npc, desc) = key switch
         {
             "da_tau" => ("Nhiệm Vụ Dã Tẩu", "Dã Tẩu (Biện Kinh)", "Chuỗi nhiệm vụ tuần hoàn giúp nhận Kinh Nghiệm, Bạc và Tích Lũy liên tục mỗi ngày."),

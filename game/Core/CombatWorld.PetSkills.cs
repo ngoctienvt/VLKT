@@ -28,7 +28,7 @@ public sealed partial class CombatWorld
         var blast = new SkillEffectDef
         {
             Kind = SkillEffectKind.Damage, Shape = SkillShape.TargetCircle, TargetTeam = TargetTeam.Enemy,
-            DamageKind = def.DamageKind, Radius = def.Radius, ScaleOnBaseAttack = true, IgnoreRage = true,
+            DamageKind = def.DamageKind, Element = def.Element, Radius = def.Radius, ScaleOnBaseAttack = true, IgnoreRage = true,
             StatScale = def.ScaleBase, StatScalePerLevel = def.ScalePerLevel
         };
         immediate.Add(new PendingStrike

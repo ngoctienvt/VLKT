@@ -130,15 +130,35 @@
   ],
   "vfx": [
     {
-      "kind": "hit",
+      "kind": "homing",
       "model": "PossessionMissile.mdl",
-      "anchor": "chest"
+      "heightOffset": 1.5625,
+      "effectIndex": 0
+    },
+    {
+      "kind": "homing",
+      "model": "PossessionMissile.mdl",
+      "heightOffset": 1.5625,
+      "effectIndex": 1
+    },
+    {
+      "kind": "homing",
+      "model": "PossessionMissile.mdl",
+      "heightOffset": 1.5625,
+      "effectIndex": 2
+    },
+    {
+      "kind": "homing",
+      "model": "PossessionMissile.mdl",
+      "heightOffset": 1.5625,
+      "effectIndex": 3
     }
   ],
   "sources": {
     "geometry": "jass:ziS c7+200cos(cS±30/±90); ziD Jd=193 flaj; bP2i VQr về BL, tK7sw=12/flaj, BL chết thì đứng yên",
     "contact": "jass:bP2i r90 → zi6, Jd=0",
     "impact": "jass:zi6 r250 VrK WV FE, zz5 100/1.5",
-    "vfx": "jass:ziD JE=PossessionMissile.mdl (đường bay đuổi chưa có hình)"
+    "vfx": "jass:ziD JE=PossessionMissile.mdl (đường bay đuổi chưa có hình)",
+    "vfxFlight": "jass: model bay là AddSpecialEffect đuổi theo mục tiêu (Z +100wc3), không phải model trúng đòn"
   }
 }

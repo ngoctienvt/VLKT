@@ -39,6 +39,8 @@ function missileEffect(spec) {
   return {
     kind: 'Projectile', shape: 'Line', lineWidth: MISSILE.radius * 2, length: MISSILE.distance,
     delay: MISSILE.waitSeconds, travelSpeed: MISSILE.speed,
+    // z2L: đạn tạo tại vị trí boss lúc gọi, chờ 16 flaj mới bay.
+    launchOriginLeadSeconds: MISSILE.waitSeconds,
     buff: { id: 'seal_boss_missile', name: 'Phong bế', isDebuff: true, duration: MISSILE.sealSeconds, control: 'Seal' },
   };
 }
@@ -65,6 +67,8 @@ function effectPart(spec, part, i) {
     scaleOnBaseAttack: true, statScale: FE_UNIT * spec.feCoef * feMult,
     ...(spec.template === 'z2L' ? missileEffect(spec) : {}),
     ...(spec.ignoreRage ? { ignoreRage: true } : {}),
+    // SetUnitState (trừ % HP/MP) của hàm boss đứng ngoài VrK: áp cả khi bị né.
+    lossIgnoresDodge: true,
     ...rest,
     ...childEffects(part, spec),
   };
@@ -76,6 +80,7 @@ function childEffects(part, spec) {
   for (const key of ['onHit', 'onEnd', 'onWave']) {
     if (!part[key]) continue;
     children[key] = part[key].map(({ feMult, ...kid }) => ({
+      lossIgnoresDodge: true,
       ...kid,
       ...(feMult === undefined ? {} : {
         scaleOnBaseAttack: true, statScale: FE_UNIT * spec.feCoef * feMult,
@@ -157,10 +162,11 @@ function skill(unitId, slot, raw) {
   return {
     id: `boss_${unitId}_${slot}`, name: spec.name ?? spec.ability, sectId: '', maxLevel: 1, cooldown: spec.cooldown,
     manaCost: 0, range: spec.range, description: spec.jass,
-    cast: { targeting: spec.targeting, anim: slot === 'attack' ? '' : 'Spell' },
+    cast: { targeting: spec.targeting, anim: slot === 'attack' ? '' : 'Spell', ...(spec.castExtra ?? {}) },
     effects: effects(spec), vfx: vfx(spec), sources: spec.sources,
     ...(spec.audio ? { audio: spec.audio } : sect ? { audio: sect.audio } : {}),
     ...(sect ? { tags: sect.tags } : {}),
+    ...(spec.castImmunity ?? sect?.castImmunity ? { castImmunity: spec.castImmunity ?? sect.castImmunity } : {}),
   };
 }
 

@@ -86,10 +86,17 @@
         "targeting": "point",
         "anim": "Spell One",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Đào Hoa Chương",
+        "animSpeed": 0.4,
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zcW SGD=TYLN_effect1.mdl"
+        "vfx": "jass:zcW SGD=TYLN_effect1.mdl",
+        "castBar": "jass:VaE thanh thi triển \"Đào Hoa Chương\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:jNdyw xong gồng \"attack\""
       },
       "matTich": [
         {
@@ -146,12 +153,16 @@
           "sources": {
             "damage": "jass:zd0/xmn7 De4=4 đòn, mỗi .2s (đòn đầu sau .2s), z8y(1.4+.6L) (z8y cộng VWL Linh Điêu); phụ hiệu Lưu Thủy Vô Tình ×2 chỉ tung ở đòn cuối (De4==1)",
             "element": "jass:Det=VWH(lk) theo ngũ hành Linh Điêu",
-            "unmodeled": "VWz ×(1.1+.02L14) với B043 đang xấp xỉ bằng TakeExtraNoiPct.",
-            "matTich": "jass:zd0 W9 độc đòn cuối qd×Int+Ot+VWL; uO DeJ×(1+qo%)"
+            "matTich": "jass:zd0 W9 độc đòn cuối qd×Int+Ot+VWL; uO DeJ×(1+qo%)",
+            "vwz": "jass:xmn7 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
           },
           "delay": 0.2,
           "procFinalWaveOnly": true,
-          "elementFromLinhDieu": true
+          "elementFromLinhDieu": true,
+          "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+          "bonusVsTargetBuffMult": 1.1,
+          "bonusVsTargetBuffMultPerLevel": 0.02,
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
         },
         {
           "kind": "Damage",
@@ -207,7 +218,6 @@
       "passiveMods": [],
       "sources": {
         "passiveMods": "jass:W3bi",
-        "unmodeled": "Mật tịch W9/qd (hồi 2%) chưa port.",
         "basicAttackProc": "jass:eDua/cE69v EVENT_PLAYER_UNIT_ATTACKED khi anh hùng có IjSP bị đánh: GetRandomReal(0,100)<=8+2L phản kích kẻ đánh"
       },
       "basicAttackProc": {
@@ -224,11 +234,16 @@
           "statScalePerLevel": 1.5,
           "sources": {
             "damage": "jass:lQ56o FE=z8y(3.5+1.5L), VrK(lA, kẻ đánh, WV, FE×VWz, VWH); Smd==fa (Tử Kim Điêu) ×1.5",
-            "matTich": "jass:lQ56o W9 GetRandomReal ≤ qd4 → z8w(.02)"
+            "matTich": "jass:lQ56o W9 GetRandomReal ≤ qd4 → z8w(.02)",
+            "vwz": "jass:lQ56o VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Kim",
-          "linhDieuBonusMult": 1.5
+          "linhDieuBonusMult": 1.5,
+          "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+          "bonusVsTargetBuffMult": 1.1,
+          "bonusVsTargetBuffMultPerLevel": 0.02,
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
         }
       ],
       "matTich": [
@@ -407,8 +422,8 @@
           ],
           "sources": {
             "damage": "jass:zOb r=250wc3 (3.91m), z8y(7+3L) (L1=1000%), ngũ hành VWH, Thanh Mộc Điêu ×1.3 cả sát thương lẫn độc; proc giảm 30% chính xác & né tránh 10s",
-            "unmodeled": "hệ số Xg (+30%) chưa port.",
-            "matTich": "jass:zOb W9 DMO=qd% → zOw z8m(OF) 10s; uO uP×(1+qo%)"
+            "matTich": "jass:zOb W9 DMO=qd% → zOw z8m(OF) 10s; uO uP×(1+qo%)",
+            "vwz": "jass:zOb VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Moc",
@@ -447,7 +462,11 @@
                 }
               ]
             }
-          ]
+          ],
+          "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+          "bonusVsTargetBuffMult": 1.1,
+          "bonusVsTargetBuffMultPerLevel": 0.02,
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
         }
       ],
       "cast": {
@@ -551,10 +570,12 @@
         "targeting": "self",
         "anim": "Spell One",
         "channelSeconds": 1.2,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Hoàn Thần Thuật"
       },
       "sources": {
-        "vfx": "jass:zEZ Sfd=TYLN_effect11.mdl"
+        "vfx": "jass:zEZ Sfd=TYLN_effect11.mdl",
+        "castBar": "jass:VaE thanh thi triển \"Hoàn Thần Thuật\""
       },
       "matTich": [
         {
@@ -654,22 +675,34 @@
           ],
           "sources": {
             "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5; DXr=VWH, Thiểm Điện Điêu (ft) ×1.3",
-            "matTich": "jass:zm8 uO ×(1+qo%); W9 ysdc+qd không trần"
+            "matTich": "jass:zm8 uO ×(1+qo%); W9 ysdc+qd không trần",
+            "vwz": "jass:vGk6 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
           },
           "firstTargetDamageMult": 1.5,
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Tho",
-          "linhDieuBonusMult": 1.3
+          "linhDieuBonusMult": 1.3,
+          "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+          "bonusVsTargetBuffMult": 1.1,
+          "bonusVsTargetBuffMultPerLevel": 0.02,
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
         }
       ],
       "cast": {
         "targeting": "facing",
         "anim": "Spell One",
         "channelSeconds": 1,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Ngọc Long Xuyên Nguyệt",
+        "animSpeed": 0.4,
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zm8 DXM=TYLN_effect6.mdl, DXk=TYLN_effect7.mdl"
+        "vfx": "jass:zm8 DXM=TYLN_effect6.mdl, DXk=TYLN_effect7.mdl",
+        "castBar": "jass:VaE thanh thi triển \"Ngọc Long Xuyên Nguyệt\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:xKo3z xong gồng \"attack\""
       },
       "matTich": [
         {
@@ -740,23 +773,35 @@
           ],
           "sources": {
             "damage": "jass:zFD/zF6/hR1f5 channel 0.6s (haste), 6 đợt 0.1667s, r=210wc3 (3.28m), z8y(2.8+1.2L) (L1=400%); proc *2.0; Qk=VWH, Hỏa Diễm Điêu (f4) ×1.3",
-            "matTich": "jass:zF6 W9 QZ=210+30qd; hR1f5 uO Q3+=qo% mỗi đợt"
+            "matTich": "jass:zF6 W9 QZ=210+30qd; hR1f5 uO Q3+=qo% mỗi đợt",
+            "vwz": "jass:hR1f5 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Hoa",
-          "linhDieuBonusMult": 1.3
+          "linhDieuBonusMult": 1.3,
+          "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+          "bonusVsTargetBuffMult": 1.1,
+          "bonusVsTargetBuffMultPerLevel": 0.02,
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
         }
       ],
       "cast": {
         "targeting": "point",
         "anim": "Spell One",
         "channelSeconds": 0.6,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Bách Điệp Nghênh Hương",
+        "animSpeed": 0.4,
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl",
         "sectGearXF": "jass:55311 zF6 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "kinhMachNx30": "jass:zF6 L55333 Qy=15Nx[30]; hR1f5 hết đợt: random<Qy thì thêm 1 đợt, Qy−=10, tối đa 6."
+        "kinhMachNx30": "jass:zF6 L55333 Qy=15Nx[30]; hR1f5 hết đợt: random<Qy thì thêm 1 đợt, Qy−=10, tối đa 6.",
+        "castBar": "jass:VaE thanh thi triển \"Bách Điệp Nghênh Hương\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:qavx xong gồng \"attack\""
       },
       "matTich": [
         {
@@ -806,7 +851,6 @@
       "passiveMods": [],
       "sources": {
         "periodicSelfHeal": "jass:zwf A1==12 VWB → aPwyf/uQwhi: mỗi .5s DIE−1, về 0 thì đặt lại 22−L và z8w(.03) (tức mỗi (22−L)×0,5 giây hồi 3%); QY==3 (Huyền Sương Điêu) hồi 5%",
-        "unmodeled": "Mật tịch uO/qo ô 12 chưa port.",
         "matTich": "jass:uQwhi uO z80(.01×qo12)"
       },
       "periodicSelfHeal": {
@@ -865,8 +909,8 @@
           },
           "sources": {
             "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: SCO=.1+.1L, z8m(Bw,SCO) +sát thương nội, z8m(Ab,SCO) miễn thương cố định (không phải xác suất), z8m(fT,+100) miễn trạng thái xấu",
-            "unmodeled": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port.",
-            "matTich": "jass:zcn W9 zcO; uO SCG=R2I((15+qo)/flaj)"
+            "matTich": "jass:zcn W9 zcO; uO SCG=R2I((15+qo)/flaj)",
+            "note": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port."
           },
           "targetTeam": "Self",
           "radius": 0.1,
@@ -902,10 +946,17 @@
         "targeting": "self",
         "anim": "Spell One",
         "channelSeconds": 3,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Cửu Vỹ Hoa Tiên",
+        "animSpeed": 0.4,
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
-        "vfx": "jass:zco SCX=TYLN_buffcuuvy.mdx"
+        "vfx": "jass:zco SCX=TYLN_buffcuuvy.mdx",
+        "castBar": "jass:VaE thanh thi triển \"Cửu Vỹ Hoa Tiên\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:oBiaa xong gồng \"attack\""
       },
       "matTich": [
         {
@@ -933,12 +984,21 @@
       "manaCost": 150,
       "manaCostPerLevel": 50,
       "cooldown": 60,
-      "description": "Hỗ trợ chủ động (Mật Tịch) - Mật tịch Thúy Yên Linh Nữ, khiến kẻ địch suy giảm năng lực chiến đấu.\n- Kẻ địch xung quanh giảm 30% tốc độ di chuyển và 30% tốc độ tấn công\n- Kẻ địch chịu thêm (10 + 2×cấp)% sát thương nội công\n- Hiệu quả duy trì 10 giây · Giãn cách 60 giây\n\n[Mật Tịch Cao Cấp] Thời gian duy trì kéo dài thêm (1×tầng) giây",
+      "description": "Hỗ trợ chủ động (Mật Tịch) - Mật tịch Thúy Yên Linh Nữ, khiến kẻ địch suy giảm năng lực chiến đấu.\n- Kẻ địch xung quanh giảm 30% tốc độ di chuyển và 30% tốc độ tấn công\n- Chiêu Linh Điêu đánh kẻ địch trong vùng ×(110 + 2×cấp)% sát thương\n- Hiệu quả duy trì 10 giây · Giãn cách 60 giây\n\n[Mật Tịch Cao Cấp] Thời gian duy trì kéo dài thêm (1×tầng) giây",
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Thuy",
         "attach": "overhead",
-        "buffModel": "TYLN_buff4.mdl"
+        "enemyAuraModels": [
+          {
+            "model": "TYLN_buff4.mdl",
+            "attach": "overhead"
+          },
+          {
+            "model": "TYLN_buff5.mdl",
+            "attach": "origin"
+          }
+        ]
       },
       "cast": {
         "targeting": "self",
@@ -949,37 +1009,38 @@
           "kind": "ApplyBuff",
           "damageKind": "Internal",
           "shape": "SelfCircle",
-          "targetTeam": "Enemy",
-          "radius": 9.375,
+          "targetTeam": "Self",
+          "radius": 0.1,
           "statScale": 0,
           "flatBase": 0,
           "buff": {
-            "id": "debuff_tyln_phong_hoa",
+            "id": "tyln_phong_hoa_aura",
             "name": "Phong Hoa Thiên Diệp",
-            "isDebuff": true,
             "duration": 10,
-            "modifiers": [
-              {
-                "source": "debuff_tyln_phong_hoa",
-                "stat": "TocChayPct",
-                "value": -0.3
-              },
-              {
-                "source": "debuff_tyln_phong_hoa",
-                "stat": "TocDanhPct",
-                "value": -0.3
-              }
-            ]
-          },
-          "buffMods": [
-            {
-              "stat": "TakeExtraNoiPct",
-              "base": 0.1,
-              "perLevel": 0.02
+            "dispellable": false,
+            "enemyAuraRadius": 9.375,
+            "enemyAuraBuff": {
+              "id": "debuff_tyln_phong_hoa",
+              "name": "Phong Hoa Thiên Diệp",
+              "isDebuff": true,
+              "duration": 10,
+              "modifiers": [
+                {
+                  "source": "debuff_tyln_phong_hoa",
+                  "stat": "TocChayPct",
+                  "value": -0.3
+                },
+                {
+                  "source": "debuff_tyln_phong_hoa",
+                  "stat": "TocDanhPct",
+                  "value": -0.3
+                }
+              ]
             }
-          ],
+          },
           "sources": {
-            "all": "jass:zmI + oJ0mi B2==17 + line 121981 (mana 100+50L, cd 60s, dur 10s, -30% move/atk speed, +10+2L% TakeExtraNoiPct)"
+            "all": "jass:zmI VeU(người thi triển, Syn) trong (10+rl)s: Syn=O9HM spellbook chứa Rg4G AOae (kẻ địch trong 600wc3: −30% tốc chạy, −30% tốc đánh, buff B043). Thêm sát thương không phải chỉ số: zwv nhân đòn Linh Điêu (VWz) ×(1.1+.02L) lên mục tiêu có B043, đặt ở các chiêu 3/4/7/10/11.",
+            "aura": "AOae là hào quang quanh người thi triển nên kẻ địch ra khỏi vùng thì mất ngay (EnemyAuraRadius)."
           },
           "caoCap": {
             "extraDurationPerRl": 1
@@ -989,7 +1050,7 @@
       "sources": {
         "handler": "jass:RxG0/zmI + oJ0mi B2==17",
         "noJass": "Dòng mô tả \"Linh Điêu đánh mục tiêu trúng trạng thái 20% tê liệt\" không có mã JASS (B043 chỉ dùng ở zwv), nên không port.",
-        "vfxBuffArt": "object data: RxG0→O9HM→Rg4G AOae TargetArt (overhead), buff B043 TYLN_buff5 (data/raw/ability-art.json)"
+        "vfxBuffArt": "object data: RxG0→O9HM→Rg4G AOae (chỉ nhắm địch) TargetArt TYLN_buff4 (overhead) + buff B043 art TYLN_buff5 trên kẻ địch trong hào quang; người thi triển không mang hình (data/raw/ability-art.json; B043 không ghi điểm gắn → origin)"
       }
     }
   }

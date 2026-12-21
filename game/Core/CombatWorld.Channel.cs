@@ -19,11 +19,14 @@ public sealed class ActiveChannel
     public bool MovedDuringSong => Skill.Cast!.HoldFromPulses &&
         (Caster.X != Result.OriginX || Caster.Z != Result.OriginZ);
     public double HoldOverride;
+    /// <summary>Đồng hồ nhịp hồi Nộ Khí khi gồng (<see cref="SkillCastSpec.NoKhiTickSeconds"/>).</summary>
+    public double NoKhiTickTimer;
     public double Hold => HoldOverride > 0 ? HoldOverride : Skill.Cast!.HoldSeconds * TimeScale;
 }
 
-/// <summary>Sự kiện gồng gửi cho client: "start" | "release" (bùng phát) | "end" (gồng xong) | "interrupt" (bị huỷ).</summary>
-public sealed record ChannelRecord(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null);
+/// <summary>Sự kiện gồng gửi cho client: "start" | "release" (bùng phát) | "end" (gồng xong) | "interrupt" (bị huỷ)
+/// | "dance" / "danceend" (vũ đạo Thúy Yên). BarSeconds: độ dài thanh thi triển VaE (0 = bằng Seconds).</summary>
+public sealed record ChannelRecord(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null, double BarSeconds = 0);
 
 public sealed partial class CombatWorld
 {
@@ -109,23 +112,95 @@ public sealed partial class CombatWorld
         RaiseChannel(ch, "start");
     }
 
+    private sealed record AnimStepEvent(CombatEntity Caster, int CastId, bool Channel, double At, string Anim, double Speed, double LockSeconds);
+    private readonly List<AnimStepEvent> _animSteps = new();
+
+    /// <summary>Đặt lịch các bước đổi động tác của lần thi triển (thời điểm tuyệt đối theo đồng hồ thế giới).</summary>
+    private void ScheduleAnimSteps(CombatEntity caster, SkillCastSpec spec, int castId)
+    {
+        var ch = ChannelOf(caster);
+        bool channel = ch != null && ch.Result.CastId == castId;
+        double scale = channel ? ch!.TimeScale : 1.0;
+        double hold = channel ? ch!.Hold : 0;
+        foreach (var st in spec.AnimSteps)
+        {
+            if (st.Anim == "") continue;
+            double speed = st.Speed > 0 ? st.Speed : spec.AnimSpeed;
+            int n = st.Count > 0 ? st.Count : (channel && st.Every > 0 ? int.MaxValue : 1);
+            for (int i = 0; i < n; i++)
+            {
+                double t = (st.At + i * st.Every) * scale;
+                if (channel && t > hold + 1e-9) break;
+                double lockSec = channel ? Math.Max(0.1, hold - t) : 0.58;
+                _animSteps.Add(new AnimStepEvent(caster, castId, channel, Time + t, st.Anim, speed, lockSec));
+                if (st.Every <= 0) break;
+            }
+        }
+    }
+
+    private void TickAnimSteps()
+    {
+        if (_animSteps.Count == 0) return;
+        foreach (var ev in _animSteps.ToArray())
+        {
+            if (ev.At > Time + 1e-9) continue;
+            _animSteps.Remove(ev);
+            if (!ev.Caster.IsAlive) continue;
+            if (ev.Channel && ChannelOf(ev.Caster)?.Result.CastId != ev.CastId) continue; // gồng đã ngắt hoặc đã xong
+            PlayClip(ev.Caster, ev.Anim, ev.Speed, ev.LockSeconds);
+        }
+    }
+
     private void TickChannels(double dt)
     {
+        TickAnimSteps();
         foreach (var ch in _channels.ToArray())
         {
             var e = ch.Caster;
             if (!e.IsAlive || !e.Buffs.CanCast || ch.MovedDuringSong) { InterruptChannel(e); continue; }
             ch.Elapsed += dt;
             var spec = ch.Skill.Cast!;
+            if (spec.NoKhiTickSeconds > 0 && !TickNoKhi(ch, dt)) { EndChannel(ch); continue; }
             if (!ch.Released && ch.Elapsed >= ch.Gate) Release(ch);
             if (ch.Elapsed < ch.Hold) continue;
-            _channels.Remove(ch);
-            e.IsChanneling = false;
-            FinishPose(e, spec);
-            EndChannelBuffs(ch);
-            RaiseChannel(ch, "end");
-            if (spec.EndHealPctMaxHp > 0) HealPct(e, spec.EndHealPctMaxHp);
+            EndChannel(ch);
         }
+    }
+
+    private void EndChannel(ActiveChannel ch)
+    {
+        var e = ch.Caster;
+        var spec = ch.Skill.Cast!;
+        _channels.Remove(ch);
+        e.IsChanneling = false;
+        // Gồng không cổng xong trọn: map gốc SetUnitAnimation clip kết (Đào Hoa Chương "attack", Phong Cổ "spell one").
+        if (!spec.Gated && spec.EndAnim != "") PlayClip(e, spec.EndAnim, 1.0, 0.8);
+        else FinishPose(e, spec);
+        EndChannelBuffs(ch);
+        RaiseChannel(ch, "end");
+        if (spec.EndHealPctMaxHp > 0) HealPct(e, spec.EndHealPctMaxHp);
+    }
+
+    /// <summary>Chu kỳ nhịp hồi Nộ Khí: NoKhiTickSeconds / (1 + tốc độ xuất chiêu), không dưới NoKhiTickMinSeconds (TLVT gyvv F9=.4/(1+Bu) ≥ .1875).</summary>
+    public static double NoKhiTickPeriod(SkillCastSpec spec, double tocDoXuatChieuPct) =>
+        Math.Max(spec.NoKhiTickMinSeconds, spec.NoKhiTickSeconds / (1.0 + Math.Max(0.0, tocDoXuatChieuPct)));
+
+    /// <summary>Gồng tích Nộ Khí: mỗi nhịp +1 ô và lăn các proc NoKhiGain của Effects[0]; trả false khi đã đầy ô (map gốc dừng gồng).</summary>
+    private bool TickNoKhi(ActiveChannel ch, double dt)
+    {
+        var e = ch.Caster;
+        if (e.NoKhi >= e.MaxNoKhi) return false;
+        double period = NoKhiTickPeriod(ch.Skill.Cast!, e.GetEffectiveStats().TocDoXuatChieuPct);
+        ch.NoKhiTickTimer += dt;
+        while (ch.NoKhiTickTimer >= period && e.NoKhi < e.MaxNoKhi)
+        {
+            ch.NoKhiTickTimer -= period;
+            e.AddNoKhi(1);
+            if (ch.Skill.Effects.Count > 0 && e.NoKhi < e.MaxNoKhi)
+                foreach (var proc in RollProcs(e, ch.Skill.Effects[0], ch.Level))
+                    if (proc.NoKhiGain != 0) e.AddNoKhi(proc.NoKhiGain);
+        }
+        return true;
     }
 
     /// <summary>Gồng đủ thời gian: dựng và thi hành mọi hiệu ứng của chiêu tại điểm đã chọn lúc bắt đầu.</summary>
@@ -167,13 +242,25 @@ public sealed partial class CombatWorld
 
     private void RaiseChannel(ActiveChannel ch, string phase)
     {
-        double seconds = ch.Hold;
-        // VaE nhận SN6, Vac đóng thanh khi hết nhịp.
-        if (phase == "start" && ch.Skill.Cast is { PulseTimerStep: > 0 } spec)
+        double bar = BarSecondsFor(ch.Caster, ch.Skill);
+        // Cầm khúc có bộ đếm nhịp: sự kiện "start" mang SN6 (VaE), Vac đóng thanh khi hết nhịp.
+        double seconds = phase == "start" && ch.Skill.Cast is { PulseTimerStep: > 0 } && bar > 0 ? bar : ch.Hold;
+        OnChannel?.Invoke(new ChannelRecord(ch.Result.CastId, ch.Caster.Id, ch.Skill.Id, phase, seconds, ch.Gate, phase == "release" ? ch.Result.Geometry : null, bar));
+    }
+
+    /// <summary>Độ dài thanh thi triển (VaE): cầm khúc NMD = SN6 = 10 + 0,5 × cấp Dư Âm (dài hơn số nhịp × F9, nên thanh tắt ở ~96%);
+    /// có BarSeconds thì dùng số đó; 0 = bằng thời gian gồng.</summary>
+    public static double BarSecondsFor(CombatEntity caster, SkillDefinition skill)
+    {
+        var spec = skill.Cast;
+        if (spec == null) return 0;
+        // Cầm khúc có bộ đếm nhịp: VaE nhận SN6, Vac đóng thanh khi hết nhịp.
+        if ((spec.BarFromPulses || spec.PulseTimerStep > 0) && spec.PulseEffectIndex >= 0 && spec.PulseEffectIndex < skill.Effects.Count)
         {
-            double duration = ch.Skill.Effects[spec.PulseEffectIndex].WaveDuration(ch.Caster);
-            seconds = duration > 0 ? duration : spec.ChannelSeconds;
+            double duration = skill.Effects[spec.PulseEffectIndex].DurationSecondsFor(caster);
+            if (duration > 0) return duration;
+            if (spec.PulseTimerStep > 0 && spec.BarSeconds <= 0) return spec.ChannelSeconds;
         }
-        OnChannel?.Invoke(new ChannelRecord(ch.Result.CastId, ch.Caster.Id, ch.Skill.Id, phase, seconds, ch.Gate, phase == "release" ? ch.Result.Geometry : null));
+        return spec.BarSeconds;
     }
 }

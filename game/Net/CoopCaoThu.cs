@@ -110,6 +110,7 @@ public partial class CoopNetworkManager
         int cs = _caoThu.BossChuyenSinh;
         _caoThu.NotifyBossKilled();
         BroadcastChatAll("[Hệ thống]", $"{killer.Entity.Name} đánh bại cao thủ môn phái {mob.Name}, tất cả người chơi nhận được phần thưởng!");
+        HkhRecord(killer, 32);   // zXH: Vbd(lk,4,32)
 
         foreach (var p in Sessions.Values)
         {

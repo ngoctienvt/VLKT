@@ -61,13 +61,15 @@ public static class DamageCalculator
         double critBonusPct = 0,
         double ignoreDodgeRoll = 1.0,
         double blockRoll = 1.0,
-        double procDamageRoll = 1.0)
+        double procDamageRoll = 1.0,
+        double statProcRoll = 1.0)
     {
         // zqi L105733: Độc sát (ur) đi nhánh riêng, không nhân hệ số tương khắc ngũ hành.
         double elemMul = (quang || kind == DamageKind.Poison) ? 1.0 : GetElementMultiplier(attacker.Element, defender.Element, attacker.AmDamagePct);
         double dmg = kind == DamageKind.Poison
             ? PoisonDamage(attacker, defender, skillFlatDamage)
-            : DirectDamage(attacker, defender, kind, skillFlatDamage, skillMultiplier);
+            : DirectDamage(attacker, defender, kind, skillFlatDamage,
+                skillMultiplier * StatProcMult(attacker, kind, statProcRoll));
 
         // zqd L105865-105866: Phá địch (cn) & Vô cụ (co) áp lên mọi sát thương, đều kẹp trần 2.0 (zqL).
         dmg *= (1.0 + Math.Clamp(attacker.PhaDichPct, 0.0, 2.0));
@@ -119,6 +121,16 @@ public static class DamageCalculator
         dmg *= 1.0 + defender.TakeExtraPoisonPct;
         // zqi L105740: ×(1 − DsW), trần 0,99.
         return dmg * (1.0 - Math.Clamp(defender.PoisonTakenReducePct, 0.0, 0.99));
+    }
+
+    /// <summary>
+    /// z8U / z8y: hệ số chiêu × công kích có GetRandomReal(0,100) ≤ 10 thì ×(1 + U7) (ngoại) hoặc ×(1 + DZ0) (nội).
+    /// Chỉ chiêu gọi qua đây (statProcRoll); đánh thường của WC3 không đi z8U nên để mặc định 1.
+    /// </summary>
+    public static double StatProcMult(CombatStats attacker, DamageKind kind, double roll)
+    {
+        if (roll * 100 > 10) return 1.0;
+        return 1.0 + (kind == DamageKind.Physical ? attacker.NgoaiCongProcPct : attacker.NoiCongProcPct);
     }
 
     private static double DirectDamage(CombatStats attacker, CombatStats defender, DamageKind kind, double flat, double mult)

@@ -18,6 +18,9 @@ public sealed class CombatDamageSink
     /// <summary>Số ngẫu nhiên [0,1) của thế giới chiến đấu, dùng cho các lần lăn trong nhịp buff.</summary>
     public Func<double>? Roll { get; set; }
 
+    /// <summary>Hệ số theo nguồn cho nhịp độc (zF3 của Cương Thi lên mục tiêu Dẫn Hồn).</summary>
+    public Func<CombatEntity?, CombatEntity, string, double>? DotMult { get; set; }
+
     /// <summary>Nhịp buff cần tới thế giới (thú cưng, hào quang quanh người mang).</summary>
     public Action<CombatEntity, BuffInstance>? OnBuffTick { get; set; }
 
@@ -53,8 +56,15 @@ public sealed class CombatDamageSink
     /// <summary>eKg3 của map gốc.</summary>
     public const double ReflectHeroFactor = 0.6;
 
+    /// <summary>Nhịp độc: map gốc gây bằng VrK nên cũng qua bước hóa giải của bộ xử lý sát thương (Tục Mệnh Quyết XfsF, Ab...).</summary>
     public bool ApplyDotTick(string sourceId, CombatEntity victim, double amount, string buffId)
-        => Apply(string.IsNullOrEmpty(sourceId) ? null : ResolveEntity?.Invoke(sourceId), victim, amount, buffId);
+    {
+        var source = string.IsNullOrEmpty(sourceId) ? null : ResolveEntity?.Invoke(sourceId);
+        if (DotMult != null) amount *= DotMult(source, victim, buffId);
+        if (Roll != null) amount = DamageNegateRules.Apply(victim, amount, Roll);
+        if (amount <= 0) return false;
+        return Apply(source, victim, amount, buffId);
+    }
 
     private CombatEntity? ResolveCredit(CombatEntity? source)
     {

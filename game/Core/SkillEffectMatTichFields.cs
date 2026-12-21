@@ -34,6 +34,10 @@ public sealed partial class SkillEffectDef
     public string BonusVsTargetBuff { get; set; } = "";
     public double BonusVsTargetBuffMult { get; set; } = 1;
     public bool BonusVsTargetBuffFromAnchor { get; set; }
+    /// <summary>Hệ số trên cộng thêm PerLevel × cấp kỹ năng BonusVsTargetBuffLevelSkill của người thi triển
+    /// (VWz/zwv Thúy Yên Linh Nữ: mục tiêu có B043 thì ×(1.1 + .02 × cấp ô 14)).</summary>
+    public double BonusVsTargetBuffMultPerLevel { get; set; }
+    public string BonusVsTargetBuffLevelSkill { get; set; } = "";
     /// <summary>Mỗi nạn nhân lăn HitMultChancePct (%) để nhân sát thương HitMult (vd. Ngọc Nữ Kiếm W9: qd% ×2).</summary>
     public double HitMultChancePct { get; set; }
     public double HitMult { get; set; } = 1;

@@ -10,7 +10,8 @@
     "travelSpeed": 15,
     "lineWidth": 3.125,
     "missileStartOffset": 0.78125,
-    "sampleMissileDisc": true
+    "sampleMissileDisc": true,
+    "element": "VoHe"
   },
   "vfx": [
     {
@@ -30,6 +31,7 @@
     }
   ],
   "sources": {
-    "damage": "jass:uur29 fW r100wc3, Group memory; VDB_labua + VDB_thieuduongwave"
+    "damage": "jass:uur29 fW r100wc3, Group memory; VDB_labua + VDB_thieuduongwave",
+    "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN → Vô hệ (bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ boss)"
   }
 }

@@ -13,7 +13,7 @@
       "branchAnglesDeg": [
         -30
       ],
-      "sharedProcKey": "boss_zOK",
+      "sharedProcKey": "boss_zOK_-30",
       "sampleMissileDisc": true,
       "feMult": 0,
       "lineWidth": 3.125,
@@ -37,9 +37,11 @@
           "radius": 4.6875,
           "knockbackDistance": 4.6875,
           "knockbackSeconds": 0.5,
-          "knockbackDirection": "cast"
+          "knockbackDirection": "cast",
+          "element": "VoHe"
         }
-      ]
+      ],
+      "element": "VoHe"
     },
     {
       "kind": "Projectile",
@@ -51,7 +53,7 @@
       "branchAnglesDeg": [
         -30
       ],
-      "sharedProcKey": "boss_zOK",
+      "sharedProcKey": "boss_zOK_-30",
       "sampleMissileDisc": true,
       "lineWidth": 4.6875,
       "procGate": "hit",
@@ -66,7 +68,8 @@
           "chanceCap": 80,
           "damageMultiplier": 2
         }
-      ]
+      ],
+      "element": "VoHe"
     },
     {
       "kind": "Projectile",
@@ -78,7 +81,7 @@
       "branchAnglesDeg": [
         0
       ],
-      "sharedProcKey": "boss_zOK",
+      "sharedProcKey": "boss_zOK_0",
       "sampleMissileDisc": true,
       "feMult": 0,
       "lineWidth": 3.125,
@@ -102,9 +105,11 @@
           "radius": 4.6875,
           "knockbackDistance": 4.6875,
           "knockbackSeconds": 0.5,
-          "knockbackDirection": "cast"
+          "knockbackDirection": "cast",
+          "element": "VoHe"
         }
-      ]
+      ],
+      "element": "VoHe"
     },
     {
       "kind": "Projectile",
@@ -116,7 +121,7 @@
       "branchAnglesDeg": [
         0
       ],
-      "sharedProcKey": "boss_zOK",
+      "sharedProcKey": "boss_zOK_0",
       "sampleMissileDisc": true,
       "lineWidth": 4.6875,
       "procGate": "hit",
@@ -131,7 +136,8 @@
           "chanceCap": 80,
           "damageMultiplier": 2
         }
-      ]
+      ],
+      "element": "VoHe"
     },
     {
       "kind": "Projectile",
@@ -143,7 +149,7 @@
       "branchAnglesDeg": [
         30
       ],
-      "sharedProcKey": "boss_zOK",
+      "sharedProcKey": "boss_zOK_30",
       "sampleMissileDisc": true,
       "feMult": 0,
       "lineWidth": 3.125,
@@ -167,9 +173,11 @@
           "radius": 4.6875,
           "knockbackDistance": 4.6875,
           "knockbackSeconds": 0.5,
-          "knockbackDirection": "cast"
+          "knockbackDirection": "cast",
+          "element": "VoHe"
         }
-      ]
+      ],
+      "element": "VoHe"
     },
     {
       "kind": "Projectile",
@@ -181,7 +189,7 @@
       "branchAnglesDeg": [
         30
       ],
-      "sharedProcKey": "boss_zOK",
+      "sharedProcKey": "boss_zOK_30",
       "sampleMissileDisc": true,
       "lineWidth": 4.6875,
       "procGate": "hit",
@@ -196,7 +204,8 @@
           "chanceCap": 80,
           "damageMultiplier": 2
         }
-      ]
+      ],
+      "element": "VoHe"
     }
   ],
   "vfx": [
@@ -226,6 +235,8 @@
     "reuse": "jass:zOK là handler DGC ô 8 (duong_gia_ck_08); n06G gọi zOK(f9,fx,ilqu−30 / ilqu / ilqu+30)",
     "missile": "jass:zOK Dzl=R2I(1000/30)=33, DzO=100 (150 khi phát động)",
     "damage": "jass:wwrqv phát động: VrK fW 2FE + zzy(300,.5); không: zOX r300 VrK fW FE + zzy(300,.5)",
-    "proc": "jass:zOK ysdc=WG(0)+7+KP(0)"
+    "proc": "jass:zOK ysdc=WG(0)+7+KP(0)",
+    "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN → Vô hệ (bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ boss)",
+    "procPerArrow": "jass:n06G gọi zOK 3 lần, mỗi lần một ysdc riêng → mỗi mũi tên lăn phụ hiệu riêng (cặp miss/hit cùng mũi dùng chung một lần lăn)"
   }
 }

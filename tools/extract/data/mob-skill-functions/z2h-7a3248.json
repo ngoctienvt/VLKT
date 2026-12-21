@@ -27,7 +27,8 @@
           "controlRatePct": 100,
           "duration": 2
         }
-      ]
+      ],
+      "launchOriginLeadSeconds": 0.5
     },
     {
       "kind": "Projectile",
@@ -53,7 +54,8 @@
           "controlRatePct": 100,
           "duration": 2
         }
-      ]
+      ],
+      "launchOriginLeadSeconds": 0.5
     }
   ],
   "vfx": [
@@ -81,6 +83,7 @@
     "timer": "jass:z2H V5a .08 → lga1m, DKT=64",
     "geometry": "jass:lga1m 2× z2L(x,y,GetRandomReal(0,360)) từ vị trí boss hiện tại",
     "missile": "jass:z2L/oDg91 IT>16 mới bay, IU=R2I(1200/20)=60 nhịp → 44 bước × 20wc3, r100 I5",
-    "damage": "jass:oDg91 zzj 100/2, VrK WV FE"
+    "damage": "jass:oDg91 zzj 100/2, VrK WV FE",
+    "origin": "jass:lga1m z2L lấy GetUnitX/Y(boss) lúc tạo đạn rồi chờ 16 flaj mới bay → gốc bay = chỗ boss .5s trước"
   }
 }

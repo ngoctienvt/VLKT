@@ -8,15 +8,18 @@ namespace VLKT.Core;
 /// </summary>
 public static class DamageNegateRules
 {
-    public static double Apply(CombatEntity victim, double dealt, Random rng)
+    public static double Apply(CombatEntity victim, double dealt, Random rng) => Apply(victim, dealt, rng.NextDouble);
+
+    /// <summary>Cùng bước, với nguồn số ngẫu nhiên [0,1) (nhịp độc đi qua CombatDamageSink.Roll).</summary>
+    public static double Apply(CombatEntity victim, double dealt, Func<double> roll)
     {
         if (dealt <= 0) return dealt;
-        if (victim.IsPlayer) ReactiveBuffRules.OnDamaged(victim);
+        if (victim.IsPlayer) { ReactiveBuffRules.OnDamaged(victim); TheVanTungRules.OnDamaged(victim); }
         foreach (var b in victim.Buffs.ActiveBuffs)
         {
-            if (b.Def.DamageNegateChancePct > 0 && rng.NextDouble() * 100.0 <= b.Def.DamageNegateChancePct)
+            if (b.Def.DamageNegateChancePct > 0 && roll() * 100.0 <= b.Def.DamageNegateChancePct)
                 return 0;
-            if (b.Def.DamageHalveChancePct > 0 && rng.NextDouble() * 100.0 <= b.Def.DamageHalveChancePct)
+            if (b.Def.DamageHalveChancePct > 0 && roll() * 100.0 <= b.Def.DamageHalveChancePct)
                 dealt *= 0.5;
         }
         return dealt;

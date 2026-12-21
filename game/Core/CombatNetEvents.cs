@@ -30,12 +30,15 @@ public sealed record HitDto(string VictimId, double Damage, bool IsCrit, bool Is
     public double DirectHpLoss { get; init; }
 }
 
+/// <summary>TargetId khác null: đạn đuổi (ziD/zHg/zH1, zmv) bay Speed m/s về mục tiêu tối đa Seconds giây; StopRadius &gt; 0 thì tan khi chạm,
+/// ArrivalRadius/TailSeconds: tới gần (hoặc mục tiêu chết) thì bay tiếp TailSeconds rồi tan.</summary>
 public sealed record MissileLaunchDto(int CastId, string CasterId, string SkillId, int EffectIndex, int Wave,
-    double X, double Z, double AngleDeg);
+    double X, double Z, double AngleDeg, string? TargetId = null, double Speed = 0, double Seconds = 0,
+    double StopRadius = 0, double ArrivalRadius = 0, double TailSeconds = 0);
 public sealed record HitEventDto(int CastId, int StrikeIndex, string CasterId, string SkillId, int EffectIndex,
     int Wave, double X, double Z, List<HitDto> Hits, bool GroundWarning = false);
 
-public sealed record ChannelEventDto(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null);
+public sealed record ChannelEventDto(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null, double BarSeconds = 0);
 
 public sealed record BuffEventDto(string EntityId, string BuffId, double Duration, bool Applied);
 public sealed record TrapEventDto(string Phase, string TrapId, string OwnerId, string SkillId, double X, double Z, double Radius, double Lifetime);
@@ -54,7 +57,7 @@ public static class CombatNetEvents
         s.CastId, s.StrikeIndex, s.CasterId, s.SkillId, s.EffectIndex, s.Wave, s.X, s.Z,
         s.Hits.Select(h => { var v = find(h.VictimId); return new HitDto(h.VictimId, h.Damage, h.IsCrit, h.IsDodged, h.Killed, v?.X ?? s.X, v?.Z ?? s.Z) { DirectHpLoss = h.DirectHpLoss }; }).ToList());
 
-    public static ChannelEventDto ToDto(ChannelRecord c) => new(c.CastId, c.CasterId, c.SkillId, c.Phase, c.Seconds, c.GateSeconds, c.Geometry);
+    public static ChannelEventDto ToDto(ChannelRecord c) => new(c.CastId, c.CasterId, c.SkillId, c.Phase, c.Seconds, c.GateSeconds, c.Geometry, c.BarSeconds);
 
     public static BuffEventDto ToDto(BuffRecord b) => new(b.EntityId, b.BuffId, b.Duration, b.Applied);
     public static TrapEventDto ToDto(TrapRecord t, string phase) => new(phase, t.TrapId, t.OwnerId, t.SkillId, t.X, t.Z, t.Radius, t.Lifetime);

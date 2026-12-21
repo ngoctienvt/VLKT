@@ -8,10 +8,35 @@ public sealed partial class CombatWorld
 {
     private readonly Dictionary<(int CastId, int EffectIndex), (double X, double Z)> _chaseCenters = new();
     private readonly List<(double DueAt, CombatEntity Who, double X, double Z)> _relocations = new();
+    private readonly List<(double DueAt, int CastId, int EffectIndex, CombatEntity Who, double X, double Z)> _originCaptures = new();
+    private readonly Dictionary<(int CastId, int EffectIndex), (double Dx, double Dz)> _originShifts = new();
+    private readonly List<(double DueAt, PendingStrike Strike)> _launchOriginCaptures = new();
+
+    /// <summary>LaunchOriginLeadSeconds: hẹn ghi vị trí người thi triển làm gốc bay của viên đạn này.</summary>
+    private void ScheduleLaunchOriginCapture(PendingStrike p, SkillEffectDef eff)
+    {
+        if (eff.LaunchOriginLeadSeconds <= 0) return;
+        double at = p.DueAt - eff.LaunchOriginLeadSeconds;
+        if (at <= Time + 1e-9) (p.ReturnX, p.ReturnZ) = (p.Caster.X, p.Caster.Z);
+        else _launchOriginCaptures.Add((at, p));
+    }
+
+    /// <summary>WaveOriginLiveAtSeconds: hẹn đọc vị trí người thi triển; các đợt dời theo độ lệch so với chỗ lúc thi triển.</summary>
+    private void ScheduleOriginCapture(CombatEntity caster, SkillEffectDef eff, int castId, int idx)
+    {
+        if (eff.WaveOriginLiveAtSeconds < 0) return;
+        _originCaptures.Add((Time + eff.WaveOriginLiveAtSeconds, castId, idx, caster, caster.X, caster.Z));
+    }
 
     /// <summary>Trước khi quét: tâm đuổi theo anh hùng (ChaseHeroRadius) và dịch người thi triển tới tâm.</summary>
     private void ApplyCenterMoves(PendingStrike p, SkillEffectDef eff)
     {
+        if (eff.WaveOriginLiveAtSeconds >= 0 && _originShifts.TryGetValue((p.CastId, p.EffectIndex), out var sh))
+        {
+            p.CenterX += sh.Dx; p.CenterZ += sh.Dz;
+            p.OriginX += sh.Dx; p.OriginZ += sh.Dz;
+            if (p.Wave >= p.TotalWaves - 1) _originShifts.Remove((p.CastId, p.EffectIndex));
+        }
         if (eff.ChaseHeroRadius > 0 && !p.RepeatLocked && _chaseCenters.TryGetValue((p.CastId, p.EffectIndex), out var c))
             (p.CenterX, p.CenterZ) = c;
         if (eff.CasterTeleportsToCenter && p.Caster.IsAlive)
@@ -26,7 +51,7 @@ public sealed partial class CombatWorld
             var hero = AllEntities().Where(v => v.IsAlive && v.IsPlayer &&
                     SkillHitShapeResolver.TeamMatches(p.Caster, v, TargetTeam.Enemy) &&
                     double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) <= eff.ChaseHeroRadius)
-                .OrderBy(v => double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ)).FirstOrDefault();
+                .LastOrDefault(); // iHyub/odnqb: vòng FirstOfGroup ghi đè tâm, nên giữ anh hùng duyệt sau cùng
             if (hero != null) _chaseCenters[(p.CastId, p.EffectIndex)] = (hero.X, hero.Z);
         }
         if (eff.CasterReturnAfterSeconds >= 0 && !p.RepeatLocked && p.Wave >= p.TotalWaves - 1)
@@ -63,6 +88,14 @@ public sealed partial class CombatWorld
         if (!p.RepeatLocked)
         {
             if (!p.Caster.IsAlive) return;
+            if (eff.HomingRandomTargetRadius > 0)
+            {
+                var pool = AllEntities().Where(v => v.IsAlive && !v.Invulnerable &&
+                        SkillHitShapeResolver.TeamMatches(p.Caster, v, TargetTeam.Enemy) &&
+                        double.Hypot(v.X - p.Caster.X, v.Z - p.Caster.Z) <= eff.HomingRandomTargetRadius).ToList();
+                if (pool.Count == 0) return;
+                p.Target = pool[Rng.Next(pool.Count)];
+            }
             p.Target ??= AllEntities().Where(v => v.IsAlive && v.IsPlayer &&
                     SkillHitShapeResolver.TeamMatches(p.Caster, v, TargetTeam.Enemy))
                 .OrderBy(v => double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ)).FirstOrDefault();
@@ -70,6 +103,10 @@ public sealed partial class CombatWorld
             p.CenterX = p.Caster.X + Math.Cos(a) * eff.MissileStartOffset;
             p.CenterZ = p.Caster.Z - Math.Sin(a) * eff.MissileStartOffset;
             p.RepeatLocked = p.ScatterLocked = true;
+            if (p.Target != null)
+                OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave, p.CenterX, p.CenterZ,
+                    Math.Atan2(-(p.Target.Z - p.CenterZ), p.Target.X - p.CenterX) * 180 / Math.PI, p.Target.Id,
+                    eff.HomingSpeed, eff.HomingSteps * MissileStep, eff.HomingContactRadius));
         }
         if (p.Target is { IsAlive: true } t)
         {
@@ -96,6 +133,20 @@ public sealed partial class CombatWorld
 
     private void TickRelocations()
     {
+        for (int i = _launchOriginCaptures.Count - 1; i >= 0; i--)
+        {
+            var c = _launchOriginCaptures[i];
+            if (c.DueAt > Time + 1e-9) continue;
+            _launchOriginCaptures.RemoveAt(i);
+            (c.Strike.ReturnX, c.Strike.ReturnZ) = (c.Strike.Caster.X, c.Strike.Caster.Z);
+        }
+        for (int i = _originCaptures.Count - 1; i >= 0; i--)
+        {
+            var c = _originCaptures[i];
+            if (c.DueAt > Time + 1e-9) continue;
+            _originCaptures.RemoveAt(i);
+            _originShifts[(c.CastId, c.EffectIndex)] = (c.Who.X - c.X, c.Who.Z - c.Z);
+        }
         for (int i = _relocations.Count - 1; i >= 0; i--)
         {
             var r = _relocations[i];

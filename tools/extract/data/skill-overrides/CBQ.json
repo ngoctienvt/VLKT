@@ -60,7 +60,8 @@
     },
     "3": {
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ],
       "range": 2.34,
       "vfx": {
@@ -124,7 +125,8 @@
       },
       "sources": {
         "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
-        "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+        "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "tuyDiep": "jass:zdE sát thương ×zV6 (Túy Điệp / Thâu Long chép Túy Điệp)"
       },
       "matTich": [
         {
@@ -234,10 +236,15 @@
         "targeting": "unit",
         "anim": "Spell Three",
         "channelSeconds": 1,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Diệu Thủ Quyết",
+        "animSpeed": 0.5,
+        "animHasteFactor": 0.5
       },
       "sources": {
-        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl"
+        "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
+        "castBar": "jass:VaE thanh thi triển \"Diệu Thủ Quyết\"",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5, \"animHasteFactor\": 0.5}"
       },
       "matTich": [
         {
@@ -629,7 +636,8 @@
             }
           ],
           "sources": {
-            "damage": "jass:qRp7i/dlw20/zd3 offset 100wc3, r=200wc3 (3.125m), z8U(7+3L) (L1=1000%), zzQ(30, 1.0s); proc *1.7 + 100% Stun 2s"
+            "damage": "jass:qRp7i/dlw20/zd3 offset 100wc3, r=200wc3 (3.125m), z8U(7+3L) (L1=1000%), zzQ(30, 1.0s); proc *1.7 + 100% Stun 2s",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "hitBuffs": [
             {
@@ -641,17 +649,20 @@
               "controlRatePct": 30
             }
           ],
-          "armorCompensationFactor": 0.5
+          "armorCompensationFactor": 0.5,
+          "element": "VoHe"
         }
       ],
       "cast": {
         "targeting": "facing",
         "anim": "Spell Two",
-        "channelSeconds": 0.5
+        "channelSeconds": 0.5,
+        "animSpeed": 2
       },
       "sources": {
         "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
-        "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg)."
+        "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg).",
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}"
       },
       "matTich": [
         {
@@ -841,7 +852,6 @@
           ],
           "sources": {
             "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-            "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
             "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))",
             "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng",
             "matTich": "jass:zV6 1-B3<=.5 and B2==10 → +qd%; zOy uO cn +qo%"
@@ -1012,10 +1022,19 @@
       "cast": {
         "targeting": "facing",
         "anim": "Spell Two",
-        "channelSeconds": 3
+        "channelSeconds": 3,
+        "barLabel": "Giáng Long Thập Bát",
+        "animSteps": [
+          {
+            "at": 2.7,
+            "anim": "Spell Three"
+          }
+        ]
       },
       "sources": {
-        "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl"
+        "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl",
+        "castBar": "jass:VaE thanh thi triển \"Giáng Long Thập Bát\"",
+        "animSteps": "jass:nfk4z SNP==3 (nhịp 18 × .15s) \"spell three\""
       },
       "matTich": [
         {
@@ -1085,10 +1104,12 @@
           "statScale": 0,
           "flatBase": 0,
           "sources": {
-            "dash": "jass:cb2o/zET at<=600wc3 speed=50/flaj"
+            "dash": "jass:cb2o/zET at<=600wc3 speed=50/flaj",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "dashStep": 0.78125,
-          "dashSpeed": 25
+          "dashSpeed": 25,
+          "element": "VoHe"
         },
         {
           "kind": "AoE",
@@ -1140,7 +1161,8 @@
           ],
           "sources": {
             "all": "jass:cb2o/zET/zEh/nT64 + oJ0mi B2==10 (mana 30+10L, cd 20s, dash 600wc3, 5 waves/0.2s r=150wc3, z8U(3.5+1.5L), proc Og/rX +15% ED/E6 -15% 5s)",
-            "timing": "jass:ysc9 → zEh centre=landing+80wc3; nT64 .2/flaj rounded up to 7 ticks, Attack x3, rc chest, zEy only without rE"
+            "timing": "jass:ysc9 → zEh centre=landing+80wc3; nT64 .2/flaj rounded up to 7 ticks, Attack x3, rc chest, zEy only without rE",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "allPotentialBonusDivisor": 15,
           "allPotentialBonusCap": 2.5,
@@ -1152,7 +1174,8 @@
           "dashForwardOffset": 1.25,
           "waveAnim": "Attack",
           "waveAnimSpeed": 3,
-          "preventProcRefresh": true
+          "preventProcRefresh": true,
+          "element": "VoHe"
         }
       ],
       "sources": {

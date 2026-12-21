@@ -75,6 +75,8 @@ public sealed class PetDetonateDef
     public double ScaleBase { get; set; } = 7;
     public double ScalePerLevel { get; set; } = 3;
     public DamageKind DamageKind { get; set; } = DamageKind.Physical;
+    /// <summary>tl467 VrK(...,fZ): hệ của vụ nổ (null = hệ người thi triển).</summary>
+    public ElementType? Element { get; set; }
     public double ThenDamageMult { get; set; } = 2;
 }
 

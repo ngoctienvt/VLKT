@@ -8,7 +8,7 @@ namespace VLKT.Core;
 public enum TitleCond
 {
     ChuyenSinh,     // CF ≥ n
-    HoangKimQuest,  // z_J ≥ n: chuỗi nhiệm vụ Hoàng Kim (chưa có hệ thống trong game)
+    HoangKimQuest,  // z_J ≥ n: số chuỗi nhiệm vụ cốt truyện 1..7, 18 đã xong (StoryQuestRules)
     MilitaryRank,   // Ga ≥ n
     HoatBatMoc,     // F4[5] ≥ n: mốc tích lũy hoạt bát 6000·n
     SuMon,          // SDo[2k+1] ≥ 200
@@ -16,10 +16,10 @@ public enum TitleCond
     DungeonClears,  // wL − FD ≥ 100
     GuildLevel,     // ci ≥ 10
     KyYeu,          // SDX[2k+1] = 1
-    Vip,            // Va1 → zMcf: VIP (chưa có hệ thống)
+    Vip,            // Va1 → zMcf: cấp VIP (chủ phòng cấp) + cấp độ / chuyển sinh
     KinhMach,       // DZv ≥ 2 (cảnh giới Võ Tướng)
     HoaCanh,        // N4 ≥ 1
-    HiepKhachHanh,  // lQ ≥ n (chưa có hệ thống)
+    HiepKhachHanh,  // lQ ≥ n: số rương Hiệp Khách Hành đã nhận
 }
 
 public sealed record TitleDef(int Index, string Name, TitleCond Cond, int Need, string Condition, string Effect);
@@ -51,8 +51,17 @@ public static class TitleRules
 
     private static readonly string[] Ranks = { "Hiệu Úy", "Tiên Phong", "Đô Thống", "Tướng Quân", "Nguyên Soái", "Đại Nguyên Soái" };
     // zMcf: VIP tier và điều kiện cấp/chuyển sinh của 33..39, 45 (mô tả BVci).
-    private static readonly (int Vip, string Req)[] VipReq =
-        { (4, "cấp độ 10"), (5, "cấp độ 30"), (6, "cấp độ 60"), (7, "cấp độ 100"), (8, "chuyển sinh 1"), (9, "chuyển sinh 1"), (10, "chuyển sinh 1") };
+    private static readonly (int Vip, string Req, int Level, int Cs)[] VipReq =
+    {
+        (4, "cấp độ 10", 10, 0), (5, "cấp độ 30", 30, 0), (6, "cấp độ 60", 60, 0), (7, "cấp độ 100", 100, 0),
+        (8, "chuyển sinh 1", 0, 1), (9, "chuyển sinh 1", 0, 1), (10, "chuyển sinh 1", 0, 1),
+    };
+
+    /// <summary>zMcf: Cc ≥ lx và CF ≥ c8 (BVci) bên cạnh cấp VIP.</summary>
+    public static (int Level, int Cs) VipCharacterReq(int index) => index == 45 ? (0, 2) : index is >= 33 and <= 39 ? (VipReq[index - 33].Level, VipReq[index - 33].Cs) : (0, 0);
+
+    /// <summary>Cấp VIP do chủ phòng đặt (thay cho danh sách người nạp K2 / mức nạp DYz của bản gốc).</summary>
+    public const int MaxVipLevel = 11;
 
     public static IReadOnlyList<TitleDef> All { get; } = Build();
 
@@ -111,20 +120,30 @@ public static class TitleRules
         TitleCond.KyYeu => p.Repeatable.KyYeuClaimed ? 1 : 0,
         TitleCond.KinhMach => p.DanDienRealm,
         TitleCond.HoaCanh => p.HoaCanhLevel,
+        TitleCond.HoangKimQuest => StoryQuestRules.HoangKimDone(p),
+        TitleCond.HiepKhachHanh => p.HiepKhach.Claimed,
+        TitleCond.Vip => p.VipLevel,
         _ => 0,
     };
 
-    public static bool Eligible(ProgressionState p, int index) => Progress(p, Get(index)) >= Get(index).Need;
+    public static bool Eligible(ProgressionState p, int index, int heroLevel = int.MaxValue)
+    {
+        var d = Get(index);
+        if (Progress(p, d) < d.Need) return false;
+        if (d.Cond != TitleCond.Vip) return true;
+        var (lv, cs) = VipCharacterReq(index);
+        return heroLevel >= lv && p.ChuyenSinh >= cs;
+    }
 
     public static bool Owns(ProgressionState p, int index) => p.Titles.Contains(index);
 
     /// <summary>zqb: kích hoạt danh hiệu đủ điều kiện.</summary>
-    public static string Activate(ProgressionState p, int index)
+    public static string Activate(ProgressionState p, int index, int heroLevel = int.MaxValue)
     {
         if (index < 1 || index > Count) return "Danh hiệu không hợp lệ.";
         var d = Get(index);
         if (Owns(p, index)) return "";
-        if (!Eligible(p, index)) return $"Chưa đủ điều kiện: {d.Condition}.";
+        if (!Eligible(p, index, heroLevel)) return $"Chưa đủ điều kiện: {d.Condition}.";
         p.Titles.Add(index);
         p.Titles.Sort();
         return $"Kích hoạt Danh hiệu {d.Name} nhận được thuộc tính vĩnh viễn!";

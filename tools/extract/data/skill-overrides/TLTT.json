@@ -739,12 +739,16 @@
       "cast": {
         "targeting": "self",
         "anim": "Spell One",
-        "animSpeed": 2
+        "animSpeed": 2,
+        "channelSeconds": 1.8,
+        "hasteScaled": true,
+        "cancelStrikesOnInterrupt": true
       },
       "sources": {
         "vfx": "jass:em8s DCM=TLTT_stheffect.mdl; âm thanh sutuhongsound.mp3",
         "matTich": "jass:bl6i uO: Shd×(1+qo%). W9: giãn cách 13 − qd (hàm khảm).",
-        "sectGearXF": "jass:71480 bl6i XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+        "sectGearXF": "jass:71480 bl6i XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "channel": "jass:bl6i/em8s 6 nhịp .3/(1+Bu) howlofterror; đổi lệnh → dừng"
       },
       "matTich": [
         {

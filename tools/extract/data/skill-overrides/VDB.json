@@ -91,9 +91,11 @@
           ],
           "sources": {
             "damage": "jass:zBx/zfeb 3 lần z8U(1.75+0.75L) (L1=250%); proc *1.5 + zz5(100%,3s)",
-            "timing": "jass:zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s"
+            "timing": "jass:zfeb DQX=.16, trừ flaj đến khi <=0, flaj=1/32s",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "delay": 0.1875
+          "delay": 0.1875,
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",
@@ -232,9 +234,11 @@
             }
           ],
           "sources": {
-            "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường"
+            "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "procPerWave": true
+          "procPerWave": true,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -398,8 +402,7 @@
         "vdb_but_phap"
       ],
       "sources": {
-        "basicAttackProc": "jass:nD7g8/pnhj3 EVENT_PLAYER_UNIT_ATTACKED, kẻ địch, GetRandomReal(0,100)<=10+2L gọi zBd",
-        "unmodeled": "Mật tịch uO/qo (+%) chưa port."
+        "basicAttackProc": "jass:nD7g8/pnhj3 EVENT_PLAYER_UNIT_ATTACKED, kẻ địch, GetRandomReal(0,100)<=10+2L gọi zBd"
       },
       "basicAttackProc": {
         "onHit": false,
@@ -427,8 +430,10 @@
           ],
           "sources": {
             "damage": "jass:zBd S53=z8U(1.75+.75L)*zVD, VrK(fW=false, fZ); proc ysdc=L+7+KP (tối đa 80) ×1.5",
-            "timing": "jass:iVn3 S5Z=2 đòn, S5y=.3 giây mỗi đòn"
-          }
+            "timing": "jass:iVn3 S5Z=2 đòn, S5y=.3 giây mỗi đòn",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "matTich": [
@@ -846,11 +851,18 @@
       ],
       "cast": {
         "targeting": "self",
-        "anim": "Spell Three"
+        "anim": "Spell Three",
+        "barLabel": "Bắc Đẩu Trận",
+        "channelSeconds": 2,
+        "gated": true,
+        "gateSeconds": 2,
+        "hasteScaled": true
       },
       "sources": {
         "vfx": "jass:không có model riêng",
-        "vfxCasterArt": "object data: TQTU CasterArt (data/raw/ability-art.json)"
+        "vfxCasterArt": "object data: TQTU CasterArt (data/raw/ability-art.json)",
+        "castBar": "jass:VaE thanh thi triển \"Bắc Đẩu Trận\"",
+        "channel": "jass:nHzbb/aju43 si40=2/(1+Bu) thunderclap; GetUnitCurrentOrder khác → huỷ, không buff"
       }
     },
     "12": {
@@ -964,11 +976,14 @@
         "targeting": "point",
         "pointRange": 4.6875,
         "anim": "Spell Two",
-        "animSpeed": 1.5
+        "animSpeed": 1.5,
+        "channelSeconds": 1.2,
+        "cancelStrikesOnInterrupt": true
       },
       "sources": {
         "vfx": "jass:wCvh VDB_ThuongThanhVoCuc2/3.mdl + VDB_thuongthanhbut.mdl",
-        "kinhMachNx30": "jass:dGhau L75341 VS8=.05Nx[30]; trúng đòn: zOg Og +VS8 trong 5s (chưa có VSH mới gắn)."
+        "kinhMachNx30": "jass:dGhau L75341 VS8=.05Nx[30]; trúng đòn: zOg Og +VS8 trong 5s (chưa có VSH mới gắn).",
+        "channel": "jass:dGhau/wCvh 6 nhịp .2s fanofknives; đổi lệnh → dừng"
       },
       "matTich": [
         {

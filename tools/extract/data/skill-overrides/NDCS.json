@@ -114,19 +114,25 @@
           "boundToTargetBuff": "doc_co",
           "sources": {
             "damage": "jass:zns/ych1 mỗi 32 nhịp (1s) VrK(WV, ((10+5L)*GetHeroInt+Ot)*zVS, ur), 15 lần; dừng khi mất PJpR.",
-            "matTich": "jass:zns Vcf=15+qo; ych1 random<=qd → ×2"
-          }
+            "matTich": "jass:zns Vcf=15+qo; ych1 random<=qd → ×2",
+            "kinhMachNx30": "jass:zB8 mục tiêu có Tâm Cổ (STH/KvUW) và Nx[30]>0 thì ×(1+.04Nx30)"
+          },
+          "bonusVsTargetBuff": "tam_co",
+          "bonusVsTargetBuffMult": 1
         }
       ],
       "cast": {
         "targeting": "unit",
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Độc Cổ"
       },
       "sources": {
         "vfx": "jass:P2ZE",
-        "coCost": "jass:bqtf DIZ[1] 1/2/3 theo cấp <5/5-8/>=9"
+        "coCost": "jass:bqtf DIZ[1] 1/2/3 theo cấp <5/5-8/>=9",
+        "castBar": "jass:VaE thanh thi triển \"Độc Cổ\"",
+        "kinhMachNx30": "jass:zB8 (ych1 / zoX)"
       },
       "coCost": {
         "kind": "Doc",
@@ -168,6 +174,12 @@
           "op": "set",
           "base": 2,
           "scale": 0
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[1].BonusVsTargetBuffMult",
+          "op": "mul",
+          "scale": 0.04
         }
       ]
     },
@@ -194,8 +206,14 @@
             ],
             "anglesRelative": true,
             "at": 0,
-            "speed": 14,
-            "distance": 10
+            "speed": 4.0,
+            "distance": 10.78125
+          },
+          {
+            "kind": "homing",
+            "model": "NDCS_sau7.mdl",
+            "effectIndex": 0,
+            "heightOffset": 1.25
           }
         ]
       },
@@ -207,11 +225,13 @@
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
           "lineWidth": 3.75,
-          "length": 10,
-          "travelSpeed": 14,
+          "length": 10.78125,
+          "travelSpeed": 4.0,
           "sources": {
             "damage": "jass:zmM/sl992/zmv/xgul channel 1.5s (haste), oImzt=640wc3 (10m), r=120wc3, z8y(2.1+0.9L) (L1=300%)",
-            "matTich": "jass:zmM si40 −(qd12+qd4)%, Sy8 ×(1+qo4%)"
+            "matTich": "jass:zmM si40 −(qd12+qd4)%, Sy8 ×(1+qo4%)",
+            "movement": "jass:zmv gốc = chỗ đứng lúc gồng +50wc3 theo hướng SyF, xgul mỗi flaj tiến wY03=8wc3 (4 m/s) rồi quét r=$78, DHI=R2I(640/8)=80 nhịp (tới 690wc3)",
+            "steer": "jass:zmM Xg>0: zLL(lk,800) điểm ngắm, zmP chọn địch trong r120 (boss ưu tiên); zmv DHI=250, xgul quay về mục tiêu mỗi nhịp, cách <50 hoặc mục tiêu chết thì còn 50 nhịp"
           },
           "onHit": [
             {
@@ -229,19 +249,27 @@
                 "damage": "jass:zmM Sy8=(13+3L)×GetHeroInt+Ot ×zVS; xgul trúng → zmr(…,4): 4 nhịp mỗi 32×flaj=1s VrK(…, ur)"
               }
             }
-          ]
+          ],
+          "missileStartOffset": 0.78125,
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {
         "targeting": "facing",
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Phong Cổ",
+        "endAnim": "Spell One"
       },
       "sources": {
         "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl",
         "coCost": "jass:ed36 DIZ[7] 1",
-        "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg). Phần truy kích (zLL 800, đạn đuổi) chưa làm."
+        "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg); Xg>0 thì đạn đuổi mục tiêu ngắm (SteerToAimTarget).",
+        "castBar": "jass:VaE thanh thi triển \"Phong Cổ\"",
+        "animSteps": "jass:sl992 hết gồng \"spell one\"",
+        "vfxHoming": "jass:zmv DHf=Z+80, model DHr bay theo xgul (đuổi khi có Xg)"
       },
       "coCost": {
         "kind": "Co",
@@ -276,6 +304,11 @@
           "path": "Effects[0].OnHit[0].PowerMult",
           "op": "mul",
           "scale": 0.15
+        },
+        {
+          "gate": "Xg",
+          "path": "Effects[0].SteerToAimTarget",
+          "op": "enable"
         }
       ]
     },
@@ -342,11 +375,13 @@
         "targeting": "self",
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Hương Cổ"
       },
       "sources": {
         "vfx": "jass:EpUc",
-        "coCost": "jass:gXj0 DIZ[2] 1/2/3"
+        "coCost": "jass:gXj0 DIZ[2] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Hương Cổ\""
       },
       "coCost": {
         "kind": "Huong",
@@ -551,22 +586,28 @@
           ],
           "sources": {
             "buff": "jass:zoX 30s: S6H += (18+2L)*GetHeroInt*zVS*mH (mH=.5 khi mục tiêu hơn 1 cấp chuyển sinh); hàm sát thương chung: người mang S6H gây sát thương thì nhận lại S6H (×eKg3 .6 nếu bên bị đánh là anh hùng).",
-            "matTich": "jass:zoX VmH=30×(1+qd%), Vmc=qd%×E6 (cộng); pq7yh uO mỗi 64 flaj GetRandomInt(1,8): zzQ 1s/zzT 3s/zzj 1s/zz5 2s/zzh 3s/zzs 3s, tỉ lệ qo"
+            "matTich": "jass:zoX VmH=30×(1+qd%), Vmc=qd%×E6 (cộng); pq7yh uO mỗi 64 flaj GetRandomInt(1,8): zzQ 1s/zzT 3s/zzj 1s/zz5 2s/zzh 3s/zzs 3s, tỉ lệ qo",
+            "kinhMachNx30": "jass:zB8 mục tiêu có Tâm Cổ (STH/KvUW) và Nx[30]>0 thì ×(1+.04Nx30)"
           },
           "hitBuffDealtReflectNoiCongBase": 18,
           "hitBuffDealtReflectNoiCongPerLevel": 2,
-          "hitBuffHalfAtChuyenSinhDiff": 1
+          "hitBuffHalfAtChuyenSinhDiff": 1,
+          "bonusVsTargetBuff": "tam_co",
+          "bonusVsTargetBuffMult": 1
         }
       ],
       "cast": {
         "targeting": "unit",
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Thi Cổ"
       },
       "sources": {
         "vfx": "jass:O2wd",
-        "coCost": "jass:rD2av DIZ[3] 1/2/3"
+        "coCost": "jass:rD2av DIZ[3] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Thi Cổ\"",
+        "kinhMachNx30": "jass:zB8 (ych1 / zoX)"
       },
       "coCost": {
         "kind": "Thi",
@@ -621,6 +662,12 @@
           "path": "Effects[0].HitBuffs[0].TickRandomControlRatePct",
           "op": "set",
           "caoCap": true
+        },
+        {
+          "gate": "Nx30",
+          "path": "Effects[0].BonusVsTargetBuffMult",
+          "op": "mul",
+          "scale": 0.04
         }
       ]
     },
@@ -673,11 +720,13 @@
         "targeting": "self",
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Yêu Cổ"
       },
       "sources": {
         "vfx": "jass:BMBL",
-        "coCost": "jass:aWv8g DIZ[4] 1/2/3"
+        "coCost": "jass:aWv8g DIZ[4] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Yêu Cổ\""
       },
       "coCost": {
         "kind": "Yeu",
@@ -780,13 +829,17 @@
         "targeting": "point",
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Vạn Cổ Thực Thiên",
+        "endAnim": "Spell One"
       },
       "sources": {
         "vfx": "jass:zOj kP=NDCS_vanco2.mdl",
         "coCost": "jass:dWwgf DIZ[7] 5",
         "sectGearXF": "jass:77740 zOe XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1."
+        "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1.",
+        "castBar": "jass:VaE thanh thi triển \"Vạn Cổ Thực Thiên\"",
+        "animSteps": "jass:lEugl hết gồng \"spell one\""
       },
       "coCost": {
         "kind": "Co",
@@ -895,11 +948,13 @@
         "targeting": "self",
         "anim": "Spell Two",
         "channelSeconds": 2,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Huyễn Cổ"
       },
       "sources": {
         "vfx": "jass:X4PH",
-        "coCost": "jass:wnnvi DIZ[6] 1/2/3"
+        "coCost": "jass:wnnvi DIZ[6] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Huyễn Cổ\""
       },
       "coCost": {
         "kind": "Huyen",
@@ -1016,6 +1071,10 @@
                     "stat": "TocDanhPct",
                     "value": -0.25
                   }
+                ],
+                "allyAuraRadius": 14.0625,
+                "allyAuraStats": [
+                  "TocDanhPct"
                 ]
               },
               "casterBuff": {
@@ -1048,14 +1107,19 @@
                     "stat": "TocChayPct",
                     "value": -0.25
                   }
+                ],
+                "allyAuraRadius": 14.0625,
+                "allyAuraStats": [
+                  "TocChayPct"
                 ]
               }
             }
           ],
           "sources": {
             "buff": "jass:zBV VeU(KvUW) 12s. PJpR+OKnP: rX,TO +.2 (lúc hết gỡ .25), C6zt/TloD không chỉ số; chỉ OKnP: z8m(người thi triển, Bu, −.25) và MP4s/RnG7 AOae −25% tốc đánh; chỉ PJpR: L5an/KfUj AOae −25% tốc chạy.",
-            "unmodeled": "AOae 900wc3 cũng áp cho đồng minh quanh mục tiêu; JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn (không chép lỗi này).",
-            "matTich": "jass:zBV STC=12+qd (STA 2 nhịp/1 độc), uO Dsf +qo%"
+            "matTich": "jass:zBV STC=12+qd (STA 2 nhịp/1 độc), uO Dsf +qo%",
+            "aura": "jass:zBV MP4s/RnG7 và L5an/KfUj là AOae vùng 900wc3: −25% tốc đánh / tốc chạy cũng áp cho đồng minh của mục tiêu quanh nó (allyAuraRadius).",
+            "note": "JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn: lỗi của map gốc, không chép."
           }
         },
         {
@@ -1085,19 +1149,23 @@
           "boundDetonate": true,
           "sources": {
             "damage": "jass:nX34 hết 12s / mất KvUW / mục tiêu chết: nổ r=300wc3 quanh mục tiêu z8y(10.5+4.5L)*zVS.",
-            "unmodeledMatTich": "Mật tịch qd ô 11 (+giây), uO/qo ô 11 (Dsf)."
-          }
+            "unmodeledMatTich": "Mật tịch qd ô 11 (+giây), uO/qo ô 11 (Dsf).",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "cast": {
         "targeting": "unit",
         "anim": "Stand Ready",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Tàm Cổ"
       },
       "sources": {
         "vfx": "jass:RWA7",
-        "coCost": "jass:vRo8g DIZ[5] 1/2/3"
+        "coCost": "jass:vRo8g DIZ[5] 1/2/3",
+        "castBar": "jass:VaE thanh thi triển \"Tàm Cổ\""
       },
       "coCost": {
         "kind": "Tam",
@@ -1269,11 +1337,15 @@
         "targeting": "facing",
         "anim": "Spell Two",
         "channelSeconds": 1.5,
-        "hasteScaled": true
+        "hasteScaled": true,
+        "barLabel": "Vô Ảnh Ma Cổ",
+        "endAnim": "Spell Two"
       },
       "sources": {
         "vfx": "jass:znc/znF/nGvz V2D=NDCS_voanhco2.mdl, VH4=NDCS_voanhco3.mdl",
-        "coCost": "jass:lmq7 DIZ[9] 30"
+        "coCost": "jass:lmq7 DIZ[9] 30",
+        "castBar": "jass:VaE thanh thi triển \"Vô Ảnh Ma Cổ\"",
+        "animSteps": "jass:kuva hết gồng \"spell two\""
       },
       "coCost": {
         "kind": "VoAnh",
@@ -1334,7 +1406,8 @@
         "hasteScaled": true,
         "endAnim": "spell one",
         "channelSeconds": 1.5,
-        "anim": "Stand Ready"
+        "anim": "Stand Ready",
+        "barLabel": "Linh Cổ"
       },
       "effects": [
         {
@@ -1383,7 +1456,8 @@
       ],
       "sources": {
         "handler": "jass:EnNq/zdJ/zdI + oJ0mi B2==13",
-        "coCost": "jass:mw38y DIZ[8] 1"
+        "coCost": "jass:mw38y DIZ[8] 1",
+        "castBar": "jass:VaE thanh thi triển \"Linh Cổ\""
       },
       "coCost": {
         "kind": "Linh",

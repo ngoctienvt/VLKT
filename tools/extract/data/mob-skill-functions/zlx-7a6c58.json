@@ -6,9 +6,9 @@
     "shape": "Line",
     "damageKind": "Physical",
     "waves": 30,
-    "delay": 0.2,
+    "delay": 0.23125,
     "waveInterval": 0.2,
-    "length": 20.3125,
+    "length": 15.625,
     "lineWidth": 9.375,
     "targetManaLossPct": 0.2,
     "hitBuffs": [
@@ -20,7 +20,11 @@
         "controlRatePct": 100,
         "duration": 1.5
       }
-    ]
+    ],
+    "kind": "Projectile",
+    "sampleMissileDisc": true,
+    "travelSpeed": 50.0,
+    "missileStartOffset": -3.125
   },
   "vfx": [
     {
@@ -33,7 +37,7 @@
   ],
   "sources": {
     "timer": "jass:zlX V5a .2 → sxqa, Dpl=30; Dpc/DpE = boss −200 theo hướng mặt, DpF chốt lúc thi triển",
-    "sweep": "jass:zl1 Dpq=R2I(1200/100)=12, ewet 100wc3/flaj r300 nhóm DpA (quét 0.375s, mô phỏng thành đường thẳng tức thời)",
+    "sweep": "jass:zl1 Dpq=R2I(1200/100)=12, ewet mỗi flaj tiến 100wc3 rồi quét r300 nhóm DpA: điểm quét −100..+1000wc3 trước boss (gốc −200 chốt lúc thi triển), nhịp đầu sau .2+flaj",
     "hit": "jass:ewet MANA×.8, VrK fW FE, zzj 100/1.5",
     "vfx": "jass:zlX Dpm=VDK_vothuongthaicuckiem.mdl"
   }

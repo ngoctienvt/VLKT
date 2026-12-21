@@ -46,6 +46,21 @@ public sealed partial class SkillEffectDef
     /// <summary>Đạn lấy mẫu đĩa kéo người thi triển theo đầu đạn mỗi nhịp (JASS SetUnitX/Y nếu Vel);
     /// điểm không đi được thì vẫn quét nhịp đó rồi dừng đạn.</summary>
     public bool MissileCarriesCaster { get; set; }
+    /// <summary>
+    /// zmM/zmv/xgul (NDCS ô 4, Xg&gt;0): đạn lấy mẫu đĩa đuổi kẻ địch gần điểm ngắm (zLL ≤ SteerPointMaxRange, zmP r SteerPickRadius,
+    /// ưu tiên boss); mỗi nhịp quay về mục tiêu rồi bay, tối đa SteerMaxTicks nhịp; tới gần SteerArrivalRadius hoặc mục tiêu chết thì
+    /// còn SteerTailTicks nhịp. Không có mục tiêu thì bay thẳng như thường.
+    /// </summary>
+    public bool SteerToAimTarget { get; set; }
+    /// <summary>zdv: mỗi người nhận buff có Xg &gt; 0 cộng cho người thi triển TiLePhatDongPhuPct = hệ số × Xg người nhận (KP[lk] += 15Xg).</summary>
+    public double CasterKpPerReceiverXg { get; set; }
+    public double SteerPointMaxRange { get; set; } = 800 / 64.0;
+    public double SteerPickRadius { get; set; } = 120 / 64.0;
+    public int SteerMaxTicks { get; set; } = 250;
+    public double SteerArrivalRadius { get; set; } = 50 / 64.0;
+    public int SteerTailTicks { get; set; } = 50;
+    /// <summary>Chỉ kéo người thi triển khi đầu đạn còn trong cự li này (m); 0 = suốt đường (zo7: Dob>=2 → 6/7 nhịp).</summary>
+    public double MissileCarryMaxDistance { get; set; }
 
     /// <summary>Đạn bay dần dừng ngay ở lượt trúng đầu tiên (map gốc GroupClear + đặt bộ đếm về 0).</summary>
     public double CoatingChancePct { get; set; }
@@ -77,6 +92,10 @@ public sealed partial class SkillEffectDef
     /// <summary>Hiệu ứng con chạy riêng trên từng nạn nhân trúng đòn (không bị né): tâm và mục tiêu là nạn nhân,
     /// dùng cho DoT qua phòng thủ (shape Single, Waves/WaveInterval) hoặc nổ quanh nạn nhân.</summary>
     public double OnHitChancePct { get; set; } = 100;
+    /// <summary>OnHitChancePct lăn một lần cho cả lần thi triển (zo7 DoP, zOF DBf) thay vì mỗi nạn nhân.</summary>
+    public bool OnHitChanceOncePerCast { get; set; }
+    /// <summary>OnHit chỉ chạy khi phụ hiệu của đợt (ProcPerWave) phát động (zo7 DoP → zoS).</summary>
+    public bool OnHitRequiresProc { get; set; }
     public bool OnHitOnDodge { get; set; }
     public List<SkillEffectDef> OnHit { get; set; } = new();
     /// <summary>Hiệu ứng con OnHit chỉ gắn một lần cho mỗi nạn nhân trong một lần thi triển (vd. Vô Ảnh Ma Cổ znl).</summary>

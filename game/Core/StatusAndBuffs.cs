@@ -77,6 +77,8 @@ public sealed class BuffDefinition
     public double TickMpPctMaxMp { get; set; }
     /// <summary>Mỗi nhịp TickInterval hồi thêm bấy nhiêu ô Nộ Khí (vd. MGTC Hồi Phong Trảm Nhật Công: +1/s).</summary>
     public int TickNoKhiGain { get; set; }
+    /// <summary>sU4u: buff mất khi ô Tụ Khí (Sne) về 0 (Thất Bảo Quyền Pháp OdaB), không theo thời gian.</summary>
+    public bool EndsWhenNoKhiZero { get; set; }
     /// <summary>Miễn dịch chính xác các loại khống chế trong mask này (vd. TLTT Vô Trần: Choáng|Hỗn loạn|Tê liệt|Phong bế).</summary>
     public ControlStatus ImmuneControls { get; set; } = ControlStatus.None;
     /// <summary>Mỗi nhịp TickInterval lăn CleanseChancePct (%) để gỡ các khống chế này khỏi người mang (CBB Nê Thu Công pF57).</summary>
@@ -160,6 +162,12 @@ public sealed class BuffDefinition
     public double AllyAuraRadius { get; set; }
     public List<StatKey> AllyAuraStats { get; set; } = new();
     /// <summary>
+    /// Hào quang AOae âm của map gốc: kẻ địch trong EnemyAuraRadius quanh người mang liên tục nhận EnemyAuraBuff
+    /// (vd. Phong Hoa Thiên Diệp zmI: Rg4G −30% tốc chạy/tốc đánh, buff B043), ra khỏi vùng là mất ngay sau đó.
+    /// </summary>
+    public double EnemyAuraRadius { get; set; }
+    public BuffDefinition? EnemyAuraBuff { get; set; }
+    /// <summary>
     /// Giảm chỉ số của chính người trúng theo % giá trị hiện có lúc trúng: −floor(Pct × chỉ số) (map gốc zdp: z8A(−R2I(mH × E2)) 5s).
     /// Người trúng đang mang buff này thì không gắn lại; mọi Pct = 0 thì bỏ qua.
     /// </summary>
@@ -205,12 +213,13 @@ public sealed class BuffDefinition
         DamageNegateChancePct = DamageNegateChancePct, IndependentInstances = IndependentInstances, FullHealOnTick = FullHealOnTick,
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
-        TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain,
+        TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain, EndsWhenNoKhiZero = EndsWhenNoKhiZero,
         ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, TickPaidStat = TickPaidStat, TickPaidStatGain = TickPaidStatGain, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AttackedHealChancePct = AttackedHealChancePct, AttackedHealPctMaxHp = AttackedHealPctMaxHp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
+        EnemyAuraRadius = EnemyAuraRadius, EnemyAuraBuff = EnemyAuraBuff?.CloneDefinition(),
         VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods), SkipWhenZero = SkipWhenZero, NoRefresh = NoRefresh,
         EndsWithDance = EndsWithDance, NegateControls = NegateControls, NegateControlsChancePct = NegateControlsChancePct, NegateKnockbackChancePct = NegateKnockbackChancePct,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,

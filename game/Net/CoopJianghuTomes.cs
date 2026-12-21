@@ -69,12 +69,15 @@ public partial class CoopNetworkManager
         if (JianghuTomeRules.BasicAttackBonus(c8, JianghuTomeRules.Level(p, c8), b2) is not { } bonus) return;
         var hero = s.Entity;
         var tst = mob.GetEffectiveStats();
-        var hst = hero.GetEffectiveStats();
+        // zO3/zO4/zBO/zdl: VrK(..., fZ) → Vô hệ, không theo hệ môn phái.
+        var hst = hero.GetEffectiveStats().Clone();
+        hst.Element = JianghuTomeRules.BasicAttackElement;
         var res = DamageCalculator.Calculate(hst, tst, bonus.Kind, 0, bonus.Mult, mob.Buffs.IsWounded,
             _rng.NextDouble(), _rng.NextDouble(),
             ignoreDodgeRoll: tst.BoQuaNeTranhPct > 0 ? _rng.NextDouble() : 1.0,
             blockRoll: tst.BlockChancePct > 0 ? _rng.NextDouble() : 1.0,
-            procDamageRoll: hst.ProcDamageBonusPct > 0 ? _rng.NextDouble() : 1.0);
+            procDamageRoll: hst.ProcDamageBonusPct > 0 ? _rng.NextDouble() : 1.0,
+            statProcRoll: _rng.NextDouble());
         double dealt = res.IsDodged ? 0 : DamageNegateRules.Apply(mob, res.FinalDamage, _rng);
         if (dealt <= 0) return;
         mob.CurrentHp = Math.Max(0, mob.CurrentHp - dealt);

@@ -58,6 +58,7 @@ public partial class CoopNetworkManager
         TickBoPhiYen(delta);
         TickItemSummons(delta);
         TickTombBoss(delta);
+        TickStorySpawns(delta);
         _wbSched ??= new WorldBossScheduler(Content.WorldBosses, _rng);
 
         foreach (var id in _wbMobs.ToList())

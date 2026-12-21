@@ -26,6 +26,12 @@ public sealed class ProgressionState
     public int MilitaryRank { get; set; }
     public int MilitaryExchanges { get; set; }
     public RepeatableQuestState Repeatable { get; set; } = new();
+    /// <summary>Nhiệm vụ cốt truyện (JASS lY / E9 / m8 theo chuỗi), trừ chuỗi 15 nằm trong Repeatable.</summary>
+    public StoryQuestState Story { get; set; } = new();
+    /// <summary>Hiệp Khách Hành (ly / lT / lQ / l5).</summary>
+    public HiepKhachHanhState HiepKhach { get; set; } = new();
+    /// <summary>Cấp VIP 0..11 do chủ phòng đặt bằng lệnh /vip.</summary>
+    public int VipLevel { get; set; }
     /// <summary>Cổ Mẫu (Ngũ Độc Cổ Sư): hệ, độ đói khát, số Cổ.</summary>
     public CoMauState CoMau { get; set; } = new();
     /// <summary>Linh Điêu (Thúy Yên Linh Nữ): cấp, độ đói khát, ngũ hành.</summary>

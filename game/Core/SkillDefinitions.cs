@@ -26,6 +26,12 @@ public sealed class AudioSpec
     public double Volume { get; set; } = 1.0;
 }
 
+public sealed class VfxAttachModel
+{
+    public string Model { get; set; } = "";
+    public string Attach { get; set; } = "origin";
+}
+
 public sealed class VfxSpec
 {
     public string Archetype { get; set; } = "";
@@ -34,6 +40,11 @@ public sealed class VfxSpec
     public string MissileModel { get; set; } = "";
     public string ImpactModel { get; set; } = "";
     public string BuffModel { get; set; } = "";
+    /// <summary>
+    /// Hình trên kẻ địch trong hào quang âm (Buff.EnemyAuraBuff): AOae TargetArt + buff art (TYLN14 Rg4G: TYLN_buff4 overhead, B043 TYLN_buff5).
+    /// Có danh sách này mà BuffModel trống thì người thi triển không mang hình (hào quang chỉ nhắm địch).
+    /// </summary>
+    public List<VfxAttachModel> EnemyAuraModels { get; set; } = new();
     /// <summary>Model đặt tại bẫy suốt thời gian bẫy tồn tại (AddSpecialEffect ở hàm tạo bẫy của map gốc).</summary>
     public string TrapModel { get; set; } = "";
     public string Attach { get; set; } = "origin"; // origin | chest | weapon | ground | overhead | hand
@@ -100,6 +111,10 @@ public sealed class VfxStep
     /// <summary>point: xoay model theo hướng thi triển (map gốc BlzSetSpecialEffectYaw của model cảnh báo đường thẳng).</summary>
     public bool Face { get; set; }
     public double YawOffsetDeg { get; set; }
+    /// <summary>point: lệch hướng đặt so với hướng thi triển (độ); WorldYScale nhân thành phần y WC3 của độ lệch
+    /// (z_O: tượng tại boss + (200cos, 150sin) → ForwardOffset 200wc3, WorldYScale .75).</summary>
+    public double DirOffsetDeg { get; set; }
+    public double WorldYScale { get; set; } = 1.0;
     public bool Square { get; set; }
     public double ForwardOffset { get; set; }
     /// <summary>point: lần lặp thứ k đặt xa thêm k × StepForward mét theo hướng thi triển (hiệu ứng tạo-rồi-hủy mỗi nhịp quét).</summary>
@@ -493,18 +508,19 @@ public sealed partial class SkillEffectDef
     public string DurationBonusSkillId { get; set; } = "";
     public double DurationBonusPerLevel { get; set; }
 
+    /// <summary>DurationWavesSeconds + DurationBonusPerLevel × cấp DurationBonusSkillId (NMD SN6).</summary>
+    public double DurationSecondsFor(CombatEntity caster)
+    {
+        int bonusLv = DurationBonusSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(DurationBonusSkillId, 0) : 0;
+        return DurationWavesSeconds + DurationBonusPerLevel * bonusLv;
+    }
+
     public int BaseWavesFor(CombatEntity caster, int level)
     {
         if (WavesFromCasterBuff is { } wb && caster.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == wb.BuffId) is { } held)
             return 1 + Math.Min(wb.Cap, wb.Base + held.Stacks / Math.Max(1, wb.StacksDiv));
         if (DurationWavesSeconds <= 0 || WaveInterval <= 0) return Waves + WavesPerLevel * level;
-        return (int)Math.Floor(WaveDuration(caster) / WaveInterval + 1e-9);
-    }
-
-    public double WaveDuration(CombatEntity caster)
-    {
-        int bonusLv = DurationBonusSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(DurationBonusSkillId, 0) : 0;
-        return DurationWavesSeconds + DurationBonusPerLevel * bonusLv;
+        return (int)Math.Floor(DurationSecondsFor(caster) / WaveInterval + 1e-9);
     }
     public double WaveInterval { get; set; }
     /// <summary>Vùng nổ tiến một bước trước mỗi nhịp, tính từ điểm xuất chiêu cố định.</summary>
@@ -877,6 +893,8 @@ public sealed class CastImmunityDef
     public bool Knockback { get; set; }
     /// <summary>fT cộng thêm (0–100) suốt lần thi triển (VDK uO ô 12 VuO/Vun: z8m(fT, qo12)).</summary>
     public double ControlImmunePct { get; set; }
+    /// <summary>Chỉ trong lúc lướt (zFt/zow: z8m(fT,+100) khi bắt đầu, −100 khi hết bước lướt).</summary>
+    public bool DashOnly { get; set; }
 }
 
 public sealed class ItemCostDef

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Godot;
+using VLKT.Core;
 using VLKT.Presentation.Vfx;
 using VLKT.Presentation.Vfx.Mdx;
 
@@ -16,7 +17,9 @@ public partial class VfxLab : Node3D
     public override void _ExitTree()
     {
         _lib?.ClearTemplates();
+        _libOrig?.ClearTemplates();
         MdxEffect.ClearTemplates();
+        CustomVfxFactory.ClearCache();
     }
 
     private VfxModelLibrary _lib = null!;
@@ -38,6 +41,8 @@ public partial class VfxLab : Node3D
     {
         string raw = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "data", "raw"));
         _lib = new VfxModelLibrary(raw);
+        _content = ContentDatabase.LoadFromDirectory(ProjectSettings.GlobalizePath("res://Content"));
+        SetupOverrides(raw);
         _all = Directory.GetFiles(Path.Combine(raw, "vfx"), "*.glb").Select(f => Path.GetFileNameWithoutExtension(f)).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
         LoadActorLists(raw);
         SetupWorld();
@@ -48,7 +53,7 @@ public partial class VfxLab : Node3D
         if (double.TryParse(args.FirstOrDefault(a => a.StartsWith("hold="))?.Substring(5), out var hv)) _hold.Value = hv;
         string hero = args.FirstOrDefault(a => a.StartsWith("hero="))?.Substring(5) ?? "";
         string boss = args.FirstOrDefault(a => a.StartsWith("boss="))?.Substring(5) ?? "";
-        int hi = _heroes.FindIndex(h => h.Label == hero), bi = _bosses.FindIndex(b => b.Label.StartsWith(boss + " "));
+        int hi = _heroes.FindIndex(h => h.Label == hero || h.Id == hero || h.Id.StartsWith(hero + ":")), bi = _bosses.FindIndex(b => b.Label.StartsWith(boss + " "));
         if (hero != "" && hi >= 0) { _heroPick.Select(hi + 1); SetCaster(_heroes[hi]); SelectSect(_heroes[hi].Id); }
         if (boss != "" && bi >= 0) { _bossPick.Select(bi + 1); SetTarget(_bosses[bi]); }
         if (args.Contains("chest")) _where.Select(1);
@@ -111,7 +116,7 @@ public partial class VfxLab : Node3D
         _list = new ItemList { CustomMinimumSize = new Vector2(0, 150) };
         _list.ItemSelected += i => { _current = _list.GetItemText((int)i); Play(); };
         v.AddChild(_list);
-        SetupSkillUi(layer); SetupCastingUi(layer);
+        SetupSkillUi(layer); SetupCastingUi(layer); SetupOverrideUi(layer, v);
         SetupActorUi(v);
         _hold = Spin(v, "Giữ pha Stand (giây, -1 = mãi):", 0, -1, 30, 0.1);
         _height = Spin(v, "Nâng cao so với mặt đất (m):", 0, 0, 5, 0.1);

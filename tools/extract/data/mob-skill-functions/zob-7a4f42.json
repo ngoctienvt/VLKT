@@ -28,7 +28,8 @@
           "controlRatePct": 100,
           "duration": 2
         }
-      ]
+      ],
+      "dashForwardOffset": 1.25
     }
   ],
   "vfx": [
@@ -41,6 +42,7 @@
   "sources": {
     "dash": "jass:zOB Im=R2I(khoảng cách/50), sk84h 50wc3/flaj SetUnitX/Y nếu Vel",
     "area": "jass:zOm IC=4, nzjer Iw=.3, r200 VrK WV FE, zzs(mH=$64,2)",
-    "vfx": "jass:nzjer I0=VDK_caster1.mdl"
+    "vfx": "jass:nzjer I0=VDK_caster1.mdl",
+    "center": "jass:sk84h hết bước gọi zOm tại (IE,Id)+80wc3 theo hướng lướt Io"
   }
 }

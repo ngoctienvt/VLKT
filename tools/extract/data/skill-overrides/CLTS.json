@@ -225,9 +225,11 @@
             "scatter": "jass:300wc3/64",
             "waves": "jass:zFk 9 lạc lôi/flaj",
             "proc": "jass+description",
-            "matTich": "jass:xWoj1 FE ×(1+qd%); ks5q r165×(1+qo%)"
+            "matTich": "jass:xWoj1 FE ×(1+qd%); ks5q r165×(1+qo%)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
-          "delay": 0
+          "delay": 0,
+          "element": "VoHe"
         }
       ],
       "sources": {
@@ -400,8 +402,10 @@
             "radius": "jass:200wc3/64",
             "stun": "jass:zzQ 1.5s",
             "proc": "jass:zmq lx → SZO(NEL6/KTrb -30% tốc chạy) suốt 5 tick thiêu đốt",
-            "matTich": "jass:zmG ysdc+qd; r200×(1+qo%)"
-          }
+            "matTich": "jass:zmG ysdc+qd; r200×(1+qo%)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         },
         {
           "kind": "ApplyBuff",
@@ -419,8 +423,10 @@
           "dotScaleBase": 1.4,
           "dotScalePerLevel": 0.6,
           "sources": {
-            "dot": "jass:zmq 5 tick x32 frame, 200%@L1 (1.4+.6L)"
-          }
+            "dot": "jass:zmq 5 tick x32 frame, 200%@L1 (1.4+.6L)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "element": "VoHe"
         }
       ],
       "sources": {
@@ -776,7 +782,8 @@
             "line": "jass:ir9v bán kính 160wc3 → rộng 5",
             "waves": "jass:bUj74 → 8 znD ±10/30/50/70°",
             "probe": "jass:bUj74 900wc3, dừng ở địch trong 100wc3",
-            "matTich": "jass:lnoq Vzw ×(1+qo%)"
+            "matTich": "jass:lnoq Vzw ×(1+qo%)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
           },
           "delay": 0,
           "branchAnglesDeg": [
@@ -791,7 +798,8 @@
           ],
           "probeRange": 14.0625,
           "probeRadius": 1.5625,
-          "probeSpeed": 12.5
+          "probeSpeed": 12.5,
+          "element": "VoHe"
         }
       ],
       "sources": {

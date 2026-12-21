@@ -33,7 +33,8 @@
         "feMult": 0.2,
         "cleansablePoison": true
       }
-    ]
+    ],
+    "element": "Moc"
   },
   "vfx": [
     {
@@ -49,6 +50,7 @@
   ],
   "sources": {
     "damage": "jass:pGwn 3 × .5 at VKb/VKN r250 WV fv, zzj(15,2); 10% per victim zHJ FE/5 ×3 every 1s WV ur; gshf checks uW after damage",
-    "visual": "jass:zHt EFF_poinova, pGwn VKW chest"
+    "visual": "jass:zHt EFF_poinova, pGwn VKW chest",
+    "element": "jass:pGwn VrK(...,fv) → hệ Mộc cố định, không theo hệ boss"
   }
 }

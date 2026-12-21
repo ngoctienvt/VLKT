@@ -156,4 +156,41 @@ public class YeuQuyetNguDocThiHonTests
         Assert.Equal(Math.Floor(0.7 * hero.GetEffectiveStats().NgoaiCong), b.Def.Modifiers.Single(x => x.Source == "thi_liet_ma_cong:owner").Value, 6);
         Assert.Contains("n003", Db.Skills["ngu_doc_12"].Effects[0].PetBuffOwnerAttackExcludeUnits);
     }
+
+    [Fact]
+    public void DanHonMark_MultipliesPetHitsAndDots_OnlyWithCaoCapSlot4()
+    {
+        var m = Equip((3, true));                                         // ô 4 cao cấp
+        var (w, hero, all) = World(m);
+        var a = CombatTestKit.Dummy("a", 3, 0); all.Add(a); w.Register(a);
+        var b = CombatTestKit.Dummy("b", 5, 0); all.Add(b); w.Register(b);
+        Assert.True(m.UO(4));
+        Assert.Equal(1.0, CombatWorld.DanHonMult(hero, a), 9);
+        w.SetDanHonMark(hero, a);
+        Assert.Same(a, w.DanHonTarget(hero));
+        Assert.Equal(1 + 0.01 * m.Qo(4), CombatWorld.DanHonMult(hero, a), 9);
+        // Độc của Cương Thi qua zF3; độc khác thì không.
+        double hp = a.CurrentHp;
+        w.Sink.ApplyDotTick(hero.Id, a, 100, "dot_cuong_thi_n001");
+        Assert.Equal(hp - 100 * (1 + 0.01 * m.Qo(4)), a.CurrentHp, 6);
+        hp = a.CurrentHp;
+        w.Sink.ApplyDotTick(hero.Id, a, 100, "dot_other");
+        Assert.Equal(hp - 100, a.CurrentHp, 6);
+        // Chỉ định lại: dấu chuyển sang b; ra khoảng trống: gỡ hết.
+        w.SetDanHonMark(hero, b);
+        Assert.DoesNotContain(a.Buffs.ActiveBuffs, x => x.Def.Id == CombatWorld.DanHonMarkBuffId);
+        Assert.Contains(b.Buffs.ActiveBuffs, x => x.Def.Id == CombatWorld.DanHonMarkBuffId);
+        w.SetDanHonMark(hero, null);
+        Assert.Null(w.DanHonTarget(hero));
+        Assert.Equal(1.0, CombatWorld.DanHonMult(hero, b), 9);
+    }
+
+    [Fact]
+    public void DanHonMark_NoBonus_WithoutCaoCap()
+    {
+        var (w, hero, all) = World(Equip((3, false)));
+        var a = CombatTestKit.Dummy("a", 3, 0); all.Add(a); w.Register(a);
+        w.SetDanHonMark(hero, a);
+        Assert.Equal(1.0, CombatWorld.DanHonMult(hero, a), 9);
+    }
 }

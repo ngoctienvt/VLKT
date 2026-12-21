@@ -180,6 +180,9 @@ public sealed class CombatEntity
     public IEnumerable<StatModifier> GetPassiveModifiers()
     {
         foreach (var m in MatTich.Stats) yield return m;
+        // zBA/qZ4p (Minh Giáo Thánh Chiến): Nx[15] > 0 và Nộ Khí ≥ 3 thì E7 (sát thương bạo) +.06 × Nx[15]; dưới 3 thì gỡ.
+        if (NoKhi >= 3 && SectId == "minh_giao" && Branch == "thanh_chien" && MatTich.Gate("Nx15") is > 0 and var nx15)
+            yield return new StatModifier("km:nx15_no_khi", StatKey.StBaoKichPct, 0.06 * nx15);
         if (SkillCatalog == null) yield break;
         int basePot = IsPlayer ? JassCombatCurves.StartingPotential : 0;
         double effTp = Potentials.ThanPhap + basePot;
@@ -383,6 +386,9 @@ public sealed class CombatEntity
                 DamageSink?.OnBuffTick?.Invoke(this, buff);
         });
         if (expired != null) foreach (var id in expired) Buffs.Remove(id);
+        if (NoKhi <= 0)
+            foreach (var id in Buffs.ActiveBuffs.Where(b => b.Def.EndsWhenNoKhiZero).Select(b => b.Def.Id).ToList())
+                Buffs.Remove(id);
         if (pendingCleanse != ControlStatus.None)
             foreach (var id in Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && (b.Def.Control & pendingCleanse) != 0).Select(b => b.Def.Id).ToList())
                 Buffs.Remove(id);

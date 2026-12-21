@@ -63,6 +63,8 @@ public sealed partial class CombatWorld
         int basePot = p.Caster.IsPlayer ? JassCombatCurves.StartingPotential : 0;
         double flat = coef * (p.Caster.Potentials.NoiCong + basePot) * p.Caster.GetTagDamageMultiplier(p.Skill.Tags);
         if (eff.HitBuffHalfAtChuyenSinhDiff > 0 && v.ChuyenSinh - p.Caster.ChuyenSinh == eff.HitBuffHalfAtChuyenSinhDiff) flat *= 0.5;
+        // zoX: Vm2 ×zB8(BL) — mục tiêu mang Tâm Cổ thì ×(1 + .04 Nx30) (BonusVsTargetBuff của hiệu ứng).
+        if (eff.BonusVsTargetBuff.Length > 0 && v.Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.BonusVsTargetBuff)) flat *= eff.BonusVsTargetBuffMult;
         var c = hb.CloneDefinition();
         c.DealtDamageReflectFlat = flat;
         return c;

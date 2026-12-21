@@ -31,14 +31,17 @@
             "chanceCap": 80,
             "damageMultiplier": 2
           }
-        ]
+        ],
+        "element": "VoHe"
       }
-    ]
+    ],
+    "element": "VoHe"
   },
   "advanceModel": "TYLN_effect13.mdl",
   "sources": {
     "timer": "jass:znW V5a flaj → pZb7, DXK=10, wV1ir=150 theo DXo",
     "zone": "jass:zF6/hR1f5 QJ=6, QU=.1667, r210 VrK WV FE×(1+XF); boss không có Linh Điêu (VWH=fZ)",
-    "proc": "jass:zF6 ysdc=7 → Qt×2"
+    "proc": "jass:zF6 ysdc=7 → Qt×2",
+    "element": "jass:pZb7 → zF6 VrK(..., VWH(lk)): boss không có Linh Điêu (QY=0) → fZ = Vô hệ"
   }
 }

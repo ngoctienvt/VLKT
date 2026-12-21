@@ -112,6 +112,7 @@ public partial class CoopNetworkManager
     }
 
     private LiveSelfDto? _lastLiveSelf;
+
     private BuffIcons? _hostBuffIcons;
     /// <summary>Trạng thái sống mới nhất host gửi (client), null trên host.</summary>
     public LiveSelfDto? LastLiveSelf => _lastLiveSelf;

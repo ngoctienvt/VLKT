@@ -113,7 +113,7 @@ public sealed class VfxDataTests
     public void EveryVfxStep_HasValidKindAndParameters()
     {
         var validKinds = new HashSet<string>(StringComparer.Ordinal)
-            { "attach", "channelPoint", "point", "scatter", "ring", "sweep", "converge", "hit", "advance", "pulse", "wave", "launch" };
+            { "attach", "channelPoint", "point", "scatter", "ring", "sweep", "converge", "hit", "advance", "pulse", "wave", "launch", "homing" };
         var validDirectorArchetypes = new HashSet<string>(StringComparer.Ordinal)
             { "NoVisual", "ConeSlash", "Whirl360", "GroundSlam", "MultiWaveAoE", "LinearProjectile", "LineWave",
               "DashTrail", "PoisonCloud", "TranPhaiUltimate", "AuraBuff", "TrapDeploy" };

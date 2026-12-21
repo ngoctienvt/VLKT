@@ -126,8 +126,28 @@ public partial class MdxEffect : Node3D
         Templates.Clear();
     }
 
+    // VFX thay thế từ file ngoài (glb / flipbook): không có sidecar MDX, sống theo thời gian và tự xoá.
+    private bool _custom;
+    private float _customT, _customLife, _customTail;
+    private Action<float>? _customTick;
+    private bool _customEnding;
+
+    /// <summary>
+    /// Bọc một nút hiệu ứng ngoài để mọi chỗ gọi (đặt, gắn, giữ, DestroyAfter) dùng như model gốc.
+    /// holdSeconds âm = giữ tới khi Destroy(); không thì sống max(hold, lifeSeconds) giây. tick nhận thời gian đã trôi (đã nhân TimeScale).
+    /// </summary>
+    public static MdxEffect Custom(Node3D content, float holdSeconds, float lifeSeconds, Action<float>? tick)
+    {
+        var fx = new MdxEffect(holdSeconds) { _custom = true, _customLife = Math.Max(0.05f, lifeSeconds), _customTick = tick, _scene = content };
+        fx.AddChild(content);
+        return fx;
+    }
+
+    public bool IsCustom => _custom;
+
     public override void _Ready()
     {
+        if (_custom) return;
         BuildEmitters();
         BuildStages();
         NextStage();
@@ -169,6 +189,7 @@ public partial class MdxEffect : Node3D
     /// <summary>Tóm tắt nội dung model để hiển thị trong phòng thử hiệu ứng.</summary>
     public string Describe()
     {
+        if (_custom) return $"VFX thay thế: {_scene.Name}\nĐã chạy {_customT:0.00}s / sống {(_holdForever ? "tới khi huỷ" : $"{Math.Max(_holdMs / 1000f, _customLife):0.00}s")}";
         string seqs = string.Join(", ", _sc.Sequences.ConvertAll(q => $"{q.Name} {(q.EndMs - q.StartMs) / 1000f:0.0#}s"));
         int live = 0; foreach (var p in _pe) live += p.Alive;
         return $"{_sc.Name}\nChuỗi: {seqs}\nParticle {_sc.ParticleEmitters2.Count} (đang sống {live}) · Ribbon {_sc.RibbonEmitters.Count} · Mặt lưới {_sc.Geosets.Count} · Lớp vật liệu {_surfaces.Count}\nGiai đoạn: {(_stage >= 0 && _stage < _stages.Count ? _stages[_stage] : "đã xong")}";
@@ -177,13 +198,19 @@ public partial class MdxEffect : Node3D
     /// <summary>Hệ số tốc độ chạy hoạt hoạ, hạt và dải (BlzSetSpecialEffectTimeScale).</summary>
     public float TimeScale { get; set; } = 1f;
 
-    public void Destroy() { _holdForever = false; _holdMs = 0; }
+    public void Destroy()
+    {
+        // Thay thế đang giữ mãi: mờ nhanh rồi xoá; có thời gian sống riêng thì chạy nốt như pha Death.
+        if (_custom && _holdForever && !_customEnding) { _customEnding = true; _customTail = 0; }
+        _holdForever = false; _holdMs = 0;
+    }
 
     public void DestroyAfter(double seconds)
     {
         void Finish()
         {
             Destroy();
+            if (_custom) return;
             int death = _stages.IndexOf("death");
             if (death < 0 || _stage >= death) return;
             _stage = death - 1;
@@ -224,6 +251,7 @@ public partial class MdxEffect : Node3D
     public override void _Process(double delta)
     {
         float dt = (float)delta * TimeScale;
+        if (_custom) { ProcessCustom(dt); return; }
         float s = 0, e = 0, t = 0;
         if (_seq != null)
         {
@@ -247,6 +275,23 @@ public partial class MdxEffect : Node3D
         if (alive == 0 || _deadTimer > 8f) Cleanup();
     }
 
+    private void ProcessCustom(float dt)
+    {
+        _customT += dt;
+        _customTick?.Invoke(_customT);
+        if (_customEnding)
+        {
+            // Huỷ khi đang giữ: mờ dần 0.25 s thay cho pha Death.
+            _customTail += dt;
+            float a = Mathf.Clamp(1f - _customTail / 0.25f, 0f, 1f);
+            _scene.Scale = Vector3.One * Mathf.Max(0.001f, 0.6f + 0.4f * a);
+            if (_customTail >= 0.25f) QueueFree();
+            return;
+        }
+        if (_holdForever) return;
+        if (_customT >= Math.Max(_holdMs / 1000f, _customLife)) QueueFree();
+    }
+
     private void Cleanup()
     {
         foreach (var p in _pe) p.Free();
@@ -254,5 +299,5 @@ public partial class MdxEffect : Node3D
         QueueFree();
     }
 
-    public override void _ExitTree() { foreach (var p in _pe) p.Free(); foreach (var r in _re) r.Free(); }
+    public override void _ExitTree() { if (_custom) return; foreach (var p in _pe) p.Free(); foreach (var r in _re) r.Free(); }
 }

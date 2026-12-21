@@ -56,11 +56,12 @@ public partial class CoopNetworkManager
                 {
                     pet.X = bx; pet.Z = bz;
                     ai.ForcedTarget = null;
+                    Combat.SetDanHonMark(owner.Entity, null);
                 }
                 pet.HomeX = bx; pet.HomeZ = bz;
             }
             _petFollowTimer[pet.Id] = t;
-            if (ai.ForcedTarget is { IsAlive: false }) ai.ForcedTarget = null;
+            if (ai.ForcedTarget is { IsAlive: false }) { ai.ForcedTarget = null; Combat.SetDanHonMark(owner.Entity, null); }
             var enemies = Mobs.Values.Where(m => m.entity.IsAlive && (m.zoneId == "world" || m.zoneId == owner.ZoneId)
                 && Math.Abs(m.entity.X - pet.X) < 20 && Math.Abs(m.entity.Z - pet.Z) < 20).Select(m => m.entity).ToList();
             if (ai.ForcedTarget != null && !enemies.Contains(ai.ForcedTarget)) enemies.Add(ai.ForcedTarget);
@@ -82,7 +83,8 @@ public partial class CoopNetworkManager
         var pet = Combat?.PetOf(s.Entity, kind);
         if (pet == null) return;
         var ai = PetAiFor(pet);
-        if (target != null && target.Team != pet.Team) { ai.ForcedTarget = target; return; }
+        Combat!.SetDanHonMark(s.Entity, null);
+        if (target != null && target.Team != pet.Team) { ai.ForcedTarget = target; Combat.SetDanHonMark(s.Entity, target); return; }
         ai.ForcedTarget = null;
         if (double.Hypot(tx - s.Entity.X, tz - s.Entity.Z) < 800.0 / 64) { pet.HomeX = tx; pet.HomeZ = tz; _petFollowTimer[pet.Id] = 2.0; }
     }

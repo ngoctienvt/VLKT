@@ -214,6 +214,8 @@ public partial class CoopNetworkManager
             case "event_npc": msg = ActionEventNpc(s, a, b); break;
             case "jianghu": msg = ActionJianghu(s, a, n); break;
             case "danh_hieu": msg = ActionTitle(s, a, n); break;
+            case "hkh": msg = ActionHiepKhach(s, a, n); break;
+            case "guild_quest": msg = ActionGuildQuest(s); break;
             case "save":
                 if (s.IsDebugTestMode) return new UiActionResult(false, "save.test", "Test Nhanh không lưu tiến trình.");
                 SavePlayer(s);

@@ -32,7 +32,8 @@
             }
           ]
         }
-      ]
+      ],
+      "homingRandomTargetRadius": 18.75
     },
     {
       "kind": "AoE",
@@ -63,7 +64,8 @@
             }
           ]
         }
-      ]
+      ],
+      "homingRandomTargetRadius": 18.75
     },
     {
       "kind": "AoE",
@@ -94,7 +96,8 @@
             }
           ]
         }
-      ]
+      ],
+      "homingRandomTargetRadius": 18.75
     },
     {
       "kind": "AoE",
@@ -125,19 +128,41 @@
             }
           ]
         }
-      ]
+      ],
+      "homingRandomTargetRadius": 18.75
     }
   ],
   "vfx": [
     {
-      "kind": "hit",
+      "kind": "homing",
       "model": "IllidanMissile.mdl",
-      "anchor": "chest"
+      "heightOffset": 1.5625,
+      "effectIndex": 0
+    },
+    {
+      "kind": "homing",
+      "model": "IllidanMissile.mdl",
+      "heightOffset": 1.5625,
+      "effectIndex": 1
+    },
+    {
+      "kind": "homing",
+      "model": "IllidanMissile.mdl",
+      "heightOffset": 1.5625,
+      "effectIndex": 2
+    },
+    {
+      "kind": "homing",
+      "model": "IllidanMissile.mdl",
+      "heightOffset": 1.5625,
+      "effectIndex": 3
     }
   ],
   "sources": {
     "timer": "jass:zHl V5a .5 → eS3fu, DEC=4, VeD = chọn ngẫu nhiên trong r1200",
     "missile": "jass:zHg DEv=193, vyp3 xpsf=12 đuổi mục tiêu, r90 chạm thì dừng",
-    "impact": "jass:zHi r150 VrK WV FE, zzj 100/1.5"
+    "impact": "jass:zHi r150 VrK WV FE, zzj 100/1.5",
+    "target": "jass:eS3fu VeD(GroupEnumUnitsInRange boss 1200wc3): mỗi lượt chọn ngẫu nhiên một kẻ địch (không cần anh hùng); không ai thì không bắn",
+    "vfxFlight": "jass: model bay là AddSpecialEffect đuổi theo mục tiêu (Z +100wc3), không phải model trúng đòn"
   }
 }

@@ -36,7 +36,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -70,7 +71,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -104,7 +106,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -138,7 +141,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -172,7 +176,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -206,7 +211,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -240,7 +246,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -274,7 +281,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -308,7 +316,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 0.5
     },
     {
       "shape": "TargetCircle",
@@ -342,7 +351,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -376,7 +386,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -410,7 +421,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -444,7 +456,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -478,7 +491,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -512,7 +526,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -546,7 +561,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -580,7 +596,8 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     },
     {
       "shape": "TargetCircle",
@@ -614,12 +631,13 @@
           "waveInterval": 1.0,
           "feMult": 1
         }
-      ]
+      ],
+      "waveOriginLiveAtSeconds": 1.0
     }
   ],
   "sources": {
     "timer": "jass:z2d V5a .5 → hdddk, DPW=2",
-    "geometry": "jass:hdddk z2E(40*lk+20*DPW) lk=1..9; z2E gốc = vị trí boss lúc gọi (port: lúc thi triển), R2I(elug 1500/gUkhq 150)=10, V5a .3",
+    "geometry": "jass:hdddk z2E(40*lk+20*DPW) lk=1..9; z2E gốc = GetUnitX/Y(boss) lúc hdddk gọi (.5s rồi 1s sau thi triển) → waveOriginLiveAtSeconds, R2I(elug 1500/gUkhq 150)=10, V5a .3",
     "damage": "jass:xRzi r200 VrK WV FE, zzj 100/2, z2c → ja8h 3× VrK WV FE mỗi 1s"
   }
 }
