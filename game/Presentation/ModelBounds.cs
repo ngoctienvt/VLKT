@@ -44,6 +44,15 @@ public static class ModelBounds
     /// <summary>Chiều cao (mét, trong hệ toạ độ của <paramref name="model"/>) ở tư thế xương hiện tại; 0 nếu không đo được.</summary>
     public static float Measure(Node3D model, out float minY, out float maxY)
     {
+        // Lớp sáng cộng/nhân (filterMode Additive/AddAlpha/Modulate: vệt kiếm, hào quang...) không phải thân người: map gốc
+        // không dựa vào chúng để định cỡ. Dương Môn Cung Kỵ có vệt sáng cao 8m làm thân bị thu còn 1/3; chỉ đo cả lớp sáng
+        // khi model không có gì khác.
+        float h = Measure(model, skipGlow: true, out minY, out maxY);
+        return h > 0f ? h : Measure(model, skipGlow: false, out minY, out maxY);
+    }
+
+    private static float Measure(Node3D model, bool skipGlow, out float minY, out float maxY)
+    {
         minY = float.PositiveInfinity;
         maxY = float.NegativeInfinity;
         bool any = false;
@@ -56,6 +65,7 @@ public static class ModelBounds
             for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
             {
                 if (hidden != null && hidden.Contains(s)) continue;
+                if (skipGlow && IsGlowSurface(mi, s)) continue;
                 var arrays = mi.Mesh.SurfaceGetArrays(s);
                 if (arrays.Count <= (int)Mesh.ArrayType.Vertex) continue;
                 var verts = arrays[(int)Mesh.ArrayType.Vertex].AsVector3Array();
@@ -127,6 +137,10 @@ public static class ModelBounds
         }
         return mats;
     }
+
+    private static bool IsGlowSurface(MeshInstance3D mi, int surface)
+        => mi.GetActiveMaterial(surface) is BaseMaterial3D m
+           && m.BlendMode is BaseMaterial3D.BlendModeEnum.Add or BaseMaterial3D.BlendModeEnum.Mul;
 
     private static HashSet<int>? HiddenSurfaces(MeshInstance3D mi)
     {

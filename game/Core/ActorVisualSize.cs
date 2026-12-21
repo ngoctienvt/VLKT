@@ -14,8 +14,8 @@ public static class ActorVisualSize
     /// </summary>
     public const double GlobalScale = 1.2;
 
-    /// <summary>Chiều cao gốc nhân vật đi bộ, cưỡi ngựa, đồng hành.</summary>
-    public const double HeroHeight = 1.90, RiderHeight = 2.15, CompanionHeight = 1.68;
+    /// <summary>Chiều cao gốc anh hùng (mọi nhánh) và đồng hành.</summary>
+    public const double HeroHeight = 1.90, CompanionHeight = 1.68;
     /// <summary>Khoảng chiều cao gốc NPC thân thiện dạng người.</summary>
     public const double NpcMinHeight = 1.72, NpcMaxHeight = 2.05;
 
