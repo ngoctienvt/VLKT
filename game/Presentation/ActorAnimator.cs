@@ -87,6 +87,18 @@ public sealed class ActorAnimator
         }
     }
 
+    /// <summary>
+    /// Nhận số thứ tự động tác của host mà không phát lại động tác (động tác đã được diễn trước trên máy khách).
+    /// <paramref name="stopAction"/>: host từ chối chiêu đã đoán, dừng động tác đang diễn để về đứng/đi.
+    /// </summary>
+    public void AdoptActionSeq(int actionSeq, bool stopAction)
+    {
+        _lastActionSeq = actionSeq;
+        if (!stopAction) return;
+        _actionLockTimer = 0;
+        _clipMode = false;
+    }
+
     public void Update(double dt, string serverAnim, int actionSeq, bool isMoving, float actualSpeedMps = 4.0f)
     {
         if (_ap == null || !GodotObject.IsInstanceValid(_ap)) return;
@@ -208,6 +220,14 @@ public sealed class ActorAnimator
         string clip = list[_attackVariantIdx % list.Count];
         _attackVariantIdx++;
         return clip;
+    }
+
+    /// <summary>Clip đứng yên của model (cùng cách chọn với actor đang chạy); null nếu không có.</summary>
+    public static string? StandClip(AnimationPlayer ap)
+    {
+        var all = ap.GetAnimationList();
+        return PickBest(all, "stand", exclude: new[] { "hit", "channel", "death", "gold", "defend", "alternate" })
+            ?? PickBest(all, "stand", exclude: new[] { "death" });
     }
 
     private static string? PickBest(string[] names, string keyword, string[] exclude)

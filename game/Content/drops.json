@@ -1059,7 +1059,7 @@
           "eq_10de_tham_lang_gioi_dao",
           "eq_10df_tham_lang_phien",
           "eq_10e0_tham_lang_tieu",
-          "eq_10d9_tham_lang_thich"
+          "map_equip_4321"
         ],
         "baseChance": 1.0,
         "guaranteed": true,
@@ -1101,7 +1101,7 @@
           "eq_10de_tham_lang_gioi_dao",
           "eq_10df_tham_lang_phien",
           "eq_10e0_tham_lang_tieu",
-          "eq_10d9_tham_lang_thich"
+          "map_equip_4321"
         ],
         "baseChance": 1.0,
         "guaranteed": true,
@@ -1135,23 +1135,16 @@
         "poolItemIds": [
           "orig_576_tang_kiem_tu_kim_mao",
           "orig_577_tang_kiem_kim_lu_thuong",
-          "orig_578_tang_kiem_o_kim_phuc"
-        ],
-        "baseChance": 0.15,
-        "exactChance": true,
-        "minChuyenSinh": 2,
-        "chancePerChuyenSinh": 0.075
-      },
-      {
-        "poolItemIds": [
+          "orig_578_tang_kiem_o_kim_phuc",
           "orig_579_tang_kiem_bao_chau",
           "orig_580_tang_kiem_ky_thach",
           "orig_581_tang_kiem_kim_an"
         ],
-        "baseChance": 0.05,
+        "poolWeights": [3, 3, 3, 1, 1, 1],
+        "baseChance": 0.2,
         "exactChance": true,
         "minChuyenSinh": 2,
-        "chancePerChuyenSinh": 0.025
+        "chancePerChuyenSinh": 0.1
       },
       {
         "itemId": "mat_tang_kiem_lenh",
@@ -1197,6 +1190,7 @@
           "orig_580_tang_kiem_ky_thach",
           "orig_581_tang_kiem_kim_an"
         ],
+        "poolWeights": [3, 3, 3, 1, 1, 1],
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true
@@ -1218,7 +1212,7 @@
           "eq_10de_tham_lang_gioi_dao",
           "eq_10df_tham_lang_phien",
           "eq_10e0_tham_lang_tieu",
-          "eq_10d9_tham_lang_thich"
+          "map_equip_4321"
         ],
         "baseChance": 1.0,
         "guaranteed": true,
@@ -1234,6 +1228,7 @@
   },
   {
     "id": "drop_tk_chest",
+    "silverPerChuyenSinh": 480,
     "silverChance": 1.0,
     "minSilver": 1980,
     "maxSilver": 3980,
@@ -1277,11 +1272,13 @@
       {
         "itemId": "dg_b7_ban_tiec",
         "baseChance": 0.1,
+        "onStageClear": true,
         "exactChance": true
       },
       {
         "itemId": "dg_ab_tu_quang_kim_thien_ti",
         "baseChance": 0.2,
+        "onStageClear": true,
         "exactChance": true
       }
     ]
@@ -1296,11 +1293,13 @@
       {
         "itemId": "dg_b7_ban_tiec",
         "baseChance": 0.1,
+        "onStageClear": true,
         "exactChance": true
       },
       {
         "itemId": "dg_ad_tu_quang_liet_diem_cam",
         "baseChance": 0.2,
+        "onStageClear": true,
         "exactChance": true
       }
     ]
@@ -1353,6 +1352,7 @@
       {
         "itemId": "dg_b7_ban_tiec",
         "baseChance": 0.1,
+        "onStageClear": true,
         "exactChance": true
       }
     ]
@@ -1428,26 +1428,50 @@
   {
     "id": "drop_std_mob_1",
     "silverChance": 1.0,
-    "minSilver": 90,
-    "maxSilver": 140,
+    "minSilver": 50,
+    "maxSilver": 100,
+    "silverPerChuyenSinh": 20,
     "maxDrops": 0,
-    "entries": []
+    "entries": [
+      {
+        "itemId": "dg_bd_de_bay_no",
+        "baseChance": 0.1,
+        "exactChance": true,
+        "onStageClear": true
+      }
+    ]
   },
   {
     "id": "drop_std_mob_2",
     "silverChance": 1.0,
-    "minSilver": 140,
-    "maxSilver": 190,
+    "minSilver": 100,
+    "maxSilver": 150,
+    "silverPerChuyenSinh": 20,
     "maxDrops": 0,
-    "entries": []
+    "entries": [
+      {
+        "itemId": "dg_bd_de_bay_no",
+        "baseChance": 0.1,
+        "exactChance": true,
+        "onStageClear": true
+      }
+    ]
   },
   {
     "id": "drop_std_mob_3",
     "silverChance": 1.0,
-    "minSilver": 140,
-    "maxSilver": 240,
+    "minSilver": 100,
+    "maxSilver": 200,
+    "silverPerChuyenSinh": 20,
     "maxDrops": 0,
-    "entries": []
+    "entries": [
+      {
+        "itemId": "dg_bd_de_bay_no",
+        "baseChance": 0.1,
+        "exactChance": true,
+        "onStageClear": true
+      }
+    ]
   },
   {
     "id": "drop_std_boss_1",
@@ -1588,19 +1612,25 @@
         "itemId": "dg_a6_cuu_thien_ngung_lo",
         "baseChance": 0.03,
         "exactChance": true,
-        "minChuyenSinh": 2
+        "minChuyenSinh": 2,
+        "minStage": 1,
+        "oncePerRun": true
       },
       {
         "itemId": "dg_1eb_huyen_hoang_linh_dich",
         "baseChance": 0.03,
         "exactChance": true,
-        "minChuyenSinh": 4
+        "minChuyenSinh": 4,
+        "minStage": 4,
+        "oncePerRun": true
       },
       {
         "itemId": "dg_1ec_hao_nguyet_ngung_suong",
         "baseChance": 0.03,
         "exactChance": true,
-        "minChuyenSinh": 7
+        "minChuyenSinh": 7,
+        "minStage": 8,
+        "oncePerRun": true
       }
     ]
   },
@@ -1615,28 +1645,27 @@
         "itemId": "dg_88_hat_giong_tu_linh",
         "baseChance": 0.11,
         "exactChance": true,
-        "chancePerChuyenSinh": 0.01
-      },
-      {
-        "itemId": "dg_bb_bo_kobe",
-        "baseChance": 0.08,
-        "exactChance": true
+        "chancePerChuyenSinh": 0.01,
+        "chancePerStage": 0.01
       },
       {
         "itemId": "dg_cb_trieu_yeu_phu_cap_2",
         "baseChance": 0.08,
+        "exclusiveGroup": "trieu_yeu_phu",
         "exactChance": true,
         "minChuyenSinh": 2
       },
       {
         "itemId": "dg_cc_trieu_yeu_phu_cap_3",
         "baseChance": 0.08,
+        "exclusiveGroup": "trieu_yeu_phu",
         "exactChance": true,
         "minChuyenSinh": 4
       },
       {
         "itemId": "dg_1f0_trieu_yeu_phu_cap_4",
         "baseChance": 0.08,
+        "exclusiveGroup": "trieu_yeu_phu",
         "exactChance": true,
         "minChuyenSinh": 8
       }
@@ -1694,6 +1723,11 @@
     "maxDrops": 0,
     "entries": [
       {
+        "itemId": "dg_a1_quan_cong_bai",
+        "baseChance": 0.05,
+        "exactChance": true
+      },
+      {
         "itemId": "dg_b7_ban_tiec",
         "baseChance": 0.1,
         "exactChance": true
@@ -1708,8 +1742,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 3,
-        "maxQty": 9,
+        "minQty": 1,
+        "maxQty": 3,
+        "quantityRolls": 3,
+        "addPlayerCount": true,
         "minChuyenSinh": 5,
         "qtyPerChuyenSinh": 2,
         "qtyCsOffset": 4
@@ -1724,6 +1760,11 @@
     "maxDrops": 0,
     "entries": [
       {
+        "itemId": "dg_a1_quan_cong_bai",
+        "baseChance": 0.05,
+        "exactChance": true
+      },
+      {
         "itemId": "dg_b7_ban_tiec",
         "baseChance": 0.1,
         "exactChance": true
@@ -1738,8 +1779,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 3,
-        "maxQty": 9,
+        "minQty": 1,
+        "maxQty": 3,
+        "quantityRolls": 3,
+        "addPlayerCount": true,
         "minChuyenSinh": 5,
         "qtyPerChuyenSinh": 2,
         "qtyCsOffset": 4
@@ -1754,6 +1797,11 @@
     "maxDrops": 0,
     "entries": [
       {
+        "itemId": "dg_a1_quan_cong_bai",
+        "baseChance": 0.05,
+        "exactChance": true
+      },
+      {
         "itemId": "dg_b7_ban_tiec",
         "baseChance": 0.1,
         "exactChance": true
@@ -1768,8 +1816,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 3,
-        "maxQty": 12,
+        "minQty": 1,
+        "maxQty": 4,
+        "quantityRolls": 3,
+        "addPlayerCount": true,
         "minChuyenSinh": 5,
         "qtyPerChuyenSinh": 2,
         "qtyCsOffset": 3
@@ -1784,6 +1834,11 @@
     "maxDrops": 0,
     "entries": [
       {
+        "itemId": "dg_a1_quan_cong_bai",
+        "baseChance": 0.05,
+        "exactChance": true
+      },
+      {
         "itemId": "dg_b7_ban_tiec",
         "baseChance": 0.1,
         "exactChance": true
@@ -1798,8 +1853,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 6,
-        "maxQty": 12,
+        "minQty": 2,
+        "maxQty": 4,
+        "quantityRolls": 3,
+        "addPlayerCount": true,
         "minChuyenSinh": 5,
         "qtyPerChuyenSinh": 2,
         "qtyCsOffset": 2
@@ -1814,6 +1871,11 @@
     "maxDrops": 0,
     "entries": [
       {
+        "itemId": "dg_a1_quan_cong_bai",
+        "baseChance": 0.05,
+        "exactChance": true
+      },
+      {
         "itemId": "dg_a7_tuong_quan_lenh",
         "baseChance": 1.0,
         "guaranteed": true,
@@ -1822,10 +1884,11 @@
       },
       {
         "itemId": "dg_a8_nguyen_soai_an",
+        "otherwiseItemId": "dg_a7_tuong_quan_lenh",
         "baseChance": 0.0,
         "exactChance": true,
         "minChuyenSinh": 4,
-        "chancePerChuyenSinh": 0.08333
+        "chancePerChuyenSinh": 0.08333333333333333
       },
       {
         "itemId": "dg_131_thien_mon_kim_lenh",
@@ -1839,8 +1902,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 6,
-        "maxQty": 15,
+        "minQty": 2,
+        "maxQty": 5,
+        "quantityRolls": 3,
+        "addPlayerCount": true,
         "minChuyenSinh": 5,
         "qtyPerChuyenSinh": 2,
         "qtyCsOffset": 1
@@ -2100,19 +2165,12 @@
         "exactChance": true
       },
       {
-        "itemId": "orig_683_lang_ba_vi_bo_tan_quyen",
-        "baseChance": 0.0625,
+        "poolItemIds": ["orig_683_lang_ba_vi_bo_tan_quyen", "dg_18a_tu_linh_pho_tan_quyen"],
+        "poolWeights": [1, 3],
+        "baseChance": 0.25,
         "exactChance": true,
         "minChuyenSinh": 7,
-        "chancePerChuyenSinh": 0.0125,
-        "chanceCsOffset": 6
-      },
-      {
-        "itemId": "dg_18a_tu_linh_pho_tan_quyen",
-        "baseChance": 0.1875,
-        "exactChance": true,
-        "minChuyenSinh": 7,
-        "chancePerChuyenSinh": 0.0375,
+        "chancePerChuyenSinh": 0.05,
         "chanceCsOffset": 6
       }
     ]
@@ -2180,6 +2238,7 @@
         "itemId": "dg_d2_manh_long_chau_huyen",
         "baseChance": 0.2,
         "exactChance": true,
+        "onStageClear": true,
         "chancePerChuyenSinh": 0.12,
         "chanceCsOffset": 4
       },
@@ -2219,6 +2278,7 @@
         "itemId": "dg_d3_manh_long_chau_nhan",
         "baseChance": 0.2,
         "exactChance": true,
+        "onStageClear": true,
         "chancePerChuyenSinh": 0.12,
         "chanceCsOffset": 4
       },
@@ -2345,19 +2405,24 @@
         "minChuyenSinh": 6
       },
       {
-        "itemId": "dg_d6_manh_long_chau_tien",
-        "baseChance": 0.3,
-        "exactChance": true
-      },
-      {
         "poolItemIds": [
           "dg_d1_manh_long_chau_hoang",
           "dg_d2_manh_long_chau_huyen",
           "dg_d3_manh_long_chau_nhan",
           "dg_d4_manh_long_chau_dia",
-          "dg_d5_manh_long_chau_thien"
+          "dg_d5_manh_long_chau_thien",
+          "dg_d6_manh_long_chau_tien"
         ],
-        "baseChance": 0.7,
+        "poolWeights": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          15
+        ],
+        "baseChance": 1.0,
+        "guaranteed": true,
         "exactChance": true
       },
       {
@@ -2545,8 +2610,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 12,
-        "maxQty": 21
+        "minQty": 4,
+        "maxQty": 7,
+        "quantityRolls": 3,
+        "addPlayerCount": true
       }
     ]
   },
@@ -2562,8 +2629,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 18,
-        "maxQty": 30
+        "minQty": 6,
+        "maxQty": 10,
+        "quantityRolls": 3,
+        "addPlayerCount": true
       }
     ]
   },
@@ -2591,8 +2660,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 24,
-        "maxQty": 45
+        "minQty": 8,
+        "maxQty": 15,
+        "quantityRolls": 3,
+        "addPlayerCount": true
       },
       {
         "itemId": "dg_c7_dia_linh_tinh_hoa",
@@ -2619,8 +2690,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 6,
-        "maxQty": 12
+        "minQty": 2,
+        "maxQty": 4,
+        "quantityRolls": 3,
+        "addPlayerCount": true
       }
     ]
   },
@@ -2642,8 +2715,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 9,
-        "maxQty": 15
+        "minQty": 3,
+        "maxQty": 5,
+        "quantityRolls": 3,
+        "addPlayerCount": true
       }
     ]
   },
@@ -2665,8 +2740,10 @@
         "baseChance": 1.0,
         "guaranteed": true,
         "exactChance": true,
-        "minQty": 9,
-        "maxQty": 18
+        "minQty": 3,
+        "maxQty": 6,
+        "quantityRolls": 3,
+        "addPlayerCount": true
       }
     ]
   },
@@ -2798,10 +2875,7 @@
     "minSilver": 0,
     "maxSilver": 0,
     "maxDrops": 0,
-    "entries": [],
-    "goldChance": 0.34,
-    "minGold": 40,
-    "maxGold": 40
+    "entries": []
   },
   {
     "id": "drop_qmd_mob",
@@ -3029,9 +3103,9 @@
   },
   {
     "id": "drop_ytlm_boss",
-    "silverChance": 0.0,
-    "minSilver": 0,
-    "maxSilver": 0,
+    "silverChance": 1.0,
+    "minSilver": 200,
+    "maxSilver": 300,
     "maxDrops": 0,
     "entries": [
       {
@@ -3062,14 +3136,7 @@
     "minSilver": 0,
     "maxSilver": 0,
     "maxDrops": 0,
-    "entries": [
-      {
-        "itemId": "km_dong_nhan",
-        "baseChance": 1.0,
-        "guaranteed": true,
-        "exactChance": true
-      }
-    ]
+    "entries": []
   },
   {
     "id": "drop_ctyt_4_5",
@@ -3077,14 +3144,7 @@
     "minSilver": 0,
     "maxSilver": 0,
     "maxDrops": 0,
-    "entries": [
-      {
-        "itemId": "km_ngan_nhan",
-        "baseChance": 1.0,
-        "guaranteed": true,
-        "exactChance": true
-      }
-    ]
+    "entries": []
   },
   {
     "id": "drop_ctyt_6",
@@ -3093,12 +3153,6 @@
     "maxSilver": 0,
     "maxDrops": 0,
     "entries": [
-      {
-        "itemId": "km_ngan_nhan",
-        "baseChance": 1.0,
-        "guaranteed": true,
-        "exactChance": true
-      },
       {
         "itemId": "dg_1a8_chieu_yeu_ky",
         "baseChance": 0.3,
@@ -3114,12 +3168,6 @@
     "maxDrops": 0,
     "entries": [
       {
-        "itemId": "km_kim_nhan",
-        "baseChance": 1.0,
-        "guaranteed": true,
-        "exactChance": true
-      },
-      {
         "itemId": "dg_1a8_chieu_yeu_ky",
         "baseChance": 0.3,
         "exactChance": true
@@ -3133,12 +3181,6 @@
     "maxSilver": 0,
     "maxDrops": 0,
     "entries": [
-      {
-        "itemId": "km_kim_nhan",
-        "baseChance": 1.0,
-        "guaranteed": true,
-        "exactChance": true
-      },
       {
         "itemId": "dg_19f_minh_tinh_chi_hon",
         "baseChance": 1.0,
@@ -3159,12 +3201,6 @@
     "maxSilver": 0,
     "maxDrops": 0,
     "entries": [
-      {
-        "itemId": "km_kim_nhan",
-        "baseChance": 1.0,
-        "guaranteed": true,
-        "exactChance": true
-      },
       {
         "itemId": "dg_19e_vo_cuc_nguyen_tinh",
         "baseChance": 1.0,

@@ -193,7 +193,7 @@ public static class DebugLoadout
 
         // 5. Recompute external modifiers and restore HP/MP to full
         entity.ExternalModifiers.Clear();
-        entity.ExternalModifiers.AddRange(inventory.CollectEquipmentModifiers(content.Items, content.Sets));
+        entity.ExternalModifiers.AddRange(inventory.CollectEquipmentModifiers(content.Items, content.Sets, entity));
         entity.ExternalModifiers.AddRange(progression.GetProgressionModifiers(entity.SectId, entity.Branch));
         entity.BaseStats.IsMounted = inventory.Equipped.ContainsKey(EquipSlot.Mount);
 

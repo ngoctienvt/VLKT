@@ -261,3 +261,7 @@ Lực chiến = 200 * c8 + 80 * c2 + 100 * KC
 // Trang sức (OG == 4, 5):
 Lực chiến = 300 * c8 + 120 * c2
 ```
+
+`zoJ` hiển thị cấp trang bị bằng `c2` khi KK ≤ 100. Khi KK > 100, cấp hiển thị là `c8 + KK - 90`, còn chỉ số và giá bán vẫn dùng `c2` ở trên. Giá bán là `1000 * c8 + 80 * c2` nhân 1 cho phòng cụ, 1,5 cho vũ khí hoặc 2 cho trang sức (Fh = 1000 theo `tools/script-analysis/verify-quest-init.mjs`).
+
+Chạy `node tools/extract/src/extract-jass-gear.mjs` từ thư mục gốc để dựng lại `jass-gear.json` sau khi thay đổi nguồn trang bị hoặc cửa hàng. Khi nạp, game liên kết mã rơi phụ bản dạng `eq_<hex>_...` và đầu ra cửa hàng cố định với trang bị `zpa`. Mã trong bản lưu được giữ nguyên. Dùng tham số Godot `-- ui-capture gear-tooltip` để kiểm tra hành trang và xem trước nâng cấp.

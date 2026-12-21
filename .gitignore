@@ -6,6 +6,15 @@ Godot_v4.7.2-stable_mono_win64/
 data/
 VLKT23_Data_Pack/
 saves/
+# Runtime currency icons are authored assets required by the HUD and inventory.
+!data/
+data/*
+!data/raw/
+data/raw/*
+!data/raw/icons/
+data/raw/icons/*
+!data/raw/icons/currency/
+!data/raw/icons/currency/*.png
 # Only authored skill definitions, never snapshots, locks or transient files.
 !/tools/extract/data/
 /tools/extract/data/*

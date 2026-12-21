@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Godot;
 
@@ -151,12 +152,16 @@ public partial class WorldManager : Node3D
     private List<string> _npcModelPool = new();
     private readonly List<(string npcId, string name, Vector3 pos, Node3D node)> _interactiveNpcs = new();
     private readonly Dictionary<(int, int), List<(string npcId, string name, Vector3 pos, string rawUnitId)>> _chunkInteractiveNpcs = new();
+    /// <summary>Node hiển thị của NPC bản đồ gốc theo chunk (rawUnitId → node), để gắn dấu nhiệm vụ.</summary>
+    private readonly Dictionary<(int, int), List<(string rawUnitId, Node3D node)>> _chunkNpcNodes = new();
     private (int cx, int cy) _lastStreamCenter = (-999, -999);
     private bool _coreNpcsPlaced;
     private readonly CylinderMesh _fallbackTreeMesh = new() { TopRadius = 0.25f, BottomRadius = 0.7f, Height = 2.6f, RadialSegments = 6 };
     private readonly BoxMesh _fallbackPropMesh = new() { Size = new Vector3(1.1f, 1.4f, 1.1f) };
 
     public IReadOnlyList<(string npcId, string name, Vector3 pos, Node3D node)> InteractiveNpcs => _interactiveNpcs;
+
+    public IEnumerable<(string rawUnitId, Node3D node)> ChunkNpcNodes => _chunkNpcNodes.Values.SelectMany(l => l);
 
     public int LoadedChunkCount => _loadedChunks.Count;
     public int LoadedDoodadCount { get; private set; }
@@ -567,6 +572,7 @@ public partial class WorldManager : Node3D
             _chunkDoodadCounts.Clear();
             _chunkNpcCounts.Clear();
             _chunkInteractiveNpcs.Clear();
+            _chunkNpcNodes.Clear();
         }
 
         EnsureCoreNpcsPlaced();
@@ -635,6 +641,7 @@ public partial class WorldManager : Node3D
             if (_chunkDoodadCounts.Remove(k, out int dc)) LoadedDoodadCount -= dc;
             if (_chunkNpcCounts.Remove(k, out int nc)) LoadedSpawnCount -= nc;
             _chunkInteractiveNpcs.Remove(k);
+            _chunkNpcNodes.Remove(k);
         }
 
         for (int cy = Math.Max(0, minY); cy <= Math.Min(maxCy, maxY); cy++)
@@ -824,6 +831,9 @@ public partial class WorldManager : Node3D
                 _chunkInteractiveNpcs[(chunkX, chunkY)] = interList;
             }
             interList.Add((mappedNpcId, sp.Name, pos, sp.UnitId ?? ""));
+            if (!_chunkNpcNodes.TryGetValue((chunkX, chunkY), out var nodeList))
+                _chunkNpcNodes[(chunkX, chunkY)] = nodeList = new List<(string, Node3D)>();
+            nodeList.Add((sp.UnitId ?? "", marker));
             count++;
         }
         _chunkNpcCounts[(chunkX, chunkY)] = count;
@@ -1093,17 +1103,17 @@ public partial class WorldManager : Node3D
         float labelHeight = 2.15f;
         if (modelNode != null)
         {
-            float rawH = MeasureModelHeight(modelNode);
+            float rawH = VLKT.Presentation.ModelBounds.MeasureInStandPose(modelNode, this, out _, out _);
             float effectiveScale = modelScale;
             if (isFriendlyNpc && rawH > 0.1f)
             {
                 float renderedH = rawH * modelScale;
-                // Keep friendly NPCs in a consistent WC3 human-scale range (~1.72m..2.05m) matching normalized heroes
-                float clampedH = Mathf.Clamp(renderedH, 1.72f, 2.05f);
-                effectiveScale = Mathf.Clamp(clampedH / rawH, 0.12f, 5.0f);
+                // NPC thân thiện giữ trong khoảng chiều cao người (cùng hệ số phóng chung với nhân vật)
+                float clampedH = Mathf.Clamp(renderedH, (float)VLKT.Core.ActorVisualSize.Height(VLKT.Core.ActorVisualSize.NpcMinHeight), (float)VLKT.Core.ActorVisualSize.Height(VLKT.Core.ActorVisualSize.NpcMaxHeight));
+                effectiveScale = Mathf.Clamp(clampedH / rawH, 0.12f, 6.0f);
             }
             modelNode.Scale = new Vector3(effectiveScale, effectiveScale, effectiveScale);
-            if (rawH > 0.1f) labelHeight = Mathf.Clamp(rawH * effectiveScale + 0.35f, 1.85f, 2.9f);
+            if (rawH > 0.1f) labelHeight = Mathf.Clamp(rawH * effectiveScale + 0.35f, 1.85f, 3.4f);
             marker.AddChild(modelNode);
             _ = new VLKT.Presentation.ActorAnimator(modelNode);
         }
@@ -1140,38 +1150,9 @@ public partial class WorldManager : Node3D
             marker.AddChild(ring);
         }
 
-        var lbl = new Label3D
-        {
-            Text = labelText,
-            Position = new Vector3(0, labelHeight, 0),
-            Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
-            FontSize = 22,
-            OutlineSize = 5,
-            Modulate = isFriendlyNpc ? Colors.Gold : Colors.White
-        };
-        marker.AddChild(lbl);
+        // Tên vẽ 2D theo pixel (OverheadBarLayer) để đọc được ở mọi mức zoom
+        marker.AddChild(VLKT.Presentation.OverheadName.Create(labelText, isFriendlyNpc ? Colors.Gold : Colors.White, isBoss: false, new Vector3(0, labelHeight, 0)));
         return marker;
-    }
-
-    private static float MeasureModelHeight(Node3D model)
-    {
-        Aabb box = default;
-        bool any = false;
-        foreach (var n in model.FindChildren("*", "MeshInstance3D", true, false))
-        {
-            if (n is not MeshInstance3D mi || mi.Mesh == null) continue;
-            Transform3D xform = Transform3D.Identity;
-            Node? cur = mi;
-            while (cur != null && cur != model)
-            {
-                if (cur is Node3D n3) xform = n3.Transform * xform;
-                cur = cur.GetParent();
-            }
-            var b = xform * mi.Mesh.GetAabb();
-            box = any ? box.Merge(b) : b;
-            any = true;
-        }
-        return any && box.Size.Y > 0.05f ? box.Size.Y : 0f;
     }
 
     private static void PlayStandAnim(Node node)

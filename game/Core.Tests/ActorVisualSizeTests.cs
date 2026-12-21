@@ -1,0 +1,36 @@
+using VLKT.Core;
+using Xunit;
+
+namespace VLKT.Core.Tests;
+
+public class ActorVisualSizeTests
+{
+    [Theory]
+    [InlineData(0, 3.24)]
+    [InlineData(1, 3.408)]
+    [InlineData(5, 4.08)]
+    [InlineData(10, 4.92)]
+    [InlineData(15, 4.92)]
+    [InlineData(-3, 3.24)]
+    public void BossHeight_GrowsPerChuyenSinh_AndStopsAtTen(int chuyenSinh, double expected)
+        => Assert.Equal(expected, ActorVisualSize.BossHeight(chuyenSinh), 6);
+
+    [Theory]
+    [InlineData(0, 1.14)]
+    [InlineData(4, 1.38)]
+    [InlineData(10, 1.74)]
+    [InlineData(12, 1.74)]
+    public void BossRingRadius_GrowsPerChuyenSinh_AndStopsAtTen(int chuyenSinh, double expected)
+        => Assert.Equal(expected, ActorVisualSize.BossRingRadius(chuyenSinh), 6);
+
+    [Fact]
+    public void BossAtChuyenSinhZero_IsClearlyTallerThanTallestMob()
+        => Assert.True(ActorVisualSize.BossHeight(0) >= ActorVisualSize.Height(ActorVisualSize.MobMaxHeight) * 1.3);
+
+    [Theory]
+    [InlineData(1.90, 2.28)]
+    [InlineData(1.72, 2.064)]
+    [InlineData(2.02, 2.424)]
+    public void Height_AppliesGlobalScale(double baseMeters, double expected)
+        => Assert.Equal(expected, ActorVisualSize.Height(baseMeters), 6);
+}

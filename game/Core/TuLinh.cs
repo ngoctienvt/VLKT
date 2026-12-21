@@ -111,6 +111,4 @@ public static class TuLinhRules
 
     /// <summary>Bạc khi dùng Thanh Long Quả: (7 + CF) × Fh.</summary>
     public static long ThanhLongQuaBac(int chuyenSinh) => (7L + chuyenSinh) * RepeatableQuestConst.Fh;
-
-    public const double ChanKhiCap = 8 * CaoThuMonPhaiEvent.Qp; // VsL: 8 × qp
 }

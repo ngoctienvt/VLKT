@@ -653,8 +653,9 @@ public class StatLabelsTests
         Assert.Equal(6, a.Quantity);
         Assert.Equal(4, inv.Bag.Count);
         Assert.Equal(4, inv.Bag[3].Quantity);
-        Assert.False(inv.TrySplitStack(a.InstanceId, 1, out var full));   // túi đầy
-        Assert.Equal("Túi đã đầy.", full);
+        Assert.True(inv.TrySplitStack(a.InstanceId, 1, out _));
+        Assert.Equal(8, inv.MaxBagSlots);
+        Assert.Equal(5, a.Quantity);
         Assert.False(inv.TrySplitStack(b.InstanceId, 1, out _));          // không thể tách chồng 1
 
         var catalog = new Dictionary<string, ItemDefinition>

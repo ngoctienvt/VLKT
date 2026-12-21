@@ -102,7 +102,11 @@ public sealed class ContentDatabase
             foreach (var s in kit.All()) db.Skills[s.Id] = s;
             MobSkillCatalog.Register(kit);
         });
-        LoadList<ItemDefinition>("items.json", x => db.Items[x.Id] = x);
+        LoadList<ItemDefinition>("items.json", x =>
+        {
+            if (!Enum.IsDefined(x.Category)) throw new InvalidDataException($"Invalid category for {x.Id}");
+            db.Items[x.Id] = x;
+        });
         LoadList<EquipmentSetDef>("sets.json", x => db.Sets[x.SetId] = x);
         LoadList<DropTable>("drops.json", x => db.DropTables[x.Id] = x);
         LoadList<MobDefinition>("mobs.json", x => db.Mobs[x.Id] = x);
@@ -146,7 +150,17 @@ public sealed class ContentDatabase
             var gear = JsonSerializer.Deserialize<JassGearFile>(txt, Opts);
             foreach (var item in gear?.Items ?? new())
                 db.Items.TryAdd(item.Id, item);
+            gear?.ApplyRanks(db);
         }
+
+        // The shop export also contains menu rows for upgrades and exchanges.
+        // Keep their legacy ids for saves, but never equip a menu action as a book or armor.
+        foreach (var item in db.Items.Values)
+            if (item.Id.StartsWith("orig_", StringComparison.Ordinal) && item.BaseModifiers.Count == 0
+                && item.Slot != EquipSlot.None && int.TryParse(item.Id.Split('_')[1], out int slotId)
+                && slotId is >= 378 and <= 389 or >= 392 and <= 394 or >= 400 and <= 418
+                    or >= 549 and <= 551 or 554 or 586 or >= 668 and <= 670 or >= 741 and <= 743 or 747 or 748)
+                item.Slot = EquipSlot.None;
 
         byte[] hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(hashBuilder.ToString()));
         db.ContentHash = Convert.ToHexString(hashBytes)[..16];
@@ -156,5 +170,84 @@ public sealed class ContentDatabase
 
 public sealed class JassGearFile
 {
+    public sealed record Range(int First, int Last, int Grade, int Requirement);
+    public Range[] Ranges { get; set; } = [];
+
+    public EquipmentSetDef[] Sets { get; set; } = [];
+    public Dictionary<int, string> SetMembers { get; set; } = new();
+    public Dictionary<int, int> ShopGear { get; set; } = new();
+
+    internal void ApplyRanks(ContentDatabase db)
+    {
+        var items = db.Items;
+        foreach (var set in Sets) db.Sets.Add(set.SetId, set);
+        foreach (var (code, setId) in SetMembers)
+        {
+            if (!db.Sets.ContainsKey(setId) || !items.TryGetValue($"map_equip_{code}", out var member)
+                || member.Slot is not (EquipSlot.Helm or EquipSlot.Armor or EquipSlot.Pants))
+                throw new InvalidDataException($"Invalid gear set {setId} member {code}");
+            member.SetId = setId;
+        }
+        foreach (var row in Ranges)
+        {
+            if (row.First < 1 || row.Last < row.First || row.Last > 9999 || row.Grade <= 0 || row.Requirement <= 0)
+                throw new InvalidDataException($"Invalid zpa range {row}");
+            for (int code = row.First; code <= row.Last; code++)
+            {
+                if (!items.TryGetValue($"map_equip_{code}", out var def)) continue;
+                var rank = new GearRank(row.Grade, row.Requirement, def.Slot);
+                def.Rank = rank;
+                def.ReqLevel = row.Requirement <= 100 ? row.Requirement : 1;
+                def.ReqChuyenSinh = Math.Max(0, row.Requirement - 100);
+                def.SellPriceSilver = rank.SellPrice;
+            }
+        }
+
+        // Dungeon drops use the hexadecimal zpa code in their saved id.
+        int resolved = 0;
+        foreach (var drop in items.Values.Where(x => x.Id.StartsWith("eq_", StringComparison.Ordinal) && x.BaseModifiers.Count == 0).ToArray())
+        {
+            var parts = drop.Id.Split('_', 3);
+            if (parts.Length != 3 || !int.TryParse(parts[1], System.Globalization.NumberStyles.HexNumber, null, out int code)
+                || !items.TryGetValue($"map_equip_{code}", out var source) || source.Name != drop.Name) continue;
+            items[drop.Id] = source.Variant(drop.Id, drop.IconPath);
+            resolved++;
+        }
+        foreach (var (id, code) in ShopGear)
+        {
+            var slot = db.NpcCatalog.GetShopSlot(id);
+            if (slot == null || !items.TryGetValue($"map_equip_{code}", out var gear)) continue;
+            // Do not collapse two same-name recipes into the same saved item.
+            if (!slot.OutputItemId.StartsWith($"orig_{id}_", StringComparison.Ordinal))
+                slot.OutputItemId = gear.Id;
+            else
+            {
+                var output = gear.Variant(slot.OutputItemId, slot.IconPath);
+                output.Description = gear.SetId == null ? string.Join("\n", slot.SetBonusLines) : "";
+                items[output.Id] = output;
+            }
+            slot.Rarity = gear.Rarity;
+            slot.ReqLevel = gear.ReqLevel;
+            slot.ReqChuyenSinh = gear.ReqChuyenSinh;
+            // zKz consumes the corresponding Tàng Kiếm Cao Cấp piece (5301..5306).
+            if (code is >= 6001 and <= 6006)
+            {
+                slot.UpgradeTargets[$"map_equip_{code - 700}"] = slot.OutputItemId;
+                if (db.NpcCatalog.GetShopSlot(576 + code - 6001) is { } bought)
+                    slot.UpgradeTargets[bought.OutputItemId] = slot.OutputItemId;
+            }
+        }
+        // Fg == 7: the actual weapon (7401..7419), not the current branch, selects the output.
+        if (db.NpcCatalog.GetShopSlot(748) is { } ultimate && items.ContainsKey("map_equip_8619"))
+        {
+            ultimate.ReqEquipmentName = "Vũ khí Hoàng Kim Môn Phái";
+            ultimate.ReqMaterials.RemoveAll(m => m.ItemId.Length == 0 && m.Name == ultimate.ReqEquipmentName);
+            ultimate.OutputItemId = "";
+            for (int branch = 1; branch <= 19; branch++)
+                ultimate.UpgradeTargets[$"map_equip_{7400 + branch}"] = $"map_equip_{8600 + branch}";
+        }
+        System.Diagnostics.Debug.WriteLine($"[Gear] zpa ranges={Ranges.Length}, dungeon drops resolved={resolved}, shop={ShopGear.Count}");
+    }
+
     public List<ItemDefinition> Items { get; set; } = new();
 }

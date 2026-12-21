@@ -29,6 +29,12 @@ public static class HeroModels
         "war3mapImported/hero_minhgiaothanhchien2.glb", // 19 H00I Minh Giáo Thánh Chiến
     };
 
+    public const string WujiName = "Trương Vô Kỵ";
+    public const string WujiModel = "truong-vo-ky.glb";
+
+    public static bool IsWuji(string sectKey, string name)
+        => sectKey == "minh_giao:thanh_chien" && name == WujiName;
+
     public static string? ForB2(int b2) => b2 is >= 1 and <= 19 ? ByB2[b2 - 1] : null;
 
     /// <summary>"sect" hoặc "sect:branch" → model của nhánh (nhánh trống: nhánh đầu theo JASS của môn phái).</summary>

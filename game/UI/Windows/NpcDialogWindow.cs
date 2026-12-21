@@ -287,9 +287,29 @@ public partial class NpcDialogWindow : GameWindow
                 Manager?.Close(WindowId);
                 break;
             case 43: // Nhận Đồng Hành
+                if (s.Companion == null && s.Progression.CompanionEssences.Count > 0)
+                {
+                    foreach (var child in _content.GetChildren()) { _content.RemoveChild(child); child.QueueFree(); }
+                    SetContentSize(new Vector2(400, 320));
+                    for (int i = 0; i < s.Progression.CompanionEssences.Count; i++)
+                    {
+                        int slot = i;
+                        var core = s.Progression.CompanionEssences[i];
+                        var btn = CreateMenuOptionButton($"Chân Nguyên {i+1} · Tư chất {core.Aptitude}/120", "Chọn để xuất chiến");
+                        btn.Pressed += () => { _main.Net.DoUiAction("companion", "", "", slot); Manager?.Close(WindowId); };
+                        _content.AddChild(btn);
+                    }
+                    break;
+                }
+                if (s.Companion == null) _main.Net.DoUiAction("companion");
+                Manager?.Close(WindowId);
+                break;
             case 44: // Tiến Cấp Đồng Hành
+                _main.Net.DoUiAction("companion_advance");
+                Manager?.Close(WindowId);
+                break;
             case 48: // Thu Hồi Đồng Hành
-                _main.Net.DoUiAction("companion");
+                if (s.Companion != null) _main.Net.DoUiAction("companion");
                 Manager?.Close(WindowId);
                 break;
             case 46: // Tẩy Điểm Kỹ Năng (Võ Sư)
@@ -413,7 +433,7 @@ public partial class NpcDialogWindow : GameWindow
             if (shopSlot != null)
             {
                 var icon = string.IsNullOrEmpty(shopSlot.IconPath) ? null : UiAssets.Load(shopSlot.IconPath);
-                slotControl.SetContent(icon, shopSlot.Title[..1], UiColors.ForRarity(shopSlot.Rarity));
+                slotControl.SetContent(icon, shopSlot.Title[..1], UiColors.ForRarity(ShopGear(shopSlot, s)?.Rarity ?? shopSlot.Rarity));
                 var captured = shopSlot;
                 slotControl.TooltipProvider = () => BuildShopSlotTooltip(captured, s);
                 slotControl.LeftClicked = () => ClickShopSlot(captured, 1);
@@ -443,8 +463,8 @@ public partial class NpcDialogWindow : GameWindow
             foot.AddChild(spacer);
         }
 
-        foot.AddChild(ScreenKit.Text($"Vàng: {UiTextFormatter.Number(s.Inventory.Gold)}", VlktTheme.FontSmall, new Color(1f, 0.84f, 0.25f), true));
-        foot.AddChild(ScreenKit.Text($"Bạc: {UiTextFormatter.Number(s.Inventory.Silver)}", VlktTheme.FontSmall, new Color(0.86f, 0.90f, 0.94f), true));
+        foot.AddChild(CurrencyFootItem(UiAssets.GoldIconPath, $"Vàng: {UiTextFormatter.Number(s.Inventory.Gold)}", new Color(1f, 0.84f, 0.25f)));
+        foot.AddChild(CurrencyFootItem(UiAssets.SilverIconPath, $"Bạc: {UiTextFormatter.Number(s.Inventory.Silver)}", new Color(0.86f, 0.90f, 0.94f)));
         _content.AddChild(foot);
 
         // Thanh nút điều hướng nhỏ ở đáy (Quay lại menu nếu mở từ SHOP_TYPE_1, Trị thương nếu là Dược Điếm)
@@ -460,6 +480,23 @@ public partial class NpcDialogWindow : GameWindow
             nav.AddChild(hBtn);
         }
         if (nav.GetChildCount() > 0) _content.AddChild(nav);
+    }
+
+    private static Control CurrencyFootItem(string iconPath, string text, Color color)
+    {
+        var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        row.AddThemeConstantOverride("separation", 4);
+        row.AddChild(new TextureRect
+        {
+            Texture = UiAssets.Load(iconPath),
+            CustomMinimumSize = new Vector2(18, 18),
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        });
+        row.AddChild(ScreenKit.Text(text, VlktTheme.FontSmall, color, true));
+        return row;
     }
 
     private void ClickShopSlot(NpcShopSlotDef slot, int qty)
@@ -486,10 +523,22 @@ public partial class NpcDialogWindow : GameWindow
             ScheduleRefresh();
     }
 
+    private ItemDefinition? ShopGear(NpcShopSlotDef slot, PlayerSession s)
+    {
+        string id = NpcShopLogic.OutputForBranch(slot, s.Entity);
+        if (slot.UpgradeTargets.Count > 0)
+        {
+            var input = NpcShopLogic.FindPrerequisite(s.Inventory, slot, _main.Content.Items);
+            if (input != null && slot.UpgradeTargets.TryGetValue(input.ItemId, out var target)) id = target;
+        }
+        return _main.Content.Items.TryGetValue(id, out var gear) && gear.Rank != null ? gear : null;
+    }
+
     private string BuildShopSlotTooltip(NpcShopSlotDef slot, PlayerSession s)
     {
         var sb = new StringBuilder();
-        string titleCol = UiColors.Hex(UiColors.ForRarity(slot.Rarity));
+        var gear = ShopGear(slot, s);
+        string titleCol = UiColors.Hex(UiColors.ForRarity(gear?.Rarity ?? slot.Rarity));
         sb.Append($"[b][color=#{titleCol}]{slot.Title}[/color][/b]\n\n");
         if (slot.KimXa is { } rule)
         {
@@ -503,6 +552,23 @@ public partial class NpcDialogWindow : GameWindow
         }
         if (!string.IsNullOrWhiteSpace(slot.TooltipBbcode))
             sb.Append(slot.TooltipBbcode);
+        if (gear?.Rank is { } rank)
+        {
+            var input = NpcShopLogic.FindPrerequisite(s.Inventory, slot, _main.Content.Items);
+            var preview = new ItemInstance { ItemId = gear.Id, EnhanceLevel = input?.EnhanceLevel ?? 0 };
+            if (input != null) preview.SocketedGems.AddRange(input.SocketedGems);
+            string plus = preview.EnhanceLevel > 0 ? $" +{preview.EnhanceLevel}" : "";
+            sb.Append($"\n\n{gear.Name}{plus}\nCấp trang bị: {rank.Level} · Lực chiến: {rank.Power(preview.EnhanceLevel)}");
+            // Original shop text already lists affixes for fixed offers.
+            var stats = GearStats.Modifiers(gear, preview, _main.Content.Items);
+            bool fixedOffer = slot.OutputItemId == gear.Id;
+            if (fixedOffer && !string.IsNullOrWhiteSpace(slot.TooltipBbcode))
+                stats = stats.Take(gear.BaseModifiers.TakeWhile(m => m.Source is "armor-base" or "weapon-base").Count());
+            foreach (var m in stats) sb.Append($"\n{StatLabels.Line(m)}");
+            if (fixedOffer)
+                foreach (var id in preview.SocketedGems)
+                    if (_main.Content.Items.TryGetValue(id, out var gem)) sb.Append($"\n• {gem.Name}");
+        }
 
         // Hiển thị nhanh tình trạng đáp ứng điều kiện của nhân vật
         var checks = new List<string>();
@@ -511,8 +577,6 @@ public partial class NpcDialogWindow : GameWindow
             bool ok = s.Progression.ChuyenSinh >= slot.CraftMinRebirth;
             checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Chuyển sinh: {s.Progression.ChuyenSinh}/{slot.CraftMinRebirth}[/color]");
         }
-        if (slot.RequireFreeSlot && s.Inventory.Bag.Count >= s.Inventory.MaxBagSlots)
-            checks.Add($"[color=#{UiColors.Hex(UiColors.Error)}]Cần 1 ô trống trong hành trang.[/color]");
         if (slot.ResourceOutput.Length > 0)
             checks.Add($"Trong kho: {NpcShopLogic.ResourceCount(s.Progression, slot.ResourceOutput):N0} {slot.Title}");
         if (slot.PriceGold > 0)
@@ -546,8 +610,11 @@ public partial class NpcDialogWindow : GameWindow
         }
         if (!string.IsNullOrWhiteSpace(slot.ReqEquipmentName))
         {
-            bool ok = NpcShopLogic.FindPrerequisite(s.Inventory, slot, _main.Content.Items) != null;
-            checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Trang bị {slot.ReqEquipmentName}: {(ok ? "Đã có" : "Chưa có trong túi")}[/color]");
+            var required = NpcShopLogic.FindPrerequisite(s.Inventory, slot, _main.Content.Items);
+            if (required != null && _main.Content.Items.TryGetValue(required.ItemId, out var current))
+                checks.Add($"[color=#{UiColors.Hex(UiColors.Good)}]Đã có: {current.Name}[/color]");
+            else
+                checks.Add($"[color=#{UiColors.Hex(UiColors.Error)}]Chưa có trong túi: {slot.ReqEquipmentName}[/color]");
         }
         if (checks.Count > 0)
         {
@@ -649,7 +716,9 @@ public partial class NpcDialogWindow : GameWindow
             var cv = new VBoxContainer();
             cv.AddThemeConstantOverride("separation", 4);
             cv.AddChild(ScreenKit.Text($"{selDef.Name} (+{selected.EnhanceLevel})", VlktTheme.FontBody, UiColors.ForRarity(selDef.Rarity), true));
-            cv.AddChild(ScreenKit.Text($"Yêu cầu lên +{selected.EnhanceLevel + 1}: {goldCost} Vàng (có {s.Inventory.Gold}) + {stoneQty} {stoneName} (có {haveStone})", VlktTheme.FontSmall, UiColors.Text, false));
+            string costText = selected.EnhanceLevel >= 15 ? "Đã đạt tối đa (+15)" :
+                $"Yêu cầu lên +{selected.EnhanceLevel + 1}: {goldCost} Vàng (có {s.Inventory.Gold}) + {stoneQty} {stoneName} (có {haveStone})";
+            cv.AddChild(ScreenKit.Text(costText, VlktTheme.FontSmall, UiColors.Text, false));
             var btnRow = new HBoxContainer();
             btnRow.AddThemeConstantOverride("separation", 8);
             var enhBtn = ScreenKit.Big("Cường Hóa", () => { _main.Net.DoUiAction("enhance_stone", selected.InstanceId); ScheduleRefresh(); }, 140, true);

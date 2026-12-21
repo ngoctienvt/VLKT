@@ -50,7 +50,45 @@ public partial class MainController : Node3D
         public string AnimState = "Stand";
         public int ActionSeq;
         public float MoveSpeedMps = 4.0f;
+        /// <summary>Vị trí theo thời gian host, dùng để vẽ người/quái khác trễ một nhịp cố định cho mượt.</summary>
+        public readonly PositionTimeline Timeline = new();
     }
+
+    /// <summary>Độ trễ đệm khi vẽ người/quái khác: hai nhịp snapshot, đủ để mất một khung vẫn không khựng.</summary>
+    private double InterpolationDelaySeconds => 2.0 / Math.Max(1f, Net.SnapshotRateHz);
+    private readonly SnapshotClock _snapClock = new();
+
+    /// <summary>Động tác ra chiêu máy khách đang diễn trước, chờ host xác nhận: (trạng thái, số thứ tự, hạn chờ).</summary>
+    private (string Anim, int Seq, double Until)? _predictedCast;
+
+    private void HandleLocalCastPredicted(string anim, float tx, float tz)
+    {
+        if (!_actorStates.TryGetValue(_localPeerKey, out var st) || !_actorNodes.TryGetValue(_localPeerKey, out var node)) return;
+        st.ActionSeq = Math.Max(st.ActionSeq, _predictedCast?.Seq ?? 0) + 1;
+        st.AnimState = anim;
+        float dx = tx - node.GlobalPosition.X, dz = tz - node.GlobalPosition.Z;
+        if (dx * dx + dz * dz > 1e-4f) st.TargetYaw = Mathf.Atan2(-dz, dx);
+        _predictedCast = (anim, st.ActionSeq, LocalSeconds + CastAnimationPrediction.ConfirmTimeoutSeconds);
+    }
+
+    /// <summary>
+    /// Snapshot của nhân vật mình khi đang chờ xác nhận chiêu đã đoán. Trả true nếu snapshot đã được xử lý
+    /// (giữ động tác đoán trước, hoặc nhận số thứ tự của host mà không diễn lại).
+    /// </summary>
+    private bool ResolvePredictedCast(ActorSyncState st, string hostAnim, int hostSeq)
+    {
+        if (_predictedCast is not { } p) return false;
+        bool confirmed = hostSeq >= p.Seq && CastAnimationPrediction.SameAction(hostAnim, p.Anim);
+        bool expired = LocalSeconds > p.Until;
+        if (!confirmed && !expired) return true; // host chưa nhận lệnh: giữ động tác đang diễn
+        _predictedCast = null;
+        st.AnimState = hostAnim;
+        st.ActionSeq = hostSeq;
+        if (_actorAnimators.TryGetValue(_localPeerKey, out var animator))
+            animator.AdoptActionSeq(hostSeq, stopAction: !confirmed);
+        return true;
+    }
+    private static double LocalSeconds => Time.GetTicksUsec() / 1_000_000.0;
 
     private Node3D _actorsRoot = null!;
     private VLKT.Presentation.FloatingTextPool _floatText = null!;
@@ -64,6 +102,8 @@ public partial class MainController : Node3D
     private readonly VLKT.Presentation.ActorFormPresenter _forms = new();
     private readonly Dictionary<string, ActorSyncState> _actorStates = new();
     private readonly Dictionary<string, string> _actorSectIds = new();
+    /// <summary>Chuyển sinh của boss lúc dựng hình; boss đổi chuyển sinh (boss thế giới) thì dựng lại để đổi kích thước.</summary>
+    private readonly Dictionary<string, int> _actorBossCs = new();
     private Dictionary<string, string> _sectModelPaths = new();
     private Dictionary<string, UnitModelMeta> _unitModels = new();
     private string _selectedEntityId = "";
@@ -99,6 +139,12 @@ public partial class MainController : Node3D
         // Only duplicates enter the scene tree; the original GLB templates have no parent.
         VfxSidecarLoader.ClearCache();
         Presentation.Vfx.Mdx.MdxEffect.ClearTemplates();
+    }
+
+    public override void _Notification(int what)
+    {
+        if (what == NotificationWMCloseRequest && UseFrontEnd && Net != null && IsInsideTree())
+            Net.SaveAndLeave(() => GetTree().Quit());
     }
 
     public override void _Ready()
@@ -149,6 +195,7 @@ public partial class MainController : Node3D
         Net = new CoopNetworkManager { Name = "CoopNetworkManager", Content = Content };
         AddChild(Net);
         Net.OnStateSnapshotReceived += HandleSnapshot;
+        Net.OnLocalCastPredicted += HandleLocalCastPredicted;
         Net.OnCombatVfxEvent += SpawnCombatVfx;
         Net.OnDungeonTelegraph += SpawnDungeonTelegraph;
         _vfxDirector = new VLKT.Presentation.Vfx.SkillVfxDirector { Name = "SkillVfxDirector" };
@@ -254,11 +301,15 @@ public partial class MainController : Node3D
 
         if (OS.GetCmdlineUserArgs().Contains("baseline")) UiCapture.LegacyLook = true;
         var startArgs = OS.GetCmdlineUserArgs();
-        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("jump-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
+        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("wuji-test") || startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("jump-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
         Hud = new GameHud { Name = "GameHud" };
         AddChild(Hud);
         Hud.Initialize(this);
-        if (UseFrontEnd) Ui.StartFrontEnd();
+        if (UseFrontEnd)
+        {
+            Ui.StartFrontEnd();
+            GetTree().AutoAcceptQuit = false;
+        }
 
         var cmdArgs = OS.GetCmdlineUserArgs();
 #if DEBUG
@@ -268,9 +319,57 @@ public partial class MainController : Node3D
             return;
         }
 #endif
-        if (cmdArgs.Contains("smoke"))
+        if (cmdArgs.Contains("wuji-test"))
         {
-            StartHostGame("smoke_host", "TieuPhong", "thieu_lam", "tuc_gia");
+            Net.SaveRootDir = ProjectPaths.SaveRootDir;
+            const string slot = "wuji-test";
+            bool create = !Directory.Exists(Path.Combine(Net.SaveRootDir, slot));
+            var session = PrepareHost(slot, HeroModels.WujiName, "minh_giao", "thanh_chien", create);
+            if (session == null)
+            {
+                GD.PushError("[Wuji] Không thể mở phòng thử.");
+                GetTree().Quit(1);
+                return;
+            }
+            if (create) SaveSystem.SaveWithBackup(Net.SaveRootDir, CoopNetworkManager.Capture(session));
+            LoadWorldFor(session);
+            EnterWorld(session);
+            Wc3Cam.SetZoom(0f);
+            GD.Print($"[Wuji] {session.Entity.Name} level={session.Entity.Level} new={create}");
+        }
+        else if (cmdArgs.Contains("smoke"))
+        {
+            if (cmdArgs.Contains("offline"))
+            {
+                Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-offline-" + Guid.NewGuid().ToString("N"));
+                var session = PrepareHost("offline_probe", "Solo", "thieu_lam", "tuc_gia", false, solo: true);
+                if (session == null || !Net.IsHost || Net.RoomPort != 0 || Multiplayer.MultiplayerPeer is not OfflineMultiplayerPeer)
+                {
+                    GetTree().Quit(2);
+                    return;
+                }
+                LoadWorldFor(session);
+                EnterWorld(session);
+                GD.Print("[RoomSmoke] solo offline");
+                session.Inventory.AddItem("pot_hp_1", 2);
+                int expected = session.Inventory.CountOf("pot_hp_1");
+                GetTree().CreateTimer(1.1).Timeout += () =>
+                {
+                    Net.FlushSaves();
+                    var first = SaveSystem.LoadPlayerSave(Net.SaveRootDir, session.PlayerId);
+                    bool fast = first?.Inventory.CountOf("pot_hp_1") == expected;
+                    session.Entity.Exp = 7;
+                    GetTree().CreateTimer(2.25).Timeout += () =>
+                    {
+                        Net.FlushSaves();
+                        var last = SaveSystem.LoadPlayerSave(Net.SaveRootDir, session.PlayerId);
+                        GD.Print($"[RoomSmoke] inventory={fast} timed={last?.Exp == 7}");
+                        GetTree().Quit(fast && last?.Exp == 7 ? 0 : 1);
+                    };
+                };
+                return;
+            }
+            else StartHostGame("smoke_host", "TieuPhong", "thieu_lam", "tuc_gia");
             GD.Print($"[VLKT_SMOKE_OK] Chunks={World.LoadedChunkCount} Doodads={World.LoadedDoodadCount} Spawns={World.LoadedSpawnCount} InteractiveNpcs={World.InteractiveNpcs.Count} Sects={Content.Sects.Count} Dungeons={Content.Dungeons.Count}");
             GetTree().Quit(0);
         }
@@ -283,6 +382,8 @@ public partial class MainController : Node3D
                 : cmdArgs.Contains("lighting") ? "lighting"
                 : cmdArgs.Contains("weapons") ? "weapons"
                 : cmdArgs.Contains("hpbars") ? "hpbars"
+                : cmdArgs.Contains("readability") ? "readability"
+                : cmdArgs.Contains("tanthu-ui") ? "tanthu-ui"
                 : cmdArgs.Contains("render-check") ? "render-check"
                 : cmdArgs.Contains("baseline") ? "baseline" : "after";
             cap.Begin(this, mode);
@@ -309,7 +410,9 @@ public partial class MainController : Node3D
         }
         else if (cmdArgs.Contains("host-dedicated"))
         {
-            Net.HostRoom();
+            if (cmdArgs.Contains("room-smoke"))
+                Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-room-" + Guid.NewGuid().ToString("N"));
+            if (Net.HostRoom(dedicated: true) != Error.Ok) GetTree().Quit(1);
         }
     }
 
@@ -359,6 +462,31 @@ public partial class MainController : Node3D
     /// <summary>Client thử vào phòng host: đếm sự kiện chiến đấu nhận được; "bad-protocol" cố tình gửi sai phiên bản để kiểm tra bị từ chối.</summary>
     private void RunJoinSmoke(string[] args)
     {
+        if (args.Contains("room-smoke"))
+        {
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-client-" + Guid.NewGuid().ToString("N"));
+            string branch = Content.Sects["con_lon"].Branches[0].Id;
+            SaveSystem.SaveWithBackup(Net.SaveRootDir, new CharacterSaveData {
+                PlayerId = "tạ thanh phong", CharacterName = "Tạ Thanh Phong", SectId = "con_lon", Branch = branch, Level = 17
+            });
+            BeginJoin("127.0.0.1", "tạ thanh phong", "Tạ Thanh Phong", "con_lon", branch,
+                false, 12, session =>
+                {
+                    Net.FlushSaves();
+                    var first = SaveSystem.LoadPlayerSave(Net.SaveRootDir, "tạ thanh phong");
+                    bool received = first?.Level == 17 && first.SkillLevels.Count > 0;
+                    GD.Print($"[RoomSmoke] joined={session.Entity.Name} level={session.Entity.Level} checkpoint={received}");
+                    Net.SaveAndLeave(() =>
+                    {
+                        var saved = SaveSystem.LoadPlayerSave(Net.SaveRootDir, "tạ thanh phong");
+                        bool ok = received && session.Entity.Level == 17 && saved?.Level == 17 &&
+                            saved.CharacterName == "Tạ Thanh Phong" && saved.SavedAtUtc > first!.SavedAtUtc;
+                        GD.Print($"[RoomSmoke] final={ok}");
+                        GetTree().Quit(ok ? 0 : 1);
+                    });
+                }, message => { GD.Print($"[RoomSmoke] failed={message}"); GetTree().Quit(2); });
+            return;
+        }
         bool bad = args.Contains("bad-protocol");
         int secs = int.TryParse(args.FirstOrDefault(a => a.StartsWith("secs="))?.Substring(5), out var sv) ? sv : 30;
         int casts = 0, hits = 0; string reject = "";
@@ -431,9 +559,9 @@ public partial class MainController : Node3D
     }
 
     /// <summary>Mở phòng và tạo nhân vật chủ phòng (chưa nạp bản đồ). Null nếu không mở được cổng mạng.</summary>
-    public PlayerSession? PrepareHost(string playerId, string charName, string sectId, string branch, bool testMaxLevel)
+    public PlayerSession? PrepareHost(string playerId, string charName, string sectId, string branch, bool testMaxLevel, bool solo = false)
     {
-        if (Net.HostRoom() != Error.Ok) return null;
+        if (Net.HostRoom(solo: solo) != Error.Ok) return null;
         var session = Net.CreateOrLoadLocalHostPlayer(playerId, charName, sectId, branch, testMaxLevel);
         _localPeerKey = "P_1";
         return session;
@@ -524,6 +652,8 @@ public partial class MainController : Node3D
         float posAlpha = 1f - Mathf.Exp(-22f * dt);
         float rotAlpha = 1f - Mathf.Exp(-18f * dt);
         float heightAlpha = 1f - Mathf.Exp(-25f * dt);
+        if (!Net.IsHost) Net.TickClientChase(delta, ChaseTargetOf);
+        double renderTime = _snapClock.RenderTime(LocalSeconds, InterpolationDelaySeconds);
         foreach (var (key, st) in _actorStates)
         {
             if (!_actorNodes.TryGetValue(key, out var node) || !GodotObject.IsInstanceValid(node)) continue;
@@ -566,7 +696,18 @@ public partial class MainController : Node3D
             Vector3 cur = node.GlobalPosition;
             Vector2 horizDiff = new(st.TargetPos.X - cur.X, st.TargetPos.Z - cur.Z);
             float distSq = horizDiff.LengthSquared();
-            if (predicted && distSq <= 64f)
+            if (key != _localPeerKey && _snapClock.IsInitialized
+                && st.Timeline.TrySample(renderTime, out double ix, out double iz))
+            {
+                // Người/quái khác: nội suy giữa các snapshot theo đồng hồ host (trễ cố định), không kéo dần về khung mới nhất.
+                float fx = (float)ix, fz = (float)iz;
+                Vector2 step = new(fx - cur.X, fz - cur.Z);
+                distSq = step.LengthSquared() / MathF.Max(dt * dt, 1e-6f) * 0.0025f; // quy về quãng đi trong 1/20 s cho ngưỡng "đang đi"
+                float groundY = World.SampleActorHeight(fx, fz);
+                float y = step.LengthSquared() > 64f ? groundY : Mathf.Lerp(cur.Y, groundY, heightAlpha);
+                node.GlobalPosition = new Vector3(fx, y, fz);
+            }
+            else if (predicted && distSq <= 64f)
             {
                 // Vị trí dự đoán đã mượt theo từng khung: đặt thẳng, chỉ làm mượt độ cao lên/xuống cầu.
                 Vector3 next = st.TargetPos;
@@ -799,10 +940,20 @@ public partial class MainController : Node3D
         return bestKey;
     }
 
+    /// <summary>Vị trí + bán kính va chạm của quái theo snapshot mới nhất, cho máy khách tự đuổi tới tầm đánh.</summary>
+    private (double X, double Z, double Radius)? ChaseTargetOf(string mobId)
+    {
+        if (ActorInfos.Get("M_" + mobId) is not { Hp: > 0 } info) return null;
+        double radius = Content.Sandbox?.Units.GetValueOrDefault(info.UnitTypeId)?.CollisionRadius ?? 0.5;
+        return (info.X, info.Z, radius);
+    }
+
     private void HandleSnapshot(string payload)
     {
         if (string.IsNullOrEmpty(payload)) return;
         var seen = new HashSet<string>();
+        double hostTime = Net.LastSnapshotHostTime;
+        _snapClock.Observe(hostTime, LocalSeconds);
 
         foreach (var token in payload.Split(';', StringSplitOptions.RemoveEmptyEntries))
         {
@@ -853,7 +1004,11 @@ public partial class MainController : Node3D
             }
             bool newlyCreated = false;
             bool sectChanged = kind == "P" && _actorNodes.ContainsKey(key) && _actorSectIds.GetValueOrDefault(key) != sectKey;
-            if (sectChanged)
+            // Hình boss phụ thuộc chuyển sinh (và cờ boss): đổi thì dựng lại, ví dụ boss thế giới đổi chuyển sinh theo server
+            bool hadBossLook = _actorBossCs.TryGetValue(key, out int builtCs);
+            bool bossLookChanged = kind == "M" && _actorNodes.ContainsKey(key) && (isBoss ? !hadBossLook || builtCs != chuyenSinh : hadBossLook);
+            if (bossLookChanged) _actorBossCs.Remove(key);
+            if (sectChanged || bossLookChanged)
             {
                 _actorNodes[key].QueueFree();
                 _actorNodes.Remove(key);
@@ -862,7 +1017,7 @@ public partial class MainController : Node3D
             }
             if (!_actorNodes.TryGetValue(key, out var node))
             {
-                node = CreateActorVisual(key, kind, name, sectKey, kind == "L" ? int.Parse(f[3]) : 0, unitTypeId, isBoss, facingDeg);
+                node = CreateActorVisual(key, kind, name, sectKey, kind == "L" ? int.Parse(f[3]) : 0, unitTypeId, isBoss, facingDeg, chuyenSinh);
                 node.Position = targetPos;
                 _actorsRoot.AddChild(node);
                 _actorNodes[key] = node;
@@ -878,6 +1033,7 @@ public partial class MainController : Node3D
                     };
                 }
                 if (kind == "P") _actorSectIds[key] = sectKey;
+                if (isBoss) _actorBossCs[key] = chuyenSinh;
                 newlyCreated = true;
                 if (key == _localPeerKey)
                 {
@@ -902,9 +1058,14 @@ public partial class MainController : Node3D
                     st.TargetYaw = Mathf.DegToRad(facingDeg);
                 }
                 st.TargetPos = targetPos;
-                st.AnimState = animState;
-                st.ActionSeq = actionSeq;
+                if (!(key == _localPeerKey && ResolvePredictedCast(st, animState, actionSeq)))
+                {
+                    st.AnimState = animState;
+                    st.ActionSeq = actionSeq;
+                }
             }
+            if (kind != "L" && _actorStates.TryGetValue(key, out var timelineState))
+                timelineState.Timeline.Add(hostTime, x, z);
 
             if (kind == "P")
             {
@@ -930,6 +1091,7 @@ public partial class MainController : Node3D
             _actorAnimators.Remove(k);
             _actorStates.Remove(k);
             _actorSectIds.Remove(k);
+            _actorBossCs.Remove(k);
         }
 
         var localSession = Net.LocalSession;
@@ -973,7 +1135,7 @@ public partial class MainController : Node3D
         return "war3mapImported/Item_ruongvatpham.glb";
     }
 
-    private Node3D CreateActorVisual(string key, string kind, string displayName, string sectId, int rarityInt, string unitTypeId = "", bool isBoss = false, float facingDeg = 270f)
+    private Node3D CreateActorVisual(string key, string kind, string displayName, string sectId, int rarityInt, string unitTypeId = "", bool isBoss = false, float facingDeg = 270f, int chuyenSinh = 0)
     {
         var root = new Node3D { Name = key };
 
@@ -1057,6 +1219,8 @@ public partial class MainController : Node3D
                 Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
                 NoDepthTest = true,
                 RenderPriority = 12,
+                FixedSize = true, // giữ ~17 px trên màn ở mọi mức zoom
+                PixelSize = VLKT.Presentation.FloatingTextPool.ScreenTextPixelSize,
                 FontSize = 30,
                 OutlineSize = 9,
                 OutlineModulate = new Color(0f, 0f, 0f, 0.96f),
@@ -1114,7 +1278,7 @@ public partial class MainController : Node3D
                 glbRel = meta.Glb;
                 modelScale = Mathf.Clamp(meta.ModelScale > 0.05f ? meta.ModelScale : 1.0f, 0.2f, 5.0f);
                 ringRadius = isBoss
-                    ? Mathf.Clamp(Mathf.Max(0.85f, meta.CollisionRadius * 1.15f), 0.85f, 1.35f)
+                    ? (float)ActorVisualSize.BossRingRadius(chuyenSinh)
                     : Mathf.Clamp(Mathf.Max(0.46f, meta.CollisionRadius * 0.95f), 0.46f, 0.78f);
             }
             else if (CuongThiData.ByUnit(unitTypeId) is { } corpseType)
@@ -1126,25 +1290,38 @@ public partial class MainController : Node3D
             {
                 glbRel = "war3mapImported/Creep_luumanh.glb";
                 modelScale = isBoss ? 1.4f : 1.0f;
-                ringRadius = isBoss ? 0.95f : 0.52f;
+                ringRadius = isBoss ? (float)ActorVisualSize.BossRingRadius(chuyenSinh) : 0.52f;
             }
         }
         modelRoot.Rotation = new Vector3(0, Mathf.DegToRad(facingDeg), 0);
 
         string fullGlb = Path.Combine(World.RawDataDir, "models", glbRel);
-        Node3D? realModel = VfxSidecarLoader.LoadModelWithVfx(fullGlb);
+        Node3D? realModel = null;
+        if (kind == "P" && HeroModels.IsWuji(sectId, displayName))
+        {
+            realModel = VfxSidecarLoader.LoadModelWithVfx(Path.Combine(World.RawDataDir, "models", HeroModels.WujiModel));
+            if (realModel != null)
+            {
+                // The Blender rig faces +Z. Actor yaw assumes +X, and the dao is already skinned.
+                realModel.RotateY(Mathf.Pi / 2);
+                glbRel = HeroModels.WujiModel;
+                GD.Print($"[Wuji] {key} clips={string.Join(",", ActorAnimator.FindAnimationPlayer(realModel)?.GetAnimationList() ?? Array.Empty<string>())}");
+            }
+            else GD.PushWarning("[Wuji] GLB unavailable, using branch model.");
+        }
+        realModel ??= VfxSidecarLoader.LoadModelWithVfx(fullGlb);
         float visualHeight = 1.90f;
         if (realModel != null)
         {
-            float rawH = MeasureModelBounds(realModel, out float rawMinY, out float _);
+            float rawH = ModelBounds.MeasureInStandPose(realModel, this, out float rawMinY, out float _);
             if (kind == "P")
             {
-                float targetH = glbRel.Contains("ride", StringComparison.OrdinalIgnoreCase) ? 2.15f : 1.90f;
+                float targetH = (float)ActorVisualSize.Height(glbRel.Contains("ride", StringComparison.OrdinalIgnoreCase) ? ActorVisualSize.RiderHeight : ActorVisualSize.HeroHeight);
                 modelScale = rawH > 0.1f ? Mathf.Clamp(targetH / rawH, 0.15f, 4.0f) : 0.72f;
             }
             else if (kind == "C")
             {
-                modelScale = rawH > 0.1f ? Mathf.Clamp(1.68f / rawH, 0.15f, 3.5f) : 0.65f;
+                modelScale = rawH > 0.1f ? Mathf.Clamp((float)ActorVisualSize.Height(ActorVisualSize.CompanionHeight) / rawH, 0.15f, 5.0f) : 0.65f;
             }
             else if (rawH > 0.1f)
             {
@@ -1173,16 +1350,25 @@ public partial class MainController : Node3D
                     displayName.Contains("Lợn", StringComparison.OrdinalIgnoreCase) ||
                     displayName.Contains("Chó", StringComparison.OrdinalIgnoreCase));
 
-                float renderedH = rawH * modelScale;
-                float minH = isBoss ? 2.30f : (isTinyCritter ? 0.42f : (isSmallBeast ? 0.78f : 1.50f));
-                float maxH = isBoss ? 2.95f : (isTinyCritter ? 0.68f : (isSmallBeast ? 1.22f : 2.02f));
-                if (isTinyCritter) ringRadius = 0.28f;
-                else if (isSmallBeast) ringRadius = Mathf.Min(ringRadius, 0.44f);
-                float clampedH = Mathf.Clamp(renderedH, minH, maxH);
-                modelScale = Mathf.Clamp(clampedH / rawH, 0.08f, isBoss ? 6.0f : 5.0f);
+                if (isBoss)
+                {
+                    // Boss: chiều cao cố định theo chuyển sinh, để mọi boss cùng cấp to xấp xỉ nhau và luôn hơn hẳn quái thường
+                    modelScale = Mathf.Clamp((float)ActorVisualSize.BossHeight(chuyenSinh) / rawH, 0.08f, 8.0f);
+                }
+                else
+                {
+                    float renderedH = rawH * modelScale;
+                    float minH = (float)ActorVisualSize.Height(isTinyCritter ? ActorVisualSize.TinyCritterMinHeight : isSmallBeast ? ActorVisualSize.SmallBeastMinHeight : ActorVisualSize.MobMinHeight);
+                    float maxH = (float)ActorVisualSize.Height(isTinyCritter ? ActorVisualSize.TinyCritterMaxHeight : isSmallBeast ? ActorVisualSize.SmallBeastMaxHeight : ActorVisualSize.MobMaxHeight);
+                    if (isTinyCritter) ringRadius = 0.28f;
+                    else if (isSmallBeast) ringRadius = Mathf.Min(ringRadius, 0.44f);
+                    float clampedH = Mathf.Clamp(renderedH, minH, maxH);
+                    modelScale = Mathf.Clamp(clampedH / rawH, 0.08f, 6.0f);
+                }
             }
+            if (displayName.StartsWith("★")) modelScale *= (float)ActorVisualSize.EliteScale; // quái Tinh Anh: to hơn bản thường
             visualHeight = rawH > 0.1f ? rawH * modelScale : 1.75f;
-            if (displayName.StartsWith("★")) modelScale *= 1.35f; // quái Tinh Anh: to hơn bản thường
+            if (!isBoss) ringRadius *= (float)ActorVisualSize.GlobalScale; // vòng chọn to theo model (boss đã tính trong BossRingRadius)
             realModel.Scale = new Vector3(modelScale, modelScale, modelScale);
             if (rawH > 0.1f && rawMinY * modelScale < -0.22f)
             {
@@ -1227,23 +1413,17 @@ public partial class MainController : Node3D
         };
 
         // 3D Floating HP Bar (with dark backing) & Nameplate positioned accurately above model head
-        float headHeight = Mathf.Clamp(visualHeight + 0.32f, 1.55f, 3.8f);
+        float headHeight = Mathf.Clamp(visualHeight + 0.32f, 1.55f, 5.6f);
         // Thanh máu trên đầu vẽ 2D theo pixel (OverheadBarLayer): quái đỏ, phe mình xanh lục, boss to hơn có khung vàng
         var hpBar = OverheadHpBar.Create(isBoss,
             kind == "M" ? (isBoss ? HealthBarPainter.BossRed : HealthBarPainter.EnemyRed) : HealthBarPainter.FriendGreen,
             isBoss ? new Vector2(128, 10) : new Vector2(68, 7));
         hpBar.Position = new Vector3(0, headHeight, 0);
 
-        var lblName = new Label3D
-        {
-            Name = "Nameplate",
-            Text = displayName,
-            Position = new Vector3(0, headHeight + 0.36f, 0),
-            Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
-            FontSize = isBoss ? 30 : 22,
-            OutlineSize = 5,
-            Modulate = kind == "P" ? Colors.Gold : kind == "C" ? Colors.Aqua : isBoss ? new Color(1.0f, 0.82f, 0.25f) : Colors.White
-        };
+        // Tên vẽ 2D theo pixel ngay trên thanh máu (OverheadBarLayer); màu được ActorOverhead cập nhật mỗi snapshot
+        var lblName = OverheadName.Create(displayName,
+            kind == "P" ? Colors.Gold : kind == "C" ? Colors.Aqua : isBoss ? new Color(1.0f, 0.82f, 0.25f) : Colors.White,
+            isBoss, new Vector3(0, headHeight, 0));
 
         root.AddChild(modelRoot);
         root.AddChild(ring);
@@ -1255,61 +1435,9 @@ public partial class MainController : Node3D
     private static float MeasureModelHeight(Node3D model)
         => MeasureModelBounds(model, out _, out _);
 
+    /// <summary>Chiều cao model theo hình thật được vẽ (có tính khung xương, bỏ mesh/surface ẩn).</summary>
     private static float MeasureModelBounds(Node3D model, out float minY, out float maxY)
-    {
-        minY = float.PositiveInfinity;
-        maxY = float.NegativeInfinity;
-        bool any = false;
-        foreach (var n in model.FindChildren("*", "MeshInstance3D", true, false))
-        {
-            if (n is not MeshInstance3D mi || mi.Mesh == null || !mi.Visible) continue;
-            Transform3D xform = Transform3D.Identity;
-            Node? cur = mi;
-            while (cur != null && cur != model)
-            {
-                if (cur is Node3D n3) xform = n3.Transform * xform;
-                cur = cur.GetParent();
-            }
-
-            HashSet<int>? hidden = null;
-            if (mi.HasMeta("hidden_surfaces"))
-            {
-                var metaArr = mi.GetMeta("hidden_surfaces").AsInt32Array();
-                if (metaArr != null && metaArr.Length > 0)
-                    hidden = new HashSet<int>(metaArr);
-            }
-
-            if (hidden == null)
-            {
-                var b = xform * mi.Mesh.GetAabb();
-                minY = MathF.Min(minY, b.Position.Y);
-                maxY = MathF.Max(maxY, b.End.Y);
-                any = true;
-            }
-            else
-            {
-                int surfCount = mi.Mesh.GetSurfaceCount();
-                for (int s = 0; s < surfCount; s++)
-                {
-                    if (hidden.Contains(s)) continue;
-                    var arrays = mi.Mesh.SurfaceGetArrays(s);
-                    if (arrays.Count <= (int)Mesh.ArrayType.Vertex) continue;
-                    var verts = arrays[(int)Mesh.ArrayType.Vertex].AsVector3Array();
-                    if (verts == null || verts.Length == 0) continue;
-                    foreach (var v in verts)
-                    {
-                        float wy = (xform * v).Y;
-                        if (wy < minY) minY = wy;
-                        if (wy > maxY) maxY = wy;
-                        any = true;
-                    }
-                }
-            }
-        }
-        if (!any) { minY = 0f; maxY = 0f; return 0f; }
-        float h = maxY - minY;
-        return h > 0.05f ? h : 0f;
-    }
+        => ModelBounds.Measure(model, out minY, out maxY);
 
     private static void PlayActorAnim(Node3D actorRoot, string keyword)
     {

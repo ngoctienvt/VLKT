@@ -15,7 +15,8 @@ public partial class CharacterCreateScreen : UiScreen
     public ContentDatabase Content { get; set; } = null!;
     public string SaveRoot { get; set; } = "";
     public string RawDir { get; set; } = "";
-    public bool TestQuick { get; set; } = true;
+    public bool TestQuick { get; set; }
+    private CheckBox _test = null!;
     public string ConfirmText { get; set; } = "Tạo nhân vật và vào game";
     public Action<CharacterChoice, bool>? OnCreated;
 
@@ -76,11 +77,16 @@ public partial class CharacterCreateScreen : UiScreen
         _name = new LineEdit { PlaceholderText = "2–16 ký tự", MaxLength = 24, CustomMinimumSize = new Vector2(0, 40) };
         _name.TextChanged += _ => ValidateName(false);
         _name.TextSubmitted += _ => OnConfirm();
-        right.AddChild(_name);
+        var names = new HBoxContainer();
+        _name.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        names.AddChild(_name);
+        names.AddChild(ScreenKit.Small("Đổi tên gợi ý", SuggestName, 128));
+        right.AddChild(names);
         _nameErr = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.Error);
         right.AddChild(_nameErr);
 
         var (tools, check) = ScreenKit.TestToolsBox(TestQuick);
+        _test = check;
         check.Toggled += on => TestQuick = on;
         right.AddChild(tools);
         cols.AddChild(right);
@@ -113,9 +119,21 @@ public partial class CharacterCreateScreen : UiScreen
         _preview.ShowSect($"{sectId}:{branchId}");
     }
 
+    private void SuggestName()
+    {
+        string suggestion = CharacterNameValidator.Suggest(_name.Text, id => SaveSlotCatalog.Exists(SaveRoot, id));
+        if (suggestion.Length > 0) _name.Text = suggestion;
+        ValidateName(false);
+        _name.GrabFocus();
+        _name.SelectAll();
+    }
+
     private bool ValidateName(bool showEmpty)
     {
         string? err = CharacterNameValidator.Validate(_name.Text);
+        if (err == null && (_name.Text.Trim().StartsWith("_deleted_", StringComparison.OrdinalIgnoreCase) ||
+            !CharacterNameValidator.AvailableForJoin(CharacterNameValidator.ToPlayerId(_name.Text), Array.Empty<string>())))
+            err = "Tên này được hệ thống dành riêng.";
         if (err == null && SaveSlotCatalog.Exists(SaveRoot, CharacterNameValidator.ToPlayerId(_name.Text)))
             err = "Đã có nhân vật tên này. Hãy chọn tên khác.";
         bool empty = string.IsNullOrWhiteSpace(_name.Text);
@@ -126,13 +144,18 @@ public partial class CharacterCreateScreen : UiScreen
 
     public override void _Notification(int what)
     {
-        if (what == NotificationVisibilityChanged && Visible && _name != null) { _name.Clear(); ValidateName(false); _name.GrabFocus(); }
+        if (what == NotificationVisibilityChanged && Visible && _name != null)
+        {
+            _test.ButtonPressed = TestQuick;
+            _create.Text = ConfirmText;
+            SuggestName();
+        }
     }
 
     protected override void OnConfirm()
     {
         if (!ValidateName(true)) return;
-        string n = _name.Text.Trim();
+        string n = _name.Text.Trim().Normalize();
         OnCreated?.Invoke(new CharacterChoice(CharacterNameValidator.ToPlayerId(n), n, _sect, _branch, true), TestQuick);
     }
 }

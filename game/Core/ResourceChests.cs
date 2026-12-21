@@ -26,6 +26,20 @@ public static class ResourceChests
     }
 
     private static int Level(ProgressionState p,string skill) => Math.Clamp(p.GatherLevels.GetValueOrDefault(skill,1),1,10);
+    // z_G picks one profession, even if that profession cannot gain experience.
+    public static bool Study(ProgressionState p, Random rng, out string message)
+    {
+        string skill = Skills[rng.Next(Skills.Length)];
+        int level = Level(p, skill);
+        if (level is < 6 or >= 10) { message = ""; return false; }
+        long xp = (long)p.GatherExperience.GetValueOrDefault(skill) + 40;
+        bool up = xp >= Thresholds[level];
+        p.GatherExperience[skill] = up ? 0 : (int)xp;
+        p.GatherLevels[skill] = level + (up ? 1 : 0);
+        message = up ? $"Kỹ năng thu thập tăng lên cấp {level+1}." : "Kinh nghiệm thu thập +40.";
+        return true;
+    }
+
     public static double Seconds(ProgressionState p)
     {
         int lowest=Skills.Take(4).Min(skill=>Level(p,skill));

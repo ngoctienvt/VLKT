@@ -28,7 +28,7 @@ public sealed partial record SandboxData
         var stack = inv.Bag.FirstOrDefault(x => x.ItemId == potion.Id && x.EnhanceLevel == 0 && x.SocketedGems.Count == 0);
         if (stack?.Quantity > int.MaxValue - batch || !inv.AddItem(potion.Id, batch))
         {
-            message = "Hành trang không đủ chỗ cho 20 viên thuốc.";
+            message = "Chồng thuốc vượt giới hạn số lượng.";
             return false;
         }
         stock[a] -= cost;

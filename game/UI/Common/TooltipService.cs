@@ -10,6 +10,7 @@ public partial class TooltipService : Control
     private RichTextLabel _text = null!;
     private Control? _owner;
     private Func<string>? _provider;
+    private const float DefaultWidth = 260;
 
     public static TooltipService? Instance { get; private set; }
 
@@ -21,7 +22,7 @@ public partial class TooltipService : Control
         ZIndex = 100;
         _panel = new PanelContainer { Visible = false, MouseFilter = MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(240, 0) };
         _panel.AddThemeStyleboxOverride("panel", VlktTheme.Flat(new Color(0.03f, 0.08f, 0.09f, 0.98f), UiColors.Jade, 4, 1, 10, 8));
-        _text = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false, MouseFilter = MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(260, 0) };
+        _text = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false, MouseFilter = MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(DefaultWidth, 0) };
         _text.AddThemeFontSizeOverride("normal_font_size", VlktTheme.FontSmall);
         _text.AddThemeFontSizeOverride("bold_font_size", VlktTheme.FontSmall);
         _panel.AddChild(_text);
@@ -29,17 +30,19 @@ public partial class TooltipService : Control
     }
 
     /// <summary>Gắn tooltip: provider chạy mỗi lần rê chuột vào, trả BBCode (rỗng thì không hiện).</summary>
-    public static void Attach(Control c, Func<string> provider)
+    /// <param name="width">Độ rộng chữ mong muốn (null/0 = mặc định 260), đọc lại mỗi lần rê chuột vào.</param>
+    public static void Attach(Control c, Func<string> provider, Func<float>? width = null)
     {
-        c.MouseEntered += () => Instance?.ShowFor(c, provider);
+        c.MouseEntered += () => Instance?.ShowFor(c, provider, width?.Invoke() ?? 0);
         c.MouseExited += () => Instance?.HideFor(c);
         c.TreeExiting += () => Instance?.HideFor(c);
     }
 
     public static void Attach(Control c, string bbcode) => Attach(c, () => bbcode);
 
-    private void ShowFor(Control owner, Func<string> provider)
+    private void ShowFor(Control owner, Func<string> provider, float width)
     {
+        _text.CustomMinimumSize = new Vector2(width > 0 ? width : DefaultWidth, 0);
         _owner = owner;
         _provider = provider;
         Refresh();

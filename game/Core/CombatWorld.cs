@@ -95,6 +95,8 @@ public sealed partial class CombatWorld
         Sink.OnBuffTick = OnWorldBuffTick;
     }
 
+    private readonly List<CombatEntity> _tickEntities = new();
+
     public IEnumerable<CombatEntity> AllEntities() => EntitySource().Concat(Summons);
 
     public CombatEntity? FindEntity(string id) => AllEntities().FirstOrDefault(e => e.Id == id);
@@ -166,8 +168,12 @@ public sealed partial class CombatWorld
             if (e.IsDancing && (!e.IsAlive || !_pending.Any(p => p.CastId == e.DanceCastId))) EndDance(e);
         TickDisplacements(dt);
         TickChannels(dt);
-        BossRageRules.ApplyAura(AllEntities());
-        SkillAuraRules.Apply(AllEntities().ToList());
+        // Một danh sách dùng lại cho cả hai luật hào quang, thay vì dựng lại từ LINQ mỗi luật mỗi nhịp.
+        _tickEntities.Clear();
+        _tickEntities.AddRange(AllEntities());
+        BossRageRules.ApplyAura(_tickEntities);
+        SkillAuraRules.Apply(_tickEntities);
+        _tickEntities.Clear();
         TickForms(dt);
         TickTraps(dt);
         TickSummons(dt);

@@ -12,8 +12,10 @@ public sealed partial record SandboxData
         {
             ("luong_son_bac",9) => "zXm",
             ("sat_thu_duong",18) => "zXr",
-            ("tang_kiem",6) => "zX5",
-            ("nhat_pham_duong",4) => "zKm",
+            ("tang_kiem",7) => "zX5",
+            ("nhat_pham_duong",5) => "zKm",
+            ("yen_tiec_long_mon",7) => "z1T",
+            ("tu_quang_cac",6) => "zCc",
             ("thai_hu",10) => "zKC",
             ("thien_mon_tran",5) => "zKJ",
             ("thu_vien_thach_co",5) => "zC8",
@@ -29,6 +31,46 @@ public sealed partial record SandboxData
         if (dungeon=="thai_hu" && stage is 10 or 15)
             result.Add(Links.Single(x=>x.ItemId==187).RuntimeId!);
         return result;
+    }
+
+    public IEnumerable<string> RollPersonalRewards(DungeonInstance run, Random rng)
+    {
+        int stage = run.CurrentStageIndex + 1;
+        string dungeon = run.Def.Id;
+        string Item(int index) => Links.Single(x => x.ItemId == index).RuntimeId!;
+        if (dungeon == "cuu_tang_yeu_thap")
+            yield return Item(stage <= 3 ? 396 : stage <= 6 ? 397 : 398);
+        if (dungeon == "quang_minh_dinh" && !run.HasNextStage)
+        {
+            var flame = Grants.Single(g => g.Function == "zKu" && g.ItemIdExpression == "GetRandomInt($1F1,$1F5)");
+            yield return ResolveGrant(flame.Line, new GrantContext(), rng)!.Value.ItemId;
+        }
+        if (dungeon == "quy_mon_hoi_lang" && stage is >= 2 and <= 6)
+        {
+            int stones = rng.Next(2 * stage, 2 * stage + 7);
+            for (int i = 0; i < stones; i++) yield return EquipmentEnhanceLogic.StoneThienThachId;
+        }
+        if (dungeon is "tu_quang_cac" or "yen_tiec_long_mon")
+            foreach (var id in RollCheckpointRewards(dungeon, stage, rng)) yield return id;
+        if (dungeon == "thai_hu" && rng.NextDouble() < 0.08) yield return Item(187);
+
+        // zoy rolls a closed integer range [0,100], unlike zo5.
+        int threshold = dungeon switch
+        {
+            "thai_hu" => 10,
+            "sat_thu_duong" or "yen_tiec_long_mon" => 5,
+            "tang_kiem" when stage == 6 => -1,
+            "nhat_pham_duong" when stage == 1 => -1,
+            "luong_son_bac" when stage is >= 2 and <= 5 => -1,
+            "quy_mon_hoi_lang" when stage == 1 => -1,
+            "tang_kiem" or "thien_mon_tran" or "thu_vien_thach_co" or "tu_quang_cac"
+                or "nhat_pham_duong" or "luong_son_bac" or "tan_lang" or "quy_mon_hoi_lang"
+                or "quang_minh_dinh" => 15,
+            _ => -1
+        };
+        if (threshold >= 0 && rng.Next(101) <= threshold) yield return Item(451);
+        if (dungeon == "sat_thu_duong" && stage is 6 or 12 or 18 && rng.Next(101) <= 15)
+            yield return Item(451);
     }
 
     public string AwardThaiHuRing(ProgressionState player, int stage, string unitId, Random rng)

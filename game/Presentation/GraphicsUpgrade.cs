@@ -1,4 +1,5 @@
 using Godot;
+using VLKT.Core;
 
 namespace VLKT.Presentation;
 
@@ -42,10 +43,37 @@ public partial class GraphicsUpgrade : Node3D
         AddChild(_ambientParticles);
         ApplyProfile(CurrentProfile);
         if (EnableDayNightCycle) ApplyTimeOfDay();
+        ApplyQuality(VLKT.UI.UiSettings.AppliedQuality);
+        VLKT.UI.UiSettings.QualityApplied += ApplyQuality;
+    }
+
+    private GraphicsQualityPreset _quality = GraphicsQualityPresets.For(GraphicsQuality.High);
+
+    /// <summary>Áp mức chất lượng đồ hoạ: bóng, SSAO, glow, MSAA, sương thể tích (xem <see cref="GraphicsQualityPresets"/>).</summary>
+    public void ApplyQuality(GraphicsQuality quality)
+    {
+        _quality = GraphicsQualityPresets.For(quality);
+        if (SunLight != null)
+        {
+            SunLight.ShadowEnabled = _quality.Shadows;
+            SunLight.DirectionalShadowMode = _quality.ShadowSplits >= 4
+                ? DirectionalLight3D.ShadowMode.Parallel4Splits
+                : DirectionalLight3D.ShadowMode.Parallel2Splits;
+            SunLight.DirectionalShadowMaxDistance = _quality.ShadowMaxDistance;
+        }
+        if (WorldEnv?.Environment is { } env)
+        {
+            env.SsaoEnabled = _quality.Ssao;
+            env.GlowEnabled = _quality.Glow;
+            env.VolumetricFogEnabled = _quality.VolumetricFog && CurrentProfile.UsesVolumetricFog;
+        }
+        if (IsInsideTree())
+            GetViewport().Msaa3D = _quality.Msaa3D >= 2 ? Viewport.Msaa.Msaa2X : Viewport.Msaa.Disabled;
     }
 
     public override void _ExitTree()
     {
+        VLKT.UI.UiSettings.QualityApplied -= ApplyQuality;
         // Gỡ LUT khỏi Environment trước khi thoát để RenderingServer giải phóng texture 3D (tránh cảnh báo rò RID).
         if (WorldEnv?.Environment != null)
             WorldEnv.Environment.AdjustmentColorCorrection = null;
@@ -87,11 +115,11 @@ public partial class GraphicsUpgrade : Node3D
             AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             AdjustmentEnabled = true,
             AdjustmentBrightness = 1.0f,
-            GlowEnabled = true,
+            GlowEnabled = _quality.Glow,
             GlowHdrThreshold = 1.25f,
             GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight,
             // SSAO bật ở mọi mức: mức vừa đủ làm chân tường, gốc cây, khe mái bám đất; ultra đậm và rộng hơn.
-            SsaoEnabled = true,
+            SsaoEnabled = _quality.Ssao,
             SsaoRadius = ultraQuality ? 1.2f : 0.9f,
             SsaoIntensity = ultraQuality ? 1.1f : 0.8f,
             SsaoPower = 1.4f,
@@ -227,7 +255,7 @@ public partial class GraphicsUpgrade : Node3D
         env.FogHeight = _groundReferenceY + p.FogHeightAboveGround;
         env.FogHeightDensity = p.FogHeightDensity;
 
-        env.VolumetricFogEnabled = p.UsesVolumetricFog;
+        env.VolumetricFogEnabled = p.UsesVolumetricFog && _quality.VolumetricFog;
         env.VolumetricFogDensity = p.VolumetricDensity;
         env.VolumetricFogAlbedo = p.VolumetricAlbedo;
         env.VolumetricFogAnisotropy = p.VolumetricAnisotropy;

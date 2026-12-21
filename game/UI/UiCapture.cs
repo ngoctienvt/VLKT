@@ -35,7 +35,16 @@ public partial class UiCapture : Node
         }
         var size = DisplayServer.WindowGetSize();
         string root = ProjectSettings.GlobalizePath("res://").Replace('\\', '/');
-        _outDir = OS.GetCmdlineUserArgs().Contains("sandbox-shop")
+        _outDir = args.Contains("room-smoke") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "room-discovery"))
+            : args.Contains("mattich") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "mattich")) : args.Contains("inventory-sections")
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "inventory-sections"))
+            : args.Contains("ui-text")
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261221-1153-readability-scale-and-nameplates", "ui-text"))
+            : args.Contains("dungeon-loot")
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "dungeon-loot"))
+            : args.Contains("gear-tooltip")
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "gear-tooltip"))
+            : args.Contains("sandbox-shop")
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "sandbox-ui"))
             : mode == "atmosphere"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1706-thieu-lam-atmosphere", "captures"))
@@ -45,6 +54,10 @@ public partial class UiCapture : Node
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2128-hero-weapons", "captures"))
             : mode == "hpbars"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1647-hp-bar-polish", "captures"))
+            : mode == "tanthu-ui"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "tanthu-skill-tooltip"))
+            : mode == "readability"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261221-1153-readability-scale-and-nameplates", "captures"))
             : mode == "lighting"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2145-graphics-lighting-materials", "captures"))
             : Path.GetFullPath(Path.Combine(root, "..", "plans", "261217-1550-ui-ux-overhaul", mode));
@@ -62,6 +75,149 @@ public partial class UiCapture : Node
 
     private void BuildSteps()
     {
+        if (OS.GetCmdlineUserArgs().Contains("mattich"))
+        {
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-mattich-" + Guid.NewGuid().ToString("N"));
+            _steps.Add(("", () => _main.StartHostGame("book_ui", "HiepKhach", "con_lon", "thien_su", false), 4));
+            MatTichWindow window = null!;
+            _steps.Add(("initial", () =>
+            {
+                _main.Hud.NewHud?.HideTutorial();
+                window = (MatTichWindow)_main.Ui.Windows.Open("mattich")!;
+            }, 0.6));
+            _steps.Add(("training", () =>
+            {
+                var s = _main.Net.LocalSession!;
+                s.Inventory.Gold = 1000;
+                _main.Net.DoUiAction("mattich_claim");
+                s.Progression.MatTichLevel = 91;
+                window.Refresh();
+            }, 0.5));
+            _steps.Add(("advanced", () =>
+            {
+                var s = _main.Net.LocalSession!;
+                var p = s.Progression;
+                window.FindChildren("*", "Button", true, false).OfType<Button>()
+                    .First(b => b.Text.Contains("+9 cấp") && b.Text.Contains("45 vàng")).EmitSignal(BaseButton.SignalName.Pressed);
+                if (p.MatTichLevel != 100 || s.Inventory.Gold != 955) GetTree().Quit(3);
+                p.MatTichTier = 2;
+                for (int i = 1; i <= 12; i++)
+                {
+                    p.Repeatable.YeuQuyet.Add(i);
+                    p.YeuQuyetCaoCap.Add(i);
+                    if (i <= 3 && !_main.Net.DoUiAction("yeuquyet_toggle", "", "", i).Ok) GetTree().Quit(3);
+                }
+                window.Refresh();
+            }, 4));
+            _steps.Add(("", () =>
+            {
+                var icons = window.FindChildren("*", "Control", true, false).OfType<ItemSlot>().ToArray();
+                var p = _main.Net.LocalSession!.Progression;
+                if (!p.YeuQuyetSlots.SequenceEqual(new[] { 1, 2, 3, 0, 0 }) ||
+                    !_main.Net.DoUiAction("yeuquyet_toggle", "", "", 2).Ok || p.YeuQuyetSlots[1] != 0)
+                    GetTree().Quit(3);
+                GD.Print($"[MatTich] size={window.Size} icons={icons.Length} slots={string.Join(",", _main.Net.LocalSession!.Progression.YeuQuyetSlots)}");
+                if (icons.Length != 19 || icons.Any(i => i.Size.X != i.Size.Y) || window.Size.Y > GetViewport().GetVisibleRect().Size.Y)
+                    GetTree().Quit(3);
+            }, 0.2));
+            return;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("dungeon-loot"))
+        {
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-loot-" + Guid.NewGuid().ToString("N"));
+            _steps.Add(("", () => _main.StartHostGame("loot_ui", "HiepKhach", "thieu_lam", "tuc_gia"), 4));
+            if (OS.GetCmdlineUserArgs().Contains("dungeon-reward-smoke"))
+            {
+                _steps.Add(("", () => {
+                    var net = _main.Net;
+                    GD.Print("[LootTest] " + net.ActionStartDungeon(1, "sat_thu_duong", Core.DungeonDifficulty.Normal, startStageIndex: 17));
+                    net.HandleLocalChat(1, "/dgclear");
+                    if (!net.Mobs.Values.Any(m => m.entity.UnitTypeId == "n090" && m.entity.IsAlive))
+                    {
+                        GD.PushError("Missing reward chest after stage cleanup");
+                        GetTree().Quit(9);
+                        return;
+                    }
+                    net.HandleLocalChat(1, "/dgclear");
+                    if (!net.GroundLoots.Values.Any(l => l.ItemId == "dg_82_tay_tam_thach_cap_4"))
+                    {
+                        GD.PushError("Missing guaranteed chest reward");
+                        GetTree().Quit(10);
+                        return;
+                    }
+                    GD.Print("[LootTest] chest survived cleanup and dropped guaranteed reward");
+                }, 0.2));
+                return;
+            }
+            _steps.Add(("", () => {
+                _main.Hud.NewHud?.HideTutorial();
+                GD.Print("[LootTest] " + _main.Net.ActionStartDungeon(1, "tang_kiem", Core.DungeonDifficulty.Normal, startStageIndex: 6));
+            }, 1.5));
+            _steps.Add(("result", () => {
+                _main.Net.HandleLocalChat(1, "/dgclear");
+                var hero = _main.Net.LocalSession!.Entity;
+                GD.Print($"[LootTest] hero={hero.X},{hero.Z} complete={_main.Net.ActiveDungeon?.IsCompleted}");
+                foreach (var loot in _main.Net.GroundLoots.Values)
+                    GD.Print($"[LootTest] {loot.ItemId} at {loot.X},{loot.Z} zone={loot.ZoneId}");
+            }, 1));
+            _steps.Add(("ground", () => {
+                var button = _main.Ui.Windows.Open("dungeon_result")!.FindChildren("*", "Button", true, false)
+                    .OfType<Button>().Single(x => x.Text == "Đi tới chỗ rơi");
+                button.EmitSignal(Button.SignalName.Pressed);
+            }, 5));
+            _steps.Add(("", () => {
+                var s = _main.Net.LocalSession!;
+                var drop = _main.Net.GroundLoots.Values.First(l => l.DungeonInstanceId != null);
+                int count = s.Inventory.CountOf(drop.ItemId);
+                _main.Net.SendPickupLoot(drop.LootId);
+                if (s.Inventory.CountOf(drop.ItemId) != count + drop.Quantity)
+                {
+                    GD.PushError("Dungeon loot pickup failed");
+                    GetTree().Quit(2);
+                    return;
+                }
+                GD.Print("[LootTest] picked up " + drop.ItemId);
+                s.Inventory.AddItem("scroll_bien_kinh");
+                var scroll = s.Inventory.Bag.First(i => i.ItemId == "scroll_bien_kinh");
+                GD.Print("[LootTest] " + _main.Net.ActionUseOrEquipItem(1, scroll.InstanceId));
+            }, 8.5));
+            _steps.Add(("", () => {
+                var s = _main.Net.LocalSession!;
+                GD.Print($"[LootTest] return={s.ZoneId} pos={s.Entity.X},{s.Entity.Z}");
+                if (s.ZoneId != "bien_kinh" || _main.Net.ActiveDungeon != null) GetTree().Quit(3);
+            }, 0.1));
+            return;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("inventory-sections"))
+        {
+            InventoryCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("gear-tooltip"))
+        {
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-gear-" + Guid.NewGuid().ToString("N"));
+            _steps.Add(("", () => _main.StartHostGame("gear_ui", "HiepKhach", "thieu_lam", "tuc_gia"), 4));
+            _steps.Add(("", () => {
+                _main.Hud.NewHud?.HideTutorial();
+                var inv = _main.Net.LocalSession!.Inventory;
+                inv.Bag.Insert(0, new Core.ItemInstance { ItemId = "eq_1336_diet_yen_dao", EnhanceLevel = 10, SocketedGems = ["gem_hong_1"] });
+                inv.Bag.Add(new Core.ItemInstance { ItemId = "map_equip_6701", EnhanceLevel = 7 });
+                _main.Ui.Windows.Open("inventory")!.Refresh();
+            }, 0.6));
+            _steps.Add(("inventory", () => HoverGear("inventory", "Diệt Yên Đao"), 0.7));
+            _steps.Add(("", () => {
+                _main.Ui.Windows.Close("inventory");
+                _main.Hud.OpenNpcDialog("npc_giang_ho", "Bạch Tiên Sinh", "n0CT");
+            }, 0.6));
+            _steps.Add(("", () => {
+                var title = _main.Content.NpcCatalog.GetMenuOption(87)!.Title;
+                var button = _main.Ui.Windows.Open("npc")!.FindChildren("*", "RichTextLabel", true, false)
+                    .OfType<RichTextLabel>().First(t => t.Text.Contains(title) && t.GetParent() is Button);
+                button.GetParent().EmitSignal(Button.SignalName.Pressed);
+            }, 0.6));
+            _steps.Add(("upgrade", () => HoverGear("npc", "Cửu Châu"), 0.7));
+            return;
+        }
         if (OS.GetCmdlineUserArgs().Contains("song"))
         {
             _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-song-" + Guid.NewGuid().ToString("N"));
@@ -196,6 +352,12 @@ public partial class UiCapture : Node
                 _steps.Add(("fe-connect-timeout", () => { }, 0.2));
                 return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("room-smoke"))
+            {
+                _steps.Add(("rooms", () => _main.Ui.FrontEnd!.DebugShow("join"), 3.5));
+                _steps.Add(("name", () => _main.Ui.FrontEnd!.DebugShow("create"), 2.0));
+                return;
+            }
             foreach (var n in new[] { "title", "join", "select", "create", "lobby", "error", "loading" })
             {
                 string name = n;
@@ -206,6 +368,17 @@ public partial class UiCapture : Node
         if (_mode == "hpbars")
         {
             HpBarCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "tanthu-ui")
+        {
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-tanthu-" + Guid.NewGuid().ToString("N"));
+            TanThuCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "readability")
+        {
+            ReadabilityCaptureSteps.Append(_steps, _main);
             return;
         }
         if (_mode == "atmosphere")
@@ -258,6 +431,14 @@ public partial class UiCapture : Node
         {
             CaptureSteps.AppendAfter(_steps, _main, Key);
         }
+    }
+
+    private void HoverGear(string window, string title)
+    {
+        var slot = _main.Ui.Windows.Open(window)!.FindChildren("*", "Control", true, false)
+            .OfType<ItemSlot>().First(x => x.TooltipProvider?.Invoke().Contains(title) == true);
+        GD.Print("[GearTooltip] " + slot.TooltipProvider!());
+        slot.EmitSignal(Control.SignalName.MouseEntered);
     }
 
     private async System.Threading.Tasks.Task RunAsync()

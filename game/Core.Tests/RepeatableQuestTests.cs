@@ -23,6 +23,19 @@ public class RepeatableQuestTests
 
     private static long Bac(Inventory inv) => inv.Gold * 1000 + inv.Silver;
 
+    [Fact]
+    public void TuLinhAndQuestRewardsGrowAnOccupiedBag()
+    {
+        var env = Env();
+        InventoryCapacityTests.Fill(env.Inv);
+        Assert.True(env.GiveItem(TuLinhRules.TienLinhQua));
+        Assert.Equal(408, env.Inv.MaxBagSlots);
+        InventoryCapacityTests.Fill(env.Inv, 408);
+        Assert.True(env.GiveItem(123));
+        Assert.Equal(416, env.Inv.MaxBagSlots);
+        Assert.Equal(1, env.CountItem(123));
+    }
+
     // ------------------------------------------------------------------ Dã Tẩu
     [Theory]
     [InlineData(12, 12)] [InlineData(64, 64)] [InlineData(65, 282)] [InlineData(66, 283)] [InlineData(67, 285)]
@@ -166,18 +179,14 @@ public class RepeatableQuestTests
     }
 
     [Fact]
-    public void DaTau_gear_milestone_needs_free_slot_and_queues_missing_data()
+    public void DaTau_gear_milestone_at_capacity_queues_missing_data()
     {
         var inv = new Inventory { Silver = 0, Gold = 0, MaxBagSlots = 1 };
-        inv.Bag.Add(new ItemInstance { ItemId = "x" });
+        InventoryCapacityTests.Fill(inv);
         var env = Env(inv: inv);
         var st = env.State;
         st.DaTauPoints = 1000; st.DaTauMilestone = 3;     // mốc 200 → trang bị 5101
-        var full = DaTauRules.ClaimMilestone(env);
-        Assert.False(full.Ok);
-        Assert.Equal(3, st.DaTauMilestone);
-
-        inv.MaxBagSlots = 5;
+        Assert.True(env.HasFreeSlot);
         Assert.True(DaTauRules.ClaimMilestone(env).Ok);   // 5101 chưa có dữ liệu → xếp hàng, vẫn tiến mốc
         Assert.Equal(4, st.DaTauMilestone);
         Assert.Contains(5101, st.PendingGear);
@@ -425,6 +434,81 @@ public class RepeatableQuestTests
     }
 
     [Fact]
+    public void TanThu_skip_grants_same_rewards_as_full_chain_and_reaches_level_10()
+    {
+        var env = Env();
+        env.Hero.Level = 1;
+        env.Hero.Exp = 0;
+        var r = TanThuRules.SkipAll(env);
+
+        Assert.True(r.Ok, r.Message);
+        Assert.True(TanThuRules.IsDone(env.State));
+        Assert.True(env.State.TanThuRewardGiven);
+        Assert.Equal(11 * 1300 + 20_000, Bac(env.Inv));
+        Assert.Equal(11 * 100, env.Prog.DanhVong);
+        Assert.Equal(50, env.CountItem(1));
+        Assert.Equal(50, env.CountItem(6));
+        foreach (int code in new[] { 1001, 1002, 1003, 1004, 1005 }) Assert.Equal(1, env.CountItem(code));
+        Assert.Equal(5, env.CountItem(352));
+        Assert.Equal(10, env.Inv.Bag.Where(i => i.ItemId == EquipmentEnhanceLogic.StoneManhId).Sum(i => i.Quantity));
+        Assert.True(env.Hero.Level >= 10, $"level {env.Hero.Level}");
+        Assert.Equal("Đã bỏ qua Nhiệm Vụ Tân Thủ và nhận toàn bộ phần thưởng!", r.Lines[0]);
+        Assert.StartsWith("+988.000 kinh nghiệm (cấp 1 → ", r.Lines[1]);
+        Assert.Equal(3, r.Lines.Count);
+    }
+
+    [Fact]
+    public void TanThu_skip_from_rabbit_trial_finishes_remaining_steps_only()
+    {
+        var env = Env();
+        var st = env.State;
+        st.TanThuStage = 7; st.TanThuRabbits = 3;
+        Assert.Equal((71 + 81 + 91 + 101) * 1000L, TanThuRules.RemainingExp(st));
+
+        Assert.True(TanThuRules.SkipAll(env).Ok);
+        Assert.True(TanThuRules.IsDone(st));
+        Assert.Equal(4 * 1300 + 20_000, Bac(env.Inv));
+        Assert.Equal(0, env.CountItem(1));                               // dược phẩm bước 3 đã nhận trước đó
+        Assert.False(TanThuRules.SkipAll(env).Ok);                        // không nhận lại lần hai
+        Assert.Equal(4 * 1300 + 20_000, Bac(env.Inv));
+    }
+
+    [Fact]
+    public void TanThu_skip_stops_at_step_with_missing_gear_and_keeps_progress()
+    {
+        var hero = new CombatEntity { Id = "h", Name = "Hiệp Khách", IsPlayer = true, Level = 1 };
+        var env = new RepeatableQuestEnv
+        {
+            Prog = new ProgressionState(), Inv = new Inventory(), Hero = hero,
+            ResolveItem = i => i == 1002 ? null : $"it{i}",
+        };
+        var r = TanThuRules.SkipAll(env);
+        Assert.False(r.Ok);
+        Assert.Equal(2, env.State.TanThuStage);                           // bước 1, 2 đã xong và giữ thưởng
+        Assert.Equal("Không thể bỏ qua tiếp ở bước 3/11 (Chủ Tiệm Tạp Hóa).", r.Lines[0]);
+        Assert.Equal("Thiếu dữ liệu trang bị #1002.", r.Lines[1]);
+    }
+
+    [Fact]
+    public void TanThu_objective_names_the_next_npc()
+    {
+        var st = new RepeatableQuestState();
+        Assert.Equal("Bước 1/11: Tới gặp Dã Tẩu tiếp nhận nhiệm vụ tân thủ", TanThuRules.StatusLine(st));
+        st.TanThuStage = 3;
+        Assert.Equal("Tới gặp Chủ Dược Điếm Biện Kinh", TanThuRules.ObjectiveText(st));
+        Assert.Equal("n0EN", TanThuRules.ExpectedNpc(st));
+        st.TanThuStage = 7; st.TanThuRabbits = 4;
+        Assert.Equal("Tiêu diệt Thỏ Xám ở ngoại thành Đông hoặc Nam Biện Kinh (4/10)", TanThuRules.ObjectiveText(st));
+        Assert.Null(TanThuRules.MarkerNpc(st));                           // đang săn thỏ: không gắn '!'
+        st.TanThuRabbits = 10;
+        Assert.Equal("Đã đủ 10 Thỏ Xám, quay về gặp Dã Tẩu", TanThuRules.ObjectiveText(st));
+        Assert.Equal("n022", TanThuRules.MarkerNpc(st));
+        st.TanThuStage = 10;
+        Assert.Equal("Bước 11/11: Tới gặp Phạm Trọng Yêm", TanThuRules.StatusLine(st));
+        Assert.Null(TanThuRules.ExpectedNpc(new RepeatableQuestState { TanThuStage = 11 }));
+    }
+
+    [Fact]
     public void TanThu_rabbits_only_count_at_trial_stage_and_reset_on_entry()
     {
         var env = Env();
@@ -539,5 +623,46 @@ public class RepeatableQuestTests
         Assert.Equal(0,env.SuMonBonusPercent());
         env.Prog.GuildMemberWeight=17;
         Assert.Equal(13,env.SuMonBonusPercent());
+    }
+
+    [Fact]
+    public void Currency_rewards_have_no_storage_cap_above_the_original_map_limits()
+    {
+        // Bản gốc kẹp 9.999 vàng, 9×DF danh vọng, 35×FZ điểm sư môn, 8 triệu chân khí.
+        var inv = new Inventory { Gold = 12000, Silver = 5 };
+        var env = Env(inv: inv);
+        env.GiveBac(1300);
+        Assert.Equal(12001, inv.Gold);
+        Assert.Equal(305, inv.Silver);
+
+        var near = new Inventory { Gold = 9999, Silver = 900 };
+        Env(inv: near).GiveBac(1300);
+        Assert.Equal(10001, near.Gold);
+        Assert.Equal(200, near.Silver);
+
+        var prog = new ProgressionState { DanhVong = 900_000, SuMonPoints = 350_000, ChanKhi = 8_000_000 };
+        Env(prog: prog).GiveDanhVong(100);
+        EventItemRules.GiveSuMon(prog, 50);
+        EventItemRules.GiveChanKhi(prog, 1_000);
+        Assert.Equal(900_100, prog.DanhVong);
+        Assert.Equal(350_050, prog.SuMonPoints);
+        Assert.Equal(8_001_000, prog.ChanKhi);
+    }
+
+    [Fact]
+    public void Currency_rewards_saturate_instead_of_overflowing()
+    {
+        var inv = new Inventory { Gold = long.MaxValue - 1, Silver = 999 };
+        Env(inv: inv).GiveBac(5_000);
+        Assert.Equal(long.MaxValue, inv.Gold);
+        Assert.Equal(999, inv.Silver);
+
+        var prog = new ProgressionState { DanhVong = int.MaxValue - 1, SuMonPoints = int.MaxValue - 1, ChanKhi = long.MaxValue - 1 };
+        Env(prog: prog).GiveDanhVong(10);
+        EventItemRules.GiveSuMon(prog, 10);
+        EventItemRules.GiveChanKhi(prog, 10);
+        Assert.Equal(int.MaxValue, prog.DanhVong);
+        Assert.Equal(int.MaxValue, prog.SuMonPoints);
+        Assert.Equal(long.MaxValue, prog.ChanKhi);
     }
 }

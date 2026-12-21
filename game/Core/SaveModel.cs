@@ -8,7 +8,7 @@ namespace VLKT.Core;
 public sealed class CharacterSaveData
 {
     public int SaveVersion { get; set; } = CurrentSaveVersion;
-    public const int CurrentSaveVersion = 1;
+    public const int CurrentSaveVersion = 2;
 
     public string PlayerId { get; set; } = "";
     public string CharacterName { get; set; } = "";
@@ -53,21 +53,33 @@ public static class SaveSystem
     {
         var data = JsonSerializer.Deserialize<CharacterSaveData>(json, JsonOpts)
                    ?? throw new InvalidDataException("Invalid save JSON");
+        if (data.SaveVersion > CharacterSaveData.CurrentSaveVersion)
+            throw new InvalidDataException("Save thuộc phiên bản mới hơn.");
+        if (data.Inventory?.Bag == null || data.Progression == null || data.Potentials == null ||
+            data.SkillLevels == null || data.Quests == null)
+            throw new InvalidDataException("Save thiếu dữ liệu nhân vật.");
         if (data.SaveVersion < 1)
         {
             data.SaveVersion = 1;
             data.ZoneId = string.IsNullOrWhiteSpace(data.ZoneId) ? "bien_kinh" : data.ZoneId;
         }
+        if (data.SaveVersion < 2) data.SaveVersion = 2;
+        data.Inventory.MaxBagSlots = Math.Max(Inventory.DefaultBagSlots, data.Inventory.MaxBagSlots);
+        data.Inventory.EnsureCapacity(0);
         data.Progression.NormalizeKinhMachState();
         return data;
     }
 
     /// <summary>
-    /// Host-side save with rotating backups (.bak1, .bak2, .bak3) per player directory.
+    /// Local save with rotating backups (.bak1, .bak2, .bak3) per player directory.
     /// </summary>
     public static void SaveWithBackup(string saveRootDir, CharacterSaveData data, int maxBackups = 3)
+        => WriteWithBackup(saveRootDir, data.PlayerId, Serialize(data), maxBackups);
+
+    /// <summary>Ghi chuỗi JSON đã serialize sẵn, xoay vòng bản sao lưu. An toàn khi gọi từ luồng nền.</summary>
+    public static void WriteWithBackup(string saveRootDir, string playerId, string json, int maxBackups = 3)
     {
-        string safePlayer = string.Concat(data.PlayerId.Split(Path.GetInvalidFileNameChars()));
+        string safePlayer = string.Concat(playerId.Split(Path.GetInvalidFileNameChars()));
         string playerDir = Path.Combine(saveRootDir, string.IsNullOrEmpty(safePlayer) ? "default" : safePlayer);
         Directory.CreateDirectory(playerDir);
 
@@ -83,15 +95,29 @@ public static class SaveSystem
         }
 
         string tempFile = mainFile + ".tmp";
-        File.WriteAllText(tempFile, Serialize(data));
+        File.WriteAllText(tempFile, json);
         File.Move(tempFile, mainFile, overwrite: true);
     }
 
     public static CharacterSaveData? LoadPlayerSave(string saveRootDir, string playerId)
     {
         string safePlayer = string.Concat(playerId.Split(Path.GetInvalidFileNameChars()));
-        string mainFile = Path.Combine(saveRootDir, safePlayer, "character.json");
-        if (!File.Exists(mainFile)) return null;
-        return DeserializeAndMigrate(File.ReadAllText(mainFile));
+        string dir = Path.Combine(saveRootDir, safePlayer);
+        bool damaged = false;
+        for (int i = 0; i <= 3; i++)
+        {
+            string path = Path.Combine(dir, i == 0 ? "character.json" : $"character.bak{i}.json");
+            if (!File.Exists(path)) continue;
+            try
+            {
+                var save = DeserializeAndMigrate(File.ReadAllText(path));
+                if (!string.Equals(save.PlayerId, playerId, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Mã nhân vật không khớp thư mục.");
+                return save;
+            }
+            catch (JsonException) { damaged = true; }
+        }
+        if (damaged) throw new InvalidDataException("Không còn bản lưu hợp lệ.");
+        return null;
     }
 }

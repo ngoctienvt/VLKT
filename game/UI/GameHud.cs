@@ -14,6 +14,7 @@ namespace VLKT.UI;
 public partial class GameHud : CanvasLayer
 {
     private MainController _main = null!;
+    internal readonly System.Collections.Generic.HashSet<string> SeenBagItems = new();
     private PlayerSession? _currentSession;
     private string _lastWindowSignature = "";
 
@@ -21,7 +22,7 @@ public partial class GameHud : CanvasLayer
 
     /// <summary>Còn ở màn tiêu đề / chọn nhân vật / sảnh (chưa vào thế giới): chặn phím tắt trong game.</summary>
     public bool IsLobbyVisible => (_main.Ui?.FrontEnd?.Active ?? false) || (_main.UseFrontEnd && _main.Ui?.FrontEnd == null);
-    public bool IsChatFocused => NewHud?.Chat.InputFocused ?? false;
+    public bool IsChatFocused => NewHud?.Chat.InputFocused == true || GetViewport().GuiGetFocusOwner() is LineEdit;
     public bool IsModalOpen => false;
 
     public void Initialize(MainController main)
@@ -127,6 +128,8 @@ public partial class GameHud : CanvasLayer
 
     public void OnEnteredGame(PlayerSession session)
     {
+        SeenBagItems.Clear();
+        SeenBagItems.UnionWith(session.Inventory.Bag.Concat(session.Inventory.Equipped.Values).Select(i => i.InstanceId));
         _currentSession = session;
         NewHud?.OnEnteredGame(session);
         PushLog("[color=#9fe8a0]Chào mừng tới Biện Kinh! Chuột phải: di chuyển hoặc tấn công. Click NPC để nói chuyện. Q W E R D F Z X C T: dùng chiêu. Gõ /help để xem lệnh.[/color]");
@@ -157,11 +160,13 @@ public partial class GameHud : CanvasLayer
             e.Potentials.UnspentPoints, e.Potentials.SucManh, e.Potentials.NoiCong, e.Potentials.ThanPhap, e.Potentials.GanCot,
             e.SkillLevels.Values.Sum(),
             string.Join(',', inv.Bag.Select(i => i.InstanceId)),
-            inv.Silver, inv.Gold, inv.Bag.Count, inv.Bag.Sum(i => i.Quantity), inv.Bag.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
+            inv.Silver, inv.Gold, inv.Bag.Count, inv.Bag.Sum(i => (long)i.Quantity), inv.Bag.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
             inv.Equipped.Count, inv.Equipped.Values.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
             s.Quests.Count, s.Quests.Sum(q => q.Counts.Values.Sum()), s.Quests.Count(q => q.Completed), s.Quests.Count(q => q.TurnedIn),
             s.Companion != null,
             p.ChuyenSinh, p.HoaCanhLevel, p.HoaCanhMeridian, p.KinhMachPoints, p.Acupoints.Values.Sum(), p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
+            p.MatTichTier, p.MatTichLevel, p.SuMonPoints, string.Join(',', p.YeuQuyetSlots),
+            string.Join(',', p.Repeatable.YeuQuyet), string.Join(',', p.YeuQuyetCaoCap),
             dg?.Name ?? "", dg?.Stage ?? 0, dg?.Completed ?? false, dg?.Failed ?? false);
     }
 

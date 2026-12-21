@@ -1,0 +1,128 @@
+using Xunit;
+
+namespace VLKT.Core.Tests;
+
+public class GearStatsTests
+{
+    private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+
+    [Fact]
+    public void DungeonIdsKeepTheirIdentityAndMatchZpa()
+    {
+        var drops = Db.Items.Values.Where(x => x.Id.StartsWith("eq_")).ToList();
+        Assert.Equal(43, drops.Count);
+        foreach (var item in drops)
+        {
+            int code = Convert.ToInt32(item.Id.Split('_')[1], 16);
+            var map = Db.Items[$"map_equip_{code}"];
+            Assert.NotEmpty(item.BaseModifiers);
+            Assert.Equal(map.BaseModifiers, item.BaseModifiers);
+            Assert.Equal(map.Rank, item.Rank);
+            Assert.Equal(map.Slot, item.Slot);
+        }
+        var helm = Db.Items["eq_10cd_thiet_tuyen_lap"];
+        Assert.Equal(80, helm.ReqLevel);
+        Assert.Equal(2800, helm.SellPriceSilver);
+        Assert.Equal(1200, helm.Rank!.Power(0));
+        Assert.Equal(5200, helm.BaseModifiers.Single(m => m.Stat == StatKey.MaxHp).Value);
+    }
+
+    [Fact]
+    public void RankCoversAllSourcesAndDistinguishesDisplayLevelFromScaling()
+    {
+        Assert.Equal(2201, Db.Items.Values.Count(x => x.Id.StartsWith("map_equip_") && x.Rank != null));
+        Assert.Equal(10, Db.Items["map_equip_1001"].ReqLevel);
+        Assert.Equal(100, Db.Items["map_equip_5101"].ReqLevel);
+        var ring = Db.Items["map_equip_6707"];
+        Assert.Equal(15, ring.Rank!.Level);
+        Assert.Equal(9040, ring.SellPriceSilver);
+        Assert.Equal(3180, ring.Rank.Power(15));
+        var armor = Db.Items["map_equip_6701"];
+        var instance = new ItemInstance { ItemId = armor.Id, EnhanceLevel = 7 };
+        var stats = GearStats.Modifiers(armor, instance, Db.Items).ToList();
+        Assert.Equal(42, stats.Single(m => m.Stat == StatKey.NgoaiPhong).Value);
+        Assert.Equal(500, stats.Single(m => m.Stat == StatKey.NgoaiCong).Value);
+        Assert.Equal("+28%", StatLabels.Delta(StatKey.MaxHpPct, 0.28, true));
+        Assert.Equal("+15%", StatLabels.Delta(StatKey.SectGearSkillBoost, 0.15, false));
+    }
+
+    [Fact]
+    public void ShopUsesTheActualWeaponAndDistinguishesIdenticalTitles()
+    {
+        ItemDefinition Output(int slot) => Db.Items[Db.NpcCatalog.GetShopSlot(slot)!.OutputItemId];
+        Assert.Equal(50, Output(126).ReqLevel);
+        Assert.Equal(54, Output(126).BaseModifiers.Single(m => m.Stat == StatKey.NoiCong).Value);
+        Assert.Equal(EquipSlot.Weapon, Output(129).Slot);
+        Assert.Equal(EquipSlot.Ring2, Output(181).Slot);
+        Assert.Equal(775, Output(642).BaseModifiers.Single(m => m.Stat == StatKey.ChinhXac).Value);
+        Assert.Equal(74, Output(651).BaseModifiers.Single(m => m.Stat == StatKey.TocDanh).Value);
+        Assert.NotEqual(Output(646).Id, Output(648).Id);
+    }
+
+    [Theory]
+    [InlineData(348, 5426, EquipSlot.Weapon)]
+    [InlineData(668, 7966, EquipSlot.Helm)]
+    [InlineData(669, 7967, EquipSlot.Armor)]
+    [InlineData(670, 7968, EquipSlot.Pants)]
+    [InlineData(671, 7969, EquipSlot.Ring1)]
+    [InlineData(672, 7970, EquipSlot.Ring2)]
+    [InlineData(747, 7414, EquipSlot.Weapon)]
+    public void SectCraftingUsesB2(int slot, int code, EquipSlot expected)
+    {
+        var hero = new CombatEntity { SectId = "thieu_lam", Branch = "tuc_gia" };
+        var id = NpcShopLogic.OutputForBranch(Db.NpcCatalog.GetShopSlot(slot)!, hero);
+        Assert.Equal($"map_equip_{code}", id);
+        Assert.Equal(expected, Db.Items[id].Slot);
+    }
+
+    [Fact]
+    public void UltimateWeaponUsesTheInputWeaponVariant()
+    {
+        var recipe = Db.NpcCatalog.GetShopSlot(748)!;
+        Assert.Equal(19, recipe.UpgradeTargets.Count);
+        Assert.Equal("map_equip_8614", recipe.UpgradeTargets["map_equip_7414"]);
+        Assert.Equal(7, recipe.ReqMaterials.Count);
+        Assert.Equal(10, Db.Items["map_equip_8614"].ReqChuyenSinh);
+    }
+
+    [Theory]
+    [InlineData("orig_576_tang_kiem_tu_kim_mao")]
+    [InlineData("map_equip_5301")]
+    public void TangKiemUpgradeKeepsEnhancementAndBothSockets(string id)
+    {
+        var slot = Db.NpcCatalog.GetShopSlot(349)!;
+        var inv = new Inventory { Gold = 300 };
+        var state = new ProgressionState { ChuyenSinh = 5, TichLuy = 40000 };
+        var input = new ItemInstance { ItemId = id, EnhanceLevel = 7, SocketedGems = ["gem_hong_1", "gem_lam_1"] };
+        inv.Bag.Add(input);
+        Assert.Null(NpcShopLogic.FindPrerequisite(inv, Db.NpcCatalog.GetShopSlot(350)!, Db.Items));
+        inv.AddItem("orig_64_that_thai_linh_lung", 1);
+        inv.AddItem("mat_tang_kiem_lenh", 1);
+        inv.AddItem("mat_thien_thach_tinh_thach", 10);
+        Assert.True(NpcShopLogic.TryPurchaseOrCraft(slot, new CombatEntity { Level = 100, ChuyenSinh = 5 },
+            inv, state, Db, 1, out var message), message);
+        Assert.Equal(slot.OutputItemId, Assert.Single(inv.Bag).ItemId);
+        Assert.Equal(7, inv.Bag[0].EnhanceLevel);
+        Assert.Equal(new[] { "gem_hong_1", "gem_lam_1" }, inv.Bag[0].SocketedGems);
+    }
+
+    [Theory]
+    [InlineData("eq_1336_diet_yen_dao")]
+    [InlineData("map_equip_4918")]
+    public void EnhancedWeaponAndGemMatchCombat(string id)
+    {
+        var weapon = Db.Items[id];
+        Assert.Equal(6780, weapon.SellPriceSilver);
+        Assert.Equal(6240, weapon.Rank!.Power(10));
+        var inst = new ItemInstance { ItemId = id, EnhanceLevel = 10, SocketedGems = ["gem_hong_1"] };
+        var inv = new Inventory();
+        inv.Equipped[EquipSlot.Weapon] = inst;
+        var mods = inv.CollectEquipmentModifiers(Db.Items);
+        Assert.Equal(GearStats.Modifiers(weapon, inst, Db.Items), mods);
+        Assert.Equal(2525, mods.Where(m => m.Stat == StatKey.NgoaiCong).Sum(m => m.Value));
+        Assert.Equal(2500, mods.Single(m => m.Stat == StatKey.NoiKich).Value);
+        var bonus = mods.Single(m => m.Stat == StatKey.TangStNgoaiPct);
+        Assert.Equal(0.31, bonus.Value);
+        Assert.EndsWith("+31%", StatLabels.Line(bonus));
+    }
+}

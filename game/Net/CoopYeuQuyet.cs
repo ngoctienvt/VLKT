@@ -37,19 +37,8 @@ public partial class CoopNetworkManager
         var p = s.Progression;
         var inv = s.Inventory;
         string? piece = RuntimeIdOfJassItem(YeuQuyetRules.TanQuyenMapItem);
-        long Total() => inv.Gold * RepeatableQuestConst.Fh + inv.Silver;
-        string err = YeuQuyetRules.Upgrade(p,
-            bac => Total() >= bac,
-            bac =>
-            {
-                long t = Total() - bac;
-                inv.Gold = t / RepeatableQuestConst.Fh;
-                inv.Silver = t % RepeatableQuestConst.Fh;
-                return true;
-            },
-            n => piece == null ? 0 : inv.CountOf(piece),
-            n => piece != null && inv.TryConsume(piece, n),
-            index);
+        if (piece == null) return "Không xác định được Yếu Quyết Tàn Quyển.";
+        string err = YeuQuyetRules.UpgradeWithInventory(p, inv, piece, index);
         if (err.Length > 0) return err;
         RefreshEntityModifiers(s);
         OnAudioEvent?.Invoke("gold");

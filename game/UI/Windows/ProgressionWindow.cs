@@ -89,8 +89,9 @@ public partial class ProgressionWindow : GameWindow
         bar.Set(System.Math.Min(p.HoaCanhExp, need), need, $"{UiTextFormatter.Number(p.HoaCanhExp)} / {UiTextFormatter.Number(need)}");
         _hc.AddChild(bar);
         _hc.AddChild(Line("Kinh nghiệm vượt cấp 100 được cộng vào đây.", UiColors.TextDim));
-        bool maxed = p.HoaCanhLevel >= 6 && p.HoaCanhMeridian >= 10;
-        var b = new Button { Text = maxed ? "Đã đạt tối đa" : "Đột phá", Disabled = maxed || p.HoaCanhExp < need || s.Entity.Level < 100, FocusMode = Control.FocusModeEnum.None };
+        bool maxed = p.HoaCanhLevel >= 6;
+        bool needsPill = p.HoaCanhMeridian >= 10;
+        var b = new Button { Text = maxed ? "Đã đạt tối đa" : needsPill ? "Dùng Hồi Tiên Đơn trong túi" : "Đột phá", Disabled = maxed || needsPill || p.HoaCanhExp < need || s.Entity.Level < 100, FocusMode = Control.FocusModeEnum.None };
         b.Pressed += () => _main.Net.DoUiAction("hoacanh");
         _hc.AddChild(b);
     }

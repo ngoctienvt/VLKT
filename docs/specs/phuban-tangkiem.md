@@ -35,11 +35,11 @@ Chỉ số hiển thị là **mã vật phẩm nội bộ** (thập lục phân 
 | Boss ải 3 | 10+10·SLK % mã 0x11FD; 10% 0xB7/0xBA; 1 món 0x10D0–0x10D1 |
 | Boss ải 4 | 10+10·SLK % mã 0x11F9; 10% 0xB7/0xBA; 1 món 0x10D0–0x10D1 |
 | Boss ải 5 | chắc chắn mã 0x11FC; 10% 0xB7/0xBA; 1 món 0x10D2–0x10E1 |
-| Cửu Tuyệt Kiếm Ma | Nếu SLK ≥ 3: 10+10·SLK % rơi **Tàng Kiếm Cao Cấp** (1/4 nhóm 0x14B8–0x14BA, 3/4 nhóm 0x14B5–0x14B7). SLK-1 ≥ 4: mã 0x84. SLK-1 ≥ 1: mã 0x81 + hộp vàng mã 0xC3 (30). 10% 0xB7, **100% 0xBA**. SLK-1 ≥ 3: 30+10·SLK % mã 0xB0. SLK-1 ≥ 6: 50% mã 0x13A. SLK-1 ≥ 8: 30% mã 0x1A7. Người chưa nhận "Thái Dịch Hỗn Nguyên Phổ" tầng 1 sẽ được cấp (nếu hệ thống mở) |
+| Cửu Tuyệt Kiếm Ma | Nếu SLK ≥ 3: 10+10·SLK % rơi **Tàng Kiếm Cao Cấp** (1/4 nhóm 0x14B8–0x14BA, 3/4 nhóm 0x14B5–0x14B7). SLK-1 ≥ 4: mã 0x84. SLK-1 ≥ 1: mã 0x81 + 30% rơi Trứng Linh Thú Trung Cấp (0xC3). 10% 0xB7, **100% 0xBA**. SLK-1 ≥ 3: 30+10·SLK % mã 0xB0. SLK-1 ≥ 6: 50% mã 0x13A. SLK-1 ≥ 8: 30% mã 0x1A7. Người hạ boss có CS0 nhận Thái Dịch Hỗn Nguyên Phổ tầng 1 |
 | Hạo Hãn Kiếm Tôn | 1/4 nhóm 0x14B8–0x14BA hoặc 3/4 nhóm 0x14B5–0x14B7; 1 món 0x10D2–0x10E1; mã 0x1E9 (100%); Thái Dịch Hỗn Nguyên Phổ tầng 11 |
 | Bảo Rương (SLw) | Bạc ngẫu nhiên: `random(1500,3500) + 480·SLK` |
 
-Khớp wiki: Sơ cấp lv80 rơi mỗi boss, Trung cấp lv100 xác suất theo boss, Cao cấp (chuyển sinh 2) từ Cửu Tuyệt Kiếm Ma khi cấp trùng sinh ≥ 2 (`SLK ≥ 3`). Điều wiki **không có**: tỉ lệ cụ thể (10+10·SLK %), vật phẩm 0xB7/0xBA (khả năng cao là đá/nguyên liệu), thưởng công trạng 1000/lần diệt quái, thời gian 900 s, đổi hệ mỗi 3 phút.
+Khớp wiki: Sơ cấp lv80 rơi mỗi boss, Trung cấp lv100 xác suất theo boss, Cao cấp (chuyển sinh 2) từ Cửu Tuyệt Kiếm Ma khi cấp trùng sinh ≥ 2 (`SLK ≥ 3`). Điều wiki **không có**: tỉ lệ cụ thể (10+10·SLK %), vật phẩm 0xB7/0xBA (Bàn Tiệc và Lợn Cắp Nách), thưởng công trạng 1000/lần diệt quái, thời gian 900 s, đổi hệ mỗi 3 phút.
 
 ## Mở rộng: nâng cấp trang bị (NPC Sứ Giả Tàng Kiếm)
 - **Thiên Chi Tàng Kiếm**: Trang bị Tàng Kiếm Cao Cấp + 10 Thiên Thạch Tinh Thạch + **300 vàng** + 40.000 tích lũy Tàng Kiếm + Thất Thải Linh Lung + Tàng Kiếm Lệnh. Cần ≥ 1 ô trống. (Wiki không nêu 300 vàng.)

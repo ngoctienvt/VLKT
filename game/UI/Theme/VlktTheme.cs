@@ -9,7 +9,8 @@ namespace VLKT.UI;
 /// </summary>
 public static class VlktTheme
 {
-    public const int FontTitle = 28, FontHeader = 20, FontBody = 16, FontSmall = 14, FontTiny = 12;
+    // Bậc nhỏ được nâng (12→14, 14→15) vì chữ phụ/HUD dùng nhiều nhất và trước đây khó đọc
+    public const int FontTitle = 28, FontHeader = 21, FontBody = 17, FontSmall = 15, FontTiny = 14;
 
     public static StyleBoxFlat Flat(Color bg, Color border, int radius = 4, int borderW = 1, int mx = 10, int my = 6)
     {

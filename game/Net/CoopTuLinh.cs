@@ -64,7 +64,6 @@ public partial class CoopNetworkManager
             case TuLinhRules.HoaPhuongHoa:
             case TuLinhRules.BachHoDiep:
             {
-                if (inv.Bag.Count >= inv.MaxBagSlots) return "Cần tối thiểu 1 ô trống trong hành trang!";
                 inv.RemoveItem(def.Id, 1);
                 bool hp = jass == TuLinhRules.HoaPhuongHoa;
                 BuildRepeatableEnv(s).GiveItem(hp ? TuLinhRules.DaiNhanSam : TuLinhRules.LinhLucHoan);
@@ -91,7 +90,6 @@ public partial class CoopNetworkManager
         }
         if (op == "exchange")
         {
-            if (!env.HasFreeSlot) return "Cần tối thiểu 1 ô trống trong hành trang!";
             int[] fruits = { TuLinhRules.ThanhLongQua, TuLinhRules.HoaPhuongHoa, TuLinhRules.BachHoDiep, TuLinhRules.HuyenVuCan };
             if (fruits.Any(f => env.CountItem(f) < 1)) return "Cần thu thập đủ 4 loại quả Tứ Linh!";
             foreach (int f in fruits) env.TakeItem(f);
@@ -116,7 +114,7 @@ public partial class CoopNetworkManager
         RemoveEventNpc(TuLinhNpcId(s.PeerId));
         env.GiveBac(r.Bac);
         env.GiveExp(r.Exp);
-        s.Progression.ChanKhi = (long)Math.Min(TuLinhRules.ChanKhiCap, s.Progression.ChanKhi + r.ChanKhi);
+        EventItemRules.GiveChanKhi(s.Progression, (long)r.ChanKhi);
         env.GiveItem(r.FruitItem);
         env.GiveItem(r.ExtraItem);
         env.GiveHoatBat(r.HoatBat);
@@ -148,7 +146,7 @@ public partial class CoopNetworkManager
         if (!env.TakeItem(ThanhHoaDanRules.NguSacFlame)) return "Cần 1 Ngọn Lửa Ngũ Sắc.";
         var r = ThanhHoaDanRules.TurnIn();
         env.GiveBac(r.Bac);
-        s.Progression.ChanKhi = (long)Math.Min(TuLinhRules.ChanKhiCap, s.Progression.ChanKhi + r.ChanKhi);
+        EventItemRules.GiveChanKhi(s.Progression, (long)r.ChanKhi);
         s.Progression.EventPoints += r.EventPoints;
         s.Progression.NguSacChiTinh += r.NguSacChiTinh;
         return $"Nhận được phần thưởng Ngũ Sắc Thánh Hỏa: +{r.Bac / RepeatableQuestConst.Fh} lượng, +{r.ChanKhi:N0} chân khí, +{r.EventPoints} điểm sự kiện, +1 Ngũ Sắc Chi Tinh.";

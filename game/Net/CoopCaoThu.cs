@@ -117,7 +117,7 @@ public partial class CoopNetworkManager
             if (r is not { } rw) continue;
             var env = BuildRepeatableEnv(p);
             env.GiveDanhVong(rw.DanhVong);
-            p.Progression.SuMonPoints = (int)Math.Min(35L * RepeatableQuestConst.FZ, (long)p.Progression.SuMonPoints + rw.SuMon);
+            EventItemRules.GiveSuMon(p.Progression, rw.SuMon);
             env.GiveExp(rw.Exp);
             SendSystemMsgToPeer(p.PeerId, $"Đánh bại Cao Thủ Môn Phái nhận được {rw.DanhVong} danh vọng, {rw.SuMon} điểm sư môn, {rw.Exp:N0} kinh nghiệm.");
             if (rw.HiepNghiaRoll)

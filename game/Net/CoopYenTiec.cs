@@ -40,7 +40,7 @@ public partial class CoopNetworkManager
             {
                 var r = YenTiecRules.TickReward(f, s.Entity.ChuyenSinh, s.Entity.GetEffectiveStats().ExpBonusPct);
                 s.Progression.AddExp(s.Entity, r.Exp, out _);
-                s.Progression.ChanKhi = (long)Math.Min(TuLinhRules.ChanKhiCap, s.Progression.ChanKhi + r.ChanKhi);
+                EventItemRules.GiveChanKhi(s.Progression, (long)r.ChanKhi);
                 s.Progression.HiepNghia = (int)Math.Min(180L * RepeatableQuestConst.Fh, (long)s.Progression.HiepNghia + r.CongHien);
                 SendSystemMsgToPeer(peer, $"Thời gian yến tiệc bang hội còn lại: {(f.TicksLeft - 1) * 10} giây{(f.Bonus > 0 ? ". Đã sử dụng Thiên Đao Tửu." : ".")}");
                 SendSystemMsgToPeer(peer, $"Từ yến tiệc bang hội nhận được {r.Exp:N0} kinh nghiệm, {r.ChanKhi:N0} chân khí, {r.CongHien} cống hiến bang.");
@@ -103,7 +103,6 @@ public partial class CoopNetworkManager
             }
             case "exchange":
             {
-                if (!env.HasFreeSlot) return "Cần tối thiểu 1 ô trống trong hành trang!";
                 var (cost, kim, first, last) = YenTiecRules.Exchange(kind);
                 if (p.GuildTokens < cost) return "Không đủ Lệnh Bài Bang Hội!";
                 if (kim && !env.TakeItem(YenTiecRules.KimNgocDiep)) return "Cần Kim Ngọc Diệp!";

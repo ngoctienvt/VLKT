@@ -20,6 +20,8 @@ public partial class MainController
         if (args.Contains("flow")) { RunFlowTest(); return; }
         if (args.Contains("death")) { RunDeathTest(); return; }
         if (args.Contains("wipe")) { RunWipeTest(); return; }
+        if (args.Contains("inventory-sections"))
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-coop-bag-" + Guid.NewGuid().ToString("N"));
         bool host = args.Contains("host");
         int secs = int.TryParse(args.FirstOrDefault(a => a.StartsWith("secs="))?.Substring(5), out var sv) ? sv : 60;
         if (Ui.FrontEnd != null) Ui.FrontEnd.Visible = false;   // bỏ qua màn tiêu đề: vào thẳng phòng
@@ -30,6 +32,7 @@ public partial class MainController
 
     private void CoopShot(string name)
     {
+        if (OS.GetCmdlineUserArgs().Contains("inventory-sections")) return;
         string dir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "plans", "261217-1550-ui-ux-overhaul", "after"));
         Directory.CreateDirectory(dir);
         var size = DisplayServer.WindowGetSize();
@@ -48,6 +51,8 @@ public partial class MainController
         {
             int pots = ls.Inventory.Bag.Where(i => i.ItemId == "pot_hp_1").Sum(i => i.Quantity);
             GD.Print($"[COOP_UI] client-local name={ls.Entity.Name} silver={ls.Inventory.Silver} pot_hp_1={pots} quests={ls.Quests.Count}");
+            var kinds = ActorInfos.All.Values.GroupBy(a => a.Kind).Select(g => $"{g.Key}={g.Count()}");
+            GD.Print($"[COOP_UI] client-snapshot actors {string.Join(" ", kinds)}");
         }
     }
 
@@ -58,10 +63,31 @@ public partial class MainController
         _localPeerKey = "P_1";
         LoadWorldFor(session);
         EnterWorld(session);
-        GetTree().CreateTimer(secs - 8).Timeout += () => { CoopShot("coop-host"); CoopReport("host"); };
+        if (OS.GetCmdlineUserArgs().Contains("inventory-sections"))
+        {
+            string last = "";
+            var watch = new Godot.Timer { WaitTime = 0.25 };
+            watch.Timeout += () =>
+            {
+                var player = Net.Sessions.Values.FirstOrDefault(p => p.PeerId != 1);
+                if (player == null) return;
+                string order = BagOrder(player);
+                if (order != last) PrintBagOrder("host", player);
+                last = order;
+            };
+            AddChild(watch);
+            watch.Start();
+        }
+        else GetTree().CreateTimer(secs - 8).Timeout += () => { CoopShot("coop-host"); CoopReport("host"); };
         if (OS.GetCmdlineUserArgs().Contains("die")) CoopDeathScript(true, session);
         GetTree().CreateTimer(secs).Timeout += () => GetTree().Quit(0);
     }
+
+    private static void PrintBagOrder(string who, PlayerSession player) =>
+        GD.Print($"[BagOrder] {who} " + BagOrder(player));
+
+    private static string BagOrder(PlayerSession player) =>
+        string.Join(",", player.Inventory.Bag.Select(i => $"{i.InstanceId}x{i.Quantity}"));
 
     private void RunCoopClient(int secs)
     {
@@ -73,6 +99,26 @@ public partial class MainController
                 EnterWorld(ls);
                 GD.Print($"[COOP_UI] client joined as {ls.Entity.Name}");
                 var t = GetTree();
+                if (OS.GetCmdlineUserArgs().Contains("inventory-sections"))
+                {
+                    t.CreateTimer(2).Timeout += () => Net.DoUiAction("sort");
+                    t.CreateTimer(4).Timeout += () =>
+                    {
+                        var current = Net.LocalSession!;
+                        PrintBagOrder("sorted", current);
+                        var stack = current.Inventory.Bag.First(i => i.Quantity > 1);
+                        Net.DoUiAction("split", stack.InstanceId, "", 1);
+                    };
+                    t.CreateTimer(6).Timeout += () =>
+                    {
+                        var current = Net.LocalSession!;
+                        PrintBagOrder("split", current);
+                        var group = current.Inventory.Bag.GroupBy(i => Content.Items[i.ItemId].Category).First(g => g.Count() > 1);
+                        Net.DoUiAction("move", group.First().InstanceId, group.Last().InstanceId);
+                    };
+                    t.CreateTimer(8).Timeout += () => PrintBagOrder("client", Net.LocalSession!);
+                    return;
+                }
                 var q = Content.Quests.Keys.First();
                 t.CreateTimer(4).Timeout += () => { Net.DoUiAction("buy", "pot_hp_1", "", 3); Net.DoUiAction("accept", q); Ui.Windows.Open("inventory"); };
                 t.CreateTimer(8).Timeout += () => { Ui.Windows.Open("quests"); CoopShot("coop-client"); };
@@ -156,7 +202,8 @@ public partial class MainController
                 GD.Print($"[FLOW] split ok={r.Ok} msg={r.Message} ô {before}->{session.Inventory.Bag.Count}");
             }
             var first = session.Inventory.Bag[0];
-            r = Net.DoUiAction("move", first.InstanceId, "", 5);
+            var target = session.Inventory.Bag.Last(i => Content.Items[i.ItemId].Category == Content.Items[first.ItemId].Category);
+            r = Net.DoUiAction("move", first.InstanceId, target.InstanceId);
             GD.Print($"[FLOW] move ok={r.Ok} vị trí mới={session.Inventory.Bag.FindIndex(i => i.InstanceId == first.InstanceId)}");
         };
         t.CreateTimer(6).Timeout += () => { CoopShot("flow-inventory"); Ui.Windows.Close("inventory"); Ui.Windows.Open("socket"); };

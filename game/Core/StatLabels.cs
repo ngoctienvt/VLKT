@@ -21,8 +21,8 @@ public static class StatLabels
         StatKey.MpRegenPct => "Tỉ lệ nội lực hồi phục",
         StatKey.SlowDurationReducePct => "Giảm thời gian bị chậm",
         StatKey.RootDurationReducePct => "Giảm thời gian bị tê liệt",
-        StatKey.TocChayPct => "Tốc độ di chuyển (%)",
-        StatKey.TocDanhPct => "Tốc độ đánh (%)",
+        StatKey.TocChayPct => "Tốc độ di chuyển",
+        StatKey.TocDanhPct => "Tốc độ đánh",
         StatKey.TocDanh => "Tốc đánh", StatKey.TocChay => "Tốc chạy",
         StatKey.TrietTieuNgoaiPct => "Triệt tiêu ngoại", StatKey.TrietTieuNoiPct => "Triệt tiêu nội",
         StatKey.BaoKich => "Bạo kích", StatKey.PhongThuBaoKich => "Phòng thủ bạo kích",
@@ -51,7 +51,7 @@ public static class StatLabels
         StatKey.TiLePhatDongPhuPct => "Tỉ lệ phát động phụ", StatKey.MayMan => "May mắn",
         StatKey.SucManh => "Sức mạnh", StatKey.NoiCong => "Nội công (tiềm năng)",
         StatKey.ThanPhap => "Thân pháp", StatKey.GanCot => "Gân cốt",
-        StatKey.MaxHpPct => "Sinh lực tối đa (%)", StatKey.MaxMpPct => "Nội lực tối đa (%)",
+        StatKey.MaxHpPct => "Sinh lực tối đa", StatKey.MaxMpPct => "Nội lực tối đa",
         StatKey.ExpBonusPct => "Kinh nghiệm tiêu diệt", StatKey.AmDamagePct => "Sát thương thuộc tính âm",
         StatKey.SectGearSpecial => "Hiệu ứng đặc biệt môn phái", StatKey.SectGearSkillBoost => "Lực tấn công chiêu môn phái", StatKey.ProcDamageBonusPct => "15% tăng sát thương gây ra",
         StatKey.HpRegenPer5s => "Hồi sinh lực / 5 giây", StatKey.MpRegenPer5s => "Hồi nội lực / 5 giây",
@@ -77,12 +77,12 @@ public static class StatLabels
     public static string Delta(StatKey k, double value, bool isPercent)
     {
         // Bạo / né / chính xác là số thô như map gốc ("Bạo kích tăng 95"), không phải %.
-        bool pct = isPercent || k.ToString().EndsWith("Pct");
+        bool pct = isPercent || k.ToString().EndsWith("Pct") || k == StatKey.SectGearSkillBoost;
         string sign = value >= 0 ? "+" : "−";
         double abs = System.Math.Abs(value);
         if (!pct) return sign + abs.ToString("#,##0.##", Vi);
-        // Dữ liệu lưu phần trăm dạng phân số (0.05) hoặc số nguyên (5) tuỳ nguồn; trên 1 coi là đã là %
-        double shown = abs <= 1.0 && !isPercent ? abs * 100 : abs;
+        // Extracted modifiers use fractions even when IsPercent is set.
+        double shown = isPercent || abs <= 1.0 || k == StatKey.SectGearSkillBoost ? abs * 100 : abs;
         return sign + shown.ToString("0.#", Vi) + "%";
     }
 

@@ -47,16 +47,23 @@ public static class BossRageRules
 
     /// <summary>Hào quang: cập nhật buff cho quái đồng minh trong bán kính của các boss đang Cuồng Bạo.</summary>
     public static void ApplyAura(IEnumerable<CombatEntity> entities)
+        => ApplyAura(entities as IReadOnlyList<CombatEntity> ?? new List<CombatEntity>(entities));
+
+    public static void ApplyAura(IReadOnlyList<CombatEntity> list)
     {
-        var list = new List<CombatEntity>(entities);
-        var bosses = list.FindAll(b => b.Enraged && b.IsAlive);
+        List<CombatEntity>? bosses = null;
+        foreach (var b in list)
+            if (b.Enraged && b.IsAlive) (bosses ??= new()).Add(b);
         foreach (var e in list)
         {
             if (e.IsPlayer || !e.IsAlive) continue;
             bool inAura = false;
-            foreach (var b in bosses)
-                if (b.Team == e.Team && double.Hypot(b.X - e.X, b.Z - e.Z) <= AuraRadius) { inAura = true; break; }
-            bool has = e.Buffs.ActiveBuffs.Any(x => x.Def.Id == AuraBuffId);
+            if (bosses != null)
+                foreach (var b in bosses)
+                    if (b.Team == e.Team && double.Hypot(b.X - e.X, b.Z - e.Z) <= AuraRadius) { inAura = true; break; }
+            bool has = false;
+            var buffs = e.Buffs.ActiveBuffs;
+            for (int i = 0; i < buffs.Count && !has; i++) has = buffs[i].Def.Id == AuraBuffId;
             if (!inAura && !has) continue;
             if (inAura && !has) e.Buffs.Apply(Aura, e.Id);
             else if (!inAura && has) e.Buffs.Remove(AuraBuffId);

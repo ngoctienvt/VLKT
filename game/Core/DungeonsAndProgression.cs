@@ -191,6 +191,12 @@ public sealed class ProgressionState
     public int MatTichTier { get; set; } = 0;
     /// <summary>Cấp tu luyện Mật Tịch môn phái (map gốc qV: 0..100). Mỗi 10 cấp mở 1 tầng kỹ năng ô 14.</summary>
     public int MatTichLevel { get; set; } = 0;
+    public int MatTichChanceBonus { get; set; }
+    public int MatTichPower { get; set; }
+    public bool UsedAncientGinseng { get; set; }
+    public int BatBaoUses { get; set; }
+    public CompanionTraining CompanionTraining { get; set; } = new();
+    public List<CompanionEssence> CompanionEssences { get; set; } = new();
     /// <summary>Cấp kỹ năng ô 14 theo JASS oJ0mi: DMp = qV / 10; nếu qL == 2 thì DMp = 10.</summary>
     public int MatTichSkillLevel => MatTichTier >= 2 ? 10 : Math.Clamp(MatTichLevel / 10, 0, 10);
     /// <summary>Tầng phụ Mật Tịch Cao Cấp theo JASS oJ0mi: rl[lk] = qV / 10 khi qL == 2 (0..10).</summary>
@@ -228,19 +234,15 @@ public sealed class ProgressionState
     public bool TryAdvanceHoaCanh(CombatEntity hero, Inventory inv, out string message)
     {
         if (hero.Level < 100 && ChuyenSinh == 0) { message = "Hoá Cảnh mở khi đạt cấp 100."; return false; }
-        if (HoaCanhLevel >= 6 && HoaCanhMeridian >= 10) { message = "Đã đạt Hoá Cảnh tối đa (Cấp 6 - 10 mạch)."; return false; }
+        if (HoaCanhLevel >= 6) { message = "Đã đạt Hoá Cảnh tối đa (Cấp 6)."; return false; }
+        if (HoaCanhMeridian >= 10) { message = "Dùng Hồi Tiên Đơn để tăng cấp Hóa Cảnh."; return false; }
         long needExp = 5000L * (HoaCanhLevel + 1);
         if (HoaCanhExp < needExp) { message = $"Cần {needExp} kinh nghiệm Hoá Cảnh."; return false; }
 
         HoaCanhExp -= needExp;
         HoaCanhMeridian++;
-        if (HoaCanhMeridian >= 10 && HoaCanhLevel < 6)
-        {
-            HoaCanhLevel++;
-            HoaCanhMeridian = 0;
-            hero.Potentials.UnspentPoints += 130; // Theo bản gốc zGL Fg==11: +0x82 tiềm năng
-        }
-        message = $"Đột phá Hoá Cảnh thành công: Cấp {HoaCanhLevel}, Mạch {HoaCanhMeridian}/10.";
+        message = HoaCanhMeridian == 10 ? "Đã mở đủ 10 mạch. Dùng Hồi Tiên Đơn để tăng cấp Hóa Cảnh."
+            : $"Đột phá Hoá Cảnh thành công: Cấp {HoaCanhLevel}, Mạch {HoaCanhMeridian}/10.";
         return true;
     }
 
@@ -431,6 +433,10 @@ public sealed class ProgressionState
     public List<StatModifier> GetProgressionModifiers(string? sectId = null, string? branchId = null)
     {
         var mods = new List<StatModifier>();
+        mods.AddRange(CompanionTraining.Modifiers());
+        if (UsedAncientGinseng)
+            foreach (var key in new[] { StatKey.SucManh, StatKey.NoiCong, StatKey.ThanPhap, StatKey.GanCot })
+                mods.Add(new StatModifier("nhan_sam_van_nam", key, 100));
         mods.AddRange(JianghuTomeRules.Modifiers(this));
         mods.AddRange(TitleRules.Modifiers(this));
         if (ChuyenSinh > 0)
@@ -630,6 +636,7 @@ public sealed class DungeonDefinition
 
 public sealed class DungeonInstance
 {
+    internal HashSet<string> AwardedDrops { get; } = new();
     public string InstanceId { get; } = Guid.NewGuid().ToString("N")[..8];
     public DungeonDefinition Def { get; }
     public DungeonDifficulty Difficulty { get; }
@@ -762,11 +769,11 @@ public sealed class DungeonInstance
         return Def.Id switch
         {
             "sat_thu_duong" => Award(2+cs/2,18,cs),
-            "tang_kiem" when stage<=7 => Award(5+cs+1,6,cs+1),
+            "tang_kiem" when stage != 6 => Award(5+cs+1,7,cs+1),
             "thai_hu" when stage<=15 => Award(4+(cs+1)/2,10,cs+1),
             "thien_mon_tran" when stage<=5 => Award(6+cs,5,cs),
             "thu_vien_thach_co" when stage<=6 => Award(6+cs,5,cs),
-            "nhat_pham_duong" when stage<=4 => Award(6+cs,4,cs),
+            "nhat_pham_duong" when stage >= 2 => Award(6+cs,5,cs),
             // The four wave-only stages precede the boss of the second encounter.
             "luong_son_bac" when stage==1 || stage is >=6 and <=13 => Award(6+cs,9,cs),
             _ => 0

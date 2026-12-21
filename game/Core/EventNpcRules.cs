@@ -23,8 +23,6 @@ public static class EventItemRules
     public const int SoTayTrong = 451, HoaPhuong = 452, ButMuc = 453;
     public const int MaxDieuGiayPerMatch = 10, MaxKyYeuLuuButPerMatch = 30;
     public const int MatTichFragment = 242; // $F2 Mảnh Mật Tịch
-    public const long ChanKhiCap = 8L * 1_000_000;
-    public const int SuMonCap = 35 * FZ;
 
     // ---- Bảng thưởng (GetRandomInt(1, n)) ----
     public static readonly EvRoll[] DuaHauTable =
@@ -115,10 +113,10 @@ public static class EventItemRules
         inv.Bag.Where(i => i.ItemId == StoneItemId(slot)).Sum(i => i.Quantity);
 
     /// <summary>VsL: chân khí, trần 8×qp.</summary>
-    public static void GiveChanKhi(ProgressionState p, long n) => p.ChanKhi = Math.Min(ChanKhiCap, p.ChanKhi + Math.Max(0, n));
+    public static void GiveChanKhi(ProgressionState p, long n) => p.ChanKhi = n <= 0 ? p.ChanKhi : p.ChanKhi > long.MaxValue - n ? long.MaxValue : p.ChanKhi + n; // không còn trần 8 triệu
 
     /// <summary>Vs2: điểm sư môn, trần 35×FZ.</summary>
-    public static void GiveSuMon(ProgressionState p, int n) => p.SuMonPoints = (int)Math.Min(SuMonCap, (long)p.SuMonPoints + Math.Max(0, n));
+    public static void GiveSuMon(ProgressionState p, int n) => p.SuMonPoints = (int)Math.Min(int.MaxValue, (long)p.SuMonPoints + Math.Max(0, n)); // không còn trần 35×FZ
 
     /// <summary>VfZ → sXgtv: mật tịch giang hồ c8; đã có thì nhận z0V(c8) Mảnh Mật Tịch.</summary>
     public static void GiveTome(RepeatableQuestEnv env, int c8)
@@ -284,10 +282,9 @@ public static class EventNpcRules
     public static readonly string[] GemTypeNames = { "Huyết Trích Thạch", "Nguyệt Bạch Thạch", "Hổ Phách Thạch", "Hắc Diệu Thạch" };
     public const int GemStockCap = 80;
 
-    /// <summary>kkip (136/137): cần ô trống, tiêu hao lu cái bi → nhận c8 cái Op.</summary>
+    /// <summary>kkip (136/137): tiêu hao lu cái bi → nhận c8 cái Op.</summary>
     public static RepeatableResult Exchange(RepeatableQuestEnv env, int takeItem, int takeQty, int giveItem, int giveQty)
     {
-        if (!env.HasFreeSlot) { env.Say("Cần tối thiểu 1 ô trống trong hành trang!"); return env.Done(false); }
         if (env.CountItem(takeItem) < takeQty) { env.Say("Không đủ vật phẩm!"); return env.Done(false); }
         env.TakeItem(takeItem, takeQty);
         env.GiveItem(giveItem, giveQty);
@@ -433,7 +430,6 @@ public static class EventNpcRules
         if (st.DaTauSelector < 74) { env.Say("Ta không có vật phẩm nào cho ngươi."); return env.Done(false); }
         if (!DaTauNpcMatches(DaTauRules.Hint(st.DaTauSelector), npcName)) { env.Say("Ta không có vật phẩm ngươi cần tìm."); return env.Done(false); }
         if (st.DaTauNpcItemGiven) { env.Say("Ngươi đã nhận vật phẩm này rồi!"); return env.Done(false); }
-        if (!env.HasFreeSlot) { env.Say("Hành trang đã đầy!"); return env.Done(false); }
         env.GiveItem(DaTauRules.ItemIndex(st.DaTauSelector));
         st.DaTauNpcItemGiven = true;
         env.Say("Nhận được vật phẩm nhiệm vụ Dã Tẩu!");

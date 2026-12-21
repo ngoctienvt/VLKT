@@ -74,6 +74,12 @@ public partial class ActionBar : HBoxContainer
         return s;
     }
 
+    public string? HotkeyFor(string skillId)
+    {
+        var key = _slots.Keys.FirstOrDefault(k => Layout.Resolve(k, _branchSkills) == skillId);
+        return key == null ? null : Keybinds.Label("slot_" + key);
+    }
+
     private void OnDropped(string slot, SlotDragData d)
     {
         if (d.Source == "hotbar" && d.Key == slot) return;
@@ -116,6 +122,7 @@ public partial class ActionBar : HBoxContainer
             slot.SetEmpty();
             slot.SetCooldown(0, 0); slot.SetLocked(false);
             slot.DragData = null;
+            slot.TooltipWidth = 0;
             slot.TooltipProvider = () => $"[b]Ô {key}[/b]\n[color=#9fb5b0]Trống. Kéo kỹ năng từ cửa sổ Kỹ Năng (K) vào đây.[/color]";
             return;
         }
@@ -138,7 +145,8 @@ public partial class ActionBar : HBoxContainer
             state += autoCast
                 ? "\n[color=#ffdb66]Đang tự động dùng khi đánh thường.[/color] Chuột phải để tắt."
                 : "\n[color=#9fb5b0]Chuột phải: tự động dùng kỹ năng này khi đánh thường.[/color]";
-        slot.TooltipProvider = () => $"[b]{sk.Name}[/b]  [color=#9fb5b0](phím {key})[/color]\nCấp {lv}/{sk.MaxLevel}  ·  Hồi: {cdMax:0.#}s  ·  Nội lực: {sk.ManaAtLevel(lv):0}\n{sk.Description}{state}";
+        slot.TooltipWidth = SkillTooltip.Width;
+        slot.TooltipProvider = () => SkillTooltip.Build(sk, lv, e, key, state);
     }
 
     private void RefreshPotion(ItemSlot slot, string itemId, PlayerSession s, string fallbackName)

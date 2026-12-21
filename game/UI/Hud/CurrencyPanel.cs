@@ -46,8 +46,8 @@ public partial class CurrencyPanel : HBoxContainer
         AddChild(powerBanner);
 
         // 2 ô tiền tệ Bạc / Vàng dạng thẻ ngọc dùng icon PNG gốc của game
-        AddChild(MakeCurrencyPill("icons/shop/BTNvatpham_100.png", _silver, "[b]Bạc[/b]\nTiền giao dịch cơ bản dùng mua dược phẩm, cường hoá và dịch vụ."));
-        AddChild(MakeCurrencyPill("icons/shop/BTNruonghoatbat1.png", _gold, "[b]Kim Nguyên Bảo (Vàng)[/b]\nTiền quý dùng cho vật phẩm cao cấp và mở rộng."));
+        AddChild(MakeCurrencyPill(UiAssets.SilverIconPath, _silver, "[b]Bạc[/b]\nTiền giao dịch cơ bản dùng mua dược phẩm, cường hoá và dịch vụ."));
+        AddChild(MakeCurrencyPill(UiAssets.GoldIconPath, _gold, "[b]Vàng[/b]\nTiền quý dùng cho vật phẩm cao cấp và mở rộng."));
     }
 
     private void AddQuick(HBoxContainer parent, string id, string label, string tip)
@@ -89,7 +89,7 @@ public partial class CurrencyPanel : HBoxContainer
 
     public void Refresh(PlayerSession s)
     {
-        long power = CombatPowerCalculator.Calculate(s.Entity.GetEffectiveStats(), s.Progression.ChuyenSinh);
+        long power = CombatPowerCalculator.Calculate(s.Entity.GetEffectiveStats(), s.Progression);
         _power.Text = UiTextFormatter.Number(power);
         _silver.Text = UiTextFormatter.Number(s.Inventory.Silver);
         _gold.Text = UiTextFormatter.Number(s.Inventory.Gold);

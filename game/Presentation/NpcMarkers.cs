@@ -1,4 +1,5 @@
 using Godot;
+using VLKT.Core;
 using VLKT.UI;
 
 namespace VLKT.Presentation;
@@ -17,19 +18,25 @@ public partial class NpcMarkers : Node
         _t = 0.5;
         var session = _main.Net?.LocalSession;
         foreach (var n in _main.World.InteractiveNpcs)
+            Apply(n.node, NpcQuestMarker.For(n.npcId, session, _main.Content));
+        // NPC bản đồ gốc: '!' trên NPC cần gặp ở bước Tân Thủ hiện tại
+        string? tanThuNpc = session == null ? null : TanThuRules.MarkerNpc(session.Progression.Repeatable);
+        foreach (var (rawUnitId, node) in _main.World.ChunkNpcNodes)
+            Apply(node, rawUnitId.Length > 0 && rawUnitId == tanThuNpc ? '!' : '\0');
+    }
+
+    private static void Apply(Node3D node, char c)
+    {
+        if (!GodotObject.IsInstanceValid(node)) return;
+        var lbl = node.GetNodeOrNull<Label3D>("QuestMark");
+        if (c == '\0') { if (lbl != null) lbl.Visible = false; return; }
+        if (lbl == null)
         {
-            if (!GodotObject.IsInstanceValid(n.node)) continue;
-            char c = NpcQuestMarker.For(n.npcId, session, _main.Content);
-            var lbl = n.node.GetNodeOrNull<Label3D>("QuestMark");
-            if (c == '\0') { if (lbl != null) lbl.Visible = false; continue; }
-            if (lbl == null)
-            {
-                lbl = new Label3D { Name = "QuestMark", Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, FontSize = 76, OutlineSize = 14, NoDepthTest = true, Shaded = false, Position = new Vector3(0, 2.85f, 0) };
-                n.node.AddChild(lbl);
-            }
-            lbl.Visible = true;
-            lbl.Text = c.ToString();
-            lbl.Modulate = c == '!' ? new Color(1f, 0.85f, 0.2f) : new Color(0.45f, 0.9f, 1f);
+            lbl = new Label3D { Name = "QuestMark", Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, FontSize = 76, OutlineSize = 14, NoDepthTest = true, Shaded = false, Position = new Vector3(0, 2.85f, 0) };
+            node.AddChild(lbl);
         }
+        lbl.Visible = true;
+        lbl.Text = c.ToString();
+        lbl.Modulate = c == '!' ? new Color(1f, 0.85f, 0.2f) : new Color(0.45f, 0.9f, 1f);
     }
 }

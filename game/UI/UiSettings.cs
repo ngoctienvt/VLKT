@@ -9,6 +9,8 @@ namespace VLKT.UI;
 public static class UiSettings
 {
     private const string Path = "user://settings.cfg";
+    public static int InventoryTab { get; set; }
+    public static int InventoryCollapsed { get; set; }
     public static bool Fullscreen { get; set; }
     public static bool VSync { get; set; } = true;
     public static float UiScale { get; set; } = 1f;
@@ -16,15 +18,25 @@ public static class UiSettings
     public static bool ShowTutorial { get; set; } = true;   // tắt được trong Cài đặt
     public static bool TutorialDone { get; set; }
     public static int MaxFps { get; set; }          // 0 = không giới hạn
+    public static VLKT.Core.GraphicsQuality Quality { get; set; } = VLKT.Core.GraphicsQuality.High;
+
+    /// <summary>Mức đồ hoạ đã áp dụng lần cuối (chỉ đổi trong <see cref="Apply"/>, nên chạy chụp màn hình vẫn giữ mức Cao).</summary>
+    public static VLKT.Core.GraphicsQuality AppliedQuality { get; private set; } = VLKT.Core.GraphicsQuality.High;
+
+    /// <summary>Báo cho phần đồ hoạ khi mức chất lượng vừa được áp dụng.</summary>
+    public static event System.Action<VLKT.Core.GraphicsQuality>? QualityApplied;
 
     public static void Load()
     {
         Keybinds.Load();
         var cfg = new ConfigFile();
         if (cfg.Load(Path) != Error.Ok) return;
+        InventoryTab = Mathf.Clamp((int)cfg.GetValue("ui", "inventory_tab", 0), 0, 4);
+        InventoryCollapsed = (int)cfg.GetValue("ui", "inventory_collapsed", 0) & 15;
         Fullscreen = (bool)cfg.GetValue("graphics", "fullscreen", false);
         VSync = (bool)cfg.GetValue("graphics", "vsync", true);
         MaxFps = (int)cfg.GetValue("graphics", "max_fps", 0);
+        Quality = (VLKT.Core.GraphicsQuality)Mathf.Clamp((int)cfg.GetValue("graphics", "quality", (int)VLKT.Core.GraphicsQuality.High), 0, 2);
         UiScale = Mathf.Clamp((float)(double)cfg.GetValue("ui", "scale", 1.0), 0.75f, 2f);
         ShowDamageNumbers = (bool)cfg.GetValue("ui", "damage_numbers", true);
         ShowTutorial = (bool)cfg.GetValue("ui", "show_tutorial", true);
@@ -38,10 +50,13 @@ public static class UiSettings
         cfg.SetValue("graphics", "fullscreen", Fullscreen);
         cfg.SetValue("graphics", "vsync", VSync);
         cfg.SetValue("graphics", "max_fps", MaxFps);
+        cfg.SetValue("graphics", "quality", (int)Quality);
         cfg.SetValue("ui", "scale", (double)UiScale);
         cfg.SetValue("ui", "damage_numbers", ShowDamageNumbers);
         cfg.SetValue("ui", "show_tutorial", ShowTutorial);
         cfg.SetValue("ui", "tutorial_done", TutorialDone);
+        cfg.SetValue("ui", "inventory_tab", InventoryTab);
+        cfg.SetValue("ui", "inventory_collapsed", InventoryCollapsed);
         cfg.Save(Path);
     }
 
@@ -50,8 +65,35 @@ public static class UiSettings
     {
         DisplayServer.WindowSetVsyncMode(VSync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
         Engine.MaxFps = MaxFps;
-        window.ContentScaleFactor = UiScale;
-        GD.Print($"[UI_SETTINGS] fullscreen={Fullscreen} vsync={VSync} fps={MaxFps} scale={UiScale} dmg={ShowDamageNumbers}");
+        AppliedQuality = Quality;
+        QualityApplied?.Invoke(Quality);
+        ApplyUiScale(window);
+        GD.Print($"[UI_SETTINGS] fullscreen={Fullscreen} vsync={VSync} fps={MaxFps} quality={Quality} scale={UiScale} dmg={ShowDamageNumbers}");
         DisplayServer.WindowSetMode(Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
     }
+
+    /// <summary>Kích thước thiết kế của giao diện (project.godot: viewport 1920×1080, stretch canvas_items).</summary>
+    private const float DesignWidth = 1920f, DesignHeight = 1080f;
+    /// <summary>Bù tối đa khi cửa sổ nhỏ: giữ chiều cao logic ≥ 900 để các khung HUD vẫn vừa màn.</summary>
+    private const float MaxSmallWindowBoost = DesignHeight / 900f;
+    /// <summary>Chiều rộng logic tối thiểu để hàng đáy HUD (thanh kỹ năng + thanh menu + giờ báo danh) không tràn ra ngoài.</summary>
+    private const float MinLogicalWidth = 1800f;
+
+    /// <summary>
+    /// Hệ số bù để giao diện không co nhỏ quá khi cửa sổ nhỏ hơn 1080p (stretch canvas_items tự co theo cửa sổ),
+    /// nhưng vẫn giữ đủ chỗ cho HUD: chiều cao logic ≥ 900, chiều rộng logic ≥ 1800.
+    /// Ví dụ 1600×900 → ~1,07; 1366×768 → ~1,07; ≥1080p → 1.
+    /// </summary>
+    public static float SmallWindowBoost(Vector2I windowSize)
+    {
+        if (windowSize.X <= 0 || windowSize.Y <= 0) return 1f;
+        float stretch = Mathf.Min(windowSize.X / DesignWidth, windowSize.Y / DesignHeight);
+        if (stretch >= 1f) return 1f;
+        float widthLimit = windowSize.X / (stretch * MinLogicalWidth);
+        return Mathf.Max(1f, Mathf.Min(Mathf.Min(1f / stretch, MaxSmallWindowBoost), widthLimit));
+    }
+
+    /// <summary>Thang giao diện = thang người chơi chọn × hệ số bù cửa sổ nhỏ. Gọi lại khi cửa sổ đổi kích thước.</summary>
+    public static void ApplyUiScale(Window window)
+        => window.ContentScaleFactor = UiScale * SmallWindowBoost(window.Size);
 }

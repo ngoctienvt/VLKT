@@ -42,10 +42,16 @@ public partial class CoopNetworkManager
             ulong now = Time.GetTicksMsec();
             foreach (var (peer, s) in Sessions.ToList())
             {
-                if (peer == 1) continue;
+                if (peer == 1 && s.IsDebugTestMode) continue;
                 var (major, minor) = PersistentSignature(s);
                 var last = _lastPushedSignature.GetValueOrDefault(peer);
                 if (last.Major == major && last.Minor == minor) continue;
+                if (peer == 1 && last.Major != major) Checkpoint(s);
+                if (peer == 1)
+                {
+                    _lastPushedSignature[peer] = (major, minor, now);
+                    continue;
+                }
                 // Túi đồ / kỹ năng / cấp… đổi: đẩy ngay. Chỉ tiến trình, nhiệm vụ đổi (đếm quái mỗi lần giết): gom lại tối đa 1 lần / MinorPushInterval.
                 if (last.Major == major && last.Major != null && (now - last.At) / 1000.0 < MinorPushInterval) continue;
                 PushPlayerState(peer);
@@ -59,22 +65,50 @@ public partial class CoopNetworkManager
     /// <summary>
     /// Chữ ký mọi thứ lưu được của nhân vật, bỏ máu/nội lực/vị trí, kinh nghiệm và bạc/vàng (đã đi theo trạng thái sống
     /// và snapshot). Major = túi đồ, kỹ năng, tiềm năng, cấp…; Minor = tiến trình + nhiệm vụ (đổi mỗi lần giết quái).
-    /// Dùng JSON nên không sót trường mới thêm vào ProgressionState.
+    /// Dùng JSON nên không sót trường mới thêm vào ProgressionState (bản băm, chỉ so trong cùng một lần chạy).
     /// </summary>
     private (string Major, string Minor) PersistentSignature(PlayerSession s)
     {
         var e = s.Entity;
-        var inv = JsonSerializer.SerializeToNode(s.Inventory)!.AsObject();
-        inv.Remove(nameof(Inventory.Silver));
-        inv.Remove(nameof(Inventory.Gold));
-        string major = JsonSerializer.Serialize(new
+        string major = SignatureOf(new
         {
-            Inventory = inv, e.SkillLevels, e.Potentials, e.Level, e.SkillPoints,
+            s.Inventory, e.SkillLevels, e.Potentials, e.Level, e.SkillPoints,
+            Finished = s.Quests.Where(q => q.Completed || q.TurnedIn).Select(q => new { q.QuestId, q.TurnedIn }),
             s.ZoneId, s.AutoCastSkillId, Dead = s.Death.IsDead, Companion = s.Companion != null, s.IsDebugTestMode,
             Dungeon = ActiveDungeon?.InstanceId, Stage = ActiveDungeon?.CurrentStageIndex, Done = ActiveDungeon?.IsCompleted,
         });
-        string minor = JsonSerializer.Serialize(new { s.Progression, s.Quests });
-        return (major.Length + ":" + major.GetHashCode(), minor.Length + ":" + minor.GetHashCode());
+        string minor = SignatureOf(new { s.Progression, s.Quests });
+        return (major, minor);
+    }
+
+    // Chữ ký chạy 2 lần/giây cho mỗi client: ghi JSON thẳng vào bộ đệm dùng lại rồi băm, không dựng cây JSON
+    // hay chuỗi lớn (trước đây tạo nhiều rác bộ nhớ, dễ gây khựng do GC trên máy host).
+    private readonly System.Buffers.ArrayBufferWriter<byte> _signatureBuffer = new(64 * 1024);
+
+    private static readonly JsonSerializerOptions SignatureJsonOptions = new()
+    {
+        TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver
+        {
+            Modifiers = { SkipInventoryCurrency }
+        }
+    };
+
+    /// <summary>Bạc/vàng đã đi theo trạng thái sống, không tính vào chữ ký để nhặt bạc không đẩy lại cả nhân vật.</summary>
+    private static void SkipInventoryCurrency(System.Text.Json.Serialization.Metadata.JsonTypeInfo info)
+    {
+        if (info.Type != typeof(Inventory)) return;
+        foreach (var p in info.Properties)
+            if (p.Name is nameof(Inventory.Silver) or nameof(Inventory.Gold)) p.ShouldSerialize = (_, _) => false;
+    }
+
+    private string SignatureOf<T>(T value)
+    {
+        _signatureBuffer.Clear();
+        using (var writer = new Utf8JsonWriter(_signatureBuffer))
+            JsonSerializer.Serialize(writer, value, SignatureJsonOptions);
+        var hash = new HashCode();
+        hash.AddBytes(_signatureBuffer.WrittenSpan);
+        return _signatureBuffer.WrittenCount + ":" + hash.ToHashCode();
     }
 
     private LiveSelfDto? _lastLiveSelf;
