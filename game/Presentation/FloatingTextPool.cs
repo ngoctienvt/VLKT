@@ -49,10 +49,16 @@ public partial class FloatingTextPool : Node3D
         while (_active.Count > MaxActive) Release(_active.First!);
     }
 
+    /// <summary>
+    /// PixelSize cho Label3D FixedSize: chữ giữ cùng cỡ trên màn ở mọi mức zoom. Với FOV 36° trên màn 1080p,
+    /// cỡ trên màn ≈ FontSize × 0,57 px (sát thương thường 36 → ~20 px, chí mạng 52 → ~30 px).
+    /// </summary>
+    public const float ScreenTextPixelSize = 0.00034f;
+
     private Label3D Acquire()
     {
         if (_free.Count > 0) return _free.Dequeue();
-        var l = new Label3D { Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, OutlineSize = 8, NoDepthTest = true, FixedSize = false, Shaded = false, TopLevel = true };
+        var l = new Label3D { Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, OutlineSize = 8, NoDepthTest = true, FixedSize = true, PixelSize = ScreenTextPixelSize, Shaded = false, TopLevel = true };
         AddChild(l);
         return l;
     }

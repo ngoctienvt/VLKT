@@ -53,7 +53,7 @@ function build(){
   const counts=new Map();
   for(const row of mapItems.values()) counts.set(clean(row.name),(counts.get(clean(row.name))??0)+1);
   const additions=[];
-  const links=[...mapItems.values()].map(({itemId,name,tooltip,iconPath})=>{
+  const links=[...mapItems.values()].map(({itemId,name,tooltip,iconPath,baseItemCode})=>{
     const ids=matches(name);
     let runtimeId=counts.get(clean(name))===1 && ids.length===1 ? ids[0] : null;
     // The map and the old catalog spell Đơn/Đan differently. Slot 22 identifies both.
@@ -67,7 +67,20 @@ function build(){
       assert(!items.has(runtimeId));
       const basename=iconPath?.split('\\').at(-1)?.replace(/\.blp$/i,'.png');
       const icon=/^[\w -]+\.png$/i.test(basename) && ['shop','items'].map(dir=>`icons/${dir}/${basename}`).find(f=>fs.existsSync(`data/raw/${f}`));
-      additions.push({id:runtimeId,name:plain(name),description:plain(tooltip),iconPath:icon||''});
+      const dropModelPath = baseItemCode === 'I00S'
+        ? 'war3mapImported/Item_PotionGreen.glb'
+        : baseItemCode === 'I00T'
+          ? 'war3mapImported/Item_PotionBlue.glb'
+          : baseItemCode === 'I00U'
+            ? 'war3mapImported/Item_thiphu.glb'
+            : baseItemCode === 'I01V'
+              ? 'war3mapImported/Item_yeuquyet.glb'
+              : baseItemCode === 'I07C'
+                ? 'war3mapImported/Item_trunglinhthu.glb'
+                : 'war3mapImported/Item_ruongvatpham.glb';
+      // Never leave an imported item without a texture. A missing source asset
+      // uses the neutral item icon and is reported by the extraction audit.
+      additions.push({id:runtimeId,name:plain(name),description:plain(tooltip),iconPath:icon||'icons/items/generic.png',dropModelPath,dropModelScale:baseItemCode === 'I07C' ? 0.42 : 0.85});
     }
     return {itemId,name:plain(name),runtimeId};
   });

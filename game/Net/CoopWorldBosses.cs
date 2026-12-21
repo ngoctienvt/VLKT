@@ -25,6 +25,30 @@ public partial class CoopNetworkManager
 
     public WorldBossScheduler? WorldBossSchedule => _wbSched;
 
+    private TombBossSchedule _tombSchedule = new();
+    private string? _tombBoss;
+
+    private void TickTombBoss(double delta)
+    {
+        if (_tombBoss != null && _tombSchedule.Expiring(delta))
+        {
+            Mobs.Remove(_tombBoss);
+            ForgetWorldBoss(_tombBoss);
+            _tombBoss = null;
+        }
+        if (_tombSchedule.Tick(delta, _rng) is not { } spawn) return;
+        var sp = new VLKT.World.SpawnEntry
+        {
+            UnitId = spawn.unit, X = spawn.x, Y = spawn.y, FacingDeg = 270
+        };
+        var boss = BuildMobEntity($"wb_{spawn.unit}_{_wbSeq++}", sp, isPreplacedBoss: true);
+        boss.RespawnSeconds = double.MaxValue;
+        _tombBoss = boss.Id;
+        Mobs[boss.Id] = (boss, BuildMobAi(spawn.unit), "world", 0);
+        _wbMobs.Add(boss.Id);
+        Godot.GD.Print($"[TombBoss] {boss.Id} table={boss.DropTableId} x={spawn.x} y={spawn.y}");
+    }
+
     private void TickWorldBosses(double delta)
     {
         if (Content?.WorldBosses == null) return;
@@ -32,6 +56,8 @@ public partial class CoopNetworkManager
         TickTuLinh(delta);
         TickYenTiec(delta);
         TickBoPhiYen(delta);
+        TickItemSummons(delta);
+        TickTombBoss(delta);
         _wbSched ??= new WorldBossScheduler(Content.WorldBosses, _rng);
 
         foreach (var id in _wbMobs.ToList())
@@ -82,13 +108,29 @@ public partial class CoopNetworkManager
     private void ForgetWorldBoss(string id)
     {
         _wbMobs.Remove(id);
+        _summonedWorldBosses.Remove(id);
         if (_wbMobSlot.Remove(id, out int slot) && _wbSlotMob.TryGetValue(slot, out var cur) && cur == id) _wbSlotMob.Remove(slot);
     }
 
     private void OnWorldMobKilled(PlayerSession killer, CombatEntity mob)
     {
+        if (mob.Id == _tombBoss)
+        {
+            _tombBoss = null;
+            foreach (var p in Sessions.Values)
+            {
+                if (!TombBossSchedule.InRegion(p.Entity.X,p.Entity.Z)) continue;
+                TombBossSchedule.Award(BuildRepeatableEnv(p));
+                SendSystemMsgToPeer(p.PeerId, $"Tần Lăng – {mob.Name}: +200 danh vọng, +6.000 bạc, +8 hoạt bát.");
+                Godot.GD.Print($"[TombBoss] kill={mob.Id} rewardPeer={p.PeerId}");
+            }
+            PushAllPlayerStates();
+            return;
+        }
         if (OnBoPhiYenKilled(killer, mob)) return;
+        if (_itemSummons.ContainsKey(mob.Id)) { RewardItemSummon(killer, mob); return; }
         if (_wbMobs.Contains(mob.Id)) OnWorldBossKillRewards(killer, mob);
+        if (_summonedWorldBosses.Remove(mob.Id)) return;
         if (_wbMobs.Contains(mob.Id)) _wbSched?.NotifyUnitKilled(WorldBossUnitOf(mob.Id));
         if (_wbMobSlot.TryGetValue(mob.Id, out int slot)) { _wbSched?.NotifyKilled(slot); return; }
         if (_wbMobs.Contains(mob.Id) || mob.RespawnSeconds >= double.MaxValue) return;

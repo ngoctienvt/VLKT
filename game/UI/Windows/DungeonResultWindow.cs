@@ -45,7 +45,20 @@ public partial class DungeonResultWindow : GameWindow
         {
             _box.AddChild(Line("Số ải", $"{_stages}/{_stages}"));
             _box.AddChild(Line("Xếp hạng", Rank(_seconds)));
-            _box.AddChild(Line("Thưởng mỗi người", $"+{_gold} Vàng, +{_chanKhi} Chân Khí"));
+            if (_gold > 0 || _chanKhi > 0)
+                _box.AddChild(Line("Thưởng mỗi người", $"+{_gold} Vàng, +{_chanKhi} Chân Khí"));
+            if (_main.Net.ResultDrops.Length > 0)
+            {
+                var list = ScreenKit.Text("Đồ còn trên đất: " + _main.Net.ResultDrops, VlktTheme.FontBody, UiColors.Accent);
+                list.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+                list.CustomMinimumSize = new Vector2(420, 0);
+                _box.AddChild(list);
+                _box.AddChild(ScreenKit.Big("Đi tới chỗ rơi", () => {
+                    var target = _main.Net.ResultDropTarget;
+                    _main.Ui.Windows.Close("dungeon_result");
+                    _main.Net.SendMoveOrder(target.X, target.Y);
+                }, 220));
+            }
         }
         else _box.AddChild(Line("Đã qua", $"{_stages} ải"));
         var btns = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };

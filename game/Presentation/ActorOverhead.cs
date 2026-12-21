@@ -43,11 +43,12 @@ public static class ActorOverhead
         bool near = kind != "M" || dist <= FarDistance || selected;
         bool friendly = kind is "P" or "C";
 
-        var lbl = node.GetNodeOrNull<Label3D>("Nameplate");
+        var lbl = node.GetNodeOrNull<OverheadName>(OverheadName.NodeName);
         if (lbl != null)
         {
             lbl.Text = NameText(kind, name, level, chuyenSinh);
-            lbl.Modulate = NameColor(kind, key, isBoss, level, ctx);
+            lbl.Color = NameColor(kind, key, isBoss, level, ctx);
+            lbl.Highlighted = selected || hovered;
             lbl.Visible = near && alive;
         }
         bool showBar = alive && near && maxHp > 0 && (friendly || selected || hovered || hp < maxHp - 0.5f);

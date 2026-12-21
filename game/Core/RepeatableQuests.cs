@@ -15,7 +15,6 @@ public static class RepeatableQuestConst
     private const int SDa = 10, VOb = 5000;
     public const int FZ = Fh * SDa;
     public const int DF = 2 * VOb * SDa;
-    public const int MaxDanhVong = 9 * DF; // trần VsV
 }
 
 public sealed class RepeatableQuestState
@@ -123,11 +122,14 @@ public sealed class RepeatableQuestEnv
     public void GiveBac(long amount)
     {
         if (amount <= 0) return;
-        long total = Inv.Gold * RepeatableQuestConst.Fh + Inv.Silver + amount;
-        long cap = 9999L * RepeatableQuestConst.Fh + (RepeatableQuestConst.Fh - 1);
-        total = Math.Min(total, cap);
-        Inv.Gold = total / RepeatableQuestConst.Fh;
-        Inv.Silver = total % RepeatableQuestConst.Fh;
+        // Bản gốc kẹp ở 9.999 vàng vì giới hạn lưu trữ của WC3; ở đây chỉ chặn tràn số.
+        // Cộng riêng phần bạc và phần vàng để không phải quy đổi cả ví ra bạc (dễ tràn long).
+        const long fh = RepeatableQuestConst.Fh;
+        long silver = Inv.Silver + amount % fh;
+        long addGold = amount / fh + silver / fh;
+        if (Inv.Gold > long.MaxValue - addGold) { Inv.Gold = long.MaxValue; Inv.Silver = fh - 1; return; }
+        Inv.Gold += addGold;
+        Inv.Silver = silver % fh;
     }
 
     public bool SpendBac(long amount)
@@ -143,7 +145,7 @@ public sealed class RepeatableQuestEnv
     public void GiveDanhVong(int amount)
     {
         if (amount <= 0) return;
-        Prog.DanhVong = (int)Math.Min(RepeatableQuestConst.MaxDanhVong, (long)Prog.DanhVong + amount);
+        Prog.DanhVong = (int)Math.Min(int.MaxValue, (long)Prog.DanhVong + amount); // không còn trần VsV, chỉ chặn tràn số
     }
 
     public void GiveHoatBat(int amount)
@@ -164,7 +166,7 @@ public sealed class RepeatableQuestEnv
         return id != null && Inv.RemoveItem(id, qty);
     }
 
-    /// <summary>Vpm: phát vật phẩm; túi đầy → xếp hàng chờ giao (không mất thưởng). false nếu chưa có dữ liệu vật phẩm.</summary>
+    /// <summary>Vpm: phát vật phẩm; chưa giao được → xếp hàng chờ giao (không mất thưởng). false nếu chưa có dữ liệu vật phẩm.</summary>
     public bool GiveItem(int jassItem, int qty = 1)
     {
         string? id = ResolveItem(jassItem);
@@ -174,7 +176,7 @@ public sealed class RepeatableQuestEnv
         return true;
     }
 
-    public bool HasFreeSlot => Inv.Bag.Count < Inv.MaxBagSlots;
+    public bool HasFreeSlot => Inv.HasFreeSlot();
 }
 
 public sealed record RepeatableResult(bool Ok, List<string> Lines)
@@ -325,11 +327,6 @@ public static class DaTauRules
             return env.Done(false);
         }
         int gear = MilestoneGear[i];
-        if (gear != 0 && !env.HasFreeSlot)
-        {
-            env.Say("Cần tối thiểu 1 ô trống trong hành trang!");
-            return env.Done(false);
-        }
         st.DaTauMilestone++;
         int bac = 3 * (i + 1) * RepeatableQuestConst.FZ;
         int danhVong = (3 + i) * RepeatableQuestConst.Fh;
@@ -610,23 +607,31 @@ public static class TanThuRules
         "Nhiệm vụ đã hoàn thành",
     };
 
-    /// <summary>Giai đoạn → (NPC, kinh nghiệm theo Fh, gợi ý sau khi nhận).</summary>
-    private static readonly (string Npc, int ExpMul)[] Stages =
+    /// <summary>Giai đoạn → (NPC, tên NPC theo bản đồ gốc, kinh nghiệm theo Fh).</summary>
+    private static readonly (string Npc, string Name, int ExpMul)[] Stages =
     {
-        ("n022", 0),   // 0 Dã Tẩu — nhận nhiệm vụ
-        ("n023", 36),  // 1 Chủ Tiệm Trang Phục
-        ("n024", 92),  // 2 Chủ Tiệm Tạp Hóa
-        ("n0EN", 0x84),// 3 Chủ Dược Điếm Biện Kinh
-        ("n022", 0xAC),// 4 Dã Tẩu
-        ("n025", 0x65),// 5 Võ Sư
-        ("n026", 0x6F),// 6 Vệ Binh Thành Môn
-        ("n022", 71),  // 7 Dã Tẩu (đủ 10 Thỏ Xám)
-        ("n027", 81),  // 8 Khấu Chuẩn
-        ("n028", 91),  // 9 Vương Nghiệp Vĩ
-        ("n029", 0x65),// 10 Phạm Trọng Yêm
+        ("n022", "Dã Tẩu", 0),                     // 0 nhận nhiệm vụ
+        ("n023", "Chủ Tiệm Trang Phục", 36),        // 1
+        ("n024", "Chủ Tiệm Tạp Hóa", 92),           // 2
+        ("n0EN", "Chủ Dược Điếm Biện Kinh", 0x84),  // 3
+        ("n022", "Dã Tẩu", 0xAC),                  // 4
+        ("n025", "Võ Sư", 0x65),                   // 5
+        ("n026", "Vệ Binh Thành Môn", 0x6F),       // 6
+        ("n022", "Dã Tẩu", 71),                    // 7 đủ 10 Thỏ Xám
+        ("n027", "Khấu Chuẩn", 81),                // 8
+        ("n028", "Vương Nghiệp Vĩ", 91),           // 9
+        ("n029", "Phạm Trọng Yêm", 0x65),          // 10
     };
 
     public const string RabbitUnit = "n00I";
+    public const int RabbitsRequired = 10;
+
+    /// <summary>Tên NPC cần gặp ở bước <paramref name="stage"/> (0..10).</summary>
+    public static string StageNpcName(int stage) => Stages[Math.Clamp(stage, 0, Stages.Length - 1)].Name;
+
+    /// <summary>NPC nên gắn dấu '!' lúc này: như <see cref="ExpectedNpc"/>, trừ khi còn đang săn Thỏ Xám.</summary>
+    public static string? MarkerNpc(RepeatableQuestState st) =>
+        st.TanThuStage == 7 && st.TanThuRabbits < RabbitsRequired ? null : ExpectedNpc(st);
 
     public static string? ExpectedNpc(RepeatableQuestState st) => st.TanThuStage < Stages.Length ? Stages[st.TanThuStage].Npc : null;
 
@@ -724,8 +729,74 @@ public static class TanThuRules
 
     public static string StatusLine(RepeatableQuestState st) => st.TanThuStage >= FinalStage
         ? StepText[^1]
-        : st.TanThuStage == 0 ? "Tới gặp Dã Tẩu tiếp nhận nhiệm vụ tân thủ"
-        : $"{StepText[st.TanThuStage - 1]}" + (st.TanThuStage == 7 ? $" ({st.TanThuRabbits}/10 Thỏ Xám)" : "");
+        : $"Bước {st.TanThuStage + 1}/{FinalStage}: {ObjectiveText(st)}";
+
+    /// <summary>Việc cần làm ngay ở bước hiện tại (đi gặp NPC nào / tiêu diệt bao nhiêu Thỏ Xám).</summary>
+    public static string ObjectiveText(RepeatableQuestState st)
+    {
+        int stage = st.TanThuStage;
+        if (stage >= FinalStage) return StepText[^1];
+        if (stage == 0) return "Tới gặp Dã Tẩu tiếp nhận nhiệm vụ tân thủ";
+        if (stage == 7)
+            return st.TanThuRabbits < RabbitsRequired
+                ? $"Tiêu diệt Thỏ Xám ở ngoại thành Đông hoặc Nam Biện Kinh ({st.TanThuRabbits}/{RabbitsRequired})"
+                : $"Đã đủ {RabbitsRequired} Thỏ Xám, quay về gặp Dã Tẩu";
+        return $"Tới gặp {Stages[stage].Name}";
+    }
+
+    /// <summary>Gợi ý vừa nhận ở bước trước (lời dặn của NPC), rỗng ở bước đầu.</summary>
+    public static string LastTip(RepeatableQuestState st) =>
+        st.TanThuStage <= 0 ? "" : StepText[Math.Min(st.TanThuStage, StepText.Length) - 1];
+
+    /// <summary>Tổng kinh nghiệm còn nhận được từ bước hiện tại tới hết chuỗi.</summary>
+    public static long RemainingExp(RepeatableQuestState st)
+    {
+        long sum = 0;
+        for (int i = Math.Max(0, st.TanThuStage); i < Stages.Length; i++) sum += (long)Stages[i].ExpMul * RepeatableQuestConst.Fh;
+        return sum;
+    }
+
+    /// <summary>
+    /// Bỏ qua chuỗi Tân Thủ cho người chơi lại: lần lượt hoàn tất mọi bước còn lại qua đúng <see cref="Talk"/>
+    /// (cùng kinh nghiệm, bạc, danh vọng, trang bị, dược phẩm và phần thưởng z_I), rồi gộp thông báo thành bản tóm tắt.
+    /// Kinh nghiệm hạ Thỏ Xám không được tính vì không có trận đánh nào diễn ra.
+    /// </summary>
+    public static RepeatableResult SkipAll(RepeatableQuestEnv env)
+    {
+        var st = env.State;
+        if (IsDone(st))
+        {
+            env.Say("Bạn đã hoàn thành Nhiệm Vụ Tân Thủ rồi.");
+            return env.Done(false);
+        }
+        int levelBefore = env.Hero.Level;
+        long bacBefore = env.Inv.Gold * RepeatableQuestConst.Fh + env.Inv.Silver;
+        int danhVongBefore = env.Prog.DanhVong;
+        long exp = RemainingExp(st);
+        int firstLine = env.Lines.Count;
+
+        while (!IsDone(st))
+        {
+            int stage = st.TanThuStage;
+            if (stage == 7) st.TanThuRabbits = Math.Max(st.TanThuRabbits, RabbitsRequired);
+            int linesBefore = env.Lines.Count;
+            if (!Talk(env, Stages[stage].Npc).Ok)
+            {
+                // Giữ lại lỗi của bước bị chặn (vd. thiếu dữ liệu trang bị), bỏ các thông báo bước đã qua.
+                var error = env.Lines.Skip(linesBefore).ToList();
+                env.Lines.RemoveRange(firstLine, env.Lines.Count - firstLine);
+                env.Say($"Không thể bỏ qua tiếp ở bước {stage + 1}/{FinalStage} ({Stages[stage].Name}).");
+                foreach (var l in error) env.Say(l);
+                return env.Done(false);
+            }
+        }
+        env.Lines.RemoveRange(firstLine, env.Lines.Count - firstLine);
+        long bac = env.Inv.Gold * RepeatableQuestConst.Fh + env.Inv.Silver - bacBefore;
+        env.Say("Đã bỏ qua Nhiệm Vụ Tân Thủ và nhận toàn bộ phần thưởng!");
+        env.Say($"+{UiTextFormatter.Number(exp)} kinh nghiệm (cấp {levelBefore} → {env.Hero.Level}), +{bac / RepeatableQuestConst.Fh} vàng {bac % RepeatableQuestConst.Fh} bạc, +{env.Prog.DanhVong - danhVongBefore} danh vọng.");
+        env.Say("Nhận trang bị tân thủ, vũ khí theo môn phái, dược phẩm và phần thưởng Tân Thủ (10 mảnh thiên thạch, 5 Thần Hành Tán, 5 Bách Chuyển Đan cấp 1, 5 Hội Thần Đan cấp 1).");
+        return env.Done();
+    }
 }
 
 /// <summary>Dòng hiển thị cho sổ/tracker nhiệm vụ (Tân Thủ → Dã Tẩu → Sư Môn).</summary>

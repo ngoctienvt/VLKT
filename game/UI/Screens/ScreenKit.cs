@@ -122,7 +122,7 @@ public static class ScreenKit
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 4);
         v.AddChild(Text("CÔNG CỤ TEST", VlktTheme.FontSmall, UiColors.Warn));
-        var check = new CheckBox { Text = "Chế độ Test Nhanh", ButtonPressed = initial };
+        var check = new CheckBox { Text = "Test Nhanh (không lưu)", ButtonPressed = initial };
         v.AddChild(check);
         v.AddChild(Dim("Cấp 100 · Chuyển sinh 4 · Mọi kỹ năng Lv.10 · 100.000 Bạc · 10.000 Vàng · trang bị +10 có đá khảm.", VlktTheme.FontTiny));
         if (extraWarning.Length > 0)

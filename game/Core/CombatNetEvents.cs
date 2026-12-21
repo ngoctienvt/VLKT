@@ -7,7 +7,7 @@ namespace VLKT.Core;
 /// <summary>Phiên bản giao thức chiến đấu co-op. Tăng khi đổi định dạng sự kiện; host từ chối client lệch bản.</summary>
 public static class NetProtocol
 {
-    public const int Version = 7; // Host-resolved projectile wave count.
+    public const int Version = 9; // Nhân vật cá nhân gửi riêng giữa chủ sở hữu và host.
 }
 
 public readonly record struct ScatterPoint(double X, double Z);

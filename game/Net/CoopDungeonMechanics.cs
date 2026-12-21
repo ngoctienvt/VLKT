@@ -46,8 +46,25 @@ public partial class CoopNetworkManager
     private double _dgEscortTelegraphTimer;
     private readonly Dictionary<long, double> _dgPortalCooldowns = new();
 
+    private bool _npdShieldBroken;
+
+    private string BreakNpdShield(PlayerSession player, ItemDefinition item)
+    {
+        if (ActiveDungeon?.CurrentStage?.MechanicType != "npd_ai4_phan_don" || _npdShieldBroken ||
+            _dgStageElapsed >= 300 || ActiveDungeon.IsCompleted || ActiveDungeon.IsFailed ||
+            !Mobs.Values.Any(m => m.zoneId == player.ZoneId && m.entity.IsAlive && m.entity.UnitTypeId == "n0DH" &&
+                double.Hypot(m.entity.X-player.Entity.X, m.entity.Z-player.Entity.Z) <= 1500.0/64))
+            return "Cần đứng gần Thác Bạc Hoằng khi Thiên Môn Thuẫn còn hiệu lực.";
+        if (!player.Inventory.TryConsume(item.Id, 1)) return "Không còn Hắc Khuyển Linh Huyết.";
+        _npdShieldBroken = true;
+        BroadcastChatAll("[Phụ Bản]", "Thiên Môn Thuẫn đã bị phá!");
+        Godot.GD.Print($"[ItemUse] peer={player.PeerId} shield=broken");
+        return "Đã phá Thiên Môn Thuẫn.";
+    }
+
     private void ResetDungeonStageRuntime()
     {
+        _npdShieldBroken = false;
         _dgStageElapsed = 0;
         _dgWaveTimer = 0;
         _dgMechanicTimer = 0;
@@ -349,7 +366,7 @@ public partial class CoopNetworkManager
         if (attacker == null || dealtDamage <= 0 || !attacker.IsAlive || attacker.Invulnerable || attacker.Team != 0) return;
         if (ActiveDungeon == null || ActiveDungeon.IsCompleted || ActiveDungeon.IsFailed) return;
         if (ActiveDungeon.CurrentStage?.MechanicType != "npd_ai4_phan_don") return;
-        if (victim.UnitTypeId != "n0DH" || _dgStageElapsed >= 300.0) return;
+        if (_npdShieldBroken || victim.UnitTypeId != "n0DH" || _dgStageElapsed >= 300.0) return;
 
         attacker.CurrentHp = Math.Max(0, attacker.CurrentHp - dealtDamage);
         EmitCombatVfx("reflect", (float)attacker.X, (float)attacker.Z, (float)dealtDamage, false);
@@ -358,7 +375,7 @@ public partial class CoopNetworkManager
     // Tây Hạ Nhất Phẩm Đường Ải 4: Thác Bạc Hoằng có Thiên Môn Thuẫn (300s) — hiện vòng cảnh báo vàng quanh Boss
     private void TickNpdAi4PhanDon(double dt)
     {
-        if (ActiveDungeon == null || _dgStageElapsed >= 300.0) return;
+        if (_npdShieldBroken || ActiveDungeon == null || _dgStageElapsed >= 300.0) return;
         _dgMechanicTimer += dt;
         if (_dgMechanicTimer < 4.0) return;
         _dgMechanicTimer -= 4.0;

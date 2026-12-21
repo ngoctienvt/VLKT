@@ -33,7 +33,10 @@ export function iconKindFor(item) {
   }
 }
 
-export const iconPathFor = (item) => `icons/items/${iconKindFor(item)}.png`;
+export const iconPathFor = (item) =>
+  typeof item.iconPath === 'string' && item.iconPath.length > 0
+    ? item.iconPath
+    : `icons/items/${iconKindFor(item)}.png`;
 
 /** Chọn model 3D rơi đất chuẩn VLKT v2.396 (data/raw/models/...) theo đúng chủng loại và chiều cao chuẩn trong map. */
 export function dropModelFor(item) {

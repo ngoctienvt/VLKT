@@ -81,9 +81,15 @@ public class NpcCatalogTests
         inv.AddItem("mat_thien_thach_tinh_thach", 20, true);
         var prereqSlot = db.NpcCatalog.GetShopSlot(349)!; // Thiên Chi Tàng Kiếm Tử Kim Mão
         inv.AddItem(prereqSlot.OutputItemId, 1, false);
+        var source = inv.Bag.Single(i => i.ItemId == prereqSlot.OutputItemId);
+        source.EnhanceLevel = 8;
+        source.SocketedGems.AddRange(["gem_hong_1", "gem_lam_1"]);
 
         Assert.True(NpcShopLogic.TryPurchaseOrCraft(slot, entity, inv, prog, db, 1, out string okMsg));
         Assert.Contains("Bạch Kim Viêm Đế Trang", okMsg);
+        var upgraded = inv.Bag.Single(i => i.ItemId == slot.OutputItemId);
+        Assert.Equal(8, upgraded.EnhanceLevel);
+        Assert.Equal(source.SocketedGems, upgraded.SocketedGems);
         Assert.Equal(0, inv.Gold);
         Assert.Equal(0, prog.TichLuy);
         Assert.Contains(inv.Bag, i => i.ItemId == slot.OutputItemId);

@@ -33,8 +33,37 @@ public partial class ItemSlot : Control
     private static Texture2D? _emptySlotTex;
     private static bool _emptySlotChecked;
 
+    public Action? MarkSeen { get; set; }
+    private bool _rare;
+    private ColorRect? _restricted;
+    private Label? _newMark;
+
+    public void SetBagCues(bool rare, bool restricted, bool fresh)
+    {
+        _rare = rare;
+        if (restricted && _restricted == null)
+        {
+            _restricted = new ColorRect { Color = new Color(1, 0.08f, 0.06f, 0.32f), MouseFilter = MouseFilterEnum.Ignore };
+            AddChild(_restricted);
+            _restricted.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+            MoveChild(_restricted, _count.GetIndex());
+        }
+        if (_restricted != null) _restricted.Visible = restricted;
+        if (fresh && _newMark == null)
+        {
+            _newMark = new Label { Text = "●", ThemeTypeVariation = "OutlinedLabel", MouseFilter = MouseFilterEnum.Ignore };
+            _newMark.AddThemeColorOverride("font_color", UiColors.GoldBright);
+            AddChild(_newMark);
+            _newMark.Position = new Vector2(CustomMinimumSize.X - 16, -3);
+        }
+        if (_newMark != null) _newMark.Visible = fresh;
+        QueueRedraw();
+    }
+
     public SlotDragData? DragData { get; set; }
     public Func<string>? TooltipProvider { get; set; }
+    /// <summary>Độ rộng chữ tooltip; 0 = mặc định.</summary>
+    public float TooltipWidth { get; set; }
     public Func<SlotDragData, bool>? CanDrop { get; set; }
     public Action<SlotDragData>? Dropped { get; set; }
     public Action? LeftClicked { get; set; }
@@ -68,8 +97,8 @@ public partial class ItemSlot : Control
         _hotkey.OffsetLeft = 3; _hotkey.OffsetTop = 0;
         _cdText.AddThemeFontSizeOverride("font_size", VlktTheme.FontHeader);
         _lock.AddThemeFontSizeOverride("font_size", VlktTheme.FontHeader);
-        TooltipService.Attach(this, () => TooltipProvider?.Invoke() ?? "");
-        MouseEntered += () => { _hover = true; QueueRedraw(); };
+        TooltipService.Attach(this, () => TooltipProvider?.Invoke() ?? "", () => TooltipWidth);
+        MouseEntered += () => { _hover = true; if (_newMark != null) _newMark.Visible = false; MarkSeen?.Invoke(); QueueRedraw(); };
         MouseExited += () => { _hover = false; QueueRedraw(); };
     }
 
@@ -81,7 +110,7 @@ public partial class ItemSlot : Control
             _emptySlotTex = UiAssets.Ui("buttons/FrameButton_otrong.png");
         }
         _frame.BorderColor = _hover ? UiColors.GoldBright : _selected ? UiColors.Accent : _frameColor;
-        _frame.BorderWidthLeft = _frame.BorderWidthRight = _frame.BorderWidthTop = _frame.BorderWidthBottom = (_hover || _selected) ? 2 : 1;
+        _frame.BorderWidthLeft = _frame.BorderWidthRight = _frame.BorderWidthTop = _frame.BorderWidthBottom = _rare ? 3 : (_hover || _selected) ? 2 : 1;
         DrawStyleBox(_frame, new Rect2(Vector2.Zero, Size));
 
         // Họa tiết hoa sen / bát quái chìm trong ô trống (đặc trưng VLKT 2.396)

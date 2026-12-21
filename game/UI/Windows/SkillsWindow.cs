@@ -188,6 +188,7 @@ public partial class SkillTreeCanvas : Control
             slot.DragData = lv > 0 && !k.IsPassive ? new SlotDragData { Source = "skill", Key = id, Icon = icon } : null;
             _badges[id].Text = can ? $"{lv}/{k.MaxLevel} ＋" : $"{lv}/{k.MaxLevel}";
             _badges[id].AddThemeColorOverride("font_color", can ? UiColors.Good : lv >= k.MaxLevel ? UiColors.GoldBright : Colors.White);
+            slot.TooltipWidth = SkillTooltip.Width;
             slot.TooltipProvider = () => Tip(k, lv, can, reason, e, content);
         }
         QueueRedraw();
@@ -195,21 +196,12 @@ public partial class SkillTreeCanvas : Control
 
     private static string Tip(SkillDefinition k, int lv, bool can, string reason, CombatEntity e, ContentDatabase c)
     {
-        string kind = k.IsPassive ? "Bị động" : "Chủ động";
-        var sb = new System.Text.StringBuilder();
-        sb.Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{k.Name}[/color][/b]  [color=#9fb5b0]{kind}[/color]\n");
-        sb.Append($"Cấp {lv}/{k.MaxLevel}");
-        if (!k.IsPassive)
-        {
-            sb.Append($"  ·  Hồi chiêu {k.CooldownFor(e):0.#}s  ·  Nội lực {k.ManaAtLevel(lv):0}  ·  Tầm {k.Range:0.#}");
-            if (!string.IsNullOrEmpty(k.Hotkey)) sb.Append($"  ·  Phím {k.Hotkey}");
-        }
-        sb.Append($"\n{k.Description}");
-        if (lv >= k.MaxLevel) sb.Append("\n[color=#ffd166]Đã đạt cấp tối đa.[/color]");
-        else if (can) sb.Append($"\n[color=#73eb85]Bấm để nâng lên cấp {lv + 1} (tốn {e.SkillPointCostFor(k)} điểm).[/color]");
-        else sb.Append($"\n[color=#ff6b5c]{reason}[/color]");
-        if (!k.IsPassive && lv > 0) sb.Append("\n[color=#9fb5b0]Kéo xuống thanh hành động để gán phím.[/color]");
-        return sb.ToString();
+        string status;
+        if (lv >= k.MaxLevel) status = "[color=#ffd166]★ Đã đạt cấp tối đa.[/color]";
+        else if (can) status = $"[color=#73eb85]▲ Bấm để nâng lên cấp {lv + 1} (tốn {e.SkillPointCostFor(k)} điểm kỹ năng).[/color]";
+        else status = $"[color=#ff6b5c]✖ {SkillTooltip.Esc(reason)}[/color]";
+        if (!k.IsPassive && lv > 0) status += "\n[color=#9fb5b0]Kéo xuống thanh phím tắt để gán phím.[/color]";
+        return SkillTooltip.Build(k, lv, e, k.Hotkey, status);
     }
 
     public override void _Draw()

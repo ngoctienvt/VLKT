@@ -3,6 +3,7 @@
 // icon icons/shop/<oF>_<dq>.png nếu có file. Ghi game/Content/jass-gear.json.
 // Chạy: VLKT_ROOT=<repo> node tools/extract/src/extract-jass-gear.mjs
 import fs from 'node:fs';
+import { readGearSets } from './gear-set-bonuses.mjs';
 import path from 'node:path';
 
 const root = process.env.VLKT_ROOT || process.cwd();
@@ -90,15 +91,61 @@ export function buildGear(r) {
   return item;
 }
 
-const have = new Set();
+const sets = readGearSets(J, tip('N7Sb'), S);
+const setMembers = {};
+const existing = new Map();
+const mismatches = [];
+
 for (const k of ['craftedGear', 'tierGear', 'assassinWeapons', 'thaiHu', 'rings', 'additions'])
-  for (const x of sandbox[k] ?? []) have.add(x.id);
+  for (const x of sandbox[k] ?? []) {
+    existing.set(x.id, x);
+  }
 
 const out = [];
+// Keep grade and requirement even for gear already supplied by sandbox.
+const ranks = new Map();
 for (const [, text] of J.matchAll(/^call zpa\(([^)]*)\)/gm)) {
-  const it = buildGear(text.split(','));
-  if (!have.has(it.id) && !out.some(x => x.id === it.id)) out.push(it);
+  const row = text.split(',');
+  const it = buildGear(row);
+  const code = Number(it.id.slice(10));
+  const previous = existing.get(it.id);
+  if (previous) {
+    const summary = x => x.baseModifiers.map(m => m.stat + '=' + Number(m.value.toFixed(8))).sort().join(',');
+    if (summary(it) !== summary(previous) || it.slot !== previous.slot)
+      mismatches.push({code, slot: it.slot, old: summary(previous), expected: summary(it)});
+  }
+  if (it.jassSet) {
+    if (!sets.some(s => s.setId === 'zpa_' + it.jassSet)) throw new Error('Missing set ' + it.jassSet);
+    setMembers[code] = 'zpa_' + it.jassSet;
+  }
+  if (!ranks.has(code)) ranks.set(code, { grade: num(row[5]), requirement: num(row[4]) });
+  if (!existing.has(it.id) && !out.some(x => x.id === it.id)) out.push(it);
 }
 out.sort((a, b) => Number(a.id.slice(10)) - Number(b.id.slice(10)));
-fs.writeFileSync(path.join(root, 'game/Content/jass-gear.json'), JSON.stringify({ items: out }, null, 1) + '\n');
+const ranges = [];
+for (const [code, rank] of [...ranks].sort(([a], [b]) => a - b)) {
+  const last = ranges.at(-1);
+  if (last && last.last + 1 === code && last.grade === rank.grade && last.requirement === rank.requirement)
+    last.last = code;
+  else ranges.push({ first: code, last: code, ...rank });
+}
+// Fixed shop outputs. The two Tử Kim pairs have identical names, different affixes.
+const shopGear = {};
+const variants = {
+  176: 4251, 192: 4715, 208: 4731, 212: 4735, 221: 4744, 301: 5559,
+  358: 5804, 359: 5805, 362: 5903, 433: 4770, 615: 5580,
+};
+for (const slot of Object.values(sandbox.npc.shopSlots)) {
+  if (!slot.outputItemId?.startsWith('orig_')) continue;
+  const id = slot.id;
+  const code = id >= 336 && id <= 347 ? 5401 + id - 336 :
+    id >= 642 && id <= 657 ? 8301 + id - 642 : variants[id];
+  const matches = out.filter(x => code ? x.id === 'map_equip_' + code : x.name === slot.title);
+  if (code && matches.length !== 1) throw new Error('Missing zpa for shop ' + id);
+  if (matches.length === 1) shopGear[id] = Number(matches[0].id.slice(10));
+}
+if (mismatches.length) throw new Error('Sandbox gear differs from zpa: ' + JSON.stringify(mismatches.slice(0, 3)));
+fs.writeFileSync(path.join(root, 'game/Content/jass-gear.json'), JSON.stringify({ items: out, ranges, shopGear, sets, setMembers }, null, 1) + '\n');
+console.log('Checked sandbox gear against zpa, sets:', sets.length, 'members:', Object.keys(setMembers).length);
+console.log('Fixed zpa shop outputs:', Object.keys(shopGear).length);
 console.log(`jass-gear: ${out.length} items, ${out.filter(x => x.iconPath).length} with icons, ${out.filter(x => x.unmodeled).length} with unmodeled affixes`);

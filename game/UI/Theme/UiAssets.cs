@@ -10,7 +10,10 @@ namespace VLKT.UI;
 public static class UiAssets
 {
     public static string RawDir { get; private set; } = ProjectPaths.RawDataDir;
+    public const string SilverIconPath = "icons/currency/silver.png";
+    public const string GoldIconPath = "icons/currency/gold.png";
     private static readonly Dictionary<string, Texture2D?> Cache = new();
+    private static readonly HashSet<string> MissingLogged = new();
     private static FontFile? _font;
 
     public static void Init(string rawDir) => RawDir = rawDir;
@@ -27,6 +30,8 @@ public static class UiAssets
             var img = Image.LoadFromFile(full);
             if (img != null) tex = ImageTexture.CreateFromImage(img);
         }
+        if (tex == null && MissingLogged.Add(relPath))
+            GD.PushWarning($"[UiAssets] Missing texture: {relPath} (resolved: {full})");
         Cache[relPath] = tex;
         return tex;
     }

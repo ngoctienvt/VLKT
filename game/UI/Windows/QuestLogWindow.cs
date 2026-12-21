@@ -128,6 +128,8 @@ public partial class QuestLogWindow : GameWindow
         var progressById = s.Quests.ToDictionary(q => q.QuestId);
 
         // Tự chọn nhiệm vụ đầu tiên đang làm hoặc có thể nhận để khung Thông Tin không bao giờ trống
+        if (string.IsNullOrEmpty(_selectedId) && string.IsNullOrEmpty(_quickGuideKey) && !TanThuRules.IsDone(s.Progression.Repeatable))
+            _selectedId = TanThuChainId;
         if (string.IsNullOrEmpty(_selectedId) && string.IsNullOrEmpty(_quickGuideKey))
         {
             var firstActive = allDbQuests.FirstOrDefault(q => progressById.TryGetValue(q.Id, out var p) && !p.TurnedIn);
@@ -137,6 +139,7 @@ public partial class QuestLogWindow : GameWindow
 
         // 1. Nhiệm Vụ Tân Thủ (từ dữ liệu game thật — luôn hiển thị cả Có thể nhận, Đang làm, Đã xong)
         _treeList.AddChild(ScreenKit.Text("Nhiệm Vụ Tân Thủ:", VlktTheme.FontSmall, UiColors.GoldBright, true));
+        AddTanThuChainButton(s);
         foreach (var q in allDbQuests)
         {
             progressById.TryGetValue(q.Id, out var prog);
@@ -173,6 +176,8 @@ public partial class QuestLogWindow : GameWindow
         // Cột phải: Thông Tin chi tiết
         if (!string.IsNullOrEmpty(_quickGuideKey))
             RenderQuickGuide(_quickGuideKey);
+        else if (_selectedId == TanThuChainId)
+            RenderTanThuChainDetail(s);
         else if (_main.Content.Quests.TryGetValue(_selectedId, out var dbQuest))
             RenderRealQuestDetail(dbQuest, progressById.GetValueOrDefault(dbQuest.Id), s);
         else

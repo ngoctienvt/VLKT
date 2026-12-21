@@ -39,7 +39,6 @@ public sealed partial record SandboxData
         string a=category==1?$"Eitn:{tier}":$"Hz6S:{tier}", b=category==1?$"KW7k:{tier}":$"D2NK:{tier}";
         if (stock.GetValueOrDefault(a)<3 || stock.GetValueOrDefault(b)<3)
         { msg="Thiếu nguyên liệu chế tạo."; return false; }
-        if (inv.Bag.Count>=inv.MaxBagSlots) { msg="Cần một ô trống trong hành trang."; return false; }
         string id=$"map_equip_{pool.First+rng.Next(pool.Count)}";
         var gear=CraftedGear.Single(x=>x.Id==id);
         if (!inv.AddItem(id,1,false)) { msg="Không thể nhận trang bị."; return false; }

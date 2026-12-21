@@ -43,14 +43,13 @@ public sealed record RebirthReward(int Tier, int Gold, int GuildFund, Dictionary
     {
         if (Gold <= 0 || GuildFund <= 0 || inv.Gold > long.MaxValue-Gold || state.GuildFund > long.MaxValue-GuildFund)
         { message = "Không thể cộng vàng hoặc ngân quỹ."; return false; }
-        int free = inv.MaxBagSlots-inv.Bag.Count;
         foreach (var (id,count) in Rewards)
         {
             if (count <= 0 || !db.Items.ContainsKey(id))
             { message = "Phần thưởng không hợp lệ."; return false; }
             var stack = inv.Bag.FirstOrDefault(x=>x.ItemId==id && x.EnhanceLevel==0 && x.SocketedGems.Count==0);
-            if (stack == null ? --free < 0 : stack.Quantity > int.MaxValue-count)
-            { message = "Hành trang không đủ chỗ. Hãy dọn túi rồi nhận lại."; return false; }
+            if (stack != null && stack.Quantity > int.MaxValue-count)
+            { message = "Số lượng vật phẩm vượt giới hạn chồng."; return false; }
         }
         foreach (var (id,count) in Rewards) inv.AddItem(id,count);
         inv.Gold += Gold;

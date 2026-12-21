@@ -32,8 +32,10 @@ public class RingCraftTests
         Assert.Equal(2,stack.Quantity);
         Assert.Equal(1,inv.Equipped[EquipSlot.Ring1].Quantity);
         Assert.NotEqual(stack.InstanceId,inv.Equipped[EquipSlot.Ring1].InstanceId);
-        Assert.False(inv.TryEquip(stack.InstanceId,player,Db.Items,out _));
-        Assert.Equal(2,stack.Quantity);
+        Assert.True(inv.TryEquip(stack.InstanceId,player,Db.Items,out _));
+        Assert.Equal(1,stack.Quantity);
+        Assert.Equal(2,inv.Bag.Count);
+        Assert.Equal(8,inv.MaxBagSlots);
     }
 
     [Theory]

@@ -16127,6 +16127,7 @@
      "isPercent": true
     }
    ],
+   "iconPath": "icons/shop/TB_non_130.png",
    "jassSet": 14
   },
   {
@@ -16169,6 +16170,7 @@
      "isPercent": true
     }
    ],
+   "iconPath": "icons/shop/TB_ao_131.png",
    "jassSet": 14
   },
   {
@@ -16211,6 +16213,7 @@
      "isPercent": false
     }
    ],
+   "iconPath": "icons/shop/TB_quan_132.png",
    "jassSet": 14
   },
   {
@@ -16240,7 +16243,8 @@
      "value": 66,
      "isPercent": false
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_nhan_250.png"
   },
   {
    "id": "map_equip_4305",
@@ -16269,7 +16273,8 @@
      "value": 280,
      "isPercent": false
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_boi_266.png"
   },
   {
    "id": "map_equip_4306",
@@ -16316,7 +16321,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_trienthu_279.png"
   },
   {
    "id": "map_equip_4307",
@@ -16363,7 +16369,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_trienthu_279.png"
   },
   {
    "id": "map_equip_4308",
@@ -16410,7 +16417,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_truong_281.png"
   },
   {
    "id": "map_equip_4309",
@@ -16457,7 +16465,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_thuong_282.png"
   },
   {
    "id": "map_equip_4310",
@@ -16504,7 +16513,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_cung_283.png"
   },
   {
    "id": "map_equip_4311",
@@ -16551,7 +16561,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_dan_285.png"
   },
   {
    "id": "map_equip_4312",
@@ -16598,7 +16609,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_kiem_284.png"
   },
   {
    "id": "map_equip_4313",
@@ -16645,7 +16657,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_but_287.png"
   },
   {
    "id": "map_equip_4314",
@@ -16692,7 +16705,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_amkhi_288.png"
   },
   {
    "id": "map_equip_4315",
@@ -16739,7 +16753,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_bong_289.png"
   },
   {
    "id": "map_equip_4316",
@@ -16786,7 +16801,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_songdao_290.png"
   },
   {
    "id": "map_equip_4317",
@@ -16833,7 +16849,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_songtrao_291.png"
   },
   {
    "id": "map_equip_4318",
@@ -16880,7 +16897,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_dao_407.png"
   },
   {
    "id": "map_equip_4319",
@@ -16927,7 +16945,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_quat_523.png"
   },
   {
    "id": "map_equip_4320",
@@ -16974,7 +16993,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_tieu_560.png"
   },
   {
    "id": "map_equip_4321",
@@ -17021,7 +17041,8 @@
      "value": 0.08,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/VK_but_287.png"
   },
   {
    "id": "map_equip_4401",
@@ -17564,7 +17585,8 @@
      "value": 0.34,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_boi_266.png"
   },
   {
    "id": "map_equip_4416",
@@ -17967,7 +17989,8 @@
      "value": 0.22,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_non_133.png"
   },
   {
    "id": "map_equip_4602",
@@ -18008,7 +18031,8 @@
      "value": 0.27,
      "isPercent": true
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_ao_134.png"
   },
   {
    "id": "map_equip_4603",
@@ -18079,7 +18103,8 @@
      "value": 50,
      "isPercent": false
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_quan_135.png"
   },
   {
    "id": "map_equip_4604",
@@ -18126,7 +18151,8 @@
      "value": 50,
      "isPercent": false
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_nhan_275.png"
   },
   {
    "id": "map_equip_4605",
@@ -22623,7 +22649,8 @@
      "value": 21,
      "isPercent": false
     }
-   ]
+   ],
+   "iconPath": "icons/shop/TB_nhan_275.png"
   },
   {
    "id": "map_equip_5301",
@@ -27629,6 +27656,7 @@
      "isPercent": false
     }
    ],
+   "iconPath": "icons/shop/TB_ao_403.png",
    "jassSect": 16,
    "jassSet": 61
   },
@@ -27672,6 +27700,7 @@
      "isPercent": false
     }
    ],
+   "iconPath": "icons/shop/TB_quan_404.png",
    "jassSect": 16,
    "jassSet": 61
   },
@@ -27843,6 +27872,7 @@
      "isPercent": false
     }
    ],
+   "iconPath": "icons/shop/TB_ao_403.png",
    "jassSect": 17,
    "jassSet": 64
   },
@@ -27886,6 +27916,7 @@
      "isPercent": false
     }
    ],
+   "iconPath": "icons/shop/TB_quan_404.png",
    "jassSect": 17,
    "jassSet": 64
   },
@@ -38147,6 +38178,7 @@
      "isPercent": true
     }
    ],
+   "iconPath": "icons/shop/TB_ao_418.png",
    "jassSet": 65
   },
   {
@@ -38201,6 +38233,7 @@
      "isPercent": true
     }
    ],
+   "iconPath": "icons/shop/TB_quan_419.png",
    "jassSet": 65
   },
   {
@@ -38411,6 +38444,7 @@
      "isPercent": true
     }
    ],
+   "iconPath": "icons/shop/TB_ao_423.png",
    "jassSet": 66
   },
   {
@@ -38483,6 +38517,7 @@
      "isPercent": true
     }
    ],
+   "iconPath": "icons/shop/TB_quan_424.png",
    "jassSet": 66
   },
   {
@@ -46110,6 +46145,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46131,12 +46172,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_trienthu_466.png"
@@ -46164,6 +46199,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46185,12 +46226,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_truong_604.png"
@@ -46218,6 +46253,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46239,12 +46280,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_thuong_605.png"
@@ -46272,6 +46307,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46293,12 +46334,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_cung_606.png"
@@ -46326,6 +46361,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46347,12 +46388,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_kiem_607.png"
@@ -46380,6 +46415,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46401,12 +46442,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_dan_608.png"
@@ -46434,6 +46469,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46455,12 +46496,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_kiem_607.png"
@@ -46488,6 +46523,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46509,12 +46550,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_but_610.png"
@@ -46542,6 +46577,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46563,12 +46604,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_amkhi_611.png"
@@ -46596,6 +46631,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46617,12 +46658,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_trienthu_466.png"
@@ -46650,6 +46685,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46671,12 +46712,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_bong_612.png"
@@ -46704,6 +46739,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46725,12 +46766,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_songdao_613.png"
@@ -46758,6 +46793,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46779,12 +46820,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_songtrao_614.png"
@@ -46812,6 +46847,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46833,12 +46874,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_dao_615.png"
@@ -46866,6 +46901,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46887,12 +46928,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_quat_616.png"
@@ -46920,6 +46955,12 @@
     },
     {
      "source": "equip",
+     "stat": "ProcDamageBonusPct",
+     "value": 0.17,
+     "isPercent": true
+    },
+    {
+     "source": "equip",
      "stat": "TiLePhatDongPhuPct",
      "value": 0.12,
      "isPercent": true
@@ -46941,12 +46982,6 @@
      "stat": "NoiKich",
      "value": 620,
      "isPercent": false
-    },
-    {
-     "source": "equip",
-     "stat": "ProcDamageBonusPct",
-     "value": 0.17,
-     "isPercent": true
     }
    ],
    "iconPath": "icons/shop/VK_tieu_617.png"
@@ -48688,5 +48723,5141 @@
    ],
    "jassSet": 95
   }
- ]
+ ],
+ "ranges": [
+  {
+   "first": 1001,
+   "last": 1019,
+   "grade": 1,
+   "requirement": 10
+  },
+  {
+   "first": 1101,
+   "last": 1120,
+   "grade": 1,
+   "requirement": 20
+  },
+  {
+   "first": 1201,
+   "last": 1220,
+   "grade": 1,
+   "requirement": 30
+  },
+  {
+   "first": 1301,
+   "last": 1321,
+   "grade": 1,
+   "requirement": 40
+  },
+  {
+   "first": 1401,
+   "last": 1421,
+   "grade": 1,
+   "requirement": 50
+  },
+  {
+   "first": 1501,
+   "last": 1520,
+   "grade": 1,
+   "requirement": 60
+  },
+  {
+   "first": 1601,
+   "last": 1620,
+   "grade": 1,
+   "requirement": 70
+  },
+  {
+   "first": 1701,
+   "last": 1720,
+   "grade": 1,
+   "requirement": 80
+  },
+  {
+   "first": 1801,
+   "last": 1821,
+   "grade": 1,
+   "requirement": 90
+  },
+  {
+   "first": 1901,
+   "last": 1922,
+   "grade": 1,
+   "requirement": 100
+  },
+  {
+   "first": 2001,
+   "last": 2019,
+   "grade": 1,
+   "requirement": 101
+  },
+  {
+   "first": 2101,
+   "last": 2120,
+   "grade": 1,
+   "requirement": 101
+  },
+  {
+   "first": 2201,
+   "last": 2220,
+   "grade": 1,
+   "requirement": 102
+  },
+  {
+   "first": 2301,
+   "last": 2321,
+   "grade": 1,
+   "requirement": 102
+  },
+  {
+   "first": 2401,
+   "last": 2421,
+   "grade": 1,
+   "requirement": 103
+  },
+  {
+   "first": 2501,
+   "last": 2520,
+   "grade": 1,
+   "requirement": 103
+  },
+  {
+   "first": 2601,
+   "last": 2620,
+   "grade": 1,
+   "requirement": 104
+  },
+  {
+   "first": 2701,
+   "last": 2720,
+   "grade": 1,
+   "requirement": 104
+  },
+  {
+   "first": 2801,
+   "last": 2821,
+   "grade": 1,
+   "requirement": 105
+  },
+  {
+   "first": 2901,
+   "last": 2922,
+   "grade": 1,
+   "requirement": 106
+  },
+  {
+   "first": 3001,
+   "last": 3051,
+   "grade": 2,
+   "requirement": 20
+  },
+  {
+   "first": 3101,
+   "last": 3151,
+   "grade": 2,
+   "requirement": 40
+  },
+  {
+   "first": 3201,
+   "last": 3268,
+   "grade": 2,
+   "requirement": 60
+  },
+  {
+   "first": 3301,
+   "last": 3368,
+   "grade": 2,
+   "requirement": 80
+  },
+  {
+   "first": 3401,
+   "last": 3485,
+   "grade": 2,
+   "requirement": 100
+  },
+  {
+   "first": 3501,
+   "last": 3585,
+   "grade": 2,
+   "requirement": 101
+  },
+  {
+   "first": 3601,
+   "last": 3699,
+   "grade": 2,
+   "requirement": 102
+  },
+  {
+   "first": 3701,
+   "last": 3799,
+   "grade": 2,
+   "requirement": 103
+  },
+  {
+   "first": 3801,
+   "last": 3919,
+   "grade": 2,
+   "requirement": 104
+  },
+  {
+   "first": 4001,
+   "last": 4119,
+   "grade": 2,
+   "requirement": 105
+  },
+  {
+   "first": 4201,
+   "last": 4276,
+   "grade": 2,
+   "requirement": 50
+  },
+  {
+   "first": 4301,
+   "last": 4305,
+   "grade": 2,
+   "requirement": 80
+  },
+  {
+   "first": 4306,
+   "last": 4321,
+   "grade": 2,
+   "requirement": 100
+  },
+  {
+   "first": 4401,
+   "last": 4401,
+   "grade": 2,
+   "requirement": 80
+  },
+  {
+   "first": 4402,
+   "last": 4402,
+   "grade": 2,
+   "requirement": 50
+  },
+  {
+   "first": 4403,
+   "last": 4403,
+   "grade": 2,
+   "requirement": 80
+  },
+  {
+   "first": 4404,
+   "last": 4404,
+   "grade": 2,
+   "requirement": 101
+  },
+  {
+   "first": 4405,
+   "last": 4405,
+   "grade": 2,
+   "requirement": 102
+  },
+  {
+   "first": 4406,
+   "last": 4406,
+   "grade": 2,
+   "requirement": 50
+  },
+  {
+   "first": 4407,
+   "last": 4407,
+   "grade": 2,
+   "requirement": 100
+  },
+  {
+   "first": 4408,
+   "last": 4408,
+   "grade": 2,
+   "requirement": 102
+  },
+  {
+   "first": 4409,
+   "last": 4409,
+   "grade": 2,
+   "requirement": 50
+  },
+  {
+   "first": 4410,
+   "last": 4412,
+   "grade": 2,
+   "requirement": 102
+  },
+  {
+   "first": 4413,
+   "last": 4414,
+   "grade": 2,
+   "requirement": 103
+  },
+  {
+   "first": 4415,
+   "last": 4415,
+   "grade": 2,
+   "requirement": 104
+  },
+  {
+   "first": 4416,
+   "last": 4416,
+   "grade": 2,
+   "requirement": 103
+  },
+  {
+   "first": 4417,
+   "last": 4418,
+   "grade": 2,
+   "requirement": 104
+  },
+  {
+   "first": 4419,
+   "last": 4419,
+   "grade": 2,
+   "requirement": 105
+  },
+  {
+   "first": 4420,
+   "last": 4420,
+   "grade": 3,
+   "requirement": 106
+  },
+  {
+   "first": 4501,
+   "last": 4506,
+   "grade": 3,
+   "requirement": 80
+  },
+  {
+   "first": 4601,
+   "last": 4605,
+   "grade": 3,
+   "requirement": 100
+  },
+  {
+   "first": 4701,
+   "last": 4795,
+   "grade": 3,
+   "requirement": 101
+  },
+  {
+   "first": 4801,
+   "last": 4802,
+   "grade": 3,
+   "requirement": 90
+  },
+  {
+   "first": 4803,
+   "last": 4805,
+   "grade": 3,
+   "requirement": 101
+  },
+  {
+   "first": 4901,
+   "last": 4918,
+   "grade": 3,
+   "requirement": 102
+  },
+  {
+   "first": 5001,
+   "last": 5001,
+   "grade": 3,
+   "requirement": 20
+  },
+  {
+   "first": 5002,
+   "last": 5002,
+   "grade": 3,
+   "requirement": 30
+  },
+  {
+   "first": 5003,
+   "last": 5003,
+   "grade": 3,
+   "requirement": 40
+  },
+  {
+   "first": 5004,
+   "last": 5004,
+   "grade": 3,
+   "requirement": 50
+  },
+  {
+   "first": 5005,
+   "last": 5005,
+   "grade": 3,
+   "requirement": 60
+  },
+  {
+   "first": 5006,
+   "last": 5006,
+   "grade": 3,
+   "requirement": 70
+  },
+  {
+   "first": 5007,
+   "last": 5007,
+   "grade": 3,
+   "requirement": 80
+  },
+  {
+   "first": 5008,
+   "last": 5008,
+   "grade": 3,
+   "requirement": 90
+  },
+  {
+   "first": 5009,
+   "last": 5009,
+   "grade": 3,
+   "requirement": 100
+  },
+  {
+   "first": 5101,
+   "last": 5101,
+   "grade": 3,
+   "requirement": 100
+  },
+  {
+   "first": 5102,
+   "last": 5102,
+   "grade": 3,
+   "requirement": 101
+  },
+  {
+   "first": 5103,
+   "last": 5103,
+   "grade": 3,
+   "requirement": 102
+  },
+  {
+   "first": 5104,
+   "last": 5104,
+   "grade": 3,
+   "requirement": 103
+  },
+  {
+   "first": 5105,
+   "last": 5105,
+   "grade": 3,
+   "requirement": 104
+  },
+  {
+   "first": 5201,
+   "last": 5206,
+   "grade": 4,
+   "requirement": 102
+  },
+  {
+   "first": 5301,
+   "last": 5306,
+   "grade": 4,
+   "requirement": 102
+  },
+  {
+   "first": 5401,
+   "last": 5431,
+   "grade": 4,
+   "requirement": 101
+  },
+  {
+   "first": 5501,
+   "last": 5595,
+   "grade": 4,
+   "requirement": 103
+  },
+  {
+   "first": 5601,
+   "last": 5605,
+   "grade": 4,
+   "requirement": 103
+  },
+  {
+   "first": 5701,
+   "last": 5705,
+   "grade": 4,
+   "requirement": 104
+  },
+  {
+   "first": 5801,
+   "last": 5805,
+   "grade": 4,
+   "requirement": 103
+  },
+  {
+   "first": 5901,
+   "last": 5905,
+   "grade": 4,
+   "requirement": 105
+  },
+  {
+   "first": 6001,
+   "last": 6006,
+   "grade": 4,
+   "requirement": 103
+  },
+  {
+   "first": 6101,
+   "last": 6118,
+   "grade": 4,
+   "requirement": 103
+  },
+  {
+   "first": 6201,
+   "last": 6218,
+   "grade": 4,
+   "requirement": 105
+  },
+  {
+   "first": 6301,
+   "last": 6331,
+   "grade": 4,
+   "requirement": 106
+  },
+  {
+   "first": 6401,
+   "last": 6403,
+   "grade": 4,
+   "requirement": 106
+  },
+  {
+   "first": 6501,
+   "last": 6505,
+   "grade": 5,
+   "requirement": 105
+  },
+  {
+   "first": 6601,
+   "last": 6605,
+   "grade": 5,
+   "requirement": 107
+  },
+  {
+   "first": 6701,
+   "last": 6729,
+   "grade": 3,
+   "requirement": 102
+  },
+  {
+   "first": 6801,
+   "last": 6829,
+   "grade": 4,
+   "requirement": 104
+  },
+  {
+   "first": 6901,
+   "last": 6929,
+   "grade": 5,
+   "requirement": 107
+  },
+  {
+   "first": 7001,
+   "last": 7001,
+   "grade": 5,
+   "requirement": 103
+  },
+  {
+   "first": 7002,
+   "last": 7002,
+   "grade": 3,
+   "requirement": 1
+  },
+  {
+   "first": 7101,
+   "last": 7131,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7201,
+   "last": 7203,
+   "grade": 5,
+   "requirement": 107
+  },
+  {
+   "first": 7204,
+   "last": 7206,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7301,
+   "last": 7317,
+   "grade": 3,
+   "requirement": 101
+  },
+  {
+   "first": 7401,
+   "last": 7419,
+   "grade": 5,
+   "requirement": 106
+  },
+  {
+   "first": 7501,
+   "last": 7518,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7601,
+   "last": 7605,
+   "grade": 5,
+   "requirement": 106
+  },
+  {
+   "first": 7701,
+   "last": 7705,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7801,
+   "last": 7831,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7901,
+   "last": 7903,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7904,
+   "last": 7905,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7906,
+   "last": 7908,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7909,
+   "last": 7910,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7911,
+   "last": 7913,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7914,
+   "last": 7915,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7916,
+   "last": 7918,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7919,
+   "last": 7920,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7921,
+   "last": 7923,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7924,
+   "last": 7925,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7926,
+   "last": 7928,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7929,
+   "last": 7930,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7931,
+   "last": 7933,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7934,
+   "last": 7935,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7936,
+   "last": 7938,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7939,
+   "last": 7940,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7941,
+   "last": 7943,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7944,
+   "last": 7945,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7946,
+   "last": 7948,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7949,
+   "last": 7950,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7951,
+   "last": 7953,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7954,
+   "last": 7955,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7956,
+   "last": 7958,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7959,
+   "last": 7960,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7961,
+   "last": 7963,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7964,
+   "last": 7965,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7966,
+   "last": 7968,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7969,
+   "last": 7970,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7971,
+   "last": 7973,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7974,
+   "last": 7975,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7976,
+   "last": 7978,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7979,
+   "last": 7980,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7981,
+   "last": 7983,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7984,
+   "last": 7985,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7986,
+   "last": 7988,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7989,
+   "last": 7990,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 7991,
+   "last": 7993,
+   "grade": 5,
+   "requirement": 108
+  },
+  {
+   "first": 7994,
+   "last": 7995,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 8001,
+   "last": 8001,
+   "grade": 4,
+   "requirement": 104
+  },
+  {
+   "first": 8002,
+   "last": 8003,
+   "grade": 4,
+   "requirement": 105
+  },
+  {
+   "first": 8004,
+   "last": 8005,
+   "grade": 4,
+   "requirement": 106
+  },
+  {
+   "first": 8101,
+   "last": 8118,
+   "grade": 4,
+   "requirement": 105
+  },
+  {
+   "first": 8201,
+   "last": 8218,
+   "grade": 5,
+   "requirement": 109
+  },
+  {
+   "first": 8301,
+   "last": 8316,
+   "grade": 3,
+   "requirement": 104
+  },
+  {
+   "first": 8401,
+   "last": 8406,
+   "grade": 5,
+   "requirement": 110
+  },
+  {
+   "first": 8501,
+   "last": 8529,
+   "grade": 6,
+   "requirement": 110
+  },
+  {
+   "first": 8601,
+   "last": 8619,
+   "grade": 6,
+   "requirement": 110
+  },
+  {
+   "first": 8701,
+   "last": 8703,
+   "grade": 5,
+   "requirement": 105
+  },
+  {
+   "first": 8801,
+   "last": 8806,
+   "grade": 4,
+   "requirement": 104
+  },
+  {
+   "first": 8901,
+   "last": 8906,
+   "grade": 5,
+   "requirement": 107
+  },
+  {
+   "first": 9001,
+   "last": 9003,
+   "grade": 6,
+   "requirement": 112
+  }
+ ],
+ "shopGear": {
+  "126": 4201,
+  "127": 4202,
+  "128": 4203,
+  "129": 4204,
+  "130": 4205,
+  "131": 4206,
+  "132": 4207,
+  "133": 4208,
+  "134": 4209,
+  "135": 4210,
+  "136": 4211,
+  "137": 4212,
+  "138": 4213,
+  "139": 4214,
+  "140": 4215,
+  "141": 4216,
+  "142": 4217,
+  "143": 4218,
+  "144": 4219,
+  "145": 4220,
+  "146": 4221,
+  "147": 4222,
+  "148": 4223,
+  "149": 4224,
+  "150": 4225,
+  "151": 4226,
+  "152": 4227,
+  "153": 4228,
+  "154": 4229,
+  "155": 4230,
+  "156": 4231,
+  "157": 4232,
+  "158": 4233,
+  "159": 4234,
+  "160": 4235,
+  "161": 4236,
+  "162": 4237,
+  "163": 4238,
+  "164": 4239,
+  "165": 4240,
+  "166": 4241,
+  "167": 4242,
+  "168": 4243,
+  "169": 4244,
+  "170": 4245,
+  "171": 4246,
+  "172": 4247,
+  "173": 4248,
+  "174": 4249,
+  "175": 4250,
+  "176": 4251,
+  "177": 4252,
+  "178": 4701,
+  "179": 4702,
+  "180": 4703,
+  "181": 4704,
+  "182": 4705,
+  "183": 4706,
+  "184": 4707,
+  "185": 4708,
+  "186": 4709,
+  "187": 4710,
+  "188": 4711,
+  "189": 4712,
+  "190": 4713,
+  "191": 4714,
+  "192": 4715,
+  "193": 4716,
+  "194": 4717,
+  "195": 4718,
+  "196": 4719,
+  "197": 4720,
+  "198": 4721,
+  "199": 4722,
+  "200": 4723,
+  "201": 4724,
+  "202": 4725,
+  "203": 4726,
+  "204": 4727,
+  "205": 4728,
+  "206": 4729,
+  "207": 4730,
+  "208": 4731,
+  "209": 4732,
+  "210": 4733,
+  "211": 4734,
+  "212": 4735,
+  "213": 4736,
+  "214": 4737,
+  "215": 4738,
+  "216": 4739,
+  "217": 4740,
+  "218": 4741,
+  "219": 4742,
+  "220": 4743,
+  "221": 4744,
+  "222": 4745,
+  "223": 4746,
+  "224": 4747,
+  "225": 4748,
+  "226": 4749,
+  "227": 4750,
+  "228": 4751,
+  "229": 4752,
+  "230": 4753,
+  "231": 4754,
+  "232": 4755,
+  "233": 4756,
+  "234": 4757,
+  "235": 4758,
+  "236": 4759,
+  "237": 4760,
+  "238": 4761,
+  "239": 4762,
+  "240": 4763,
+  "241": 4764,
+  "242": 4765,
+  "243": 5501,
+  "244": 5502,
+  "245": 5503,
+  "246": 5504,
+  "247": 5505,
+  "248": 5506,
+  "249": 5507,
+  "250": 5508,
+  "251": 5509,
+  "252": 5510,
+  "253": 5511,
+  "254": 5512,
+  "255": 5513,
+  "256": 5514,
+  "257": 5515,
+  "258": 5516,
+  "259": 5517,
+  "260": 5518,
+  "261": 5519,
+  "262": 5520,
+  "263": 5521,
+  "264": 5522,
+  "265": 5523,
+  "266": 5524,
+  "267": 5525,
+  "268": 5526,
+  "269": 5527,
+  "270": 5528,
+  "271": 5529,
+  "272": 5530,
+  "273": 5531,
+  "274": 5532,
+  "275": 5533,
+  "276": 5534,
+  "277": 5535,
+  "278": 5536,
+  "279": 5537,
+  "280": 5538,
+  "281": 5539,
+  "282": 5540,
+  "283": 5541,
+  "284": 5542,
+  "285": 5543,
+  "286": 5544,
+  "287": 5545,
+  "288": 5546,
+  "289": 5547,
+  "290": 5548,
+  "291": 5549,
+  "292": 5550,
+  "293": 5551,
+  "294": 5552,
+  "295": 5553,
+  "296": 5554,
+  "297": 5555,
+  "298": 5556,
+  "299": 5557,
+  "300": 5558,
+  "301": 5559,
+  "302": 5560,
+  "303": 5561,
+  "304": 5562,
+  "305": 5563,
+  "306": 5564,
+  "307": 5565,
+  "308": 6201,
+  "309": 6202,
+  "310": 6203,
+  "311": 6204,
+  "312": 6205,
+  "313": 6206,
+  "314": 6207,
+  "315": 6208,
+  "316": 6209,
+  "317": 6210,
+  "318": 6211,
+  "319": 6212,
+  "320": 6213,
+  "321": 4801,
+  "322": 4802,
+  "323": 4803,
+  "324": 4804,
+  "325": 4805,
+  "326": 5601,
+  "327": 5602,
+  "328": 5603,
+  "329": 5604,
+  "330": 5605,
+  "331": 5701,
+  "332": 5702,
+  "333": 5703,
+  "334": 5704,
+  "335": 5705,
+  "336": 5401,
+  "337": 5402,
+  "338": 5403,
+  "339": 5404,
+  "340": 5405,
+  "341": 5406,
+  "342": 5407,
+  "343": 5408,
+  "344": 5409,
+  "345": 5410,
+  "346": 5411,
+  "347": 5412,
+  "349": 6001,
+  "350": 6002,
+  "351": 6003,
+  "352": 6004,
+  "353": 6005,
+  "354": 6006,
+  "355": 5801,
+  "356": 5802,
+  "357": 5803,
+  "358": 5804,
+  "359": 5805,
+  "360": 5901,
+  "361": 5902,
+  "362": 5903,
+  "363": 5904,
+  "364": 5905,
+  "421": 4253,
+  "422": 4254,
+  "423": 4255,
+  "424": 4256,
+  "425": 4257,
+  "426": 4258,
+  "427": 4259,
+  "428": 4260,
+  "429": 4766,
+  "430": 4767,
+  "431": 4768,
+  "432": 4769,
+  "433": 4770,
+  "434": 4771,
+  "435": 4772,
+  "436": 4773,
+  "437": 4774,
+  "438": 4775,
+  "439": 5566,
+  "440": 5567,
+  "441": 5568,
+  "442": 5569,
+  "443": 5570,
+  "444": 5571,
+  "445": 5572,
+  "446": 5573,
+  "447": 5574,
+  "448": 5575,
+  "449": 6214,
+  "450": 6501,
+  "451": 6502,
+  "452": 6503,
+  "453": 6504,
+  "454": 6505,
+  "455": 6601,
+  "456": 6602,
+  "457": 6603,
+  "458": 6604,
+  "459": 6605,
+  "540": 7001,
+  "576": 5301,
+  "577": 5302,
+  "578": 5303,
+  "579": 5304,
+  "580": 5305,
+  "581": 5306,
+  "602": 4261,
+  "603": 4262,
+  "604": 4263,
+  "605": 4264,
+  "606": 4776,
+  "607": 4777,
+  "608": 4778,
+  "609": 4779,
+  "610": 4780,
+  "611": 5576,
+  "612": 5577,
+  "613": 5578,
+  "614": 5579,
+  "615": 5580,
+  "616": 4265,
+  "617": 4266,
+  "618": 4267,
+  "619": 4268,
+  "620": 4781,
+  "621": 4782,
+  "622": 4783,
+  "623": 4784,
+  "624": 4785,
+  "625": 5581,
+  "626": 5582,
+  "627": 5583,
+  "628": 5584,
+  "629": 5585,
+  "630": 6215,
+  "631": 6216,
+  "642": 8301,
+  "643": 8302,
+  "644": 8303,
+  "645": 8304,
+  "646": 8305,
+  "647": 8306,
+  "648": 8307,
+  "649": 8308,
+  "650": 8309,
+  "651": 8310,
+  "652": 8311,
+  "653": 8312,
+  "654": 8313,
+  "655": 8314,
+  "656": 8315,
+  "657": 8316,
+  "658": 7601,
+  "659": 7602,
+  "660": 7603,
+  "661": 7604,
+  "662": 7605,
+  "663": 7701,
+  "664": 7702,
+  "665": 7703,
+  "666": 7704,
+  "667": 7705,
+  "705": 4269,
+  "706": 4270,
+  "707": 4271,
+  "708": 4272,
+  "709": 4273,
+  "710": 4274,
+  "711": 4275,
+  "712": 4276,
+  "713": 4786,
+  "714": 4787,
+  "715": 4788,
+  "716": 4789,
+  "717": 4790,
+  "718": 4791,
+  "719": 4792,
+  "720": 4793,
+  "721": 4794,
+  "722": 4795,
+  "723": 5586,
+  "724": 5587,
+  "725": 5588,
+  "726": 5589,
+  "727": 5590,
+  "728": 5591,
+  "729": 5592,
+  "730": 5593,
+  "731": 5594,
+  "732": 5595,
+  "733": 6217,
+  "734": 6218,
+  "752": 8701,
+  "753": 8702,
+  "754": 8703
+ },
+ "sets": [
+  {
+   "setId": "zpa_1",
+   "name": "Bộ Sa Di",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_2",
+   "name": "Bộ Khổ Hành",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_3",
+   "name": "Bộ Khinh Kỵ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_4",
+   "name": "Bộ Nõ Thủ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_5",
+   "name": "Bộ Thanh Tâm",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_6",
+   "name": "Bộ Tư Khúc",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_7",
+   "name": "Bộ Thanh Tu",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_8",
+   "name": "Bộ Thanh Phong",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_9",
+   "name": "Bộ Trang Khách",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_10",
+   "name": "Bộ Chấp Bát",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_11",
+   "name": "Bộ Khiếu Hoa",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_12",
+   "name": "Bộ Đoạt Phách",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_13",
+   "name": "Bộ Độc Tàm",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_14",
+   "name": "Bộ Tham Lang",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TocDoXuatChieuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NoiPhong",
+      "value": 25,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_15",
+   "name": "Bộ Đấu Tăng",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_16",
+   "name": "Bộ Thiền Tu",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHp",
+      "value": 3000,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_17",
+   "name": "Bộ Hiệu úy",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_18",
+   "name": "Bộ Đô úy",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_19",
+   "name": "Bộ Thái Vũ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHp",
+      "value": 3000,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_20",
+   "name": "Bộ Phạn Âm",
+   "pieceBonuses": {
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_21",
+   "name": "Bộ Nhập Quán",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHp",
+      "value": 3000,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_22",
+   "name": "Bộ Thiểu Dương",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_23",
+   "name": "Bộ Hộ Vệ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_24",
+   "name": "Bộ Trừ Gian",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_25",
+   "name": "Bộ Trừng ác",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_26",
+   "name": "Bộ Thôi Mệnh",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_27",
+   "name": "Bộ Thực Tâm",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHp",
+      "value": 3000,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_28",
+   "name": "Bộ Đô Thống",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlRateReducePct",
+      "value": 0.1,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 30,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiPhong",
+      "value": 30,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_29",
+   "name": "Bộ Bát Bảo La Hán",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_30",
+   "name": "Bộ Vô Lượng Pháp Tôn",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_31",
+   "name": "Bộ Long Tương Ngạo Khí",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_32",
+   "name": "Bộ Hổ Dực Tướng Quân",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_33",
+   "name": "Bộ Bạch Liên Tiên Tử",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_34",
+   "name": "Bộ Ngọc Vân Tiên Tử",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_35",
+   "name": "Bộ Chưởng Kinh Thanh Quan",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_36",
+   "name": "Bộ Thái ất Tản Nhân",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_37",
+   "name": "Bộ Thiên Cơ Sứ Giả",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_38",
+   "name": "Bộ Long Đầu Thần Cái",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_39",
+   "name": "Bộ Khất Thiên Thần Cái",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_40",
+   "name": "Bộ U Minh Quỷ Sát",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_41",
+   "name": "Bộ Vô Động La Sát",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_42",
+   "name": "Bộ Tống Tướng Quân",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.25,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 70,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 70,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 70,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 70,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_43",
+   "name": "Bộ Đại Tống Nguyên Soái",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 90,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 90,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 90,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 90,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_44",
+   "name": "Bộ Thiên Chi Tướng Quân",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.25,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.25,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_45",
+   "name": "Bộ Thiên Chi Nguyên Soái",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.3,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_46",
+   "name": "Bộ Thiên Chi Tàng Kiếm",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 30,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiPhong",
+      "value": 30,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.25,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.25,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_47",
+   "name": "Bộ Tử Quang Viêm Đế",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 50,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiPhong",
+      "value": 50,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.3,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.35,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_48",
+   "name": "Bộ Hành Giả",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_49",
+   "name": "Bộ Hỗn Nguyên",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_50",
+   "name": "Bộ Phục Ma Kim Cang",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_51",
+   "name": "Bộ Linh Phù",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_52",
+   "name": "Bộ Bí Pháp",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHp",
+      "value": 3000,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_53",
+   "name": "Bộ Lôi Hổ Tướng Quân",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.3,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_54",
+   "name": "Bộ Lôi Hổ Nguyên Soái",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHpPct",
+      "value": 0.25,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.4,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 120,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 120,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 120,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 120,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.35,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_55",
+   "name": "Bộ Diệu Dương",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStBaoKichPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 50,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 50,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 50,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 50,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.1,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_56",
+   "name": "Bộ Cửu Châu",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStBaoKichPct",
+      "value": 0.45,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_57",
+   "name": "Bộ Thông Thiên",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStBaoKichPct",
+      "value": 0.6,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "BaoKich",
+      "value": 200,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.2,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_58",
+   "name": "Bộ Long Đằng",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 75,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiPhong",
+      "value": 75,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.1,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.45,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.45,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.45,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_59",
+   "name": "Bộ Đạp Vân",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_60",
+   "name": "Bộ Thu Nguyệt",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_61",
+   "name": "Bộ Cửu Thiên Thải Phượng",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_62",
+   "name": "Bộ Tầm Hương",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_63",
+   "name": "Bộ Nghênh Hương",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHp",
+      "value": 3000,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_64",
+   "name": "Bộ Băng Tâm Ngọc Nữ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_65",
+   "name": "Bộ Thanh Long Tướng",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 100,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.3,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_66",
+   "name": "Bộ Thanh Long Soái",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHpPct",
+      "value": 0.3,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.45,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 150,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_67",
+   "name": "Bộ Phụng Vũ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 75,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiPhong",
+      "value": 75,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.1,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.45,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.45,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.45,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_68",
+   "name": "Bộ La Hán Thủ Tọa",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_69",
+   "name": "Bộ Tàng Kinh Thủ Tọa",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_70",
+   "name": "Bộ Trấn Quân Vô Song",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_71",
+   "name": "Bộ Chinh Lỗ Bá Giả",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_72",
+   "name": "Bộ Kim Quang Thánh Nữ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_73",
+   "name": "Bộ Thiên Âm Thánh Nữ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_74",
+   "name": "Bộ Thượng Thanh Thần Không",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_75",
+   "name": "Bộ Tử Tiêu Ngự Không",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_76",
+   "name": "Bộ Thiên Thủ Thần Vệ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_77",
+   "name": "Bộ Chấp Pháp Phù Tôn",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_78",
+   "name": "Bộ Chưởng Bổng Long Đầu",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_79",
+   "name": "Bộ Diêm La Tôn Giả",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_80",
+   "name": "Bộ Cổ Độc Tôn Giả",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_81",
+   "name": "Bộ Đạt Ma Thủ Tọa",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_82",
+   "name": "Bộ Hồng Mộng Chân Nhân",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_83",
+   "name": "Bộ Bách Hoa Tôn Giả",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_84",
+   "name": "Bộ Linh Động Tôn Giả",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_85",
+   "name": "Bộ Trận Binh",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_86",
+   "name": "Bộ Kim Lư",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "HieuLucThuocPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 20,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_87",
+   "name": "Bộ Tử Sĩ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "MaxHp",
+      "value": 3000,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_88",
+   "name": "Bộ Bạo Sát",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ChinhXac",
+      "value": 250,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_89",
+   "name": "Bộ Thiên Cuồng Đại Tướng",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_90",
+   "name": "Bộ Tiêu Dao Thần Sứ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "ControlDurationReducePct",
+      "value": 0.35,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 80,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 80,
+      "isPercent": false
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_91",
+   "name": "Bộ Quang Minh Thánh Nữ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_92",
+   "name": "Bộ Tuyền Phong Thần Sứ",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.4,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "VoCuPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.15,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_93",
+   "name": "Bộ Huyết Sát",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "GiamStBaoKichPct",
+      "value": 0.75,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "BaoKich",
+      "value": 275,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "SucManh",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "GanCot",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "ThanPhap",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiCong",
+      "value": 200,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "PhaDichPct",
+      "value": 0.25,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_94",
+   "name": "Bộ Bạch Kim Viêm Đế",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "NgoaiPhong",
+      "value": 45,
+      "isPercent": false
+     },
+     {
+      "source": "set",
+      "stat": "NoiPhong",
+      "value": 45,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.3,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.3,
+      "isPercent": true
+     }
+    ]
+   }
+  },
+  {
+   "setId": "zpa_95",
+   "name": "Bộ Vô Song Chiến Thần",
+   "pieceBonuses": {
+    "2": [
+     {
+      "source": "set",
+      "stat": "StBaoKichPct",
+      "value": 0.3,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "BaoKich",
+      "value": 300,
+      "isPercent": false
+     }
+    ],
+    "3": [
+     {
+      "source": "set",
+      "stat": "GiamStPhaiChiuPct",
+      "value": 0.5,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNoiPct",
+      "value": 0.5,
+      "isPercent": true
+     },
+     {
+      "source": "set",
+      "stat": "TangStNgoaiPct",
+      "value": 0.5,
+      "isPercent": true
+     }
+    ]
+   }
+  }
+ ],
+ "setMembers": {
+  "4201": "zpa_1",
+  "4202": "zpa_1",
+  "4203": "zpa_1",
+  "4205": "zpa_2",
+  "4206": "zpa_2",
+  "4207": "zpa_2",
+  "4209": "zpa_3",
+  "4210": "zpa_3",
+  "4211": "zpa_3",
+  "4213": "zpa_4",
+  "4214": "zpa_4",
+  "4215": "zpa_4",
+  "4217": "zpa_5",
+  "4218": "zpa_5",
+  "4219": "zpa_5",
+  "4221": "zpa_6",
+  "4222": "zpa_6",
+  "4223": "zpa_6",
+  "4225": "zpa_7",
+  "4226": "zpa_7",
+  "4227": "zpa_7",
+  "4229": "zpa_8",
+  "4230": "zpa_8",
+  "4231": "zpa_8",
+  "4233": "zpa_9",
+  "4234": "zpa_9",
+  "4235": "zpa_9",
+  "4237": "zpa_10",
+  "4238": "zpa_10",
+  "4239": "zpa_10",
+  "4241": "zpa_11",
+  "4242": "zpa_11",
+  "4243": "zpa_11",
+  "4245": "zpa_12",
+  "4246": "zpa_12",
+  "4247": "zpa_12",
+  "4249": "zpa_13",
+  "4250": "zpa_13",
+  "4251": "zpa_13",
+  "4253": "zpa_48",
+  "4254": "zpa_48",
+  "4255": "zpa_48",
+  "4257": "zpa_51",
+  "4258": "zpa_51",
+  "4259": "zpa_51",
+  "4261": "zpa_59",
+  "4262": "zpa_59",
+  "4263": "zpa_59",
+  "4265": "zpa_62",
+  "4266": "zpa_62",
+  "4267": "zpa_62",
+  "4269": "zpa_85",
+  "4270": "zpa_85",
+  "4271": "zpa_85",
+  "4273": "zpa_86",
+  "4274": "zpa_86",
+  "4275": "zpa_86",
+  "4301": "zpa_14",
+  "4302": "zpa_14",
+  "4303": "zpa_14",
+  "4701": "zpa_15",
+  "4702": "zpa_15",
+  "4703": "zpa_15",
+  "4706": "zpa_16",
+  "4707": "zpa_16",
+  "4708": "zpa_16",
+  "4711": "zpa_17",
+  "4712": "zpa_17",
+  "4713": "zpa_17",
+  "4716": "zpa_18",
+  "4717": "zpa_18",
+  "4718": "zpa_18",
+  "4721": "zpa_19",
+  "4722": "zpa_19",
+  "4723": "zpa_19",
+  "4726": "zpa_20",
+  "4727": "zpa_20",
+  "4728": "zpa_20",
+  "4731": "zpa_21",
+  "4732": "zpa_21",
+  "4733": "zpa_21",
+  "4736": "zpa_22",
+  "4737": "zpa_22",
+  "4738": "zpa_22",
+  "4741": "zpa_23",
+  "4742": "zpa_23",
+  "4743": "zpa_23",
+  "4746": "zpa_24",
+  "4747": "zpa_24",
+  "4748": "zpa_24",
+  "4751": "zpa_25",
+  "4752": "zpa_25",
+  "4753": "zpa_25",
+  "4756": "zpa_26",
+  "4757": "zpa_26",
+  "4758": "zpa_26",
+  "4761": "zpa_27",
+  "4762": "zpa_27",
+  "4763": "zpa_27",
+  "4766": "zpa_49",
+  "4767": "zpa_49",
+  "4768": "zpa_49",
+  "4771": "zpa_52",
+  "4772": "zpa_52",
+  "4773": "zpa_52",
+  "4776": "zpa_60",
+  "4777": "zpa_60",
+  "4778": "zpa_60",
+  "4781": "zpa_63",
+  "4782": "zpa_63",
+  "4783": "zpa_63",
+  "4786": "zpa_87",
+  "4787": "zpa_87",
+  "4788": "zpa_87",
+  "4791": "zpa_88",
+  "4792": "zpa_88",
+  "4793": "zpa_88",
+  "4803": "zpa_28",
+  "4804": "zpa_28",
+  "4805": "zpa_28",
+  "5501": "zpa_29",
+  "5502": "zpa_29",
+  "5503": "zpa_29",
+  "5506": "zpa_30",
+  "5507": "zpa_30",
+  "5508": "zpa_30",
+  "5511": "zpa_31",
+  "5512": "zpa_31",
+  "5513": "zpa_31",
+  "5516": "zpa_32",
+  "5517": "zpa_32",
+  "5518": "zpa_32",
+  "5521": "zpa_33",
+  "5522": "zpa_33",
+  "5523": "zpa_33",
+  "5526": "zpa_34",
+  "5527": "zpa_34",
+  "5528": "zpa_34",
+  "5531": "zpa_35",
+  "5532": "zpa_35",
+  "5533": "zpa_35",
+  "5536": "zpa_36",
+  "5537": "zpa_36",
+  "5538": "zpa_36",
+  "5541": "zpa_37",
+  "5542": "zpa_37",
+  "5543": "zpa_37",
+  "5546": "zpa_38",
+  "5547": "zpa_38",
+  "5548": "zpa_38",
+  "5551": "zpa_39",
+  "5552": "zpa_39",
+  "5553": "zpa_39",
+  "5556": "zpa_40",
+  "5557": "zpa_40",
+  "5558": "zpa_40",
+  "5561": "zpa_41",
+  "5562": "zpa_41",
+  "5563": "zpa_41",
+  "5566": "zpa_50",
+  "5567": "zpa_50",
+  "5568": "zpa_50",
+  "5571": "zpa_35",
+  "5572": "zpa_35",
+  "5573": "zpa_35",
+  "5576": "zpa_61",
+  "5577": "zpa_61",
+  "5578": "zpa_61",
+  "5581": "zpa_64",
+  "5582": "zpa_64",
+  "5583": "zpa_64",
+  "5586": "zpa_89",
+  "5587": "zpa_89",
+  "5588": "zpa_89",
+  "5591": "zpa_90",
+  "5592": "zpa_90",
+  "5593": "zpa_90",
+  "5601": "zpa_42",
+  "5602": "zpa_42",
+  "5603": "zpa_42",
+  "5701": "zpa_43",
+  "5702": "zpa_43",
+  "5703": "zpa_43",
+  "5801": "zpa_44",
+  "5802": "zpa_44",
+  "5803": "zpa_44",
+  "5901": "zpa_45",
+  "5902": "zpa_45",
+  "5903": "zpa_45",
+  "6001": "zpa_46",
+  "6002": "zpa_46",
+  "6003": "zpa_46",
+  "6301": "zpa_47",
+  "6302": "zpa_47",
+  "6303": "zpa_47",
+  "6304": "zpa_47",
+  "6305": "zpa_47",
+  "6306": "zpa_47",
+  "6307": "zpa_47",
+  "6308": "zpa_47",
+  "6309": "zpa_47",
+  "6310": "zpa_47",
+  "6501": "zpa_53",
+  "6502": "zpa_53",
+  "6503": "zpa_53",
+  "6601": "zpa_54",
+  "6602": "zpa_54",
+  "6603": "zpa_54",
+  "6701": "zpa_55",
+  "6702": "zpa_55",
+  "6703": "zpa_55",
+  "6704": "zpa_55",
+  "6705": "zpa_55",
+  "6706": "zpa_55",
+  "6801": "zpa_56",
+  "6802": "zpa_56",
+  "6803": "zpa_56",
+  "6804": "zpa_56",
+  "6805": "zpa_56",
+  "6806": "zpa_56",
+  "6901": "zpa_57",
+  "6902": "zpa_57",
+  "6903": "zpa_57",
+  "6904": "zpa_57",
+  "6905": "zpa_57",
+  "6906": "zpa_57",
+  "7101": "zpa_58",
+  "7102": "zpa_58",
+  "7103": "zpa_58",
+  "7104": "zpa_58",
+  "7105": "zpa_58",
+  "7106": "zpa_58",
+  "7107": "zpa_58",
+  "7108": "zpa_58",
+  "7109": "zpa_58",
+  "7110": "zpa_58",
+  "7601": "zpa_65",
+  "7602": "zpa_65",
+  "7603": "zpa_65",
+  "7701": "zpa_66",
+  "7702": "zpa_66",
+  "7703": "zpa_66",
+  "7801": "zpa_67",
+  "7802": "zpa_67",
+  "7803": "zpa_67",
+  "7804": "zpa_67",
+  "7805": "zpa_67",
+  "7806": "zpa_67",
+  "7807": "zpa_67",
+  "7808": "zpa_67",
+  "7809": "zpa_67",
+  "7810": "zpa_67",
+  "7901": "zpa_68",
+  "7902": "zpa_68",
+  "7903": "zpa_68",
+  "7906": "zpa_69",
+  "7907": "zpa_69",
+  "7908": "zpa_69",
+  "7911": "zpa_70",
+  "7912": "zpa_70",
+  "7913": "zpa_70",
+  "7916": "zpa_71",
+  "7917": "zpa_71",
+  "7918": "zpa_71",
+  "7921": "zpa_72",
+  "7922": "zpa_72",
+  "7923": "zpa_72",
+  "7926": "zpa_73",
+  "7927": "zpa_73",
+  "7928": "zpa_73",
+  "7931": "zpa_74",
+  "7932": "zpa_74",
+  "7933": "zpa_74",
+  "7936": "zpa_75",
+  "7937": "zpa_75",
+  "7938": "zpa_75",
+  "7941": "zpa_76",
+  "7942": "zpa_76",
+  "7943": "zpa_76",
+  "7946": "zpa_77",
+  "7947": "zpa_77",
+  "7948": "zpa_77",
+  "7951": "zpa_78",
+  "7952": "zpa_78",
+  "7953": "zpa_78",
+  "7956": "zpa_79",
+  "7957": "zpa_79",
+  "7958": "zpa_79",
+  "7961": "zpa_80",
+  "7962": "zpa_80",
+  "7963": "zpa_80",
+  "7966": "zpa_81",
+  "7967": "zpa_81",
+  "7968": "zpa_81",
+  "7971": "zpa_82",
+  "7972": "zpa_82",
+  "7973": "zpa_82",
+  "7976": "zpa_83",
+  "7977": "zpa_83",
+  "7978": "zpa_83",
+  "7981": "zpa_84",
+  "7982": "zpa_84",
+  "7983": "zpa_84",
+  "7986": "zpa_91",
+  "7987": "zpa_91",
+  "7988": "zpa_91",
+  "7991": "zpa_92",
+  "7992": "zpa_92",
+  "7993": "zpa_92",
+  "8501": "zpa_93",
+  "8502": "zpa_93",
+  "8503": "zpa_93",
+  "8504": "zpa_93",
+  "8505": "zpa_93",
+  "8506": "zpa_93",
+  "8701": "zpa_94",
+  "8702": "zpa_94",
+  "8703": "zpa_94",
+  "9001": "zpa_95",
+  "9002": "zpa_95",
+  "9003": "zpa_95"
+ }
 }

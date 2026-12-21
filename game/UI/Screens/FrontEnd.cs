@@ -25,7 +25,7 @@ public partial class FrontEnd : Control
 
     private FrontEndMode _mode;
     private string _ip = "";
-    private bool _testQuick = true;
+    private bool _testQuick;
     private PlayerSession? _hostSession;
     private Action? _cancelJoin;
 
@@ -41,7 +41,7 @@ public partial class FrontEnd : Control
         string saves = main.Net.SaveRootDir;
 
         _title = new TitleScreen { OnSettings = () => _main.Ui.Windows.Open("settings"), OnSolo = () => StartFlow(FrontEndMode.Solo), OnHost = () => StartFlow(FrontEndMode.Host), OnJoin = () => { _mode = FrontEndMode.Join; Show(_joinRoom); } };
-        _joinRoom = new JoinRoomScreen { OnBack = () => Show(_title), OnNext = ip => { _ip = ip; GoSelect(); } };
+        _joinRoom = new JoinRoomScreen { OnBack = () => Show(_title), OnNext = (ip, port) => { _ip = ip; _main.JoinPort = port; GoSelect(); } };
         _select = new CharacterSelectScreen { Content = content, SaveRoot = saves, OnBack = BackFromSelect, OnCreate = GoCreate, OnPlay = Proceed };
         _create = new CharacterCreateScreen { Content = content, SaveRoot = saves, RawDir = main.World.RawDataDir, OnBack = () => Show(_select), OnCreated = Proceed };
         _lobby = new CoopLobbyScreen { Net = main.Net, Content = content, OnBack = CloseRoom, OnStart = EnterFromLobby };
@@ -107,7 +107,19 @@ public partial class FrontEnd : Control
 
     private bool PrepareHost(CharacterChoice c)
     {
-        _hostSession = _main.PrepareHost(c.PlayerId, c.Name, c.SectId, c.Branch, _testQuick);
+        try
+        {
+            _hostSession = _main.PrepareHost(c.PlayerId, c.Name, c.SectId, c.Branch, _testQuick, solo: _mode == FrontEndMode.Solo);
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or System.IO.InvalidDataException or UnauthorizedAccessException)
+        {
+            GD.PushWarning($"[Save] {ex.GetType().Name}");
+            _main.Net.Disconnect();
+            ToastService.Show("Không thể nạp nhân vật. Kiểm tra file lưu.", ToastKind.Error, 6);
+            Show(_select);
+            return false;
+        }
+        _main.Net.AdvertiseRoom = _hostSession != null && _mode == FrontEndMode.Host;
         if (_hostSession == null)
         {
             ToastService.Show("Không mở được cổng mạng 7777–7781. Có thể bạn đang chạy một bản game khác.", ToastKind.Error, 6);

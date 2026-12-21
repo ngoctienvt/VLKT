@@ -107,7 +107,7 @@ public partial class CharacterWindow : GameWindow
         var st = e.GetEffectiveStats();
         _name.Text = e.Name;
         _sub.Text = $"{UiTextFormatter.Sect(_main.Content, e.SectId)} · {UiTextFormatter.Branch(_main.Content, e.SectId, e.Branch)}\nCấp {e.Level} · Chuyển Sinh {s.Progression.ChuyenSinh}";
-        _power.Text = $"Lực chiến {UiTextFormatter.Number(CombatPowerCalculator.Calculate(st, s.Progression.ChuyenSinh))}";
+        _power.Text = $"Lực chiến {UiTextFormatter.Number(CombatPowerCalculator.Calculate(st, s.Progression))}";
         string sectKey = $"{e.SectId}:{e.Branch}";
         if (_previewSect != sectKey) { _previewSect = sectKey; _preview.ShowSect(sectKey); }
         RefreshEquipment(s);
@@ -134,8 +134,10 @@ public partial class CharacterWindow : GameWindow
             slot.RightClicked = () => _main.Net.DoUiAction("unequip", es.ToString());
         }
         bool has = _selected != EquipSlot.None && s.Inventory.Equipped.ContainsKey(_selected);
-        _enhance.Disabled = !has;
-        _enhance.Text = has ? $"Cường hoá {UiTextFormatter.Slot(_selected)} (+{s.Inventory.Equipped[_selected].EnhanceLevel} → +{s.Inventory.Equipped[_selected].EnhanceLevel + 1})" : "Chọn một trang bị để cường hoá";
+        int plus = has ? s.Inventory.Equipped[_selected].EnhanceLevel : 0;
+        _enhance.Disabled = !has || plus >= 15;
+        _enhance.Text = !has ? "Chọn một trang bị để cường hoá" : plus >= 15 ? "Đã đạt tối đa (+15)"
+            : $"Cường hoá {UiTextFormatter.Slot(_selected)} (+{plus} → +{plus + 1})";
     }
 
     private void RefreshStats(CombatEntity e, CombatStats st)

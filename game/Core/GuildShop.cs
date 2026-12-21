@@ -38,7 +38,7 @@ public static class GuildShop
         else
         {
             string id=slot.OutputItemId;
-            if (!db.Items.TryGetValue(id,out var item) || (slot.RequireFreeSlot && inv.Bag.Count>=inv.MaxBagSlots) ||
+            if (!db.Items.TryGetValue(id,out var item) ||
                 inv.Bag.Any(x=>x.ItemId==id && x.Quantity>int.MaxValue-slot.OutputQuantity) || !inv.AddItem(id,slot.OutputQuantity))
             { message="Không thể nhận vật phẩm. Kiểm tra hành trang."; return false; }
             message=$"Nhận {item.Name} x{slot.OutputQuantity}.";

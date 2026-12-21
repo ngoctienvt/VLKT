@@ -38,6 +38,12 @@ public partial class SettingsWindow : GameWindow
         fps.Selected = Math.Max(0, Array.IndexOf(fpsValues, UiSettings.MaxFps));
         fps.ItemSelected += i => { UiSettings.MaxFps = fpsValues[i]; Commit(); };
         col.AddChild(Row("Giới hạn khung hình", fps));
+        var quality = new OptionButton();
+        string[] qualityNames = { "Thấp", "Trung bình", "Cao" };
+        foreach (var q in qualityNames) quality.AddItem(q);
+        quality.Selected = (int)UiSettings.Quality;
+        quality.ItemSelected += i => { UiSettings.Quality = (VLKT.Core.GraphicsQuality)(int)i; Commit(); };
+        col.AddChild(Row("Chất lượng đồ hoạ", quality));
 
         col.AddChild(ScreenKit.Text("Giao diện", VlktTheme.FontHeader, UiColors.Accent, true));
         var scale = new OptionButton();

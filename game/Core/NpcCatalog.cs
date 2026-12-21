@@ -176,7 +176,7 @@ public static class NpcShopLogic
                 int code=branch switch { 16=>0x1333, 17=>0x1334, 14 or 19=>0x1332,
                     15=>0x132B, 18=>0x1335, _=>0x1324+branch };
                 if (!db.Items.TryGetValue($"map_equip_{code}",out var weapon) || !inv.AddItem(weapon.Id,1,false))
-                { message="Không thể nhận vũ khí. Kiểm tra ô trống hành trang."; return false; }
+                { message="Không thể nhận vũ khí."; return false; }
                 prog.HiepNghia-=slot.PointCost;
                 message=$"Nhận {weapon.Name}.";
                 return true;
@@ -186,7 +186,7 @@ public static class NpcShopLogic
             { message = "Không xác định được vật phẩm đổi thưởng."; return false; }
             int count = slot.Id switch { 583 => 5, 585 => 100, 586 => 7, _ => 1 };
             if (inv.Bag.Any(x => x.ItemId == id && x.Quantity > int.MaxValue - count) || !inv.AddItem(id, count))
-            { message = "Hành trang không đủ chỗ."; return false; }
+            { message = "Không thể nhận vật phẩm."; return false; }
             message = $"Nhận {count} {item.Name}.";
         }
         prog.HiepNghia -= slot.PointCost;
@@ -278,6 +278,20 @@ public static class NpcShopLogic
         return null;
     }
 
+    public static string OutputForBranch(NpcShopSlotDef slot, CombatEntity entity)
+    {
+        if (slot.Id is not (348 or >= 668 and <= 672 or 747)) return slot.OutputItemId;
+        if (string.IsNullOrWhiteSpace(entity.SectId) || string.IsNullOrWhiteSpace(entity.Branch)) return "";
+        int b2 = KinhMachCatalog.ResolveWc3SectIndex(entity.SectId, entity.Branch);
+        int code = slot.Id switch
+        {
+            348 => 5412 + b2, // zC1
+            747 => 7400 + b2,
+            _ => 7900 + (b2 - 1) * 5 + slot.Id - 667
+        };
+        return $"map_equip_{code}";
+    }
+
     public static bool TryPurchaseOrCraft(
         NpcShopSlotDef slot,
         CombatEntity entity,
@@ -287,6 +301,15 @@ public static class NpcShopLogic
         int qty,
         out string message)
     {
+        if (slot.Id is >= 378 and <= 389)
+        {
+            string? piece = content.Sandbox?.Links.SingleOrDefault(l => l.ItemId == YeuQuyetRules.TanQuyenMapItem)?.RuntimeId;
+            if (piece == null) { message = "Không xác định được Yếu Quyết Tàn Quyển."; return false; }
+            message = YeuQuyetRules.UpgradeWithInventory(prog, inv, piece, slot.Id - 377);
+            if (message.Length != 0) return false;
+            message = "Bạn đã nâng cấp Yếu Quyết Cao Cấp!";
+            return true;
+        }
         if (slot.ActionKind == "guild_shop")
             return GuildShop.Buy(slot,inv,prog,content,qty,DateTimeOffset.UtcNow,out message);
         if (slot.ActionKind == "hiep_nghia_exchange")
@@ -331,11 +354,6 @@ public static class NpcShopLogic
         }
         if (prog.ChuyenSinh < slot.CraftMinRebirth)
         { message = $"Cần đạt Chuyển Sinh {slot.CraftMinRebirth} để chế tạo."; return false; }
-        if (slot.RequireFreeSlot && inv.Bag.Count >= inv.MaxBagSlots)
-        {
-            message = "Cần tối thiểu 1 ô trống trong hành trang!";
-            return false;
-        }
         if (slot.PendingEquipmentOutput)
         {
             message = "Chưa xác định được trang bị sau nâng cấp. Không trừ nguyên liệu.";
@@ -374,7 +392,7 @@ public static class NpcShopLogic
             message = $"Yêu cầu nhánh {slot.BranchLabel}.";
             return false;
         }
-        if (qty <= 0 || (long)qty * slot.PointCost > int.MaxValue)
+        if (qty <= 0 || qty > Inventory.MaxPurchaseBatch || (long)qty * slot.PointCost > int.MaxValue)
         {
             message = "Số lượng không hợp lệ.";
             return false;
@@ -484,7 +502,7 @@ public static class NpcShopLogic
         // z0z: cuốn chưa có (hoặc Lăng Ba Vi Bộ chưa cấp 10) thì hấp thụ, còn lại trả Tier(c8) Mảnh Mật Tịch mỗi lần.
         bool unlock = slot.TomeId > 0 && (!JianghuTomeRules.Owns(prog, slot.TomeId)
             || slot.TomeId == JianghuTomeRules.LangBaVuBo && JianghuTomeRules.Level(prog, slot.TomeId) < JianghuTomeRules.MaxLevel);
-        string outputId = slot.TomeId > 0 ? slot.DuplicateFragmentId : slot.OutputItemId;
+        string outputId = slot.TomeId > 0 ? slot.DuplicateFragmentId : OutputForBranch(slot, entity);
         if (slot.UpgradeTargets.Count > 0)
         {
             if (prereqEquip == null || !slot.UpgradeTargets.TryGetValue(prereqEquip.ItemId,out var target) ||
@@ -501,18 +519,24 @@ public static class NpcShopLogic
         else if (!content.Items.ContainsKey(outputId))
         { message = $"Không tìm thấy vật phẩm đầu ra cho {slot.Title}."; return false; }
         ItemDefinition? outDef = content.Items.GetValueOrDefault(outputId);
+        // zKL, zK5, zKQ, zKj and zKe pass both socket fields to zok.
+        bool keepSockets = slot.EligibleRingIds.Count > 0 || outDef?.Rank != null;
+        if (keepSockets && prereqEquip != null &&
+            (prereqEquip.SocketedGems.Count > outDef!.MaxSockets ||
+             (prereqEquip.Quantity != 1 && (prereqEquip.EnhanceLevel > 0 || prereqEquip.SocketedGems.Count > 0))))
+        {
+            message = "Không thể chuyển nguyên trạng trang bị. Đã giữ nguyên nguyên liệu.";
+            return false;
+        }
         bool stackable = outDef?.Slot == EquipSlot.None;
         if (slot.OutputQuantity < 1 || (slot.OutputQuantity != 1 && (!stackable || slot.ActionKind != "buy_item")) ||
             qty > int.MaxValue / slot.OutputQuantity)
         { message = "Số lượng vật phẩm không hợp lệ."; return false; }
         int delivered = slot.TomeId > 0 ? JianghuTomeRules.Tier(slot.TomeId) : qty * slot.OutputQuantity;
-        int free = inv.MaxBagSlots - inv.Bag.Count + (prereqEquip?.Quantity == 1 ? 1 : 0)
-            + bagCosts.Count(x => x.Key.Quantity == x.Value);
         var merge = stackable ? inv.Bag.FirstOrDefault(i => i.ItemId == outputId && i.EnhanceLevel == 0
             && i.SocketedGems.Count == 0 && i.Quantity > bagCosts.GetValueOrDefault(i)) : null;
-        int slots = unlock || slot.ResourceOutput.Length > 0 || merge != null ? 0 : stackable ? 1 : qty;
-        if (slots > free || (!unlock && merge != null && merge.Quantity - bagCosts.GetValueOrDefault(merge) > int.MaxValue - delivered))
-        { message = "Hành trang đã đầy!"; return false; }
+        if (!unlock && merge != null && merge.Quantity - bagCosts.GetValueOrDefault(merge) > int.MaxValue - delivered)
+        { message = "Số lượng vật phẩm vượt giới hạn chồng."; return false; }
 
         // Trừ tài nguyên
         if (needGold > 0) inv.Gold -= needGold;
@@ -561,10 +585,11 @@ public static class NpcShopLogic
         }
         else
         {
+            inv.EnsureCapacity(qty);
             for (int i = 0; i < qty; i++)
             {
                 var created = new ItemInstance { ItemId = outDef!.Id, Quantity = 1, EnhanceLevel = carryEnhance };
-                if (slot.EligibleRingIds.Count > 0 && prereqEquip != null)
+                if (keepSockets && prereqEquip != null)
                     created.SocketedGems.AddRange(prereqEquip.SocketedGems);
                 inv.Bag.Add(created);
             }

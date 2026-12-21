@@ -20,14 +20,30 @@ public static class ItemTooltip
         sb.Append($"[color=#{UiColors.Hex(UiColors.TextDim)}]{kind} · {UiTextFormatter.Rarity(def.Rarity)}[/color]\n");
 
         var e = s.Entity;
-        bool ok = e.Level >= def.ReqLevel && s.Progression.ChuyenSinh >= def.ReqChuyenSinh;
+        int requiredLevel = def.RequiredLevelFor(e);
+        bool ok = e.Level >= requiredLevel && s.Progression.ChuyenSinh >= def.ReqChuyenSinh;
+        if (def.Rank is { } rank)
+            sb.AppendLine($"Cấp trang bị: {rank.Level} · Lực chiến: {rank.Power(inst.EnhanceLevel)}");
         if (def.ReqLevel > 1 || def.ReqChuyenSinh > 0)
-            sb.Append($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Yêu cầu: {UiTextFormatter.LevelReq(def.ReqLevel, def.ReqChuyenSinh)}[/color]\n");
+        {
+            string req = (def.Rank != null || def.IsMapMount) && def.ReqChuyenSinh > 0 ? $"Chuyển sinh {def.ReqChuyenSinh}" : UiTextFormatter.LevelReq(requiredLevel, def.ReqChuyenSinh);
+            sb.AppendLine($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Yêu cầu: {req}[/color]");
+        }
 
-        foreach (var m in def.BaseModifiers) sb.Append($"[color=#{UiColors.Hex(UiColors.Link)}]{StatLabels.Line(m)}[/color]\n");
+        var mods = GearStats.Modifiers(def, inst, content.Items, e).ToList();
+        foreach (var m in mods.Take(def.BaseModifiers.Count))
+            sb.AppendLine($"[color=#{UiColors.Hex(UiColors.Link)}]{StatLabels.Line(m)}[/color]");
+        if (s.Inventory.Spirits.TryGetValue(def.Slot, out var spirit) && s.Inventory.Equipped.GetValueOrDefault(def.Slot)?.InstanceId == inst.InstanceId)
+            sb.AppendLine($"Uẩn linh cấp {spirit.Level} · {string.Join(", ", spirit.Modifiers(def.Slot).Select(StatLabels.Line))}");
         if (def.Potion == null && def.RestoreHp > 0) sb.Append($"Hồi {UiTextFormatter.Number((long)def.RestoreHp)} sinh lực\n");
         if (def.Potion == null && def.RestoreMp > 0) sb.Append($"Hồi {UiTextFormatter.Number((long)def.RestoreMp)} nội lực\n");
-        if (def.MaxSockets > 0) sb.Append($"Lỗ khảm: {inst.SocketedGems.Count}/{def.MaxSockets}\n");
+        if (def.MaxSockets > 0)
+        {
+            sb.AppendLine($"Lỗ khảm: {inst.SocketedGems.Count}/{def.MaxSockets}");
+            foreach (var id in inst.SocketedGems)
+                if (content.Items.TryGetValue(id, out var gem))
+                    sb.AppendLine($"• {gem.Name}: {string.Join(", ", gem.BaseModifiers.Select(StatLabels.Line))}");
+        }
 
         if (!string.IsNullOrEmpty(def.SetId) && content.Sets.TryGetValue(def.SetId, out var setDef))
         {
@@ -41,7 +57,7 @@ public static class ItemTooltip
             }
         }
 
-        AppendCompare(sb, def, s, content, inst);
+        AppendCompare(sb, def, s, content, inst, mods);
         if (!string.IsNullOrWhiteSpace(def.Description)) sb.Append($"\n[i]{def.Description}[/i]\n");
         if (def.SellPriceSilver > 0) sb.Append($"\n[color=#{UiColors.Hex(UiColors.TextDim)}]Giá bán: {UiTextFormatter.Number(def.SellPriceSilver)} bạc[/color]");
         if (inst.Quantity > 1) sb.Append($"\n[color=#{UiColors.Hex(UiColors.TextDim)}]Số lượng: {inst.Quantity}[/color]");
@@ -49,18 +65,19 @@ public static class ItemTooltip
     }
 
     /// <summary>So sánh với món đang mặc ở cùng ô: xanh ▲ nếu tốt hơn, đỏ ▼ nếu kém hơn.</summary>
-    private static void AppendCompare(StringBuilder sb, ItemDefinition def, PlayerSession s, ContentDatabase content, ItemInstance inst)
+    private static void AppendCompare(StringBuilder sb, ItemDefinition def, PlayerSession s, ContentDatabase content, ItemInstance inst, List<StatModifier> mods)
     {
         if (def.Slot == EquipSlot.None || !s.Inventory.Equipped.TryGetValue(def.Slot, out var worn) || worn.InstanceId == inst.InstanceId) return;
         if (!content.Items.TryGetValue(worn.ItemId, out var wornDef)) return;
-        var cur = wornDef.BaseModifiers.GroupBy(m => m.Stat).ToDictionary(g => g.Key, g => g.Sum(m => m.Value));
-        var nw = def.BaseModifiers.GroupBy(m => m.Stat).ToDictionary(g => g.Key, g => g.Sum(m => m.Value));
+        var equipped = GearStats.Modifiers(wornDef, worn, content.Items, s.Entity).ToList();
+        var cur = equipped.GroupBy(m => m.Stat).ToDictionary(g => g.Key, g => g.Sum(m => m.Value));
+        var nw = mods.GroupBy(m => m.Stat).ToDictionary(g => g.Key, g => g.Sum(m => m.Value));
         var lines = new List<string>();
         foreach (var k in cur.Keys.Union(nw.Keys))
         {
             double d = nw.GetValueOrDefault(k) - cur.GetValueOrDefault(k);
             if (System.Math.Abs(d) < 1e-9) continue;
-            bool pct = def.BaseModifiers.Concat(wornDef.BaseModifiers).FirstOrDefault(m => m.Stat == k)?.IsPercent ?? false;
+            bool pct = mods.Concat(equipped).Any(m => m.Stat == k && m.IsPercent);
             string c = UiColors.Hex(d > 0 ? UiColors.Good : UiColors.Error);
             lines.Add($"[color=#{c}]{(d > 0 ? "▲" : "▼")} {StatLabels.Name(k)} {StatLabels.Delta(k, d, pct)}[/color]");
         }

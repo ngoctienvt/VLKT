@@ -1257,7 +1257,8 @@
     "isConsumable": false,
     "buyPriceSilver": 500,
     "sellPriceSilver": 100,
-    "iconPath": "icons/shop/BTNvatpham_181.png"
+    "iconPath": "icons/shop/BTNvatpham_181.png",
+    "category": "Consumable"
   },
   {
     "id": "km_dong_nhan",
@@ -11630,7 +11631,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 50,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_507_tay_tam_thach_2",
@@ -11644,7 +11646,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 50,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_508_che_tao_bach_chuyen_dan_cap_1",
@@ -13353,7 +13356,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 500,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_598_thanh_luong_thao",
@@ -13367,7 +13371,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 500,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_599_que_hoa_ngu",
@@ -13381,7 +13386,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 500,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_600_trien_thien_tieu",
@@ -13395,7 +13401,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 500,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_601_hong_son_qua",
@@ -13409,7 +13416,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 500,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_602_dap_van_dau_suc",
@@ -14232,7 +14240,8 @@
         "value": 1000,
         "isPercent": false
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_635_nguyet_bach_thach_cap_5",
@@ -14271,7 +14280,8 @@
         "value": 1000,
         "isPercent": false
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_636_ho_phach_thach_cap_5",
@@ -14304,7 +14314,8 @@
         "value": 0.4,
         "isPercent": true
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_637_hac_dieu_thach_cap_5",
@@ -14331,7 +14342,8 @@
         "value": 25,
         "isPercent": false
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_638_thai_dich_hon_nguyen_cong_tang_9",
@@ -15374,7 +15386,8 @@
         "value": 800,
         "isPercent": false
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_679_nguyet_bach_thach_cap_4",
@@ -15413,7 +15426,8 @@
         "value": 800,
         "isPercent": false
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_680_ho_phach_thach_cap_4",
@@ -15446,7 +15460,8 @@
         "value": 0.32,
         "isPercent": true
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_681_hac_dieu_thach_cap_4",
@@ -15473,7 +15488,8 @@
         "value": 20,
         "isPercent": false
       }
-    ]
+    ],
+    "category": "Material"
   },
   {
     "id": "orig_683_lang_ba_vi_bo_tan_quyen",
@@ -15501,7 +15517,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 500,
     "sellPriceSilver": 125,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_685_tang_hong_hoa",
@@ -15515,7 +15532,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 1000,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_686_cat_canh",
@@ -15529,7 +15547,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 1500,
     "sellPriceSilver": 375,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_687_moc_nhi",
@@ -15543,7 +15562,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 2000,
     "sellPriceSilver": 500,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_688_hoang_lien",
@@ -15557,7 +15577,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 2500,
     "sellPriceSilver": 625,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_689_dien_that",
@@ -15571,7 +15592,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 3000,
     "sellPriceSilver": 750,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_690_xa_huong",
@@ -15585,7 +15607,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 3500,
     "sellPriceSilver": 875,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_691_nhan_sam",
@@ -15599,7 +15622,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 4000,
     "sellPriceSilver": 1000,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_692_ngoc_linh_chi",
@@ -15613,7 +15637,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 4500,
     "sellPriceSilver": 1125,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_693_tuyet_lien_tu",
@@ -15627,7 +15652,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 5000,
     "sellPriceSilver": 1250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "orig_694_doi_tu_linh_tu_y_pho",
@@ -17392,7 +17418,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_82_tay_tam_thach_cap_4",
@@ -17406,7 +17433,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_83_tay_tam_thach_cap_5",
@@ -17420,7 +17448,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_84_tay_tam_thach_cap_6",
@@ -17434,7 +17463,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_85_tay_tam_thach_cap_7",
@@ -17448,7 +17478,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_86_tay_tam_thach_cap_8",
@@ -17462,7 +17493,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_88_hat_giong_tu_linh",
@@ -17560,7 +17592,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_ac_tu_quang_ky_lan_vu",
@@ -17574,7 +17607,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_ad_tu_quang_liet_diem_cam",
@@ -17588,7 +17622,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_ae_thuong_co_ky_lan_huyet",
@@ -17602,7 +17637,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_af_manh_tiet_hoanh_thu",
@@ -17616,7 +17652,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_b1_nu_oa_tinh_thach",
@@ -17630,7 +17667,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_b2_phi_yen_thach",
@@ -17644,7 +17682,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_b3_viem_de_thach",
@@ -17658,7 +17697,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_b7_ban_tiec",
@@ -18022,7 +18062,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_133_da_dia_long",
@@ -18036,7 +18077,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_134_viem_linh_ti",
@@ -18050,7 +18092,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_135_thien_dia_tinh_hoa",
@@ -18064,7 +18107,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_136_nhat_nguyet_tinh_hoa",
@@ -18078,7 +18122,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_137_huyen_viem_cuong",
@@ -18092,7 +18137,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_138_hoa_thi_bich",
@@ -18106,7 +18152,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_13a_van_thach",
@@ -18120,7 +18167,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_13c_tien_xu_co",
@@ -18274,7 +18322,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_199_hoa_phung_linh",
@@ -18288,7 +18337,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_19a_sat_tinh_lenh",
@@ -18330,7 +18380,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_19f_minh_tinh_chi_hon",
@@ -18344,7 +18395,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1a7_mat_na_than_bi",
@@ -18400,7 +18452,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1e1_thai_dich_h_nguyen_pho_tang_11",
@@ -18442,7 +18495,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1e5_huyet_sat_lenh_vu_khi",
@@ -18498,7 +18552,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1e9_huyen_kim",
@@ -18512,7 +18567,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1eb_huyen_hoang_linh_dich",
@@ -18526,7 +18582,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1ec_hao_nguyet_ngung_suong",
@@ -18540,7 +18597,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1f0_trieu_yeu_phu_cap_4",
@@ -18568,7 +18626,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1f2_ngon_lua_luc",
@@ -18582,7 +18641,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1f3_ngon_lua_lam",
@@ -18596,7 +18656,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1f4_ngon_lua_do",
@@ -18610,7 +18671,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "dg_1f5_ngon_lua_den",
@@ -18624,7 +18686,8 @@
     "maxSockets": 0,
     "buyPriceSilver": 0,
     "sellPriceSilver": 250,
-    "baseModifiers": []
+    "baseModifiers": [],
+    "category": "Material"
   },
   {
     "id": "eq_10cd_thiet_tuyen_lap",

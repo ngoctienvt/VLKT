@@ -33,7 +33,7 @@ public partial class CoopLobbyScreen : UiScreen
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 12);
         v.AddChild(ScreenKit.Text("PHÒNG CO-OP CỦA BẠN", VlktTheme.FontTitle, UiColors.Accent, true));
-        v.AddChild(ScreenKit.Dim("Gửi IP dưới đây cho bạn bè. Họ chọn \"Vào phòng bạn bè\" và nhập IP này."));
+        v.AddChild(ScreenKit.Dim("Bạn bè cùng Radmin VPN chọn “Vào phòng bạn bè”. Nếu chưa thấy phòng, hãy gửi địa chỉ bên dưới."));
 
         var ipRow = new HBoxContainer();
         ipRow.AddThemeConstantOverride("separation", 10);
@@ -64,9 +64,9 @@ public partial class CoopLobbyScreen : UiScreen
     public void Refresh()
     {
         var (ip, radmin) = DetectAddress();
-        _address = ip;
-        _ip.Text = ip;
-        _hint.Text = radmin ? $"Cổng {CoopNetworkManager.DefaultPort}. Radmin VPN đang hoạt động."
+        _address = Net.RoomPort == CoopNetworkManager.DefaultPort ? ip : $"{ip}:{Net.RoomPort}";
+        _ip.Text = _address;
+        _hint.Text = radmin ? $"Cổng {Net.RoomPort}. Radmin VPN đang hoạt động."
                             : "Chưa thấy địa chỉ Radmin VPN (26.x.x.x). Hãy bật Radmin VPN để bạn bè ở xa vào được.";
         _hint.AddThemeColorOverride("font_color", radmin ? UiColors.TextDim : UiColors.Warn);
         foreach (var c in _players.GetChildren()) { _players.RemoveChild(c); c.QueueFree(); }

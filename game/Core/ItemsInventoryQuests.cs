@@ -49,6 +49,9 @@ public sealed class ItemDefinition
     public int MaxSockets { get; set; } = 0;
     public int BuyPriceSilver { get; set; }
     public int SellPriceSilver { get; set; }
+    // Some definitions acquire their slot or potion rule after JSON loading.
+    private ItemCategory? _category;
+    public ItemCategory Category { get => _category ?? ItemCategoryRules.Infer(this); set => _category = value; }
     public bool IsConsumable { get; set; }
     public bool IsGem { get; set; }
     public PotionRule? Potion { get; internal set; }
@@ -60,6 +63,19 @@ public sealed class ItemDefinition
     public long GrantChanKhi { get; set; }
     public BuffDefinition? ConsumeBuff { get; set; }
     public List<StatModifier> BaseModifiers { get; set; } = new();
+    public GearRank? Rank { get; internal set; }
+    public bool IsMapMount { get; internal set; }
+    public int RequiredLevelFor(CombatEntity owner) =>
+        IsMapMount && owner.SectId == "duong_gia" ? Math.Max(1, ReqLevel - 10) : ReqLevel;
+
+    internal ItemDefinition Variant(string id, string icon)
+    {
+        var item = (ItemDefinition)MemberwiseClone();
+        item.Id = id;
+        if (icon.Length > 0) item.IconPath = icon;
+        item.BaseModifiers = new(BaseModifiers);
+        return item;
+    }
 }
 
 public sealed class ItemInstance
@@ -92,20 +108,53 @@ public sealed class Inventory
         }
     }
 
-    public int MaxBagSlots { get; set; } = 48;
+    // Bound work per network request independently of the size of the bag.
+    public const int MaxPurchaseBatch = 1000;
+    public const int DefaultBagSlots = 400;
+    public const int BagGrowStep = 8;
+    public int MaxBagSlots { get; set; } = DefaultBagSlots;
+
+    public bool HasFreeSlot(int n = 1) => true;
+
+    public void EnsureCapacity(int extra)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(extra);
+        int needed = checked(Bag.Count + extra);
+        if (needed <= MaxBagSlots) return;
+        int previous = MaxBagSlots;
+        MaxBagSlots = checked((needed + BagGrowStep - 1) / BagGrowStep * BagGrowStep);
+        System.Diagnostics.Debug.WriteLine($"[Inventory] slots {previous} -> {MaxBagSlots}");
+    }
+
+    public bool TryUnequip(EquipSlot slot, out ItemInstance? item)
+    {
+        if (!Equipped.TryGetValue(slot, out item)) return false;
+        EnsureCapacity(1);
+        Equipped.Remove(slot);
+        Bag.Add(item);
+        return true;
+    }
+
     public long Silver { get; set; } = 500; // Bạc
     public long Gold { get; set; } = 0;     // Vàng
     public List<ItemInstance> Bag { get; set; } = new();
+    public Dictionary<EquipSlot, GearSpirit> Spirits { get; set; } = new();
     public Dictionary<EquipSlot, ItemInstance> Equipped { get; set; } = new();
 
     public bool AddItem(string itemId, int qty = 1, bool stackable = true)
     {
+        if (qty <= 0) return false;
         if (stackable)
         {
             var existing = Bag.FirstOrDefault(i => i.ItemId == itemId && i.EnhanceLevel == 0 && i.SocketedGems.Count == 0);
-            if (existing != null) { existing.Quantity += qty; return true; }
+            if (existing != null)
+            {
+                if (existing.Quantity > int.MaxValue - (long)qty) return false;
+                existing.Quantity += qty;
+                return true;
+            }
         }
-        if (Bag.Count >= MaxBagSlots) return false;
+        EnsureCapacity(1);
         Bag.Add(new ItemInstance { ItemId = itemId, Quantity = qty });
         return true;
     }
@@ -146,9 +195,10 @@ public sealed class Inventory
             error = "Vật phẩm này không thể trang bị.";
             return false;
         }
-        if (owner.Level < def.ReqLevel || owner.ChuyenSinh < def.ReqChuyenSinh)
+        int requiredLevel = def.RequiredLevelFor(owner);
+        if (owner.Level < requiredLevel || owner.ChuyenSinh < def.ReqChuyenSinh)
         {
-            error = $"Yêu cầu cấp {def.ReqLevel}, Chuyển Sinh {def.ReqChuyenSinh}.";
+            error = $"Yêu cầu cấp {requiredLevel}, Chuyển Sinh {def.ReqChuyenSinh}.";
             return false;
         }
 
@@ -156,8 +206,7 @@ public sealed class Inventory
         if (inst.Quantity <= 0) { error = "Số lượng không hợp lệ."; return false; }
         if (inst.Quantity > 1)
         {
-            if (inst.EnhanceLevel != 0 || inst.SocketedGems.Count != 0 ||
-                (Equipped.ContainsKey(def.Slot) && Bag.Count >= MaxBagSlots))
+            if (inst.EnhanceLevel != 0 || inst.SocketedGems.Count != 0)
             { error = "Không thể tách trang bị trong túi."; return false; }
             inst.Quantity--;
             inst = new ItemInstance { ItemId = inst.ItemId };
@@ -165,9 +214,32 @@ public sealed class Inventory
         else Bag.Remove(inst);
         if (Equipped.TryGetValue(def.Slot, out var prev))
         {
+            EnsureCapacity(1);
             Bag.Add(prev);
         }
         Equipped[def.Slot] = inst;
+        error = "";
+        return true;
+    }
+
+    // Resolve both ends on the host. A stale target must never move an unrelated item.
+    public bool TryMoveInSection(string source, string target, bool append,
+        IReadOnlyDictionary<string, ItemDefinition> catalog, out string error)
+    {
+        ItemCategory Category(ItemInstance i) => catalog.GetValueOrDefault(i.ItemId)?.Category ?? ItemCategory.Special;
+        int from = Bag.FindIndex(i => i.InstanceId == source);
+        int to = Bag.FindIndex(i => i.InstanceId == target);
+        if (from < 0 || to < 0 || Category(Bag[from]) != Category(Bag[to]))
+        {
+            error = "Chỉ có thể di chuyển trong cùng nhóm vật phẩm.";
+            return false;
+        }
+        if (append)
+        {
+            var category = Category(Bag[from]);
+            return TryMoveBagItem(source, Bag.FindLastIndex(i => Category(i) == category), out error);
+        }
+        (Bag[from], Bag[to]) = (Bag[to], Bag[from]);
         error = "";
         return true;
     }
@@ -185,25 +257,25 @@ public sealed class Inventory
         return true;
     }
 
-    /// <summary>Tách <paramref name="qty"/> từ chồng vật phẩm thành chồng mới (cần còn ô trống và phải để lại ít nhất 1).</summary>
+    /// <summary>Tách <paramref name="qty"/> từ chồng vật phẩm thành chồng mới (phải để lại ít nhất 1).</summary>
     public bool TrySplitStack(string instanceId, int qty, out string error)
     {
         var inst = Bag.FirstOrDefault(i => i.InstanceId == instanceId);
         if (inst == null) { error = "Không tìm thấy vật phẩm trong túi."; return false; }
         if (qty < 1 || qty >= inst.Quantity) { error = "Số lượng tách không hợp lệ."; return false; }
-        if (Bag.Count >= MaxBagSlots) { error = "Túi đã đầy."; return false; }
+        EnsureCapacity(1);
         inst.Quantity -= qty;
         Bag.Insert(Bag.IndexOf(inst) + 1, new ItemInstance { ItemId = inst.ItemId, Quantity = qty });
         error = "";
         return true;
     }
 
-    /// <summary>Sắp xếp túi: trang bị trước, rồi theo độ hiếm giảm dần, tên, cường hoá giảm dần.</summary>
+    /// <summary>Sắp xếp túi: theo nhóm, rồi theo độ hiếm giảm dần, tên, cường hoá giảm dần.</summary>
     public void SortBag(IReadOnlyDictionary<string, ItemDefinition> catalog)
     {
         ItemDefinition? Def(ItemInstance i) => catalog.TryGetValue(i.ItemId, out var d) ? d : null;
         var sorted = Bag
-            .OrderBy(i => Def(i)?.Slot == EquipSlot.None ? 1 : 0)
+            .OrderBy(i => Def(i)?.Category ?? ItemCategory.Special)
             .ThenByDescending(i => (int)(Def(i)?.Rarity ?? ItemRarity.Common))
             .ThenBy(i => Def(i)?.Name ?? i.ItemId, StringComparer.CurrentCulture)
             .ThenByDescending(i => i.EnhanceLevel)
@@ -239,7 +311,7 @@ public sealed class Inventory
 
     public List<StatModifier> CollectEquipmentModifiers(
         IReadOnlyDictionary<string, ItemDefinition> catalog,
-        IReadOnlyDictionary<string, EquipmentSetDef>? sets = null)
+        IReadOnlyDictionary<string, EquipmentSetDef>? sets = null, CombatEntity? owner = null)
     {
         var mods = new List<StatModifier>();
         var setCounts = new Dictionary<string, int>();
@@ -247,28 +319,8 @@ public sealed class Inventory
         foreach (var (_, inst) in Equipped)
         {
             if (!catalog.TryGetValue(inst.ItemId, out var def)) continue;
-            double enhanceMul = 1.0 + inst.EnhanceLevel * 0.08;
-            foreach (var m in def.BaseModifiers)
-            {
-                double multiplier = enhanceMul;
-                if (def.Id.StartsWith("map_equip_49", StringComparison.Ordinal))
-                    multiplier = m.Stat is StatKey.NgoaiCong or StatKey.NoiKich ? 1.0 + inst.EnhanceLevel * 0.10 : 1.0;
-                double value = m.Value * multiplier;
-                if (def.Id.StartsWith("map_equip_", StringComparison.Ordinal) && !def.Id.StartsWith("map_equip_49", StringComparison.Ordinal))
-                    value = m.Source switch
-                    {
-                        "weapon-base" => m.Value * (1 + inst.EnhanceLevel * 0.10),
-                        "armor-base" => m.Value + 2 * inst.EnhanceLevel,
-                        _ => m.Value
-                    };
-                mods.Add(m with { Source = $"equip:{def.Id}", Value = value });
-            }
-
-            foreach (var gemId in inst.SocketedGems)
-            {
-                if (catalog.TryGetValue(gemId, out var gem))
-                    mods.AddRange(gem.BaseModifiers.Select(m => m with { Source = $"gem:{gemId}" }));
-            }
+            mods.AddRange(GearStats.Modifiers(def, inst, catalog, owner));
+            if (Spirits.TryGetValue(def.Slot, out var spirit)) mods.AddRange(spirit.Modifiers(def.Slot));
 
             if (!string.IsNullOrEmpty(def.SetId))
                 setCounts[def.SetId] = setCounts.GetValueOrDefault(def.SetId, 0) + 1;
@@ -294,6 +346,27 @@ public sealed class DropEntry
     public string ItemId { get; set; } = "";
     /// <summary>Nếu khai báo nhiều mã vật phẩm, mỗi lần rơi sẽ chọn ngẫu nhiên đồng đều 1 món (khớp GetRandomInt(a,b) trong bản gốc).</summary>
     public List<string>? PoolItemIds { get; set; }
+    public int[]? PoolWeights { get; set; }
+    public string? OtherwiseItemId { get; set; }
+    public int MinStage { get; set; } = 1;
+    public bool OnStageClear { get; set; }
+    public bool OncePerRun { get; set; }
+    public double ChancePerStage { get; set; }
+    public string? ExclusiveGroup { get; set; }
+    public int QuantityRolls { get; set; } = 1;
+    public bool AddPlayerCount { get; set; }
+
+    internal string PickItem(Random rng)
+    {
+        if (PoolItemIds is not { Count: > 0 } pool) return ItemId;
+        if (PoolWeights == null) return pool[rng.Next(pool.Count)];
+        if (PoolWeights.Length != pool.Count || PoolWeights.Any(w => w <= 0))
+            throw new InvalidOperationException($"Invalid drop weights for {pool[0]}");
+        int roll = rng.Next(PoolWeights.Sum());
+        for (int i = 0; i < pool.Count; i++)
+            if ((roll -= PoolWeights[i]) < 0) return pool[i];
+        throw new InvalidOperationException("Invalid weighted drop roll");
+    }
     public double BaseChance { get; set; } // 0..1
     /// <summary>Tăng tỉ lệ rơi theo mỗi bậc Chuyển Sinh hiệu dụng: BaseChance + ChancePerChuyenSinh * max(0, effectiveCs - ChanceCsOffset).</summary>
     public double ChancePerChuyenSinh { get; set; } = 0.0;
@@ -318,6 +391,7 @@ public sealed class DropTable
     public double SilverChance { get; set; } = 1.0; // 0..1
     public int MinSilver { get; set; }
     public int MaxSilver { get; set; }
+    public int SilverPerChuyenSinh { get; set; }
     public double GoldChance { get; set; } = 0.0; // 0..1
     public int MinGold { get; set; }
     public int MaxGold { get; set; }
@@ -331,26 +405,26 @@ public sealed class DropTable
         return (res.Silver, res.Items);
     }
 
-    public DropRollResult RollDetailed(double luckStat, Random rng, double dropRateMul = 1.0, double currencyMul = 1.0, int effectiveCs = 0)
+    public DropRollResult RollDetailed(double luckStat, Random rng, double dropRateMul = 1.0, double currencyMul = 1.0, int effectiveCs = 0, int playerCount = 1, DungeonInstance? dungeon = null, bool? stageClear = null)
     {
         double clampedRateMul = Math.Max(0.0, dropRateMul);
         double clampedCurrencyMul = Math.Max(0.0, currencyMul);
         double luckMul = 1.0 + Math.Clamp(luckStat, 0.0, 200.0) * 0.01;
 
         int silver = 0;
-        if (MaxSilver > 0 || MinSilver > 0)
+        if (stageClear != true && (MaxSilver > 0 || MinSilver > 0))
         {
             double sChance = Math.Clamp(SilverChance, 0.0, 1.0);
             if (sChance > 0.0 && (sChance >= 1.0 || rng.NextDouble() < sChance))
             {
                 int lo = Math.Max(0, MinSilver);
                 int hi = Math.Max(lo, MaxSilver);
-                silver = (int)Math.Round(rng.Next(lo, hi + 1) * clampedCurrencyMul);
+                silver = (int)Math.Round((rng.Next(lo, hi + 1) + SilverPerChuyenSinh * Math.Max(0, effectiveCs)) * clampedCurrencyMul);
             }
         }
 
         int gold = 0;
-        if (MaxGold > 0 || MinGold > 0)
+        if (stageClear != true && (MaxGold > 0 || MinGold > 0))
         {
             double gChance = Math.Clamp(GoldChance, 0.0, 1.0);
             if (gChance > 0.0 && (gChance >= 1.0 || rng.NextDouble() < gChance))
@@ -363,37 +437,37 @@ public sealed class DropTable
 
         var guaranteedDrops = new List<(string ItemId, int Qty)>();
         var optionalDrops = new List<(string ItemId, int Qty)>();
+        int stage = (dungeon?.CurrentStageIndex ?? 0) + 1;
+        HashSet<string>? claimed = null;
         foreach (var e in Entries)
         {
-            if (effectiveCs < e.MinChuyenSinh) continue;
-            bool hasPool = e.PoolItemIds is { Count: > 0 };
-            if (!hasPool && string.IsNullOrWhiteSpace(e.ItemId)) continue;
-
-            string pickedId = hasPool
-                ? e.PoolItemIds![rng.Next(e.PoolItemIds.Count)]
-                : e.ItemId;
+            if (stageClear.HasValue && e.OnStageClear != stageClear.Value) continue;
+            if (effectiveCs < e.MinChuyenSinh || stage < e.MinStage) continue;
+            if (e.OncePerRun && dungeon?.AwardedDrops.Contains(e.ItemId) == true) continue;
+            if (e.ExclusiveGroup != null && claimed?.Contains(e.ExclusiveGroup) == true) continue;
+            string pickedId = e.PickItem(rng);
             if (string.IsNullOrWhiteSpace(pickedId)) continue;
 
             int csQtyBonus = e.QtyPerChuyenSinh > 0
                 ? e.QtyPerChuyenSinh * Math.Max(0, effectiveCs - e.QtyCsOffset)
                 : 0;
-            int minQ = Math.Max(1, e.MinQty + csQtyBonus);
-            int maxQ = Math.Max(minQ, e.MaxQty + csQtyBonus);
-            int qty = rng.Next(minQ, maxQ + 1);
+            int minQ = Math.Max(1, e.MinQty);
+            int maxQ = Math.Max(minQ, e.MaxQty);
+            int qty = csQtyBonus + (e.AddPlayerCount ? Math.Max(1, playerCount) : 0);
+            for (int i = 0; i < e.QuantityRolls; i++) qty += rng.Next(minQ, maxQ + 1);
 
-            if (e.Guaranteed)
-            {
-                guaranteedDrops.Add((pickedId, qty));
-                continue;
-            }
-            double rawChance = Math.Max(0.0, e.BaseChance + e.ChancePerChuyenSinh * Math.Max(0, effectiveCs - e.ChanceCsOffset));
+            double rawChance = Math.Max(0.0, e.BaseChance + e.ChancePerStage * (stage - 1) + e.ChancePerChuyenSinh * Math.Max(0, effectiveCs - e.ChanceCsOffset));
             double chance = e.ExactChance
                 ? Math.Min(1.0, rawChance)
                 : Math.Min(1.0, rawChance * luckMul * clampedRateMul);
-            if (chance > 0.0 && rng.NextDouble() < chance)
+            if (e.Guaranteed || (chance > 0.0 && rng.NextDouble() < chance))
             {
-                optionalDrops.Add((pickedId, qty));
+                if (e.ExclusiveGroup != null) (claimed ??= new()).Add(e.ExclusiveGroup);
+                if (e.OncePerRun) dungeon?.AwardedDrops.Add(e.ItemId);
+                (e.Guaranteed ? guaranteedDrops : optionalDrops).Add((pickedId, qty));
             }
+            else if (!string.IsNullOrEmpty(e.OtherwiseItemId))
+                optionalDrops.Add((e.OtherwiseItemId, qty));
         }
 
         if (MaxDrops > 0 && optionalDrops.Count > MaxDrops)

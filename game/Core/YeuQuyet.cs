@@ -83,6 +83,33 @@ public static class YeuQuyetRules
     /// <summary>Vật phẩm map 220: Yếu Quyết Tàn Quyển (mảnh nâng Cao Cấp).</summary>
     public const int TanQuyenMapItem = 220;
 
+    // z_g applies one level and VsF(30) only to an existing, unfinished manual.
+    public static bool UseTuChan(ProgressionState player, Inventory inventory, string itemId, out string message)
+    {
+        if (player.MatTichTier <= 0 || player.MatTichLevel <= 0)
+        { message = "Bạn vẫn chưa nhận Mật Tịch!"; return false; }
+        if (player.MatTichLevel >= 100)
+        { message = "Mật Tịch đã đạt cấp độ tối đa!"; return false; }
+        if (!inventory.TryConsume(itemId, 1))
+        { message = "Không còn Tu Chân Yếu Quyết."; return false; }
+        player.MatTichLevel++;
+        player.MatTichPower += 30;
+        message = $"Mật Tịch đã tăng lên cấp {player.MatTichLevel}. Lực chiến +30.";
+        return true;
+    }
+
+    public static string UpgradeWithInventory(ProgressionState player, Inventory inventory, string piece, int index)
+    {
+        long Total() => inventory.Gold * RepeatableQuestConst.Fh + inventory.Silver;
+        return Upgrade(player, bac => Total() >= bac, bac =>
+        {
+            long remaining = Total() - bac;
+            inventory.Gold = remaining / RepeatableQuestConst.Fh;
+            inventory.Silver = remaining % RepeatableQuestConst.Fh;
+            return true;
+        }, _ => inventory.CountOf(piece), n => inventory.TryConsume(piece, n), index);
+    }
+
     public static YeuQuyetRow? Row(int b2, int index) =>
         YeuQuyetData.ByB2.TryGetValue(b2, out var rows) && index is >= 1 and <= 12 ? rows[index - 1] : null;
 

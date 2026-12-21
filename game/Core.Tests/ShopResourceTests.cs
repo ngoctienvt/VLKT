@@ -20,14 +20,12 @@ public class ShopResourceTests
         Assert.False(Buy(slot));
         Assert.Equal(gold,inv.Gold);
         state.QuanCong++;
-        inv.MaxBagSlots=0;
-        Assert.False(Buy(slot));
-        Assert.Equal(merit,state.QuanCong);
-        inv.MaxBagSlots=1;
+        InventoryCapacityTests.Fill(inv);
         Assert.True(Buy(slot));
         Assert.Equal(0,inv.Gold);
         Assert.Equal(0,state.QuanCong);
-        Assert.Equal(Db.Sandbox!.Links.Single(x=>x.ItemId==mapId).RuntimeId,Assert.Single(inv.Bag).ItemId);
+        Assert.True(inv.MaxBagSlots > 400);
+        Assert.Equal(Db.Sandbox!.Links.Single(x=>x.ItemId==mapId).RuntimeId,inv.Bag.Last().ItemId);
     }
 
     [Theory]
@@ -40,10 +38,7 @@ public class ShopResourceTests
         inv.MaxBagSlots=1;
         Assert.True(inv.AddItem("map_item_158"));
         state.CraftResources["bat-quai:map_item_158"]=1;
-        Assert.False(Buy(slot));
-        Assert.Equal(2*gold,inv.Gold);
-        Assert.Equal(1,state.CraftResources["bat-quai:map_item_158"]);
-        inv.MaxBagSlots=3;
+        Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(slot));
         Assert.Equal(0,state.CraftResources["bat-quai:map_item_158"]);
         Assert.Contains(inv.Bag,x=>x.ItemId=="map_item_158");
@@ -63,10 +58,11 @@ public class ShopResourceTests
     public void ShopChargesPerPackAndDeliversAllUnits(int id,int mapId,int price)
     {
         var slot=Db.NpcCatalog.GetShopSlot(id)!;
-        inv.MaxBagSlots=1;
+        InventoryCapacityTests.Fill(inv);
         inv.Gold=price*11;
         Assert.True(Buy(id));
-        var stack=Assert.Single(inv.Bag);
+        Assert.Equal(408, inv.MaxBagSlots);
+        var stack=inv.Bag.Last();
         Assert.Equal(Db.Sandbox!.Links.Single(x=>x.ItemId==mapId).RuntimeId,stack.ItemId);
         Assert.Equal(10,stack.Quantity);
         Assert.Equal(price*10,inv.Gold);
@@ -98,12 +94,9 @@ public class ShopResourceTests
         state.GuildFund--;
         Assert.False(Buy(id));
         state.GuildFund++;
-        inv.MaxBagSlots=2;
-        Assert.False(Buy(id));
-        Assert.Equal(2,inv.Bag.Count);
-        Assert.Equal(slot.PointCost,state.GuildFund);
-        inv.MaxBagSlots=3;
+        InventoryCapacityTests.Fill(inv);
         Assert.True(Buy(id));
+        Assert.True(inv.MaxBagSlots > 400);
         Assert.Equal(slot.PointCost/5,state.GuildFund);
         Assert.Contains(inv.Bag,x=>x.ItemId=="map_item_377");
         Assert.DoesNotContain(inv.Bag,x=>x.ItemId=="map_item_379");
@@ -169,7 +162,7 @@ public class ShopResourceTests
 
     [Theory]
     [InlineData(0)] [InlineData(1)] [InlineData(2)] [InlineData(3)] [InlineData(4)]
-    public void FruitUsesBothHerbsOnlyWhenBagHasSpace(int tier)
+    public void FruitUsesBothHerbsWithAutomaticBagGrowth(int tier)
     {
         int first=2*tier+1, fruit=592+tier;
         state.MilitarySupplies[3]=10;
@@ -185,9 +178,7 @@ public class ShopResourceTests
         Assert.Equal(0,inv.Silver);
         Assert.Equal(0,state.MilitarySupplies[3]);
         inv.MaxBagSlots=0;
-        Assert.False(Buy(fruit));
-        Assert.Equal(10,state.CraftResources.Values.Sum());
-        inv.MaxBagSlots=1;
+        Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(fruit));
         Assert.Equal(0,state.CraftResources.Values.Sum());
         Assert.Equal(Db.Sandbox!.Links.Single(x=>x.ItemId==384+tier).RuntimeId,Assert.Single(inv.Bag).ItemId);
@@ -262,9 +253,7 @@ public class ShopResourceTests
     {
         state.HiepNghia=cost;
         inv.MaxBagSlots=0;
-        Assert.False(Buy(slot));
-        Assert.Equal(cost,state.HiepNghia);
-        inv.MaxBagSlots=1;
+        Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(slot));
         Assert.Equal(0,state.HiepNghia);
         var item=Assert.Single(inv.Bag);
@@ -333,13 +322,11 @@ public class ShopResourceTests
     [InlineData(393,4,244)]
     [InlineData(394,8,245)]
     [InlineData(400,20,427)]
-    public void TomeExchangeRequiresSpaceBeforeConsumingFragments(int slot,int cost,int book)
+    public void TomeExchangeConsumesFragmentsAtCapacity(int slot,int cost,int book)
     {
         inv.MaxBagSlots=1;
         Assert.True(inv.AddItem("map_item_242",cost));
-        Assert.False(Buy(slot));
-        Assert.Equal(cost,Assert.Single(inv.Bag).Quantity);
-        inv.MaxBagSlots=2;
+        Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(slot));
         var result=Assert.Single(inv.Bag);
         Assert.Equal($"map_item_{book}",result.ItemId);
@@ -363,9 +350,7 @@ public class ShopResourceTests
         player.Branch=branch;
         state.HiepNghia=299;
         inv.MaxBagSlots=0;
-        Assert.False(Buy(587));
-        Assert.Equal(299,state.HiepNghia);
-        inv.MaxBagSlots=1;
+        Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(587));
         Assert.Equal(0,state.HiepNghia);
         var item=Assert.Single(inv.Bag);
@@ -466,11 +451,7 @@ public class ShopResourceTests
         Assert.False(Buy(115));
         state.MatchKills=6400;
         Assert.False(Buy(116));
-        inv.MaxBagSlots=1;
-        Assert.False(Buy(115));
-        Assert.Empty(inv.Bag);
-        Assert.Empty(state.ClaimedRewards);
-        inv.MaxBagSlots=24;
+        InventoryCapacityTests.Fill(inv);
         Assert.True(Buy(115));
         Assert.Equal(1010,inv.Gold);
         Assert.Equal(2000,state.ChanKhi);
@@ -480,9 +461,7 @@ public class ShopResourceTests
         state.HoatBat=1500;
         Assert.True(Buy(119));
         inv.MaxBagSlots=inv.Bag.Count;
-        Assert.False(Buy(120));
         Assert.Empty(state.GemStock);
-        inv.MaxBagSlots=24;
         Assert.True(Buy(120));
         Assert.True(Buy(121));
         state.TotalHoatBat=9999;
@@ -498,7 +477,7 @@ public class ShopResourceTests
     }
 
     [Fact]
-    public void LifetimeActivitySurvivesSpendingAndFinalRewardNeedsSpace()
+    public void LifetimeActivitySurvivesSpendingAndFinalRewardGrowsBag()
     {
         state.AddPoint("hoat_bat",5999);
         Assert.False(Buy(122));
@@ -506,9 +485,8 @@ public class ShopResourceTests
         state.AddPoint("hoat_bat",-36000);
         inv.MaxBagSlots=1;
         for(int i=1;i<=5;i++) Assert.True(Buy(122));
-        Assert.False(Buy(122));
         Assert.Equal(25,Assert.Single(inv.Bag).Quantity);
-        inv.MaxBagSlots=2;
+        inv.MaxBagSlots=inv.Bag.Count;
         Assert.True(Buy(122));
         Assert.False(Buy(122));
         Assert.Equal(3100,inv.Gold);
@@ -522,18 +500,14 @@ public class ShopResourceTests
     public void RebirthMilestonesAreOrderedAndAtomic()
     {
         state.ChuyenSinh=12;
-        inv.MaxBagSlots=2;
-        Assert.False(Buy(51));
-        Assert.Empty(state.ClaimedRewards);
-        Assert.Empty(inv.Bag);
-        Assert.Equal(1000,inv.Gold);
-        inv.MaxBagSlots=5;
+        InventoryCapacityTests.Fill(inv);
         Assert.False(Buy(52));
         foreach(int id in new[]{51,52,53,54,55,56,419,420,640,641,739,740})
         {
             Assert.True(Buy(id));
             Assert.False(Buy(id));
         }
+        Assert.True(inv.MaxBagSlots > 400);
         Assert.Equal(4120,inv.Gold);
         Assert.Equal(0,state.ChanKhi);
         Assert.Equal(760000,state.GuildFund);
@@ -631,13 +605,11 @@ public class ShopResourceTests
     [InlineData(83,StatKey.SucManh,80)] [InlineData(84,StatKey.NoiCong,80)]
     [InlineData(85,StatKey.TiLeDocSatPct,0.25)] [InlineData(86,StatKey.ThanPhap,80)]
     [InlineData(87,StatKey.GanCot,80)] [InlineData(88,StatKey.MayMan,33)]
-    public void ThaiHuExchangeRequiresFreeSlotBeforeSpending(int slot,StatKey stat,double value)
+    public void ThaiHuExchangeWorksAtCapacity(int slot,StatKey stat,double value)
     {
         inv.MaxBagSlots=8;
         for(int i=153;i<=160;i++) Assert.True(inv.AddItem($"map_item_{i}"));
-        Assert.False(Buy(slot));
-        Assert.Equal(8,inv.Bag.Count);
-        inv.MaxBagSlots=9;
+        Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(slot));
         var gear=Db.Items[Assert.Single(inv.Bag).ItemId];
         Assert.Equal(slot<86 ? EquipSlot.Ring1 : EquipSlot.Ring2,gear.Slot);
@@ -733,9 +705,7 @@ public class ShopResourceTests
         Assert.True(inv.AddItem("map_item_160",3));
         Assert.True(Buy(slot));
         Assert.Equal(slot-496,Assert.Single(state.JianghuTomes));
-        Assert.False(Buy(slot));
         Assert.All(inv.Bag,i=>Assert.Equal(2,i.Quantity));
-        inv.MaxBagSlots=9;
         Assert.True(Buy(slot));
         Assert.Equal(1,inv.Bag.Single(i=>i.ItemId=="map_item_242").Quantity);
         Assert.True(Buy(slot));
@@ -795,17 +765,15 @@ public class ShopResourceTests
     }
 
     [Fact]
-    public void FiveColorPointsChargedOnceOnlyAfterSpaceCheck()
+    public void FiveColorPointsChargedOnceAtCapacity()
     {
-        // z14 → VfZ(16): lần đầu mở khóa Mật Tịch Giang Hồ (không cần ô trống), trùng thì 4 Mảnh Mật Tịch cần ô trống.
+        // z14 → VfZ(16): lần đầu mở khóa Mật Tịch Giang Hồ (không cần ô trống), trùng thì 4 Mảnh Mật Tịch.
         state.NguSacChiTinh=12;
         inv.MaxBagSlots=0;
         Assert.True(Buy(694));
         Assert.Equal(6,state.NguSacChiTinh);
         Assert.Equal(1,JianghuTomeRules.Level(state,16));
-        Assert.False(Buy(694));
-        Assert.Equal(6,state.NguSacChiTinh);
-        inv.MaxBagSlots=1;
+        Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(694));
         Assert.Equal(0,state.NguSacChiTinh);
         Assert.Equal(4,Assert.Single(inv.Bag).Quantity);

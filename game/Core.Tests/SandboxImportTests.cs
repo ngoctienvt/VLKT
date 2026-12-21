@@ -33,7 +33,7 @@ public class SandboxImportTests
 
     [Theory]
     [InlineData("luong_son_bac",9)] [InlineData("sat_thu_duong",18)]
-    [InlineData("tang_kiem",6)] [InlineData("nhat_pham_duong",4)]
+    [InlineData("tang_kiem",7)] [InlineData("nhat_pham_duong",5)] [InlineData("tu_quang_cac",6)]
     [InlineData("thai_hu",10)] [InlineData("thien_mon_tran",5)] [InlineData("thu_vien_thach_co",5)]
     public void GuaranteedStageLootSurvivesFullBag(string dungeon,int checkpoint)
     {
@@ -43,8 +43,8 @@ public class SandboxImportTests
         Assert.Empty(data.DeliverCheckpoint(dungeon,checkpoint-1,inv,rng));
         var items=data.DeliverCheckpoint(dungeon,checkpoint,inv,rng);
         Assert.Contains(items,id=>data.Links.Any(x=>x.RuntimeId==id && x.ItemId is >=497 and <=501));
-        Assert.Equal(dungeon=="thai_hu" ? 2 : 1,inv.PendingStageRewards.Count);
-        inv.MaxBagSlots=2;
+        Assert.Empty(inv.PendingStageRewards);
+        Assert.Equal(8, inv.MaxBagSlots);
         inv.DeliverStageRewards();
         inv.DeliverStageRewards();
         Assert.Empty(inv.PendingStageRewards);
@@ -68,11 +68,11 @@ public class SandboxImportTests
     }
 
     [Theory]
-    [InlineData("tang_kiem",10,8,6,15,15,7)]
+    [InlineData("tang_kiem",10,8,7,15,15,8)]
     [InlineData("thai_hu",8,15,10,8,15,15)]
     [InlineData("thien_mon_tran",3,5,5,9,12,5)]
     [InlineData("thu_vien_thach_co",7,6,5,13,15,6)]
-    [InlineData("nhat_pham_duong",8,5,4,14,15,4)]
+    [InlineData("nhat_pham_duong",8,5,5,14,15,5)]
     [InlineData("luong_son_bac",8,13,9,14,15,13)]
     public void ActivityUsesMapCheckpointsAndSkipsWaveOnlyStages(string id,int cs,int stages,
         int checkpoint,int regular,int bonus,int lastPaid)
@@ -81,7 +81,7 @@ public class SandboxImportTests
         Assert.Equal(stages,run.ActiveStages.Count);
         for(int stage=1;stage<=stages;stage++)
         {
-            bool skip=stage>lastPaid || (id=="luong_son_bac" && stage is >=2 and <=5);
+            bool skip=stage>lastPaid || (id=="tang_kiem" && stage==6) || (id=="nhat_pham_duong" && stage==1) || (id=="luong_son_bac" && stage is >=2 and <=5);
             Assert.Equal(skip ? 0 : regular+(stage==checkpoint ? bonus : 0),run.TakeStageActivity());
             Assert.Equal(0,run.TakeStageActivity());
             Assert.True(run.CompleteCurrentStage());

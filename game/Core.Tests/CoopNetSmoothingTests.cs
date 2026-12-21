@@ -106,6 +106,30 @@ public class CoopNetSmoothingTests
     }
 
     [Fact]
+    public void Predictor_ChaseStopsAtAttackRange()
+    {
+        var p = new LocalMovePredictor();
+        p.Reconcile(0, 0);
+        Assert.True(p.Order(null, 10, 0, stopWithin: 2.5));
+        for (int i = 0; i < 300; i++) p.Step(null, 1 / 60.0, 5, true);
+        Assert.InRange(p.X, 7.5 - 1e-9, 7.5 + 5 / 60.0);
+        Assert.False(p.IsMoving);
+    }
+
+    [Fact]
+    public void Predictor_ChaseInsideRangeOnlyTurns()
+    {
+        var p = new LocalMovePredictor();
+        p.Reconcile(0, 0);
+        Assert.True(p.Order(null, 0, 2, stopWithin: 2.5));
+        Assert.False(p.IsMoving);
+        Assert.True(p.Active);
+        Assert.Equal(-90, p.FacingDeg, 6);
+        p.Step(null, 1 / 60.0, 5, true);
+        Assert.Equal((0.0, 0.0), (p.X, p.Z));
+    }
+
+    [Fact]
     public void LiveSelf_CarriesWalletExpAndMovement()
     {
         var inv = new Inventory { Silver = 1234, Gold = 56 };

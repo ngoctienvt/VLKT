@@ -25,7 +25,9 @@ public partial class PauseMenu : GameWindow
         col.AddChild(ScreenKit.Big("Phím tắt", () => { _main.Ui.Windows.Close("pause"); _main.Ui.Windows.Open("keybinds"); }, 300));
         col.AddChild(ScreenKit.Big("Lưu game", () => { _main.Net.SendChatOrCommand("-save"); _main.Ui.Windows.Close("pause"); }, 300));
         col.AddChild(ScreenKit.Big("Về Biện Kinh", () => ConfirmDialog.Ask("Dịch chuyển về Biện Kinh?", () => { _main.Ui.Windows.Close("pause"); _main.TeleportLocalPlayerToZone("bien_kinh"); }), 300));
-        col.AddChild(ScreenKit.Big("Thoát ra menu chính", () => ConfirmDialog.Ask("Lưu và quay về màn hình chính?", () => { _main.Net.Disconnect(); GetTree().ReloadCurrentScene(); }, "Thoát ra"), 300));
-        col.AddChild(ScreenKit.Big("Thoát game", () => ConfirmDialog.Ask("Lưu và thoát game?", () => { _main.Net.SendChatOrCommand("-save"); GetTree().Quit(); }, "Thoát"), 300));
+        col.AddChild(ScreenKit.Big("Thoát ra menu chính", () => ConfirmDialog.Ask("Lưu và quay về màn hình chính?",
+            () => _main.Net.SaveAndLeave(() => { _main.Net.Disconnect(); GetTree().ReloadCurrentScene(); }), "Thoát ra"), 300));
+        col.AddChild(ScreenKit.Big("Thoát game", () => ConfirmDialog.Ask("Lưu và thoát game?",
+            () => _main.Net.SaveAndLeave(() => GetTree().Quit()), "Thoát"), 300));
     }
 }

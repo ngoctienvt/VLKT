@@ -12,9 +12,12 @@ namespace VLKT.World;
 /// </summary>
 public partial class Wc3Camera : Node3D
 {
-    [Export] public float MinDistance { get; set; } = 18f;
-    [Export] public float MaxDistance { get; set; } = 85f;
-    [Export] public float Distance { get; set; } = 36f;
+    // Gần hơn bản cũ (36) để nhân vật cao ~120 px trên màn 1080p ở mức mặc định.
+    [Export] public float MinDistance { get; set; } = 14f;
+    [Export] public float MaxDistance { get; set; } = 52f;
+    [Export] public float Distance { get; set; } = 26f;
+    /// <summary>Mỗi nấc cuộn chuột nhân/chia khoảng cách cho hệ số này (zoom tỉ lệ, gần không giật).</summary>
+    [Export] public float ZoomStepFactor { get; set; } = 0.92f;
     [Export] public float PitchDegrees { get; set; } = 56f;
     [Export] public float PanSpeed { get; set; } = 32f;
     [Export] public float EdgeMarginPx { get; set; } = 14f;
@@ -46,6 +49,9 @@ public partial class Wc3Camera : Node3D
     private bool _lockOnHero;
     private const string SettingsPath = "user://settings.cfg";
     private bool _middleDragging;
+    /// <summary>Giây còn lại trước khi ghi mức zoom vào settings.cfg (chờ người chơi ngừng cuộn); âm = không chờ ghi.</summary>
+    private float _zoomSaveDelay = -1f;
+    private const float ZoomSaveDebounceSec = 0.5f;
 
     public override void _Ready()
     {
@@ -62,7 +68,11 @@ public partial class Wc3Camera : Node3D
             listener.MakeCurrent();
         }
         var cfg = new ConfigFile();
-        if (cfg.Load(SettingsPath) == Error.Ok) _lockOnHero = (bool)cfg.GetValue("camera", "lock_on_hero", false);
+        if (cfg.Load(SettingsPath) == Error.Ok)
+        {
+            _lockOnHero = (bool)cfg.GetValue("camera", "lock_on_hero", false);
+            Distance = Mathf.Clamp((float)(double)cfg.GetValue("camera", "distance", (double)Distance), MinDistance, MaxDistance);
+        }
         ApplyCameraTransform();
     }
 
@@ -85,16 +95,8 @@ public partial class Wc3Camera : Node3D
     {
         if (@event is InputEventMouseButton mb)
         {
-            if (mb.ButtonIndex == MouseButton.WheelUp && mb.Pressed)
-            {
-                Distance = Mathf.Clamp(Distance - 2.2f, MinDistance, MaxDistance);
-                ApplyCameraTransform();
-            }
-            else if (mb.ButtonIndex == MouseButton.WheelDown && mb.Pressed)
-            {
-                Distance = Mathf.Clamp(Distance + 2.2f, MinDistance, MaxDistance);
-                ApplyCameraTransform();
-            }
+            if (mb.ButtonIndex == MouseButton.WheelUp && mb.Pressed) ZoomByWheel(ZoomStepFactor);
+            else if (mb.ButtonIndex == MouseButton.WheelDown && mb.Pressed) ZoomByWheel(1f / ZoomStepFactor);
             else if (mb.ButtonIndex == MouseButton.Middle)
             {
                 _middleDragging = mb.Pressed && (!_lockOnHero || FreeCam);
@@ -122,9 +124,26 @@ public partial class Wc3Camera : Node3D
         }
     }
 
+    private void ZoomByWheel(float factor)
+    {
+        Distance = Mathf.Clamp(Distance * factor, MinDistance, MaxDistance);
+        ApplyCameraTransform();
+        _zoomSaveDelay = ZoomSaveDebounceSec;
+    }
+
+    /// <summary>Ghi mức zoom người chơi chọn, giữ nguyên các mục khác trong settings.cfg.</summary>
+    private void SaveZoom()
+    {
+        var cfg = new ConfigFile();
+        cfg.Load(SettingsPath);
+        cfg.SetValue("camera", "distance", (double)Distance);
+        cfg.Save(SettingsPath);
+    }
+
     public override void _Process(double delta)
     {
         float dt = (float)delta;
+        if (_zoomSaveDelay >= 0f && (_zoomSaveDelay -= dt) < 0f) SaveZoom();
         Vector3 move = Vector3.Zero;
 
         if (Input.IsKeyPressed(Key.Up)) move.Z -= 1;

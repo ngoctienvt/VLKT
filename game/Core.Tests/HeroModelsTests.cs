@@ -17,6 +17,13 @@ public class HeroModelsTests
     [InlineData("duong_gia", "war3mapImported/hero_duonggiathuong6.glb")]
     public void BranchModel_FromJassHeroUnits(string key, string glb) => Assert.Equal(glb, HeroModels.For(key));
 
+    [Theory]
+    [InlineData("minh_giao:thanh_chien", "Trương Vô Kỵ", true)]
+    [InlineData("minh_giao:tran_binh", "Trương Vô Kỵ", false)]
+    [InlineData("minh_giao:thanh_chien", "Hiệp Khách", false)]
+    public void WujiModelRequiresNameAndBranch(string sect, string name, bool expected)
+        => Assert.Equal(expected, HeroModels.IsWuji(sect, name));
+
     [Fact]
     public void EmptyKey_HasNoModel() => Assert.Null(HeroModels.For(""));
 }

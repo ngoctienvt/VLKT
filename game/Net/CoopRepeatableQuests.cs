@@ -88,6 +88,21 @@ public partial class CoopNetworkManager
         return res.Message;
     }
 
+    /// <summary>Bỏ qua chuỗi Tân Thủ (người chơi lại): hoàn tất mọi bước còn lại và nhận đủ phần thưởng.</summary>
+    public string ActionTanThuSkip(long peerId)
+    {
+        if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
+        var env = BuildRepeatableEnv(s);
+        int levelBefore = s.Entity.Level;
+        var res = TanThuRules.SkipAll(env);
+        if (s.Entity.Level > levelBefore || res.Ok)
+        {
+            RefreshEntityModifiers(s);
+            OnAudioEvent?.Invoke(s.Entity.Level > levelBefore ? "levelup" : "quest_complete");
+        }
+        return res.Message;
+    }
+
     /// <summary>Ghi nhận kết liễu quái cho Sư Môn và bước thí luyện Tân Thủ.</summary>
     private void RecordRepeatableKill(PlayerSession killer, string unitTypeId)
     {

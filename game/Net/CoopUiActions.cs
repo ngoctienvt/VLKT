@@ -156,7 +156,7 @@ public partial class CoopNetworkManager
             case "respawn_town": msg = ActionRespawn(s, false); break;
             case "respawn_here": msg = ActionRespawn(s, true); break;
             case "respawn_daibi": msg = ActionAcceptDaiBi(s); break;
-            case "move": msg = s.Inventory.TryMoveBagItem(a, n, out var mvErr) ? "" : mvErr; break;
+            case "move": msg = s.Inventory.TryMoveInSection(a, b, n == 1, Content.Items, out var mvErr) ? "" : mvErr; break;
             case "split": msg = s.Inventory.TrySplitStack(a, n, out var spErr) ? "Đã tách chồng vật phẩm." : spErr; break;
             case "sort": s.Inventory.SortBag(Content.Items); msg = "Đã sắp xếp túi."; break;
             case "socket": msg = s.Inventory.TrySocketGem(a, b, Content.Items, out var skErr) ? "Đã khảm đá vào trang bị." : skErr; break;
@@ -176,7 +176,13 @@ public partial class CoopNetworkManager
             case "acupoint": msg = ActionUpgradeAcupoint(peerId, a); break;
             case "dandien_absorb": msg = ActionAbsorbChanKhi(peerId, a == "bulk"); break;
             case "kinhmach_reset": msg = ActionResetKinhMach(peerId); break;
-            case "companion": msg = ActionToggleCompanion(peerId); break;
+            case "companion":
+                msg = ActionToggleCompanion(peerId, n);
+                break;
+            case "companion_advance":
+                msg = s.Progression.CompanionTraining.Advance(BuildRepeatableEnv(s));
+                RefreshEntityModifiers(s);
+                break;
             case "teleport": msg = ActionTeleport(peerId, a); break;
             case "heal": msg = ActionHealFull(peerId); break;
             case "craft_gear":
@@ -199,6 +205,7 @@ public partial class CoopNetworkManager
             case "dungeon_next_stage": msg = ActionDungeonNpcAdvance(peerId); break;
             case "direct_upgrade": msg = ActionDirectNpcUpgrade(peerId, n); break;
             case "npc_talk": msg = ActionNpcTalk(peerId, a); break;
+            case "tanthu_skip": msg = ActionTanThuSkip(peerId); break;
             case "comau_feed": msg = ActionCoMauFeed(s, a); break;
             case "cao_thu": msg = ActionCaoThu(s, a, b); break;
             case "tu_linh": msg = ActionTuLinh(s, a); break;
@@ -207,7 +214,10 @@ public partial class CoopNetworkManager
             case "event_npc": msg = ActionEventNpc(s, a, b); break;
             case "jianghu": msg = ActionJianghu(s, a, n); break;
             case "danh_hieu": msg = ActionTitle(s, a, n); break;
-            case "save": SavePlayer(s); return new UiActionResult(true, "save.ok", "Đã lưu nhân vật.");
+            case "save":
+                if (s.IsDebugTestMode) return new UiActionResult(false, "save.test", "Test Nhanh không lưu tiến trình.");
+                SavePlayer(s);
+                return new UiActionResult(true, "save.ok", "Đang lưu nhân vật trên máy bạn.");
             default: return new UiActionResult(false, kind + ".unknown", "Thao tác không được hỗ trợ.");
         }
         // Thành công = trạng thái nhân vật thực sự đổi (không đoán theo chữ trong thông báo)
@@ -245,7 +255,8 @@ public partial class CoopNetworkManager
             s.Quests.Count, s.Quests.Count(q => q.TurnedIn), s.ZoneId, s.Companion != null,
             p.ChuyenSinh, p.HoaCanhLevel, p.HoaCanhMeridian, p.HoaCanhExp, p.KinhMachPoints, p.Acupoints.Values.Sum(),
             p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
-            p.MatTichTier, p.MatTichLevel, p.TranPhaiBookLevel,
+            p.CompanionTraining.Level, p.CompanionTraining.Active?.Type, p.MatTichTier, p.MatTichLevel, p.TranPhaiBookLevel,
+            string.Join(',', p.YeuQuyetSlots), string.Join(',', p.YeuQuyetCaoCap),
             p.GuildFund, p.TichLuy, p.CongTrang, p.QuanCong, p.SuMonPoints, p.HiepNghia, p.HeroMedals, p.EventPoints, p.MocNhanPoints, p.HoatBat, p.NguSacChiTinh, p.CsPath.ToString(),
             ActiveDungeon?.InstanceId ?? "", ActiveDungeon?.CurrentStageIndex ?? -1, ActiveDungeon?.IsCompleted ?? false,
             ActiveDungeon?.Def.Id ?? "", ActiveDungeon?.Difficulty.ToString() ?? "",
@@ -300,11 +311,8 @@ public partial class CoopNetworkManager
     public string ActionUnequip(long peerId, string slotName)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
-        if (!Enum.TryParse<EquipSlot>(slotName, out var slot) || !s.Inventory.Equipped.TryGetValue(slot, out var inst))
+        if (!Enum.TryParse<EquipSlot>(slotName, out var slot) || !s.Inventory.TryUnequip(slot, out var inst) || inst == null)
             return "Ô trang bị trống.";
-        if (s.Inventory.Bag.Count >= s.Inventory.MaxBagSlots) return "Túi đồ đã đầy, không thể tháo.";
-        s.Inventory.Equipped.Remove(slot);
-        s.Inventory.Bag.Add(inst);
         RefreshEntityModifiers(s);
         string name = Content.Items.GetValueOrDefault(inst.ItemId)?.Name ?? "trang bị";
         return $"Đã tháo {name}.";
@@ -338,6 +346,7 @@ public partial class CoopNetworkManager
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
         if (!Content.Items.TryGetValue(itemId, out var item)) return "Không tìm thấy vật phẩm.";
+        if (qty <= 0 || qty > Inventory.MaxPurchaseBatch) return "Số lượng mua không hợp lệ.";
         long total = (long)item.BuyPriceSilver * qty;
         if (s.Inventory.Silver < total) return $"Không đủ bạc (cần {UiTextFormatter.Number(total)}).";
         bool stackable = item.Slot == EquipSlot.None;
@@ -348,7 +357,7 @@ public partial class CoopNetworkManager
             else if (!s.Inventory.AddItem(item.Id, 1, false)) break;
             bought++;
         }
-        if (bought == 0) return "Túi đồ đã đầy.";
+        if (bought == 0) return "Không thể thêm vào chồng vật phẩm.";
         long paid = (long)item.BuyPriceSilver * bought;
         s.Inventory.Silver -= paid;
         OnAudioEvent?.Invoke("gold");
@@ -648,13 +657,18 @@ public partial class CoopNetworkManager
         if (zone == null) return "Không tìm thấy khu vực.";
         var (tx, tz) = ResolveWalkablePos(zone.DefaultSpawnGodot.X, zone.DefaultSpawnGodot.Z);
         MoveSessionTo(s, zone.Id, tx, tz, zone.DisplayName);
-        if (ActiveDungeon != null && !zone.IsDungeon && !Sessions.Values.Any(p => p.ZoneId == ActiveDungeonZoneId))
+        if (!zone.IsDungeon) ClearEmptyDungeon();
+        return $"Đã tới {UiTextFormatter.Zone(zone.Id)}.";
+    }
+
+    private void ClearEmptyDungeon()
+    {
+        if (ActiveDungeon != null && !Sessions.Values.Any(p => p.ZoneId == ActiveDungeonZoneId))
         {
             ClearDungeonMobs();
             ActiveDungeon = null;
             ActiveDungeonZoneId = "";
         }
-        return $"Đã tới {UiTextFormatter.Zone(zone.Id)}.";
     }
 
     internal void NotifyPeerTeleported(long peerId, string zoneId, float x, float z, string bannerText)
@@ -693,14 +707,7 @@ public partial class CoopNetworkManager
     {
         if (!IsHost || peerId == 1 || !Sessions.TryGetValue(peerId, out var s)) return;
         var e = s.Entity;
-        var save = new CharacterSaveData
-        {
-            PlayerId = s.PlayerId, CharacterName = e.Name, SectId = e.SectId, Branch = e.Branch, ZoneId = s.ZoneId,
-            PosX = e.X, PosZ = e.Z, Level = e.Level, Exp = e.Exp, SkillPoints = e.SkillPoints,
-            CurrentHp = e.CurrentHp, CurrentMp = e.CurrentMp, Potentials = e.Potentials, SkillLevels = e.SkillLevels,
-            Inventory = s.Inventory, Progression = s.Progression, Quests = s.Quests,
-            AutoCastSkillId = s.AutoCastSkillId,
-        };
+        var save = Capture(s);
         var dto = new PlayerStateDto
         {
             SaveJson = JsonSerializer.Serialize(save), ZoneId = s.ZoneId, IsDebugTestMode = s.IsDebugTestMode,
@@ -709,6 +716,7 @@ public partial class CoopNetworkManager
         // Nén + kênh riêng: gói nhân vật lớn (vài chục KB) không chặn hàng đợi tin cậy của lệnh ra chiêu / hiệu ứng.
         RpcId(peerId, MethodName.RpcPlayerState, NetCodec.Pack(JsonSerializer.Serialize(dto)));
         var (major, minor) = PersistentSignature(s);
+        if (_lastPushedSignature.GetValueOrDefault(peerId).Major != major) Checkpoint(s);
         _lastPushedSignature[peerId] = (major, minor, Time.GetTicksMsec());
     }
 

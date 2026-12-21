@@ -13,7 +13,8 @@ public partial class CharacterSelectScreen : UiScreen
     public FrontEndMode Mode { get; set; }
     public string SaveRoot { get; set; } = "";
     public ContentDatabase Content { get; set; } = null!;
-    public bool TestQuick { get; set; } = true;
+    public bool TestQuick { get; set; }
+    private Label _hint = null!;
     public Action? OnCreate;
     public Action<CharacterChoice, bool>? OnPlay;
 
@@ -29,7 +30,7 @@ public partial class CharacterSelectScreen : UiScreen
         var root = new VBoxContainer();
         root.AddThemeConstantOverride("separation", 12);
         root.AddChild(ScreenKit.Text("CHỌN NHÂN VẬT", VlktTheme.FontTitle, UiColors.Accent, true));
-        root.AddChild(ScreenKit.Dim(ModeHint()));
+        root.AddChild(_hint = ScreenKit.Dim(ModeHint()));
 
         var cols = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         cols.AddThemeConstantOverride("separation", 18);
@@ -59,8 +60,8 @@ public partial class CharacterSelectScreen : UiScreen
 
     private string ModeHint() => Mode switch
     {
-        FrontEndMode.Host => "Chọn nhân vật để mở phòng co-op. Bạn bè sẽ vào bằng IP Radmin của bạn.",
-        FrontEndMode.Join => "Chọn nhân vật để vào phòng của bạn bè.",
+        FrontEndMode.Host => "Bạn bè cùng Radmin VPN có thể tìm phòng. Khi bạn thoát, phòng này sẽ đóng.",
+        FrontEndMode.Join => "Mang nhân vật trên máy bạn vào phòng. Tiến trình tự lưu trên máy bạn.",
         _ => "Chọn nhân vật để chơi một mình.",
     };
 
@@ -68,6 +69,7 @@ public partial class CharacterSelectScreen : UiScreen
 
     public void Reload()
     {
+        _hint.Text = ModeHint();
         _slots = SaveSlotCatalog.List(SaveRoot);
         foreach (var c in _list.GetChildren()) c.QueueFree();
         var prev = _selected?.PlayerId;
@@ -95,9 +97,7 @@ public partial class CharacterSelectScreen : UiScreen
     private void ShowDetail()
     {
         foreach (var c in _detail.GetChildren()) { _detail.RemoveChild(c); c.QueueFree(); }
-        var (tools, check) = ScreenKit.TestToolsBox(TestQuick, _selected != null
-            ? "Đang bật: nhân vật được nạp lại ở Cấp 100 và khi lưu sẽ GHI ĐÈ tiến trình đã lưu. Tắt để chơi tiếp đúng tiến trình cũ."
-            : "");
+        var (tools, check) = ScreenKit.TestToolsBox(TestQuick);
         check.Toggled += on => { TestQuick = on; };
 
         if (_selected == null)

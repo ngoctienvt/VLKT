@@ -20,6 +20,8 @@ public sealed class LocalMovePredictor
     public const double SettleSeconds = 0.6;
 
     private readonly Queue<(double x, double z)> _waypoints = new();
+    private (double x, double z) _goal;
+    private double _stopWithin;
     private readonly List<(double t, double x, double z)> _trail = new();
     private double _clock, _settle;
 
@@ -31,11 +33,25 @@ public sealed class LocalMovePredictor
     public bool IsMoving => Active && _waypoints.Count > 0;
     public double FacingDeg { get; private set; }
 
-    /// <summary>Lệnh đi mới từ người chơi. Trả false khi không tìm được đường (để host tự xử lý).</summary>
-    public bool Order(PathingMap? map, double goalX, double goalZ)
+    /// <summary>
+    /// Lệnh đi mới từ người chơi. Trả false khi không tìm được đường (để host tự xử lý).
+    /// <paramref name="stopWithin"/> &gt; 0: dừng khi còn cách đích chừng đó (đuổi tới tầm đánh như host).
+    /// </summary>
+    public bool Order(PathingMap? map, double goalX, double goalZ, double stopWithin = 0)
     {
         if (!HasPosition) return false;
+        _goal = (goalX, goalZ);
+        _stopWithin = Math.Max(0, stopWithin);
         _waypoints.Clear();
+        if (_stopWithin > 0 && Math.Sqrt((goalX - X) * (goalX - X) + (goalZ - Z) * (goalZ - Z)) <= _stopWithin)
+        {
+            // Đã trong tầm: không đi, chỉ quay mặt về mục tiêu.
+            FacingDeg = Math.Atan2(-(goalZ - Z), goalX - X) * (180.0 / Math.PI);
+            if (!Active) { _trail.Clear(); Mark(); }
+            Active = true;
+            _settle = 0;
+            return true;
+        }
         if (map == null) _waypoints.Enqueue((goalX, goalZ));
         else
         {
@@ -64,6 +80,9 @@ public sealed class LocalMovePredictor
         if (!Active) return;
         if (canMove)
         {
+            if (_stopWithin > 0 && _waypoints.Count > 0 &&
+                Math.Sqrt((_goal.x - X) * (_goal.x - X) + (_goal.z - Z) * (_goal.z - Z)) <= _stopWithin)
+                _waypoints.Clear();
             while (_waypoints.Count > 0)
             {
                 var wp = _waypoints.Peek();
