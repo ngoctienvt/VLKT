@@ -789,6 +789,8 @@ public partial class CoopNetworkManager : Node
             }
         }
 
+        TickClientSync(delta);
+
         // 5. Broadcast 20 Hz snapshots
         _snapshotAccum += delta;
         if (_snapshotAccum >= 1.0 / SnapshotRateHz)
@@ -884,6 +886,7 @@ public partial class CoopNetworkManager : Node
         {
             SavePlayer(s);
             Sessions.Remove(id);
+            _lastPushedSignature.Remove(id);
             HandlePeerDisconnectDuringStageVote(id);
             OnSystemMessage?.Invoke($"{s.Entity.Name} đã thoát (đã tự động lưu nhân vật).");
         }

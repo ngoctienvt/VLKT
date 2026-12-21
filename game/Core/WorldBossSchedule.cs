@@ -55,6 +55,8 @@ public readonly record struct WorldBossEvent(WorldBossEventKind Kind, string Uni
     int Slot, double LifetimeSeconds, string Announce);
 
 /// <summary>Trạng thái một ô TAB của boss Hoàng Kim: EA = lần xuất hiện tới, Fr = mốc hiển thị (hết giờ khi đang sống).</summary>
+public readonly record struct HoangKimRemaining(int Slot, double Seconds, bool Alive);
+
 public readonly record struct HoangKimTimer(int Slot, string Name, double NextSpawnAt, double? DespawnAt);
 
 /// <summary>
@@ -111,6 +113,10 @@ public sealed class WorldBossScheduler
 
     /// <summary>Boss Hoàng Kim chết: lKzoh thấy VjQ → đặt lại Fr = EA (ô TAB quay về đếm tới lần sau).</summary>
     public void NotifyKilled(int slot) => _despawnAt.Remove(slot);
+
+    /// <summary>Giây còn lại của từng ô Hoàng Kim (đang sống: tới lúc biến mất; không: tới lần xuất hiện sau), gửi cho client.</summary>
+    public List<HoangKimRemaining> Remaining() => Timers().Select(t => t.DespawnAt is double d
+        ? new HoangKimRemaining(t.Slot, d - Time, true) : new HoangKimRemaining(t.Slot, t.NextSpawnAt - Time, false)).ToList();
 
     public IEnumerable<HoangKimTimer> Timers() => _data.HoangKim.Select(h => new HoangKimTimer(h.Slot, h.Name, _next[h.Slot],
         _despawnAt.TryGetValue(h.Slot, out double d) ? d : null));

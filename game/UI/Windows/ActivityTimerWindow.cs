@@ -238,6 +238,7 @@ public partial class ActivityTimerWindow : GameWindow
                 return ((long)Math.Ceiling(t.NextSpawnAt - sched.Time), false);
             }
         }
+        if (_main.Net?.ClientHoangKimRemaining(slot) is { } synced) return synced;
         var def = _main.Content?.WorldBosses?.HoangKim.Find(h => h.Slot == slot);
         if (def == null || def.PeriodSeconds <= 0) return null;
         long p = (long)def.PeriodSeconds;

@@ -230,6 +230,9 @@ public partial class CoopNetworkManager
     }
 
     private string StateSignature(PlayerSession s)
+        => StateSignatureCore(s, includeVitals: true) + "|" + s.Progression.JianghuEquipped + "|" + s.Progression.JianghuTomeLevels.Values.Sum();
+
+    private string StateSignatureCore(PlayerSession s, bool includeVitals)
     {
         var inv = s.Inventory; var p = s.Progression; var e = s.Entity;
         return string.Join('|',
@@ -237,7 +240,7 @@ public partial class CoopNetworkManager
             inv.Silver, inv.Gold, inv.Bag.Count, inv.Bag.Sum(i => (long)i.Quantity), inv.Bag.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
             inv.Equipped.Count, string.Join(',', inv.Equipped.OrderBy(k => k.Key).Select(k => $"{k.Key}:{k.Value.InstanceId}:{k.Value.EnhanceLevel}")),
             e.Potentials.UnspentPoints, e.SkillPoints, e.SkillLevels.Values.Sum(), e.Level, e.Exp,
-            (int)e.CurrentHp, (int)e.CurrentMp,
+            includeVitals ? (int)e.CurrentHp : 0, includeVitals ? (int)e.CurrentMp : 0,
             s.Quests.Count, s.Quests.Count(q => q.TurnedIn), s.ZoneId, s.Companion != null,
             p.ChuyenSinh, p.HoaCanhLevel, p.HoaCanhMeridian, p.HoaCanhExp, p.KinhMachPoints, p.Acupoints.Values.Sum(),
             p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
@@ -703,6 +706,7 @@ public partial class CoopNetworkManager
             HasCompanion = s.Companion != null, BaseStats = e.BaseStats, Dungeon = ActiveDungeon == null ? null : BuildDungeonDto(ActiveDungeon),
         };
         RpcId(peerId, MethodName.RpcPlayerState, JsonSerializer.Serialize(dto));
+        _lastPushedSignature[peerId] = PersistentSignature(s);
     }
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -716,6 +720,7 @@ public partial class CoopNetworkManager
             var save = JsonSerializer.Deserialize<CharacterSaveData>(dto.SaveJson);
             if (save == null) return;
             _mirrorSession = BuildMirrorSession(save, dto);
+            if (_lastLiveSelf != null) LiveSelfSync.Apply(_mirrorSession.Entity, _lastLiveSelf);
             _mirrorDungeon = dto.Dungeon;
             OnPlayerStateChanged?.Invoke();
         }

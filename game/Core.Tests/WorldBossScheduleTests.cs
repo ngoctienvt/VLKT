@@ -65,6 +65,18 @@ public class WorldBossScheduleTests
     }
 
     [Fact]
+    public void RemainingForClientCountsToDespawnWhileAliveElseToNextSpawn()
+    {
+        var s = new WorldBossScheduler(OneBoss(), new Random(1));
+        s.Advance(500);
+        Assert.Equal(new HoangKimRemaining(13, 40, false), s.Remaining().Single());
+        s.Advance(100);
+        Assert.Equal(new HoangKimRemaining(13, 300, true), s.Remaining().Single());
+        s.NotifyKilled(13);
+        Assert.Equal(new HoangKimRemaining(13, 480, false), s.Remaining().Single());
+    }
+
+    [Fact]
     public void KilledHoangKimDoesNotDespawn()
     {
         var s = new WorldBossScheduler(OneBoss(), new Random(1));

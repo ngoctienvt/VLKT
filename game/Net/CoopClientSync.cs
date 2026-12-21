@@ -1,0 +1,109 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using Godot;
+using VLKT.Core;
+
+namespace VLKT.Net;
+
+/// <summary>
+/// Đồng bộ host → client (pha 9): phiên gương của client trước đây chỉ được dựng lại sau thao tác UI,
+/// nên hồi chiêu, buff, kinh nghiệm, nhặt đồ… không hiện cho tới lần bấm kế tiếp.
+/// Host đẩy trạng thái sống 10 lần/giây và đẩy lại toàn bộ nhân vật khi chữ ký trạng thái đổi (kiểm 2 lần/giây).
+/// </summary>
+public partial class CoopNetworkManager
+{
+    public const double LiveSelfInterval = 0.1, DirtyCheckInterval = 0.5;
+    private double _liveSelfAccum, _dirtyAccum, _hoangKimAccum;
+    private readonly Dictionary<int, (double Seconds, bool Alive, ulong At)> _clientHoangKim = new();
+    private readonly Dictionary<long, string> _lastPushedSignature = new();
+
+    private void TickClientSync(double delta)
+    {
+        if (!IsHost || Multiplayer.MultiplayerPeer == null) return;
+        _liveSelfAccum += delta;
+        _dirtyAccum += delta;
+        if (_liveSelfAccum >= LiveSelfInterval)
+        {
+            _liveSelfAccum = 0;
+            foreach (var (peer, s) in Sessions)
+                if (peer != 1) RpcId(peer, MethodName.RpcLiveSelf, JsonSerializer.Serialize(LiveSelfSync.Build(s.Entity)));
+        }
+        _hoangKimAccum += delta;
+        if (_hoangKimAccum >= 1.0 && WorldBossSchedule is { } sched)
+        {
+            _hoangKimAccum = 0;
+            Rpc(MethodName.RpcHoangKim, JsonSerializer.Serialize(sched.Remaining()));
+        }
+        if (_dirtyAccum >= DirtyCheckInterval)
+        {
+            _dirtyAccum = 0;
+            foreach (var (peer, s) in Sessions.ToList())
+            {
+                if (peer == 1) continue;
+                string sig = PersistentSignature(s);
+                if (_lastPushedSignature.TryGetValue(peer, out var old) && old == sig) continue;
+                PushPlayerState(peer);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Chữ ký mọi thứ lưu được của nhân vật (túi, tiến trình, nhiệm vụ, kỹ năng, tiềm năng…), bỏ máu/nội lực/vị trí
+    /// vì đã đi theo trạng thái sống và snapshot. Dùng toàn bộ JSON nên không sót trường mới thêm vào ProgressionState.
+    /// </summary>
+    private string PersistentSignature(PlayerSession s)
+    {
+        var e = s.Entity;
+        string json = JsonSerializer.Serialize(new
+        {
+            s.Inventory, s.Progression, s.Quests, e.SkillLevels, e.Potentials, e.Level, e.Exp, e.SkillPoints,
+            s.ZoneId, s.AutoCastSkillId, Dead = s.Death.IsDead, Companion = s.Companion != null, s.IsDebugTestMode,
+            Dungeon = ActiveDungeon?.InstanceId, Stage = ActiveDungeon?.CurrentStageIndex, Done = ActiveDungeon?.IsCompleted,
+        });
+        return json.Length + ":" + json.GetHashCode();
+    }
+
+    private LiveSelfDto? _lastLiveSelf;
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
+    private void RpcLiveSelf(string json)
+    {
+        if (IsHost) return;
+        try
+        {
+            _lastLiveSelf = JsonSerializer.Deserialize<LiveSelfDto>(json);
+            if (_lastLiveSelf != null && _mirrorSession != null) LiveSelfSync.Apply(_mirrorSession.Entity, _lastLiveSelf);
+        }
+        catch (Exception ex)
+        {
+            GD.PushWarning($"[CoopClientSync] Bỏ qua trạng thái sống lỗi: {ex.Message}");
+        }
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
+    private void RpcHoangKim(string json)
+    {
+        if (IsHost) return;
+        try
+        {
+            var list = JsonSerializer.Deserialize<List<HoangKimRemaining>>(json);
+            if (list == null) return;
+            ulong now = Time.GetTicksMsec();
+            foreach (var r in list) _clientHoangKim[r.Slot] = (r.Seconds, r.Alive, now);
+        }
+        catch (Exception ex)
+        {
+            GD.PushWarning($"[CoopClientSync] Bỏ qua lịch Hoàng Kim lỗi: {ex.Message}");
+        }
+    }
+
+    /// <summary>Client: thời gian còn lại của ô Hoàng Kim theo lịch host gửi (null nếu chưa nhận).</summary>
+    public (long Remaining, bool Alive)? ClientHoangKimRemaining(int slot)
+    {
+        if (!_clientHoangKim.TryGetValue(slot, out var r)) return null;
+        double left = r.Seconds - (Time.GetTicksMsec() - r.At) / 1000.0;
+        return ((long)Math.Ceiling(Math.Max(0, left)), r.Alive);
+    }
+}

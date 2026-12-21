@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace VLKT.Core;
+
+/// <summary>Trạng thái "sống" của chính người chơi cho client: hồi chiêu, buff, máu/nội lực (HUD đọc từ phiên gương).</summary>
+public sealed class LiveSelfDto
+{
+    public Dictionary<string, double> Cooldowns { get; set; } = new();
+    public List<LiveBuffDto> Buffs { get; set; } = new();
+    public double Hp { get; set; }
+    public double Mp { get; set; }
+    public int NoKhi { get; set; }
+}
+
+public sealed class LiveBuffDto
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public bool IsDebuff { get; set; }
+    public double Remaining { get; set; }
+    public int Stacks { get; set; } = 1;
+    public List<StatModifier> Modifiers { get; set; } = new();
+}
+
+/// <summary>Dựng / áp trạng thái sống host → phiên gương client (pha 9).</summary>
+public static class LiveSelfSync
+{
+    public static LiveSelfDto Build(CombatEntity e) => new()
+    {
+        Cooldowns = new Dictionary<string, double>(e.SkillCooldowns),
+        Buffs = e.Buffs.ActiveBuffs.Select(b => new LiveBuffDto
+        {
+            Id = b.Def.Id, Name = b.Def.Name, IsDebuff = b.Def.IsDebuff, Remaining = b.Remaining, Stacks = b.Stacks,
+            Modifiers = b.Def.Modifiers.ToList(),
+        }).ToList(),
+        Hp = e.CurrentHp, Mp = e.CurrentMp, NoKhi = e.NoKhi,
+    };
+
+    /// <summary>Client: áp trạng thái sống lên thực thể gương (buff chỉ để hiển thị và tính chỉ số trong cửa sổ).</summary>
+    public static void Apply(CombatEntity e, LiveSelfDto dto)
+    {
+        e.SkillCooldowns.Clear();
+        foreach (var (k, v) in dto.Cooldowns) e.SkillCooldowns[k] = v;
+        e.Buffs.Clear();
+        foreach (var b in dto.Buffs)
+        {
+            var def = new BuffDefinition { Id = b.Id, Name = b.Name, IsDebuff = b.IsDebuff, Duration = b.Remaining, MaxStacks = Math.Max(1, b.Stacks) };
+            def.Modifiers.AddRange(b.Modifiers);
+            e.Buffs.Replace(def, e.Id);
+            if (e.Buffs.ActiveBuffs.LastOrDefault() is { } inst) inst.Stacks = b.Stacks;
+        }
+        e.CurrentHp = dto.Hp;
+        e.CurrentMp = dto.Mp;
+        e.NoKhi = dto.NoKhi;
+    }
+
+}

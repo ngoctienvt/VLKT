@@ -264,6 +264,8 @@ public sealed class BuffManager
     }
 
     public bool Remove(string buffId) => _buffs.RemoveAll(b => b.Def.Id == buffId) > 0;
+    /// <summary>Bỏ mọi buff (client dựng lại danh sách từ trạng thái host gửi về).</summary>
+    public void Clear() => _buffs.Clear();
 
     /// <summary>Đang ẩn thân: có buff Stealth đã qua thời gian mờ dần.</summary>
     public bool IsStealthed => _buffs.Any(b => b.Def.Stealth && b.Def.Duration - b.Remaining >= b.Def.StealthFadeSeconds - 1e-9);
