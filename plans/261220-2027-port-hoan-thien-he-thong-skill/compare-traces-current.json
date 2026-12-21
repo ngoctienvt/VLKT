@@ -1,0 +1,1782 @@
+[
+ {
+  "level": 1,
+  "code": "R9Jv",
+  "skillId": "thuy_yen_ln_11",
+  "name": "Bách Điệp Nghênh Hương",
+  "traced": [
+   4
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   4
+  ],
+  "expectedWaves": [
+   6
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "F7lk",
+  "skillId": "minh_giao_tb_05",
+  "name": "Bàn Mộc Trận",
+  "traced": [
+   8
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   8
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "Gfhs",
+  "skillId": "con_lon_10",
+  "name": "Bạo Lôi Phù",
+  "traced": [
+   8
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   8
+  ],
+  "expectedWaves": [
+   8
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "D89W",
+  "skillId": "duong_gia_ck_13",
+  "name": "Bá Vương Tường Phụng Tiễn",
+  "traced": [
+   30,
+   15
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   20,
+   30
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "JsRt",
+  "skillId": "minh_giao_09",
+  "name": "Cuồng Diễm Bôn",
+  "traced": [
+   10
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   10
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "F8b3",
+  "skillId": "cai_bang_11",
+  "name": "Đả Cẩu Bổng Pháp",
+  "traced": [
+   8,
+   12
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   8,
+   12
+  ],
+  "expectedWaves": [
+   4,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "KwDt",
+  "skillId": "cai_bang_13",
+  "name": "Đả Cẩu Côn Trận",
+  "traced": [
+   22.5
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   15,
+   22.5
+  ],
+  "expectedWaves": [
+   6
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "A029",
+  "skillId": "thieu_lam_tt_12",
+  "name": "Đại Lực Kim Cang Chỉ",
+  "traced": [
+   13
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   13
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "Fycc",
+  "skillId": "nga_my_12",
+  "name": "Đại Từ Đại Bi Chú",
+  "traced": [
+   13
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   13
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "A01Y",
+  "skillId": "thieu_lam_tt_05",
+  "name": "Đà Lôi Phá",
+  "traced": [
+   9
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   9
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "Pbba",
+  "skillId": "thuy_yen_ln_02",
+  "name": "Đào Hoa Chương",
+  "traced": [
+   3.5
+  ],
+  "tracedHitsTarget1": 7,
+  "expected": [
+   35
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "mismatch",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "XhlS",
+  "skillId": "thuy_yen_08",
+  "name": "Điệp Oán",
+  "traced": [
+   7
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   7
+  ],
+  "expectedWaves": [
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "N2sH",
+  "skillId": "cai_bang_ty_13",
+  "name": "Giáng Long Thập Bát Chưởng",
+  "traced": [
+   6,
+   36
+  ],
+  "tracedHitsTarget1": 18,
+  "expected": [
+   4,
+   6,
+   12,
+   18
+  ],
+  "expectedWaves": [
+   17,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "K0UQ",
+  "skillId": "cai_bang_ty_14",
+  "name": "Hỗn Độn Trấn Nhạc Chưởng",
+  "traced": [
+   6
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   0,
+   6
+  ],
+  "expectedWaves": [
+   1,
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "GeaA",
+  "skillId": "minh_giao_tb_04",
+  "name": "Huyền Thủy Trận",
+  "traced": [
+   7
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   7
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "PQtB",
+  "skillId": "minh_giao_tb_02",
+  "name": "Kim Tỏa Trận",
+  "traced": [
+   7
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   7
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "R2bi",
+  "skillId": "thuy_yen_03",
+  "name": "Linh Miêu Vận",
+  "traced": [
+   8
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   5,
+   8
+  ],
+  "expectedWaves": [
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "YKsX",
+  "skillId": "thuy_yen_13",
+  "name": "Loan Phụng Cửu Thiên",
+  "traced": [
+   15
+  ],
+  "tracedHitsTarget1": 9,
+  "expected": [
+   10,
+   15
+  ],
+  "expectedWaves": [
+   9
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "QXJg",
+  "skillId": "cai_bang_ty_10",
+  "name": "Lục Hợp Quyền Pháp",
+  "traced": [
+   10
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   10
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "TZMN",
+  "skillId": "nga_my_tg_12",
+  "name": "Mê Tâm Phiêu Hương Khúc",
+  "traced": [
+   5
+  ],
+  "tracedHitsTarget1": 10,
+  "expected": [
+   5
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "MXQS",
+  "skillId": "thuy_yen_05",
+  "name": "Mị Hoa",
+  "traced": [
+   6
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   6
+  ],
+  "expectedWaves": [
+   3
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "JXIO",
+  "skillId": "thuy_yen_10",
+  "name": "Mộng Xà",
+  "traced": [
+   11
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   11
+  ],
+  "expectedWaves": [
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "LdRl",
+  "skillId": "minh_giao_tb_08",
+  "name": "Nghiệp Hỏa Trận",
+  "traced": [
+   9
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   9
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "SssG",
+  "skillId": "thuy_yen_ln_10",
+  "name": "Ngọc Long Xuyên Nguyệt Quyết",
+  "traced": [
+   19.5
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   13,
+   19.5
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "AxnV",
+  "skillId": "con_lon_08",
+  "name": "Ngũ Lôi Chính Pháp Phù",
+  "traced": [
+   4
+  ],
+  "tracedHitsTarget1": 7,
+  "expected": [
+   4
+  ],
+  "expectedWaves": [
+   7
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "Acgp",
+  "skillId": "nga_my_tg_04",
+  "name": "Nguyệt Thực Khúc",
+  "traced": [
+   2
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   2
+  ],
+  "expectedWaves": [
+   8
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "HxCS",
+  "skillId": "nga_my_14",
+  "name": "Như Ý Kim Đỉnh Công",
+  "traced": [
+   10,
+   2.6
+  ],
+  "tracedHitsTarget1": 10,
+  "expected": [
+   10
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "Z3tO",
+  "skillId": "ngu_doc_cs_04",
+  "name": "Phong Cổ",
+  "traced": [
+   3,
+   1.6
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   3
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "A023",
+  "skillId": "thieu_lam_tt_10",
+  "name": "Sư Tử Hống",
+  "traced": [
+   10
+  ],
+  "tracedHitsTarget1": 4,
+  "expected": [
+   10
+  ],
+  "expectedWaves": [
+   4
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "PgsF",
+  "skillId": "thieu_lam_tt_13",
+  "name": "Tẩy Tủy Kinh",
+  "traced": [
+   15,
+   16.5,
+   18,
+   19.5,
+   21,
+   22.5,
+   24,
+   25.5,
+   27,
+   28.5
+  ],
+  "tracedHitsTarget1": 10,
+  "expected": [
+   10,
+   15
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "O7Jj",
+  "skillId": "vo_dang_11",
+  "name": "Thái Ất Tam Thanh Kiếm",
+  "traced": [
+   10
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   10
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "A049",
+  "skillId": "nga_my_09",
+  "name": "Thanh Âm Phạn Xướng",
+  "traced": [
+   4
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   4
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "CzjI",
+  "skillId": "nga_my_tg_13",
+  "name": "Thiên Âm Trấn Hồn Khúc",
+  "traced": [
+   15
+  ],
+  "tracedHitsTarget1": 16,
+  "expected": [
+   10,
+   15
+  ],
+  "expectedWaves": [
+   20
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "EZLu",
+  "skillId": "vo_dang_tg_04",
+  "name": "Thiếu Dương Quyết",
+  "traced": [
+   8
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   8
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "X4QX",
+  "skillId": "minh_giao_tb_10",
+  "name": "Thổ Lao Trận",
+  "traced": [
+   10
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   10
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "IpTu",
+  "skillId": "thuy_yen_07",
+  "name": "Thu Nguyệt Phú",
+  "traced": [
+   5
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   5
+  ],
+  "expectedWaves": [
+   6
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "VCnV",
+  "skillId": "vo_dang_tg_12",
+  "name": "Thượng Thanh Vô Cực Công",
+  "traced": [
+   8,
+   10
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   8,
+   10
+  ],
+  "expectedWaves": [
+   4,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "KXwV",
+  "skillId": "vo_dang_04",
+  "name": "Tích Dương Kiếm Khí",
+  "traced": [
+   15
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   15
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "OQ3V",
+  "skillId": "cai_bang_ty_07",
+  "name": "Tỏa Hầu Cầm Nã Thủ",
+  "traced": [
+   6
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   6
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "ARZD",
+  "skillId": "cai_bang_ty_11",
+  "name": "Túy Quyền",
+  "traced": [
+   25
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   25
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "LQwe",
+  "skillId": "ngu_doc_07",
+  "name": "Vạn Độc Đoạt Mệnh Đao",
+  "traced": [
+   2,
+   4
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   2,
+   4
+  ],
+  "expectedWaves": [
+   5,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "DyoS",
+  "skillId": "con_lon_11",
+  "name": "Vạn Lôi Toái Tinh Phù",
+  "traced": [
+   5
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   5
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "BC5h",
+  "skillId": "vo_dang_13",
+  "name": "Vô Thượng Thái Cực Kiếm",
+  "traced": [
+   12
+  ],
+  "tracedHitsTarget1": 27,
+  "expected": [
+   8,
+   12
+  ],
+  "expectedWaves": [
+   66
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "IqOs",
+  "skillId": "vo_dang_10",
+  "name": "Bát Quái Kiếm Khí",
+  "traced": [
+   8,
+   4
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   8,
+   4
+  ],
+  "expectedWaves": [
+   1,
+   1,
+   8,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "Z1aK",
+  "skillId": "vo_dang_tg_10",
+  "name": "Càn Khôn Quyết",
+  "traced": [
+   8
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   8
+  ],
+  "expectedWaves": [
+   3
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 1,
+  "code": "N2J4",
+  "skillId": "minh_giao_tb_11",
+  "name": "Ngũ Linh Tán Nguyên",
+  "traced": [
+   10,
+   5
+  ],
+  "tracedHitsTarget1": 2,
+  "expected": [
+   10,
+   5
+  ],
+  "expectedWaves": [
+   1,
+   5
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 1,
+  "code": "SS0I",
+  "skillId": "thieu_lam_06",
+  "name": "Xá Thân Quyết",
+  "traced": [
+   10
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   10
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "R9Jv",
+  "skillId": "thuy_yen_ln_11",
+  "name": "Bách Điệp Nghênh Hương",
+  "traced": [
+   8.8
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   8.8
+  ],
+  "expectedWaves": [
+   6
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "F7lk",
+  "skillId": "minh_giao_tb_05",
+  "name": "Bàn Mộc Trận",
+  "traced": [
+   17.6
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   17.6
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "Gfhs",
+  "skillId": "con_lon_10",
+  "name": "Bạo Lôi Phù",
+  "traced": [
+   17.6
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   17.6
+  ],
+  "expectedWaves": [
+   8
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "D89W",
+  "skillId": "duong_gia_ck_13",
+  "name": "Bá Vương Tường Phụng Tiễn",
+  "traced": [
+   66,
+   33
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   44,
+   66
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "JsRt",
+  "skillId": "minh_giao_09",
+  "name": "Cuồng Diễm Bôn",
+  "traced": [
+   22
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   22
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "F8b3",
+  "skillId": "cai_bang_11",
+  "name": "Đả Cẩu Bổng Pháp",
+  "traced": [
+   17.6,
+   26.4
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   17.6,
+   26.4
+  ],
+  "expectedWaves": [
+   4,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "KwDt",
+  "skillId": "cai_bang_13",
+  "name": "Đả Cẩu Côn Trận",
+  "traced": [
+   49.5
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   33,
+   49.5
+  ],
+  "expectedWaves": [
+   6
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "A029",
+  "skillId": "thieu_lam_tt_12",
+  "name": "Đại Lực Kim Cang Chỉ",
+  "traced": [
+   28.6
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   28.6
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "Fycc",
+  "skillId": "nga_my_12",
+  "name": "Đại Từ Đại Bi Chú",
+  "traced": [
+   28.6
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   28.6
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "A01Y",
+  "skillId": "thieu_lam_tt_05",
+  "name": "Đà Lôi Phá",
+  "traced": [
+   19.8
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   19.8
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "Pbba",
+  "skillId": "thuy_yen_ln_02",
+  "name": "Đào Hoa Chương",
+  "traced": [
+   5.5
+  ],
+  "tracedHitsTarget1": 7,
+  "expected": [
+   55
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "mismatch",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "XhlS",
+  "skillId": "thuy_yen_08",
+  "name": "Điệp Oán",
+  "traced": [
+   15.4
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   15.4
+  ],
+  "expectedWaves": [
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "N2sH",
+  "skillId": "cai_bang_ty_13",
+  "name": "Giáng Long Thập Bát Chưởng",
+  "traced": [
+   13.2,
+   79.2
+  ],
+  "tracedHitsTarget1": 18,
+  "expected": [
+   8.8,
+   13.2,
+   26.4,
+   39.6
+  ],
+  "expectedWaves": [
+   17,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "K0UQ",
+  "skillId": "cai_bang_ty_14",
+  "name": "Hỗn Độn Trấn Nhạc Chưởng",
+  "traced": [
+   13.2
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   0,
+   13.2
+  ],
+  "expectedWaves": [
+   1,
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "GeaA",
+  "skillId": "minh_giao_tb_04",
+  "name": "Huyền Thủy Trận",
+  "traced": [
+   15.4
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   15.4
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "PQtB",
+  "skillId": "minh_giao_tb_02",
+  "name": "Kim Tỏa Trận",
+  "traced": [
+   15.4
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   15.4
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "R2bi",
+  "skillId": "thuy_yen_03",
+  "name": "Linh Miêu Vận",
+  "traced": [
+   17.6
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   11,
+   17.6
+  ],
+  "expectedWaves": [
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "YKsX",
+  "skillId": "thuy_yen_13",
+  "name": "Loan Phụng Cửu Thiên",
+  "traced": [
+   33
+  ],
+  "tracedHitsTarget1": 9,
+  "expected": [
+   22,
+   33
+  ],
+  "expectedWaves": [
+   9
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "QXJg",
+  "skillId": "cai_bang_ty_10",
+  "name": "Lục Hợp Quyền Pháp",
+  "traced": [
+   22
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   22
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "TZMN",
+  "skillId": "nga_my_tg_12",
+  "name": "Mê Tâm Phiêu Hương Khúc",
+  "traced": [
+   11
+  ],
+  "tracedHitsTarget1": 10,
+  "expected": [
+   11
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "MXQS",
+  "skillId": "thuy_yen_05",
+  "name": "Mị Hoa",
+  "traced": [
+   13.2
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   13.2
+  ],
+  "expectedWaves": [
+   3
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "JXIO",
+  "skillId": "thuy_yen_10",
+  "name": "Mộng Xà",
+  "traced": [
+   24.2
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   24.2
+  ],
+  "expectedWaves": [
+   5
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "LdRl",
+  "skillId": "minh_giao_tb_08",
+  "name": "Nghiệp Hỏa Trận",
+  "traced": [
+   19.8
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   19.8
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "SssG",
+  "skillId": "thuy_yen_ln_10",
+  "name": "Ngọc Long Xuyên Nguyệt Quyết",
+  "traced": [
+   42.9
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   28.6,
+   42.9
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "AxnV",
+  "skillId": "con_lon_08",
+  "name": "Ngũ Lôi Chính Pháp Phù",
+  "traced": [
+   8.8
+  ],
+  "tracedHitsTarget1": 7,
+  "expected": [
+   8.8
+  ],
+  "expectedWaves": [
+   7
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "Acgp",
+  "skillId": "nga_my_tg_04",
+  "name": "Nguyệt Thực Khúc",
+  "traced": [
+   4.4
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   4.4
+  ],
+  "expectedWaves": [
+   8
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "HxCS",
+  "skillId": "nga_my_14",
+  "name": "Như Ý Kim Đỉnh Công",
+  "traced": [
+   22,
+   5
+  ],
+  "tracedHitsTarget1": 10,
+  "expected": [
+   22
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "Z3tO",
+  "skillId": "ngu_doc_cs_04",
+  "name": "Phong Cổ",
+  "traced": [
+   6.6,
+   2.8
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   6.6
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "A023",
+  "skillId": "thieu_lam_tt_10",
+  "name": "Sư Tử Hống",
+  "traced": [
+   22
+  ],
+  "tracedHitsTarget1": 4,
+  "expected": [
+   22
+  ],
+  "expectedWaves": [
+   4
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "PgsF",
+  "skillId": "thieu_lam_tt_13",
+  "name": "Tẩy Tủy Kinh",
+  "traced": [
+   33,
+   36.3,
+   39.6,
+   42.9,
+   46.2,
+   49.5,
+   52.8,
+   56.1,
+   59.4,
+   62.7
+  ],
+  "tracedHitsTarget1": 10,
+  "expected": [
+   22,
+   33
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "O7Jj",
+  "skillId": "vo_dang_11",
+  "name": "Thái Ất Tam Thanh Kiếm",
+  "traced": [
+   22
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   22
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "A049",
+  "skillId": "nga_my_09",
+  "name": "Thanh Âm Phạn Xướng",
+  "traced": [
+   8.8
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   8.8
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "CzjI",
+  "skillId": "nga_my_tg_13",
+  "name": "Thiên Âm Trấn Hồn Khúc",
+  "traced": [
+   33
+  ],
+  "tracedHitsTarget1": 16,
+  "expected": [
+   22,
+   33
+  ],
+  "expectedWaves": [
+   20
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "EZLu",
+  "skillId": "vo_dang_tg_04",
+  "name": "Thiếu Dương Quyết",
+  "traced": [
+   17.6
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   17.6
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "X4QX",
+  "skillId": "minh_giao_tb_10",
+  "name": "Thổ Lao Trận",
+  "traced": [
+   22
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   22
+  ],
+  "expectedWaves": [
+   10
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "IpTu",
+  "skillId": "thuy_yen_07",
+  "name": "Thu Nguyệt Phú",
+  "traced": [
+   11
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   11
+  ],
+  "expectedWaves": [
+   6
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "VCnV",
+  "skillId": "vo_dang_tg_12",
+  "name": "Thượng Thanh Vô Cực Công",
+  "traced": [
+   17.6,
+   22
+  ],
+  "tracedHitsTarget1": 5,
+  "expected": [
+   17.6,
+   22
+  ],
+  "expectedWaves": [
+   4,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "KXwV",
+  "skillId": "vo_dang_04",
+  "name": "Tích Dương Kiếm Khí",
+  "traced": [
+   33
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   33
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "OQ3V",
+  "skillId": "cai_bang_ty_07",
+  "name": "Tỏa Hầu Cầm Nã Thủ",
+  "traced": [
+   13.2
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   13.2
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "ARZD",
+  "skillId": "cai_bang_ty_11",
+  "name": "Túy Quyền",
+  "traced": [
+   55
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   55
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "LQwe",
+  "skillId": "ngu_doc_07",
+  "name": "Vạn Độc Đoạt Mệnh Đao",
+  "traced": [
+   4.4,
+   8.8
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   4.4,
+   8.8
+  ],
+  "expectedWaves": [
+   5,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "DyoS",
+  "skillId": "con_lon_11",
+  "name": "Vạn Lôi Toái Tinh Phù",
+  "traced": [
+   11
+  ],
+  "tracedHitsTarget1": 8,
+  "expected": [
+   11
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "BC5h",
+  "skillId": "vo_dang_13",
+  "name": "Vô Thượng Thái Cực Kiếm",
+  "traced": [
+   26.4
+  ],
+  "tracedHitsTarget1": 27,
+  "expected": [
+   17.6,
+   26.4
+  ],
+  "expectedWaves": [
+   66
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "IqOs",
+  "skillId": "vo_dang_10",
+  "name": "Bát Quái Kiếm Khí",
+  "traced": [
+   17.6,
+   8.8
+  ],
+  "tracedHitsTarget1": 6,
+  "expected": [
+   17.6,
+   8.8
+  ],
+  "expectedWaves": [
+   1,
+   1,
+   8,
+   1
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "Z1aK",
+  "skillId": "vo_dang_tg_10",
+  "name": "Càn Khôn Quyết",
+  "traced": [
+   17.6
+  ],
+  "tracedHitsTarget1": 3,
+  "expected": [
+   17.6
+  ],
+  "expectedWaves": [
+   3
+  ],
+  "status": "match",
+  "wavesMatch": true
+ },
+ {
+  "level": 5,
+  "code": "N2J4",
+  "skillId": "minh_giao_tb_11",
+  "name": "Ngũ Linh Tán Nguyên",
+  "traced": [
+   22,
+   11
+  ],
+  "tracedHitsTarget1": 2,
+  "expected": [
+   22,
+   11
+  ],
+  "expectedWaves": [
+   1,
+   5
+  ],
+  "status": "match",
+  "wavesMatch": false
+ },
+ {
+  "level": 5,
+  "code": "SS0I",
+  "skillId": "thieu_lam_06",
+  "name": "Xá Thân Quyết",
+  "traced": [
+   22
+  ],
+  "tracedHitsTarget1": 1,
+  "expected": [
+   22
+  ],
+  "expectedWaves": [
+   1
+  ],
+  "status": "match",
+  "wavesMatch": true
+ }
+]
