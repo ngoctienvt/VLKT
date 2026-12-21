@@ -251,17 +251,8 @@ public partial class SkillVfxDirector : Node3D
         }
         var actor = FindActorForEntity(b.EntityId);
         if (actor == null) return;
-        // Choáng: hiệu ứng buff mặc định của WC3 (Storm Bolt / B006) gắn trên đầu suốt thời gian choáng.
-        if (b.BuffId.StartsWith("stun", StringComparison.Ordinal))
-        {
-            var stars = _lib.Spawn("ThunderclapTarget", Colors.White);
-            if (stars != null)
-            {
-                AttachTimed(actor, stars, (float)Math.Max(0.2, b.Duration), 1f);
-                stars.Position = new Vector3(0, 2.2f, 0);
-            }
-            return;
-        }
+        // Choáng (sao ThunderclapTarget trên đầu) và hình chung của buff/debuff: BuffFeedback dựng theo danh sách buff.
+        if (b.BuffId.StartsWith("stun", StringComparison.Ordinal)) return;
         // Boss Cuồng Bạo: map gốc AddSpecialEffectTarget(RoarCaster, boss, "origin") một lần khi bật.
         if (b.BuffId == BossRageRules.AuraBuffId)
         {
@@ -376,6 +367,10 @@ public partial class SkillVfxDirector : Node3D
     }
 
     private readonly Dictionary<string, Node3D> _buffArt = new();
+
+    /// <summary>Đang gắn model buff gốc của chiêu (BuffModel / hào quang địch) cho người này.</summary>
+    public bool HasBuffArt(string entityId, string buffId)
+        => _buffArt.TryGetValue(entityId + "|" + buffId, out var n) && IsInstanceValid(n) && !n.IsQueuedForDeletion();
 
     /// <summary>Điểm gắn WC3 (Targetattach) → độ cao trên người (m).</summary>
     private static float AttachHeight(string attach) => attach switch
