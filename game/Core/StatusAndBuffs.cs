@@ -160,6 +160,12 @@ public sealed class BuffDefinition
     public double AllyAuraRadius { get; set; }
     public List<StatKey> AllyAuraStats { get; set; } = new();
     /// <summary>
+    /// Hào quang AOae âm của map gốc: kẻ địch trong EnemyAuraRadius quanh người mang liên tục nhận EnemyAuraBuff
+    /// (vd. Phong Hoa Thiên Diệp zmI: Rg4G −30% tốc chạy/tốc đánh, buff B043), ra khỏi vùng là mất ngay sau đó.
+    /// </summary>
+    public double EnemyAuraRadius { get; set; }
+    public BuffDefinition? EnemyAuraBuff { get; set; }
+    /// <summary>
     /// Giảm chỉ số của chính người trúng theo % giá trị hiện có lúc trúng: −floor(Pct × chỉ số) (map gốc zdp: z8A(−R2I(mH × E2)) 5s).
     /// Người trúng đang mang buff này thì không gắn lại; mọi Pct = 0 thì bỏ qua.
     /// </summary>
@@ -211,6 +217,7 @@ public sealed class BuffDefinition
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AttackedHealChancePct = AttackedHealChancePct, AttackedHealPctMaxHp = AttackedHealPctMaxHp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
         AllyAuraRadius = AllyAuraRadius, AllyAuraStats = new List<StatKey>(AllyAuraStats),
+        EnemyAuraRadius = EnemyAuraRadius, EnemyAuraBuff = EnemyAuraBuff?.CloneDefinition(),
         VictimStatPctMods = new List<VictimStatPctDef>(VictimStatPctMods), SkipWhenZero = SkipWhenZero, NoRefresh = NoRefresh,
         EndsWithDance = EndsWithDance, NegateControls = NegateControls, NegateControlsChancePct = NegateControlsChancePct, NegateKnockbackChancePct = NegateKnockbackChancePct,
         ScaledMods = new List<PassiveModDef>(ScaledMods), ScaledModsLevelSkillId = ScaledModsLevelSkillId, ScaledModsLevel = ScaledModsLevel, TagDamageBonus = TagDamageBonus,

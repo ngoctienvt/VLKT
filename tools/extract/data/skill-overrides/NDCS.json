@@ -1034,6 +1034,10 @@
                     "stat": "TocDanhPct",
                     "value": -0.25
                   }
+                ],
+                "allyAuraRadius": 14.0625,
+                "allyAuraStats": [
+                  "TocDanhPct"
                 ]
               },
               "casterBuff": {
@@ -1066,14 +1070,19 @@
                     "stat": "TocChayPct",
                     "value": -0.25
                   }
+                ],
+                "allyAuraRadius": 14.0625,
+                "allyAuraStats": [
+                  "TocChayPct"
                 ]
               }
             }
           ],
           "sources": {
             "buff": "jass:zBV VeU(KvUW) 12s. PJpR+OKnP: rX,TO +.2 (lúc hết gỡ .25), C6zt/TloD không chỉ số; chỉ OKnP: z8m(người thi triển, Bu, −.25) và MP4s/RnG7 AOae −25% tốc đánh; chỉ PJpR: L5an/KfUj AOae −25% tốc chạy.",
-            "unmodeled": "AOae 900wc3 cũng áp cho đồng minh quanh mục tiêu; JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn (không chép lỗi này).",
-            "matTich": "jass:zBV STC=12+qd (STA 2 nhịp/1 độc), uO Dsf +qo%"
+            "matTich": "jass:zBV STC=12+qd (STA 2 nhịp/1 độc), uO Dsf +qo%",
+            "aura": "jass:zBV MP4s/RnG7 và L5an/KfUj là AOae vùng 900wc3: −25% tốc đánh / tốc chạy cũng áp cho đồng minh của mục tiêu quanh nó (allyAuraRadius).",
+            "note": "JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn: lỗi của map gốc, không chép."
           }
         },
         {

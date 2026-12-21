@@ -72,7 +72,11 @@ public enum StatKey
     /// <summary>JASS XF: lực tấn công chiêu môn phái riêng (Cr[B2]) tăng, .15 mỗi món.</summary>
     SectGearSkillBoost,
     /// <summary>JASS Xl: 15% đòn đánh ×(1 + giá trị).</summary>
-    ProcDamageBonusPct
+    ProcDamageBonusPct,
+    /// <summary>JASS U7 (Kinh Mạch Đới 3 Thiên Tông, .05/tầng): z8U có 10% nhân phần công kích ngoại công ×(1 + giá trị).</summary>
+    NgoaiCongProcPct,
+    /// <summary>JASS DZ0 (Kinh Mạch Xung 3 Thương Khúc, .05/tầng): z8y có 10% nhân phần công kích nội công ×(1 + giá trị).</summary>
+    NoiCongProcPct
 }
 
 public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
@@ -220,6 +224,8 @@ public sealed class CombatStats
     public double SectGearSpecial { get; set; }
     public double SectGearSkillBoost { get; set; }
     public double ProcDamageBonusPct { get; set; }
+    public double NgoaiCongProcPct { get; set; }
+    public double NoiCongProcPct { get; set; }
     public double HpRegenPer5s { get; set; }
     public double MpRegenPer5s { get; set; }
     public double AttackBuffDurationPct { get; set; }
@@ -362,6 +368,8 @@ public sealed class CombatStats
             SectGearSpecial = baseStats.SectGearSpecial,
             SectGearSkillBoost = baseStats.SectGearSkillBoost,
             ProcDamageBonusPct = baseStats.ProcDamageBonusPct,
+            NgoaiCongProcPct = baseStats.NgoaiCongProcPct,
+            NoiCongProcPct = baseStats.NoiCongProcPct,
             HpRegenPer5s = baseStats.HpRegenPer5s + effSm,
             MpRegenPer5s = baseStats.MpRegenPer5s + effNc * 0.3,
             AttackBuffDurationPct = baseStats.AttackBuffDurationPct,
@@ -471,6 +479,8 @@ public sealed class CombatStats
                 case StatKey.SectGearSpecial: s.SectGearSpecial += m.Value; break;
                 case StatKey.SectGearSkillBoost: s.SectGearSkillBoost += m.Value; break;
                 case StatKey.ProcDamageBonusPct: s.ProcDamageBonusPct += m.Value; break;
+                case StatKey.NgoaiCongProcPct: s.NgoaiCongProcPct += m.Value; break;
+                case StatKey.NoiCongProcPct: s.NoiCongProcPct += m.Value; break;
                 case StatKey.HpRegenPer5s: s.HpRegenPer5s += m.Value; break;
                 case StatKey.MpRegenPer5s: s.MpRegenPer5s += m.Value; break;
                 case StatKey.AttackBuffDurationPct: s.AttackBuffDurationPct += m.Value; break;

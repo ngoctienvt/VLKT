@@ -217,7 +217,12 @@ public partial class SkillVfxDirector : Node3D
 
     private void OnBuff(BuffEventDto b)
     {
-        if (!b.Applied) return;
+        if (!b.Applied)
+        {
+            // Hào quang âm: ra khỏi vùng thì gỡ hình buff ngay.
+            if (_buffArt.Remove(b.EntityId + "|" + b.BuffId, out var gone) && IsInstanceValid(gone)) gone.QueueFree();
+            return;
+        }
         var actor = FindActorForEntity(b.EntityId);
         if (actor == null) return;
         // Choáng: hiệu ứng buff mặc định của WC3 (Storm Bolt / B006) gắn trên đầu suốt thời gian choáng.
@@ -242,7 +247,7 @@ public partial class SkillVfxDirector : Node3D
         // thì gắn suốt thời gian buff tại điểm gắn Targetattach; dùng lại buff thì thay model cũ. Không có thì vòng sáng ngắn cho AuraBuff.
         foreach (var s in _skills.Values)
             foreach (var e in s.Effects)
-                if (e.Buff?.Id == b.BuffId && (s.Vfx.Archetype == "AuraBuff" || !string.IsNullOrEmpty(s.Vfx.BuffModel)))
+                if ((e.Buff?.EnemyAuraBuff is { } ea ? ea.Id == b.BuffId : e.Buff?.Id == b.BuffId) && (s.Vfx.Archetype == "AuraBuff" || !string.IsNullOrEmpty(s.Vfx.BuffModel)))
                 {
                     var tint = VfxModelLibrary.TintFor(s.Vfx.Element);
                     var node = string.IsNullOrEmpty(s.Vfx.BuffModel) ? null : _lib.Spawn(s.Vfx.BuffModel, tint);

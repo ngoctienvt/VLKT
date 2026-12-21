@@ -93,6 +93,7 @@ public sealed partial class CombatWorld
         Sink.ResolveEntity = FindEntity;
         Sink.Roll = () => Rng.NextDouble();
         Sink.OnBuffTick = OnWorldBuffTick;
+        Sink.DotMult = (src, victim, buffId) => src != null && IsPetDotBuff(buffId) ? DanHonMult(src, victim) : 1.0;
     }
 
     public IEnumerable<CombatEntity> AllEntities() => EntitySource().Concat(Summons);

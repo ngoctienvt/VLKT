@@ -324,7 +324,6 @@
         ],
         "sources": {
           "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-          "unmodeled": "Bonus trang bị Xg>0 (z1L): gây độc sát 99*Thân pháp + Độc sát trong 15s. Mật tịch uO/qo ô 4.",
           "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
         },
         "stealItemChancePct": 25
@@ -356,7 +355,6 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
-      "unmodeled": "Mật tịch uO/qo ô 4.",
       "sectGearXg": "jass:lPxu6 L90248 B2==11 và Xg>0: z1L độc 15s."
     }
   },
@@ -1638,7 +1636,8 @@
       "animSpeed": 2
     },
     "tags": [
-      "mat_tich"
+      "mat_tich",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -1683,7 +1682,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:Z99V/fV76/zm5 + oJ0mi B2==11"
+      "handler": "jass:Z99V/fV76/zm5 + oJ0mi B2==11",
+      "tuyDiep": "jass:fV76 sát thương ×zV6 (Túy Điệp / Thâu Long chép Túy Điệp)"
     }
   },
   {
@@ -1849,7 +1849,8 @@
       "anim": "Attack"
     },
     "tags": [
-      "quyen"
+      "quyen",
+      "cbq_tuy_diep"
     ],
     "passiveMods": [],
     "tagDamageBonus": null,
@@ -1945,7 +1946,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
-      "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+      "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+      "tuyDiep": "jass:zdE sát thương ×zV6 (Túy Điệp / Thâu Long chép Túy Điệp)"
     }
   },
   {
@@ -2952,7 +2954,6 @@
         ],
         "sources": {
           "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-          "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
           "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))",
           "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng",
           "matTich": "jass:zV6 1-B3<=.5 and B2==10 → +qd%; zOy uO cn +qo%"
@@ -6748,7 +6749,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "reactiveBuff": "jass:L105911 bộ xử lý sát thương: anh hùng có F21o và máu/máu tối đa <=.2 thì zOJ: gắn XfsF (sát thương = 0) tới khi DsT (=L, trừ 1 mỗi giây) về 0, tức L+1 giây; F21o trở lại sau $B9-5L giây.",
-      "unmodeled": "Mô tả ghi giải hiệu ứng xấu nhưng zOJ không giải. Sát thương độc theo nhịp chưa đi qua bước này."
+      "dotTicks": "jass: độc gây bằng VrK nên cũng qua bộ xử lý sát thương → XfsF chặn cả nhịp độc"
     }
   },
   {
@@ -7002,8 +7003,7 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:Jm6y/znw + oJ0mi B2==4",
-      "unmodeled": "Điều kiện chỉ thi triển khi cưỡi ngựa (KW) chưa ép để tiện kiểm thử"
+      "handler": "jass:Jm6y/znw + oJ0mi B2==4"
     }
   },
   {
@@ -11265,6 +11265,18 @@
       "onHit": true,
       "chanceBase": 100
     },
+    "matTich": [
+      {
+        "path": "Effects[0].StatScale",
+        "op": "mul",
+        "scale": 0.01
+      },
+      {
+        "path": "Effects[0].StatScalePerLevel",
+        "op": "mul",
+        "scale": 0.01
+      }
+    ],
     "effects": [
       {
         "kind": "Projectile",
@@ -11293,7 +11305,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "basicAttackProc": "jass:L106063 bộ xử lý sát thương đánh thường: có MXip thì zdj(lA,BL) mỗi đòn trúng",
-      "unmodeled": "Mật tịch qd ô 3 (+%) chưa port."
+      "matTich": "jass:zdj L67664 DsF ×(1+.01·qd3) (JASS không kiểm W9; port theo lệ chung: cần trang bị yếu quyết ô 3)"
     }
   },
   {
@@ -16011,6 +16023,10 @@
                   "stat": "TocDanhPct",
                   "value": -0.25
                 }
+              ],
+              "allyAuraRadius": 14.0625,
+              "allyAuraStats": [
+                "TocDanhPct"
               ]
             },
             "casterBuff": {
@@ -16043,14 +16059,19 @@
                   "stat": "TocChayPct",
                   "value": -0.25
                 }
+              ],
+              "allyAuraRadius": 14.0625,
+              "allyAuraStats": [
+                "TocChayPct"
               ]
             }
           }
         ],
         "sources": {
           "buff": "jass:zBV VeU(KvUW) 12s. PJpR+OKnP: rX,TO +.2 (lúc hết gỡ .25), C6zt/TloD không chỉ số; chỉ OKnP: z8m(người thi triển, Bu, −.25) và MP4s/RnG7 AOae −25% tốc đánh; chỉ PJpR: L5an/KfUj AOae −25% tốc chạy.",
-          "unmodeled": "AOae 900wc3 cũng áp cho đồng minh quanh mục tiêu; JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn (không chép lỗi này).",
-          "matTich": "jass:zBV STC=12+qd (STA 2 nhịp/1 độc), uO Dsf +qo%"
+          "matTich": "jass:zBV STC=12+qd (STA 2 nhịp/1 độc), uO Dsf +qo%",
+          "aura": "jass:zBV MP4s/RnG7 và L5an/KfUj là AOae vùng 900wc3: −25% tốc đánh / tốc chạy cũng áp cho đồng minh của mục tiêu quanh nó (allyAuraRadius).",
+          "note": "JASS gỡ rX/TO .25 sau khi cộng .2 nên còn −.05 vĩnh viễn: lỗi của map gốc, không chép."
         }
       },
       {
@@ -16763,7 +16784,7 @@
         "sources": {
           "buff": "jass:zwl A1==4 passive ED(30+20L), z8K(35+5L).",
           "command": "jass:qy8qe: trỏ quái thì Cương Thi đánh quái đó (DkK), ra khoảng trống trong 800wc3 thì bỏ mục tiêu và đi tới điểm; xey1 mỗi 2s.",
-          "unmodeledMatTich": "zF3 uO: đòn Cương Thi ×(1+qo%) lên mục tiêu Dẫn Hồn (DkC); chưa có mục tiêu Dẫn Hồn."
+          "matTich": "jass:zF3 uO ô 4: mọi đòn Cương Thi (cả độc) lên mục tiêu mang dấu DkC ×(1+qo%) (CombatWorld.DanHonMult). Dấu gỡ khi chỉ định lại, ra khoảng trống, Cương Thi dịch >1500 hoặc mục tiêu chết."
         },
         "targetTeam": "Self",
         "radius": 0.1
@@ -16868,8 +16889,8 @@
         "sources": {
           "damage": "jass:zBN/mw0o khói độc 10s tại mục tiêu, mỗi 1s độc sát (5+3L)*GetHeroInt+Ot lên kẻ địch trong 150wc3",
           "detonate": "jass:tl467 chỉ định Cương Thi của mình có máu<=20% (z8q): nổ 250wc3 gây z8U(7+3L) (×công kích gốc, ngoại công), xoá Cương Thi, khói độc ×2",
-          "unmodeled": "z8U 10% nhân (1+U7) chưa có.",
-          "matTich": "jass:zBN SjO=10+qd, Sjn ×(1+qo%)"
+          "matTich": "jass:zBN SjO=10+qd, Sjn ×(1+qo%)",
+          "statProc": "jass:z8U 10% ×(1+U7): U7 = Kinh Mạch Đới 3 (.05/tầng), áp chung trong DamageCalculator.StatProcMult"
         },
         "waves": 10,
         "waveInterval": 1,
@@ -17121,7 +17142,6 @@
         ],
         "sources": {
           "damage": "jass:sMhgg/kMndv/zn6/iSys thức 1: 5 đợt 0.2s, tI5m=700wc3 (10.94m), r=100wc3, z8U(1.4+0.6L) (L1=200%)",
-          "unmodeled": "Hệ số XF và Nx ô 30 chưa port.",
           "proc": "jass:zn6 mỗi phi đao lăn ysdc=L+7+KP+qd (tối đa 80): Tr=50×GetHeroInt+Ot (×(1+XF)); iSys trúng thì zOs(...,Tr,3): độc mỗi 1s, 3 lần",
           "matTich": "jass:zn6 ysdc+qd; sMhgg ×(1+qo%)"
         },
@@ -17398,9 +17418,9 @@
         "sources": {
           "buff": "jass:vTmo chỉ định Cương Thi của mình, zOD gồng 2s/(1+Bu), zO6/zBe 300s (zV7): công kích gốc Cương Thi +R2I((.13+.02L+floor(Thân pháp chủ/65)×.01)×công kích gốc); lại thi triển thì gỡ rồi gắn lại (zBs).",
           "proc": "jass:zBe tỉ lệ L9+7+KP (trần 80) Tam Âm Nghịch Nguyên: FHIe/WPFf hào quang +20% tốc đánh (thường Z3Gc/YEL5 +0).",
-          "unmodeled": "Oán Hồn dùng SKX.",
           "aura": "jass:FHIe/WPFf AOae 900wc3: hào quang tốc đánh cho đồng minh quanh Cương Thi.",
-          "matTich": "jass:zO6 hồi qd%×máu tối đa; iXub uO mỗi 64 flaj hồi qo%"
+          "matTich": "jass:zO6 hồi qd%×máu tối đa; iXub uO mỗi 64 flaj hồi qo%",
+          "oanHon": "jass:L58947 SK1×(1+SKX): Oán Hồn nhận SKX (CuongThiAttacks.OanHonScale)"
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -25351,7 +25371,7 @@
         "procs": [
           {
             "name": "Nhập Thần Tọa Chiếu",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "noKhiGain": 1
@@ -25375,7 +25395,8 @@
       "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff.",
       "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80).",
       "vfxBuffArt": "object data: BRDy→OdaB→A01P AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)",
-      "channel": "jass:tjtpe/zBG/gyvv gồng tối đa 15s, mỗi F9=.4/(1+Bu)≥.1875 +1 ô Tụ Khí (+proc), đầy ô hoặc đổi lệnh thì dừng"
+      "channel": "jass:tjtpe/zBG/gyvv gồng tối đa 15s, mỗi F9=.4/(1+Bu)≥.1875 +1 ô Tụ Khí (+proc), đầy ô hoặc đổi lệnh thì dừng",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -25465,7 +25486,7 @@
         "procs": [
           {
             "name": "Hiệp Sơn Siêu Hải",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 1.5,
@@ -25504,10 +25525,10 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:iTqd zVT(Svu=TLVT_lahanquyen.mdl) lên mục tiêu; âm thanh lahanquyensound.mp3; jass:iTqd zVT(Svu) mỗi mục tiêu trúng đòn (SvE 11/6/1)",
-      "unmodeled": "Mật tịch uO/qo (thọ thương) và W9/qd chưa port.",
       "combo": "jass:zdW/zdf (SvK): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
       "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
-      "matTich": "jass:rvet W9: FE×(1+qd%); zdu uO: SvB=qo% → njqi zdp: mục tiêu chưa có Svw thì z8A(−R2I(SvB×E2)) 5s."
+      "matTich": "jass:rvet W9: FE×(1+qd%); zdu uO: SvB=qo% → njqi zdp: mục tiêu chưa có Svw thì z8A(−R2I(SvB×E2)) 5s.",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -25654,7 +25675,7 @@
         "procs": [
           {
             "name": "Bát Bộ Cản Thiềm",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 1.5,
@@ -25686,7 +25707,8 @@
       "vfx": "jass:tIlv3 âm thanh cadiepthoaisound.mp3; jass:dr8b zVh(SoX) mỗi mục tiêu trúng đòn (SoL 11/6/1)",
       "combo": "jass:zF9/zFG (Sod): đặt cờ false, sau 3 tick (3/32s) bật true trong 4/flaj=4s cho Vi Đà Quyền / Văn Thù Xuất Vân Thối",
       "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
-      "matTich": "jass:zFx W9: GetRandomReal(0,100) ≤ qd thì Sne+1 (sau khi trừ 1); uO: Soi=qo×30 → bán kính $F0+Soi."
+      "matTich": "jass:zFx W9: GetRandomReal(0,100) ≤ qd thì Sne+1 (sau khi trừ 1); uO: Soi=qo×30 → bán kính $F0+Soi.",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -25736,6 +25758,13 @@
       "gain": 1,
       "requireNonZero": true
     },
+    "matTich": [
+      {
+        "path": "AttackedNoKhi.ChanceBase",
+        "op": "add",
+        "caoCap": true
+      }
+    ],
     "effects": [],
     "audio": {
       "castSound": "",
@@ -25747,8 +25776,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:zxO A1==6 z8m(E6,60+20L) (L1=80, L10=260)",
-      "unmodeled": "Mật tịch qo (+% xác suất) và qd ô 2 (+tối đa Tụ Khí) chưa port.",
-      "attackedNoKhi": "jass:orl2/ofq32 EVENT_PLAYER_UNIT_ATTACKED: Sne>0 và Sne<10 và GetRandomReal(0,100)<=6+2L thì Sne+1"
+      "attackedNoKhi": "jass:orl2/ofq32 EVENT_PLAYER_UNIT_ATTACKED: Sne>0 và Sne<10 và GetRandomReal(0,100)<=6+2L thì Sne+1",
+      "matTich": "jass:ofq32 ysdc += qo ô 6 (JASS không kiểm uO; port theo lệ: cần Cao Cấp ô 6); trần Tụ Khí 10+qd ô 2 = MaxNoKhi (YeuQuyetEquip)"
     }
   },
   {
@@ -25840,7 +25869,7 @@
         "procs": [
           {
             "name": "Vi Đà Phục Ma",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 1.7,
@@ -25872,7 +25901,8 @@
       "vfx": "jass:ytvkd âm thanh vidaquyensound.mp3; jass:qNrs zVT(VH6) mỗi mục tiêu trúng đòn (VLt 16/11/6/1)",
       "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
       "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
-      "matTich": "jass:zni gọi zn2 → sKc0 3 nhịp rồi znH: SqV bật R2I((4+qd)/flaj) nhịp (W9); uO: VLk×(1+qo%)."
+      "matTich": "jass:zni gọi zn2 → sKc0 3 nhịp rồi znH: SqV bật R2I((4+qd)/flaj) nhịp (W9); uO: VLk×(1+qo%).",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -25961,7 +25991,7 @@
         "procs": [
           {
             "name": "Thiên Sơn Phi Độ",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 1.5,
@@ -25993,7 +26023,8 @@
       "vfx": "jass:znV/zVh tại origin; jass:znV/tA39u zVh(VLS) mỗi mục tiêu trúng đòn",
       "combo": "jass:L78291/L78595 cần SvK hoặc Sod, sai thì báo \"Cần phải phát động La Hán Quyền hoặc Ca Diệp Thối trước đó!\"; dùng không tiêu cờ",
       "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
-      "matTich": "jass:znV W9: Vz3=qd×30 cộng vào bán kính; uO: GetRandomReal(0,100) ≤ qo thì không trừ 2 Sne; zn8 → zn7 mở VzQ 4s sau 3 nhịp."
+      "matTich": "jass:znV W9: Vz3=qd×30 cộng vào bán kính; uO: GetRandomReal(0,100) ≤ qo thì không trừ 2 Sne; zn8 → zn7 mở VzQ 4s sau 3 nhịp.",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -26258,7 +26289,7 @@
         "procs": [
           {
             "name": "Phi Ảnh Như Hoan",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 2,
@@ -26291,7 +26322,7 @@
         "procs": [
           {
             "name": "Phi Ảnh Như Hoan",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 2,
@@ -26324,7 +26355,7 @@
         "procs": [
           {
             "name": "Phi Ảnh Như Hoan",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 2,
@@ -26370,7 +26401,8 @@
       "sectGearXF": "jass:78722 zng XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
       "sectGearXg": "jass:zng L78726 GetRandomReal(0,100) < Xg×15 thì không trừ 3 nộ khí.",
       "channel": "jass:zng/vspv 7 nhịp .17s avatar; đổi lệnh → dừng",
-      "animSteps": "jass:zng/vspv 7 nhịp R2I(.17/flaj)×flaj=.15625s, mỗi nhịp \"spell three\", hết thì \"stand\""
+      "animSteps": "jass:zng/vspv 7 nhịp R2I(.17/flaj)×flaj=.15625s, mỗi nhịp \"spell three\", hết thì \"stand\"",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -26486,7 +26518,7 @@
         "procs": [
           {
             "name": "Tu Di Giới Tử",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "damageMultiplier": 1.35
@@ -26514,7 +26546,8 @@
       "controlImmune": "jass:Ea5F (TLQ_TLTC_Abi, gắn trong lúc Tiềm Long Túc Diệt Công zOc 30s): chiêu này z8m(fT, +100) miễn khống chế trong lúc chạy.",
       "matTich": "jass:zcN W9: GetRandomReal(0,100) ≤ qd thì Sq1 → ac → Dh0 bạo kích chắc chắn; uO: ysdc += qo và không kẹp 80. hQqbv/oc2vw: cần SqV (Vi Đà Quyền).",
       "sectGearXg": "jass:zcN L60083 GetRandomReal(0,100) < Xg×15 thì không trừ 2 nộ khí.",
-      "kinhMachNx30": "jass:zcN L60111 Sqd×(1+.12Nx[30])."
+      "kinhMachNx30": "jass:zcN L60111 Sqd×(1+.12Nx[30]).",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -26646,7 +26679,7 @@
         "procs": [
           {
             "name": "Phi Long Đằng Vân",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "chanceLevelSkillId": "thieu_lam_vt_03",
@@ -26678,10 +26711,10 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:fZsr SM9=TLVT_lahanquyen.mdl",
       "basicAttackProc": "jass:gyzeo/swkx0 EVENT_PLAYER_UNIT_ATTACKED khi có D4n (A01Q, gắn trong thời gian Long Trảo Thủ), kẻ địch: zdZ",
-      "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port.",
       "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo).",
       "kinhMachNx15": "jass:zdY L66768 D41=.1Nx[15]: E7 + D41 trong lúc buff.",
-      "vfxBuffArt": "object data: A01O→A01Q→PsDv AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)"
+      "vfxBuffArt": "object data: A01O→A01Q→PsDv AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -26937,7 +26970,7 @@
         "procs": [
           {
             "name": "Long Hành Bất Vũ",
-            "chanceBase": 7,
+            "chanceBase": 12,
             "chancePerLevel": 1,
             "chanceCap": 80,
             "flatStat": "NoiPhong",
@@ -26968,7 +27001,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "handler": "jass:J11h/zOc + oJ0mi B2==1",
-      "vfxBuffArt": "object data: J11h→Ea5F→RzFV AOae TargetArt (data/raw/ability-art.json)"
+      "vfxBuffArt": "object data: J11h→Ea5F→RzFV AOae TargetArt (data/raw/ability-art.json)",
+      "procOV": "jass:ysdc=WG+7+KP+OV, OV=z8Q(lk): LoadInteger(DMd,lk,8) là mã ability (≥9) nên luôn = 5 → tỉ lệ gốc 12%"
     }
   },
   {
@@ -27292,12 +27326,16 @@
         "sources": {
           "damage": "jass:zd0/xmn7 De4=4 đòn, mỗi .2s (đòn đầu sau .2s), z8y(1.4+.6L) (z8y cộng VWL Linh Điêu); phụ hiệu Lưu Thủy Vô Tình ×2 chỉ tung ở đòn cuối (De4==1)",
           "element": "jass:Det=VWH(lk) theo ngũ hành Linh Điêu",
-          "unmodeled": "VWz ×(1.1+.02L14) với B043 đang xấp xỉ bằng TakeExtraNoiPct.",
-          "matTich": "jass:zd0 W9 độc đòn cuối qd×Int+Ot+VWL; uO DeJ×(1+qo%)"
+          "matTich": "jass:zd0 W9 độc đòn cuối qd×Int+Ot+VWL; uO DeJ×(1+qo%)",
+          "vwz": "jass:xmn7 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
         },
         "delay": 0.2,
         "procFinalWaveOnly": true,
-        "elementFromLinhDieu": true
+        "elementFromLinhDieu": true,
+        "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+        "bonusVsTargetBuffMult": 1.1,
+        "bonusVsTargetBuffMultPerLevel": 0.02,
+        "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
       },
       {
         "kind": "Damage",
@@ -27387,11 +27425,16 @@
         "statScalePerLevel": 1.5,
         "sources": {
           "damage": "jass:lQ56o FE=z8y(3.5+1.5L), VrK(lA, kẻ đánh, WV, FE×VWz, VWH); Smd==fa (Tử Kim Điêu) ×1.5",
-          "matTich": "jass:lQ56o W9 GetRandomReal ≤ qd4 → z8w(.02)"
+          "matTich": "jass:lQ56o W9 GetRandomReal ≤ qd4 → z8w(.02)",
+          "vwz": "jass:lQ56o VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
         },
         "elementFromLinhDieu": true,
         "linhDieuBonusElement": "Kim",
-        "linhDieuBonusMult": 1.5
+        "linhDieuBonusMult": 1.5,
+        "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+        "bonusVsTargetBuffMult": 1.1,
+        "bonusVsTargetBuffMultPerLevel": 0.02,
+        "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
       }
     ],
     "audio": {
@@ -27404,7 +27447,6 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "passiveMods": "jass:W3bi",
-      "unmodeled": "Mật tịch W9/qd (hồi 2%) chưa port.",
       "basicAttackProc": "jass:eDua/cE69v EVENT_PLAYER_UNIT_ATTACKED khi anh hùng có IjSP bị đánh: GetRandomReal(0,100)<=8+2L phản kích kẻ đánh"
     }
   },
@@ -27699,8 +27741,8 @@
         ],
         "sources": {
           "damage": "jass:zOb r=250wc3 (3.91m), z8y(7+3L) (L1=1000%), ngũ hành VWH, Thanh Mộc Điêu ×1.3 cả sát thương lẫn độc; proc giảm 30% chính xác & né tránh 10s",
-          "unmodeled": "hệ số Xg (+30%) chưa port.",
-          "matTich": "jass:zOb W9 DMO=qd% → zOw z8m(OF) 10s; uO uP×(1+qo%)"
+          "matTich": "jass:zOb W9 DMO=qd% → zOw z8m(OF) 10s; uO uP×(1+qo%)",
+          "vwz": "jass:zOb VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
         },
         "elementFromLinhDieu": true,
         "linhDieuBonusElement": "Moc",
@@ -27739,7 +27781,11 @@
               }
             ]
           }
-        ]
+        ],
+        "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+        "bonusVsTargetBuffMult": 1.1,
+        "bonusVsTargetBuffMultPerLevel": 0.02,
+        "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
       }
     ],
     "audio": {
@@ -28057,12 +28103,17 @@
         ],
         "sources": {
           "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5; DXr=VWH, Thiểm Điện Điêu (ft) ×1.3",
-          "matTich": "jass:zm8 uO ×(1+qo%); W9 ysdc+qd không trần"
+          "matTich": "jass:zm8 uO ×(1+qo%); W9 ysdc+qd không trần",
+          "vwz": "jass:vGk6 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
         },
         "firstTargetDamageMult": 1.5,
         "elementFromLinhDieu": true,
         "linhDieuBonusElement": "Tho",
-        "linhDieuBonusMult": 1.3
+        "linhDieuBonusMult": 1.3,
+        "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+        "bonusVsTargetBuffMult": 1.1,
+        "bonusVsTargetBuffMultPerLevel": 0.02,
+        "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
       }
     ],
     "audio": {
@@ -28201,11 +28252,16 @@
         ],
         "sources": {
           "damage": "jass:zFD/zF6/hR1f5 channel 0.6s (haste), 6 đợt 0.1667s, r=210wc3 (3.28m), z8y(2.8+1.2L) (L1=400%); proc *2.0; Qk=VWH, Hỏa Diễm Điêu (f4) ×1.3",
-          "matTich": "jass:zF6 W9 QZ=210+30qd; hR1f5 uO Q3+=qo% mỗi đợt"
+          "matTich": "jass:zF6 W9 QZ=210+30qd; hR1f5 uO Q3+=qo% mỗi đợt",
+          "vwz": "jass:hR1f5 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
         },
         "elementFromLinhDieu": true,
         "linhDieuBonusElement": "Hoa",
-        "linhDieuBonusMult": 1.3
+        "linhDieuBonusMult": 1.3,
+        "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
+        "bonusVsTargetBuffMult": 1.1,
+        "bonusVsTargetBuffMultPerLevel": 0.02,
+        "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
       }
     ],
     "audio": {
@@ -28382,8 +28438,8 @@
         },
         "sources": {
           "buff": "jass:zco/oBiaa/zcn channel 3.0s (haste), 15s: SCO=.1+.1L, z8m(Bw,SCO) +sát thương nội, z8m(Ab,SCO) miễn thương cố định (không phải xác suất), z8m(fT,+100) miễn trạng thái xấu",
-          "unmodeled": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port.",
-          "matTich": "jass:zcn W9 zcO; uO SCG=R2I((15+qo)/flaj)"
+          "matTich": "jass:zcn W9 zcO; uO SCG=R2I((15+qo)/flaj)",
+          "note": "Dòng mô tả \"+50% sát thương với kẻ địch không phải Thủ Lĩnh\" không có mã tương ứng trong JASS (SCw chỉ dùng ở zcn/zMr0), nên không port."
         },
         "targetTeam": "Self",
         "radius": 0.1,
@@ -28452,7 +28508,7 @@
     "manaCost": 150,
     "manaCostPerLevel": 50,
     "range": 0,
-    "description": "Hỗ trợ chủ động (Mật Tịch) - Mật tịch Thúy Yên Linh Nữ, khiến kẻ địch suy giảm năng lực chiến đấu.\n- Kẻ địch xung quanh giảm 30% tốc độ di chuyển và 30% tốc độ tấn công\n- Kẻ địch chịu thêm (10 + 2×cấp)% sát thương nội công\n- Hiệu quả duy trì 10 giây · Giãn cách 60 giây\n\n[Mật Tịch Cao Cấp] Thời gian duy trì kéo dài thêm (1×tầng) giây",
+    "description": "Hỗ trợ chủ động (Mật Tịch) - Mật tịch Thúy Yên Linh Nữ, khiến kẻ địch suy giảm năng lực chiến đấu.\n- Kẻ địch xung quanh giảm 30% tốc độ di chuyển và 30% tốc độ tấn công\n- Chiêu Linh Điêu đánh kẻ địch trong vùng ×(110 + 2×cấp)% sát thương\n- Hiệu quả duy trì 10 giây · Giãn cách 60 giây\n\n[Mật Tịch Cao Cấp] Thời gian duy trì kéo dài thêm (1×tầng) giây",
     "iconPath": "icons/skills/BTNSpell_TYLN14.png",
     "vfxModelPath": "",
     "branchIndex": 0,
@@ -28476,37 +28532,38 @@
         "kind": "ApplyBuff",
         "damageKind": "Internal",
         "shape": "SelfCircle",
-        "targetTeam": "Enemy",
-        "radius": 9.375,
+        "targetTeam": "Self",
+        "radius": 0.1,
         "statScale": 0,
         "flatBase": 0,
         "buff": {
-          "id": "debuff_tyln_phong_hoa",
+          "id": "tyln_phong_hoa_aura",
           "name": "Phong Hoa Thiên Diệp",
-          "isDebuff": true,
           "duration": 10,
-          "modifiers": [
-            {
-              "source": "debuff_tyln_phong_hoa",
-              "stat": "TocChayPct",
-              "value": -0.3
-            },
-            {
-              "source": "debuff_tyln_phong_hoa",
-              "stat": "TocDanhPct",
-              "value": -0.3
-            }
-          ]
-        },
-        "buffMods": [
-          {
-            "stat": "TakeExtraNoiPct",
-            "base": 0.1,
-            "perLevel": 0.02
+          "dispellable": false,
+          "enemyAuraRadius": 9.375,
+          "enemyAuraBuff": {
+            "id": "debuff_tyln_phong_hoa",
+            "name": "Phong Hoa Thiên Diệp",
+            "isDebuff": true,
+            "duration": 10,
+            "modifiers": [
+              {
+                "source": "debuff_tyln_phong_hoa",
+                "stat": "TocChayPct",
+                "value": -0.3
+              },
+              {
+                "source": "debuff_tyln_phong_hoa",
+                "stat": "TocDanhPct",
+                "value": -0.3
+              }
+            ]
           }
-        ],
+        },
         "sources": {
-          "all": "jass:zmI + oJ0mi B2==17 + line 121981 (mana 100+50L, cd 60s, dur 10s, -30% move/atk speed, +10+2L% TakeExtraNoiPct)"
+          "all": "jass:zmI VeU(người thi triển, Syn) trong (10+rl)s: Syn=O9HM spellbook chứa Rg4G AOae (kẻ địch trong 600wc3: −30% tốc chạy, −30% tốc đánh, buff B043). Thêm sát thương không phải chỉ số: zwv nhân đòn Linh Điêu (VWz) ×(1.1+.02L) lên mục tiêu có B043, đặt ở các chiêu 3/4/7/10/11.",
+          "aura": "AOae là hào quang quanh người thi triển nên kẻ địch ra khỏi vùng thì mất ngay (EnemyAuraRadius)."
         },
         "caoCap": {
           "extraDurationPerRl": 1
@@ -31271,8 +31328,7 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "basicAttackProc": "jass:nD7g8/pnhj3 EVENT_PLAYER_UNIT_ATTACKED, kẻ địch, GetRandomReal(0,100)<=10+2L gọi zBd",
-      "unmodeled": "Mật tịch uO/qo (+%) chưa port."
+      "basicAttackProc": "jass:nD7g8/pnhj3 EVENT_PLAYER_UNIT_ATTACKED, kẻ địch, GetRandomReal(0,100)<=10+2L gọi zBd"
     }
   },
   {

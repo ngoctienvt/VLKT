@@ -60,7 +60,8 @@
     },
     "3": {
       "tags": [
-        "quyen"
+        "quyen",
+        "cbq_tuy_diep"
       ],
       "range": 2.34,
       "vfx": {
@@ -124,7 +125,8 @@
       },
       "sources": {
         "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
-        "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF)."
+        "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
+        "tuyDiep": "jass:zdE sát thương ×zV6 (Túy Điệp / Thâu Long chép Túy Điệp)"
       },
       "matTich": [
         {
@@ -848,7 +850,6 @@
           ],
           "sources": {
             "buff": "jass:zOy/zOU/ic3h/zV6 120s",
-            "unmodeled": "Nhánh Cái Bang Ô Y dùng zV6 qua ô 7 (B2==11) chưa port.",
             "tuyDiep": "jass:zOy giữ EltO trong thời gian buff; zV6 nhân sát thương CBQ07/10/11/14 ×(1+min(1−máu/máu tối đa, .3+.04L))",
             "procStun": "jass:zOy ysdc=L+7+KP cap80 → zOU: mọi kẻ địch r=$190=400wc3 (6.25m) quanh người thi triển zzQ(100%,3s) choáng",
             "matTich": "jass:zV6 1-B3<=.5 and B2==10 → +qd%; zOy uO cn +qo%"

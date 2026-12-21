@@ -397,17 +397,20 @@ public sealed partial class CombatWorld
                     critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : eff.CritChanceBonusPct,
                     ignoreDodgeRoll: def.BoQuaNeTranhPct > 0 ? Rng.NextDouble() : 1.0,
                     blockRoll: def.BlockChancePct > 0 ? Rng.NextDouble() : 1.0,
-                    procDamageRoll: atk.ProcDamageBonusPct > 0 ? Rng.NextDouble() : 1.0);
+                    procDamageRoll: atk.ProcDamageBonusPct > 0 ? Rng.NextDouble() : 1.0,
+                    statProcRoll: (eff.DamageKind == DamageKind.Physical ? atk.NgoaiCongProcPct : atk.NoiCongProcPct) > 0 ? Rng.NextDouble() : 1.0);
                 double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets;
                 if (eff.FirstTargetDamageMult > 0 && previousTargets == 0) vMult *= eff.FirstTargetDamageMult;
                 previousTargets++;
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
+                if (p.SourcePet != null) vMult *= DanHonMult(p.Caster, v);
                 if (eff.BonusVsElement is { } bve && def.Element == bve) vMult *= eff.BonusVsElementMult;
                 if (eff.HitMultChancePct > 0 && Rng.NextDouble() * 100 <= eff.HitMultChancePct) vMult *= eff.HitMult;
                 if (eff.MissingHpBonusMult > 0) vMult *= 1.0 + eff.MissingHpBonusMult * (1.0 - Math.Clamp(v.CurrentHp / Math.Max(1.0, def.MaxHp), 0.0, 1.0));
                 if (eff.BonusVsTargetBuff.Length > 0
                     && ((eff.BonusVsTargetBuffFromAnchor ? p.Target ?? v : v).Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.BonusVsTargetBuff)))
-                    vMult *= eff.BonusVsTargetBuffMult;
+                    vMult *= eff.BonusVsTargetBuffMult + eff.BonusVsTargetBuffMultPerLevel
+                        * (eff.BonusVsTargetBuffLevelSkill.Length > 0 ? p.Caster.SkillLevels.GetValueOrDefault(eff.BonusVsTargetBuffLevelSkill) : 0);
                 if (eff.ArmorRatioDamageStat is { } arStat)
                 {
                     double os = (arStat == StatKey.NoiPhong ? def.NoiPhong : def.NgoaiPhong) * 0.5;

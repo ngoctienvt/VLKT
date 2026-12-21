@@ -193,7 +193,6 @@
           ],
           "sources": {
             "buff": "jass:z1H 20s: giảm công gốc (8+1L)%, giảm né tránh (13+2L)%, làm chậm 15%",
-            "unmodeled": "Bonus trang bị Xg>0 (z1L): gây độc sát 99*Thân pháp + Độc sát trong 15s. Mật tịch uO/qo ô 4.",
             "steal": "jass:z1H m6=25 (+qo khi có mật tịch uO): mục tiêu có J4Fr (CREEP_ROI_VATPHAM) → Vpm(lk, VmP của loại quái) \"Từ trên người X trộm được Y\"; bảng VeY dòng 38686–38749 (StealData)"
           },
           "stealItemChancePct": 25
@@ -223,7 +222,6 @@
       },
       "sources": {
         "vfx": "jass:lPxu6/z1H Vm0=CBQ_effect4.mdl",
-        "unmodeled": "Mật tịch uO/qo ô 4.",
         "sectGearXg": "jass:lPxu6 L90248 B2==11 và Xg>0: z1L độc 15s."
       },
       "matTich": [
@@ -1159,7 +1157,8 @@
     },
     "14": {
       "tags": [
-        "mat_tich"
+        "mat_tich",
+        "cbq_tuy_diep"
       ],
       "range": 5.47,
       "manaCost": 40,
@@ -1218,7 +1217,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:Z99V/fV76/zm5 + oJ0mi B2==11"
+        "handler": "jass:Z99V/fV76/zm5 + oJ0mi B2==11",
+        "tuyDiep": "jass:fV76 sát thương ×zV6 (Túy Điệp / Thâu Long chép Túy Điệp)"
       }
     }
   }

@@ -1285,7 +1285,7 @@
       ],
       "sources": {
         "reactiveBuff": "jass:L105911 bộ xử lý sát thương: anh hùng có F21o và máu/máu tối đa <=.2 thì zOJ: gắn XfsF (sát thương = 0) tới khi DsT (=L, trừ 1 mỗi giây) về 0, tức L+1 giây; F21o trở lại sau $B9-5L giây.",
-        "unmodeled": "Mô tả ghi giải hiệu ứng xấu nhưng zOJ không giải. Sát thương độc theo nhịp chưa đi qua bước này."
+        "dotTicks": "jass: độc gây bằng VrK nên cũng qua bộ xử lý sát thương → XfsF chặn cả nhịp độc"
       },
       "reactiveBuff": {
         "onDamaged": true,
@@ -1505,8 +1505,7 @@
         }
       ],
       "sources": {
-        "handler": "jass:Jm6y/znw + oJ0mi B2==4",
-        "unmodeled": "Điều kiện chỉ thi triển khi cưỡi ngựa (KW) chưa ép để tiện kiểm thử"
+        "handler": "jass:Jm6y/znw + oJ0mi B2==4"
       }
     }
   }

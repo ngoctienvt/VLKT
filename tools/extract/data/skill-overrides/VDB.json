@@ -398,8 +398,7 @@
         "vdb_but_phap"
       ],
       "sources": {
-        "basicAttackProc": "jass:nD7g8/pnhj3 EVENT_PLAYER_UNIT_ATTACKED, kẻ địch, GetRandomReal(0,100)<=10+2L gọi zBd",
-        "unmodeled": "Mật tịch uO/qo (+%) chưa port."
+        "basicAttackProc": "jass:nD7g8/pnhj3 EVENT_PLAYER_UNIT_ATTACKED, kẻ địch, GetRandomReal(0,100)<=10+2L gọi zBd"
       },
       "basicAttackProc": {
         "onHit": false,

@@ -225,7 +225,7 @@
       "passiveMods": [],
       "sources": {
         "basicAttackProc": "jass:L106063 bộ xử lý sát thương đánh thường: có MXip thì zdj(lA,BL) mỗi đòn trúng",
-        "unmodeled": "Mật tịch qd ô 3 (+%) chưa port."
+        "matTich": "jass:zdj L67664 DsF ×(1+.01·qd3) (JASS không kiểm W9; port theo lệ chung: cần trang bị yếu quyết ô 3)"
       },
       "basicAttackProc": {
         "onHit": true,
@@ -247,6 +247,18 @@
             "damage": "jass:zdj DsF=z8y(2.8+1.2L ô 3), VrK(WV=true, z8c)",
             "missile": "jass:zdj/hv86 bắt đầu +40wc3, pPd4f=$384=900wc3, mWd4=20wc3/flaj=10m/s, bán kính 80wc3 (rộng 2.5m), mỗi mục tiêu trúng 1 lần"
           }
+        }
+      ],
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
         }
       ]
     },

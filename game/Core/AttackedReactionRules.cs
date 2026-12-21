@@ -26,7 +26,9 @@ public static class AttackedReactionRules
         {
             foreach (var (sid, lv) in victim.SkillLevels)
             {
-                if (lv <= 0 || !victim.SkillCatalog.TryGetValue(sid, out var sk) || sk.AttackedNoKhi is not { } an) continue;
+                if (lv <= 0 || !victim.SkillCatalog.TryGetValue(sid, out var baseSk) || baseSk.AttackedNoKhi == null) continue;
+                // Mật tịch (TLVT ofq32: +qo ô 6 vào tỉ lệ) đi qua MatTichSkillMods như các bị động khác.
+                var an = MatTichSkillMods.Apply(baseSk, victim, () => rng.NextDouble() * 100).AttackedNoKhi!;
                 if (an.RequireNonZero && victim.NoKhi <= 0) continue;
                 if (victim.NoKhi >= victim.MaxNoKhi) continue;
                 if (rng.NextDouble() * 100.0 <= an.ChanceBase + an.ChancePerLevel * lv) victim.AddNoKhi(an.Gain);

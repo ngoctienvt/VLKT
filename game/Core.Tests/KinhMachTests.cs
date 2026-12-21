@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using VLKT.Core;
 using Xunit;
@@ -193,5 +194,18 @@ public class KinhMachTests
         Assert.True(loaded.Progression.TryResetKinhMach(out _));
         Assert.Equal(10, loaded.Progression.KinhMachPoints);
         Assert.Empty(loaded.Progression.Acupoints);
+    }
+
+    [Fact]
+    public void ThienTong_ThuongKhuc_GiveU7AndDZ0_AppliedTenPercentOfSkillHits()
+    {
+        var mods = KinhMachCatalog.BuildModifiers(new Dictionary<string, int> { ["doi_3"] = 4, ["xung_3"] = 2 });
+        Assert.Contains(mods, m => m.Stat == StatKey.NgoaiCongProcPct && System.Math.Abs(m.Value - 0.20) < 1e-9);
+        Assert.Contains(mods, m => m.Stat == StatKey.NoiCongProcPct && System.Math.Abs(m.Value - 0.10) < 1e-9);
+        var st = new CombatStats { NgoaiCongProcPct = 0.2, NoiCongProcPct = 0.1 };
+        // z8U/z8y: GetRandomReal(0,100) <= 10.
+        Assert.Equal(1.2, DamageCalculator.StatProcMult(st, DamageKind.Physical, 0.10), 9);
+        Assert.Equal(1.1, DamageCalculator.StatProcMult(st, DamageKind.Internal, 0.05), 9);
+        Assert.Equal(1.0, DamageCalculator.StatProcMult(st, DamageKind.Physical, 0.1001), 9);
     }
 }

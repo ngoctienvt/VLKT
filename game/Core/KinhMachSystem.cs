@@ -432,7 +432,8 @@ public static class KinhMachCatalog
 
         // ---- 3. ĐỚI MẠCH (31..45) ----
         if ((lv = Lv("doi_2")) > 0) Add("km:doi_2", StatKey.NgoaiCong, 100 * lv);
-        // doi_3 (Thiên Tông): 10% proc on attack +5%*lv Ngoại Công — handled as combat proc (+ small effective average if needed; we also expose GetProcChance)
+        // JASS Fg==33: U7 +.05 → z8U có 10% nhân phần công kích ngoại công của chiêu ×(1 + U7) (DamageCalculator).
+        if ((lv = Lv("doi_3")) > 0) Add("km:doi_3", StatKey.NgoaiCongProcPct, 0.05 * lv);
         if ((lv = Lv("doi_4")) > 0) Add("km:doi_4", StatKey.GanCot, 20 * lv);
         if ((lv = Lv("doi_5")) > 0) Add("km:doi_5", StatKey.HpPerGanCotBonus, 2 * lv);
         if ((lv = Lv("doi_6")) > 0) Add("km:doi_6", StatKey.SucManh, 20 * lv);
@@ -448,7 +449,8 @@ public static class KinhMachCatalog
 
         // ---- 4. XUNG MẠCH (46..60) ----
         if ((lv = Lv("xung_2")) > 0) Add("km:xung_2", StatKey.NoiKich, 100 * lv);
-        // xung_3 (Thương Khúc): 10% proc on attack +5%*lv Nội Công — handled as combat proc
+        // JASS Fg==48: DZ0 +.05 → z8y có 10% nhân phần công kích nội công của chiêu ×(1 + DZ0) (DamageCalculator).
+        if ((lv = Lv("xung_3")) > 0) Add("km:xung_3", StatKey.NoiCongProcPct, 0.05 * lv);
         if ((lv = Lv("xung_4")) > 0) Add("km:xung_4", StatKey.NoiDmgPer150NoiCongPct, 0.01 * lv);
         if ((lv = Lv("xung_5")) > 0) Add("km:xung_5", StatKey.NoiCong, 20 * lv);
         if ((lv = Lv("xung_6")) > 0) Add("km:xung_6", StatKey.ThanPhap, 20 * lv);
