@@ -180,6 +180,14 @@ public sealed class ProgressionState
     public Dictionary<int, int> JianghuTomeLevels { get; set; } = new();
     /// <summary>Cuốn Mật Tịch Giang Hồ đang dùng (map gốc DPI, 0 = không).</summary>
     public int JianghuEquipped { get; set; }
+    /// <summary>Danh hiệu đã kích hoạt (D32), xem TitleRules.</summary>
+    public List<int> Titles { get; set; } = new();
+    /// <summary>SDK: danh hiệu đang hiển thị (0 = tắt).</summary>
+    public int DisplayTitle { get; set; }
+    /// <summary>wL − FD: số lần vượt qua phụ bản.</summary>
+    public int DungeonClears { get; set; }
+    /// <summary>Ah: tự động nuôi dưỡng Cây Tứ Linh (thiết lập ô 8 của map gốc).</summary>
+    public bool TuLinhAuto { get; set; }
     public int MatTichTier { get; set; } = 0;
     /// <summary>Cấp tu luyện Mật Tịch môn phái (map gốc qV: 0..100). Mỗi 10 cấp mở 1 tầng kỹ năng ô 14.</summary>
     public int MatTichLevel { get; set; } = 0;
@@ -424,6 +432,7 @@ public sealed class ProgressionState
     {
         var mods = new List<StatModifier>();
         mods.AddRange(JianghuTomeRules.Modifiers(this));
+        mods.AddRange(TitleRules.Modifiers(this));
         if (ChuyenSinh > 0)
         {
             // Theo bản gốc z1K (war3map.deob.j:91097): mọi hướng +35*CS cả 4 tiềm năng + hiệu ứng theo nhánh

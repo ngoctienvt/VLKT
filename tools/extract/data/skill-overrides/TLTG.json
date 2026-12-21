@@ -148,7 +148,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "TLTG_kimchungbuff4.mdl"
       },
       "effects": [
         {
@@ -198,7 +199,8 @@
       },
       "sources": {
         "vfx": "jass:zdB không có model riêng (ability ẩn SaY)",
-        "sectGearXg": "jass:mdsy L65347 Xg>0: phản đòn mọi khoảng cách (bỏ điều kiện ≤300wc3), FE×(1+.2Xg). Áp lúc bật Kim Chung Tráo."
+        "sectGearXg": "jass:mdsy L65347 Xg>0: phản đòn mọi khoảng cách (bỏ điều kiện ≤300wc3), FE×(1+.2Xg). Áp lúc bật Kim Chung Tráo.",
+        "vfxBuffArt": "object data: zdB VeU SaY AQ9e→ZeVf AOae TargetArt (data/raw/ability-art.json)"
       },
       "toggleBuff": true,
       "matTich": [

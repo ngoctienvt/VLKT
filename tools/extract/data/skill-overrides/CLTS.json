@@ -270,7 +270,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Phong",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "CLTS_nguphong.mdl"
       },
       "effects": [
         {
@@ -327,7 +328,8 @@
         "anim": "Spell One"
       },
       "sources": {
-        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
+        "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
+        "vfxBuffArt": "object data: KwCy→VAY7 spellbook→O6pj AOae TargetArt (data/raw/ability-art.json)"
       },
       "matTich": [
         {
@@ -1040,7 +1042,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Loi",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "CLTS_cuuthienphongloi.mdl"
       },
       "cast": {
         "targeting": "self"
@@ -1089,7 +1092,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:F9SH/zcm + oJ0mi B2==15"
+        "handler": "jass:F9SH/zcm + oJ0mi B2==15",
+        "vfxBuffArt": "object data: F9SH→FafR→TdlO AOae TargetArt (data/raw/ability-art.json)"
       }
     }
   },

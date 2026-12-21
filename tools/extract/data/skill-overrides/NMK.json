@@ -340,7 +340,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Thuy",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "NMK_aura2.mdl"
       },
       "effects": [
         {
@@ -378,7 +379,8 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:zmW không có model riêng"
+        "vfx": "jass:zmW không có model riêng",
+        "vfxBuffArt": "object data: A03Q→A042→A03S AHad TargetArt / buff B00X (data/raw/ability-art.json)"
       },
       "matTich": [
         {

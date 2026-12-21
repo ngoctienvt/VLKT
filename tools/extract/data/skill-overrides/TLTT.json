@@ -591,7 +591,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "chest",
+        "buffModel": "TLTT_votuongbuff.mdl"
       },
       "effects": [
         {
@@ -658,7 +659,8 @@
       "sources": {
         "vfx": "jass:znK không có model riêng",
         "matTich": "jass:znK uO (B2==2): z8m(X2, qo%) trong lúc buff. W9: giãn cách 120 − qd (hàm khảm).",
-        "kinhMachNx15": "jass:znK L79699 D40=.05Nx[15]: EV +D40 trong lúc buff."
+        "kinhMachNx15": "jass:znK L79699 D40=.05Nx[15]: EV +D40 trong lúc buff.",
+        "vfxBuffArt": "object data: A024→A025→A026 AOae TargetArt (chest) (data/raw/ability-art.json)"
       },
       "matTich": [
         {
@@ -1179,7 +1181,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "TLTT_buffmattich.mdl"
       },
       "cast": {
         "targeting": "self"
@@ -1256,7 +1259,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:WYu7/znX + oJ0mi B2==2"
+        "handler": "jass:WYu7/znX + oJ0mi B2==2",
+        "vfxBuffArt": "object data: WYu7→WBku→QGmG AOae TargetArt (data/raw/ability-art.json)"
       }
     }
   }

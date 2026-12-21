@@ -1313,7 +1313,8 @@
           "seconds": 2,
           "model": "MGB_nguhanhaura2.mdl",
           "attach": "origin"
-        }
+        },
+        "buffModel": "MGB_nguhanhaura2.mdl"
       },
       "effects": [
         {
@@ -1362,7 +1363,8 @@
         "barLabel": "Quang Minh Ngũ Hành"
       },
       "sources": {
-        "vfx": "jass:kO90w Sy5=MGB_nguhanhaura2.mdl tại bản thân lúc gồng; âm thanh quangminhnguhanhsound.mp3"
+        "vfx": "jass:kO90w Sy5=MGB_nguhanhaura2.mdl tại bản thân lúc gồng; âm thanh quangminhnguhanhsound.mp3",
+        "vfxBuffArt": "object data: Eo0r→CXBk→EqUu AOae TargetArt (data/raw/ability-art.json)"
       },
       "matTich": [
         {

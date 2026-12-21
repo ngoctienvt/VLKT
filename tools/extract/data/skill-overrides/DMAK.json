@@ -87,7 +87,17 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_docthichcot.mdl"
       },
       "effects": [
         {
@@ -131,7 +141,9 @@
       "sources": {
         "vfx": "jass:zcy bẫy Đường Môn",
         "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5",
-        "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg)."
+        "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg).",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zcU AddSpecialEffect DMB_docthichcot.mdl tại vị trí bẫy"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -295,7 +307,17 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_cauhontinh.mdl"
       },
       "effects": [
         {
@@ -356,7 +378,9 @@
       "sources": {
         "vfx": "jass:zFr bẫy Đường Môn",
         "itemCost": "jass:pq5a cần bM>=3 (1 Cơ Quan = 3), tchi trừ 3 khi gồng xong",
-        "matTich": "jass:zFu/zFW S_M(COnt AOae 900 -.1) 6s nếu chưa có; W9 Dsf=qd%, uO Og=qo%"
+        "matTich": "jass:zFu/zFW S_M(COnt AOae 900 -.1) 6s nếu chưa có; W9 Dsf=qd%, uO Og=qo%",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zFa AddSpecialEffect DMB_cauhontinh.mdl tại vị trí bẫy"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -407,7 +431,17 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_xuyentamthich.mdl"
       },
       "effects": [
         {
@@ -454,7 +488,9 @@
       },
       "sources": {
         "vfx": "jass:zn9 bẫy Đường Môn",
-        "matTich": "jass:znA W9 F9=1-qd%, VgJ=R2I(6/F9); zn9 uO VgK×(1+qo%); nGe5 B01H ×(1.12+.03 WG8); sYksy bM-6, DHV[3]≤2"
+        "matTich": "jass:znA W9 F9=1-qd%, VgJ=R2I(6/F9); zn9 uO VgK×(1+qo%); nGe5 B01H ×(1.12+.03 WG8); sYksy bM-6, DHV[3]≤2",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:znG AddSpecialEffect DMB_xuyentamthich.mdl tại vị trí bẫy"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -490,7 +526,17 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "DMB_doatphachphien.mdl"
       },
       "effects": [
         {
@@ -556,7 +602,9 @@
       },
       "sources": {
         "vfx": "jass:zcY bẫy Đường Môn",
-        "matTich": "jass:zct r$FA×(1+qd%) W9; zzj 100/5; zcJ S95 5s, uO ED-R2I(qo%×ED) + RXxZ(GrIt AOae 900 -.3); bM-6, DHV[4]≤3"
+        "matTich": "jass:zct r$FA×(1+qd%) W9; zzj 100/5; zcJ S95 5s, uO ED-R2I(qo%×ED) + RXxZ(GrIt AOae 900 -.3); bM-6, DHV[4]≤3",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zck AddSpecialEffect DMB_doatphachphien.mdl tại vị trí bẫy"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -915,7 +963,17 @@
       "vfx": {
         "archetype": "TrapDeploy",
         "element": "Moc",
-        "attach": "ground"
+        "attach": "ground",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DMB_tamnhan.mdl",
+            "anchor": "overhead",
+            "hold": 0
+          }
+        ],
+        "castModel": "DMB_tamnhan.mdl",
+        "trapModel": "PossessionTarget.mdl"
       },
       "effects": [
         {
@@ -989,7 +1047,9 @@
       "sources": {
         "vfx": "jass:zOx bẫy Đường Môn",
         "trap": "jass:zOx/zOG r$12C, zz5 100/5 + zOq độc 3 nhịp (25+5L)×Int+Ot; ulfjx bM-9, DHV[5]≤2",
-        "matTich": "jass:zOx W9 V8D×(1+qd%); zOG uO zOA rX/TO +qo% 5s nếu chưa có DHO"
+        "matTich": "jass:zOx W9 V8D×(1+qd%); zOG uO zOA rX/TO +qo% 5s nếu chưa có DHO",
+        "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+        "vfxTrapModel": "jass:zO9 AddSpecialEffect PossessionTarget.mdl tại vị trí bẫy"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",

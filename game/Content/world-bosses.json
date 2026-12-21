@@ -388,6 +388,22 @@
       "source": "jass:edpy1 Vvp($130B) → hQ4r"
     }
   ],
+  "followUps": [
+    {
+      "afterKill": "n0C6",
+      "delaySeconds": 600,
+      "unitId": "n0BR",
+      "name": "Vạn Cốt Đế Hoàng",
+      "spawn": {
+        "x": -8944,
+        "y": 4736
+      },
+      "lifetimeSeconds": 600,
+      "announce": "[ Quỷ Môn Hồi Lang ] Vạn Cốt Đế Hoàng xuất hiện!",
+      "despawnAnnounce": "[ Quỷ Môn Hồi Lang ] Vạn Cốt Đế Hoàng biến mất!",
+      "source": "jass:zCw n0C6 → cHf6 → qc24"
+    }
+  ],
   "caoThu": {
     "periodSeconds": 1063,
     "npcLifetimeSeconds": 600,

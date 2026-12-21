@@ -824,4 +824,24 @@ public class ShopResourceTests
         Assert.True(Buy(99));
         Assert.Equal(5,inv.Bag.Single(x=>x.ItemId==parts[0].ItemId).Quantity);
     }
+
+    [Fact]
+    public void MountUnlockSlotsAreGatedByShardsAndLuuBut()
+    {
+        var s561=Db.NpcCatalog.GetShopSlot(561)!; var s562=Db.NpcCatalog.GetShopSlot(562)!;
+        Assert.Equal(7,s561.MountFg); Assert.Equal(8,s562.MountFg);
+        inv.Gold=1_000_000; inv.Silver=1_000_000; inv.MaxBagSlots=10;
+        state.Repeatable.MountShards=99;
+        Assert.False(NpcShopLogic.TryPurchaseOrCraft(s561,player,inv,state,Db,1,out var m1));
+        Assert.Contains("99/100",m1);
+        state.Repeatable.MountShards=100;
+        NpcShopLogic.TryPurchaseOrCraft(s561,player,inv,state,Db,1,out var m2);
+        Assert.DoesNotContain("Mảnh Thú",m2);
+        Assert.Equal(100,state.Repeatable.MountShards);
+        Assert.False(NpcShopLogic.TryPurchaseOrCraft(s562,player,inv,state,Db,1,out var m3));
+        Assert.Contains("Lưu Bút",m3);
+        state.Repeatable.LuuButClaimed=true;
+        NpcShopLogic.TryPurchaseOrCraft(s562,player,inv,state,Db,1,out var m4);
+        Assert.DoesNotContain("Lưu Bút",m4);
+    }
 }

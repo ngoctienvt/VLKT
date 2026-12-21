@@ -63,7 +63,14 @@ public partial class CharacterWindow : GameWindow
         root.AddChild(top);
 
         _enhance.Pressed += () => { if (_selected != EquipSlot.None) _main.Net.DoUiAction("enhance", _selected.ToString()); };
-        root.AddChild(_enhance);
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 8);
+        _enhance.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        row.AddChild(_enhance);
+        var titles = new Button { Text = "Danh Hiệu", FocusMode = Control.FocusModeEnum.None };
+        titles.Pressed += () => _main.Ui.Windows.Open("titles");
+        row.AddChild(titles);
+        root.AddChild(row);
 
         var tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         var statScroll = new ScrollContainer { Name = "Thuộc tính" };

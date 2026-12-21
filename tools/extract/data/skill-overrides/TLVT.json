@@ -57,7 +57,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "hand",
+        "buffModel": "TLVT_thatbaothanchieu.mdl"
       },
       "effects": [
         {
@@ -113,7 +114,8 @@
       "sources": {
         "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3",
         "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff.",
-        "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80)."
+        "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80).",
+        "vfxBuffArt": "object data: BRDy→OdaB→A01P AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)"
       },
       "controlImmuneIfCasterBuff": "buff_tlvt_tiem_long",
       "controlImmuneSeconds": 15,
@@ -947,8 +949,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "buffModel": "TLVT_lahanquyen.mdl",
-        "attach": "origin"
+        "buffModel": "TLVT_longtrao.mdl",
+        "attach": "hand"
       },
       "effects": [
         {
@@ -1037,7 +1039,8 @@
         "basicAttackProc": "jass:gyzeo/swkx0 EVENT_PLAYER_UNIT_ATTACKED khi có D4n (A01Q, gắn trong thời gian Long Trảo Thủ), kẻ địch: zdZ",
         "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port.",
         "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo).",
-        "kinhMachNx15": "jass:zdY L66768 D41=.1Nx[15]: E7 + D41 trong lúc buff."
+        "kinhMachNx15": "jass:zdY L66768 D41=.1Nx[15]: E7 + D41 trong lúc buff.",
+        "vfxBuffArt": "object data: A01O→A01Q→PsDv AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)"
       },
       "basicAttackProc": {
         "chanceBase": 100,
@@ -1220,7 +1223,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "TLVT_mattichbuff3.mdl"
       },
       "cast": {
         "targeting": "self"
@@ -1289,7 +1293,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:J11h/zOc + oJ0mi B2==1"
+        "handler": "jass:J11h/zOc + oJ0mi B2==1",
+        "vfxBuffArt": "object data: J11h→Ea5F→RzFV AOae TargetArt (data/raw/ability-art.json)"
       }
     }
   }

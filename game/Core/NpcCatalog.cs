@@ -51,6 +51,8 @@ public sealed class NpcShopSlotDef
     public int RequiredDanhVong { get; set; }
     public int RequiredSuMonPoints { get; set; }
     public int TomeId { get; set; }
+    /// <summary>zLg Fg: 7 = đủ 100 Mảnh Thú Cưỡi (Gt, không trừ), 8 = đã nhận mốc 100 Lưu Bút (SDX[2k+2]).</summary>
+    public int MountFg { get; set; }
     public string DuplicateFragmentId { get; set; } = "";
     public int OutputQuantity { get; set; } = 1;
     public string OutputItemId { get; set; } = "";
@@ -377,11 +379,27 @@ public static class NpcShopLogic
             message = "Số lượng không hợp lệ.";
             return false;
         }
+        if (slot.MountFg == 7 && prog.Repeatable.MountShards < 100)
+        {
+            message = $"Không đủ Mảnh Thú Cưỡi: {prog.Repeatable.MountShards}/100";
+            return false;
+        }
+        if (slot.MountFg == 8 && !prog.Repeatable.LuuButClaimed)
+        {
+            message = "Cần nhận thưởng mốc sự kiện 100 Lưu Bút.";
+            return false;
+        }
         bool isCraft = slot.ActionKind == "craft_upgrade";
         if (isCraft || slot.TomeId > 0) qty = 1;
 
         long needGold = (long)slot.PriceGold * qty;
         long needSilver = (long)slot.PriceSilver * qty;
+        // zb0: danh hiệu Có Tiền Mới Vui hoàn trả 10% ngân lượng khi mua dược phẩm/đạo cụ.
+        if (!isCraft && slot.TomeId == 0 && content.Items.GetValueOrDefault(slot.OutputItemId)?.IsConsumable == true)
+        {
+            needGold = TitleRules.ApplyRefund(prog, needGold);
+            needSilver = TitleRules.ApplyRefund(prog, needSilver);
+        }
         int needPoints = slot.PointCost * qty;
 
         if (needGold > 0 && inv.Gold < needGold)

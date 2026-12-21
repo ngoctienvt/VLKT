@@ -34,7 +34,9 @@ public sealed class VfxSpec
     public string MissileModel { get; set; } = "";
     public string ImpactModel { get; set; } = "";
     public string BuffModel { get; set; } = "";
-    public string Attach { get; set; } = "origin"; // origin | chest | weapon | ground
+    /// <summary>Model đặt tại bẫy suốt thời gian bẫy tồn tại (AddSpecialEffect ở hàm tạo bẫy của map gốc).</summary>
+    public string TrapModel { get; set; } = "";
+    public string Attach { get; set; } = "origin"; // origin | chest | weapon | ground | overhead | hand
     public string Tint { get; set; } = "";
     public double Scale { get; set; } = 1.0;
     /// <summary>Thời gian gồng đứng trước khi chiêu phát (người thi triển giữ tư thế, model gắn ngực).</summary>

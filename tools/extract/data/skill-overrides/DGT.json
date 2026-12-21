@@ -441,7 +441,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Hoa",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "DGT_xaoquyetchien.mdl"
       },
       "effects": [
         {
@@ -519,7 +520,8 @@
       "sources": {
         "vfx": "jass:zEu không có model riêng",
         "sectGearXg": "jass:zEu L63030 thời gian (3+Xg) giây.",
-        "kinhMachNx15": "jass:zEu L63054 Sbk=.1Nx[15]: E7 +Sbk trong lúc buff."
+        "kinhMachNx15": "jass:zEu L63054 Sbk=.1Nx[15]: E7 +Sbk trong lúc buff.",
+        "vfxBuffArt": "object data: zEu VeU Sbt A02P→A02Q AOae TargetArt (data/raw/ability-art.json)"
       },
       "matTich": [
         {
@@ -556,7 +558,16 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Hoa",
-        "attach": "origin"
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "DGT_chiendinhcast.mdl",
+            "anchor": "origin",
+            "hold": 0
+          }
+        ],
+        "castModel": "DGT_chiendinhcast.mdl"
       },
       "effects": [
         {
@@ -639,7 +650,8 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:không có model riêng"
+        "vfx": "jass:không có model riêng",
+        "vfxCasterArt": "object data: A02K CasterArt (data/raw/ability-art.json)"
       },
       "matTich": [
         {
@@ -1298,7 +1310,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Hoa",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "DGT_tranquanbuff.mdl"
       },
       "cast": {
         "targeting": "self"
@@ -1372,7 +1385,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:GJQ5/zOP + oJ0mi B2==3"
+        "handler": "jass:GJQ5/zOP + oJ0mi B2==3",
+        "vfxBuffArt": "object data: GJQ5→ITan→VJkx AOae TargetArt (data/raw/ability-art.json)"
       }
     }
   }

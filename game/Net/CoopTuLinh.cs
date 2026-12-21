@@ -18,7 +18,16 @@ public partial class CoopNetworkManager
         foreach (var (peer, tree) in _tuLinhTrees.ToList())
         {
             var (notice, died) = TuLinhRules.Tick(tree, delta);
-            if (notice != null) SendSystemMsgToPeer(peer, notice);
+            bool auto = Sessions.TryGetValue(peer, out var owner) && owner.Progression.TuLinhAuto;
+            if (notice != null) SendSystemMsgToPeer(peer, auto ? notice + " (A)" : notice);
+            if (!died && owner != null && TuLinhRules.AutoTick(tree, auto, delta))
+            {
+                if (BuildRepeatableEnv(owner).TakeItem(TuLinhRules.TienLo))
+                {
+                    SendSystemMsgToPeer(peer, Nourish(owner, tree));
+                }
+                continue;
+            }
             if (!died) continue;
             _tuLinhTrees.Remove(peer);
             RemoveEventNpc(TuLinhNpcId(peer));
@@ -75,6 +84,11 @@ public partial class CoopNetworkManager
     internal string ActionTuLinh(PlayerSession s, string op)
     {
         var env = BuildRepeatableEnv(s);
+        if (op == "auto")
+        {
+            s.Progression.TuLinhAuto = !s.Progression.TuLinhAuto;
+            return s.Progression.TuLinhAuto ? "Bật tự động trồng cây Tứ Linh!" : "Tắt tự động trồng cây Tứ Linh!";
+        }
         if (op == "exchange")
         {
             if (!env.HasFreeSlot) return "Cần tối thiểu 1 ô trống trong hành trang!";
@@ -86,7 +100,16 @@ public partial class CoopNetworkManager
         }
         if (!_tuLinhTrees.TryGetValue(s.PeerId, out var tree)) return "Bạn chưa trồng Cây Tứ Linh.";
         if (double.Hypot(tree.X - s.Entity.X, tree.Z - s.Entity.Z) > 8) return "Hãy đến gần Cây Tứ Linh của bạn.";
+        if (tree.NourishCooldown > 0) return $"Nuôi Dưỡng đang hồi ({Math.Ceiling(tree.NourishCooldown)} giây).";
         if (!env.TakeItem(TuLinhRules.TienLo)) return "Cần 1 Tiên Lộ để nuôi dưỡng!";
+        tree.NourishCooldown = TuLinhRules.NourishCooldownSeconds;
+        return Nourish(s, tree);
+    }
+
+    /// <summary>cnbo sau khi đã trừ Tiên Lộ.</summary>
+    private string Nourish(PlayerSession s, TuLinhTree tree)
+    {
+        var env = BuildRepeatableEnv(s);
         var h = TuLinhRules.Nourish(tree, s.Entity.ChuyenSinh, _rng);
         if (h is not { } r) return $"Độ phát triển: {tree.Growth}/5";
         _tuLinhTrees.Remove(s.PeerId);

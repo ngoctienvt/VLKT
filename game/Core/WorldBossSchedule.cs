@@ -36,16 +36,32 @@ public sealed class OnceWorldBossDef
     public string Source { get; set; } = "";
 }
 
+/// <summary>Boss xuất hiện sau khi một boss khác bị hạ (cHf6: Thi Hoàng chết → 600 giây sau Vạn Cốt Đế Hoàng, sống 600 giây).</summary>
+public sealed class FollowUpBossDef
+{
+    public string AfterKill { get; set; } = "";
+    public double DelaySeconds { get; set; }
+    public string UnitId { get; set; } = "";
+    public string Name { get; set; } = "";
+    public WorldBossPoint Spawn { get; set; } = new();
+    public double LifetimeSeconds { get; set; }
+    public string Announce { get; set; } = "";
+    public string DespawnAnnounce { get; set; } = "";
+    public string Source { get; set; } = "";
+}
+
 public sealed class WorldBossScheduleData
 {
     public List<HoangKimBossDef> HoangKim { get; set; } = new();
     public List<OnceWorldBossDef> Once { get; set; } = new();
+    public List<FollowUpBossDef> FollowUps { get; set; } = new();
     public CaoThuData? CaoThu { get; set; }
     /// <summary>zCw: thưởng hạ boss thế giới theo unit.</summary>
     public Dictionary<string, WorldBossKillReward> KillRewards { get; set; } = new();
 
     public bool IsScheduled(string unitId) =>
-        HoangKim.Any(h => h.UnitId == unitId) || Once.Any(o => o.UnitId == unitId);
+        HoangKim.Any(h => h.UnitId == unitId) || Once.Any(o => o.UnitId == unitId) || FollowUps.Any(f => f.UnitId == unitId)
+        || unitId == BoPhiYenRules.UnitId;
 }
 
 public enum WorldBossEventKind { Spawn, Despawn }
@@ -70,6 +86,9 @@ public sealed class WorldBossScheduler
     private readonly Dictionary<int, double> _next = new();
     private readonly Dictionary<int, double> _despawnAt = new();
     private readonly HashSet<int> _onceFired = new();
+    /// <summary>Ô giả cho boss nối tiếp: <see cref="FollowUpSlotBase"/> + chỉ số trong FollowUps.</summary>
+    public const int FollowUpSlotBase = 1000;
+    private readonly Dictionary<int, double> _followAt = new();
 
     public double Time { get; private set; }
 
@@ -108,7 +127,30 @@ public sealed class WorldBossScheduler
             _onceFired.Add(i);
             events.Add(new(WorldBossEventKind.Spawn, o.UnitId, o.Name, o.Spawn.X, o.Spawn.Y, 0, 0, o.Announce));
         }
+        for (int i = 0; i < _data.FollowUps.Count; i++)
+        {
+            var f = _data.FollowUps[i];
+            int slot = FollowUpSlotBase + i;
+            if (_despawnAt.TryGetValue(slot, out double until) && Time >= until)
+            {
+                _despawnAt.Remove(slot);
+                events.Add(new(WorldBossEventKind.Despawn, f.UnitId, f.Name, 0, 0, slot, 0, f.DespawnAnnounce));
+            }
+            if (_followAt.TryGetValue(slot, out double at) && Time >= at)
+            {
+                _followAt.Remove(slot);
+                _despawnAt[slot] = at + f.LifetimeSeconds;
+                events.Add(new(WorldBossEventKind.Spawn, f.UnitId, f.Name, f.Spawn.X, f.Spawn.Y, slot, f.LifetimeSeconds, f.Announce));
+            }
+        }
         return events;
+    }
+
+    /// <summary>Một boss bị hạ: hẹn giờ các boss nối tiếp (cHf6 tạo timer mới mỗi lần, lần sau đè lần trước).</summary>
+    public void NotifyUnitKilled(string unitId)
+    {
+        for (int i = 0; i < _data.FollowUps.Count; i++)
+            if (_data.FollowUps[i].AfterKill == unitId) _followAt[FollowUpSlotBase + i] = Time + _data.FollowUps[i].DelaySeconds;
     }
 
     /// <summary>Boss Hoàng Kim chết: lKzoh thấy VjQ → đặt lại Fr = EA (ô TAB quay về đếm tới lần sau).</summary>

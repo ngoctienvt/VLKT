@@ -82,7 +82,7 @@ public sealed class VfxDataTests
         foreach (var s in skills)
         {
             var v = s.Vfx;
-            var names = new[] { v.CastModel, v.MissileModel, v.ImpactModel, v.BuffModel, v.Channel?.Model ?? "" }
+            var names = new[] { v.CastModel, v.MissileModel, v.ImpactModel, v.BuffModel, v.TrapModel, v.Channel?.Model ?? "" }
                 .Concat(v.Steps.SelectMany(x => new[] { x.Model, x.CentreModel, x.EndModel }));
             foreach (var n in names.Where(n => !string.IsNullOrEmpty(n)))
                 if (!File.Exists(Path.Combine(VfxDir, Clean(n) + ".glb"))
@@ -91,6 +91,22 @@ public sealed class VfxDataTests
                     missing.Add($"{s.Id}: {n}");
         }
         Assert.True(missing.Count == 0, string.Join("\n", missing));
+    }
+
+    [Fact]
+    public void BuffAndTrapArt_IsReachable()
+    {
+        // BuffModel chỉ hiện khi một hiệu ứng của chiêu gắn buff; TrapModel chỉ hiện khi chiêu đặt bẫy.
+        var skills = ContentDatabase.LoadFromDirectory(Path.Combine(RepoRoot(), "game", "Content")).Skills.Values;
+        var bad = new List<string>();
+        foreach (var s in skills)
+        {
+            if (!string.IsNullOrEmpty(s.Vfx.BuffModel) && !s.Effects.Any(e => e.Buff != null)) bad.Add($"{s.Id}: buffModel nhưng không có buff");
+            if (!string.IsNullOrEmpty(s.Vfx.TrapModel) && !s.Effects.Any(e => e.Trap != null)) bad.Add($"{s.Id}: trapModel nhưng không đặt bẫy");
+        }
+        Assert.True(bad.Count == 0, string.Join("\n", bad));
+        Assert.Equal("TLTG_kimchungbuff4.mdl", skills.Single(s => s.Id == "thieu_lam_04").Vfx.BuffModel);
+        Assert.Equal("DMB_docthichcot.mdl", skills.Single(s => s.Id == "duong_mon_03").Vfx.TrapModel);
     }
 
     [Fact]

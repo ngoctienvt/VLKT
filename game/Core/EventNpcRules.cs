@@ -414,7 +414,7 @@ public static class EventNpcRules
 
     public static RepeatableResult UseToaYeuChung(RepeatableQuestEnv env)
     {
-        if (env.Hero.Buffs.ActiveBuffs.Any(b => b.Def.Id == ToaYeuChungBuffId))
+        if (env.Hero.Buffs.ActiveBuffs.Any(b => b.Def.Id == ToaYeuChungBuffId || b.Def.Id == ElixirRules.BuffId(5)))
         { env.Say("Trong cùng thời điểm chỉ có thể kích hoạt một hiệu ứng!"); return env.Done(false); }
         if (env.CountItem(HoVi) < HoViCost) { env.Say("Không đủ 6 Hổ Vĩ!"); return env.Done(false); }
         env.TakeItem(HoVi, HoViCost);

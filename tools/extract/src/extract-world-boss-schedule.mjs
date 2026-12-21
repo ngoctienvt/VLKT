@@ -84,7 +84,8 @@ if (caoThu.length !== 10) throw new Error('Cao Thủ: cần 10 NPC');
 //  VsS(lk,N*Fh) → bạc người hạ; zC9(dv,bạc,_,hb) → cả đội: danh vọng, bạc×Fh, hoạt bát; VN4/zo5 → rơi vật phẩm (zo5 kèm % ),
 //  zok(code) → trang bị (zCx = Tuyệt Thế môn phái, ngẫu nhiên 6101..6118 nếu chưa dùng Thần Binh Phù); Vby(cấp,_,_,%) → Linh Uẩn Phù;
 //  GetRandomInt(a,b) + SaveInteger(Xp,slot) → đá (1 Mảnh Thiên Thạch, 2 Thiên Thạch, 3 Tinh Thạch) cho người hạ.
-// Bỏ qua: Vbd (Hiệp Khách Hành), CreateItem($13B) (mã loại vật phẩm không hợp lệ), cHf6, nhánh Bộ Phi Yên (n0E7, theo đội nhiệm vụ).
+// Bỏ qua: Vbd (Hiệp Khách Hành), CreateItem($13B) (mã loại vật phẩm không hợp lệ), nhánh Bộ Phi Yên (n0E7, thưởng theo bậc: Core/BoPhiYen.cs).
+// cHf6 → followUps bên dưới.
 const killRewards = {};
 {
   const ival = s => { s = s.trim(); const r = s.match(/^GetRandomInt\((\$?[0-9A-F]+),(\$?[0-9A-F]+)\)$/); return r ? [num(r[1]), num(r[2])] : [num(s), num(s)]; };
@@ -107,8 +108,33 @@ const killRewards = {};
   }
   if (Object.keys(killRewards).length < 25) throw new Error('zCw: thiếu boss');
 }
+// cHf6 (gọi trong nhánh zCw của boss nào thì boss đó là mốc): timer R2I(N/flaj) lần × flaj giây → qc24 tạo boss ở rect, sống R2I(M/flaj)×flaj giây,
+// hết giờ vPddw xoá và rao. Hằng unit (VA3) đọc từ khai báo "constant integer".
+const followUps = [];
+{
+  let boss = null;
+  const consts = {};
+  for (const l of lines) { const m = l.match(/^constant integer (\w+)='(\w{4})'/); if (m) consts[m[1]] = m[2]; }
+  const secs = body => { const m = body.map(b => b.match(/^set \w+\[lr\]=R2I\((\$?[0-9A-F]+)\/flaj\)$/)).find(Boolean); return num(m[1]); };
+  const say = body => body.map(b => b.match(/^call V5Y\("(.+?)",\d+\)$/)).find(Boolean)?.[1] ?? '';
+  for (const l of fnBody('zCw')) {
+    const m = l.match(/^(?:if|elseif) lw=='(\w{4})'/);
+    if (m) { boss = m[1]; continue; }
+    if (l !== 'call cHf6()') continue;
+    const timer = fnBody('cHf6');
+    const tick = timer.map(b => b.match(/function (\w+)\)$/)).find(Boolean)[1];
+    const spawnFn = fnBody(tick).map(b => b.match(/^call (\w+)\(\)$/)).find(b => b && b[1] !== 'jkya')[1];
+    const sb = fnBody(spawnFn);
+    const cu = sb.map(b => b.match(/CreateUnit\(cY,(\w+),GetRectCenterX\((\w+)\)/)).find(Boolean);
+    const unitId = consts[cu[1]] ?? cu[1];
+    const tickFn = sb.map(b => b.match(/function (\w+)\)$/)).find(Boolean)[1];
+    const name = (lines.find(x => x.includes(`'${unitId}'/*`)) ?? '').match(new RegExp(`'${unitId}'/\\*(.+?)\\*/`))?.[1] ?? unitId;
+    followUps.push({ afterKill: boss, delaySeconds: secs(timer), unitId, name, spawn: rectOf(cu[2]), lifetimeSeconds: secs(sb),
+      announce: say(sb), despawnAnnounce: say(fnBody(tickFn)), source: `jass:zCw ${boss} → cHf6 → ${spawnFn}` });
+  }
+}
 once.sort((a, b) => a.atSeconds - b.atSeconds);
-const out = { source: 'war3map.readable.j edpy1 / med8 / lKzoh', hoangKim, once, caoThu: caoThuInfo, killRewards };
+const out = { source: 'war3map.readable.j edpy1 / med8 / lKzoh', hoangKim, once, followUps, caoThu: caoThuInfo, killRewards };
 const dest = path.join(path.dirname(new URL(import.meta.url).pathname), '../../../game/Content/world-bosses.json');
 fs.writeFileSync(dest, JSON.stringify(out, null, 2) + '\n', 'utf8');
 console.log(`world-bosses: ${hoangKim.length} Hoàng Kim, ${once.length} một lần`);

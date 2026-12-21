@@ -1475,6 +1475,7 @@ public partial class CoopNetworkManager : Node
             {
                 ps.Inventory.Gold += rewardGold;
                 ps.Progression.ChanKhi += rewardCk;
+                ps.Progression.DungeonClears++;
                 if (rewardExp > 0) ps.Progression.AddExp(ps.Entity, rewardExp, out _);
                 ps.Progression.AddPoint(ptKey, GuildShop.DungeonPoints(ps.Progression,ptKey,ptAmt,DateTimeOffset.UtcNow));
                 if (dgId == "thien_mon_tran") ps.Progression.AddPoint("quan_cong", (int)Math.Round(500 * diffMul));
@@ -1566,6 +1567,13 @@ public partial class CoopNetworkManager : Node
         if (TryUseToolBagItem(s, def) is { } tool) return tool;
         if (TryUseEventItem(s, def) is { } ev) return ev;
         if (TryUseJianghuUpgradeItem(s, def) is { } jh) return jh;
+        if (TryUseBoPhiYenItem(s, def) is { } bpy) return bpy;
+        if (JassIndexOfItem(def.Id) is int ej && ElixirRules.Kind(ej) != null)
+        {
+            var (used, emsg) = ElixirRules.Use(s.Entity.Buffs, ej, def.Name);
+            if (used) { s.Inventory.RemoveItem(def.Id, 1); RefreshEntityModifiers(s); }
+            return emsg;
+        }
 
         if (def.Potion is { } potion)
             return s.Entity.Potions.Use(s.Entity, s.Inventory, inst, potion);

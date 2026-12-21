@@ -63,6 +63,12 @@ public partial class CoopNetworkManager
     {
         string unit = WorldBossUnitOf(mob.Id);
         if (Content.WorldBosses?.KillRewards.GetValueOrDefault(unit) is not { } rw) return;
+        ApplyWorldBossReward(killer, mob, rw);
+    }
+
+    /// <summary>zC9 cho cả đội, phần người nhận (bạc, đá) và vật phẩm rơi tại chỗ boss.</summary>
+    private void ApplyWorldBossReward(PlayerSession killer, CombatEntity mob, WorldBossKillReward rw)
+    {
 
         if (rw.Party is { } party)
             foreach (var p in Sessions.Values)

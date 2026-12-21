@@ -175,7 +175,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Hoa",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "MGD_buffkimlo.mdl"
       },
       "effects": [
         {
@@ -224,7 +225,8 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:kTcs8 không có special effect; âm thanh kimlohothesound.mp3"
+        "vfx": "jass:kTcs8 không có special effect; âm thanh kimlohothesound.mp3",
+        "vfxBuffArt": "object data: JQSk→CqQn→Neb3 AOae TargetArt (data/raw/ability-art.json)"
       },
       "reactiveBuff": {
         "onAttacked": true,
@@ -352,7 +354,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Hoa",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "VDK_caster3.mdl"
       },
       "effects": [
         {
@@ -400,7 +403,8 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:yBu3e không có model riêng; âm thanh ngunghoasound.mp3"
+        "vfx": "jass:yBu3e không có model riêng; âm thanh ngunghoasound.mp3",
+        "vfxBuffArt": "object data: Mzwt→WKQ7→Czzz AOae TargetArt (data/raw/ability-art.json)"
       },
       "matTich": [
         {
@@ -1015,7 +1019,16 @@
       "vfx": {
         "archetype": "TranPhaiUltimate",
         "element": "Hoa",
-        "attach": "origin"
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "MGD_CanKhonDaiNaDi.mdl",
+            "anchor": "origin",
+            "hold": 0
+          }
+        ],
+        "castModel": "MGD_CanKhonDaiNaDi.mdl"
       },
       "effects": [
         {
@@ -1061,7 +1074,8 @@
         "anim": "Spell Five"
       },
       "sources": {
-        "vfx": "jass:zFw không gắn special effect riêng (ability ẩn P9M6)"
+        "vfx": "jass:zFw không gắn special effect riêng (ability ẩn P9M6)",
+        "vfxCasterArt": "object data: Lb4y CasterArt (data/raw/ability-art.json)"
       },
       "matTich": [
         {
@@ -1088,7 +1102,8 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Hoa",
-        "attach": "origin"
+        "attach": "origin",
+        "buffModel": "MGD_buff2.mdl"
       },
       "cast": {
         "targeting": "self"
@@ -1141,7 +1156,8 @@
         }
       ],
       "sources": {
-        "handler": "jass:HhuL/fQ49/zEU + oJ0mi B2==19"
+        "handler": "jass:HhuL/fQ49/zEU + oJ0mi B2==19",
+        "vfxBuffArt": "object data: HhuL→T77n→Xu69 AOae TargetArt (data/raw/ability-art.json)"
       }
     }
   }

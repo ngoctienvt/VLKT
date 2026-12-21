@@ -791,7 +791,16 @@
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Tho",
-        "attach": "origin"
+        "attach": "origin",
+        "steps": [
+          {
+            "kind": "attach",
+            "model": "VDK_chanvuthattiet.mdl",
+            "anchor": "origin",
+            "hold": 0
+          }
+        ],
+        "castModel": "VDK_chanvuthattiet.mdl"
       },
       "effects": [
         {
@@ -839,7 +848,8 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:không có model riêng"
+        "vfx": "jass:không có model riêng",
+        "vfxCasterArt": "object data: TQTU CasterArt (data/raw/ability-art.json)"
       }
     },
     "12": {

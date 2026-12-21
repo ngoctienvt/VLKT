@@ -3806,7 +3806,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Phong",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "CLTS_nguphong.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -3883,7 +3884,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale"
+      "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
+      "vfxBuffArt": "object data: KwCy→VAY7 spellbook→O6pj AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -4847,7 +4849,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Loi",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "CLTS_cuuthienphongloi.mdl"
     },
     "cast": {
       "targeting": "self"
@@ -4910,7 +4913,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:F9SH/zcm + oJ0mi B2==15"
+      "handler": "jass:F9SH/zcm + oJ0mi B2==15",
+      "vfxBuffArt": "object data: F9SH→FafR→TdlO AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -7587,7 +7591,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Hoa",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "DGT_xaoquyetchien.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -7704,7 +7709,8 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zEu không có model riêng",
       "sectGearXg": "jass:zEu L63030 thời gian (3+Xg) giây.",
-      "kinhMachNx15": "jass:zEu L63054 Sbk=.1Nx[15]: E7 +Sbk trong lúc buff."
+      "kinhMachNx15": "jass:zEu L63054 Sbk=.1Nx[15]: E7 +Sbk trong lúc buff.",
+      "vfxBuffArt": "object data: zEu VeU Sbt A02P→A02Q AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -7736,7 +7742,16 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Hoa",
-      "attach": "origin"
+      "attach": "origin",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "DGT_chiendinhcast.mdl",
+          "anchor": "origin",
+          "hold": 0
+        }
+      ],
+      "castModel": "DGT_chiendinhcast.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -7888,7 +7903,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:không có model riêng"
+      "vfx": "jass:không có model riêng",
+      "vfxCasterArt": "object data: A02K CasterArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -8677,7 +8693,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Hoa",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "DGT_tranquanbuff.mdl"
     },
     "cast": {
       "targeting": "self"
@@ -8765,7 +8782,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:GJQ5/zOP + oJ0mi B2==3"
+      "handler": "jass:GJQ5/zOP + oJ0mi B2==3",
+      "vfxBuffArt": "object data: GJQ5→ITan→VJkx AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -8990,7 +9008,17 @@
     "vfx": {
       "archetype": "TrapDeploy",
       "element": "Moc",
-      "attach": "ground"
+      "attach": "ground",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "DMB_tamnhan.mdl",
+          "anchor": "overhead",
+          "hold": 0
+        }
+      ],
+      "castModel": "DMB_tamnhan.mdl",
+      "trapModel": "DMB_docthichcot.mdl"
     },
     "cast": {
       "targeting": "point",
@@ -9077,7 +9105,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zcy bẫy Đường Môn",
       "matTich": "jass:zc3 W9 zcZ(6+qd nhịp) uO FE×(1+qo%); oZ8z bM-3, mnshi r90 → r200, DHV[1]≤5",
-      "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg)."
+      "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg).",
+      "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+      "vfxTrapModel": "jass:zcU AddSpecialEffect DMB_docthichcot.mdl tại vị trí bẫy"
     }
   },
   {
@@ -9266,7 +9296,17 @@
     "vfx": {
       "archetype": "TrapDeploy",
       "element": "Moc",
-      "attach": "ground"
+      "attach": "ground",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "DMB_tamnhan.mdl",
+          "anchor": "overhead",
+          "hold": 0
+        }
+      ],
+      "castModel": "DMB_tamnhan.mdl",
+      "trapModel": "DMB_cauhontinh.mdl"
     },
     "cast": {
       "targeting": "point",
@@ -9359,7 +9399,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zFr bẫy Đường Môn",
       "itemCost": "jass:pq5a cần bM>=3 (1 Cơ Quan = 3), tchi trừ 3 khi gồng xong",
-      "matTich": "jass:zFu/zFW S_M(COnt AOae 900 -.1) 6s nếu chưa có; W9 Dsf=qd%, uO Og=qo%"
+      "matTich": "jass:zFu/zFW S_M(COnt AOae 900 -.1) 6s nếu chưa có; W9 Dsf=qd%, uO Og=qo%",
+      "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+      "vfxTrapModel": "jass:zFa AddSpecialEffect DMB_cauhontinh.mdl tại vị trí bẫy"
     }
   },
   {
@@ -9450,7 +9492,17 @@
     "vfx": {
       "archetype": "TrapDeploy",
       "element": "Moc",
-      "attach": "ground"
+      "attach": "ground",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "DMB_tamnhan.mdl",
+          "anchor": "overhead",
+          "hold": 0
+        }
+      ],
+      "castModel": "DMB_tamnhan.mdl",
+      "trapModel": "DMB_xuyentamthich.mdl"
     },
     "cast": {
       "targeting": "point",
@@ -9535,7 +9587,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zn9 bẫy Đường Môn",
-      "matTich": "jass:znA W9 F9=1-qd%, VgJ=R2I(6/F9); zn9 uO VgK×(1+qo%); nGe5 B01H ×(1.12+.03 WG8); sYksy bM-6, DHV[3]≤2"
+      "matTich": "jass:znA W9 F9=1-qd%, VgJ=R2I(6/F9); zn9 uO VgK×(1+qo%); nGe5 B01H ×(1.12+.03 WG8); sYksy bM-6, DHV[3]≤2",
+      "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+      "vfxTrapModel": "jass:znG AddSpecialEffect DMB_xuyentamthich.mdl tại vị trí bẫy"
     }
   },
   {
@@ -9567,7 +9621,17 @@
     "vfx": {
       "archetype": "TrapDeploy",
       "element": "Moc",
-      "attach": "ground"
+      "attach": "ground",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "DMB_tamnhan.mdl",
+          "anchor": "overhead",
+          "hold": 0
+        }
+      ],
+      "castModel": "DMB_tamnhan.mdl",
+      "trapModel": "DMB_doatphachphien.mdl"
     },
     "cast": {
       "targeting": "point",
@@ -9672,7 +9736,9 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zcY bẫy Đường Môn",
-      "matTich": "jass:zct r$FA×(1+qd%) W9; zzj 100/5; zcJ S95 5s, uO ED-R2I(qo%×ED) + RXxZ(GrIt AOae 900 -.3); bM-6, DHV[4]≤3"
+      "matTich": "jass:zct r$FA×(1+qd%) W9; zzj 100/5; zcJ S95 5s, uO ED-R2I(qo%×ED) + RXxZ(GrIt AOae 900 -.3); bM-6, DHV[4]≤3",
+      "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+      "vfxTrapModel": "jass:zck AddSpecialEffect DMB_doatphachphien.mdl tại vị trí bẫy"
     }
   },
   {
@@ -10097,7 +10163,17 @@
     "vfx": {
       "archetype": "TrapDeploy",
       "element": "Moc",
-      "attach": "ground"
+      "attach": "ground",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "DMB_tamnhan.mdl",
+          "anchor": "overhead",
+          "hold": 0
+        }
+      ],
+      "castModel": "DMB_tamnhan.mdl",
+      "trapModel": "PossessionTarget.mdl"
     },
     "cast": {
       "targeting": "point",
@@ -10216,7 +10292,9 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zOx bẫy Đường Môn",
       "trap": "jass:zOx/zOG r$12C, zz5 100/5 + zOq độc 3 nhịp (25+5L)×Int+Ot; ulfjx bM-9, DHV[5]≤2",
-      "matTich": "jass:zOx W9 V8D×(1+qd%); zOG uO zOA rX/TO +qo% 5s nếu chưa có DHO"
+      "matTich": "jass:zOx W9 V8D×(1+qd%); zOG uO zOA rX/TO +qo% 5s nếu chưa có DHO",
+      "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
+      "vfxTrapModel": "jass:zO9 AddSpecialEffect PossessionTarget.mdl tại vị trí bẫy"
     }
   },
   {
@@ -12486,7 +12564,8 @@
         "seconds": 2,
         "model": "MGB_nguhanhaura2.mdl",
         "attach": "origin"
-      }
+      },
+      "buffModel": "MGB_nguhanhaura2.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -12561,7 +12640,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:kO90w Sy5=MGB_nguhanhaura2.mdl tại bản thân lúc gồng; âm thanh quangminhnguhanhsound.mp3"
+      "vfx": "jass:kO90w Sy5=MGB_nguhanhaura2.mdl tại bản thân lúc gồng; âm thanh quangminhnguhanhsound.mp3",
+      "vfxBuffArt": "object data: Eo0r→CXBk→EqUu AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -12943,7 +13023,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Hoa",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "MGD_buffkimlo.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -13030,7 +13111,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:kTcs8 không có special effect; âm thanh kimlohothesound.mp3"
+      "vfx": "jass:kTcs8 không có special effect; âm thanh kimlohothesound.mp3",
+      "vfxBuffArt": "object data: JQSk→CqQn→Neb3 AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -13188,7 +13270,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Hoa",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "VDK_caster3.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -13256,7 +13339,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:yBu3e không có model riêng; âm thanh ngunghoasound.mp3"
+      "vfx": "jass:yBu3e không có model riêng; âm thanh ngunghoasound.mp3",
+      "vfxBuffArt": "object data: Mzwt→WKQ7→Czzz AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -14092,7 +14176,16 @@
     "vfx": {
       "archetype": "TranPhaiUltimate",
       "element": "Hoa",
-      "attach": "origin"
+      "attach": "origin",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "MGD_CanKhonDaiNaDi.mdl",
+          "anchor": "origin",
+          "hold": 0
+        }
+      ],
+      "castModel": "MGD_CanKhonDaiNaDi.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -14163,7 +14256,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zFw không gắn special effect riêng (ability ẩn P9M6)"
+      "vfx": "jass:zFw không gắn special effect riêng (ability ẩn P9M6)",
+      "vfxCasterArt": "object data: Lb4y CasterArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -14195,7 +14289,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Hoa",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "MGD_buff2.mdl"
     },
     "cast": {
       "targeting": "self"
@@ -14262,7 +14357,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:HhuL/fQ49/zEU + oJ0mi B2==19"
+      "handler": "jass:HhuL/fQ49/zEU + oJ0mi B2==19",
+      "vfxBuffArt": "object data: HhuL→T77n→Xu69 AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -20194,7 +20290,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Thuy",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "NMK_aura2.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -20253,7 +20350,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:zmW không có model riêng"
+      "vfx": "jass:zmW không có model riêng",
+      "vfxBuffArt": "object data: A03Q→A042→A03S AHad TargetArt / buff B00X (data/raw/ability-art.json)"
     }
   },
   {
@@ -21754,7 +21852,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Kim",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "TLTG_kimchungbuff4.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -21842,7 +21941,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zdB không có model riêng (ability ẩn SaY)",
-      "sectGearXg": "jass:mdsy L65347 Xg>0: phản đòn mọi khoảng cách (bỏ điều kiện ≤300wc3), FE×(1+.2Xg). Áp lúc bật Kim Chung Tráo."
+      "sectGearXg": "jass:mdsy L65347 Xg>0: phản đòn mọi khoảng cách (bỏ điều kiện ≤300wc3), FE×(1+.2Xg). Áp lúc bật Kim Chung Tráo.",
+      "vfxBuffArt": "object data: zdB VeU SaY AQ9e→ZeVf AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -24034,7 +24134,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Kim",
-      "attach": "origin"
+      "attach": "chest",
+      "buffModel": "TLTT_votuongbuff.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -24129,7 +24230,8 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:znK không có model riêng",
       "matTich": "jass:znK uO (B2==2): z8m(X2, qo%) trong lúc buff. W9: giãn cách 120 − qd (hàm khảm).",
-      "kinhMachNx15": "jass:znK L79699 D40=.05Nx[15]: EV +D40 trong lúc buff."
+      "kinhMachNx15": "jass:znK L79699 D40=.05Nx[15]: EV +D40 trong lúc buff.",
+      "vfxBuffArt": "object data: A024→A025→A026 AOae TargetArt (chest) (data/raw/ability-art.json)"
     }
   },
   {
@@ -24787,7 +24889,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Kim",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "TLTT_buffmattich.mdl"
     },
     "cast": {
       "targeting": "self"
@@ -24878,7 +24981,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:WYu7/znX + oJ0mi B2==2"
+      "handler": "jass:WYu7/znX + oJ0mi B2==2",
+      "vfxBuffArt": "object data: WYu7→WBku→QGmG AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -24975,7 +25079,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Kim",
-      "attach": "origin"
+      "attach": "hand",
+      "buffModel": "TLVT_thatbaothanchieu.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -25053,7 +25158,8 @@
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:zBG không có model riêng; âm thanh thatbaosound.mp3",
       "controlImmune": "jass:zBG 15s: có Ea5F thì fT +100 suốt thời gian buff.",
-      "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80)."
+      "matTich": "jass:tjtpe/gyvv W9: Sne < 10+qd (YeuQuyetEquip MaxNoKhi); uO: ysdc += qo (trần 80).",
+      "vfxBuffArt": "object data: BRDy→OdaB→A01P AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)"
     }
   },
   {
@@ -26211,8 +26317,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Kim",
-      "buffModel": "TLVT_lahanquyen.mdl",
-      "attach": "origin"
+      "buffModel": "TLVT_longtrao.mdl",
+      "attach": "hand"
     },
     "cast": {
       "targeting": "self",
@@ -26345,7 +26451,8 @@
       "basicAttackProc": "jass:gyzeo/swkx0 EVENT_PLAYER_UNIT_ATTACKED khi có D4n (A01Q, gắn trong thời gian Long Trảo Thủ), kẻ địch: zdZ",
       "unmodeled": "KP và z8Q (trang bị) trong xác suất Phi Long Đằng Vân chưa port.",
       "matTich": "jass:zdY (B2==1) W9: D4d += qd% (Bw), KP += qd trong lúc buff; uO: z8m(ES, qo).",
-      "kinhMachNx15": "jass:zdY L66768 D41=.1Nx[15]: E7 + D41 trong lúc buff."
+      "kinhMachNx15": "jass:zdY L66768 D41=.1Nx[15]: E7 + D41 trong lúc buff.",
+      "vfxBuffArt": "object data: A01O→A01Q→PsDv AOae TargetArt (hand,right ×2) (data/raw/ability-art.json)"
     }
   },
   {
@@ -26547,7 +26654,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Kim",
-      "attach": "origin"
+      "attach": "origin",
+      "buffModel": "TLVT_mattichbuff3.mdl"
     },
     "cast": {
       "targeting": "self"
@@ -26630,7 +26738,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "handler": "jass:J11h/zOc + oJ0mi B2==1"
+      "handler": "jass:J11h/zOc + oJ0mi B2==1",
+      "vfxBuffArt": "object data: J11h→Ea5F→RzFV AOae TargetArt (data/raw/ability-art.json)"
     }
   },
   {
@@ -28091,7 +28200,8 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Thuy",
-      "attach": "origin"
+      "attach": "overhead",
+      "buffModel": "TYLN_buff4.mdl"
     },
     "cast": {
       "targeting": "self"
@@ -28154,7 +28264,8 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "handler": "jass:RxG0/zmI + oJ0mi B2==17",
-      "noJass": "Dòng mô tả \"Linh Điêu đánh mục tiêu trúng trạng thái 20% tê liệt\" không có mã JASS (B043 chỉ dùng ở zwv), nên không port."
+      "noJass": "Dòng mô tả \"Linh Điêu đánh mục tiêu trúng trạng thái 20% tê liệt\" không có mã JASS (B043 chỉ dùng ở zwv), nên không port.",
+      "vfxBuffArt": "object data: RxG0→O9HM→Rg4G AOae TargetArt (overhead), buff B043 TYLN_buff5 (data/raw/ability-art.json)"
     }
   },
   {
@@ -31390,7 +31501,16 @@
     "vfx": {
       "archetype": "AuraBuff",
       "element": "Tho",
-      "attach": "origin"
+      "attach": "origin",
+      "steps": [
+        {
+          "kind": "attach",
+          "model": "VDK_chanvuthattiet.mdl",
+          "anchor": "origin",
+          "hold": 0
+        }
+      ],
+      "castModel": "VDK_chanvuthattiet.mdl"
     },
     "cast": {
       "targeting": "self",
@@ -31451,7 +31571,8 @@
     "sources": {
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
-      "vfx": "jass:không có model riêng"
+      "vfx": "jass:không có model riêng",
+      "vfxCasterArt": "object data: TQTU CasterArt (data/raw/ability-art.json)"
     }
   },
   {

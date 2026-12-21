@@ -14,6 +14,10 @@ public sealed class TuLinhTree
     public int Growth { get; set; }
     /// <summary>Ak: đếm 60s để nhắc thời gian còn lại.</summary>
     public double NoticeTimer { get; set; } = 60;
+    /// <summary>Hồi chiêu Nuôi Dưỡng (YndM: 60s).</summary>
+    public double NourishCooldown { get; set; }
+    /// <summary>AY: đếm 15s, chế độ tự động ra lệnh "taunt" (YndM) cho cây.</summary>
+    public double AutoTimer { get; set; } = TuLinhRules.AutoIntervalSeconds;
 }
 
 /// <summary>Kết quả thu hoạch (cnbo khi AU đạt 5).</summary>
@@ -26,6 +30,10 @@ public readonly record struct TuLinhHarvest(long Bac, long Exp, long ChanKhi, in
 public static class TuLinhRules
 {
     public const double LifetimeSeconds = 900; // $384
+    /// <summary>YndM Nuôi Dưỡng (ANcl): hồi chiêu 60s.</summary>
+    public const double NourishCooldownSeconds = 60;
+    /// <summary>mU91: mỗi 15 nhịp 1s, nếu bật tự động (Ah) thì cây tự thi triển YndM.</summary>
+    public const double AutoIntervalSeconds = 15;
     public const int MaxGrowth = 5;
     public const int Seed = 136, TienLo = 141, TienLinhQua = 135;
     public const int ThanhLongQua = 137, HoaPhuongHoa = 138, BachHoDiep = 139, HuyenVuCan = 140;
@@ -65,7 +73,22 @@ public static class TuLinhRules
             notice = $"Thời gian tồn tại Cây Tứ Linh còn lại {(int)Math.Ceiling(t.Remaining)} giây! [Tưới: {t.Growth}/5]";
         }
         t.Remaining -= dt;
+        t.NourishCooldown = Math.Max(0, t.NourishCooldown - dt);
         return (notice, t.Remaining <= 0);
+    }
+
+    /// <summary>
+    /// mU91 + Ah (tự động trồng cây Tứ Linh, thiết lập ô 8): mỗi 15s ra lệnh YndM; nếu kỹ năng đã hồi thì thi triển
+    /// (vào hồi chiêu 60s) và trả true để người gọi trừ 1 Tiên Lộ rồi Nourish (cnbo: không có Tiên Lộ thì không gì xảy ra).
+    /// </summary>
+    public static bool AutoTick(TuLinhTree t, bool auto, double dt)
+    {
+        t.AutoTimer -= dt;
+        if (t.AutoTimer > 0) return false;
+        t.AutoTimer += AutoIntervalSeconds;
+        if (!auto || t.NourishCooldown > 0) return false;
+        t.NourishCooldown = NourishCooldownSeconds;
+        return true;
     }
 
     /// <summary>cnbo sau khi đã trừ 1 Tiên Lộ: +1 độ phát triển; đủ 5 thì thu hoạch.</summary>

@@ -131,7 +131,11 @@ public partial class NpcDialogWindow : GameWindow
 
         // Cây Tứ Linh (n08W): kỹ năng YndM Nuôi Dưỡng
         if (options.Count == 0 && _rawUnitId == "n08W" && _main.Content.NpcCatalog.GetMenuOption(90) is { } nuoi)
+        {
             options.Add((nuoi.Id, nuoi.Title, nuoi.Description));
+            // Thiết lập ô 8 (Ah): mỗi 15s cây tự Nuôi Dưỡng (hồi 60s), tốn 1 Tiên Lộ.
+            options.Add((-90, "Tự Động Nuôi Dưỡng", "Bật/tắt tự động nuôi dưỡng Cây Tứ Linh bằng Tiên Lộ trong hành trang"));
+        }
 
         // Fallback cho các NPC không có trong bảng VeJ gốc
         if (options.Count == 0 && _npc != null)
@@ -334,6 +338,9 @@ public partial class NpcDialogWindow : GameWindow
                 break;
             case 90: // Nuôi Dưỡng Cây Tứ Linh (cnbo)
                 _main.Net.DoUiAction("tu_linh", "nourish");
+                break;
+            case -90: // Tự động trồng cây Tứ Linh (Ah)
+                _main.Net.DoUiAction("tu_linh", "auto");
                 break;
             case 21: // Đổi Tiên Linh Quả (z1z)
                 _main.Net.DoUiAction("tu_linh", "exchange");

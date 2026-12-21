@@ -31,6 +31,7 @@ public partial class CoopNetworkManager
         TickCaoThu(delta);
         TickTuLinh(delta);
         TickYenTiec(delta);
+        TickBoPhiYen(delta);
         _wbSched ??= new WorldBossScheduler(Content.WorldBosses, _rng);
 
         foreach (var id in _wbMobs.ToList())
@@ -45,8 +46,10 @@ public partial class CoopNetworkManager
             {
                 if (_wbSlotMob.TryGetValue(ev.Slot, out var mid))
                 {
-                    if (Mobs.TryGetValue(mid, out var m) && m.entity.IsAlive) Mobs.Remove(mid);
+                    bool removed = false;
+                    if (Mobs.TryGetValue(mid, out var m) && m.entity.IsAlive) { Mobs.Remove(mid); removed = true; }
                     if (!Mobs.ContainsKey(mid)) ForgetWorldBoss(mid);
+                    if (removed && !string.IsNullOrEmpty(ev.Announce)) BroadcastChatAll("[Hệ thống]", ev.Announce);
                 }
                 continue;
             }
@@ -84,7 +87,9 @@ public partial class CoopNetworkManager
 
     private void OnWorldMobKilled(PlayerSession killer, CombatEntity mob)
     {
+        if (OnBoPhiYenKilled(killer, mob)) return;
         if (_wbMobs.Contains(mob.Id)) OnWorldBossKillRewards(killer, mob);
+        if (_wbMobs.Contains(mob.Id)) _wbSched?.NotifyUnitKilled(WorldBossUnitOf(mob.Id));
         if (_wbMobSlot.TryGetValue(mob.Id, out int slot)) { _wbSched?.NotifyKilled(slot); return; }
         if (_wbMobs.Contains(mob.Id) || mob.RespawnSeconds >= double.MaxValue) return;
         if (mob.IsBoss || mob.IsStaticDummy) return;
