@@ -551,6 +551,9 @@ public sealed partial class CombatWorld
             p.SteerTicksLeft = eff.SteerMaxTicks;
             p.SteerX = p.OriginX + p.DirX * eff.MissileStartOffset;
             p.SteerZ = p.OriginZ + p.DirZ * eff.MissileStartOffset;
+            OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave, p.SteerX, p.SteerZ,
+                Math.Atan2(-p.DirZ, p.DirX) * 180 / Math.PI, pick.Id, eff.TravelSpeed, eff.SteerMaxTicks * eff.MissileInterval,
+                0, eff.SteerArrivalRadius, eff.SteerTailTicks * eff.MissileInterval));
         }
         if (p.SteerTarget is { IsAlive: true } t)
         {

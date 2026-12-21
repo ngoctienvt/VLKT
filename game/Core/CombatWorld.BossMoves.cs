@@ -103,6 +103,10 @@ public sealed partial class CombatWorld
             p.CenterX = p.Caster.X + Math.Cos(a) * eff.MissileStartOffset;
             p.CenterZ = p.Caster.Z - Math.Sin(a) * eff.MissileStartOffset;
             p.RepeatLocked = p.ScatterLocked = true;
+            if (p.Target != null)
+                OnMissileLaunch?.Invoke(new(p.CastId, p.Caster.Id, p.Skill.Id, p.EffectIndex, p.Wave, p.CenterX, p.CenterZ,
+                    Math.Atan2(-(p.Target.Z - p.CenterZ), p.Target.X - p.CenterX) * 180 / Math.PI, p.Target.Id,
+                    eff.HomingSpeed, eff.HomingSteps * MissileStep, eff.HomingContactRadius));
         }
         if (p.Target is { IsAlive: true } t)
         {

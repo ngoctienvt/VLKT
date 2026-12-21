@@ -45,6 +45,7 @@ public partial class QuestTracker : PanelContainer
         }
         var extra = RepeatableQuestTracker.Lines(s.Progression.Repeatable, id =>
             content.Sandbox?.Units.GetValueOrDefault(id)?.Name ?? id);
+        if (content.Story != null) extra.AddRange(StoryQuestRules.TrackerLines(content.Story, s.Progression));
         foreach (var (title, detail) in extra)
         {
             if (shown++ >= 3) break;

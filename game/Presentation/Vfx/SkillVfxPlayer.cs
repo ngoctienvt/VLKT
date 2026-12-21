@@ -55,6 +55,54 @@ public sealed class SkillVfxPlayer
         After((float)(distance / step.Speed + .1), () => _contactFlights.Remove(key));
     }
 
+    /// <summary>
+    /// Đạn đuổi do host báo (ziD/zHg/zH1 boss, zmv Phong Cổ có Xg): mỗi khung bay Speed về vị trí hiện tại của mục tiêu.
+    /// StopRadius: chạm thì tan; ArrivalRadius/TailSeconds: tới gần hoặc mục tiêu mất thì bay tiếp rồi tan. Huỷ đạn thẳng cùng lần thi triển.
+    /// </summary>
+    public void Homing(MissileLaunchDto l, VfxStep st, Vector3 origin, Func<Node3D?> target, Func<double, double, Vector3> ground)
+    {
+        if (_sweepStops.Remove((l.CastId, l.EffectIndex), out var stops)) foreach (var s in stops) s();
+        var fx = Spawn(st.Model, origin + Vector3.Up * (float)st.HeightOffset, -1);
+        if (fx == null || l.Speed <= 0 || l.Seconds <= 0) { fx?.Destroy(); return; }
+        fx.Scale = Vector3.One * (float)st.Scale;
+        double x = l.X, z = l.Z, heading = Mathf.DegToRad((float)l.AngleDeg);
+        float last = 0, end = (float)l.Seconds;
+        bool arrived = false, done = false;
+        void Finish()
+        {
+            if (done) return;
+            done = true;
+            if (GodotObject.IsInstanceValid(fx)) fx.Destroy();
+        }
+        void Sample(float t)
+        {
+            if (done) return;
+            float dt = t - last; last = t;
+            var tg = target();
+            if (tg != null && GodotObject.IsInstanceValid(tg) && tg.Visible)
+            {
+                double dx = tg.GlobalPosition.X - x, dz = tg.GlobalPosition.Z - z, d = Math.Sqrt(dx * dx + dz * dz);
+                if (l.StopRadius > 0 && d <= l.StopRadius) { Finish(); return; }
+                if (d > 1e-6) heading = Math.Atan2(-dz, dx);
+                if (!arrived && l.ArrivalRadius > 0 && d < l.ArrivalRadius) { arrived = true; end = Math.Min(end, t + (float)l.TailSeconds); }
+            }
+            else if (!arrived && l.TailSeconds > 0) { arrived = true; end = Math.Min(end, t + (float)l.TailSeconds); }
+            else if (l.TailSeconds <= 0) dt = 0;   // ziD/bP2i: mục tiêu chết thì đạn đứng yên tới hết hạn
+            x += Math.Cos(heading) * l.Speed * dt;
+            z -= Math.Sin(heading) * l.Speed * dt;
+            if (!GodotObject.IsInstanceValid(fx)) { done = true; return; }
+            fx.GlobalPosition = ground(x, z) + Vector3.Up * (float)st.HeightOffset;
+            fx.Rotation = new Vector3(0, (float)heading, 0);
+            if (t >= end) Finish();
+        }
+        var tw = fx.CreateTween();
+        tw.TweenMethod(Callable.From<float>(Sample), 0f, (float)l.Seconds, (float)l.Seconds);
+        tw.TweenCallback(Callable.From(Finish));
+    }
+
+    // Đạn thẳng có thể bị host đổi thành đạn đuổi (Phong Cổ có Xg): giữ lệnh huỷ theo (lần thi triển, hiệu ứng).
+    private readonly Dictionary<(int Cast, int Effect), List<Action>> _sweepStops = new();
+
     public void EndContactFlight(HitEventDto hit)
     {
         if (_contactFlights.Remove((hit.CastId, hit.EffectIndex, hit.Wave), out var stop)) stop?.Invoke();
@@ -116,7 +164,7 @@ public sealed class SkillVfxPlayer
     private void RunSteps(Cast cast)
     {
         // Tâm pulse chỉ xác định lúc host phát HitEventDto.
-        foreach (var st in cast.Skill.Vfx.Steps.Where(s => s.Kind is not ("pulse" or "wave" or "launch")))
+        foreach (var st in cast.Skill.Vfx.Steps.Where(s => s.Kind is not ("pulse" or "wave" or "launch" or "homing")))
             for (int k = 0; k < (st.RepeatFromCast ? cast.Ctx.Geometry?.ProjectileWaves ?? 1 : Math.Max(1, st.Repeat)); k++)
             {
                 var step = st; int idx = k;
@@ -150,7 +198,9 @@ public sealed class SkillVfxPlayer
                         st.Scale, heading + (float)st.YawOffsetDeg, (float)st.Hold);
                     break;
                 }
-                Place(st.Model, Anchor(st, c) + WorldDir(BaseDeg(c)) * (float)(st.ForwardOffset + index * st.StepForward) + Vector3.Up * (float)st.HeightOffset,
+                var placeDir = WorldDir(BaseDeg(c) + (float)st.DirOffsetDeg);
+                placeDir.Z *= (float)st.WorldYScale;
+                Place(st.Model, Anchor(st, c) + placeDir * (float)(st.ForwardOffset + index * st.StepForward) + Vector3.Up * (float)st.HeightOffset,
                     st.Scale, st.Face ? BaseDeg(c) + (float)st.YawOffsetDeg : st.Model == "BossCastPoint.mdl" ? 270f : null, (float)st.Hold);
                 break;
             case "advance":
@@ -277,7 +327,13 @@ public sealed class SkillVfxPlayer
             float deg = (float)a + (st.AnglesRelative ? baseDeg : 0);
             var side = WorldDir(deg + 90f);
             foreach (var off in st.Offsets.Count > 0 ? st.Offsets : new List<double> { 0 })
-                Launch(st, from + WorldDir(deg) * (float)offset + side * (float)off, deg, c, st.Scale, st.BranchAngles, distance);
+            {
+                var sweepKey = (castId, st.EffectIndex);
+                bool steerable = skill.Vfx.Steps.Any(h => h.Kind == "homing" && h.EffectIndex == st.EffectIndex);
+                Launch(st, from + WorldDir(deg) * (float)offset + side * (float)off, deg, c, st.Scale, st.BranchAngles, distance,
+                    onLaunch: steerable ? stop => (_sweepStops.TryGetValue(sweepKey, out var l) ? l : _sweepStops[sweepKey] = new()).Add(stop) : null);
+                if (steerable) After((float)(distance / Math.Max(.1, st.Speed) + .2), () => _sweepStops.Remove(sweepKey));
+            }
         }
     }
 

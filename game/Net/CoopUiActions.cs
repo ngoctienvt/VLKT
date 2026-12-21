@@ -207,6 +207,8 @@ public partial class CoopNetworkManager
             case "event_npc": msg = ActionEventNpc(s, a, b); break;
             case "jianghu": msg = ActionJianghu(s, a, n); break;
             case "danh_hieu": msg = ActionTitle(s, a, n); break;
+            case "hkh": msg = ActionHiepKhach(s, a, n); break;
+            case "guild_quest": msg = ActionGuildQuest(s); break;
             case "save": SavePlayer(s); return new UiActionResult(true, "save.ok", "Đã lưu nhân vật.");
             default: return new UiActionResult(false, kind + ".unknown", "Thao tác không được hỗ trợ.");
         }

@@ -989,7 +989,16 @@
         "archetype": "AuraBuff",
         "element": "Thuy",
         "attach": "overhead",
-        "buffModel": "TYLN_buff4.mdl"
+        "enemyAuraModels": [
+          {
+            "model": "TYLN_buff4.mdl",
+            "attach": "overhead"
+          },
+          {
+            "model": "TYLN_buff5.mdl",
+            "attach": "origin"
+          }
+        ]
       },
       "cast": {
         "targeting": "self"
@@ -1040,7 +1049,7 @@
       "sources": {
         "handler": "jass:RxG0/zmI + oJ0mi B2==17",
         "noJass": "Dòng mô tả \"Linh Điêu đánh mục tiêu trúng trạng thái 20% tê liệt\" không có mã JASS (B043 chỉ dùng ở zwv), nên không port.",
-        "vfxBuffArt": "object data: RxG0→O9HM→Rg4G AOae TargetArt (overhead), buff B043 TYLN_buff5 (data/raw/ability-art.json)"
+        "vfxBuffArt": "object data: RxG0→O9HM→Rg4G AOae (chỉ nhắm địch) TargetArt TYLN_buff4 (overhead) + buff B043 art TYLN_buff5 trên kẻ địch trong hào quang; người thi triển không mang hình (data/raw/ability-art.json; B043 không ghi điểm gắn → origin)"
       }
     }
   }

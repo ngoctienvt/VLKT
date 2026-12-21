@@ -26,6 +26,12 @@ public sealed class AudioSpec
     public double Volume { get; set; } = 1.0;
 }
 
+public sealed class VfxAttachModel
+{
+    public string Model { get; set; } = "";
+    public string Attach { get; set; } = "origin";
+}
+
 public sealed class VfxSpec
 {
     public string Archetype { get; set; } = "";
@@ -34,6 +40,11 @@ public sealed class VfxSpec
     public string MissileModel { get; set; } = "";
     public string ImpactModel { get; set; } = "";
     public string BuffModel { get; set; } = "";
+    /// <summary>
+    /// Hình trên kẻ địch trong hào quang âm (Buff.EnemyAuraBuff): AOae TargetArt + buff art (TYLN14 Rg4G: TYLN_buff4 overhead, B043 TYLN_buff5).
+    /// Có danh sách này mà BuffModel trống thì người thi triển không mang hình (hào quang chỉ nhắm địch).
+    /// </summary>
+    public List<VfxAttachModel> EnemyAuraModels { get; set; } = new();
     /// <summary>Model đặt tại bẫy suốt thời gian bẫy tồn tại (AddSpecialEffect ở hàm tạo bẫy của map gốc).</summary>
     public string TrapModel { get; set; } = "";
     public string Attach { get; set; } = "origin"; // origin | chest | weapon | ground | overhead | hand
@@ -99,6 +110,10 @@ public sealed class VfxStep
     /// <summary>point: xoay model theo hướng thi triển (map gốc BlzSetSpecialEffectYaw của model cảnh báo đường thẳng).</summary>
     public bool Face { get; set; }
     public double YawOffsetDeg { get; set; }
+    /// <summary>point: lệch hướng đặt so với hướng thi triển (độ); WorldYScale nhân thành phần y WC3 của độ lệch
+    /// (z_O: tượng tại boss + (200cos, 150sin) → ForwardOffset 200wc3, WorldYScale .75).</summary>
+    public double DirOffsetDeg { get; set; }
+    public double WorldYScale { get; set; } = 1.0;
     public bool Square { get; set; }
     public double ForwardOffset { get; set; }
     /// <summary>point: lần lặp thứ k đặt xa thêm k × StepForward mét theo hướng thi triển (hiệu ứng tạo-rồi-hủy mỗi nhịp quét).</summary>

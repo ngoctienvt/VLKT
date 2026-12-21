@@ -188,4 +188,26 @@ public class BossJassExactTests
         for (int i = 0; i < 10; i++) world.Tick(1d / 32);
         Assert.Equal(300 * W, hero.X, 8);
     }
+
+    [Fact]
+    public void HomingMissiles_AnnounceTargetForFlightVfx()
+    {
+        var eff = new SkillEffectDef
+        {
+            Kind = SkillEffectKind.Damage, Shape = SkillShape.TargetCircle, DamageKind = DamageKind.Internal,
+            HomingSpeed = 6, HomingSteps = 193, HomingContactRadius = 90 / 64.0, MissileStartOffset = 1,
+        };
+        var sk = CombatTestKit.Skill("homing", eff);
+        var (w, boss, d) = CombatTestKit.Setup(sk);
+        var hero = d[0]; hero.IsPlayer = true;
+        var launches = new List<MissileLaunchDto>();
+        w.OnMissileLaunch += launches.Add;
+        Assert.True(w.TryCast(boss, sk, null, 4, 0, out _, out var err), err);
+        for (int i = 0; i < 4; i++) w.Tick(1 / 32.0);
+        var l = Assert.Single(launches);
+        Assert.Equal(hero.Id, l.TargetId);
+        Assert.Equal(6, l.Speed, 9);
+        Assert.Equal(193 / 32.0, l.Seconds, 9);
+        Assert.Equal(90 / 64.0, l.StopRadius, 9);
+    }
 }

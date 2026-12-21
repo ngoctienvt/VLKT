@@ -61,6 +61,8 @@ public sealed class ContentDatabase
     public NpcCatalogData NpcCatalog { get; private set; } = new();
     public SandboxData? Sandbox { get; private set; }
     public WorldBossScheduleData WorldBosses { get; private set; } = new();
+    /// <summary>Nhiệm vụ cốt truyện trích từ JASS (story-quests.json); null nếu thiếu file.</summary>
+    public StoryQuestCatalog? Story { get; private set; }
     public string ContentHash { get; private set; } = "";
 
     private static readonly JsonSerializerOptions Opts = new()
@@ -116,6 +118,14 @@ public sealed class ContentDatabase
             string txt = File.ReadAllText(wbPath);
             hashBuilder.Append("world-bosses.json").Append(':').Append(txt);
             db.WorldBosses = JsonSerializer.Deserialize<WorldBossScheduleData>(txt, Opts) ?? new();
+        }
+
+        string storyPath = Path.Combine(contentDir, "story-quests.json");
+        if (File.Exists(storyPath))
+        {
+            string txt = File.ReadAllText(storyPath);
+            hashBuilder.Append("story-quests.json").Append(':').Append(txt);
+            db.Story = StoryQuestCatalog.Parse(txt);
         }
 
         string npcCatPath = Path.Combine(contentDir, "npc-catalog.json");

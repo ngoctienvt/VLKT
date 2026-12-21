@@ -1277,6 +1277,7 @@ public partial class CoopNetworkManager : Node
         GrantEliteKillBonus(killer, mob);
         OnWorldMobKilled(killer, mob);
         OnCaoThuKilled(killer, mob);
+        HkhOnKill(killer, mob);
         Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
         var source = Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId);
         long expGain = mob.IsStaticDummy ? 0 : source != null
@@ -1354,7 +1355,7 @@ public partial class CoopNetworkManager : Node
             if (Content.Quests.TryGetValue(q.QuestId, out var qDef))
                 q.RecordEvent("kill", mob.UnitTypeId, qDef);
         }
-        RecordRepeatableKill(killer, mob.UnitTypeId);
+        RecordRepeatableKill(killer, mob);
 
         if (lvGained > 0)
         {
@@ -1490,6 +1491,13 @@ public partial class CoopNetworkManager : Node
         if (ActiveDungeon == null || ActiveDungeon.WaitingForNextStage) return;
         var prevStage = ActiveDungeon.CurrentStage;
         string finishedStageName = prevStage?.Name ?? "";
+        if (!ReferenceEquals(_hkhStageRun, ActiveDungeon) || _hkhStageMark != ActiveDungeon.CurrentStageIndex)
+        {
+            _hkhStageRun = ActiveDungeon;
+            _hkhStageMark = ActiveDungeon.CurrentStageIndex;
+            foreach (var member in Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId))
+                HkhOnStage(member, ActiveDungeon.Def.Id, ActiveDungeon.CurrentStageIndex + 1);
+        }
         int activity = ActiveDungeon.TakeStageActivity();
         if (activity > 0)
         {
@@ -1526,6 +1534,7 @@ public partial class CoopNetworkManager : Node
                     GD.Print($"[ThaiHu] stage={ActiveDungeon.CurrentStageIndex+1} unit={killedUnitId} {reward}");
                 }
                 SendSystemMsgToPeer(member.PeerId, $"{finishedStageName}: +{activity} Hoạt Bát.");
+
             }
             GD.Print($"[Dungeon] {ActiveDungeon.Def.Id} stage={ActiveDungeon.CurrentStageIndex+1} activity={activity}");
         }

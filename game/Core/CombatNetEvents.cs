@@ -30,8 +30,11 @@ public sealed record HitDto(string VictimId, double Damage, bool IsCrit, bool Is
     public double DirectHpLoss { get; init; }
 }
 
+/// <summary>TargetId khác null: đạn đuổi (ziD/zHg/zH1, zmv) bay Speed m/s về mục tiêu tối đa Seconds giây; StopRadius &gt; 0 thì tan khi chạm,
+/// ArrivalRadius/TailSeconds: tới gần (hoặc mục tiêu chết) thì bay tiếp TailSeconds rồi tan.</summary>
 public sealed record MissileLaunchDto(int CastId, string CasterId, string SkillId, int EffectIndex, int Wave,
-    double X, double Z, double AngleDeg);
+    double X, double Z, double AngleDeg, string? TargetId = null, double Speed = 0, double Seconds = 0,
+    double StopRadius = 0, double ArrivalRadius = 0, double TailSeconds = 0);
 public sealed record HitEventDto(int CastId, int StrikeIndex, string CasterId, string SkillId, int EffectIndex,
     int Wave, double X, double Z, List<HitDto> Hits, bool GroundWarning = false);
 

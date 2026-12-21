@@ -8,7 +8,7 @@ namespace VLKT.Core;
 public enum TitleCond
 {
     ChuyenSinh,     // CF ≥ n
-    HoangKimQuest,  // z_J ≥ n: chuỗi nhiệm vụ Hoàng Kim (chưa có hệ thống trong game)
+    HoangKimQuest,  // z_J ≥ n: số chuỗi nhiệm vụ cốt truyện 1..7, 18 đã xong (StoryQuestRules)
     MilitaryRank,   // Ga ≥ n
     HoatBatMoc,     // F4[5] ≥ n: mốc tích lũy hoạt bát 6000·n
     SuMon,          // SDo[2k+1] ≥ 200
@@ -19,7 +19,7 @@ public enum TitleCond
     Vip,            // Va1 → zMcf: VIP (chưa có hệ thống)
     KinhMach,       // DZv ≥ 2 (cảnh giới Võ Tướng)
     HoaCanh,        // N4 ≥ 1
-    HiepKhachHanh,  // lQ ≥ n (chưa có hệ thống)
+    HiepKhachHanh,  // lQ ≥ n: số rương Hiệp Khách Hành đã nhận
 }
 
 public sealed record TitleDef(int Index, string Name, TitleCond Cond, int Need, string Condition, string Effect);
@@ -111,6 +111,8 @@ public static class TitleRules
         TitleCond.KyYeu => p.Repeatable.KyYeuClaimed ? 1 : 0,
         TitleCond.KinhMach => p.DanDienRealm,
         TitleCond.HoaCanh => p.HoaCanhLevel,
+        TitleCond.HoangKimQuest => StoryQuestRules.HoangKimDone(p),
+        TitleCond.HiepKhachHanh => p.HiepKhach.Claimed,
         _ => 0,
     };
 

@@ -182,15 +182,35 @@
   ],
   "vfx": [
     {
-      "kind": "hit",
+      "kind": "homing",
       "model": "Phoenix_Missile_mini.mdl",
-      "anchor": "chest"
+      "heightOffset": 0.78125,
+      "effectIndex": 0
+    },
+    {
+      "kind": "homing",
+      "model": "Phoenix_Missile_mini.mdl",
+      "heightOffset": 0.78125,
+      "effectIndex": 1
+    },
+    {
+      "kind": "homing",
+      "model": "Phoenix_Missile_mini.mdl",
+      "heightOffset": 0.78125,
+      "effectIndex": 2
+    },
+    {
+      "kind": "homing",
+      "model": "Phoenix_Missile_mini.mdl",
+      "heightOffset": 0.78125,
+      "effectIndex": 3
     }
   ],
   "sources": {
     "timer": "jass:zHX V5a .05 → mTthk, Uo=4",
     "geometry": "jass:mTthk +150wc3 góc facing-90+30Uo; zH1 Up=193; qa2n tK sHy6=12/flaj về BL",
     "contact": "jass:qa2n r50 → zHo, Up=0",
-    "impact": "jass:zHo r200 VrK WV FE f4 (Hỏa), zzT 100/2"
+    "impact": "jass:zHo r200 VrK WV FE f4 (Hỏa), zzT 100/2",
+    "vfxFlight": "jass: model bay là AddSpecialEffect đuổi theo mục tiêu (Z +50wc3), không phải model trúng đòn"
   }
 }

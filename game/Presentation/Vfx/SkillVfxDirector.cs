@@ -48,7 +48,15 @@ public partial class SkillVfxDirector : Node3D
             switch (kind)
             {
                 case CombatNetEvents.Launch:
-                    if (CombatNetEvents.Deserialize<MissileLaunchDto>(json) is { } launch &&
+                    if (CombatNetEvents.Deserialize<MissileLaunchDto>(json) is { TargetId: { } homingTarget } homing &&
+                        _skills.TryGetValue(homing.SkillId, out var homingSkill) &&
+                        homingSkill.Vfx.Steps.FirstOrDefault(s => s.Kind == "homing" && s.EffectIndex == homing.EffectIndex) is { } homingStep)
+                    {
+                        (_player ??= new SkillVfxPlayer(this, _lib)).Homing(homing, homingStep, Ground(homing.X, homing.Z),
+                            () => FindActorForEntity(homingTarget), (x, z) => Ground(x, z));
+                        break;
+                    }
+                    if (CombatNetEvents.Deserialize<MissileLaunchDto>(json) is { TargetId: null } launch &&
                         _skills.TryGetValue(launch.SkillId, out var skill) &&
                         (uint)launch.EffectIndex < (uint)skill.Effects.Count &&
                         skill.Vfx.Steps.FirstOrDefault(s => s.Kind == "launch" && s.EffectIndex == launch.EffectIndex) is { } step)
@@ -247,6 +255,23 @@ public partial class SkillVfxDirector : Node3D
         // thì gắn suốt thời gian buff tại điểm gắn Targetattach; dùng lại buff thì thay model cũ. Không có thì vòng sáng ngắn cho AuraBuff.
         foreach (var s in _skills.Values)
             foreach (var e in s.Effects)
+            {
+                if (s.Vfx.EnemyAuraModels.Count > 0 && e.Buff?.EnemyAuraBuff is { } ea2 && (ea2.Id == b.BuffId || e.Buff.Id == b.BuffId))
+                {
+                    if (ea2.Id != b.BuffId) return;   // người thi triển: hào quang chỉ nhắm địch, không mang hình
+                    string ekey = b.EntityId + "|" + b.BuffId;
+                    if (_buffArt.Remove(ekey, out var eold) && IsInstanceValid(eold)) eold.QueueFree();
+                    var holder = new Node3D();
+                    foreach (var m in s.Vfx.EnemyAuraModels)
+                        if (_lib.Spawn(m.Model, Colors.White) is { } part)
+                        {
+                            holder.AddChild(part);
+                            part.Position = new Vector3(0, AttachHeight(m.Attach), 0);
+                        }
+                    _buffArt[ekey] = holder;
+                    AttachTimed(actor, holder, (float)Math.Max(0.5, b.Duration), (float)s.Vfx.Scale);
+                    return;
+                }
                 if ((e.Buff?.EnemyAuraBuff is { } ea ? ea.Id == b.BuffId : e.Buff?.Id == b.BuffId) && (s.Vfx.Archetype == "AuraBuff" || !string.IsNullOrEmpty(s.Vfx.BuffModel)))
                 {
                     var tint = VfxModelLibrary.TintFor(s.Vfx.Element);
@@ -263,6 +288,7 @@ public partial class SkillVfxDirector : Node3D
                     node.Position = new Vector3(0, AttachHeight(s.Vfx.Attach), 0);
                     return;
                 }
+            }
     }
 
     private void OnTrap(TrapEventDto t)

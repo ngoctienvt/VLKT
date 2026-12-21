@@ -342,12 +342,52 @@
       "kind": "hit",
       "model": "DMB_truytamtien2.mdl",
       "anchor": "chest"
+    },
+    {
+      "kind": "point",
+      "model": "war3mapImported\\Boss_thiendien.mdl",
+      "anchor": "caster",
+      "face": true,
+      "at": 0,
+      "hold": 1.6,
+      "scale": 1.1,
+      "forwardOffset": 3.125,
+      "worldYScale": 0.75,
+      "dirOffsetDeg": 0,
+      "yawOffsetDeg": 0
+    },
+    {
+      "kind": "point",
+      "model": "war3mapImported\\Boss_thiendien.mdl",
+      "anchor": "caster",
+      "face": true,
+      "at": 0,
+      "hold": 1.6,
+      "scale": 1.1,
+      "forwardOffset": 3.125,
+      "worldYScale": 0.75,
+      "dirOffsetDeg": -18,
+      "yawOffsetDeg": -18
+    },
+    {
+      "kind": "point",
+      "model": "war3mapImported\\Boss_thiendien.mdl",
+      "anchor": "caster",
+      "face": true,
+      "at": 0,
+      "hold": 1.6,
+      "scale": 1.1,
+      "forwardOffset": 3.125,
+      "worldYScale": 0.75,
+      "dirOffsetDeg": 18,
+      "yawOffsetDeg": 18
     }
   ],
   "sources": {
     "timer": "jass:z_O V5a .4 → yS36, chỉ DXs==4 gọi znY ×3 (cS, cS-18, cS+18)",
     "volley": "jass:znY D_8=14, D_L=.08 đếm theo flaj → 3 flaj/nhịp; D_7=3FE (mH 2 → 3.5), D_S=2FE và D_D=FE (mH 1.75 khi phát động), lệch mZ×2 / mZ×4 với mZ ∈ [-2,2]",
     "missile": "jass:znk +50, DiB=R2I(1000/25)=40, xvfu r100 VrK fW; zzy(150,.3) chỉ khi lx (phát động)",
-    "proc": "jass:jQzce ysdc=WG(0)+7+KP(0)+qd(0)"
+    "proc": "jass:jQzce ysdc=WG(0)+7+KP(0)+qd(0)",
+    "statues": "jass:z_O CreateUnit e00L ThienDien_3 (Boss_thiendien.mdl, scale 1.1, alpha 150) tại boss+(200cos, 150sin) góc cS, cS±18; yS36 gỡ sau 4 nhịp .4s = 1.6s"
   }
 }

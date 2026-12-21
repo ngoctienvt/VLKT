@@ -208,6 +208,12 @@
             "at": 0,
             "speed": 4.0,
             "distance": 10.78125
+          },
+          {
+            "kind": "homing",
+            "model": "NDCS_sau7.mdl",
+            "effectIndex": 0,
+            "heightOffset": 1.25
           }
         ]
       },
@@ -262,7 +268,8 @@
         "coCost": "jass:ed36 DIZ[7] 1",
         "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg); Xg>0 thì đạn đuổi mục tiêu ngắm (SteerToAimTarget).",
         "castBar": "jass:VaE thanh thi triển \"Phong Cổ\"",
-        "animSteps": "jass:sl992 hết gồng \"spell one\""
+        "animSteps": "jass:sl992 hết gồng \"spell one\"",
+        "vfxHoming": "jass:zmv DHf=Z+80, model DHr bay theo xgul (đuổi khi có Xg)"
       },
       "coCost": {
         "kind": "Co",

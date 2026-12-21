@@ -4587,9 +4587,28 @@
             "at": 0
           },
           {
-            "kind": "hit",
+            "kind": "homing",
             "model": "PossessionMissile.mdl",
-            "anchor": "chest"
+            "heightOffset": 1.5625,
+            "effectIndex": 0
+          },
+          {
+            "kind": "homing",
+            "model": "PossessionMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 1
+          },
+          {
+            "kind": "homing",
+            "model": "PossessionMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 2
+          },
+          {
+            "kind": "homing",
+            "model": "PossessionMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 3
           }
         ]
       },
@@ -4598,6 +4617,7 @@
         "contact": "jass:bP2i r90 → zi6, Jd=0",
         "impact": "jass:zi6 r250 VrK WV FE, zz5 100/1.5",
         "vfx": "jass:ziD JE=PossessionMissile.mdl (đường bay đuổi chưa có hình)",
+        "vfxFlight": "jass: model bay là AddSpecialEffect đuổi theo mục tiêu (Z +100wc3), không phải model trúng đòn",
         "fn": "jass:ziS (ziS → ziD ×4: đạn đuổi xuất phát 200wc3 quanh boss (facing ±30°, ±90°), 12wc3/flaj về phía mục tiêu, tối đa 193 nhịp; chạm r90 → zi6 nổ r250: FE nội, Tê liệt 100%/1.5s)",
         "feCoef": "jass:z0C n04J: FE = BaseDamage*OV*nI0o8*16 → ziS(lA,FE,BL)"
       }
@@ -14147,9 +14167,28 @@
             "at": 0
           },
           {
-            "kind": "hit",
+            "kind": "homing",
             "model": "IllidanMissile.mdl",
-            "anchor": "chest"
+            "heightOffset": 1.5625,
+            "effectIndex": 0
+          },
+          {
+            "kind": "homing",
+            "model": "IllidanMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 1
+          },
+          {
+            "kind": "homing",
+            "model": "IllidanMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 2
+          },
+          {
+            "kind": "homing",
+            "model": "IllidanMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 3
           }
         ]
       },
@@ -14158,6 +14197,7 @@
         "missile": "jass:zHg DEv=193, vyp3 xpsf=12 đuổi mục tiêu, r90 chạm thì dừng",
         "impact": "jass:zHi r150 VrK WV FE, zzj 100/1.5",
         "target": "jass:eS3fu VeD(GroupEnumUnitsInRange boss 1200wc3): mỗi lượt chọn ngẫu nhiên một kẻ địch (không cần anh hùng); không ai thì không bắn",
+        "vfxFlight": "jass: model bay là AddSpecialEffect đuổi theo mục tiêu (Z +100wc3), không phải model trúng đòn",
         "fn": "jass:zHl (zHl → eS3fu: 4 lần cách 0.5s, chọn ngẫu nhiên một địch trong 1200wc3 quanh boss; zHg đạn từ boss đuổi mục tiêu 12wc3/flaj tối đa 193 nhịp, chạm r90 → zHi nổ r150: FE nội, Phong bế 100%/1.5s)",
         "feCoef": "jass:z0K n07P: FE = BaseDamage*OV*nI0o8*20 → zHl(lA,FE)"
       }
@@ -22340,9 +22380,28 @@
             "at": 0
           },
           {
-            "kind": "hit",
+            "kind": "homing",
             "model": "Phoenix_Missile_mini.mdl",
-            "anchor": "chest"
+            "heightOffset": 0.78125,
+            "effectIndex": 0
+          },
+          {
+            "kind": "homing",
+            "model": "Phoenix_Missile_mini.mdl",
+            "heightOffset": 0.78125,
+            "effectIndex": 1
+          },
+          {
+            "kind": "homing",
+            "model": "Phoenix_Missile_mini.mdl",
+            "heightOffset": 0.78125,
+            "effectIndex": 2
+          },
+          {
+            "kind": "homing",
+            "model": "Phoenix_Missile_mini.mdl",
+            "heightOffset": 0.78125,
+            "effectIndex": 3
           }
         ]
       },
@@ -22351,6 +22410,7 @@
         "geometry": "jass:mTthk +150wc3 góc facing-90+30Uo; zH1 Up=193; qa2n tK sHy6=12/flaj về BL",
         "contact": "jass:qa2n r50 → zHo, Up=0",
         "impact": "jass:zHo r200 VrK WV FE f4 (Hỏa), zzT 100/2",
+        "vfxFlight": "jass: model bay là AddSpecialEffect đuổi theo mục tiêu (Z +50wc3), không phải model trúng đòn",
         "fn": "jass:zHX (zHX → mTthk: 4 đạn cách 0.05s (chỉ khi mục tiêu còn sống), xuất phát 150wc3 quanh boss ở facing −90+30×n (n=4..1); zH1 → qa2n: 12wc3/flaj đuổi mục tiêu, tối đa 193 nhịp, chạm r50 → zHo nổ r200: FE nội hệ Hỏa, Làm chậm 100%/2s)",
         "feCoef": "jass:z0C n0AT: FE = BaseDamage*OV*nI0o8*16 → zHX(lA,FE,BL)"
       }
@@ -35302,9 +35362,28 @@
             "at": 0
           },
           {
-            "kind": "hit",
+            "kind": "homing",
             "model": "PossessionMissile.mdl",
-            "anchor": "chest"
+            "heightOffset": 1.5625,
+            "effectIndex": 0
+          },
+          {
+            "kind": "homing",
+            "model": "PossessionMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 1
+          },
+          {
+            "kind": "homing",
+            "model": "PossessionMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 2
+          },
+          {
+            "kind": "homing",
+            "model": "PossessionMissile.mdl",
+            "heightOffset": 1.5625,
+            "effectIndex": 3
           }
         ]
       },
@@ -35313,6 +35392,7 @@
         "contact": "jass:bP2i r90 → zi6, Jd=0",
         "impact": "jass:zi6 r250 VrK WV FE, zz5 100/1.5",
         "vfx": "jass:ziD JE=PossessionMissile.mdl (đường bay đuổi chưa có hình)",
+        "vfxFlight": "jass: model bay là AddSpecialEffect đuổi theo mục tiêu (Z +100wc3), không phải model trúng đòn",
         "fn": "jass:ziS (ziS → ziD ×4: đạn đuổi xuất phát 200wc3 quanh boss (facing ±30°, ±90°), 12wc3/flaj về phía mục tiêu, tối đa 193 nhịp; chạm r90 → zi6 nổ r250: FE nội, Tê liệt 100%/1.5s)",
         "feCoef": "jass:z0C n0DF: FE = BaseDamage*OV*nI0o8*20 → ziS(lA,FE,BL)"
       }
@@ -39907,6 +39987,45 @@
             "kind": "hit",
             "model": "DMB_truytamtien2.mdl",
             "anchor": "chest"
+          },
+          {
+            "kind": "point",
+            "model": "war3mapImported\\Boss_thiendien.mdl",
+            "anchor": "caster",
+            "face": true,
+            "at": 0,
+            "hold": 1.6,
+            "scale": 1.1,
+            "forwardOffset": 3.125,
+            "worldYScale": 0.75,
+            "dirOffsetDeg": 0,
+            "yawOffsetDeg": 0
+          },
+          {
+            "kind": "point",
+            "model": "war3mapImported\\Boss_thiendien.mdl",
+            "anchor": "caster",
+            "face": true,
+            "at": 0,
+            "hold": 1.6,
+            "scale": 1.1,
+            "forwardOffset": 3.125,
+            "worldYScale": 0.75,
+            "dirOffsetDeg": -18,
+            "yawOffsetDeg": -18
+          },
+          {
+            "kind": "point",
+            "model": "war3mapImported\\Boss_thiendien.mdl",
+            "anchor": "caster",
+            "face": true,
+            "at": 0,
+            "hold": 1.6,
+            "scale": 1.1,
+            "forwardOffset": 3.125,
+            "worldYScale": 0.75,
+            "dirOffsetDeg": 18,
+            "yawOffsetDeg": 18
           }
         ]
       },
@@ -39915,6 +40034,7 @@
         "volley": "jass:znY D_8=14, D_L=.08 đếm theo flaj → 3 flaj/nhịp; D_7=3FE (mH 2 → 3.5), D_S=2FE và D_D=FE (mH 1.75 khi phát động), lệch mZ×2 / mZ×4 với mZ ∈ [-2,2]",
         "missile": "jass:znk +50, DiB=R2I(1000/25)=40, xvfu r100 VrK fW; zzy(150,.3) chỉ khi lx (phát động)",
         "proc": "jass:jQzce ysdc=WG(0)+7+KP(0)+qd(0)",
+        "statues": "jass:z_O CreateUnit e00L ThienDien_3 (Boss_thiendien.mdl, scale 1.1, alpha 150) tại boss+(200cos, 150sin) góc cS, cS±18; yS36 gỡ sau 4 nhịp .4s = 1.6s",
         "fn": "jass:z_O (z_O: 3 tượng Thiên Điện theo cS, cS±18; ở nhịp .4s đầu tiên gọi znY (Bạo Vũ Lê Hoa Châm, DMAK ô 9) 3 hướng từ chỗ boss: 14 nhịp cách 3 flaj; nhịp D_8=14..7 bắn kim FE, 5..3 kim 2FE (lệch ±4°), 1 kim 3FE×2 (lệch 0); kim bắn kiểu znk: +50wc3, 25wc3/flaj 40 nhịp, r100 mỗi mục tiêu một lần, ngoại công; Vũ Đả Lê Hoa 7% ×1.75 (kim cuối ×3.5/2) và đẩy lùi 150wc3/0.3s)",
         "feCoef": "jass:z0K n0DY: FE = BaseDamage*OV*nI0o8*20 → z_O(lA,FE,cS)"
       }

@@ -61,6 +61,15 @@ public sealed class RepeatableQuestState
     public int DieuGiayUsed { get; set; }                // G4 (< 10)
     public int KyYeuLuuButUsed { get; set; }             // GP (< 30)
     public bool TuyetTheCharm { get; set; }              // S2Y
+    // Nhiệm vụ Bang Hội (DUX, chỉ trong trận)
+    public int GuildItemSel { get; set; }
+    public bool GuildItemDone { get; set; }
+    public int GuildMobSel { get; set; }
+    public int GuildMobLeft { get; set; }                // Si2 - FD
+    public bool GuildMobDone { get; set; }
+    public int GuildDungeon { get; set; }
+    public bool GuildDungeonFlag { get; set; }           // DUK
+    public bool GuildDungeonDone { get; set; }
 
     public bool SuMonActive => SuMonMob != 0 || SuMonBoss != "";
 
@@ -75,6 +84,8 @@ public sealed class RepeatableQuestState
         SuMonInMatThat = false;
         DaTauNpcItemGiven = TuyetTheCharm = false;
         DieuGiayUsed = KyYeuLuuButUsed = 0;
+        GuildItemSel = GuildMobSel = GuildMobLeft = GuildDungeon = 0;
+        GuildItemDone = GuildMobDone = GuildDungeonFlag = GuildDungeonDone = false;
     }
 }
 
@@ -708,7 +719,7 @@ public static class TanThuRules
     };
 
     /// <summary>z_I: phần thưởng Tân Thủ một lần.</summary>
-    private static void GrantFinalReward(RepeatableQuestEnv env)
+    public static void GrantFinalReward(RepeatableQuestEnv env)
     {
         var st = env.State;
         if (st.TanThuRewardGiven) return;
@@ -744,6 +755,7 @@ public static class RepeatableQuestTracker
                 ? "[Hoàn thành] Tới gặp Chưởng Môn để nhận thưởng"
                 : st.SuMonBoss != "" ? $"Tiêu diệt {name}" : $"Tiêu diệt {name}: còn {st.SuMonRemaining}"));
         }
+        l.AddRange(GuildQuestRules.Tracker(st, unitName));
         return l;
     }
 }

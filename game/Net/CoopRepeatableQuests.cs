@@ -78,23 +78,32 @@ public partial class CoopNetworkManager
         return res.Message;
     }
 
+    /// <summary>Mục NPC 133 (z_Q): Nhiệm vụ Bang Hội.</summary>
+    internal string ActionGuildQuest(PlayerSession s)
+    {
+        var res = GuildQuestRules.Talk(BuildRepeatableEnv(s));
+        if (res.Ok) RefreshEntityModifiers(s);
+        return res.Message;
+    }
+
     /// <summary>Mở hội thoại với NPC: tiến chuỗi Tân Thủ nếu NPC đúng bước hiện tại.</summary>
     public string ActionNpcTalk(long peerId, string unitId)
     {
         if (!Sessions.TryGetValue(peerId, out var s) || string.IsNullOrWhiteSpace(unitId)) return "";
-        var env = BuildRepeatableEnv(s);
-        var res = TanThuRules.Talk(env, unitId);
+        var res = StoryTalk(s, unitId);   // z_y: mọi chuỗi cốt truyện, kể cả Tân Thủ (chuỗi 15)
+        if (res == null) return "";
         if (res.Ok) { RefreshEntityModifiers(s); OnAudioEvent?.Invoke("quest_new"); }
         return res.Message;
     }
 
     /// <summary>Ghi nhận kết liễu quái cho Sư Môn và bước thí luyện Tân Thủ.</summary>
-    private void RecordRepeatableKill(PlayerSession killer, string unitTypeId)
+    private void RecordRepeatableKill(PlayerSession killer, CombatEntity mob)
     {
         var env = BuildRepeatableEnv(killer);
-        string? sm = SuMonRules.OnKill(env, unitTypeId);
+        string? sm = SuMonRules.OnKill(env, mob.UnitTypeId);
         if (sm != null) SendSystemMsgToPeer(killer.PeerId, sm);
-        string? tt = TanThuRules.OnKill(env, unitTypeId);
-        if (tt != null) SendSystemMsgToPeer(killer.PeerId, tt);
+        string? gq = GuildQuestRules.OnKill(env.State, mob.UnitTypeId);
+        if (gq != null) SendSystemMsgToPeer(killer.PeerId, gq);
+        StoryKill(killer, mob);   // zfw / zfx
     }
 }
