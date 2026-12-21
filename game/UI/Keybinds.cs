@@ -26,6 +26,8 @@ public static class Keybinds
         ("jianghu_cast", "Mật Tịch Giang Hồ: thi triển", Key.V),
         ("khinh_cong_alt", "Khinh Công (phím phụ, như ô C)", Key.Space),
         ("camera_mode", "Đổi chế độ camera (tự do / khóa nhân vật)", Key.F2),
+        ("auto_toggle", "Bật/tắt chế độ Auto", Key.F6),
+        ("autoplay", "Cấu hình chế độ Auto", Key.F7),
         ("test_sect", "Đổi Phái (test)", Key.F8),
     };
 

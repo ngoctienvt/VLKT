@@ -64,6 +64,8 @@ public sealed class PlayerSession
     public string AutoAttackTargetMobId { get; set; } = "";
     /// <summary>Kỹ năng đang bật tự động dùng khi đánh thường ("" = đánh thường trơn), xem HeroBasicAttackRules.</summary>
     public string AutoCastSkillId { get; set; } = "";
+    /// <summary>Cấu hình chế độ Auto riêng của nhân vật.</summary>
+    public Core.AutoPlay.AutoPlayConfig AutoPlay { get; set; } = new();
     /// <summary>Chu kỳ vung đòn đánh thường (damage point/backswing gốc).</summary>
     public BasicAttackSwing AttackSwing { get; } = new();
     public CombatEntity? Companion { get; set; }
@@ -1052,7 +1054,8 @@ public partial class CoopNetworkManager : Node
             Progression = loaded?.Progression ?? new ProgressionState(),
             Quests = loaded?.Quests ?? new List<QuestProgress>(),
             IsDebugTestMode = testMaxLevel,
-            AutoCastSkillId = loaded?.AutoCastSkillId ?? ""
+            AutoCastSkillId = loaded?.AutoCastSkillId ?? "",
+            AutoPlay = loaded?.AutoPlay ?? new Core.AutoPlay.AutoPlayConfig()
         };
 
         if (loaded != null && Content.Sandbox is { } saveCatalog)
@@ -2577,7 +2580,7 @@ public partial class CoopNetworkManager : Node
             CurrentHp = s.Entity.CurrentHp, CurrentMp = s.Entity.CurrentMp,
             Potentials = s.Entity.Potentials, SkillLevels = s.Entity.SkillLevels,
             Inventory = s.Inventory, Progression = s.Progression, Quests = s.Quests,
-            AutoCastSkillId = s.AutoCastSkillId, SavedAtUtc = default
+            AutoCastSkillId = s.AutoCastSkillId, AutoPlay = s.AutoPlay, SavedAtUtc = default
         };
 
     private readonly SaveWriteQueue _saveWrites = new((playerId, ex) => GD.PushError($"[Save] Lưu nhân vật {playerId} thất bại: {ex.Message}"));

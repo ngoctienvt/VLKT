@@ -125,6 +125,10 @@ public partial class HudRoot : Control
 
         bottomDock.AddChild(bottomRow);
         hudStack.AddChild(bottomDock);
+        // Hàng đáy tràn khỏi cạnh phải khi tổng bề rộng tối thiểu vượt chiều rộng logic của cửa sổ:
+        // báo bề rộng thực tế cho UiSettings để thang giao diện co lại vừa màn hình.
+        bottomRow.MinimumSizeChanged += () => SyncRequiredHudWidth(bottomRow);
+        Callable.From(() => SyncRequiredHudWidth(bottomRow)).CallDeferred();
 
         // Nối dữ liệu và hành động
         Map.Actors = () => _main.ActorInfos;
@@ -138,6 +142,9 @@ public partial class HudRoot : Control
         Actions.UseItem = useItem;
         Actions.ToggleCompanion = () => _main.Net.DoUiAction("companion");
         Actions.ToggleAutoCast = skillId => _main.Net.DoUiAction("autocast", skillId);
+        Actions.ToggleAutoSkill = skillId => _main.AutoPlay.ToggleSkillDisabled(skillId);
+        Actions.CycleAutoTier = () => _main.AutoPlay.CycleTier();
+        Actions.OpenAutoWindow = () => _main.Ui.Windows.Toggle("autoplay");
         Actions.LayoutChanged = () => Actions.Layout.Save(_hotbarPath);
         Quests.OnClicked = () => OnMenu?.Invoke("quests");
 
@@ -149,6 +156,16 @@ public partial class HudRoot : Control
     }
 
     /// <summary>Bọc minimap trong khung ngọc bích có thanh tiêu đề Võ Lâm Kỳ Truyền & AutoSave.</summary>
+    /// <summary>Cập nhật bề rộng logic hàng đáy cần (cộng lề hai bên) và áp lại thang giao diện nếu thay đổi.</summary>
+    private void SyncRequiredHudWidth(Control bottomRow)
+    {
+        if (!IsInstanceValid(bottomRow)) return;
+        float required = Mathf.Max(1800f, bottomRow.GetCombinedMinimumSize().X + 2 * Margin);
+        if (Mathf.IsEqualApprox(required, UiSettings.RequiredHudWidth)) return;
+        UiSettings.RequiredHudWidth = required;
+        UiSettings.ApplyUiScale(GetWindow());
+    }
+
     private static Control WrapMinimap(Minimap map)
     {
         var wrap = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };

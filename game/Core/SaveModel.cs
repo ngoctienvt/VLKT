@@ -31,6 +31,8 @@ public sealed class CharacterSaveData
     public List<QuestProgress> Quests { get; set; } = new();
     /// <summary>Kỹ năng bật tự động khi đánh thường (chuột phải ô kỹ năng); "" = tắt.</summary>
     public string AutoCastSkillId { get; set; } = "";
+    /// <summary>Cấu hình chế độ Auto riêng của nhân vật.</summary>
+    public AutoPlay.AutoPlayConfig AutoPlay { get; set; } = new();
     public DateTime SavedAtUtc { get; set; } = DateTime.UtcNow;
 }
 
@@ -67,6 +69,8 @@ public static class SaveSystem
         data.Inventory.MaxBagSlots = Math.Max(Inventory.DefaultBagSlots, data.Inventory.MaxBagSlots);
         data.Inventory.EnsureCapacity(0);
         data.Progression.NormalizeKinhMachState();
+        data.AutoPlay ??= new AutoPlay.AutoPlayConfig();
+        data.AutoPlay.Normalize();
         return data;
     }
 

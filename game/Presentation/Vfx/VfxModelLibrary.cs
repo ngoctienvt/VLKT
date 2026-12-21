@@ -90,7 +90,9 @@ public sealed class VfxModelLibrary
         if (Overrides != null)
         {
             var entry = Overrides.Resolve(modelName, UseOverrides, out string original);
-            if (entry != null && CustomVfxFactory.Create(entry, OverridesDir, 0) is { } custom) return custom;
+            // Người gọi Spawn (buff, đạn, bẫy) tự giải phóng nút: preset duy trì thì giữ tới lúc đó thay vì tự tắt.
+            float hold = entry?.Kind == "preset" ? -1 : 0;
+            if (entry != null && CustomVfxFactory.Create(entry, OverridesDir, hold) is { } custom) return custom;
             modelName = original;
             if (string.IsNullOrEmpty(modelName)) return null;
         }

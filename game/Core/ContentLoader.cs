@@ -63,6 +63,10 @@ public sealed class ContentDatabase
     public WorldBossScheduleData WorldBosses { get; private set; } = new();
     /// <summary>Nhiệm vụ cốt truyện trích từ JASS (story-quests.json); null nếu thiếu file.</summary>
     public StoryQuestCatalog? Story { get; private set; }
+    /// <summary>Preset Auto mặc định theo từng nhánh phái (auto-presets.json).</summary>
+    public Dictionary<string, AutoPlay.AutoBranchPreset> AutoPresets { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
+    public AutoPlay.AutoBranchPreset? GetAutoPreset(string sectId, string branch)
+        => AutoPresets.GetValueOrDefault(AutoPlay.AutoPresetLoader.Key(sectId, branch));
     public string ContentHash { get; private set; } = "";
 
     private static readonly JsonSerializerOptions Opts = new()
@@ -130,6 +134,13 @@ public sealed class ContentDatabase
             string txt = File.ReadAllText(storyPath);
             hashBuilder.Append("story-quests.json").Append(':').Append(txt);
             db.Story = StoryQuestCatalog.Parse(txt);
+        }
+
+        string autoPresetsPath = Path.Combine(contentDir, "auto-presets.json");
+        if (File.Exists(autoPresetsPath))
+        {
+            string txt = File.ReadAllText(autoPresetsPath);
+            db.AutoPresets = AutoPlay.AutoPresetLoader.LoadFromJson(txt);
         }
 
         string npcCatPath = Path.Combine(contentDir, "npc-catalog.json");

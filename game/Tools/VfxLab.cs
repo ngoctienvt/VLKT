@@ -84,6 +84,13 @@ public partial class VfxLab : Node3D
     private void SetupWorld()
     {
         var env = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color(0.07f, 0.08f, 0.1f), AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = new Color(0.55f, 0.55f, 0.6f), AmbientLightEnergy = 0.8f };
+        // Glow giống môi trường game (GraphicsUpgrade + vùng mặc định) để màu HDR của VFX loé đúng như lúc chơi.
+        env.TonemapMode = Godot.Environment.ToneMapper.Filmic;
+        env.GlowEnabled = true;
+        env.GlowHdrThreshold = 1.25f;
+        env.GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Softlight;
+        env.GlowIntensity = 0.34f;
+        env.GlowBloom = 0.08f;
         AddChild(new WorldEnvironment { Environment = env });
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-55, 30, 0) });
         var ground = new MeshInstance3D { Mesh = new PlaneMesh { Size = new Vector2(80, 80) } };

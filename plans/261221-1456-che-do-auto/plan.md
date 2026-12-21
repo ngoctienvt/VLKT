@@ -1,6 +1,6 @@
 # Chế độ Auto: hỗ trợ khi tự chơi và treo máy
 
-Status: pending — chưa bắt đầu (lập ngày 21/12/2026).
+Status: done — hoàn thành cả 6 giai đoạn (21/12/2026).
 Owner files (mới): `game/Core/AutoPlay/*`, `game/Content/auto-presets.json`, `game/AutoPlay/AutoPlayDriver.cs`, `game/UI/Windows/AutoPlayWindow.cs`, `game/Core.Tests/AutoPlay*Tests.cs`.
 Owner files (sửa): `game/Core/SaveModel.cs`, `game/UI/Hud/ActionBar.cs`, `game/MainController.cs` (gắn driver), `game/UI/Keybinds.cs`.
 
@@ -43,12 +43,12 @@ Thứ tự ưu tiên của brain: Sinh tồn → Điều kiện chuẩn bị (l�
 
 | # | Giai đoạn | Phụ thuộc | Trạng thái |
 |---|---|---|---|
-| 1 | [Khung auto và sinh tồn](phase-01-khung-va-sinh-ton.md) | — | pending |
-| 2 | [Phân loại kỹ năng, buff và xoay vòng](phase-02-phan-loai-ky-nang-va-xoay-vong.md) | 1 | pending |
-| 3 | [Tài nguyên phái, chuỗi chiêu, mật tịch giang hồ](phase-03-tai-nguyen-phai-va-chuoi-chieu.md) | 2 | pending |
-| 4 | [Treo máy: tìm quái và di chuyển](phase-04-treo-may-tim-quai.md) | 2 | pending |
-| 5 | [Preset 20 nhánh và UI theo phái](phase-05-preset-va-ui-theo-phai.md) | 3 | pending |
-| 6 | [Hỗ trợ đồng đội, nhật ký và sát thương mỗi giây](phase-06-dong-doi-nhat-ky-dps.md) | 5 | pending |
+| 1 | [Khung auto và sinh tồn](phase-01-khung-va-sinh-ton.md) | — | done |
+| 2 | [Phân loại kỹ năng, buff và xoay vòng](phase-02-phan-loai-ky-nang-va-xoay-vong.md) | 1 | done |
+| 3 | [Tài nguyên phái, chuỗi chiêu, mật tịch giang hồ](phase-03-tai-nguyen-phai-va-chuoi-chieu.md) | 2 | done |
+| 4 | [Treo máy: tìm quái và di chuyển](phase-04-treo-may-tim-quai.md) | 2 | done |
+| 5 | [Preset 20 nhánh và UI theo phái](phase-05-preset-va-ui-theo-phai.md) | 3 | done |
+| 6 | [Hỗ trợ đồng đội, nhật ký và sát thương mỗi giây](phase-06-dong-doi-nhat-ky-dps.md) | 5 | done |
 
 Giai đoạn 4 có thể làm song song với giai đoạn 3 vì không chung file (chỉ chung `AutoPlayBrain.cs`, nên gộp ở cuối).
 

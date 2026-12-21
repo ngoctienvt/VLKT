@@ -13,6 +13,11 @@ public sealed class PotionState
     }
     private readonly Channel _hp = new(), _mp = new();
 
+    public double HpCooldownRemaining => _hp.Remaining;
+    public double MpCooldownRemaining => _mp.Remaining;
+    public double HpPendingTotal => _hp.Remaining > 0 ? _hp.Amount * Math.Max(0, 10 - _hp.Ticks) : 0;
+    public double MpPendingTotal => _mp.Remaining > 0 ? _mp.Amount * Math.Max(0, 10 - _mp.Ticks) : 0;
+
     public string Use(CombatEntity owner, Inventory inventory, ItemInstance stack, PotionRule rule)
     {
         if (!owner.IsAlive || stack.ItemId != rule.Id || stack.Quantity <= 0 || !inventory.Bag.Contains(stack))
