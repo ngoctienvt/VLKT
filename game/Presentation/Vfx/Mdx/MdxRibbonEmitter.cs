@@ -23,7 +23,9 @@ public sealed class MdxRibbonEmitter
     public MdxRibbonEmitter(MdxRibbonDef d, MdxSidecar sc, Node3D owner, Func<Transform3D> nodeTransform)
     {
         _d = d; _sc = sc; _xform = nodeTransform;
-        var mat = MdxMaterials.Make(d.Texture, MdxMaterials.BlendOfEmitter(d.FilterMode), atlas: false);
+        // Dải (ribbon) lấy filterMode từ lớp vật liệu (materialId) nên theo bảng mã của Layer (3 = Additive, 4 = AddAlpha),
+        // không phải bảng mã ParticleEmitter2 (2/3 = Modulate) — đọc nhầm bảng làm dải cộng sáng thành mảng đen.
+        var mat = MdxMaterials.Make(d.Texture, MdxMaterials.BlendOfLayer(d.FilterMode), atlas: false);
         _mi = new MeshInstance3D { Mesh = _mesh, MaterialOverride = mat, TopLevel = true, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, CustomAabb = new Aabb(new Vector3(-500, -500, -500), new Vector3(1000, 1000, 1000)) };
         owner.AddChild(_mi);
     }
