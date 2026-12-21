@@ -350,7 +350,7 @@ public partial class CoopNetworkManager
         if (!Content.Items.TryGetValue(itemId, out var item)) return "Không tìm thấy vật phẩm.";
         if (qty <= 0 || qty > Inventory.MaxPurchaseBatch) return "Số lượng mua không hợp lệ.";
         long total = (long)item.BuyPriceSilver * qty;
-        if (s.Inventory.Silver < total) return $"Không đủ bạc (cần {UiTextFormatter.Number(total)}).";
+        if (!s.Inventory.CanAffordSilver(total)) return $"Không đủ ngân lượng (cần {UiTextFormatter.Number(total)} bạc, tính cả vàng).";
         bool stackable = item.Slot == EquipSlot.None;
         int bought = 0;
         for (int i = 0; i < qty; i++)
@@ -361,7 +361,7 @@ public partial class CoopNetworkManager
         }
         if (bought == 0) return "Không thể thêm vào chồng vật phẩm.";
         long paid = (long)item.BuyPriceSilver * bought;
-        s.Inventory.Silver -= paid;
+        s.Inventory.TrySpendSilver(paid);
         OnAudioEvent?.Invoke("gold");
         return $"Đã mua {item.Name} x{bought} (-{UiTextFormatter.Number(paid)} bạc).";
     }
