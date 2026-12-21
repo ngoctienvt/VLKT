@@ -1020,11 +1020,18 @@
         "targeting": "facing",
         "anim": "Spell Three",
         "channelSeconds": 3,
-        "barLabel": "Giáng Long Thập Bát"
+        "barLabel": "Giáng Long Thập Bát",
+        "animSteps": [
+          {
+            "at": 2.7,
+            "anim": "Spell Three"
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:fjjt/zEM SNT=CBQ_khatthien.mdl, SpF=CBQ_gianglong.mdl, Spg=EFF_hoalong2.mdl",
-        "castBar": "jass:VaE thanh thi triển \"Giáng Long Thập Bát\""
+        "castBar": "jass:VaE thanh thi triển \"Giáng Long Thập Bát\"",
+        "animSteps": "jass:nfk4z SNP==3 (nhịp 18 × .15s) \"spell three\""
       },
       "matTich": [
         {

@@ -173,4 +173,42 @@ public class ChannelBarLifecycleTests
         CombatTestKit.Run(w, hero, all.Skip(1), 1.25); // R2I(1/1.2)=0: không đổi time scale
         Assert.Equal("Clip:Attack*1", hero.AnimState);
     }
+
+    [Fact]
+    public void VanDoc_AttackAt3x_ThenSpellFiveAt2x()
+    {
+        var (w, hero, all, _) = World("ngu_doc", "ta_hiep");
+        hero.SkillLevels["ngu_doc_07"] = 1;
+        Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_07"], null, 3, 0, out _, out var err), err);
+        CombatTestKit.Run(w, hero, all.Skip(1), 0.25);
+        Assert.Equal("Clip:Attack*3", hero.AnimState);
+        int seq = hero.ActionSeq;
+        CombatTestKit.Run(w, hero, all.Skip(1), 0.2);
+        Assert.True(hero.ActionSeq > seq); // phát lại "attack" mỗi .2 s
+        CombatTestKit.Run(w, hero, all.Skip(1), 0.8); // 1.25 s
+        Assert.Equal("Clip:Spell Five*2", hero.AnimState);
+    }
+
+    [Fact]
+    public void AnimSteps_StopWhenChannelInterrupted()
+    {
+        var (w, hero, all, _) = World("ngu_doc", "ta_hiep");
+        hero.SkillLevels["ngu_doc_07"] = 1;
+        Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_07"], null, 3, 0, out _, out var err), err);
+        CombatTestKit.Run(w, hero, all.Skip(1), 0.3);
+        Assert.True(w.InterruptChannel(hero));
+        CombatTestKit.Run(w, hero, all.Skip(1), 1.5);
+        Assert.Equal("Stand", hero.AnimState);
+    }
+
+    [Fact]
+    public void DaoHoaChuong_PlaysAttackWhenChannelCompletes()
+    {
+        var (w, hero, all, _) = World("thuy_yen", "linh_nu");
+        hero.SkillLevels["thuy_yen_ln_02"] = 1;
+        Assert.True(w.TryCast(hero, Db.Skills["thuy_yen_ln_02"], null, 3, 0, out _, out var err), err);
+        Assert.Equal("Clip:Spell*0.4", hero.AnimState);
+        CombatTestKit.Run(w, hero, all.Skip(1), 1.6);
+        Assert.Equal("Clip:Attack*1", hero.AnimState);
+    }
 }

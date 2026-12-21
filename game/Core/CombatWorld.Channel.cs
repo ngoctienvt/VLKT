@@ -103,8 +103,48 @@ public sealed partial class CombatWorld
         RaiseChannel(ch, "start");
     }
 
+    private sealed record AnimStepEvent(CombatEntity Caster, int CastId, bool Channel, double At, string Anim, double Speed, double LockSeconds);
+    private readonly List<AnimStepEvent> _animSteps = new();
+
+    /// <summary>Đặt lịch các bước đổi động tác của lần thi triển (thời điểm tuyệt đối theo đồng hồ thế giới).</summary>
+    private void ScheduleAnimSteps(CombatEntity caster, SkillCastSpec spec, int castId)
+    {
+        var ch = ChannelOf(caster);
+        bool channel = ch != null && ch.Result.CastId == castId;
+        double scale = channel ? ch!.TimeScale : 1.0;
+        double hold = channel ? ch!.Hold : 0;
+        foreach (var st in spec.AnimSteps)
+        {
+            if (st.Anim == "") continue;
+            double speed = st.Speed > 0 ? st.Speed : spec.AnimSpeed;
+            int n = st.Count > 0 ? st.Count : (channel && st.Every > 0 ? int.MaxValue : 1);
+            for (int i = 0; i < n; i++)
+            {
+                double t = (st.At + i * st.Every) * scale;
+                if (channel && t > hold + 1e-9) break;
+                double lockSec = channel ? Math.Max(0.1, hold - t) : 0.58;
+                _animSteps.Add(new AnimStepEvent(caster, castId, channel, Time + t, st.Anim, speed, lockSec));
+                if (st.Every <= 0) break;
+            }
+        }
+    }
+
+    private void TickAnimSteps()
+    {
+        if (_animSteps.Count == 0) return;
+        foreach (var ev in _animSteps.ToArray())
+        {
+            if (ev.At > Time + 1e-9) continue;
+            _animSteps.Remove(ev);
+            if (!ev.Caster.IsAlive) continue;
+            if (ev.Channel && ChannelOf(ev.Caster)?.Result.CastId != ev.CastId) continue; // gồng đã ngắt hoặc đã xong
+            PlayClip(ev.Caster, ev.Anim, ev.Speed, ev.LockSeconds);
+        }
+    }
+
     private void TickChannels(double dt)
     {
+        TickAnimSteps();
         foreach (var ch in _channels.ToArray())
         {
             var e = ch.Caster;
@@ -124,7 +164,9 @@ public sealed partial class CombatWorld
         var spec = ch.Skill.Cast!;
         _channels.Remove(ch);
         e.IsChanneling = false;
-        FinishPose(e, spec);
+        // Gồng không cổng xong trọn: map gốc SetUnitAnimation clip kết (Đào Hoa Chương "attack", Phong Cổ "spell one").
+        if (!spec.Gated && spec.EndAnim != "") PlayClip(e, spec.EndAnim, 1.0, 0.8);
+        else FinishPose(e, spec);
         EndChannelBuffs(ch);
         RaiseChannel(ch, "end");
         if (spec.EndHealPctMaxHp > 0) HealPct(e, spec.EndHealPctMaxHp);

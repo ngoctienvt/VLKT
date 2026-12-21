@@ -16,6 +16,20 @@ public static class SkillTargeting
     public const string Unit = "unit";
 }
 
+/// <summary>Một lần đổi động tác giữa chiêu (SetUnitAnimation / SetUnitTimeScale trong vòng lặp của map gốc).</summary>
+public sealed class AnimStepDef
+{
+    /// <summary>Thời điểm lần phát đầu (s từ lúc thi triển; chiêu gồng chịu tốc xuất chiêu thì nhân theo hệ số gồng).</summary>
+    public double At { get; set; }
+    public string Anim { get; set; } = "";
+    /// <summary>Tốc độ clip; 0 = bằng AnimSpeed của chiêu.</summary>
+    public double Speed { get; set; }
+    /// <summary>Phát lại mỗi chừng này giây; 0 = một lần.</summary>
+    public double Every { get; set; }
+    /// <summary>Số lần phát; 0 = tới khi hết gồng (chỉ chiêu gồng).</summary>
+    public int Count { get; set; }
+}
+
 /// <summary>
 /// Cách thi triển của một kỹ năng theo map gốc: kiểu mục tiêu, thời gian gồng (follow-through của ability Channel),
 /// có phải chờ gồng xong mới ra đòn không, và animation nhân vật dùng khi gồng.
@@ -30,6 +44,8 @@ public sealed class SkillCastSpec
     /// <summary>Cầm khúc (map gốc: vòng lặp đếm nhịp, mỗi nhịp kiểm tra GetUnitCurrentOrder): các đợt của Effects[PulseEffectIndex]
     /// chỉ ra khi còn đang gồng chính lần thi triển đó; -1 = không phải cầm khúc.</summary>
     public int PulseEffectIndex { get; set; } = -1;
+    /// <summary>Lịch đổi động tác giữa chiêu; chiêu gồng bị ngắt thì các bước còn lại bỏ.</summary>
+    public List<AnimStepDef> AnimSteps { get; set; } = new();
     /// <summary>Clip phát lại ở mỗi nhịp cầm khúc (NMD: SetUnitAnimation "attack" mỗi nhịp sau R2I(1/F9) nhịp); rỗng = giữ Anim.</summary>
     public string PulseAnim { get; set; } = "";
     /// <summary>Tốc độ clip nhịp (SetUnitTimeScale đổi ở nhịp đầu, NMD Tùy Ý Khúc 2); 0 = bằng AnimSpeed.</summary>

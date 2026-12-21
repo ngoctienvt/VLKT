@@ -239,13 +239,15 @@
         "anim": "Spell One",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Phong Cổ"
+        "barLabel": "Phong Cổ",
+        "endAnim": "Spell One"
       },
       "sources": {
         "vfx": "jass:zmv DHr=NDCS_sau7.mdl, zmM Syi=NDTH_thoithitakhi.mdl",
         "coCost": "jass:ed36 DIZ[7] 1",
         "sectGearXg": "jass:zmM L70667 Sy8×(1+.15Xg). Phần truy kích (zLL 800, đạn đuổi) chưa làm.",
-        "castBar": "jass:VaE thanh thi triển \"Phong Cổ\""
+        "castBar": "jass:VaE thanh thi triển \"Phong Cổ\"",
+        "animSteps": "jass:sl992 hết gồng \"spell one\""
       },
       "coCost": {
         "kind": "Co",
@@ -791,14 +793,16 @@
         "anim": "Spell One",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Vạn Cổ Thực Thiên"
+        "barLabel": "Vạn Cổ Thực Thiên",
+        "endAnim": "Spell One"
       },
       "sources": {
         "vfx": "jass:zOj kP=NDCS_vanco2.mdl",
         "coCost": "jass:dWwgf DIZ[7] 5",
         "sectGearXF": "jass:77740 zOe XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "sectGearXg": "jass:zOe L77734 c2 = zVz(Xg>0 → 1) + WG9: cấp tính hiệu lực +1.",
-        "castBar": "jass:VaE thanh thi triển \"Vạn Cổ Thực Thiên\""
+        "castBar": "jass:VaE thanh thi triển \"Vạn Cổ Thực Thiên\"",
+        "animSteps": "jass:lEugl hết gồng \"spell one\""
       },
       "coCost": {
         "kind": "Co",
@@ -1286,12 +1290,14 @@
         "anim": "Spell Two",
         "channelSeconds": 1.5,
         "hasteScaled": true,
-        "barLabel": "Vô Ảnh Ma Cổ"
+        "barLabel": "Vô Ảnh Ma Cổ",
+        "endAnim": "Spell Two"
       },
       "sources": {
         "vfx": "jass:znc/znF/nGvz V2D=NDCS_voanhco2.mdl, VH4=NDCS_voanhco3.mdl",
         "coCost": "jass:lmq7 DIZ[9] 30",
-        "castBar": "jass:VaE thanh thi triển \"Vô Ảnh Ma Cổ\""
+        "castBar": "jass:VaE thanh thi triển \"Vô Ảnh Ma Cổ\"",
+        "animSteps": "jass:kuva hết gồng \"spell two\""
       },
       "coCost": {
         "kind": "VoAnh",

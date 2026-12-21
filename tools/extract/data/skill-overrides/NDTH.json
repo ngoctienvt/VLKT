@@ -431,13 +431,28 @@
         "anim": "Attack",
         "channelSeconds": 1.4,
         "cancelStrikesOnInterrupt": true,
-        "animSpeed": 3
+        "animSpeed": 3,
+        "animSteps": [
+          {
+            "at": 0.2,
+            "anim": "Attack",
+            "speed": 3,
+            "every": 0.2,
+            "count": 5
+          },
+          {
+            "at": 1.2,
+            "anim": "Spell Five",
+            "speed": 2
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:zn6/iSys T4=NDTH_vandocdao2.mdl, TJ=DMB_targeteffect4.mdl",
         "sectGearXF": "jass:77886 zn6/sMhgg XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "kinhMachNx30": "jass:zn6 L77876 Ta×(1+.1Nx[30]).",
-        "channel": "jass:kMndv 7 nhịp .2s taunt, SetUnitTimeScale 3; đổi lệnh → dừng"
+        "channel": "jass:kMndv 7 nhịp .2s taunt, SetUnitTimeScale 3; đổi lệnh → dừng",
+        "animSteps": "jass:kMndv VzO>2 \"attack\" (time scale 3), VzO==2 time scale 2 \"spell five\""
       },
       "matTich": [
         {

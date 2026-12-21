@@ -127,6 +127,7 @@ public sealed partial class CombatWorld
         OnCast?.Invoke(res);
         if (spec != null && spec.HoldSeconds > 0) StartChannel(caster, skill, res, target, lv);
         if (spec != null && spec.FormSeconds > 0) StartForm(caster, skill, res.CastId);
+        if (spec is { AnimSteps.Count: > 0 }) ScheduleAnimSteps(caster, spec, res.CastId);
         foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
         if (skill.ControlImmuneIfCasterBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == skill.ControlImmuneIfCasterBuff))
             GrantCastControlImmunity(caster, skill, res, spec);

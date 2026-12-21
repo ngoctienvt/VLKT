@@ -1164,10 +1164,20 @@
         "targeting": "self",
         "anim": "Spell Five",
         "animSpeed": 2,
-        "requiresMount": true
+        "requiresMount": true,
+        "animSteps": [
+          {
+            "at": 0.3125,
+            "anim": "Attack",
+            "speed": 2,
+            "every": 0.3125,
+            "count": 11
+          }
+        ]
       },
       "sources": {
-        "vfx": "jass:vpkv DGT_caster.mdl + TLVT_target1.mdl"
+        "vfx": "jass:vpkv DGT_caster.mdl + TLVT_target1.mdl",
+        "animSteps": "jass:vpkv mỗi 10×flaj \"attack\" khi VlT<7 (VlT +1 mỗi 16×flaj)"
       },
       "matTich": [
         {

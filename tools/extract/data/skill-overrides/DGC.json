@@ -1086,12 +1086,22 @@
         "targeting": "self",
         "anim": "Spell Four",
         "requiresMount": true,
-        "animSpeed": 0.5
+        "animSpeed": 0.5,
+        "animSteps": [
+          {
+            "at": 0.03125,
+            "anim": "Attack",
+            "speed": 0.5,
+            "every": 1,
+            "count": 5
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:zEx/pGt3 DGC_kymonthuan_buf.mdl + DGT_effect14.mdl",
         "itemCost": "jass:dJ6l cần br>=12 (mỗi Bao Tên = 2), trừ 12, thiếu thì \"Số lượng mũi tên không đủ!\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.5}",
+        "animSteps": "jass:pGt3 S0Y==32 mỗi 32×flaj \"attack\" trong 5s, time scale .5"
       },
       "itemCost": {
         "itemId": "orig_12_bao_ten",
@@ -1370,10 +1380,18 @@
       ],
       "cast": {
         "targeting": "facing",
-        "anim": "Spell Five"
+        "anim": "Spell Five",
+        "animSteps": [
+          {
+            "at": 1.0,
+            "anim": "Spell Slam",
+            "speed": 1
+          }
+        ]
       },
       "sources": {
-        "vfx": "jass:zFX DGC_phuonghoang5.mdl + DGC_bavuongtieneffect2.mdl"
+        "vfx": "jass:zFX DGC_phuonghoang5.mdl + DGC_bavuongtieneffect2.mdl",
+        "animSteps": "jass:spvl5 SnE==3 (nhịp 2 × 16×flaj) \"spell slam\""
       },
       "matTich": [
         {

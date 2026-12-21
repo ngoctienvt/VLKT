@@ -853,12 +853,25 @@
         "anim": "Spell Five",
         "channelSeconds": 1.44,
         "cancelStrikesOnInterrupt": true,
-        "animSpeed": 2.5
+        "animSpeed": 2.5,
+        "animSteps": [
+          {
+            "at": 0.24,
+            "anim": "Spell Five",
+            "every": 0.24,
+            "count": 4
+          },
+          {
+            "at": 1.2,
+            "anim": "Spell One"
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:ft9k8 SCY=CBB_dacaubong.mdl, SC3=CBQ_tuydiepcv.mdl, SCZ=CBB_targeteffect41.mdl",
         "sectGearXF": "jass:59472 aaqjk XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "channel": "jass:aaqjk/ft9k8 6 nhịp .24s (1.44s) taunt, SetUnitTimeScale 2.5; đổi lệnh → dừng"
+        "channel": "jass:aaqjk/ft9k8 6 nhịp .24s (1.44s) taunt, SetUnitTimeScale 2.5; đổi lệnh → dừng",
+        "animSteps": "jass:ft9k8 mỗi .24s \"spell five\" (4 nhịp đánh), nhịp 5 \"spell one\""
       },
       "castImmunity": {
         "enabled": false,
@@ -1109,12 +1122,20 @@
         "anim": "Spell Two",
         "channelSeconds": 6.6,
         "barLabel": "Đả Cẩu Côn Trận",
-        "animSpeed": 2
+        "animSpeed": 2,
+        "animSteps": [
+          {
+            "at": 0.3,
+            "anim": "Spell Two",
+            "every": 0.3
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:zcK/zAg7 SAO=CBB_thienhavc1.mdl, SA1=CBB_thienhavc3.mdl",
         "castBar": "jass:VaE thanh thi triển \"Đả Cẩu Côn Trận\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}",
+        "animSteps": "jass:vKaqe mỗi .3s SetUnitAnimation \"spell two\" (22 nhịp)"
       },
       "matTich": [
         {

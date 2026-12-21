@@ -786,7 +786,13 @@
         "anim": "Spell Two",
         "animSpeed": 1.25,
         "channelSeconds": 1.3125,
-        "cancelStrikesOnInterrupt": true
+        "cancelStrikesOnInterrupt": true,
+        "animSteps": [
+          {
+            "at": 1.12,
+            "anim": "Attack"
+          }
+        ]
       },
       "sources": {
         "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl",
@@ -794,7 +800,8 @@
         "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6",
         "sectGearXF": "jass:80817 znY XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30]).",
-        "channel": "jass:znY/jQzce windwalk, đổi lệnh → dừng"
+        "channel": "jass:znY/jQzce windwalk, đổi lệnh → dừng",
+        "animSteps": "jass:jQzce D_8==1 (nhịp 14 × .08s) \"attack\""
       },
       "itemCost": {
         "itemId": "orig_14_am_khi",
@@ -1173,11 +1180,13 @@
         "anim": "Spell Four",
         "animSpeed": 0.4,
         "animHasteFactor": 0.5,
-        "barLabel": "Mãn Thiên Hoa Vũ"
+        "barLabel": "Mãn Thiên Hoa Vũ",
+        "endAnim": "Spell Three"
       },
       "sources": {
         "vfx": "jass:zoB uo Z=-100wc3, aftvq uo khi còn 15/10/5 và uC mỗi đợt",
-        "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30])."
+        "kinhMachNx30": "jass:zoO L82787 VET×zBI×(1+.1Nx[30]).",
+        "animSteps": "jass:dwqdn xong gồng \"spell three\""
       },
       "itemCost": {
         "itemId": "orig_14_am_khi",

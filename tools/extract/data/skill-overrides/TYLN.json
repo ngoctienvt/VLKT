@@ -89,12 +89,14 @@
         "hasteScaled": true,
         "barLabel": "Đào Hoa Chương",
         "animSpeed": 0.4,
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:zcW SGD=TYLN_effect1.mdl",
         "castBar": "jass:VaE thanh thi triển \"Đào Hoa Chương\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:jNdyw xong gồng \"attack\""
       },
       "matTich": [
         {
@@ -676,12 +678,14 @@
         "hasteScaled": true,
         "barLabel": "Ngọc Long Xuyên Nguyệt",
         "animSpeed": 0.4,
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:zm8 DXM=TYLN_effect6.mdl, DXk=TYLN_effect7.mdl",
         "castBar": "jass:VaE thanh thi triển \"Ngọc Long Xuyên Nguyệt\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:xKo3z xong gồng \"attack\""
       },
       "matTich": [
         {
@@ -766,14 +770,16 @@
         "hasteScaled": true,
         "barLabel": "Bách Điệp Nghênh Hương",
         "animSpeed": 0.4,
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:zF6/hR1f5 Q5=TYLN_effect13.mdl, Qj=TYLN_effect14.mdl",
         "sectGearXF": "jass:55311 zF6 XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "kinhMachNx30": "jass:zF6 L55333 Qy=15Nx[30]; hR1f5 hết đợt: random<Qy thì thêm 1 đợt, Qy−=10, tối đa 6.",
         "castBar": "jass:VaE thanh thi triển \"Bách Điệp Nghênh Hương\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:qavx xong gồng \"attack\""
       },
       "matTich": [
         {
@@ -922,12 +928,14 @@
         "hasteScaled": true,
         "barLabel": "Cửu Vỹ Hoa Tiên",
         "animSpeed": 0.4,
-        "animHasteFactor": 0.5
+        "animHasteFactor": 0.5,
+        "endAnim": "Attack"
       },
       "sources": {
         "vfx": "jass:zco SCX=TYLN_buffcuuvy.mdx",
         "castBar": "jass:VaE thanh thi triển \"Cửu Vỹ Hoa Tiên\"",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 0.4, \"animHasteFactor\": 0.5}",
+        "animSteps": "jass:oBiaa xong gồng \"attack\""
       },
       "matTich": [
         {
