@@ -165,6 +165,7 @@ public class ShopResourceTests
     public void FruitUsesBothHerbsWithAutomaticBagGrowth(int tier)
     {
         int first=2*tier+1, fruit=592+tier;
+        inv.Gold=0; // thiếu bạc sẽ lấy vàng bù, nên bỏ vàng để thử trường hợp không đủ tiền
         state.MilitarySupplies[3]=10;
         inv.Silver=500*first-1;
         Assert.False(Buy(683+first));
@@ -233,12 +234,12 @@ public class ShopResourceTests
     public void ExchangeCreditsPointsWithoutBagSpace(int slot,int cost,string key,int amount)
     {
         inv.MaxBagSlots=0;
-        state.HiepNghia=cost-1;
+        state.HiepNghiaChiChung=cost-1;
         Assert.False(Buy(slot));
-        state.HiepNghia++;
+        state.HiepNghiaChiChung++;
         Assert.True(Buy(slot));
         Assert.Equal(amount,state.GetPoint(key));
-        Assert.Equal(0,state.HiepNghia);
+        Assert.Equal(0,state.HiepNghiaChiChung);
         Assert.Empty(inv.Bag);
     }
 
@@ -251,11 +252,11 @@ public class ShopResourceTests
     [InlineData(755,5,495,1)]
     public void ExchangeDeliversContentsInsteadOfBundle(int slot,int cost,int mapId,int count)
     {
-        state.HiepNghia=cost;
+        state.HiepNghiaChiChung=cost;
         inv.MaxBagSlots=0;
         Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(slot));
-        Assert.Equal(0,state.HiepNghia);
+        Assert.Equal(0,state.HiepNghiaChiChung);
         var item=Assert.Single(inv.Bag);
         Assert.Equal(Db.Sandbox!.Links.Single(x=>x.ItemId==mapId).RuntimeId,item.ItemId);
         Assert.Equal(count,item.Quantity);
@@ -266,12 +267,12 @@ public class ShopResourceTests
     {
         player.SectId="thuy_yen";
         player.Branch="vu_tien";
-        state.HiepNghia=189;
+        state.HiepNghiaChiChung=189;
         state.ChuyenSinh=4;
         state.SuMonPoints=90000;
         Assert.True(Buy(582));
         Assert.Equal("map_item_417",Assert.Single(inv.Bag).ItemId);
-        Assert.Equal(0,state.HiepNghia);
+        Assert.Equal(0,state.HiepNghiaChiChung);
         Assert.True(AdvanceBook(true));
         Assert.Empty(inv.Bag);
     }
@@ -348,11 +349,11 @@ public class ShopResourceTests
     {
         player.SectId=sect;
         player.Branch=branch;
-        state.HiepNghia=299;
+        state.HiepNghiaChiChung=299;
         inv.MaxBagSlots=0;
         Assert.True(inv.HasFreeSlot());
         Assert.True(Buy(587));
-        Assert.Equal(0,state.HiepNghia);
+        Assert.Equal(0,state.HiepNghiaChiChung);
         var item=Assert.Single(inv.Bag);
         Assert.Equal($"map_equip_{code}",item.ItemId);
         Assert.Equal(2,Db.Items[item.ItemId].ReqChuyenSinh);
@@ -729,6 +730,7 @@ public class ShopResourceTests
     public void HerbsUseMilitaryStockAndNotBagSpace()
     {
         inv.MaxBagSlots=0;
+        inv.Gold=0; // thiếu bạc sẽ lấy vàng bù
         Assert.False(Buy(693));
         Assert.Equal(5000,inv.Silver);
         state.MilitarySupplies[3]=2;

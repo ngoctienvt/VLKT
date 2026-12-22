@@ -161,8 +161,7 @@ public sealed class RepeatableQuestEnv
 
     public void GiveHoatBat(int amount)
     {
-        Prog.AddPoint("hoat_bat", amount);
-        Say($"Nhận được {amount} điểm hoạt bát");
+        foreach (var line in HoatBatRules.Gain(Prog, amount)) Say(line);
     }
 
     public int CountItem(int jassItem)
@@ -229,6 +228,10 @@ public static class DaTauRules
         : 460 + (selector - 74);
 
     public static string Hint(int selector) => RepeatableQuestData.DaTauHints[selector - 12];
+
+    /// <summary>Vật phẩm JASS có thể là vật phẩm Dã Tẩu yêu cầu (mọi giá trị ItemIndex của Sil 12..89).</summary>
+    public static bool IsQuestItem(int jassIndex) =>
+        jassIndex is (>= 12 and <= 64) or (>= 460 and <= 475) || Array.IndexOf(HighItems, jassIndex) >= 0;
 
     public static int RollSelector(RepeatableQuestState st, Random rng)
     {

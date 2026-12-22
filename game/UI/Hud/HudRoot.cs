@@ -27,6 +27,7 @@ public partial class HudRoot : Control
     public SectResourceBar Resources { get; } = new();
     public ExpBar Exp { get; } = new();
     public CurrencyPanel Currency { get; } = new();
+    public HoatBatChest HoatBat { get; } = new();
     public MenuBar Menu { get; } = new();
     public DeathOverlay Death { get; } = new();
 
@@ -79,7 +80,10 @@ public partial class HudRoot : Control
         tcBox.AddThemeConstantOverride("separation", 6);
         Currency.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
         Target.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
-        tcBox.AddChild(Currency); tcBox.AddChild(Target);
+        var currencyRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ShrinkCenter };
+        currencyRow.AddThemeConstantOverride("separation", 12);
+        currencyRow.AddChild(Currency); currencyRow.AddChild(HoatBat);
+        tcBox.AddChild(currencyRow); tcBox.AddChild(Target);
         topRow.AddChild(tcBox);
 
         topRow.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
@@ -147,6 +151,10 @@ public partial class HudRoot : Control
         Actions.OpenAutoWindow = () => _main.Ui.Windows.Toggle("autoplay");
         Actions.LayoutChanged = () => Actions.Layout.Save(_hotbarPath);
         Quests.OnClicked = () => OnMenu?.Invoke("quests");
+        HoatBat.Claim = () => _main.Net.DoUiAction("hoat_bat_chest");
+        Zone.Rows = () => _main.Net.ChienTich;
+        Quests.PlayerPos = () => _main.ActorInfos.Get(_main.LocalPeerKey) is { } me ? new Vector2(me.X, me.Z) : null;
+        Map.QuestTargets = () => Quests.TargetPoints;
 
         // Màn trọng thương nằm trên cùng, trạng thái do host quyết định
         Death.ReviveItemCount = () => _session?.Inventory.Bag.Where(i => i.ItemId == DeathRules.ReviveItemId).Sum(i => i.Quantity) ?? 0;
@@ -220,11 +228,13 @@ public partial class HudRoot : Control
         Party.Refresh(actors, local);
         Target.Refresh(actors, _main.SelectedEntityId);
         Zone.Refresh(s, _main.Net.LocalDungeonState);
+        if (Quests.Guide == null && _main.World.WorldSpawns != null) Quests.Guide = new StoryQuestGuide(_main.Content, _main.World.WorldSpawns);
         Quests.Refresh(s, _main.Content);
         Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId, _main.AutoPlay.State.Sequence.BossActive);
         Resources.Refresh(s);
         Exp.Refresh(s);
         Currency.Refresh(s);
+        HoatBat.Refresh(s, _main.Content);
         if (s.Entity.Level > _lastLevel)
             ToastService.Show($"Lên cấp {s.Entity.Level}!", ToastKind.Good, 3.5);
         _lastLevel = s.Entity.Level;

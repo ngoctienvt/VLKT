@@ -55,6 +55,7 @@ public partial class SettingsWindow : GameWindow
         col.AddChild(Check("Hiện hướng dẫn lần đầu", UiSettings.ShowTutorial, v => { UiSettings.ShowTutorial = v; if (v) UiSettings.TutorialDone = false; }));
         col.AddChild(ScreenKit.Small("Đổi phím tắt...", () => _main.Ui.Windows.Open("keybinds"), 200));
         col.AddChild(Check("Hiện số sát thương", UiSettings.ShowDamageNumbers, v => UiSettings.ShowDamageNumbers = v));
+        col.AddChild(Check("Hào quang buff / debuff trên người", UiSettings.ShowBuffAuras, v => UiSettings.ShowBuffAuras = v));
     }
 
     private void Commit() { UiSettings.Apply(GetWindow()); UiSettings.Save(); }

@@ -12,6 +12,9 @@ public sealed class GroundLoot
     public string? DungeonInstanceId { get; init; }
     public int DungeonStage { get; init; }
     public bool IsResourceChest { get; init; }
+    /// <summary>Điểm thu thập kỹ năng sống: đứng yên mãi, lấy xong không mất.</summary>
+    public string? GatherNodeId { get; init; }
+    public bool IsGatherNode => GatherNodeId != null;
     /// <summary>0 = party/world loot; otherwise only this peer may see and pick it.</summary>
     public long OwnerPeerId { get; init; }
     public string LootId { get; set; } = Guid.NewGuid().ToString("N")[..8];
@@ -31,6 +34,8 @@ public sealed class PlayerSession
     internal string? OpeningChest;
     internal TownScroll? ReturnScroll;
     internal double ReturnSeconds;
+    /// <summary>Cổng Biện Kinh (1..4) / Phượng Tường (1..3) nơi lên xe Xa Phu gần nhất — JASS b9/bw.</summary>
+    internal int XaPhuBienKinhGate, XaPhuPhuongTuongGate;
     internal double ChestSeconds;
     internal readonly HeroRecovery Recovery = new();
     /// <summary>Lệnh đi tới trong lúc còn chờ hồi tìm đường (giữ chuột phải): áp khi hết RepathCooldown, chỉ giữ lệnh mới nhất.</summary>
@@ -530,6 +535,7 @@ public partial class CoopNetworkManager : Node
         EnsureCombatWorld();
         Combat?.Tick(delta);
         TickChestWave(delta);
+        EnsureGatherNodes();
         TickCastAll(delta);
         TickStress(delta);
 
@@ -573,7 +579,7 @@ public partial class CoopNetworkManager : Node
             // Đánh thường kiểu WC3: đuổi tới tầm vũ khí gốc của nhánh, vung đòn, trúng ở damage point.
             if (!ordersPaused && !string.IsNullOrEmpty(s.AutoAttackTargetMobId))
             {
-                if (Mobs.TryGetValue(s.AutoAttackTargetMobId, out var mt) && mt.entity.IsAlive && (mt.zoneId == "world" || mt.zoneId == s.ZoneId))
+                if (Mobs.TryGetValue(s.AutoAttackTargetMobId, out var mt) && mt.entity.IsAlive && (mt.zoneId == "world" || ZoneSpace.Same(mt.zoneId, s.ZoneId)))
                     TickHeroBasicAttack(s, mt.entity, mt.ai, curStats, delta);
                 else
                 {
@@ -801,7 +807,9 @@ public partial class CoopNetworkManager : Node
                 double edz = _dgEscortEntity.Z - mob.Z;
                 if (edx * edx + edz * edz <= aiRadiusSq) nearAnyPlayer = true;
             }
-            if (!nearAnyPlayer) continue;
+            // Quái đang đuổi / về nhà vẫn chạy AI khi người chơi đã đi xa, để nó về tới chỗ đứng
+            // thay vì bị bỏ lại giữa đường, đứng im mà vẫn phát hoạt ảnh đi.
+            if (!nearAnyPlayer && !ai.NeedsTickWithoutPlayers) continue;
 
             mob.Tick(delta);
             _activeMobs.Add(mob);
@@ -809,10 +817,10 @@ public partial class CoopNetworkManager : Node
             {
                 var zonePlayers = zId == "world"
                     ? allPlayers
-                    : Sessions.Values.Where(p => p.ZoneId == zId).Select(p => p.Entity).Concat(PetsInZone(zId)).ToList();
+                    : Sessions.Values.Where(p => ZoneSpace.Same(p.ZoneId, zId)).Select(p => p.Entity).Concat(PetsInZone(zId)).ToList();
                 if (zId == ActiveDungeonZoneId && _dgEscortEntity != null && _dgEscortEntity.IsAlive)
                     zonePlayers.Add(_dgEscortEntity);
-                if (zonePlayers.Count > 0)
+                if (zonePlayers.Count > 0 || ai.NeedsTickWithoutPlayers)
                 {
                     ai.Update(
                         mob,
@@ -839,7 +847,8 @@ public partial class CoopNetworkManager : Node
             UnitSeparation.Resolve(_activeMobs, blockers, Pathing);
         }
 
-        // 3. Ground Loot despawn timer
+        // 3. Đồ Dã Tẩu / bình máu / mana tự vào túi; rồi đếm ngược biến mất
+        TickAutoPickup();
         foreach (var lid in GroundLoots.Keys.ToList())
         {
             GroundLoots[lid].DespawnTimer -= delta;
@@ -889,7 +898,7 @@ public partial class CoopNetworkManager : Node
         foreach (var (peerId, session) in Sessions)
         {
             var parts = new List<string>();
-            foreach (var p in Sessions.Values.Where(p => p.ZoneId == session.ZoneId))
+            foreach (var p in Sessions.Values.Where(p => ZoneSpace.Same(p.ZoneId, session.ZoneId)))
             {
                 if (_snapTokenCache.TryGetValue(p.Entity, out var ptok)) parts.Add(ptok);
                 else parts.Add(_snapTokenCache[p.Entity] = FormattableString.Invariant($"P|{p.PeerId}|{p.Entity.Name}|{p.Entity.SectId}|{p.Entity.Level}|{p.Entity.X:F2}|{p.Entity.Z:F2}|{p.Entity.CurrentHp:F0}|{p.Entity.GetEffectiveStats().MaxHp:F0}|{p.Entity.CurrentMp:F0}|{p.Entity.FacingDeg:F0}|{p.Entity.AnimState}|{p.Entity.ActionSeq}|{p.Entity.Branch}|{(Combat?.StaminaProgressOf(p.Entity) ?? CombatEntity.StaminaMax):F2}|{(p.Entity.Buffs.IsStealthed ? 1 : 0)}"));
@@ -910,7 +919,7 @@ public partial class CoopNetworkManager : Node
             foreach (var m in Mobs.Values)
             {
                 if (!m.entity.IsAlive && m.entity.DeathCorpseTimer <= 0) continue;
-                if (m.zoneId != "world" && m.zoneId != session.ZoneId) continue;
+                if (m.zoneId != "world" && !ZoneSpace.Same(m.zoneId, session.ZoneId)) continue;
                 double limitSq = m.entity.IsBoss ? bossSnapRadiusSq : snapRadiusSq;
                 double dx = m.entity.X - session.Entity.X;
                 double dz = m.entity.Z - session.Entity.Z;
@@ -933,6 +942,17 @@ public partial class CoopNetworkManager : Node
             }
             foreach (var l in GroundLoots.Values.Where(l => CanSeeLoot(session,l)))
             {
+                if (l.IsGatherNode)
+                {
+                    double gdx = l.X - session.Entity.X, gdz = l.Z - session.Entity.Z;
+                    bool near = gdx * gdx + gdz * gdz <= snapRadiusSq;
+                    if (!near && useViewFocus)
+                    {
+                        double cdx = l.X - ViewFocusPos.X, cdz = l.Z - ViewFocusPos.Y;
+                        near = cdx * cdx + cdz * cdz <= snapRadiusSq;
+                    }
+                    if (!near) continue;
+                }
                 string lootItemKey = l.IsResourceChest ? "I06W" : !string.IsNullOrEmpty(l.ItemId) ? l.ItemId : "silver";
                 parts.Add(FormattableString.Invariant($"L|{l.LootId}|{l.DisplayName}|{(int)l.Rarity}|{l.X:F2}|{l.Z:F2}|0|0|{lootItemKey}"));
             }
@@ -1083,7 +1103,7 @@ public partial class CoopNetworkManager : Node
             SkillPoints = loaded?.SkillPoints ?? 5,
             X = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosX : -316.0,
             Z = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosZ : 328.0,
-            Potentials = loaded?.Potentials ?? new PotentialStats { UnspentPoints = 12 },
+            Potentials = loaded?.Potentials ?? new PotentialStats { UnspentPoints = 4 } /* map gốc: cấp 1 có 4 điểm (qJ), trần 2 (qt) */,
             SkillLevels = loaded?.SkillLevels ?? new Dictionary<string, int>(),
             BaseStats = new CombatStats
             {
@@ -1289,6 +1309,7 @@ public partial class CoopNetworkManager : Node
             return;
         }
         if (loot.IsResourceChest) { BeginChest(s,loot); return; }
+        if (loot.IsGatherNode) { BeginGather(s,loot); return; }
         if (!string.IsNullOrEmpty(loot.ItemId))
         {
             var itemDef = Content.Items.GetValueOrDefault(loot.ItemId);
@@ -1432,7 +1453,7 @@ public partial class CoopNetworkManager : Node
                 {
                     var recipients = Sessions.Values
                         .Where(p => p.PeerId == killer.PeerId
-                            || (!isDungeonEntity && !dropId.StartsWith("drop_thb_") && p.ZoneId == killer.ZoneId && !p.Death.IsDead && double.Hypot(p.Entity.X - mob.X, p.Entity.Z - mob.Z) <= 35.0))
+                            || (!isDungeonEntity && !dropId.StartsWith("drop_thb_") && ZoneSpace.Same(p.ZoneId, killer.ZoneId) && !p.Death.IsDead && double.Hypot(p.Entity.X - mob.X, p.Entity.Z - mob.Z) <= 35.0))
                         .ToList();
                     int partyCount = Math.Max(1, recipients.Count);
                     int silverEach = roll.Silver > 0 ? Math.Max(1, roll.Silver / partyCount) : 0;
@@ -1658,8 +1679,9 @@ public partial class CoopNetworkManager : Node
         {
             foreach (var member in Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId))
             {
-                member.Progression.AddPoint("hoat_bat", activity);
-                if (Content.Sandbox is { } rewards)
+                var hoatBatLines = HoatBatRules.Gain(member.Progression, activity);
+                // Tử Quang Các / Yến Tiệc Long Môn đã rơi Hỏa Diệm qua RollPersonalRewards.
+                if (Content.Sandbox is { } rewards && ActiveDungeon.Def.Id is not ("tu_quang_cac" or "yen_tiec_long_mon"))
                 {
                     var ids=rewards.RollCheckpointRewards(ActiveDungeon.Def.Id,ActiveDungeon.CurrentStageIndex+1,_rng);
                     foreach (var id in ids)
@@ -1689,6 +1711,7 @@ public partial class CoopNetworkManager : Node
                     GD.Print($"[ThaiHu] stage={ActiveDungeon.CurrentStageIndex+1} unit={killedUnitId} {reward}");
                 }
                 SendSystemMsgToPeer(member.PeerId, $"{finishedStageName}: +{activity} Hoạt Bát.");
+                foreach (var line in hoatBatLines.Skip(1)) SendSystemMsgToPeer(member.PeerId, line);
 
             }
             GD.Print($"[Dungeon] {ActiveDungeon.Def.Id} stage={ActiveDungeon.CurrentStageIndex+1} activity={activity}");
@@ -1790,9 +1813,9 @@ public partial class CoopNetworkManager : Node
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
         if (!Content.Items.TryGetValue(itemId, out var item)) return "Không tìm thấy vật phẩm.";
-        if (s.Inventory.Silver < item.BuyPriceSilver) return $"Không đủ bạc (cần {item.BuyPriceSilver}).";
+        if (!s.Inventory.CanAffordSilver(item.BuyPriceSilver)) return $"Không đủ ngân lượng (cần {item.BuyPriceSilver} bạc, tính cả vàng).";
         if (!s.Inventory.AddItem(item.Id, 1, stackable: item.Slot == EquipSlot.None)) return "Không thể thêm vào chồng vật phẩm.";
-        s.Inventory.Silver -= item.BuyPriceSilver;
+        s.Inventory.TrySpendSilver(item.BuyPriceSilver);
         OnAudioEvent?.Invoke("gold");
         return $"Đã mua {item.Name} (-{item.BuyPriceSilver} bạc).";
     }
@@ -2270,6 +2293,15 @@ public partial class CoopNetworkManager : Node
         if (trimmed.StartsWith("-"))
         {
             var parts = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            // Map gốc zzX: "-sm max" (hoặc "-smmax") cộng hết điểm còn lại, vẫn bị cắt ở trần mỗi thuộc tính.
+            string? maxCode = parts.Length == 2 && parts[1].Equals("max", StringComparison.OrdinalIgnoreCase) ? parts[0]
+                : parts.Length == 1 && parts[0].Length == 6 && parts[0].EndsWith("max", StringComparison.OrdinalIgnoreCase) ? parts[0][..3]
+                : null;
+            if (maxCode != null && PotentialStats.NormalizeCode(maxCode) != null)
+            {
+                SendSystemMsgToPeer(peerId, ActionAllocatePotential(peerId, maxCode, s.Entity.Potentials.UnspentPoints));
+                return;
+            }
             if (parts.Length == 2 && int.TryParse(parts[1], out int amt))
             {
                 SendSystemMsgToPeer(peerId, ActionAllocatePotential(peerId, parts[0], amt));

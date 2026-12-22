@@ -104,6 +104,8 @@ public partial class MainController : Node3D
     private readonly Dictionary<string, string> _actorSectIds = new();
     /// <summary>Chuyển sinh của boss lúc dựng hình; boss đổi chuyển sinh (boss thế giới) thì dựng lại để đổi kích thước.</summary>
     private readonly Dictionary<string, int> _actorBossCs = new();
+    /// <summary>Actor đang được dựng với dáng Tinh Anh; quái hồi sinh thành/hết Tinh Anh thì dựng lại.</summary>
+    private readonly HashSet<string> _actorEliteLook = new();
     private Dictionary<string, string> _sectModelPaths = new();
     private Dictionary<string, UnitModelMeta> _unitModels = new();
     private string _selectedEntityId = "";
@@ -129,6 +131,7 @@ public partial class MainController : Node3D
     }
     private bool _attackMoveArmed;
     private VLKT.Presentation.Vfx.SkillVfxDirector _vfxDirector = null!;
+    private BuffFeedback _buffFeedback = null!;
     private string _localPeerKey = "P_1";
     private int _localLevel = 1;
     /// <summary>Thể lực Khinh Công của nhân vật cục bộ theo snapshot host: phần nguyên = điểm đầy, phần lẻ = tiến độ hồi.</summary>
@@ -207,9 +210,16 @@ public partial class MainController : Node3D
         _vfxDirector.DirectHpLoss += (pos, pct) =>
             _floatText.Spawn(pos + Vector3.Up, VLKT.Presentation.FloatKind.HpPercent, pct);
         _vfxDirector.Setup(Content.Skills, World.RawDataDir, (x, z) => World.SampleActorHeight(x, z),
-            id => id.StartsWith("player_") && _actorNodes.TryGetValue("P_" + id.Substring(7), out var n) ? n : (_actorNodes.TryGetValue(id, out var m) ? m : null),
+            ActorNodeForEntity,
             () => $"player_{Multiplayer.GetUniqueId()}", Wc3Cam.Camera);
         Net.OnCombatNetEvent += _vfxDirector.OnCombatEvent;
+        _buffFeedback = new BuffFeedback { Name = "BuffFeedback" };
+        AddChild(_buffFeedback);
+        _buffFeedback.Setup(Content, model => _vfxDirector.Library.Spawn(model, Colors.White), _vfxDirector.HasBuffArt);
+        Net.OnCombatNetEvent += (kind, json) =>
+        {
+            if (!Net.IsHost && kind == CombatNetEvents.Buff && CombatNetEvents.Deserialize<BuffEventDto>(json) is { } be) _buffFeedback.OnBuffEvent(be);
+        };
         _vfxDirector.LocalChannel += (label, seconds, phase) =>
         {
             var bar = Hud.NewHud?.Cast;
@@ -748,6 +758,7 @@ public partial class MainController : Node3D
             }
         }
 
+        UpdateBuffFeedback(delta);
         World.UpdateStreamingAround(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
         Net.ViewFocusPos = new Vector2(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
 
@@ -1017,7 +1028,9 @@ public partial class MainController : Node3D
             bool hadBossLook = _actorBossCs.TryGetValue(key, out int builtCs);
             bool bossLookChanged = kind == "M" && _actorNodes.ContainsKey(key) && (isBoss ? !hadBossLook || builtCs != chuyenSinh : hadBossLook);
             if (bossLookChanged) _actorBossCs.Remove(key);
-            if (sectChanged || bossLookChanged)
+            bool eliteNow = kind == "M" && !isBoss && MobEliteRules.IsEliteName(name);
+            bool eliteLookChanged = kind == "M" && _actorNodes.ContainsKey(key) && _actorEliteLook.Contains(key) != eliteNow;
+            if (sectChanged || bossLookChanged || eliteLookChanged)
             {
                 _actorNodes[key].QueueFree();
                 _actorNodes.Remove(key);
@@ -1043,6 +1056,7 @@ public partial class MainController : Node3D
                 }
                 if (kind == "P") _actorSectIds[key] = sectKey;
                 if (isBoss) _actorBossCs[key] = chuyenSinh;
+                if (eliteNow) _actorEliteLook.Add(key); else _actorEliteLook.Remove(key);
                 newlyCreated = true;
                 if (key == _localPeerKey)
                 {
@@ -1102,10 +1116,52 @@ public partial class MainController : Node3D
             _actorStates.Remove(k);
             _actorSectIds.Remove(k);
             _actorBossCs.Remove(k);
+            _actorEliteLook.Remove(k);
         }
 
         var localSession = Net.LocalSession;
         if (localSession != null) Hud.RefreshStats(localSession);
+    }
+
+    /// <summary>
+    /// Nút của một thực thể trận đấu: người chơi "player_X" ↔ khoá "P_X", quái "id" ↔ "M_id" (trước đây quái không khớp
+    /// nên hình gắn vào quái — trúng đòn ở ngực, choáng, hào quang địch — không bao giờ hiện).
+    /// </summary>
+    private Node3D? ActorNodeForEntity(string id)
+    {
+        if (id.StartsWith("player_") && _actorNodes.TryGetValue("P_" + id.Substring(7), out var n)) return n;
+        if (_actorNodes.TryGetValue(id, out var m)) return m;
+        return _actorNodes.TryGetValue("M_" + id, out var mob) ? mob : null;
+    }
+
+    /// <summary>Hiệu ứng buff / debuff trên người (BuffFeedback): quét 10 lần/giây các người gần mình.</summary>
+    private void UpdateBuffFeedback(double delta)
+    {
+        if (!_buffFeedback.BeginPass(delta)) return;
+        var localEnt = Net.LocalSession?.Entity;
+        Dictionary<string, CombatEntity>? byId = null;
+        if (Net.IsHost && Net.Combat != null)
+        {
+            byId = new Dictionary<string, CombatEntity>(StringComparer.Ordinal);
+            foreach (var e in Net.Combat.AllEntities()) byId.TryAdd(e.Id, e);
+        }
+        foreach (var (key, node) in _actorNodes)
+        {
+            if (!GodotObject.IsInstanceValid(node) || !node.Visible) continue;
+            bool isMob = key.StartsWith("M_"), isPlayer = key.StartsWith("P_");
+            if (!isMob && !isPlayer) continue;
+            if (new Vector2(node.GlobalPosition.X - _localPos.X, node.GlobalPosition.Z - _localPos.Z).LengthSquared() > 40f * 40f) continue;
+            if (isMob && ActorInfos.Get(key) is { Hp: <= 0 }) continue;
+            string entityId = isMob ? key[2..] : "player_" + key[2..];
+            bool isLocal = key == _localPeerKey;
+            IEnumerable<SeenBuff> buffs;
+            if (isLocal && localEnt != null) buffs = localEnt.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining));
+            else if (byId != null && byId.TryGetValue(entityId, out var ent)) buffs = ent.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining));
+            else buffs = _buffFeedback.EventBuffsOf(entityId);
+            bool names = key == _selectedEntityId || isMob && ActorInfos.Get(key) is { IsBoss: true };
+            _buffFeedback.Observe(entityId, node, buffs, isLocal, names, debuffsOnly: isMob);
+        }
+        _buffFeedback.EndPass();
     }
 
     /// <summary>Nhân vật mình: luôn có thanh nội lực dưới thanh máu và các thanh debuff đếm ngược trên đầu.</summary>
@@ -1122,6 +1178,11 @@ public partial class MainController : Node3D
 
     private string ResolveLootModelPath(string lootItemId, out float dropScale)
     {
+        if (GatherNodes.SkillForItem(lootItemId) is { } gather)
+        {
+            dropScale = 1.0f;
+            return gather.ModelPath;
+        }
         if (Net.Content.Items.TryGetValue(lootItemId, out var def))
         {
             if (!string.IsNullOrWhiteSpace(def.DropModelPath))
@@ -1160,6 +1221,7 @@ public partial class MainController : Node3D
     private Node3D CreateActorVisual(string key, string kind, string displayName, string sectId, int rarityInt, string unitTypeId = "", bool isBoss = false, float facingDeg = 270f, int chuyenSinh = 0)
     {
         var root = new Node3D { Name = key };
+        bool isElite = kind == "M" && !isBoss && MobEliteRules.IsEliteName(displayName);
 
         if (kind == "L")
         {
@@ -1183,7 +1245,7 @@ public partial class MainController : Node3D
                 // Chuẩn hóa chiều cao vật phẩm rơi theo tỷ lệ gọn gàng của bản gốc (không bị hộp quá to hay bình thuốc lọt dưới cỏ)
                 float rawDropH = MeasureModelHeight(lootModel);
                 bool isPotion = dropGlbRel.Contains("Potion", StringComparison.OrdinalIgnoreCase);
-                float targetDropH = isPotion ? 0.42f : 0.52f;
+                float targetDropH = GatherNodes.SkillForItem(unitTypeId) != null ? 1.1f : isPotion ? 0.42f : 0.52f;
                 float normScale = rawDropH > 0.05f ? Mathf.Clamp(targetDropH / rawDropH, 0.12f, 1.8f) : dropScale;
                 lootModel.Scale = new Vector3(normScale, normScale, normScale);
                 lootModel.Position = new Vector3(0, 0.08f, 0);
@@ -1390,7 +1452,7 @@ public partial class MainController : Node3D
                     modelScale = Mathf.Clamp(clampedH / rawH, 0.08f, 6.0f);
                 }
             }
-            if (displayName.StartsWith("★")) modelScale *= (float)ActorVisualSize.EliteScale; // quái Tinh Anh: to hơn bản thường
+            if (isElite) modelScale *= (float)ActorVisualSize.EliteScale; // quái Tinh Anh: to hơn bản thường
             visualHeight = rawH > 0.1f ? rawH * modelScale : 1.75f;
             if (!isBoss) ringRadius *= (float)ActorVisualSize.GlobalScale; // vòng chọn to theo model (boss đã tính trong BossRingRadius)
             realModel.Scale = new Vector3(modelScale, modelScale, modelScale);
@@ -1399,6 +1461,7 @@ public partial class MainController : Node3D
                 realModel.Position = new Vector3(0, -rawMinY * modelScale, 0);
             }
             modelRoot.AddChild(realModel);
+            if (isElite) EliteLook.ApplyRim(realModel);
             // Bản gốc vẽ vũ khí bằng model rời gắn vào tay hero; gắn sau khi đo chiều cao để không lệch tỷ lệ.
             if (kind == "P") HeroWeaponMounter.MountDefault(modelRoot, realModel, glbRel, World.RawDataDir);
         }
@@ -1419,7 +1482,9 @@ public partial class MainController : Node3D
                 ? new Color(0.25f, 0.85f, 0.95f, 0.72f)
                 : isBoss
                     ? new Color(1.0f, 0.62f, 0.12f, 0.85f)
-                    : new Color(0.95f, 0.24f, 0.18f, 0.78f);
+                    : isElite
+                        ? new Color(EliteLook.NameColor.R, EliteLook.NameColor.G, EliteLook.NameColor.B, 0.85f)
+                        : new Color(0.95f, 0.24f, 0.18f, 0.78f);
         var ring = new MeshInstance3D
         {
             Name = "SelectionRing",
@@ -1441,18 +1506,20 @@ public partial class MainController : Node3D
         // Thanh máu trên đầu vẽ 2D theo pixel (OverheadBarLayer): quái đỏ, phe mình xanh lục, boss to hơn có khung vàng
         var hpBar = OverheadHpBar.Create(isBoss,
             kind == "M" ? (isBoss ? HealthBarPainter.BossRed : HealthBarPainter.EnemyRed) : HealthBarPainter.FriendGreen,
-            isBoss ? new Vector2(128, 10) : new Vector2(68, 7));
+            isBoss ? new Vector2(128, 10) : isElite ? new Vector2(92, 8) : new Vector2(68, 7), isElite);
         hpBar.Position = new Vector3(0, headHeight, 0);
 
         // Tên vẽ 2D theo pixel ngay trên thanh máu (OverheadBarLayer); màu được ActorOverhead cập nhật mỗi snapshot
         var lblName = OverheadName.Create(displayName,
-            kind == "P" ? Colors.Gold : kind == "C" ? Colors.Aqua : isBoss ? new Color(1.0f, 0.82f, 0.25f) : Colors.White,
-            isBoss, new Vector3(0, headHeight, 0));
+            kind == "P" ? Colors.Gold : kind == "C" ? Colors.Aqua : isBoss ? new Color(1.0f, 0.82f, 0.25f) : isElite ? EliteLook.NameColor : Colors.White,
+            isBoss, new Vector3(0, headHeight, 0), isElite);
 
         root.AddChild(modelRoot);
         root.AddChild(ring);
         root.AddChild(hpBar);
         root.AddChild(lblName);
+        // Tinh Anh: vòng hào quang xanh dưới chân (map gốc: hào quang Boss_Tinh_Anh), rộng hơn vòng chọn
+        if (isElite) root.AddChild(EliteLook.CreateAura(MathF.Max(1.1f, ringRadius * 2.0f)));
         return root;
     }
 

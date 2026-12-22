@@ -251,8 +251,21 @@ public partial class QuestLogWindow : GameWindow
             t.AutowrapMode = TextServer.AutowrapMode.WordSmart;
             _detailBox.AddChild(t);
         }
-        int cnt = s.Progression.Story.Count.GetValueOrDefault(chain);
-        if (cnt > 0 && step < def.Steps) _detailBox.AddChild(ScreenKit.Text($"Tiến độ: {cnt}", VlktTheme.FontSmall, UiColors.Accent, false));
+        if (step < def.Steps && _main.Hud.NewHud?.Quests.Guide is { } guide && _main.Content.Story is { } cat)
+        {
+            // Việc cần làm ở bước hiện tại (suy từ cây lệnh JASS): gặp ai, hạ gì, bao nhiêu, điều kiện cấp / chuyển sinh.
+            var lines = StoryObjectives.Describe(cat, chain, s.Progression, s.Entity.Level, s.Entity.ChuyenSinh, guide.Context(s));
+            if (lines.Count > 0)
+            {
+                _detailBox.AddChild(ScreenKit.Text(step == 0 ? "Cách nhận:" : "Việc cần làm:", VlktTheme.FontSmall, UiColors.Accent, true));
+                foreach (var l in lines)
+                {
+                    var t = ScreenKit.Text($"  {(l.Done ? "✔" : "•")} {l.Text}", VlktTheme.FontSmall, l.Done ? UiColors.Good : l.Blocked ? UiColors.Warn : UiColors.Text, false);
+                    t.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+                    _detailBox.AddChild(t);
+                }
+            }
+        }
         _detailBox.AddChild(ScreenKit.Small("Mở Bản Đồ", () => _main.Ui.Windows.Open("map"), 130));
     }
 

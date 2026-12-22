@@ -19,10 +19,18 @@ public partial class NpcMarkers : Node
         var session = _main.Net?.LocalSession;
         foreach (var n in _main.World.InteractiveNpcs)
             Apply(n.node, NpcQuestMarker.For(n.npcId, session, _main.Content));
-        // NPC bản đồ gốc: '!' trên NPC cần gặp ở bước Tân Thủ hiện tại
+        // NPC bản đồ gốc: '!' trên NPC cần gặp ở bước Tân Thủ hiện tại / NPC giao chuỗi cốt truyện nhận được ngay,
+        // '?' trên NPC cần gặp ở bước cốt truyện đang làm.
         string? tanThuNpc = session == null ? null : TanThuRules.MarkerNpc(session.Progression.Repeatable);
+        var story = _main.Content.Story;
         foreach (var (rawUnitId, node) in _main.World.ChunkNpcNodes)
-            Apply(node, rawUnitId.Length > 0 && rawUnitId == tanThuNpc ? '!' : '\0');
+        {
+            char c = rawUnitId.Length == 0 ? '\0'
+                : rawUnitId == tanThuNpc ? '!'
+                : session != null && story != null ? StoryObjectives.Marker(story, rawUnitId, session.Progression, session.Entity.Level, session.Entity.ChuyenSinh)
+                : '\0';
+            Apply(node, c);
+        }
     }
 
     private static void Apply(Node3D node, char c)

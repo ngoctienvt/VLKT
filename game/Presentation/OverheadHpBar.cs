@@ -22,6 +22,8 @@ public partial class OverheadHpBar : Node3D
     public Color Fill { get; private set; } = Colors.Red;
     public Vector2 PixelSize { get; private set; } = new(64, 7);
     public bool IsBoss { get; private set; }
+    /// <summary>Quái Tinh Anh: khung xanh lam.</summary>
+    public bool IsElite { get; private set; }
 
     /// <summary>Thanh nội lực treo ngay dưới thanh máu; chỉ có ở nhân vật người chơi cục bộ (ShowMana).</summary>
     public HealthBarMotion ManaMotion { get; } = new();
@@ -34,8 +36,8 @@ public partial class OverheadHpBar : Node3D
     private readonly Dictionary<string, double> _debuffTotals = new();
     private readonly HashSet<string> _seenIds = new();
 
-    public static OverheadHpBar Create(bool isBoss, Color fill, Vector2 pixelSize)
-        => new() { Name = NodeName, IsBoss = isBoss, Fill = fill, PixelSize = pixelSize };
+    public static OverheadHpBar Create(bool isBoss, Color fill, Vector2 pixelSize, bool isElite = false)
+        => new() { Name = NodeName, IsBoss = isBoss, IsElite = isElite, Fill = fill, PixelSize = pixelSize };
 
     /// <summary>Cập nhật tỉ lệ máu (0..1). snap = nhảy thẳng, không hiệu ứng (vừa hiện lại).</summary>
     public void SetRatio(double ratio, bool snap)
