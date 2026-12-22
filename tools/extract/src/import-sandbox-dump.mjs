@@ -105,6 +105,8 @@ function build(){
     const old=legacy.shopSlots[slot.id];
     assert(old && old.title===slot.title,`Slot mismatch ${slot.id}`);
     slot.iconPath=old.iconPath;
+    // Xa Phu: extract-npc-catalog.py đã đặt đích hiển thị và miễn phí (đích thật ở game/Core/XaPhuTeleport.cs).
+    if(old.actionKind==='teleport')Object.assign(slot,{tooltipBbcode:old.tooltipBbcode,targetId:old.targetId,priceSilver:old.priceSilver});
     if(slot.kimXa)continue;
     slot.outputItemId=old.outputItemId;
     if(slot.outputItemId) assert(items.has(slot.outputItemId),slot.outputItemId);

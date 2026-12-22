@@ -40,6 +40,14 @@ public enum BuffMotif
 
 public readonly record struct BuffLook(BuffMotif Motif, uint Seed, bool IsDebuff)
 {
+    /// <summary>Ngũ hành của chiêu sinh ra buff (như <c>Vfx.Element</c>); rỗng khi không rõ (dược phẩm, trang bị, buff của quái).</summary>
+    public string Element { get; init; } = "";
+    /// <summary>Ngoại lệ màu của chiêu (<see cref="VfxSpec.PaletteBase"/> / <see cref="VfxSpec.PaletteHighlight"/>).</summary>
+    public Rgb? BaseOverride { get; init; }
+    public Rgb? HighlightOverride { get; init; }
+    /// <summary>Hình dùng đủ năm màu ngũ hành (<see cref="VfxSpec.FiveElements"/>).</summary>
+    public bool FiveElements { get; init; }
+
     public bool Visible => Motif != BuffMotif.None;
 
     /// <summary>Thứ tự ưu tiên khi một người có nhiều buff (chỉ dựng vài hào quang cùng lúc): số lớn hơn hiện trước.</summary>
@@ -66,10 +74,10 @@ public static class BuffLooks
         return h;
     }
 
-    public static BuffLook For(BuffDefinition d)
+    public static BuffLook For(BuffDefinition d, string element = "")
     {
         var motif = d.IsDebuff ? DebuffMotif(d) : BuffMotifOf(d);
-        return new BuffLook(motif, Hash(d.Id), d.IsDebuff);
+        return new BuffLook(motif, Hash(d.Id), d.IsDebuff) { Element = element ?? "" };
     }
 
     private static BuffMotif DebuffMotif(BuffDefinition d)
@@ -212,15 +220,43 @@ public static class BuffLooks
 public sealed class BuffCatalog
 {
     private readonly Dictionary<string, BuffDefinition> _byId = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, VfxSpec> _vfxById = new(StringComparer.Ordinal);
 
     public BuffCatalog(IEnumerable<SkillDefinition> skills)
     {
         foreach (var sk in skills)
             foreach (var b in BuffIcons.FindBuffs(sk))
-                if (!string.IsNullOrEmpty(b.Id)) _byId.TryAdd(b.Id, b);
+            {
+                if (string.IsNullOrEmpty(b.Id)) continue;
+                _byId.TryAdd(b.Id, b);
+                // Buff dùng chung nhiều chiêu: lấy hình (ngũ hành, ngoại lệ màu) của chiêu đầu tiên có khai báo ngũ hành.
+                if (sk.Vfx is { Element.Length: > 0 } vfx) _vfxById.TryAdd(b.Id, vfx);
+            }
     }
 
     public BuffDefinition? Find(string id) => _byId.TryGetValue(id, out var d) ? d : null;
+
+    /// <summary>Ngũ hành của chiêu sinh ra buff; rỗng khi buff không thuộc chiêu nào có ngũ hành.</summary>
+    public string ElementOf(string id) => _vfxById.TryGetValue(id, out var v) ? v.Element : "";
+
+    /// <summary>
+    /// Kiểu hình của buff kèm màu của chiêu sinh ra nó. Buff đang ép một ngũ hành cho người mang (vd. đổi theo trận kỳ) thì vẽ
+    /// đúng hành đó thay cho hành của chiêu và cho năm màu: <paramref name="currentElement"/> (host báo qua sự kiện buff) hoặc
+    /// <see cref="BuffDefinition.OverrideElement"/> của bản buff thật.
+    /// </summary>
+    public BuffLook LookFor(BuffDefinition def, string currentElement = "")
+    {
+        _vfxById.TryGetValue(def.Id, out var v);
+        string forced = currentElement is { Length: > 0 } ? currentElement : def.OverrideElement?.ToString() ?? "";
+        return BuffLooks.For(def, forced.Length > 0 ? forced : v?.Element ?? "") with
+        {
+            BaseOverride = ParseHex(v?.PaletteBase), HighlightOverride = ParseHex(v?.PaletteHighlight),
+            FiveElements = forced.Length == 0 && (v?.FiveElements ?? false),
+        };
+    }
+
+    private static Rgb? ParseHex(string? hex)
+        => hex is { Length: 6 } h && h.All(Uri.IsHexDigit) ? Rgb.FromHex(h) : null;
 
     /// <summary>Định nghĩa dùng để chọn hình: bản đầy đủ trong chiêu nếu có, không thì chính bản được gửi tới.</summary>
     public BuffDefinition Resolve(BuffDefinition seen)

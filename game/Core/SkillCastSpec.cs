@@ -138,4 +138,7 @@ public sealed class SkillCastSpec
     /// <summary>Chuỗi AnimState gửi cho client để phát đúng clip: "Clip:&lt;tên&gt;*&lt;tốc độ&gt;".</summary>
     public static string ClipState(string clip, double speed) =>
         FormattableString.Invariant($"Clip:{clip}*{speed:0.###}");
+
+    /// <summary>Như <see cref="ClipState"/> nhưng client phát lại clip mỗi khi hết (dấu "+" sau tên), tới khi host đổi trạng thái.</summary>
+    public static string RepeatClipState(string clip, double speed) => ClipState(clip + "+", speed);
 }

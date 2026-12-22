@@ -260,7 +260,7 @@ public sealed partial class CombatWorld
             while (activeIds.Count >= cap)
             {
                 int oldest = activeIds[0];
-                _pending.RemoveAll(x => x.ZoneInstanceId == oldest);
+                EndZone(oldest);
                 activeIds.RemoveAt(0);
             }
             zoneId = _nextZoneId++;
@@ -289,8 +289,11 @@ public sealed partial class CombatWorld
             double c = eff.RepeatWaveChancePct;
             for (int k = 0; k < eff.RepeatWaveMax && Rng.NextDouble() * 100 < c; k++, c -= eff.RepeatWaveChanceDecay) waves++;
         }
-        if (eff.SecondStrikeBuff.Length > 0 && caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.SecondStrikeBuff))
+        if (eff.SecondStrikeBuff.Length > 0 && caster.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == eff.SecondStrikeBuff) is { } second)
+        {
             waves = 2;
+            caster.NoteBuffProc(second, BuffProcKind.ExtraHit);
+        }
         if (skill.Vfx.Steps.Any(step => step.RepeatFromCast && step.EffectIndex == idx))
             (res.Geometry ??= new()).ProjectileWaves = waves;
         double secondScale = eff.SecondStrikeScale;
@@ -793,7 +796,8 @@ public sealed partial class CombatWorld
 
     private void RaiseBuffGiven(CombatEntity victim, BuffDefinition def, SkillCastResult? res)
     {
-        var rec = new BuffRecord(victim.Id, def.Id, def.Duration, true);
+        var inst = victim.Buffs.ActiveBuffs.LastOrDefault(b => b.Def.Id == def.Id);
+        var rec = new BuffRecord(victim.Id, def.Id, def.Duration, true) { Stacks = inst?.Stacks ?? 1, Charges = inst?.Charges ?? 0, Element = def.OverrideElement?.ToString() ?? "" };
         res?.Buffs.Add(rec);
         RaiseBuff(rec);
     }

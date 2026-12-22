@@ -37,6 +37,7 @@ public partial class UiCapture : Node
         string root = ProjectSettings.GlobalizePath("res://").Replace('\\', '/');
         _outDir = args.Contains("autoplay") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "auto-combo"))
             : args.Contains("room-smoke") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "room-discovery"))
+            : args.Contains("lifeskill") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "lifeskill"))
             : args.Contains("mattich") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "mattich")) : args.Contains("inventory-sections")
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "inventory-sections"))
             : args.Contains("ui-text")
@@ -113,6 +114,33 @@ public partial class UiCapture : Node
                 tabs.CurrentTab = 2;
                 GD.Print($"[AutoUI] steps={cfg.Boss.Combo.Count}");
             }, 0.5));
+            return;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("lifeskill"))
+        {
+            // Đứng cạnh điểm thu thập cấp 1 của từng nghề để xem model điểm thu thập.
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-lifeskill-" + Guid.NewGuid().ToString("N"));
+            _steps.Add(("", () => _main.StartHostGame("kns_ui", "HiepKhach", "nga_my", "phat_gia", false), 4));
+            _steps.Add(("", () => { }, 2));
+            foreach (var skill in VLKT.Core.GatherNodes.Skills)
+            {
+                _steps.Add((skill.Key, () =>
+                {
+                    _main.Hud.NewHud?.HideTutorial();
+                    var node = VLKT.Core.GatherNodes.Layout(_main.Net.Pathing == null ? null : (x, z) => _main.Net.Pathing.IsWalkable(x, z))
+                        .First(n => n.Region.Skill.Key == skill.Key && n.Region.Tier == 1);
+                    var hero = _main.Net.LocalSession!.Entity;
+                    hero.X = node.X + 1.5; hero.Z = node.Z + 1.5;
+                }, 2.5));
+            }
+            // Chế tạo vũ khí, nón, áo, quần cấp 1 rồi mở Hành Trang để xem icon đồ chế tạo.
+            _steps.Add(("crafted", () =>
+            {
+                var p = _main.Net.LocalSession!.Progression;
+                foreach (var key in new[] { "Eitn:1", "KW7k:1", "Hz6S:1", "D2NK:1" }) p.CraftResources[key] = 30;
+                for (int category = 1; category <= 4; category++) _main.Net.DoUiAction("craft_gear", category.ToString(), "", 1);
+                _main.Ui.Windows.Open("inventory");
+            }, 1.0));
             return;
         }
         if (OS.GetCmdlineUserArgs().Contains("mattich"))
