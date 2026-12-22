@@ -17,7 +17,7 @@ public static class Keybinds
         ("slot_R", "Kỹ năng ô R", Key.R), ("slot_D", "Kỹ năng ô D", Key.D), ("slot_F", "Kỹ năng ô F", Key.F),
         ("slot_Z", "Kỹ năng ô Z", Key.Z), ("slot_X", "Kỹ năng ô X", Key.X), ("slot_C", "Kỹ năng ô C", Key.C),
         ("slot_T", "Kỹ năng ô T", Key.T), ("slot_G", "Kỹ năng nhóm G", Key.G), ("slot_S", "Kỹ năng nhóm S", Key.S),
-        ("attack_move", "Tấn công chọn mục tiêu", Key.A),
+        ("attack_move", "Tấn công - di chuyển (chọn quái hoặc nơi)", Key.A),
         ("character", "Nhân Vật", Key.B), ("inventory", "Hành Trang", Key.I), ("skills", "Kỹ Năng", Key.K),
         ("mattich", "Mật Tịch", Key.Y), ("lifeskill", "Kỹ Năng Sống", Key.O), ("quests", "Sổ Nhiệm Vụ", Key.J),
         ("activity", "Thời Gian Hoạt Động", Key.Tab), ("guild", "Bang Hội", Key.H),

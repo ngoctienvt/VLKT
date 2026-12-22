@@ -10,7 +10,8 @@ using VLKT.Presentation.Vfx.Native;
 namespace VLKT.Presentation;
 
 /// <summary>Một buff đang thấy trên một người (định nghĩa để chọn hình + số giây còn lại).</summary>
-public readonly record struct SeenBuff(BuffDefinition Def, double Remaining);
+/// <summary>Element: ngũ hành buff đang ép (host báo qua sự kiện buff); rỗng thì lấy từ Def.OverrideElement hoặc chiêu.</summary>
+public readonly record struct SeenBuff(BuffDefinition Def, double Remaining, string Element = "", int Charges = 0);
 
 /// <summary>
 /// Cho thấy buff / debuff trên người: lúc vừa nhận thì loé hình riêng của loại buff + icon và tên bay lên trên đầu,
@@ -33,7 +34,11 @@ public partial class BuffFeedback : Node3D
         public BuffDefinition Def = null!;
         public double LastRemaining;
         public double AppliedAt;
+        public double LastProcAt = double.NegativeInfinity;
         public MdxEffect? Aura;
+        /// <summary>Hình riêng của buff này (bảng buffs trong overrides.json); null thì dùng hình chung theo loại.</summary>
+        public VfxOverrideEntry? Art;
+        public int Charges;
         public bool Seen;
     }
 
@@ -47,11 +52,12 @@ public partial class BuffFeedback : Node3D
     }
 
     private readonly Dictionary<string, Person> _people = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, Dictionary<string, (double expireAt, string name)>> _eventBuffs = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Dictionary<string, (double expireAt, string element)>> _eventBuffs = new(StringComparer.Ordinal);
     private BuffCatalog _catalog = new(Array.Empty<SkillDefinition>());
     private BuffIcons? _icons;
     private Func<string, Node3D?> _spawnModel = _ => null;
     private Func<string, string, bool> _hasSkillArt = (_, _) => false;
+    private Func<string, VfxOverrideEntry?> _artOf = _ => null;
     private double _clock, _acc;
     private int _auraCount, _labelCount;
 
@@ -59,8 +65,11 @@ public partial class BuffFeedback : Node3D
     public static bool ShowAuras => VLKT.UI.UiSettings.ShowBuffAuras;
 
     /// <param name="hasSkillArt">(entityId, buffId) → đã có model buff gốc của chiêu (SkillVfxDirector) thì không thêm hào quang.</param>
-    public void Setup(ContentDatabase content, Func<string, Node3D?> spawnModel, Func<string, string, bool> hasSkillArt)
+    /// <param name="artOf">buffId → hình riêng của buff đó, null nếu không có.</param>
+    public void Setup(ContentDatabase content, Func<string, Node3D?> spawnModel, Func<string, string, bool> hasSkillArt,
+        Func<string, VfxOverrideEntry?>? artOf = null)
     {
+        _artOf = artOf ?? (_ => null);
         _hasSkillArt = hasSkillArt;
         _catalog = new BuffCatalog(content.Skills.Values);
         _icons = new BuffIcons(content);
@@ -68,12 +77,34 @@ public partial class BuffFeedback : Node3D
     }
 
     /// <summary>Client: host báo buff gắn lên ai (chủ yếu debuff trên quái).</summary>
+    /// <summary>Giãn cách tối thiểu giữa hai lần loé kích hoạt của cùng một buff (đòn đánh dồn không làm loé liên tục).</summary>
+    private const double ProcFlashGap = 0.4;
+
+    /// <summary>
+    /// Buff vừa phát huy tác dụng (phản đòn, hoá giải, triệt tiêu khống chế...): loé lại hình của buff đó trên người mang.
+    /// Hình kích hoạt riêng từng chiêu sẽ thay chỗ này; ở đây là nhịp chung cho mọi buff.
+    /// </summary>
+    public void OnBuffProc(BuffProcEventDto p)
+    {
+        if (!_people.TryGetValue(p.EntityId, out var person) || !IsInstanceValid(person.Actor)) return;
+        if (!person.Buffs.TryGetValue(p.BuffId, out var t) || _clock - t.LastProcAt < ProcFlashGap) return;
+        t.LastProcAt = _clock;
+        if (t.Aura is { Preset: BodyPreset body } && IsInstanceValid(t.Aura))
+        {
+            Vector3? other = _people.TryGetValue(p.OtherEntityId, out var o) && IsInstanceValid(o.Actor)
+                ? o.Actor.GlobalPosition + Vector3.Up * HeightOf(o.Actor) * 0.55f : null;
+            body.Proc(other);
+            return;
+        }
+        MakeEffect(person.Actor, t.Look, burst: true);
+    }
+
     public void OnBuffEvent(BuffEventDto b)
     {
         if (!_eventBuffs.TryGetValue(b.EntityId, out var map)) _eventBuffs[b.EntityId] = map = new(StringComparer.Ordinal);
         if (!b.Applied) { map.Remove(b.BuffId); return; }
         double dur = b.Duration > 0 ? b.Duration : 3;
-        map[b.BuffId] = (_clock + dur, b.BuffId);
+        map[b.BuffId] = (_clock + dur, b.Element);
     }
 
     /// <summary>Buff (theo sự kiện) còn hạn của một người, cho client.</summary>
@@ -83,7 +114,7 @@ public partial class BuffFeedback : Node3D
         foreach (var (id, v) in map.ToList())
         {
             if (v.expireAt <= _clock) { map.Remove(id); continue; }
-            yield return new SeenBuff(_catalog.ResolveId(id), v.expireAt - _clock);
+            yield return new SeenBuff(_catalog.ResolveId(id), v.expireAt - _clock, v.element);
         }
     }
 
@@ -113,13 +144,24 @@ public partial class BuffFeedback : Node3D
 
         foreach (var sb in buffs)
         {
+            // Resolve trả bản đầy đủ trong danh mục, mất OverrideElement của bản thật: lấy ngũ hành hiện tại trước.
+            string current = sb.Element is { Length: > 0 } ? sb.Element : sb.Def.OverrideElement?.ToString() ?? "";
             var def = _catalog.Resolve(sb.Def);
-            var look = BuffLooks.For(def);
-            if (!look.Visible || debuffsOnly && !look.IsDebuff) continue;
+            var look = _catalog.LookFor(def, current);
+            var art = _artOf(def.Id);
+            if (!look.Visible && art == null || debuffsOnly && !(look.IsDebuff || def.IsDebuff)) continue;
             if (!person.Buffs.TryGetValue(def.Id, out var tr))
             {
-                person.Buffs[def.Id] = tr = new Track { Look = look, Def = def, LastRemaining = sb.Remaining, AppliedAt = _clock };
+                person.Buffs[def.Id] = tr = new Track { Look = look, Def = def, Art = art, Charges = sb.Charges, LastRemaining = sb.Remaining, AppliedAt = _clock };
                 if (!person.Baseline) Burst(person, tr, isLocalHero, showNames);
+            }
+            else if (tr.Look.Element != look.Element)
+            {
+                // Buff đổi ngũ hành đang ép (vd. Phụ Kỳ Lệnh theo trận kỳ mới): dựng lại hào quang theo màu mới và loé một lần.
+                tr.Look = look;
+                EndAura(tr);
+                tr.AppliedAt = _clock;
+                Burst(person, tr, isLocalHero, showNames);
             }
             else if (sb.Remaining > tr.LastRemaining + 0.75)
             {
@@ -128,13 +170,15 @@ public partial class BuffFeedback : Node3D
                 Burst(person, tr, isLocalHero, showNames);
             }
             tr.LastRemaining = sb.Remaining;
+            tr.Charges = sb.Charges;
+            if (tr.Aura is { Preset: BodyPreset body } && IsInstanceValid(tr.Aura)) { body.Remaining = (float)sb.Remaining; body.Charges = sb.Charges; }
             tr.Seen = true;
         }
 
         foreach (var (id, tr) in person.Buffs.ToList())
             if (!tr.Seen) { EndAura(tr); person.Buffs.Remove(id); }
         person.Baseline = false;
-        RefreshAuras(person, isLocalHero ? MaxAurasHero : MaxAurasOther);
+        RefreshAuras(person, isLocalHero ? MaxAurasHero : MaxAurasOther, isLocalHero);
     }
 
     public void EndPass()
@@ -152,23 +196,28 @@ public partial class BuffFeedback : Node3D
     private void EndAura(Track t)
     {
         if (t.Aura == null) return;
-        if (IsInstanceValid(t.Aura)) t.Aura.Destroy();
+        if (IsInstanceValid(t.Aura))
+        {
+            if (t.Aura.Preset is BodyPreset) t.Aura.Cancel(); else t.Aura.Destroy();
+        }
         t.Aura = null;
         _auraCount = Math.Max(0, _auraCount - 1);
     }
 
-    private void RefreshAuras(Person p, int max)
+    private void RefreshAuras(Person p, int max, bool isLocalHero)
     {
         var want = ShowAuras
             ? p.Buffs.Values.Where(t => t.Look.HasAura && !_hasSkillArt(p.EntityId, t.Def.Id))
-                .OrderByDescending(t => t.Look.Priority).ThenByDescending(t => t.AppliedAt).Take(max).ToHashSet()
+                .OrderByDescending(t => t.Look.Priority).ThenByDescending(t => t.AppliedAt).Where(t => t.Art == null).Take(max).ToHashSet()
             : new HashSet<Track>();
+        // Hình riêng nhỏ và nằm mỗi cái một chỗ trên thân nên không tính vào giới hạn mỗi người, chỉ tính vào tổng.
+        if (ShowAuras) want.UnionWith(p.Buffs.Values.Where(t => t.Art != null));
         foreach (var t in p.Buffs.Values)
         {
             if (t.Aura != null && !IsInstanceValid(t.Aura)) { t.Aura = null; _auraCount = Math.Max(0, _auraCount - 1); }
             if (!want.Contains(t)) { EndAura(t); continue; }
             if (t.Aura != null || _auraCount >= MaxAurasTotal) continue;
-            t.Aura = MakeEffect(p.Actor, t.Look, burst: false);
+            t.Aura = t.Art != null ? MakeArt(p.Actor, t, isLocalHero) : MakeEffect(p.Actor, t.Look, burst: false);
             if (t.Aura != null) _auraCount++;
         }
     }
@@ -182,6 +231,20 @@ public partial class BuffFeedback : Node3D
             if (h > 0.6f) return h;
         }
         return 2.1f;
+    }
+
+    private static MdxEffect? MakeArt(Node3D actor, Track t, bool isLocalHero)
+    {
+        if (NativeVfxPresets.Effect(t.Art!, -1f) is not { } fx) return null;
+        if (fx.Preset is BodyPreset body)
+        {
+            body.Fit(actor);
+            body.Remaining = (float)t.LastRemaining;
+            body.Charges = t.Charges;
+            body.Lite = !isLocalHero && !t.Def.IsDebuff;
+        }
+        actor.AddChild(fx);
+        return fx;
     }
 
     private MdxEffect? MakeEffect(Node3D actor, BuffLook look, bool burst)
@@ -212,7 +275,8 @@ public partial class BuffFeedback : Node3D
 
     private void Burst(Person p, Track t, bool isLocalHero, bool showNames)
     {
-        MakeEffect(p.Actor, t.Look, burst: true);
+        // Hình riêng tự có đoạn xuất hiện; chỉ loé hình chung khi không dựng hình riêng.
+        if (t.Art == null || !ShowAuras) MakeEffect(p.Actor, t.Look, burst: true);
         if (showNames || isLocalHero) ShowName(p.Actor, t);
     }
 

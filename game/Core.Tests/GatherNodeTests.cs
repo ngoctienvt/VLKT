@@ -75,4 +75,14 @@ public class GatherNodeTests
         Assert.Equal(10, GatherNodes.Level(p, "KjFc"));
         Assert.Equal(0, GatherNodes.Experience(p, "KjFc"));
     }
+
+    [Fact]
+    public void WorkAnimationRepeatsAttackClipAndLabelNamesTheVerb()
+    {
+        var clips = GatherNodes.Skills.Select(GatherNodes.WorkAnimState).ToArray();
+        Assert.Equal(new[] { "Clip:Attack+*1", "Clip:Attack+*1", "Clip:Spell Channel+*1", "Clip:Spell Channel+*1", "Clip:Spell Channel+*1" }, clips);
+        Assert.All(clips, c => Assert.True(GatherNodes.IsWorkAnimState(c)));
+        Assert.False(GatherNodes.IsWorkAnimState("Clip:Attack*1"));
+        Assert.Equal("Đang đào khoáng", GatherNodes.WorkLabel(GatherNodes.Skills[0]));
+    }
 }

@@ -120,7 +120,8 @@ public partial class CoopNetworkManager
         foreach (var id in _dummyIds) Mobs.Remove(id);
         _dummyIds.Clear();
         var dummyType = MobCatalog.FirstOrDefault(kv => kv.Value.IsStaticDummy).Key ?? "";
-        var offsets = new (double dx, double dz)[] { (4, 0), (12, 0), (-4, 0), (0, 4), (0, -4), (4, 4), (8, -3), (7, 6) };
+        // Cả 8 con nằm trong bán kính 7,81 m quanh hình nộm 1, để trận pháp nhắm con đó trúng đủ (trước đây con 2 và 3 cách 8 m, lọt ngoài 19 cm).
+        var offsets = new (double dx, double dz)[] { (4, 0), (11, 0), (-3, 0), (0, 4), (0, -4), (4, 4), (8, -3), (7, 6) };
         for (int i = 0; i < offsets.Length; i++)
         {
             var id = $"dummy_{i}";

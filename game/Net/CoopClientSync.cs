@@ -48,7 +48,12 @@ public partial class CoopNetworkManager
         {
             _liveSelfAccum = 0;
             foreach (var (peer, s) in Sessions)
-                if (peer != 1) RpcId(peer, MethodName.RpcLiveSelf, JsonSerializer.Serialize(LiveSelfSync.Build(s.Entity, (_hostBuffIcons ??= new BuffIcons(Content)).For)));
+                if (peer != 1)
+                {
+                    var live = LiveSelfSync.Build(s.Entity, (_hostBuffIcons ??= new BuffIcons(Content)).For);
+                    if (s.OpeningChest != null) { live.WorkLabel = s.ChestLabel; live.WorkTotal = s.ChestTotal; live.WorkRemaining = s.ChestSeconds; }
+                    RpcId(peer, MethodName.RpcLiveSelf, JsonSerializer.Serialize(live));
+                }
         }
         _hoangKimAccum += delta;
         if (_hoangKimAccum >= 1.0 && WorldBossSchedule is { } sched)
@@ -136,6 +141,17 @@ public partial class CoopNetworkManager
     private BuffIcons? _hostBuffIcons;
     /// <summary>Trạng thái sống mới nhất host gửi (client), null trên host.</summary>
     public LiveSelfDto? LastLiveSelf => _lastLiveSelf;
+
+    /// <summary>Việc có thanh tiến độ mà người chơi cục bộ đang làm (thu thập, mở rương); null nếu không làm gì.</summary>
+    public (string Label, double Total, double Remaining)? LocalWork
+    {
+        get
+        {
+            if (IsHost)
+                return Sessions.GetValueOrDefault(1) is { OpeningChest: not null } s ? (s.ChestLabel, s.ChestTotal, s.ChestSeconds) : null;
+            return _lastLiveSelf is { WorkLabel.Length: > 0 } l ? (l.WorkLabel, l.WorkTotal, l.WorkRemaining) : null;
+        }
+    }
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
     private void RpcLiveSelf(string json)

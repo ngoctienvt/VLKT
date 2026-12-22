@@ -45,6 +45,9 @@ public sealed class BuffDefinition
     public bool Dispellable { get; set; } = true;
     public double Duration { get; set; } = 5.0;
     public int MaxStacks { get; set; } = 1;
+    /// <summary>Gắn thêm tầng không làm mới thời gian: mọi tầng cùng hết khi tầng đầu hết giờ
+    /// (map gốc: mỗi lần gắn cộng chỉ số riêng, bộ đếm đầu tiên hết thì gỡ dấu chung nên các bộ đếm khác dừng theo).</summary>
+    public bool StacksShareFirstExpiry { get; set; }
     public double TickInterval { get; set; } = 0.0;
     public double TickDamage { get; set; }
     public DamageKind TickDamageKind { get; set; } = DamageKind.Poison;
@@ -204,7 +207,7 @@ public sealed class BuffDefinition
         TickSourceHealPctMaxHp = TickSourceHealPctMaxHp, TickSourceMpPctMaxMp = TickSourceMpPctMaxMp,
         TickBonusIfBearerBuff = TickBonusIfBearerBuff, TickBonusBase = TickBonusBase, TickBonusPerLevel = TickBonusPerLevel,
         TickBonusLevelSkillId = TickBonusLevelSkillId, TickBonusMult = TickBonusMult,
-        Id = Id, Name = Name, IsDebuff = IsDebuff, Dispellable = Dispellable, MaxStacks = MaxStacks,
+        Id = Id, Name = Name, IsDebuff = IsDebuff, Dispellable = Dispellable, MaxStacks = MaxStacks, StacksShareFirstExpiry = StacksShareFirstExpiry,
         TickInterval = TickInterval, TickDamage = TickDamage, TickDamageKind = TickDamageKind,
         TickHeal = TickHeal, Control = Control, Duration = Duration,
         AttackerStunChance = AttackerStunChance, AttackerStunSeconds = AttackerStunSeconds,
@@ -259,7 +262,7 @@ public sealed class BuffManager
         var existing = def.IndependentInstances ? null : _buffs.FirstOrDefault(b => b.Def.Id == def.Id);
         if (existing != null)
         {
-            existing.Remaining = Math.Max(existing.Remaining, def.Duration);
+            if (!def.StacksShareFirstExpiry) existing.Remaining = Math.Max(existing.Remaining, def.Duration);
             existing.Stacks = Math.Min(def.MaxStacks, existing.Stacks + 1);
             if (def.ControlCharges > 0) existing.Charges = def.ControlCharges;
             return;
