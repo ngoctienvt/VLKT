@@ -60,6 +60,20 @@ public sealed class CombatEntity
     public PotentialStats Potentials { get; set; } = new();
     public CombatStats BaseStats { get; set; } = new();
     public BuffManager Buffs { get; } = new();
+
+    private List<BuffProcRecord>? _pendingBuffProcs;
+
+    /// <summary>Ghi lại buff vừa phát huy tác dụng; CombatWorld phát thành sự kiện trình diễn ở cuối nhịp.</summary>
+    public void NoteBuffProc(BuffInstance buff, BuffProcKind kind, string otherEntityId = "")
+        => (_pendingBuffProcs ??= new()).Add(new BuffProcRecord(Id, buff.Def.Id, kind, otherEntityId, buff.Charges));
+
+    /// <summary>Lấy và xoá các lần kích hoạt đang chờ; null nếu không có.</summary>
+    public List<BuffProcRecord>? TakeBuffProcs()
+    {
+        var list = _pendingBuffProcs;
+        _pendingBuffProcs = null;
+        return list is { Count: > 0 } ? list : null;
+    }
     public List<StatModifier> ExternalModifiers { get; } = new();
     public Dictionary<string, int> SkillLevels { get; set; } = new();
     public Dictionary<string, double> SkillCooldowns { get; } = new();
@@ -340,6 +354,7 @@ public sealed class CombatEntity
             if (SkillCooldowns[k] <= 0) SkillCooldowns.Remove(k);
         }
         var pendingCleanse = ControlStatus.None;
+        List<BuffInstance>? cleansers = null;
         List<string>? expired = null;
         Buffs.Tick(dt, buff =>
         {
@@ -372,7 +387,10 @@ public sealed class CombatEntity
             }
             if (buff.Def.CleanseControls != ControlStatus.None
                 && (DamageSink?.Roll?.Invoke() ?? Random.Shared.NextDouble()) * 100 <= buff.Def.CleanseChancePct)
+            {
                 pendingCleanse |= buff.Def.CleanseControls;
+                (cleansers ??= new()).Add(buff);
+            }
             if (buff.Def.TickDamage > 0)
             {
                 double tick = buff.Def.TickDamage * (!IsBoss && !IsPlayer ? buff.Def.NonBossTickMult : 1.0);
@@ -392,8 +410,14 @@ public sealed class CombatEntity
             foreach (var id in Buffs.ActiveBuffs.Where(b => b.Def.EndsWhenNoKhiZero).Select(b => b.Def.Id).ToList())
                 Buffs.Remove(id);
         if (pendingCleanse != ControlStatus.None)
-            foreach (var id in Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && (b.Def.Control & pendingCleanse) != 0).Select(b => b.Def.Id).ToList())
-                Buffs.Remove(id);
+        {
+            var removed = Buffs.ActiveBuffs.Where(b => b.Def.IsDebuff && (b.Def.Control & pendingCleanse) != 0).ToList();
+            foreach (var b in removed) Buffs.Remove(b.Def.Id);
+            // Chỉ báo buff nào thật sự gỡ được khống chế (để vẽ nhịp giải trừ đúng lúc).
+            if (cleansers != null)
+                foreach (var c in cleansers)
+                    if (removed.Any(b => (b.Def.Control & c.Def.CleanseControls) != 0)) NoteBuffProc(c, BuffProcKind.Cleanse);
+        }
     }
 
     private void TickPassiveCycles(double dt)

@@ -43,7 +43,8 @@ public partial class CoopNetworkManager
         player.MoveWaypoints.Clear();
         player.AutoAttackTargetMobId = "";
         player.OpeningChest = chest.LootId;
-        player.ChestSeconds = ResourceChests.Seconds(player.Progression);
+        player.ChestSeconds = player.ChestTotal = ResourceChests.Seconds(player.Progression);
+        player.ChestLabel = "Mở Rương Tài Nguyên";
         SendSystemMsgToPeer(player.PeerId,$"Đang mở Rương Tài Nguyên ({player.ChestSeconds:0.#} giây).");
     }
 
@@ -54,14 +55,18 @@ public partial class CoopNetworkManager
             chest.DespawnTimer <= delta || !CanSeeLoot(player,chest) || !player.Entity.IsAlive ||
             !(double.Hypot(chest.X-player.Entity.X,chest.Z-player.Entity.Z) <= 6))
         {
-            player.OpeningChest = null;
+            EndWork(player);
             SendSystemMsgToPeer(player.PeerId,chest?.IsGatherNode == true ? "Đã dừng thu thập." : "Đã dừng mở Rương Tài Nguyên.");
             return false;
         }
         player.ChestSeconds -= delta;
         if (player.ChestSeconds > 1e-8) return true;
-        player.OpeningChest = null;
-        if (chest.IsGatherNode) { FinishGather(player,chest); return false; }
+        EndWork(player);
+        if (chest.IsGatherNode)
+        {
+            if (FinishGather(player,chest)) BeginGather(player,chest,announce:false);
+            return player.OpeningChest != null;
+        }
         if (ResourceChests.TryReward(player.Progression,_rng,out var message))
         {
             GroundLoots.Remove(chest.LootId);
@@ -71,5 +76,17 @@ public partial class CoopNetworkManager
         }
         SendSystemMsgToPeer(player.PeerId,message);
         return false;
+    }
+
+    /// <summary>Kết thúc việc đang làm và thôi động tác thu thập (nếu còn đang diễn).</summary>
+    private static void EndWork(PlayerSession player)
+    {
+        player.OpeningChest = null;
+        var e = player.Entity;
+        if (e.IsAlive && GatherNodes.IsWorkAnimState(e.AnimState))
+        {
+            e.AnimState = "Stand";
+            e.ActionLockTimer = 0;
+        }
     }
 }

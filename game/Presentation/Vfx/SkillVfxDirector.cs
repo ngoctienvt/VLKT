@@ -31,13 +31,18 @@ public partial class SkillVfxDirector : Node3D
     public VfxModelLibrary Library => _lib;
     private SkillVfxPlayer? _player;
 
-    public override void _ExitTree() => _lib?.ClearTemplates();
+    public override void _ExitTree()
+    {
+        _lib?.ClearTemplates();
+        if (Native.NativeVfxJuice.GroundHeight == _height) Native.NativeVfxJuice.GroundHeight = null;
+    }
 
     public void Setup(IReadOnlyDictionary<string, SkillDefinition> skills, string rawDir, Func<float, float, float> height,
         Func<string, Node3D?> findActor, Func<string> localEntityId, Camera3D? camera)
     {
         _lib?.ClearTemplates();
         _skills = skills; _lib = new VfxModelLibrary(rawDir); _height = height;
+        Native.NativeVfxJuice.GroundHeight = height;
         // VFX đã duyệt trong phòng thử (data/vfx-custom) thay model gốc trong game thật.
         int ovr = _lib.LoadOverrides(skills.Values);
         if (ovr > 0) GD.Print($"[VFX] {ovr} VFX thay thế từ {_lib.OverridesDir}");
@@ -67,6 +72,9 @@ public partial class SkillVfxDirector : Node3D
                     break;
                 case CombatNetEvents.Cast: OnCast(CombatNetEvents.Deserialize<CastEventDto>(json)!); break;
                 case CombatNetEvents.Hit: OnHit(CombatNetEvents.Deserialize<HitEventDto>(json)!); break;
+                case CombatNetEvents.ZoneEnd:
+                    if (CombatNetEvents.Deserialize<ZoneEndDto>(json) is { } zone) _player?.EndZone(zone.CastId, zone.EffectIndex);
+                    break;
                 case CombatNetEvents.Buff: OnBuff(CombatNetEvents.Deserialize<BuffEventDto>(json)!); break;
                 case CombatNetEvents.Trap: OnTrap(CombatNetEvents.Deserialize<TrapEventDto>(json)!); break;
                 case CombatNetEvents.Summon: OnSummon(CombatNetEvents.Deserialize<SummonEventDto>(json)!); break;
@@ -95,10 +103,11 @@ public partial class SkillVfxDirector : Node3D
         if (_skills.TryGetValue(c.SkillId, out var channel) && channel.Cast is { HoldFromPulses: true, FlyHeight: > 0 } song
             && FindActorForEntity(c.CasterId) is { } performer)
             ActorForm?.Invoke(performer, song, c.Phase == "start" ? c.Seconds : 0);
+        if (c.Phase == "start") _player?.SetReach(c.CastId, (float)c.Radius);
         if (c.Phase == "release") _player?.Release(c.CastId, geometry: c.Geometry);
         else if (c.Phase == "interrupt") _player?.Interrupt(c.CastId);
         else if (c.Phase == "end" && _skills.TryGetValue(c.SkillId, out var ended) && ended.Cast?.HoldFromPulses == true)
-            _player?.Interrupt(c.CastId);
+            _player?.Complete(c.CastId);
         if (c.Phase is "form" or "formend")
         {
             var actor = FindActorForEntity(c.CasterId);
@@ -203,6 +212,8 @@ public partial class SkillVfxDirector : Node3D
         foreach (var victim in h.Hits)
             if (victim.DirectHpLoss is > 0 and < 1)
                 DirectHpLoss?.Invoke(Ground(victim.Vx, victim.Vz), (float)(100 * victim.DirectHpLoss));
+        if (!h.GroundWarning && !h.FollowUp)
+            _player?.StrikeZone(h.CastId, h.EffectIndex, h.Hits.Select(v => Ground(v.Vx, v.Vz)).ToList());
         var pos = Ground(h.X, h.Z);
         if (SkillVfxPlayer.Handles(skill) && (skill.Effects.FirstOrDefault()?.DashStep is not > 0 || string.IsNullOrEmpty(skill.Vfx.CastModel)))
         {
@@ -221,12 +232,17 @@ public partial class SkillVfxDirector : Node3D
                     pulse.GlobalPosition = pos + Vector3.Up * (float)step.HeightOffset;
                     pulse.Scale = Vector3.One * (float)step.Scale;
                 }
+            LingerOn(h, skill);
             var hitStep = skill.Vfx.Steps.FirstOrDefault(x => x.Kind == "hit");
             if (hitStep == null) return;
+            var art = _lib.Overrides?.Resolve(hitStep.Model, _lib.UseOverrides, out _);
+            if (art is { DirectOnly: true } && h.FollowUp || art?.EffectIndex is { } only && only != h.EffectIndex) return;
+            var caster = FindActorForEntity(h.CasterId);
+            Vector3? hand = caster != null && IsInstanceValid(caster) ? SkillVfxPlayer.HandOf(caster) : null;
             foreach (var hit in h.Hits)
             {
                 if ((hitStep.Anchor is "chest" or "origin") && FindActorForEntity(hit.VictimId) is { } actor
-                    && (_player ??= new SkillVfxPlayer(this, _lib)).AttachHit(hitStep, actor)) continue;
+                    && (_player ??= new SkillVfxPlayer(this, _lib)).AttachHit(hitStep, actor, hand)) continue;
                 if (_lib.SpawnEffect(hitStep.Model, 0) is not { } hfx) continue;
                 AddChild(hfx);
                 hfx.GlobalPosition = Ground(hit.Vx, hit.Vz);
@@ -239,6 +255,24 @@ public partial class SkillVfxDirector : Node3D
             Place(_lib.Spawn(skill.Vfx.ImpactModel, tint), pos, 1.6f * scale * (float)skill.Vfx.Scale, 1.6f,
                 fallback: () => VfxProcedural.Pillar(tint, 0.35f * scale, 3f, 0.4f));
         else Place(VfxProcedural.Pillar(tint, 0.3f * scale, 2.5f, 0.35f), pos, 1f, 0.5f);
+    }
+
+    /// <summary>Bước linger: hình bám trên từng người trúng đòn chính, cắn theo từng nhịp độc của đòn đó.</summary>
+    private void LingerOn(HitEventDto h, SkillDefinition skill)
+    {
+        if (h.GroundWarning) return;
+        foreach (var step in skill.Vfx.Steps)
+        {
+            if (step.Kind != "linger" || step.EffectIndex != h.EffectIndex) continue;
+            bool onDodge = skill.Effects.ElementAtOrDefault(h.EffectIndex)?.OnHitOnDodge == true;
+            foreach (var hit in h.Hits)
+            {
+                if (FindActorForEntity(hit.VictimId) is not { } actor) continue;
+                _player ??= new SkillVfxPlayer(this, _lib);
+                if (h.FollowUp) _player.LingerBeat(step, actor);
+                else if (!hit.Killed && (!hit.IsDodged || onDodge)) _player.Linger(step, actor);
+            }
+        }
     }
 
     private void OnBuff(BuffEventDto b)

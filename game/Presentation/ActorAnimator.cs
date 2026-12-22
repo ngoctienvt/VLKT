@@ -29,6 +29,8 @@ public sealed class ActorAnimator
     private double _actionLockTimer;
     private bool _isDead;
     private bool _clipMode;
+    /// <summary>Clip đang giữ có dấu "+" (SkillCastSpec.RepeatClipState): hết clip thì phát lại.</summary>
+    private string? _repeatClip;
 
     /// <summary>Clip đứng thay thế khi đang biến thân (ví dụ "Stand Walk Alternate"); khi di chuyển vẫn dùng clip chạy. null = bình thường.</summary>
     public string? LocoOverride { get; set; }
@@ -97,6 +99,7 @@ public sealed class ActorAnimator
         if (!stopAction) return;
         _actionLockTimer = 0;
         _clipMode = false;
+        _repeatClip = null;
     }
 
     public void Update(double dt, string serverAnim, int actionSeq, bool isMoving, float actualSpeedMps = 4.0f)
@@ -136,10 +139,15 @@ public sealed class ActorAnimator
             PlayNamedClip(serverAnim);
             return;
         }
-        if (isClip) return;
+        if (isClip)
+        {
+            if (_repeatClip != null && !_ap.IsPlaying()) _ap.Play(_repeatClip);
+            return;
+        }
         if (_clipMode)
         {
             _clipMode = false;
+            _repeatClip = null;
             _actionLockTimer = 0;
             // Hủy gồng cũng tăng ActionSeq. Lệnh đứng/đi không được phát thêm một đòn đánh.
             if (serverAnim is "Stand" or "Walk") _lastActionSeq = actionSeq;
@@ -199,12 +207,15 @@ public sealed class ActorAnimator
         string body = state[5..];
         int star = body.LastIndexOf('*');
         string name = star >= 0 ? body[..star] : body;
+        bool repeat = name.EndsWith('+');
+        if (repeat) name = name[..^1];
         float speed = star >= 0 && float.TryParse(body[(star + 1)..], System.Globalization.NumberStyles.Float,
             System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : 1f;
         string? clip = name.Equals("death", StringComparison.OrdinalIgnoreCase) ? _deathClip
             : _ap!.GetAnimationList().FirstOrDefault(a => string.Equals(a.Trim(), name, StringComparison.OrdinalIgnoreCase))
-                       ?? PickNext(_spellClips);
+                       ?? PickNext(repeat ? _attackClips : _spellClips);
         _clipMode = true;
+        _repeatClip = repeat ? clip : null;
         if (string.IsNullOrEmpty(clip)) return;
         _ap.SpeedScale = speed;
         _ap.Stop();

@@ -31,7 +31,11 @@ public partial class CoopNetworkManager
         }
     }
 
-    private void BeginGather(PlayerSession player, GroundLoot loot)
+    /// <summary>
+    /// Bắt đầu thu thập. <paramref name="announce"/> = false khi tự thu thập lần kế (không lặp tin nhắn):
+    /// xong một lần, nhân vật cứ thế lấy tiếp tới khi có lệnh khác (đi, đánh, nhặt, dùng chiêu) hoặc không lấy được nữa.
+    /// </summary>
+    private void BeginGather(PlayerSession player, GroundLoot loot, bool announce = true)
     {
         if (!_gatherNodes.TryGetValue(loot.LootId, out var node)) return;
         if (!GatherNodes.CanGather(player.Progression, node.Region, out var why))
@@ -44,13 +48,27 @@ public partial class CoopNetworkManager
         player.MoveWaypoints.Clear();
         player.AutoAttackTargetMobId = "";
         player.OpeningChest = loot.LootId;
-        player.ChestSeconds = GatherNodes.ChannelSeconds;
-        SendSystemMsgToPeer(player.PeerId, "Bắt đầu thu thập nguyên liệu!");
+        player.ChestSeconds = player.ChestTotal = GatherNodes.ChannelSeconds;
+        player.ChestLabel = GatherNodes.WorkLabel(node.Region.Skill);
+        player.Entity.FaceTowards(loot.X, loot.Z);
+        player.Entity.TriggerAction(GatherNodes.WorkAnimState(node.Region.Skill), GatherNodes.ChannelSeconds + 0.5);
+        if (announce) SendSystemMsgToPeer(player.PeerId, "Bắt đầu thu thập nguyên liệu!");
     }
 
-    private void FinishGather(PlayerSession player, GroundLoot loot)
+    /// <summary>Đang thu thập thì lệnh mới ngắt việc thu thập; mở rương thì vẫn chặn lệnh như trước.</summary>
+    private bool BusyWithWork(PlayerSession player)
     {
-        if (!_gatherNodes.TryGetValue(loot.LootId, out var node)) return;
+        if (player.OpeningChest == null) return false;
+        if (!_gatherNodes.ContainsKey(player.OpeningChest)) return true;
+        EndWork(player);
+        SendSystemMsgToPeer(player.PeerId, "Đã dừng thu thập.");
+        return false;
+    }
+
+    /// <returns>true nếu lấy được nguyên liệu (để tự thu thập lần kế).</returns>
+    private bool FinishGather(PlayerSession player, GroundLoot loot)
+    {
+        if (!_gatherNodes.TryGetValue(loot.LootId, out var node)) return false;
         var r = node.Region;
         string name = Content.Sandbox?.MaterialName(r.Skill.Key, r.Tier) ?? $"nguyên liệu cấp {r.Tier}";
         if (GatherNodes.Gather(player.Progression, r, _rng, name, out var message))
@@ -58,7 +76,10 @@ public partial class CoopNetworkManager
             OnAudioEvent?.Invoke("loot");
             PushAllPlayerStates();
             OnPlayerStateChanged?.Invoke();
+            SendSystemMsgToPeer(player.PeerId, message);
+            return true;
         }
         SendSystemMsgToPeer(player.PeerId, message);
+        return false;
     }
 }

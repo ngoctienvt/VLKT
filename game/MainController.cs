@@ -216,10 +216,21 @@ public partial class MainController : Node3D
         Net.OnCombatNetEvent += _vfxDirector.OnCombatEvent;
         _buffFeedback = new BuffFeedback { Name = "BuffFeedback" };
         AddChild(_buffFeedback);
-        _buffFeedback.Setup(Content, model => _vfxDirector.Library.Spawn(model, Colors.White), _vfxDirector.HasBuffArt);
+        _buffFeedback.Setup(Content, model => _vfxDirector.Library.Spawn(model, Colors.White), _vfxDirector.HasBuffArt,
+            id => _vfxDirector.Library is { UseOverrides: true, Overrides: { } set } && set.Buffs.TryGetValue(id, out var art) ? art : null);
+        Net.OnCombatNetEvent += (kind, json) =>
+        {
+            if (kind != CombatNetEvents.ProcText || CombatNetEvents.Deserialize<ProcTextEventDto>(json) is not { } pt) return;
+            var actor = ActorNodeForEntity(pt.CasterId);
+            Vector3 pos = actor != null && IsInstanceValid(actor)
+                ? actor.GlobalPosition
+                : new Vector3((float)pt.X, World.SampleActorHeight((float)pt.X, (float)pt.Z), (float)pt.Z);
+            _floatText.SpawnProcName(pos, pt.Text);
+        };
         Net.OnCombatNetEvent += (kind, json) =>
         {
             if (!Net.IsHost && kind == CombatNetEvents.Buff && CombatNetEvents.Deserialize<BuffEventDto>(json) is { } be) _buffFeedback.OnBuffEvent(be);
+            if (kind == CombatNetEvents.BuffProc && CombatNetEvents.Deserialize<BuffProcEventDto>(json) is { } bp) _buffFeedback.OnBuffProc(bp);
         };
         _vfxDirector.LocalChannel += (label, seconds, phase) =>
         {
@@ -672,6 +683,7 @@ public partial class MainController : Node3D
         float rotAlpha = 1f - Mathf.Exp(-18f * dt);
         float heightAlpha = 1f - Mathf.Exp(-25f * dt);
         if (!Net.IsHost) Net.TickClientChase(delta, ChaseTargetOf);
+        UpdateWorkBar();
         double renderTime = _snapClock.RenderTime(LocalSeconds, InterpolationDelaySeconds);
         foreach (var (key, st) in _actorStates)
         {
@@ -853,15 +865,22 @@ public partial class MainController : Node3D
                 if (_attackMoveArmed)
                 {
                     _attackMoveArmed = false;
+                    AutoPlay.NotifyManualInput();
                     if (actorKey.StartsWith("M_")) Net.SendAttackMob(actorKey[2..]);
-                    else CastHotkeySkill("Q", hitPos.Value);
+                    else
+                    {
+                        // WC3 A-click đất: đi tới đó, gặp quái trên đường thì đánh.
+                        Net.SendAttackMove(hitPos.Value.X, hitPos.Value.Z);
+                        SpawnMoveIndicator(hitPos.Value);
+                    }
                 }
             }
         }
         else if (@event is InputEventKey key && key.Pressed && !key.Echo)
         {
             string action = VLKT.UI.Keybinds.ActionFor(key.Keycode);
-            if (action == "attack_move") { _attackMoveArmed = true; Hud.PushLog("[color=orange]A-Click: Chọn mục tiêu để tấn công.[/color]"); }
+            if (key.Keycode == Key.Escape && _attackMoveArmed) { _attackMoveArmed = false; return; }
+            if (action == "attack_move") { _attackMoveArmed = true; Hud.PushLog("[color=orange]A-Click: chọn quái để đánh, hoặc chọn nơi để vừa đi vừa đánh quái quanh đó.[/color]"); }
             else if (action.StartsWith("slot_")) { AutoPlay.NotifyManualInput(); CastHotkeySkill(action[5..]); }
             else if (action == "jianghu_cast") { AutoPlay.NotifyManualInput(); Net.DoUiAction("jianghu", "cast"); }
             else if (action == "khinh_cong_alt") { AutoPlay.NotifyManualInput(); CastHotkeySkill("C"); }
@@ -1156,8 +1175,8 @@ public partial class MainController : Node3D
             string entityId = isMob ? key[2..] : "player_" + key[2..];
             bool isLocal = key == _localPeerKey;
             IEnumerable<SeenBuff> buffs;
-            if (isLocal && localEnt != null) buffs = localEnt.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining));
-            else if (byId != null && byId.TryGetValue(entityId, out var ent)) buffs = ent.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining));
+            if (isLocal && localEnt != null) buffs = localEnt.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining, "", b.Charges));
+            else if (byId != null && byId.TryGetValue(entityId, out var ent)) buffs = ent.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining, "", b.Charges));
             else buffs = _buffFeedback.EventBuffsOf(entityId);
             bool names = key == _selectedEntityId || isMob && ActorInfos.Get(key) is { IsBoss: true };
             _buffFeedback.Observe(entityId, node, buffs, isLocal, names, debuffsOnly: isMob);
@@ -1246,8 +1265,12 @@ public partial class MainController : Node3D
                 // Chuẩn hóa chiều cao vật phẩm rơi theo tỷ lệ gọn gàng của bản gốc (không bị hộp quá to hay bình thuốc lọt dưới cỏ)
                 float rawDropH = MeasureModelHeight(lootModel);
                 bool isPotion = dropGlbRel.Contains("Potion", StringComparison.OrdinalIgnoreCase);
-                float targetDropH = GatherNodes.SkillForItem(unitTypeId) != null ? 1.1f : isPotion ? 0.42f : 0.52f;
-                float normScale = rawDropH > 0.05f ? Mathf.Clamp(targetDropH / rawDropH, 0.12f, 1.8f) : dropScale;
+                // Điểm thu thập (I01W/I01X/I01Y/I01Z/I07B) là item WC3 vẽ đúng cỡ model gốc (item không có tỷ lệ riêng):
+                // không chuẩn hoá chiều cao, vì các lớp sáng cao của Unit_go/Unit_khoangthach làm thân tinh thể bị thu nhỏ xíu.
+                bool isGatherNode = GatherNodes.SkillForItem(unitTypeId) != null;
+                float targetDropH = isPotion ? 0.42f : 0.52f;
+                float normScale = isGatherNode ? dropScale
+                    : rawDropH > 0.05f ? Mathf.Clamp(targetDropH / rawDropH, 0.12f, 1.8f) : dropScale;
                 lootModel.Scale = new Vector3(normScale, normScale, normScale);
                 lootModel.Position = new Vector3(0, 0.08f, 0);
                 lootVisualH = rawDropH > 0.05f ? rawDropH * normScale : targetDropH;
@@ -1519,7 +1542,7 @@ public partial class MainController : Node3D
         root.AddChild(ring);
         root.AddChild(hpBar);
         root.AddChild(lblName);
-        // Tinh Anh: vòng hào quang xanh dưới chân (map gốc: hào quang Boss_Tinh_Anh), rộng hơn vòng chọn
+        // Ánh sáng xanh của Tinh Anh.
         if (isElite) root.AddChild(EliteLook.CreateAura(MathF.Max(1.1f, ringRadius * 2.0f)));
         return root;
     }

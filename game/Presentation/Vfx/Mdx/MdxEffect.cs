@@ -131,14 +131,15 @@ public partial class MdxEffect : Node3D
     private float _customT, _customLife, _customTail;
     private Action<float>? _customTick;
     private bool _customEnding;
+    private Native.NativePreset? _native;
 
     /// <summary>
     /// Bọc một nút hiệu ứng ngoài để mọi chỗ gọi (đặt, gắn, giữ, DestroyAfter) dùng như model gốc.
     /// holdSeconds âm = giữ tới khi Destroy(); không thì sống max(hold, lifeSeconds) giây. tick nhận thời gian đã trôi (đã nhân TimeScale).
     /// </summary>
-    public static MdxEffect Custom(Node3D content, float holdSeconds, float lifeSeconds, Action<float>? tick)
+    public static MdxEffect Custom(Node3D content, float holdSeconds, float lifeSeconds, Action<float>? tick, Native.NativePreset? native = null)
     {
-        var fx = new MdxEffect(holdSeconds) { _custom = true, _customLife = Math.Max(0.05f, lifeSeconds), _customTick = tick, _scene = content };
+        var fx = new MdxEffect(holdSeconds) { _custom = true, _customLife = Math.Max(0.05f, lifeSeconds), _customTick = tick, _native = native, _scene = content };
         fx.AddChild(content);
         return fx;
     }
@@ -200,9 +201,42 @@ public partial class MdxEffect : Node3D
 
     public void Destroy()
     {
+        if (_holdForever && _native is { FadesItself: true }) { Cancel(); return; }
         // Thay thế đang giữ mãi: mờ nhanh rồi xoá; có thời gian sống riêng thì chạy nốt như pha Death.
         if (_custom && _holdForever && !_customEnding) { _customEnding = true; _customTail = 0; }
         _holdForever = false; _holdMs = 0;
+    }
+
+    /// <summary>Báo một đợt sát thương trúng các vị trí này; chỉ hiệu ứng dựng sẵn biết vẽ đòn vào từng nạn nhân.</summary>
+    public void Strike(IReadOnlyList<Vector3> victims) => _native?.Strike(victims);
+
+    /// <summary>Hiệu ứng dựng sẵn bên trong; null với model gốc và file ngoài.</summary>
+    public Native.NativePreset? Preset => _native;
+
+    /// <summary>Kéo dài hiệu ứng dựng sẵn thêm seconds giây tính từ bây giờ (trúng lại thì giữ hình cũ thay vì dựng chồng).</summary>
+    public void Extend(float seconds)
+    {
+        if (_native == null || _holdForever) return;
+        _native.Hold = Math.Max(_native.Hold, _customT + seconds);
+        _holdMs = _native.Hold * 1000f;
+    }
+
+    private bool _cancelled;
+
+    /// <summary>Huỷ trước hạn dù đang giữ: hiệu ứng dựng sẵn tự tắt dần, model gốc chạy Death.</summary>
+    public void Cancel()
+    {
+        if (_cancelled) return;
+        _cancelled = true;
+        if (_native != null)
+        {
+            _native.EndEarly(_customT);
+            _holdForever = false; _holdMs = 0;
+            _customLife = _native.Life;
+            return;
+        }
+        if (_custom) _holdForever = true; // Destroy chỉ mờ nhanh khi đang giữ mãi
+        DestroyAfter(0);
     }
 
     public void DestroyAfter(double seconds)

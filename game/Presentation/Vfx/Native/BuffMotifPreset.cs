@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Godot;
 using VLKT.Core;
 
@@ -24,6 +25,8 @@ public sealed class BuffMotifPreset : NativePreset
     private readonly OmniLight3D? _light;
     private readonly float _spin;
     private readonly int _variant;
+    /// <summary>Chiêu mang nghĩa ngũ hành (<see cref="BuffLook.FiveElements"/>): hạt đổi màu theo góc quanh người qua đủ năm hành.</summary>
+    private readonly Color[]? _ring;
 
     public const float BurstLife = 1.25f;
 
@@ -35,6 +38,7 @@ public sealed class BuffMotifPreset : NativePreset
         _p = PaletteFor(look);
         _spin = (look.Seed & 1) == 0 ? 1f : -1f;
         _variant = (int)(look.Seed >> 3 & 3);
+        if (look.FiveElements) _ring = BuffColorRule.FiveElementRing.Select(ToColor).ToArray();
         _sparks = AddSparks(burst ? 90 : 40);
         int flavor = SealFlavor(_m);
         if (flavor >= 0) _seal = AddSeal(_p, flavor);
@@ -56,34 +60,36 @@ public sealed class BuffMotifPreset : NativePreset
         _ => -1,
     };
 
-    /// <summary>Màu gốc của từng kiểu hình; seed lệch sắc ±0.035 và độ đậm ±0.1 để mỗi buff một màu.</summary>
-    public static Color BaseColor(BuffMotif m) => m switch
-    {
-        BuffMotif.Power => new Color("ff5a1f"), BuffMotif.Guard => new Color("ffc94a"), BuffMotif.Swift => new Color("3fe0c5"),
-        BuffMotif.Vital => new Color("55e26a"), BuffMotif.Spirit => new Color("4a8dff"), BuffMotif.Precision => new Color("ff4fb8"),
-        BuffMotif.Immune => new Color("fff0a0"), BuffMotif.Fortune => new Color("ffd23f"), BuffMotif.Toxin => new Color("9bd34a"),
-        BuffMotif.Stun => new Color("ffe14a"), BuffMotif.Root => new Color("a5c23a"), BuffMotif.Slow => new Color("8fd3ff"),
-        BuffMotif.Seal => new Color("a35cff"), BuffMotif.Confuse => new Color("ff7ad9"), BuffMotif.Wounded => new Color("ff2a2a"),
-        BuffMotif.Knock => new Color("f2f2f2"), BuffMotif.Poison => new Color("62f03a"), BuffMotif.Burn => new Color("ff7a1a"),
-        BuffMotif.Sunder => new Color("ff3b30"), BuffMotif.Weaken => new Color("9a8cc8"), BuffMotif.Curse => new Color("8a3ae6"),
-        _ => new Color("c8e0ff"),
-    };
+    /// <summary>Màu gốc của từng kiểu hình (bảng trong <see cref="BuffColorRule.MotifColor"/>).</summary>
+    public static Color BaseColor(BuffMotif m) => ToColor(BuffColorRule.MotifColor(m));
 
+    public static Color ToColor(Rgb c) => Color.Color8(c.R, c.G, c.B);
+
+    /// <summary>
+    /// Màu nhấn của buff: theo <see cref="BuffColorRule.Accent(BuffLook)"/> (loại buff pha về ngũ hành của chiêu);
+    /// seed lệch sắc ±0.035 và độ đậm ±0.1 để hai buff cùng loại vẫn khác nhau. Có ngũ hành thì lệch nhỏ hơn để giữ tông môn phái.
+    /// </summary>
     public static Color TintFor(BuffLook look)
     {
-        var c = BaseColor(look.Motif);
-        float j = ((look.Seed >> 8) & 255) / 255f - 0.5f, k = ((look.Seed >> 16) & 255) / 255f - 0.5f;
-        if (look.Motif == BuffMotif.Blessing) return Color.FromHsv(((look.Seed >> 8) & 1023) / 1023f, 0.45f, 1f);
+        bool hasElement = BuffColorRule.HasSectColour(look);
+        if (look.Motif == BuffMotif.Blessing && !hasElement) return Color.FromHsv(((look.Seed >> 8) & 1023) / 1023f, 0.45f, 1f);
+        var c = ToColor(BuffColorRule.Accent(look));
+        float spread = hasElement ? 0.5f : 1f;
+        float j = (((look.Seed >> 8) & 255) / 255f - 0.5f) * spread, k = (((look.Seed >> 16) & 255) / 255f - 0.5f) * spread;
         return Color.FromHsv(Mathf.PosMod(c.H + j * 0.07f, 1f), Mathf.Clamp(c.S + k * 0.2f, 0.05f, 1f), Mathf.Max(0.75f, c.V));
     }
 
     public static NativePalette PaletteFor(BuffLook look)
     {
         var c = TintFor(look);
-        // Bất lợi: thân sẫm hơn để đọc ra "xấu" ngay cả khi cùng sắc với buff có lợi.
-        var body = look.IsDebuff ? c.Darkened(0.55f) : c.Darkened(0.3f);
-        // Tia lửa cộng màu (blend add) dễ cháy trắng: giữ sắc đậm cho viền / tia, lõi chỉ pha trắng vừa phải.
-        return new NativePalette(body, c.Lerp(Colors.White, 0.12f), c.Lerp(Colors.White, look.IsDebuff ? 0.25f : 0.45f), c, c);
+        // Thân (ấn, vòng) theo tông nền ngũ hành nếu biết; bất lợi sẫm hơn để đọc ra "xấu" ngay cả khi cùng sắc với buff có lợi.
+        bool sect = BuffColorRule.HasSectColour(look);
+        var bodyBase = sect ? ToColor(BuffColorRule.Base(look)) : c;
+        var body = look.IsDebuff ? bodyBase.Darkened(0.55f) : bodyBase.Darkened(0.3f);
+        // Tia lửa cộng màu (blend add) dễ cháy trắng: giữ sắc đậm cho viền / tia, lõi chỉ pha vừa phải về màu sáng của hành
+        // (hoặc của ngoại lệ, vd. lửa xanh bích); không có tông môn phái thì pha trắng.
+        var hi = sect ? ToColor(BuffColorRule.Highlight(look)) : Colors.White;
+        return new NativePalette(body, c.Lerp(hi, 0.12f), c.Lerp(hi, look.IsDebuff ? 0.25f : 0.45f), c, c);
     }
 
     public override void Tick(float t)
@@ -114,7 +120,20 @@ public sealed class BuffMotifPreset : NativePreset
     private Vector3 Ring(float a, float r, float y) => new(MathF.Cos(a) * r, y, MathF.Sin(a) * r);
 
     // Cỡ chung ×1.6 / ×1.25 so với tia của hiệu ứng chiêu: buff phải đọc được ở tầm camera mặc định.
-    private void E(Vector3 p, Vector3 d, float rad, float len, Color c, float power) => _sparks.Emit(p, d, rad * 1.6f, len * 1.25f, c, power);
+    private void E(Vector3 p, Vector3 d, float rad, float len, Color c, float power)
+        => _sparks.Emit(p, d, rad * 1.6f, len * 1.25f, _ring == null ? c : RingColor(p, c), power);
+
+    /// <summary>
+    /// Năm cung quanh người theo vòng tương sinh; giữ độ sáng tương đối của màu gốc (lõi sáng, viền đậm)
+    /// để thứ bậc sáng của kiểu hình không đổi. Cung xoay chậm theo vị trí hạt chứ không theo thời gian để không nhấp nháy.
+    /// </summary>
+    private Color RingColor(Vector3 p, Color c)
+    {
+        float a = Mathf.PosMod(MathF.Atan2(p.Z, p.X) / MathF.Tau, 1f);
+        var seg = _ring![(int)(a * _ring.Length) % _ring.Length];
+        float lift = c == _p.Core ? 0.45f : c == _p.Edge ? 0.12f : 0f;
+        return seg.Lerp(Colors.White, lift);
+    }
 
     private void DrawMotif(float t, float env, float pw)
     {

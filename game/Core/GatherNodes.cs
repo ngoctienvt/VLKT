@@ -10,17 +10,27 @@ public static class GatherNodes
 {
     public const double ChannelSeconds = 3.5;
 
-    public sealed record Skill(string Key, string NodeItemId, string NodeName, string ProfessionName, string Verb, string ModelPath);
+    /// <summary>Động tác khi thu thập: clip <see cref="Skill.WorkClip"/> phát lặp suốt thời gian thu thập.</summary>
+    public static string WorkAnimState(Skill skill) => SkillCastSpec.RepeatClipState(skill.WorkClip, 1);
+    public static bool IsWorkAnimState(string animState) => Skills.Any(s => WorkAnimState(s) == animState);
+    /// <summary>Nhãn thanh tiến độ thu thập.</summary>
+    public static string WorkLabel(Skill skill) => $"Đang {skill.Verb}";
 
-    /// <summary>Thứ tự 1..5 như m3[] trong JASS: đào khoáng, đốn gỗ, kéo tơ, thuộc da, hái thuốc.</summary>
+    public sealed record Skill(string Key, string NodeItemId, string NodeName, string ProfessionName, string Verb, string ModelPath, string WorkClip);
+
+    /// <summary>
+    /// Thứ tự 1..5 như m3[] trong JASS: đào khoáng, đốn gỗ, kéo tơ, thuộc da, hái thuốc.
+    /// WorkClip (không có trong JASS, chọn cho dễ nhìn): khoáng/gỗ vung đòn như cuốc, đốn; tơ/da/thuốc dùng clip gồng tay.
+    /// Model thiếu clip đó thì client dùng đòn đánh.
+    /// </summary>
     public static readonly Skill[] Skills =
     {
-        new("Eitn", "I01W", "Khoáng Thạch Thần Bí", "Khai Khoáng", "đào khoáng", "war3mapImported/Unit_khoangthach.glb"),
-        new("KW7k", "I01X", "Gỗ Thần Bí", "Chặt Gỗ", "đốn gỗ", "war3mapImported/Unit_go.glb"),
-        new("Hz6S", "I01Y", "Tơ Thần Bí", "Tơ Lụa", "kéo tơ", "war3mapImported/Unit_tolua.glb"),
-        new("D2NK", "I01Z", "Thuộc Da Thần Bí", "Thuộc Da", "thuộc da", "war3mapImported/Unit_thuocda.glb"),
-        // Bản gốc dùng Shimmerweed.mdl (model sẵn của WC3, chưa chuyển sang glb) nên tạm dùng bông hoa doodad.
-        new("KjFc", "I07B", "Thảo Dược Thần Bí", "Hái Thuốc", "hái thuốc", "Doodads/Ruins/Plants/Ruins_Flower/Ruins_Flower.glb"),
+        new("Eitn", "I01W", "Khoáng Thạch Thần Bí", "Khai Khoáng", "đào khoáng", "war3mapImported/Unit_khoangthach.glb", "Attack"),
+        new("KW7k", "I01X", "Gỗ Thần Bí", "Chặt Gỗ", "đốn gỗ", "war3mapImported/Unit_go.glb", "Attack"),
+        new("Hz6S", "I01Y", "Tơ Thần Bí", "Tơ Lụa", "kéo tơ", "war3mapImported/Unit_tolua.glb", "Spell Channel"),
+        new("D2NK", "I01Z", "Thuộc Da Thần Bí", "Thuộc Da", "thuộc da", "war3mapImported/Unit_thuocda.glb", "Spell Channel"),
+        // Bản gốc dùng Shimmerweed.mdl của WC3 (I07B), chuyển bằng tools/extract/src/extract-item-models.mjs.
+        new("KjFc", "I07B", "Thảo Dược Thần Bí", "Hái Thuốc", "hái thuốc", "Objects/InventoryItems/Shimmerweed/Shimmerweed.glb", "Spell Channel"),
     };
 
     public sealed record Region(int SkillIndex, int Tier, double MinX, double MinY, double MaxX, double MaxY)
