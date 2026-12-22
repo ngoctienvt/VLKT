@@ -7,7 +7,7 @@ public class HoatBatTests
         Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Content")));
 
     [Fact]
-    public void EveryHundredMatchPointsGivesTenChiChung()
+    public void EveryHundredPointsGivesChiChungAndMedalAcrossMatches()
     {
         var p = new ProgressionState();
         p.EnterActivityMatch(Guid.NewGuid());
@@ -18,24 +18,73 @@ public class HoatBatTests
         Assert.Equal(10, p.HiepNghiaChiChung);
         HoatBatRules.Gain(p, 200);
         Assert.Equal(30, p.HiepNghiaChiChung);
-        // S2W là phần dư theo trận: sang trận mới phải đủ lại 100 điểm.
+        // Phần dư 5 điểm còn nguyên khi vào trận mới.
         p.EnterActivityMatch(Guid.NewGuid());
-        HoatBatRules.Gain(p, 99);
+        Assert.Equal(305, p.HoatBat);
+        HoatBatRules.Gain(p, 94);
         Assert.Equal(30, p.HiepNghiaChiChung);
         HoatBatRules.Gain(p, 1);
         Assert.Equal(40, p.HiepNghiaChiChung);
+        Assert.Equal(4, p.HeroMedalsPending);
     }
 
     [Fact]
-    public void CappedGrantStopsAtFifteen()
+    public void SixteenKillsGiveOnePoint()
+    {
+        var p = new ProgressionState { HoatBat = 98 };
+        for (int i = 0; i < 31; i++) Assert.Empty(HoatBatRules.RecordKill(p));
+        Assert.Equal((99, 15), (p.HoatBat, p.ActivityKills));
+        p.EnterActivityMatch(Guid.NewGuid());
+        Assert.Contains("đạt 100 điểm", Assert.Single(HoatBatRules.RecordKill(p)));
+        Assert.Equal((100, 0, 10), (p.HoatBat, p.ActivityKills, p.HiepNghiaChiChung));
+    }
+
+    [Fact]
+    public void LastChestOpensNextCycleWithoutLimit()
     {
         var p = new ProgressionState();
-        HoatBatRules.Gain(p, 22, capped: true);
-        Assert.Equal(15, p.HoatBat);
+        var inv = new Inventory();
+        var chests = HoatBatRules.Milestones(Db.NpcCatalog).Select(s => s.MatchReward!).ToList();
+        HoatBatRules.Gain(p, 3 * HoatBatRules.CycleLength + 40);
+        for (int cycle = 1; cycle <= 3; cycle++)
+        {
+            foreach (var chest in chests)
+            {
+                Assert.True(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
+                Assert.True(chest.Claim(p, inv, Db, 1, out var msg), msg);
+            }
+            Assert.Equal((cycle, (3 - cycle) * 1500 + 40), (p.HoatBatCycles, p.HoatBat));
+            Assert.Equal(1, HoatBatRules.NextMilestone(p, Db.NpcCatalog)!.Value.index);
+        }
+        Assert.Equal(4540, p.TotalHoatBat);
+        Assert.Equal(45, p.HeroMedalsPending);
+        Assert.Equal(3 * 305, inv.Gold);
+        Assert.False(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
     }
 
     [Fact]
-    public void ChestFollowsMilestoneOrderAndTenThousandGate()
+    public void NextCycleGivesLichDuyetGiftButEnteringMatchDoesNot()
+    {
+        var p = new ProgressionState { ChuyenSinh = 5, HoatBat = 1510 };   // 500 điểm Lịch Duyệt + 15: cấp 5
+        p.EnterActivityMatch(Guid.NewGuid());
+        Assert.Equal(1510, p.HoatBat);
+        Assert.Equal(25, HoatBatRules.StartNextCycle(p));
+        Assert.Equal((1, 35), (p.HoatBatCycles, p.HoatBat));
+    }
+
+    [Fact]
+    public void OldSaveWithEveryChestClaimedMovesToNextCycle()
+    {
+        var p = new ProgressionState { HoatBat = 1620, TotalHoatBat = 12000 };
+        foreach (var m in HoatBatRules.Milestones(Db.NpcCatalog)) p.ClaimedRewards.Add(HoatBatRules.ClaimKey(m.MatchReward!.Points));
+        p.EnterActivityMatch(Guid.NewGuid());
+        Assert.Equal(1, p.HoatBatCycles);
+        Assert.Equal(1, HoatBatRules.NextMilestone(p, Db.NpcCatalog)!.Value.index);
+        Assert.Equal(0, p.HeroMedalsPending);   // không cấp bù huân chương
+    }
+
+    [Fact]
+    public void ChestFollowsMilestoneOrder()
     {
         var p = new ProgressionState();
         var milestones = HoatBatRules.Milestones(Db.NpcCatalog);
@@ -49,16 +98,11 @@ public class HoatBatTests
         Assert.Equal(2, HoatBatRules.NextMilestone(p, Db.NpcCatalog)!.Value.index);
         Assert.False(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
         foreach (var pts in new[] { 200, 300, 400, 600, 800, 1000 }) p.ClaimedRewards.Add($"hoatbat_{pts}");
-        p.HoatBat = 1300;
-        p.TotalHoatBat = 9999;
+        p.HoatBat = 1199;
         Assert.Equal(8, HoatBatRules.NextMilestone(p, Db.NpcCatalog)!.Value.index);
         Assert.False(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
-        p.TotalHoatBat = 10000;
+        p.HoatBat = 1200;
         Assert.True(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
-        p.ClaimedRewards.Add("hoatbat_1200");
-        p.ClaimedRewards.Add("hoatbat_1500");
-        Assert.Null(HoatBatRules.NextMilestone(p, Db.NpcCatalog));
-        Assert.False(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
     }
 
     [Fact]
@@ -100,8 +144,25 @@ public class HoatBatTests
         int n = run.ActiveStages.Count;
         for (int i = 1; i <= n; i++)
         {
-            Assert.Equal(15 + (i == n ? 15 : 0), run.TakeStageActivity());
+            Assert.Equal(17 + (i == n ? 21 : 0), run.TakeStageActivity());
             run.CompleteCurrentStage();
+        }
+    }
+
+    [Fact]
+    public void GuideListsRealPointsAndChestRewards()
+    {
+        var sources = HoatBatGuide.Sources(Db, 6);
+        // Sát Thủ Đường CS6: 18 ải × 5 + 15; Thiên Môn Trận: 5 ải × 12 + 15.
+        Assert.Equal("+105", sources.Single(s => s.Name == Db.Dungeons["sat_thu_duong"].Name).Points);
+        Assert.Equal("+75", sources.Single(s => s.Name == Db.Dungeons["thien_mon_tran"].Name).Points);
+        Assert.DoesNotContain(sources, s => s.Name == Db.Dungeons["mat_that_su_mon"].Name);
+        Assert.StartsWith("+3 đến +10", sources.Single(s => s.Name == "Boss Hoàng Kim").Points);
+        foreach (var chest in HoatBatRules.Milestones(Db.NpcCatalog))
+        {
+            var gifts = HoatBatGuide.ChestRewards(chest);
+            Assert.Matches(@"^\d+ +vàng$", gifts[0]);
+            Assert.True(gifts.Count >= 9);
         }
     }
 

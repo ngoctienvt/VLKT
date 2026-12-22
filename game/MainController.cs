@@ -327,7 +327,7 @@ public partial class MainController : Node3D
 
         if (OS.GetCmdlineUserArgs().Contains("baseline")) UiCapture.LegacyLook = true;
         var startArgs = OS.GetCmdlineUserArgs();
-        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("wuji-test") || startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("jump-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
+        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("wuji-test") || startArgs.Contains("mob-attack-smoke") || startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("jump-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
         Hud = new GameHud { Name = "GameHud" };
         AddChild(Hud);
         Hud.Initialize(this);
@@ -342,6 +342,11 @@ public partial class MainController : Node3D
         if (cmdArgs.Contains("chest-smoke"))
         {
             Net.RunChestSmoke(cmdArgs.Contains("server"));
+            return;
+        }
+        if (cmdArgs.Contains("mob-attack-smoke"))
+        {
+            RunMobAttackSmoke(cmdArgs);
             return;
         }
         if (cmdArgs.Contains("exp-smoke"))
@@ -774,6 +779,11 @@ public partial class MainController : Node3D
             {
                 bool isMoving = st.AnimState == "Walk" || distSq > 0.004f;
                 _forms.Apply(node, animator, delta);
+                if (_lookViews.TryGetValue(key, out var lookView))
+                {
+                    lookView.Update(isMoving, st.AnimState == "Death");
+                    animator.Riding = lookView.Riding;
+                }
                 animator.Update(delta, st.AnimState, st.ActionSeq, isMoving, st.MoveSpeedMps);
             }
         }
@@ -1024,6 +1034,7 @@ public partial class MainController : Node3D
                               : kind == "L" && f.Length > 8 ? f[8]
                               : kind == "C" && f.Length > 11 ? f[11]
                               : "";
+            string look = kind == "P" ? (f.Length > 16 ? f[16] : "") : kind == "C" ? unitTypeId : "";
             float facingDeg = 270f;
             if (kind == "M" && f.Length > 10 && float.TryParse(f[10], NumberStyles.Float, CultureInfo.InvariantCulture, out float fdM)) facingDeg = fdM;
             else if (kind == "P" && f.Length > 10 && float.TryParse(f[10], NumberStyles.Float, CultureInfo.InvariantCulture, out float fdP)) facingDeg = fdP;
@@ -1057,7 +1068,10 @@ public partial class MainController : Node3D
             if (bossLookChanged) _actorBossCs.Remove(key);
             bool eliteNow = kind == "M" && !isBoss && MobEliteRules.IsEliteName(name);
             bool eliteLookChanged = kind == "M" && _actorNodes.ContainsKey(key) && _actorEliteLook.Contains(key) != eliteNow;
-            if (sectChanged || bossLookChanged || eliteLookChanged)
+            // Đồng hành đổi hình thì dựng lại model; người chơi đổi ngoại hình chỉ thay phần gắn thêm (ApplyPlayerLook).
+            bool petLookChanged = kind == "C" && _actorNodes.ContainsKey(key) && _actorLooks.GetValueOrDefault(key, "") != look;
+            if (kind == "C") _actorLooks[key] = look;
+            if (sectChanged || bossLookChanged || eliteLookChanged || petLookChanged)
             {
                 _actorNodes[key].QueueFree();
                 _actorNodes.Remove(key);
@@ -1092,6 +1106,7 @@ public partial class MainController : Node3D
                 }
             }
 
+            if (kind == "P") ApplyPlayerLook(key, node, look);
             if (!newlyCreated && kind != "L" && _actorStates.TryGetValue(key, out var st))
             {
                 Vector2 snapDelta = new(targetPos.X - st.TargetPos.X, targetPos.Z - st.TargetPos.Z);
@@ -1144,6 +1159,8 @@ public partial class MainController : Node3D
             _actorSectIds.Remove(k);
             _actorBossCs.Remove(k);
             _actorEliteLook.Remove(k);
+            _lookViews.Remove(k);
+            _actorLooks.Remove(k);
         }
 
         var localSession = Net.LocalSession;
@@ -1363,7 +1380,9 @@ public partial class MainController : Node3D
         else if (kind == "C")
         {
             // Standard VLKT companion/pet model (Linh Nhi), or specific pet unitTypeId if provided
-            if (!string.IsNullOrEmpty(unitTypeId) && _unitModels.TryGetValue(unitTypeId, out var petMeta) && !string.IsNullOrWhiteSpace(petMeta.Glb))
+            if (PetLookModel(unitTypeId) is { } lookGlb)
+                glbRel = lookGlb;
+            else if (!string.IsNullOrEmpty(unitTypeId) && _unitModels.TryGetValue(unitTypeId, out var petMeta) && !string.IsNullOrWhiteSpace(petMeta.Glb))
                 glbRel = petMeta.Glb;
             else if (CuongThiData.ByUnit(unitTypeId) is { } petType)
                 glbRel = petType.Glb;
@@ -1424,7 +1443,8 @@ public partial class MainController : Node3D
             }
             else GD.PushWarning("[Wuji] GLB unavailable, using branch model.");
         }
-        realModel ??= VfxSidecarLoader.LoadModelWithVfx(fullGlb);
+        // Người chơi và hình đồng hành phát hạt đúng dữ liệu gốc, bám xương, nên không lơ lửng khi cưỡi thú.
+        realModel ??= kind == "P" || kind == "C" && PetLookModel(unitTypeId) != null ? VfxSidecarLoader.LoadModelWithMdxEmitters(fullGlb) : VfxSidecarLoader.LoadModelWithVfx(fullGlb);
         float visualHeight = 1.90f;
         if (realModel != null)
         {
@@ -1494,7 +1514,7 @@ public partial class MainController : Node3D
             modelRoot.AddChild(realModel);
             if (isElite) EliteLook.ApplyRim(realModel);
             // Bản gốc vẽ vũ khí bằng model rời gắn vào tay hero; gắn sau khi đo chiều cao để không lệch tỷ lệ.
-            if (kind == "P") HeroWeaponMounter.MountDefault(modelRoot, realModel, glbRel, World.RawDataDir);
+            if (kind == "P") RegisterLookView(key, sectId, modelRoot, realModel, glbRel);
         }
         else
         {
@@ -1698,9 +1718,14 @@ public partial class MainController : Node3D
             SpawnDamageText(x, y, z, dmg, isCrit);
             return;
         }
+        // Vết đánh và đạn của quái do MobAttackVfx vẽ theo loại quái.
+        if (skillId == "mob_attack")
+        {
+            SpawnDamageText(x, y, z, dmg, isCrit, taken: true);
+            return;
+        }
 
-        Color vfxColor = skillId == "mob_attack" ? new Color(1.0f, 0.22f, 0.15f)
-            : isCrit ? new Color(1.0f, 0.45f, 0.12f) : new Color(1.0f, 0.82f, 0.25f);
+        Color vfxColor = isCrit ? new Color(1.0f, 0.45f, 0.12f) : new Color(1.0f, 0.82f, 0.25f);
 
         var vfxRoot = new Node3D();
         AddChild(vfxRoot);
@@ -1722,7 +1747,7 @@ public partial class MainController : Node3D
         }
 
         // 1. GPUParticles3D martial-arts Qi burst (additive glowing sparks)
-        bool isBasicHit = skillId == "attack" || skillId == "mob_attack";
+        bool isBasicHit = skillId == "attack";
         var pMat = new ParticleProcessMaterial
         {
             EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere,
@@ -1771,7 +1796,7 @@ public partial class MainController : Node3D
         vfxRoot.AddChild(flash);
 
         // 3. Expanding & Fading Martial-Arts Shockwave Ring for skills
-        if (skillId != "attack" && skillId != "mob_attack")
+        if (skillId != "attack")
         {
             var ringMat = new StandardMaterial3D
             {
@@ -1799,7 +1824,7 @@ public partial class MainController : Node3D
             tw.TweenProperty(flash, "light_energy", 0.0f, 0.45f);
         }
 
-        SpawnDamageText(x, y, z, dmg, isCrit, skillId == "mob_attack");
+        SpawnDamageText(x, y, z, dmg, isCrit);
 
         GetTree().CreateTimer(0.8).Timeout += () => { if (IsInstanceValid(vfxRoot)) vfxRoot.QueueFree(); };
     }

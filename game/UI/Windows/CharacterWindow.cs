@@ -70,6 +70,9 @@ public partial class CharacterWindow : GameWindow
         var titles = new Button { Text = "Danh Hiệu", FocusMode = Control.FocusModeEnum.None };
         titles.Pressed += () => _main.Ui.Windows.Open("titles");
         row.AddChild(titles);
+        var rank = new Button { Text = "Lịch Duyệt", FocusMode = Control.FocusModeEnum.None };
+        rank.Pressed += () => _main.Ui.Windows.Open("lichduyet");
+        row.AddChild(rank);
         root.AddChild(row);
 
         var tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };

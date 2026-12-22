@@ -19,12 +19,9 @@ public sealed class MobCatalogEntry
     public bool IsObject { get; set; }
     public bool GrantsExperience => !IsStaticDummy && !IsObject;
 
-    // oHd6 counts eligible kills for the match reward. Experience is decided by KillExperience.
-    public void RecordKill(ProgressionState state)
-    {
-        if (IsStaticDummy || NoKillReward) return;
-        if (state.MatchKills < int.MaxValue) state.MatchKills++;
-    }
+    // oHd6 lọc quái được tính cho hoạt bát. Kinh nghiệm do KillExperience quyết định.
+    public IEnumerable<string> RecordKill(ProgressionState state) =>
+        IsStaticDummy || NoKillReward ? Array.Empty<string>() : HoatBatRules.RecordKill(state);
 
     public bool IsStaticDummy { get; set; }
     public double MaxHp { get; set; } = 300;

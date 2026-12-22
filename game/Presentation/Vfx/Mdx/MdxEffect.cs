@@ -33,7 +33,7 @@ public partial class MdxEffect : Node3D
     private MdxEffect(float holdSeconds) { _holdMs = holdSeconds * 1000f; _holdForever = holdSeconds < 0; }
 
     /// <summary>Dựng hiệu ứng từ file glb; trả null nếu thiếu file. Model chỉ có pha Death sẽ chạy Death ngay (giống AddSpecialEffect rồi DestroyEffect liền).</summary>
-    public static MdxEffect? Create(string glbPath, float holdSeconds)
+    public static MdxEffect? Create(string glbPath, float holdSeconds, bool followScale = false)
     {
         if (!Templates.TryGetValue(glbPath, out var t) || !GodotObject.IsInstanceValid(t.scene))
         {
@@ -44,7 +44,7 @@ public partial class MdxEffect : Node3D
             t = (scene, sc);
             Templates[glbPath] = t;
         }
-        var fx = new MdxEffect(holdSeconds) { _sc = t.sc ?? new MdxSidecar() };
+        var fx = new MdxEffect(holdSeconds) { _sc = t.sc ?? new MdxSidecar(), FollowScale = followScale };
         fx._scene = (Node3D)t.scene.Duplicate();
         fx.AddChild(fx._scene);
         fx._anim = FindAnimationPlayer(fx._scene);
@@ -156,21 +156,21 @@ public partial class MdxEffect : Node3D
 
     private void BuildEmitters()
     {
-        foreach (var d in _sc.ParticleEmitters2) _pe.Add(new MdxParticleEmitter(d, _sc, this, Binder(d.Name, d.Pivot)));
-        foreach (var d in _sc.RibbonEmitters) _re.Add(new MdxRibbonEmitter(d, _sc, this, Binder(d.Name, d.Pivot)));
+        var skel = FindSkeleton(_scene);
+        foreach (var d in _sc.ParticleEmitters2) _pe.Add(new MdxParticleEmitter(d, _sc, this, Binder(this, skel, d.Name, d.Pivot), FollowScale));
+        foreach (var d in _sc.RibbonEmitters) _re.Add(new MdxRibbonEmitter(d, _sc, this, Binder(this, skel, d.Name, d.Pivot)));
     }
 
     /// <summary>Vị trí/hướng của nút phát: xương cùng tên nếu có (đi theo hoạt hoạ), nếu không thì điểm gốc cố định của model.</summary>
-    private Func<Transform3D> Binder(string name, float[] pivot)
+    internal static Func<Transform3D> Binder(Node3D root, Skeleton3D? skel, string name, float[] pivot)
     {
-        var skel = FindSkeleton(_scene);
         int bone = skel?.FindBone(name) ?? -1;
         if (skel != null && bone >= 0) return () => skel.GlobalTransform * skel.GetBoneGlobalPose(bone);
         var local = new Vector3(pivot[0], pivot[1], pivot[2]);
-        return () => GlobalTransform * new Transform3D(Basis.Identity, local);
+        return () => root.GlobalTransform * new Transform3D(Basis.Identity, local);
     }
 
-    private static Skeleton3D? FindSkeleton(Node n)
+    internal static Skeleton3D? FindSkeleton(Node n)
     {
         if (n is Skeleton3D s) return s;
         foreach (var c in n.GetChildren()) { var r = FindSkeleton(c); if (r != null) return r; }
@@ -198,6 +198,8 @@ public partial class MdxEffect : Node3D
 
     /// <summary>Hệ số tốc độ chạy hoạt hoạ, hạt và dải (BlzSetSpecialEffectTimeScale).</summary>
     public float TimeScale { get; set; } = 1f;
+    /// <summary>true = cỡ hạt đi theo cỡ của nhân vật mang hiệu ứng (ngoại hình); false = cỡ gốc của map (chiêu thức). Đặt trước khi vào scene.</summary>
+    public bool FollowScale { get; init; }
 
     public void Destroy()
     {

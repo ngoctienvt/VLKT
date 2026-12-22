@@ -48,10 +48,10 @@ public partial class CoopNetworkManager
         player.MoveWaypoints.Clear();
         player.AutoAttackTargetMobId = "";
         player.OpeningChest = loot.LootId;
-        player.ChestSeconds = player.ChestTotal = GatherNodes.ChannelSeconds;
+        player.ChestSeconds = player.ChestTotal = GatherNodes.Seconds(player.Progression);
         player.ChestLabel = GatherNodes.WorkLabel(node.Region.Skill);
         player.Entity.FaceTowards(loot.X, loot.Z);
-        player.Entity.TriggerAction(GatherNodes.WorkAnimState(node.Region.Skill), GatherNodes.ChannelSeconds + 0.5);
+        player.Entity.TriggerAction(GatherNodes.WorkAnimState(node.Region.Skill), player.ChestTotal + 0.5);
         if (announce) SendSystemMsgToPeer(player.PeerId, "Bắt đầu thu thập nguyên liệu!");
     }
 

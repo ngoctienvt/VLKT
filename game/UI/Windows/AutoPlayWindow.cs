@@ -374,8 +374,8 @@ public partial class AutoPlayWindow : GameWindow
         }
         else if (rb == "mount")
         {
-            bool mounted = e.GetEffectiveStats().IsMounted || s.Inventory.Equipped.ContainsKey(EquipSlot.Mount);
-            string txt = mounted ? "Thú cưỡi: Đang cưỡi" : "Thú cưỡi: CHƯA CƯỠI NGỰA (chiêu kỵ sẽ bị chặn)";
+            bool mounted = NgoaiHinhRules.IsRiding(s.Progression, e, s.Inventory.Equipped.ContainsKey(EquipSlot.Mount));
+            string txt = mounted ? "Thú cưỡi: Đang cưỡi" : "Thú cưỡi: CHƯA CƯỠI (chiêu kỵ sẽ bị chặn), nhấn " + Keybinds.Label("ride") + " để lên";
             _resourceBox.AddChild(ScreenKit.Text(txt, VlktTheme.FontSmall, mounted ? UiColors.Good : UiColors.Error));
         }
         else if (rb == "dance")

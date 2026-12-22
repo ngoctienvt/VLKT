@@ -14,7 +14,8 @@ public partial class CoopNetworkManager
     /// </summary>
     private void GrantKillExperience(PlayerSession killer, CombatEntity mob, MobCatalogEntry? unit)
     {
-        unit?.RecordKill(killer.Progression);
+        if (unit != null)
+            foreach (var line in unit.RecordKill(killer.Progression)) SendSystemMsgToPeer(killer.PeerId, line);
         if (mob.IsStaticDummy || unit is { GrantsExperience: false }) return;
 
         bool shared = mob.IsBoss || mob.IsElite;
@@ -24,6 +25,7 @@ public partial class CoopNetworkManager
         foreach (var s in shared ? KillExperienceReceivers(killer, mob) : new List<PlayerSession> { killer })
         {
             long gain = KillExperience.For(target, s.Entity.Level, s.Progression.ChuyenSinh, s.Entity.GetEffectiveStats().ExpBonusPct);
+            gain = KyTranCacRules.KillExp(s.Progression, gain);
             s.Progression.AddExp(s.Entity, gain, out int levels);
             if (shared) SendSystemMsgToPeer(s.PeerId, $"Hạ {mob.Name}: +{gain:N0} kinh nghiệm.");
             if (levels > 0) AnnounceLevelUp(s, levels);

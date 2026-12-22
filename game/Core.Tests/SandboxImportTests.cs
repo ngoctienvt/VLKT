@@ -68,12 +68,12 @@ public class SandboxImportTests
     }
 
     [Theory]
-    [InlineData("tang_kiem",10,8,7,15,15,8)]
-    [InlineData("thai_hu",8,15,10,8,15,15)]
+    [InlineData("tang_kiem",10,8,7,16,20,8)]
+    [InlineData("thai_hu",8,15,10,8,18,15)]
     [InlineData("thien_mon_tran",3,5,5,9,12,5)]
-    [InlineData("thu_vien_thach_co",7,6,5,13,15,6)]
-    [InlineData("nhat_pham_duong",8,5,5,14,15,5)]
-    [InlineData("luong_son_bac",8,13,9,14,15,13)]
+    [InlineData("thu_vien_thach_co",7,6,5,13,16,6)]
+    [InlineData("nhat_pham_duong",8,5,5,14,17,5)]
+    [InlineData("luong_son_bac",8,13,9,14,17,13)]
     public void ActivityUsesMapCheckpointsAndSkipsWaveOnlyStages(string id,int cs,int stages,
         int checkpoint,int regular,int bonus,int lastPaid)
     {
@@ -91,8 +91,8 @@ public class SandboxImportTests
     [Theory]
     [InlineData(2,3,11)]
     [InlineData(5,4,14)]
-    [InlineData(12,8,15)]
-    public void AssassinStagesPayActivityOnceAndCapFinalBonusSeparately(int cs,int regular,int bonus)
+    [InlineData(12,8,21)]
+    public void AssassinStagesPayActivityOnceWithUncappedFinalBonus(int cs,int regular,int bonus)
     {
         var run = new DungeonInstance(Db.Dungeons["sat_thu_duong"], DungeonDifficulty.Normal, cs);
         var state = new ProgressionState();
@@ -117,11 +117,11 @@ public class SandboxImportTests
         var units = Db.Sandbox!.Units;
         units["n0DJ"].RecordKill(state);
         units["n0FN"].RecordKill(state);
-        Assert.Equal(0,state.MatchKills);
+        Assert.Equal(0,state.ActivityKills);
         units["n068"].RecordKill(state);
         state.ChuyenSinh=3;
         units["n068"].RecordKill(state);
-        Assert.Equal(2,state.MatchKills);
+        Assert.Equal(2,state.ActivityKills);
     }
 
     [Fact]

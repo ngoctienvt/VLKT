@@ -279,7 +279,12 @@ public sealed class BuffCatalog
         else if (f.Contains("confuse")) guess.Control = ControlStatus.Confuse;
         else if (f.Contains("wound")) guess.Control = ControlStatus.Wounded;
         else if (f.Contains("knock")) guess.Control = ControlStatus.Knockdown;
-        else if (f.StartsWith("dot") || f.Contains("poison")) { guess.TickDamage = 1; guess.TickInterval = 1; }
+        else if (f.StartsWith("dot") || f.Contains("poison")) 
+        {
+            guess.TickDamage = 1; guess.TickInterval = 1;
+            // Độc của đòn đánh quái / thú cưng ("dot_...") không nằm trong danh mục chiêu; máy khách chỉ nhận mã nên đặt tên ở đây.
+            if (f.StartsWith("dot")) { guess.IndependentInstances = true; guess.Name = name ?? "Trúng độc"; }
+        }
         return guess;
     }
 }

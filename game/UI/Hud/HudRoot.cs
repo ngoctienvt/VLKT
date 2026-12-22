@@ -144,14 +144,16 @@ public partial class HudRoot : Control
         Chat.Submit = txt => _main.Net.SendChatOrCommand(txt);
         Actions.CastKey = key => _main.CastHotkeySkill(key);
         Actions.UseItem = useItem;
+        Actions.ToggleRide = () => _main.Net.DoUiAction("ngoai_hinh", "ride");
         Actions.ToggleCompanion = () => _main.Net.DoUiAction("companion");
         Actions.ToggleAutoCast = skillId => _main.Net.DoUiAction("autocast", skillId);
         Actions.ToggleAutoSkill = skillId => _main.AutoPlay.ToggleSkillDisabled(skillId);
         Actions.CycleAutoTier = () => _main.AutoPlay.CycleTier();
         Actions.OpenAutoWindow = () => _main.Ui.Windows.Toggle("autoplay");
         Actions.LayoutChanged = () => Actions.Layout.Save(_hotbarPath);
+        Quests.SuMonTravel = to => _main.Net.DoUiAction("su_mon_go", to);
         Quests.OnClicked = () => OnMenu?.Invoke("quests");
-        HoatBat.Claim = () => _main.Net.DoUiAction("hoat_bat_chest");
+        HoatBat.Open = () => OnMenu?.Invoke("hoatbat");
         Zone.Rows = () => _main.Net.ChienTich;
         Quests.PlayerPos = () => _main.ActorInfos.Get(_main.LocalPeerKey) is { } me ? new Vector2(me.X, me.Z) : null;
         Map.QuestTargets = () => Quests.TargetPoints;

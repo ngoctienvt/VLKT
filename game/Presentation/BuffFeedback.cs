@@ -142,7 +142,8 @@ public partial class BuffFeedback : Node3D
         person.Seen = true;
         foreach (var t in person.Buffs.Values) t.Seen = false;
 
-        foreach (var sb in buffs)
+        // Độc cộng dồn có nhiều bản cùng mã, mỗi bản một hạn: gộp theo bản còn lâu nhất, không thì hạn nhảy qua lại và bị hiểu là vừa làm mới.
+        foreach (var sb in buffs.OrderByDescending(b => b.Remaining).DistinctBy(b => b.Def.Id).ToList())
         {
             // Resolve trả bản đầy đủ trong danh mục, mất OverrideElement của bản thật: lấy ngũ hành hiện tại trước.
             string current = sb.Element is { Length: > 0 } ? sb.Element : sb.Def.OverrideElement?.ToString() ?? "";
@@ -163,7 +164,7 @@ public partial class BuffFeedback : Node3D
                 tr.AppliedAt = _clock;
                 Burst(person, tr, isLocalHero, showNames);
             }
-            else if (sb.Remaining > tr.LastRemaining + 0.75)
+            else if (sb.Remaining > tr.LastRemaining + 0.75 && !sb.Def.IndependentInstances)
             {
                 // Dùng lại / làm mới buff: loé lại (không dựng lại hào quang).
                 tr.AppliedAt = _clock;

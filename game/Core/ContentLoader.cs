@@ -107,6 +107,7 @@ public sealed class ContentDatabase
             foreach (var s in kit.All()) db.Skills[s.Id] = s;
             MobSkillCatalog.Register(kit);
         });
+        LoadList<MobAttackDef>("mob-attacks.json", MobAttackCatalog.Register);
         LoadList<ItemDefinition>("items.json", x =>
         {
             if (!Enum.IsDefined(x.Category)) throw new InvalidDataException($"Invalid category for {x.Id}");

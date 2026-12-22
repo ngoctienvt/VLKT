@@ -4,6 +4,8 @@ import {buildTierGear,bindJewelUpgrades} from './shop-tier-gear.mjs';
 import {bindKimXa} from './shop-kim-xa.mjs';
 import {buildRings} from './shop-rings.mjs';
 import {bindShopResources} from './shop-resources.mjs';
+import {applyActivityCycleTexts} from './activity-cycle-texts.mjs';
+import {removeVipTexts} from './remove-vip-texts.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -155,7 +157,7 @@ function build(){
       if(points>=400)rewards[byMap.get(452).runtimeId]=1;
       if(points>=800)rewards[byMap.get(185).runtimeId]=1;
       const guildFund=number(/- (\d+) Ngân Phiếu/)*number(/Ngân Phiếu (\d+)/)*(text.includes('Vạn Lượng')?10000:1);
-      slot.matchReward={points,kills:Number(text.match(/tiêu diệt (\d+)/)?.[1]??0),gold:number(/- (\d+)\s+vàng/),
+      slot.matchReward={points,gold:number(/- (\d+)\s+vàng/),
         energy:number(/- (\d+) chân khí/),merit:number(/- (\d+) công trạng/),guildFund,rewards};
       slot.actionKind='activity_match';slot.outputItemId='';slot.reqMaterials=[];
       continue;
@@ -462,6 +464,8 @@ function build(){
     recovery[branch-1]={hp:Number(hp[1]),mp};
   }
   assert.equal(recovery.filter(Boolean).length,19);
+  applyActivityCycleTexts(npc);
+  removeVipTexts(npc);
   const packageText=JSON.stringify({version:8,recovery,materialNames,craftedGear,gearPools:crafting.pools,legacyGear,tierGear,assassinWeapons,thaiHu,rings,potions,stealItems,additions,units:Object.fromEntries(units),npc,links,quests,
     grants:rewards.grants.map(({source,...grant})=>grant),worldItems:rewards.worldItemCreationSource.sites.map(({source,...site})=>site)})+'\n';
 

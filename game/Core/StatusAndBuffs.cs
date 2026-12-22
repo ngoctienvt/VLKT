@@ -82,6 +82,8 @@ public sealed class BuffDefinition
     public int TickNoKhiGain { get; set; }
     /// <summary>sU4u: buff mất khi ô Tụ Khí (Sne) về 0 (Thất Bảo Quyền Pháp OdaB), không theo thời gian.</summary>
     public bool EndsWhenNoKhiZero { get; set; }
+    /// <summary>Nhịp sát thương chỉ gây khi người gắn còn sống (z0B dừng bộ đếm khi kẻ đánh chết).</summary>
+    public bool TickNeedsLivingSource { get; set; }
     /// <summary>Miễn dịch chính xác các loại khống chế trong mask này (vd. TLTT Vô Trần: Choáng|Hỗn loạn|Tê liệt|Phong bế).</summary>
     public ControlStatus ImmuneControls { get; set; } = ControlStatus.None;
     /// <summary>Mỗi nhịp TickInterval lăn CleanseChancePct (%) để gỡ các khống chế này khỏi người mang (CBB Nê Thu Công pF57).</summary>
@@ -216,7 +218,7 @@ public sealed class BuffDefinition
         DamageNegateChancePct = DamageNegateChancePct, IndependentInstances = IndependentInstances, FullHealOnTick = FullHealOnTick,
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
-        TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain, EndsWhenNoKhiZero = EndsWhenNoKhiZero,
+        TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain, EndsWhenNoKhiZero = EndsWhenNoKhiZero, TickNeedsLivingSource = TickNeedsLivingSource,
         ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, TickPaidStat = TickPaidStat, TickPaidStatGain = TickPaidStatGain, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AttackedHealChancePct = AttackedHealChancePct, AttackedHealPctMaxHp = AttackedHealPctMaxHp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,

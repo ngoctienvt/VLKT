@@ -76,8 +76,7 @@ public partial class CoopNetworkManager
         _eliteLife[elite.Id] = EliteLifetimeSeconds;
         Godot.GD.Print($"[ELITE] sinh {elite.Name} ({elite.Id}) HP={elite.CurrentHp:F0} cách người chơi {double.Hypot(elite.X - player.Entity.X, elite.Z - player.Entity.Z):F0} m");
 
-        foreach (var p in players.Where(p => double.Hypot(p.Entity.X - elite.X, p.Entity.Z - elite.Z) <= 80.0))
-            SendSystemMsgToPeer(p.PeerId, $"{elite.Name} vừa xuất hiện gần đây! Hạ nó trong 5 phút để nhận thưởng lớn.");
+        // Tinh Anh không phát thông báo khi xuất hiện. Người chơi nhận biết qua bản đồ và tên trên đầu.
     }
 
     /// <summary>Bạc và vật phẩm thêm khi hạ quái Tinh Anh sự kiện. Kinh nghiệm do GrantKillExperience lo.</summary>
