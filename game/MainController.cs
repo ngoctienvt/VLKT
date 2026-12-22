@@ -187,6 +187,7 @@ public partial class MainController : Node3D
 
         Wc3Cam = new Wc3Camera { Name = "Wc3Camera", GroundHeightAt = (x, z) => World.SampleActorHeight(x, z) };
         AddChild(Wc3Cam);
+        Graphics.StartOutdoorCycle(World, Wc3Cam);
 
         _actorsRoot = new Node3D { Name = "Actors" };
         AddChild(_actorsRoot);
@@ -331,6 +332,7 @@ public partial class MainController : Node3D
         Hud = new GameHud { Name = "GameHud" };
         AddChild(Hud);
         Hud.Initialize(this);
+        LivingWorld.Install(this);
         if (UseFrontEnd)
         {
             Ui.StartFrontEnd();

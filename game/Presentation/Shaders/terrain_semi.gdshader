@@ -18,6 +18,9 @@ uniform sampler2D shadow_map : filter_linear, repeat_disable;
 uniform sampler2D border_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable; // dải viền: hoa văn chạy ngang
 uniform sampler2D border_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 
+uniform float wetness = 0.0;
+uniform float cloud_cover = 0.0;
+uniform float rain_rate = 0.0;
 uniform bool has_atlas = false;
 uniform bool has_border = false;
 uniform float border_width_cells = 0.32;   // bề rộng viền tính theo ô (1 ô = 2 m), như dải viền trong hình chuyển tiếp WC3
@@ -343,6 +346,35 @@ void fragment() {
         float dapple = (mottling - 0.5) * 0.31 * under_tree;
         albedo *= max(vec3(0.28), vec3(1.0 + dapple) - canopy.r * vec3(0.66,0.58,0.49));
         albedo *= mix(vec3(1.0), vec3(0.95,0.95,0.96), canopy.b);
+    }
+
+    // Bóng mây và lớp nước mỏng trên nền cứng. Hai thang nhiễu phá cạnh vũng nước.
+    if (cloud_cover > 0.001) {
+        vec2 sky_uv = world_xz*.047 - vec2(.049,.023)*TIME;
+        float cloud = value_noise(sky_uv)*.74 + value_noise(sky_uv*2.4)*.26;
+        albedo *= 1.-cloud_cover*smoothstep(.31,.77,cloud);
+    }
+    if (wetness > .001 || rain_rate > .001) {
+        float slab = smoothstep(.83,.985,slope)*(1.-.85*blade);
+        float basin = value_noise(world_xz*.65)*.62 + value_noise(world_xz*2.55)*.38;
+        float puddle = slab*smoothstep(.46,.7,basin)*wetness;
+        albedo *= 1.-wetness*(.11+.19*slab)-.15*puddle;
+        rough = mix(rough, .43, slab*wetness);
+        rough = mix(rough, .23, puddle);
+        n_world = normalize(mix(n_world,N,puddle*.81));
+        float sheen = pow(1.-clamp(dot(n_world,normalize(CAMERA_POSITION_WORLD-v_world_pos)),0.,1.),2.);
+        albedo += vec3(.14,.22,.32)*puddle*(.27+sheen);
+        if (rain_rate > .001) {
+            vec2 grid = world_xz*1.85;
+            float rnd = hash12(floor(grid));
+            vec2 xy = fract(grid)-.5 + .27*vec2(sin(rnd*53.),cos(rnd*89.));
+            float age = fract(TIME*(1.33+rnd*.65)+rnd*71.);
+            float ring = (1.-smoothstep(.001,.033,abs(length(xy)-age*.30))) * (1.-age);
+            ring *= smoothstep(.03,.22,age)*rain_rate*slab*(.44+.56*puddle);
+            n_world.xz += ring*xy*.7;
+            n_world = normalize(n_world);
+            albedo += vec3(.18,.26,.33)*ring;
+        }
     }
     ALBEDO = albedo;
     NORMAL = normalize((VIEW_MATRIX * vec4(n_world, 0.0)).xyz);

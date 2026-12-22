@@ -20,6 +20,7 @@ uniform float wave_normal_strength = 0.74;
 uniform float foam_width = 0.080;         // mét độ sâu có bọt quanh bờ
 uniform float vertex_wave_height = 0.04;
 
+uniform float rain_rate = 0.0;
 varying vec3 v_world;
 
 float hash21(vec2 p) {
@@ -113,6 +114,14 @@ void fragment() {
         reflected += 1.0-smoothstep(-0.65,0.11,delta);
     }
     col *= mix(vec3(1.0), vec3(0.48,0.56,0.67), clamp(reflected*0.43,0.0,1.0));
+    if (rain_rate > .001) {
+        vec2 cell = v_world.xz * 1.3;
+        float seed = hash21(floor(cell));
+        float age = fract(TIME*(1.35+.58*seed)+seed*92.);
+        vec2 d = fract(cell)-.5 + .18*vec2(cos(seed*62.),sin(seed*43.));
+        float ring = (1.-smoothstep(.003,.027,abs(length(d)-.36*age)))*(1.-age);
+        col += vec3(.15,.28,.32)*rain_rate*ring*smoothstep(.02,.22,age);
+    }
     ALBEDO = col;
     ALPHA = smoothstep(0.0, 0.12, thickness); // độ trong do khúc xạ screen_tex đảm nhận; mép bờ mờ dần để không lộ cạnh lưới
     ROUGHNESS = mix(0.485, 0.70, foam);
