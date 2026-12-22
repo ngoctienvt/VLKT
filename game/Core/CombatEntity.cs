@@ -17,6 +17,8 @@ public sealed class CombatEntity
     /// <summary>Quái Tinh Anh (map gốc zzl / ability Dl9M), xem <see cref="MobEliteRules"/>.</summary>
     public bool IsElite { get; set; }
     public bool IsStaticDummy { get; set; }
+    /// <summary>Số người chơi đang tính vào độ khó của quái này; đổi qua <see cref="CoopBalance.SetPartySize"/>.</summary>
+    public int PartySize { get; internal set; } = 1;
     public bool IsInternalAttack { get; set; }
     public int Team { get; set; } // 0 = players/allies, 1 = hostile
 
@@ -167,6 +169,7 @@ public sealed class CombatEntity
             stats = CombatStats.Compute(BaseStats, Potentials, allMods, rules, startPot);
         }
         stats.IsStaticDummy = IsStaticDummy;
+        if (PartySize > 1) CoopBalance.Apply(this, stats);
         foreach (var b in Buffs.ActiveBuffs)
             if (b.Def.OverrideElement is { } ovEl) stats.Element = ovEl;
         return stats;

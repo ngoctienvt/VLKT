@@ -80,31 +80,30 @@ public partial class CoopNetworkManager
                 SendSystemMsgToPeer(p.PeerId, $"Phần thưởng đánh bại {mob.Name}: {party.DanhVong} danh vọng, {party.Silver} bạc");
             }
 
-        var kenv = BuildRepeatableEnv(killer);
-        kenv.State.EnterMatch(killer.Progression.ActivityMatchId);
-        kenv.GiveBac(rw.KillerSilver);
-        int b2 = KinhMachCatalog.ResolveWc3SectIndex(killer.Entity.SectId, killer.Entity.Branch);
-        var drops = WorldBossRewards.Roll(rw, _rng, () => EventNpcRules.RollTuyetThe(kenv.State, b2, _rng));
-        foreach (var (slot, qty) in drops.Stones)
+        BuildRepeatableEnv(killer).GiveBac(rw.KillerSilver);
+        // Cùng hạt giống nên cả đội ra cùng món; phù Tuyệt Thế chỉ đổi vũ khí của người đang dùng phù.
+        int seed = _rng.Next(), weaponSeed = _rng.Next();
+        foreach (var p in LootRecipients(killer, mob))
         {
-            EventItemRules.GiveStone(kenv, slot, qty);
-            SendSystemMsgToPeer(killer.PeerId, $"Nhận được {qty} {(slot == 1 ? "Mảnh Thiên Thạch" : slot == 2 ? "Thiên Thạch" : "Thiên Thạch Tinh Thạch")}!");
-        }
-
-        int k = 0;
-        foreach (int jass in drops.Items)
-        {
-            string? id = ResolveJassItem(jass);
-            if (id == null) { GD.Print($"[WORLDBOSS] thiếu vật phẩm JASS {jass}"); continue; }
-            var def = Content.Items.GetValueOrDefault(id);
-            var loot = new GroundLoot
+            var env = BuildRepeatableEnv(p);
+            env.State.EnterMatch(p.Progression.ActivityMatchId);
+            int b2 = KinhMachCatalog.ResolveWc3SectIndex(p.Entity.SectId, p.Entity.Branch);
+            var weaponRng = new Random(weaponSeed);
+            var drops = WorldBossRewards.Roll(rw, new Random(seed), () => EventNpcRules.RollTuyetThe(env.State, b2, weaponRng));
+            foreach (var (slot, qty) in drops.Stones)
             {
-                ZoneId = killer.ZoneId, ItemId = id, Quantity = 1, DisplayName = def?.Name ?? id,
-                Rarity = def?.Rarity ?? ItemRarity.Green,
-                X = mob.X + Math.Cos(k * 2.1) * 1.5, Z = mob.Z + Math.Sin(k * 2.1) * 1.5
-            };
-            GroundLoots[loot.LootId] = loot;
-            k++;
+                EventItemRules.GiveStone(env, slot, qty);
+                SendSystemMsgToPeer(p.PeerId, $"Nhận được {qty} {(slot == 1 ? "Mảnh Thiên Thạch" : slot == 2 ? "Thiên Thạch" : "Thiên Thạch Tinh Thạch")}!");
+            }
+
+            int k = 0;
+            foreach (int jass in drops.Items)
+            {
+                string? id = ResolveJassItem(jass);
+                if (id == null) { GD.Print($"[WORLDBOSS] thiếu vật phẩm JASS {jass}"); continue; }
+                DropForEach(new[] { p }, killer.ZoneId, id, 1, mob.X + Math.Cos(k * 2.1) * 1.5, mob.Z + Math.Sin(k * 2.1) * 1.5);
+                k++;
+            }
         }
     }
 }

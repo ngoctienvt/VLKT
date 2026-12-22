@@ -879,20 +879,20 @@ public partial class CoopNetworkManager
             if (mob.Id.EndsWith(targetSuffix) && ActiveDungeon.RemainingWaveMobs > 1)
             {
                 BroadcastChatAll("[Thiên Môn Trận]", "Phá hủy trúng trận nhãn, tự động hồi phục và tăng thêm 30% sinh lực!");
-                double newHp = mob.GetEffectiveStats().MaxHp * 1.3;
+                double newHp = mob.GetEffectiveStats().MaxHp / CoopBalance.HpMult(mob) * 1.3; // máu gốc, chưa tính số người
                 foreach (var kv in Mobs)
                 {
                     if (kv.Key.StartsWith("dg_mob_") && kv.Value.entity.IsAlive)
                     {
                         kv.Value.entity.BaseStats.MaxHp = Math.Max(kv.Value.entity.BaseStats.MaxHp, newHp);
-                        kv.Value.entity.CurrentHp = kv.Value.entity.BaseStats.MaxHp;
+                        kv.Value.entity.CurrentHp = kv.Value.entity.GetEffectiveStats().MaxHp;
                     }
                 }
                 var respawnedId = SpawnSingleDungeonMob(ActiveDungeonZoneId, stg, mob.UnitTypeId, mob.HomeX, mob.HomeZ, 0.5, "drop_tmt_mob", "dg_mob_", fixedSuffix: _dgMechanicTargetIndex);
                 if (Mobs.TryGetValue(respawnedId, out var entry))
                 {
                     entry.entity.BaseStats.MaxHp = newHp;
-                    entry.entity.CurrentHp = newHp;
+                    entry.entity.CurrentHp = entry.entity.GetEffectiveStats().MaxHp;
                 }
                 return true; // KHÔNG trừ RemainingWaveMobs
             }
@@ -1106,6 +1106,7 @@ public partial class CoopNetworkManager
             }.WithJassMobStats(cat?.RawLevel ?? ActiveDungeon.Def.ReqLevel, Math.Max(cat?.ChuyenSinh ?? 0, ActiveDungeon.EffectiveChuyenSinh), false, scaled: true),
             CurrentHp = gHp
         };
+        UpdatePartyScaling(ent);
         Mobs[ent.Id] = (ent, BuildMobAi(unitId), zoneId, 0.0);
         return mobId;
     }
@@ -1159,6 +1160,7 @@ public partial class CoopNetworkManager
                 baseChuyenSinh: bossCat?.ChuyenSinh ?? 0),
             CurrentHp = bossHp
         };
+        UpdatePartyScaling(boss);
         Mobs[boss.Id] = (boss, BuildMobAi(bossUnitId), zoneId, 0.0);
         BroadcastChatAll("[Phụ Bản]", $"[Boss] {bossName} đã xuất hiện tại {stg.Name}!");
     }

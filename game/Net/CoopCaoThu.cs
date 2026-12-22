@@ -127,21 +127,19 @@ public partial class CoopNetworkManager
             env.GiveHoatBat(rw.HoatBat);
         }
 
-        int b2 = KinhMachCatalog.ResolveWc3SectIndex(killer.Entity.SectId, killer.Entity.Branch);
-        int k = 0;
-        foreach (int jass in CaoThuMonPhaiEvent.Drops(entry.Index, cs, b2, _rng))
+        // Cùng hạt giống nên trang bị giống nhau; sách môn phái xét theo phái của từng người.
+        int seed = _rng.Next();
+        foreach (var p in LootRecipients(killer, mob))
         {
-            string? id = ResolveJassItem(jass);
-            if (id == null) { GD.Print($"[CAOTHU] thiếu vật phẩm JASS {jass}"); continue; }
-            var def = Content.Items.GetValueOrDefault(id);
-            var loot = new GroundLoot
+            int b2 = KinhMachCatalog.ResolveWc3SectIndex(p.Entity.SectId, p.Entity.Branch);
+            int k = 0;
+            foreach (int jass in CaoThuMonPhaiEvent.Drops(entry.Index, cs, b2, new Random(seed)))
             {
-                ZoneId = killer.ZoneId, ItemId = id, Quantity = 1, DisplayName = def?.Name ?? id,
-                Rarity = def?.Rarity ?? ItemRarity.Green,
-                X = mob.X + Math.Cos(k * 2.1) * 1.5, Z = mob.Z + Math.Sin(k * 2.1) * 1.5
-            };
-            GroundLoots[loot.LootId] = loot;
-            k++;
+                string? id = ResolveJassItem(jass);
+                if (id == null) { GD.Print($"[CAOTHU] thiếu vật phẩm JASS {jass}"); continue; }
+                DropForEach(new[] { p }, killer.ZoneId, id, 1, mob.X + Math.Cos(k * 2.1) * 1.5, mob.Z + Math.Sin(k * 2.1) * 1.5);
+                k++;
+            }
         }
         PushAllPlayerStates();
         OnPlayerStateChanged?.Invoke();

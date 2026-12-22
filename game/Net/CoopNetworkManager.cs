@@ -842,6 +842,7 @@ public partial class CoopNetworkManager : Node
             if (!nearAnyPlayer && !ai.NeedsTickWithoutPlayers) continue;
 
             mob.Tick(delta);
+            UpdatePartyScaling(mob);
             _activeMobs.Add(mob);
             if (!mob.IsStaticDummy)
             {
@@ -1452,6 +1453,7 @@ public partial class CoopNetworkManager : Node
 
         // Static dummy (Cọc Gỗ, Cơ Quan Mộc Nhân, Tháp Canh...) không rớt đồ hay tiền.
         bool currencyAwarded = false;
+        var recipients = LootRecipients(killer, mob);
         if (!mob.IsStaticDummy)
         {
             string dropId = !string.IsNullOrEmpty(mob.DropTableId) ? mob.DropTableId : (def?.DropTableId ?? "");
@@ -1462,44 +1464,49 @@ public partial class CoopNetworkManager : Node
                 int effectiveCs = isDungeonEntity && ActiveDungeon != null ? ActiveDungeon.EffectiveChuyenSinh : killer.Entity.ChuyenSinh;
                 if (isDungeonEntity && ActiveDungeon != null)
                 {
-                    if (DungeonRewards.Manual(mob.UnitTypeId, killer.Entity.ChuyenSinh, effectiveCs) is int book
-                        && ResolveJassItem(book) is { } id)
+                    foreach (var p in recipients)
                     {
-                        DungeonRewards.Give(killer.Inventory, id);
-                        SendSystemMsgToPeer(killer.PeerId, $"Thưởng phụ bản: {Content.Items[id].Name}.");
-                        GD.Print($"[DungeonLoot] unit={mob.UnitTypeId} manual={book} peer={killer.PeerId}");
+                        if (DungeonRewards.Manual(mob.UnitTypeId, p.Entity.ChuyenSinh, effectiveCs) is not int book
+                            || ResolveJassItem(book) is not { } id) continue;
+                        DungeonRewards.Give(p.Inventory, id);
+                        SendSystemMsgToPeer(p.PeerId, $"Thưởng phụ bản: {Content.Items[id].Name}.");
+                        GD.Print($"[DungeonLoot] unit={mob.UnitTypeId} manual={book} peer={p.PeerId}");
                         currencyAwarded = true;
                     }
                     if (ActiveDungeon.Def.Id == "cuu_tang_yeu_thap" && mob.IsBoss && _rng.Next(101) <= 15
                         && ResolveJassItem(451) is { } notebook)
                     {
-                        DungeonRewards.Give(killer.Inventory, notebook);
+                        foreach (var p in recipients) DungeonRewards.Give(p.Inventory, notebook);
                         currencyAwarded = true;
                     }
                     if (dropId == "drop_npd_chest")
                     {
-                        string reward = DungeonRewards.OpenNhatPhamChest(killer.Inventory, killer.Progression, _rng);
-                        SendSystemMsgToPeer(killer.PeerId, $"Bảo Rương Nhất Phẩm Đường: {reward}.");
-                        GD.Print($"[DungeonLoot] chest={dropId} peer={killer.PeerId} reward={reward}");
+                        int chestSeed = _rng.Next();
+                        foreach (var p in recipients)
+                        {
+                            string reward = DungeonRewards.OpenNhatPhamChest(p.Inventory, p.Progression, new Random(chestSeed));
+                            SendSystemMsgToPeer(p.PeerId, $"Bảo Rương Nhất Phẩm Đường: {reward}.");
+                            GD.Print($"[DungeonLoot] chest={dropId} peer={p.PeerId} reward={reward}");
+                        }
                         currencyAwarded = true;
                     }
                 }
+                // Mỗi người có bản riêng nên số lượng tính như đi một mình (playerCount = 1).
                 var roll = isDungeonEntity && ActiveDungeon != null
                     ? DungeonRewards.RollKill(ActiveDungeon, Content.DropTables, dt,
-                        mob.Id.StartsWith("dg_boss_"), mob.Id.StartsWith("dg_mob_"), _rng, Sessions.Count)
-                    : dt.RollDetailed(killer.Entity.GetEffectiveStats().MayMan, _rng, effectiveCs: effectiveCs, playerCount: Sessions.Count);
+                        mob.Id.StartsWith("dg_boss_"), mob.Id.StartsWith("dg_mob_"), _rng, 1)
+                    : dt.RollDetailed(killer.Entity.GetEffectiveStats().MayMan, _rng, effectiveCs: effectiveCs, playerCount: 1);
 
                 if (roll.Silver > 0 || roll.Gold > 0)
                 {
-                    var recipients = Sessions.Values
-                        .Where(p => p.PeerId == killer.PeerId
-                            || (!isDungeonEntity && !dropId.StartsWith("drop_thb_") && ZoneSpace.Same(p.ZoneId, killer.ZoneId) && !p.Death.IsDead && double.Hypot(p.Entity.X - mob.X, p.Entity.Z - mob.Z) <= 35.0))
-                        .ToList();
-                    int partyCount = Math.Max(1, recipients.Count);
+                    // Quái đã mạnh lên theo số người thì ai cũng nhận đủ; quái thường ngoài bản đồ chia đều cho người còn sống.
+                    bool fullShare = isDungeonEntity || ScalesWithParty(mob);
+                    var paid = fullShare ? recipients : recipients.Where(p => p.PeerId == killer.PeerId || !p.Death.IsDead).ToList();
+                    int partyCount = fullShare ? 1 : Math.Max(1, paid.Count);
                     int silverEach = roll.Silver > 0 ? Math.Max(1, roll.Silver / partyCount) : 0;
                     int goldEach = roll.Gold > 0 ? Math.Max(1, roll.Gold / partyCount) : 0;
 
-                    foreach (var p in recipients)
+                    foreach (var p in paid)
                     {
                         if (silverEach > 0) p.Inventory.Silver += silverEach;
                         if (goldEach > 0) p.Inventory.Gold += goldEach;
@@ -1518,27 +1525,17 @@ public partial class CoopNetworkManager : Node
                 int k = 0;
                 foreach (var (itemId, qty) in roll.Items)
                 {
-                    var itemDef = Content.Items.GetValueOrDefault(itemId);
                     double angle = isDungeonEntity ? k * Math.Tau / roll.Items.Count : k * 1.5;
                     double radius = isDungeonEntity ? Math.Clamp(roll.Items.Count * 0.45, 1.1, 4) : 1.1;
                     var (x, z) = ResolveWalkablePos(mob.X + Math.Cos(angle) * radius, mob.Z + Math.Sin(angle) * radius);
-                    var l = new GroundLoot
-                    {
-                        DungeonInstanceId = isDungeonEntity ? ActiveDungeon?.InstanceId : null,
-                        DungeonStage = ActiveDungeon?.CurrentStageIndex ?? -1,
-                        ZoneId = killer.ZoneId, ItemId = itemId, Quantity = qty,
-                        DisplayName = itemDef?.Name ?? itemId,
-                        Rarity = itemDef?.Rarity ?? ItemRarity.Green,
-                        X = x, Z = z
-                    };
-                    GroundLoots[l.LootId] = l;
+                    DropForEach(recipients, killer.ZoneId, itemId, qty, x, z, isDungeonEntity ? ActiveDungeon : null);
                     k++;
                 }
                 if (isDungeonEntity && mob.IsBoss)
                     GD.Print($"[DungeonLoot] boss={mob.UnitTypeId} table={dropId} cs={effectiveCs} pos={mob.X:F1},{mob.Z:F1} drops={string.Join(", ", roll.Items)}");
             }
         }
-        if (!mob.IsStaticDummy) DropCreepKillItems(killer, mob, def?.RawUnitId ?? mob.UnitTypeId);
+        if (!mob.IsStaticDummy) DropCreepKillItems(killer, recipients, mob, def?.RawUnitId ?? mob.UnitTypeId);
         if (currencyAwarded)
         {
             PushAllPlayerStates();
@@ -1585,9 +1582,9 @@ public partial class CoopNetworkManager : Node
                                 void GrantStageTable(DropTable table)
                                 {
                                     var roll = table.RollDetailed(killer.Entity.GetEffectiveStats().MayMan, _rng,
-                                        effectiveCs: ActiveDungeon.EffectiveChuyenSinh, playerCount: Sessions.Count, dungeon: ActiveDungeon);
+                                        effectiveCs: ActiveDungeon.EffectiveChuyenSinh, playerCount: 1, dungeon: ActiveDungeon);
                                     foreach (var (itemId, qty) in roll.Items)
-                                        DungeonRewards.Give(killer.Inventory, itemId, qty);
+                                        foreach (var p in recipients) DungeonRewards.Give(p.Inventory, itemId, qty);
                                 }
                                 // zKA rolls the normal stage first, including on the final wave.
                                 if (ActiveDungeon.Def.Id == "thai_hu")
@@ -1694,11 +1691,17 @@ public partial class CoopNetworkManager : Node
                 HkhOnStage(member, ActiveDungeon.Def.Id, ActiveDungeon.CurrentStageIndex + 1);
         }
         int activity = ActiveDungeon.TakeStageActivity();
+        // Tung một lần cho cả đội: ai cũng nhận cùng món, không phải đi lại vì mỗi người ra một kiểu.
+        var stageRewards = Content.Sandbox?.RollPersonalRewards(ActiveDungeon, _rng).GroupBy(id => id).ToList();
+        // Tử Quang Các / Yến Tiệc Long Môn đã rơi Hỏa Diệm qua RollPersonalRewards.
+        var checkpointRewards = activity > 0 && Content.Sandbox is { } rewards && ActiveDungeon.Def.Id is not ("tu_quang_cac" or "yen_tiec_long_mon")
+            ? rewards.RollCheckpointRewards(ActiveDungeon.Def.Id, ActiveDungeon.CurrentStageIndex + 1, _rng) : null;
+        int ringSeed = _rng.Next();
         foreach (var member in Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId))
         {
-            if (Content.Sandbox is { } data)
+            if (stageRewards != null)
             {
-                foreach (var group in data.RollPersonalRewards(ActiveDungeon, _rng).GroupBy(id => id))
+                foreach (var group in stageRewards)
                 {
                     string reward = group.Key;
                     int quantity = group.Count();
@@ -1713,11 +1716,9 @@ public partial class CoopNetworkManager : Node
             foreach (var member in Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId))
             {
                 var hoatBatLines = HoatBatRules.Gain(member.Progression, activity);
-                // Tử Quang Các / Yến Tiệc Long Môn đã rơi Hỏa Diệm qua RollPersonalRewards.
-                if (Content.Sandbox is { } rewards && ActiveDungeon.Def.Id is not ("tu_quang_cac" or "yen_tiec_long_mon"))
+                if (checkpointRewards != null)
                 {
-                    var ids=rewards.RollCheckpointRewards(ActiveDungeon.Def.Id,ActiveDungeon.CurrentStageIndex+1,_rng);
-                    foreach (var id in ids)
+                    foreach (var id in checkpointRewards)
                     {
                         var itemDef = Content.Items[id];
                         var loot = new GroundLoot
@@ -1739,7 +1740,7 @@ public partial class CoopNetworkManager : Node
                 }
                 if (ActiveDungeon.Def.Id == "thai_hu" && Content.Sandbox is { } sandbox)
                 {
-                    string reward = sandbox.AwardThaiHuRing(member.Progression, ActiveDungeon.CurrentStageIndex+1, killedUnitId, _rng);
+                    string reward = sandbox.AwardThaiHuRing(member.Progression, ActiveDungeon.CurrentStageIndex+1, killedUnitId, new Random(ringSeed));
                     SendSystemMsgToPeer(member.PeerId, reward);
                     GD.Print($"[ThaiHu] stage={ActiveDungeon.CurrentStageIndex+1} unit={killedUnitId} {reward}");
                 }
@@ -1781,9 +1782,7 @@ public partial class CoopNetworkManager : Node
                 }
             }
             BroadcastChatAll("[Phụ Bản]", $"CHÚC MỪNG! Tổ đội đã hoàn thành {dgName}! Toàn đội nhận +{rewardGold:N0} Vàng, +{rewardCk:N0} Chân Khí, +{rewardExp:N0} EXP. Bấm 'Rời phụ bản' hoặc mở bản đồ (M) để về Biện Kinh.");
-            string drops = string.Join(", ", remaining.Select(l => l.Quantity > 1 ? $"{l.DisplayName} ×{l.Quantity}" : l.DisplayName));
-            Vector2 target = remaining.Count == 0 ? default : new((float)remaining[0].X, (float)remaining[0].Z);
-            BroadcastDungeonResult(dgName, true, (int)(ActiveDungeon.Def.TimeLimitSeconds - ActiveDungeon.RemainingSeconds), ActiveDungeon.ActiveStages.Count, rewardGold, (int)Math.Min(int.MaxValue, rewardCk), drops: drops, target: target);
+            BroadcastDungeonResult(dgName, true, (int)(ActiveDungeon.Def.TimeLimitSeconds - ActiveDungeon.RemainingSeconds), ActiveDungeon.ActiveStages.Count, rewardGold, (int)Math.Min(int.MaxValue, rewardCk), unclaimed: remaining);
         }
         else
         {
@@ -2415,12 +2414,18 @@ public partial class CoopNetworkManager : Node
     public string ResultDrops { get; private set; } = "";
     public Vector2 ResultDropTarget { get; private set; }
 
-    private void BroadcastDungeonResult(string name, bool success, int seconds, int stages, int gold, int chanKhi, string reason = "", string drops = "", Vector2 target = default)
+    private void BroadcastDungeonResult(string name, bool success, int seconds, int stages, int gold, int chanKhi, string reason = "", IReadOnlyList<GroundLoot>? unclaimed = null)
     {
         if (!success) ClearStageAdvanceNpcAndVote();
+        var loots = unclaimed ?? Array.Empty<GroundLoot>();
+        var (drops, target) = UnclaimedDrops(loots, 1);
         RpcDungeonResult(name, success, seconds, stages, gold, chanKhi, reason, drops, target);
-        if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
-            Rpc(MethodName.RpcDungeonResult, name, success, seconds, stages, gold, chanKhi, reason, drops, target);
+        if (Multiplayer.MultiplayerPeer == null) return;
+        foreach (int peer in Multiplayer.GetPeers())
+        {
+            (drops, target) = UnclaimedDrops(loots, peer);
+            RpcId(peer, MethodName.RpcDungeonResult, name, success, seconds, stages, gold, chanKhi, reason, drops, target);
+        }
     }
 
     // ---- NPC Chuyển Ải & Biểu quyết toàn đội đồng ý mới qua ải ----

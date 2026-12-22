@@ -88,22 +88,15 @@ public partial class CoopNetworkManager
 
         if (!string.IsNullOrEmpty(mob.DropTableId) && Content.DropTables.TryGetValue(mob.DropTableId, out var dt))
         {
+            var recipients = LootRecipients(killer, mob);
             int k = 0;
             for (int i = 0; i < EliteExtraDropRolls; i++)
             {
                 var roll = dt.RollDetailed(killer.Entity.GetEffectiveStats().MayMan, _rng, 1.5, 1.0, killer.Entity.ChuyenSinh);
                 foreach (var (itemId, qty) in roll.Items)
                 {
-                    var itemDef = Content.Items.GetValueOrDefault(itemId);
-                    var l = new GroundLoot
-                    {
-                        ZoneId = killer.ZoneId, ItemId = itemId, Quantity = qty,
-                        DisplayName = itemDef?.Name ?? itemId,
-                        Rarity = itemDef?.Rarity ?? ItemRarity.Green,
-                        X = mob.X + Math.Cos(2.0 + k * 1.1) * 2.0,
-                        Z = mob.Z + Math.Sin(2.0 + k * 1.1) * 2.0
-                    };
-                    GroundLoots[l.LootId] = l;
+                    DropForEach(recipients, killer.ZoneId, itemId, qty,
+                        mob.X + Math.Cos(2.0 + k * 1.1) * 2.0, mob.Z + Math.Sin(2.0 + k * 1.1) * 2.0);
                     k++;
                 }
             }

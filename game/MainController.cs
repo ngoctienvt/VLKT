@@ -358,6 +358,11 @@ public partial class MainController : Node3D
             GetTree().Quit(session != null && Net.RunKillExperienceSmoke(session) ? 0 : 1);
             return;
         }
+        if (cmdArgs.Contains("loot-smoke"))
+        {
+            Net.RunLootSmoke(cmdArgs.Contains("server"));
+            return;
+        }
 #endif
         if (cmdArgs.Contains("wuji-test"))
         {
