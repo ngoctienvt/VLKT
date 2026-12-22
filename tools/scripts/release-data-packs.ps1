@@ -78,6 +78,6 @@ function Assert-SourceReady([string]$RepoRoot) {
     if ($LASTEXITCODE -ne 0) { throw "May dang thieu commit tren origin/master. Chay 'git pull' truoc khi phat hanh." }
     & git -C $RepoRoot merge-base --is-ancestor HEAD origin/master
     if ($LASTEXITCODE -ne 0) { throw "Con commit chua day len origin/master. Chay 'git push' truoc khi phat hanh." }
-    $dirty = @(& git -C $RepoRoot status --porcelain -- game tools ":(exclude)*.import" | Where-Object { $_ })
+    $dirty = @(& git -C $RepoRoot status --porcelain -- game tools vfx-custom ":(exclude)*.import" | Where-Object { $_ })
     if ($dirty.Count -gt 0) { throw "Con thay doi chua commit:`n$($dirty -join "`n")" }
 }

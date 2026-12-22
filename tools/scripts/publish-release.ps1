@@ -178,6 +178,15 @@ try {
         $patchMap["game/Content/$relSub"] = $_.FullName
     }
 
+    # Skill VFX overrides sit outside game/ and data/; without them the game silently shows the original effects
+    $vfxCustomDir = Join-Path $RepoRoot "vfx-custom"
+    if (-not (Test-Path -LiteralPath (Join-Path $vfxCustomDir "overrides.json"))) { throw "Thieu vfx-custom/overrides.json: VFX ky nang se mat trong ban dong goi." }
+    $vfxCustomMap = @{}
+    Get-ChildItem -LiteralPath $vfxCustomDir -Recurse -File | Where-Object { $_.Extension -ne ".md" } | ForEach-Object {
+        $vfxCustomMap["vfx-custom/" + ($_.FullName.Substring($vfxCustomDir.Length + 1) -replace '\\', '/')] = $_.FullName
+    }
+    foreach ($entryName in $vfxCustomMap.Keys) { $patchMap[$entryName] = $vfxCustomMap[$entryName] }
+
     # Data packs are cumulative: every manifest lists all published packs plus one new delta pack
     $published = Read-PublishedPacks $PacksPath
     $dataIndex = Read-DataIndex $IndexPath
@@ -271,7 +280,10 @@ try {
     Write-Host ("  -> {0} ({1:N1} KB)" -f $launcherSetupZip, ((Get-Item -LiteralPath $launcherSetupZip).Length / 1KB)) -ForegroundColor Gray
 
     # 4. Sync local build/VLKT-playtest folder (keeps data/ and saves/ untouched)
-    if (Test-Path -LiteralPath $PlaytestDir) {
+    $playtestRunning = @(Get-Process -Name "VoLamKyTruyen" -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($PlaytestDir, [StringComparison]::OrdinalIgnoreCase) }).Count -gt 0
+    if ($playtestRunning) {
+        Write-Host "[4/5] Game playtest dang mo -> bo qua dong bo, launcher se tu cap nhat lan sau." -ForegroundColor Yellow
+    } elseif (Test-Path -LiteralPath $PlaytestDir) {
         Write-Host "[4/5] Dong bo thu muc build/VLKT-playtest cuc bo..." -ForegroundColor Cyan
         $ptGameDir = Join-Path $PlaytestDir "game"
         $ptDataDir = Join-Path $ptGameDir "data_VLKT_windows_x86_64"
@@ -290,11 +302,12 @@ try {
         Copy-Item -LiteralPath (Join-Path $LauncherSrc "DOC-TRUOC.txt") -Destination (Join-Path $PlaytestDir "DOC-TRUOC.txt") -Force
         Copy-Item -LiteralPath (Join-Path $LauncherSrc "VLKT-Updater.ps1") -Destination (Join-Path $ptLauncherDir "VLKT-Updater.ps1") -Force
 
-        foreach ($entryName in $assetsMap.Keys) {
+        $looseMap = $assetsMap + $vfxCustomMap
+        foreach ($entryName in $looseMap.Keys) {
             $dst = Join-Path $PlaytestDir ($entryName -replace '/', '\')
             $dstDir = Split-Path -Parent $dst
             if (-not (Test-Path -LiteralPath $dstDir)) { New-Item -ItemType Directory -Path $dstDir -Force | Out-Null }
-            Copy-Item -LiteralPath $assetsMap[$entryName] -Destination $dst -Force
+            Copy-Item -LiteralPath $looseMap[$entryName] -Destination $dst -Force
         }
 
         # Only record packs copied just now; the launcher fetches any other pack this folder lacks
