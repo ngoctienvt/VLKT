@@ -151,6 +151,8 @@ public partial class CoopNetworkManager
 
     private void SetEventNpc(EventNpc npc)
     {
+        var (x, z) = WorldLayout.Map(npc.X, npc.Z);
+        npc = npc with { X = (float)x, Z = (float)z };
         _eventNpcs[npc.Id] = npc;
         BroadcastEventNpcs();
     }

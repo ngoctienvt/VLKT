@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Godot;
+using VLKT.Core;
 
 namespace VLKT.World;
 
@@ -61,6 +62,13 @@ public sealed class TerrainData
         ShadowMap = shadowMap;
     }
 
+    private TerrainData(TerrainMeta meta, TerrainLayers t)
+        : this(meta, t.GroundHeight, t.WaterLevel, t.GroundTexture, t.GroundVariation, t.CliffTexture, t.LayerHeight, t.Flags, t.ShadowMap)
+        => Layers = t;
+
+    /// <summary>Các lớp địa hình của bố cục liền mạch; null khi chạy map gốc.</summary>
+    public TerrainLayers? Layers { get; }
+
     public static TerrainData LoadFromRaw(string rawDir)
     {
         var jsonPath = Path.Combine(rawDir, "terrain.json");
@@ -103,6 +111,16 @@ public sealed class TerrainData
         Buffer.BlockCopy(raw, offset, fl, 0, total);
 
         byte[]? shd = File.Exists(shdPath) ? File.ReadAllBytes(shdPath) : null;
+        if (WorldLayout.Active is { } layout)
+        {
+            var built = SeamlessTerrain.Build(new TerrainLayers
+            {
+                CellsX = meta.CellsX, CellsY = meta.CellsY, GroundHeight = gh, WaterLevel = wl, GroundTexture = gt,
+                GroundVariation = gv, CliffTexture = ct, LayerHeight = lh, Flags = fl, ShadowMap = shd,
+            }, layout, meta.GroundTiles);
+            (meta.Width, meta.Height, meta.CellsX, meta.CellsY) = (built.Width, built.Height, built.CellsX, built.CellsY);
+            return new TerrainData(meta, built);
+        }
         return new TerrainData(meta, gh, wl, gt, gv, ct, lh, fl, shd);
     }
 

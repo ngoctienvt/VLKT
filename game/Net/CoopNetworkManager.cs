@@ -97,6 +97,8 @@ public sealed class PlayerSession
 public partial class CoopNetworkManager : Node
 {
     public const string GameVersion = "0.3.1-vlkt";
+    /// <summary>Host và client phải dùng cùng bố cục map, nếu không vị trí hai bên lệch nhau.</summary>
+    private static string HandshakeVersion => $"{GameVersion}/p{NetProtocol.Version}" + (WorldLayout.Active is { } l ? $"/{l.Id}" : "");
     public const int DefaultPort = 7777;
     public const int MaxPlayers = 4;
 
@@ -150,6 +152,9 @@ public partial class CoopNetworkManager : Node
         Multiplayer.ConnectedToServer += OnConnectedToServer;
         Multiplayer.ConnectionFailed += OnConnectionFailed;
 
+        VLKT.World.SeamlessWorldSwitch.Apply();
+        var (viewX, viewZ) = WorldLayout.Map(ViewFocusPos.X, ViewFocusPos.Y);
+        ViewFocusPos = new Vector2((float)viewX, (float)viewZ);
         LoadMapPortals();
         Pathing = PathingMap.LoadFromRaw(RawDataDir);
         if (Pathing != null)
@@ -1064,7 +1069,7 @@ public partial class CoopNetworkManager : Node
                 return;
             }
         }
-        RpcId(1, MethodName.RpcHandshake, versionOverride ?? $"{GameVersion}/p{NetProtocol.Version}", Content.ContentHash, playerId, charName, sectId, branch, testMaxLevel, packet);
+        RpcId(1, MethodName.RpcHandshake, versionOverride ?? HandshakeVersion, Content.ContentHash, playerId, charName, sectId, branch, testMaxLevel, packet);
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
@@ -1072,9 +1077,9 @@ public partial class CoopNetworkManager : Node
     {
         if (!IsHost) return;
         long sender = Multiplayer.GetRemoteSenderId();
-        if (clientVersion != $"{GameVersion}/p{NetProtocol.Version}" || (!string.IsNullOrEmpty(Content.ContentHash) && clientHash != Content.ContentHash))
+        if (clientVersion != HandshakeVersion || (!string.IsNullOrEmpty(Content.ContentHash) && clientHash != Content.ContentHash))
         {
-            RpcId(sender, MethodName.RpcHandshakeResult, false, $"Sai phiên bản/giao thức/dữ liệu! Host={GameVersion}/p{NetProtocol.Version}/{Content.ContentHash}, bạn={clientVersion}/{clientHash}");
+            RpcId(sender, MethodName.RpcHandshakeResult, false, $"Sai phiên bản/giao thức/dữ liệu! Host={HandshakeVersion}/{Content.ContentHash}, bạn={clientVersion}/{clientHash}");
             return;
         }
         if (Sessions.ContainsKey(sender)) return;
@@ -2003,6 +2008,7 @@ public partial class CoopNetworkManager : Node
 
     private (double x, double z) ResolveWalkablePos(double x, double z)
     {
+        (x, z) = WorldLayout.Map(x, z);
         return Pathing == null ? (x, z) : Pathing.SnapToWalkable(x, z, 28);
     }
 
@@ -2630,16 +2636,20 @@ public partial class CoopNetworkManager : Node
         else RpcId(peerId, MethodName.RpcChatBroadcast, "[Hệ thống]", msg);
     }
 
-    internal static CharacterSaveData Capture(PlayerSession s) => new()
+    internal static CharacterSaveData Capture(PlayerSession s)
+    {
+        var (saveX, saveZ) = WorldLayout.ForSave(s.Entity.X, s.Entity.Z);
+        return new()
         {
             PlayerId = s.PlayerId, CharacterName = s.Entity.Name, SectId = s.Entity.SectId,
-            Branch = s.Entity.Branch, ZoneId = s.ZoneId, PosX = s.Entity.X, PosZ = s.Entity.Z,
+            Branch = s.Entity.Branch, ZoneId = s.ZoneId, PosX = saveX, PosZ = saveZ,
             Level = s.Entity.Level, Exp = s.Entity.Exp, SkillPoints = s.Entity.SkillPoints,
             CurrentHp = s.Entity.CurrentHp, CurrentMp = s.Entity.CurrentMp,
             Potentials = s.Entity.Potentials, SkillLevels = s.Entity.SkillLevels,
             Inventory = s.Inventory, Progression = s.Progression, Quests = s.Quests,
             AutoCastSkillId = s.AutoCastSkillId, AutoPlay = s.AutoPlay, SavedAtUtc = default
         };
+    }
 
     private readonly SaveWriteQueue _saveWrites = new((playerId, ex) => GD.PushError($"[Save] Lưu nhân vật {playerId} thất bại: {ex.Message}"));
 

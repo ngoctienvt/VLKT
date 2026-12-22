@@ -135,6 +135,7 @@ public partial class HudRoot : Control
         Callable.From(() => SyncRequiredHudWidth(bottomRow)).CallDeferred();
 
         // Nối dữ liệu và hành động
+        Map.Terrain = () => _main.World.Terrain;
         Map.Actors = () => _main.ActorInfos;
         Map.LocalKey = () => _main.LocalPeerKey;
         Map.Content = () => _main.Content;

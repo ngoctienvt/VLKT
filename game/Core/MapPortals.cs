@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
 namespace VLKT.Core;
@@ -22,13 +23,30 @@ public sealed class MapPortals
 
     public MapPortals(IReadOnlyList<MapPortal> portals) => All = portals;
 
+    /// <summary>Đưa cổng sang vị trí mới; bỏ các cổng đã thay bằng đường đi bộ.</summary>
+    public static MapPortals ForLayout(IEnumerable<MapPortal> portals, WorldLayout? layout)
+    {
+        if (layout == null) return new MapPortals(portals.ToList());
+        return new MapPortals(portals.Where(p => !layout.RemovedPortals.Contains(p.Id)).Select(p =>
+        {
+            var (sx, sz) = layout.Forward(p.SrcX, p.SrcZ);
+            var (dx, dz) = layout.Forward(p.DstX, p.DstZ);
+            return p with { SrcX = sx, SrcZ = sz, DstX = dx, DstZ = dz };
+        }).ToList());
+    }
+
     public static MapPortals LoadFromRaw(string rawDir)
     {
+        return ForLayout(LoadRawPoints(rawDir), WorldLayout.Active);
+    }
+
+    /// <summary>Danh sách cổng theo toạ độ map gốc, chưa đổi theo bố cục.</summary>
+    public static List<MapPortal> LoadRawPoints(string rawDir)
+    {
         string file = Path.Combine(rawDir, "map-portals.json");
-        if (!File.Exists(file)) return new MapPortals(Array.Empty<MapPortal>());
+        if (!File.Exists(file)) return new List<MapPortal>();
         var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-        var list = JsonSerializer.Deserialize<List<MapPortal>>(File.ReadAllText(file), opts) ?? new List<MapPortal>();
-        return new MapPortals(list);
+        return JsonSerializer.Deserialize<List<MapPortal>>(File.ReadAllText(file), opts) ?? new List<MapPortal>();
     }
 
     /// <summary>Ô cổng đang chứa điểm (x, z), hoặc null.</summary>

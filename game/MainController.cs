@@ -418,6 +418,7 @@ public partial class MainController : Node3D
             var cap = new UiCapture { Name = "UiCapture" };
             AddChild(cap);
             string mode = cmdArgs.Contains("atmosphere") ? "atmosphere"
+                : cmdArgs.Contains("seamless") ? "seamless"
                 : cmdArgs.Contains("terrain") ? "terrain"
                 : cmdArgs.Contains("lighting") ? "lighting"
                 : cmdArgs.Contains("weapons") ? "weapons"

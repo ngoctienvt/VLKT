@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Godot;
 using VLKT.Core;
+using VLKT.World;
 
 namespace VLKT.Presentation;
 
@@ -83,7 +84,7 @@ internal sealed class StreetCrowd
 
     private Resident Add(string model,float height,float speed,params (float x,float z)[] path)
     {
-        var stops=Array.ConvertAll(path,p=>new Vector2(p.x,p.z));
+        var stops=Array.ConvertAll(path,p=>SeamlessWorldSwitch.Map(p.x,p.z));
         _people.Add(new Resident { Model=model, Height=height, Speed=speed, Stops=stops,
             Dusk=20.7f+(_people.Count%7)*.21f, Patrol=model is "39" or "69" or "31", Wait=_rng.RandfRange(.13f,2.6f) });
         return _people[^1];

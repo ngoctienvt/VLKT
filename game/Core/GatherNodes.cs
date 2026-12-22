@@ -42,7 +42,7 @@ public static class GatherNodes
     {
         public Skill Skill => Skills[SkillIndex];
         /// <summary>Tâm vùng theo toạ độ Godot (x = X/64, z = −Y/64).</summary>
-        public (double X, double Z) Center => ((MinX + MaxX) / 128, -(MinY + MaxY) / 128);
+        public (double X, double Z) Center => WorldLayout.Map((MinX + MaxX) / 128, -(MinY + MaxY) / 128);
     }
 
     public sealed record Node(string Id, Region Region, double X, double Z);
@@ -89,6 +89,7 @@ public static class GatherNodes
                     double fy = attempt == 0 ? (i == 0 ? 0.35 : 0.65) : 0.1 + 0.8 * rng.NextDouble();
                     x = (r.MinX + (r.MaxX - r.MinX) * fx) / 64;
                     z = -(r.MinY + (r.MaxY - r.MinY) * fy) / 64;
+                    (x, z) = WorldLayout.Map(x, z);
                     if (walkable == null || walkable(x, z)) break;
                 }
                 yield return new Node($"gather_{r.Skill.Key}_{r.Tier}_{i}", r, x, z);
