@@ -80,7 +80,16 @@ public partial class VfxLab
         if (spec is { FormSeconds: > 0 }) BeginForm(id, spec);
         if (spec == null || spec.HoldSeconds <= 0) return;
         _channelCast = id; _channelSkill = s;
-        if (spec.HoldFromPulses) _castBar.Begin(s.Name, spec.HoldSeconds);
+        if (spec.HoldFromPulses)
+        {
+            _castBar.Begin(s.Name, spec.HoldSeconds);
+            if (spec.PulseEffectIndex >= 0)
+            {
+                if (spec.FlyHeight > 0 && _caster != null) FloatFor(id, (float)spec.FlyHeight);
+                ScheduleSong(id, s, spec, aim.Value);
+                return;
+            }
+        }
         else if (spec.BarLabel != "") _castBar.Begin(spec.BarLabel, spec.BarSeconds > 0 ? spec.BarSeconds : spec.HoldSeconds);
         _status.Text = $"{s.Name}: gồng {spec.HoldSeconds:0.##} s — click đất hoặc Esc để huỷ.";
         if (spec.Gated)

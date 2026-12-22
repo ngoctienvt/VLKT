@@ -38,7 +38,7 @@ public sealed partial class CombatWorld
         }
         if (song.PulseManaCost > 0 && !p.Caster.FreeCasting)
         {
-            if (p.Caster.CurrentMp < song.PulseManaCost) { InterruptChannel(p.Caster); return false; }
+            if (p.Caster.CurrentMp < song.PulseManaCost) { InterruptChannel(p.Caster, outOfMana: true); return false; }
             p.Caster.CurrentMp -= song.PulseManaCost;
         }
         p.PulseCharged = true;
@@ -60,6 +60,7 @@ public sealed partial class CombatWorld
         {
             p.DamageMult *= proc.DamageMultFor(p.Caster);
             p.KnockbackGuaranteed |= proc.KnockbackGuaranteed;
+            p.PlayerManaLossOfMaxPct += proc.PlayerManaLossOfMaxPct;
             p.ExtraStun += proc.StunSeconds;
             if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);
             if (proc.SelfBuff != null) GiveBuff(p.Caster, p.Caster, proc.SelfBuff, null);
@@ -451,6 +452,8 @@ public sealed partial class CombatWorld
                 if (h == 0 && lossLands && eff.TargetManaLossPct > 0) v.CurrentMp *= 1.0 - eff.TargetManaLossPct;
                 if (h == 0 && lossLands && eff.TargetManaLossOfMaxPct > 0)
                     v.CurrentMp = Math.Max(0, v.CurrentMp - eff.TargetManaLossOfMaxPct * def.MaxMp);
+                if (h == 0 && p.PlayerManaLossOfMaxPct > 0 && v.IsPlayer)
+                    v.CurrentMp = Math.Max(0, v.CurrentMp - p.PlayerManaLossOfMaxPct * def.MaxMp);
                 if (h == 0 && p.SourcePet is { IsAlive: true } sp && (eff.SourcePetHealPctMaxHp > 0 || eff.SourcePetHealPctOfFlat > 0))
                 {
                     double spMax = sp.GetEffectiveStats().MaxHp;

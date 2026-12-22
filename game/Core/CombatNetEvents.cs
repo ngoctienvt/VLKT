@@ -41,7 +41,7 @@ public sealed record HitEventDto(int CastId, int StrikeIndex, string CasterId, s
 /// <summary>Trận pháp / vùng bị huỷ trước hạn (đặt quá số vùng cho phép, người đặt tử vong, đổi màn): hình của vùng phải tắt theo.</summary>
 public sealed record ZoneEndDto(int CastId, int EffectIndex);
 
-public sealed record ChannelEventDto(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null, double BarSeconds = 0);
+public sealed record ChannelEventDto(int CastId, string CasterId, string SkillId, string Phase, double Seconds, double GateSeconds, CastGeometry? Geometry = null, double BarSeconds = 0, double Radius = 0);
 
 /// <summary>Stacks / Charges / Element: số tầng, số lần triệt tiêu khống chế còn lại và ngũ hành buff đang ép, để vẽ (bản cũ thiếu trường thì 1 / 0 / rỗng).</summary>
 public sealed record BuffEventDto(string EntityId, string BuffId, double Duration, bool Applied, int Stacks = 1, int Charges = 0, string Element = "");
@@ -63,7 +63,7 @@ public static class CombatNetEvents
         s.CastId, s.StrikeIndex, s.CasterId, s.SkillId, s.EffectIndex, s.Wave, s.X, s.Z,
         s.Hits.Select(h => { var v = find(h.VictimId); return new HitDto(h.VictimId, h.Damage, h.IsCrit, h.IsDodged, h.Killed, v?.X ?? s.X, v?.Z ?? s.Z) { DirectHpLoss = h.DirectHpLoss }; }).ToList(), FollowUp: s.FollowUp);
 
-    public static ChannelEventDto ToDto(ChannelRecord c) => new(c.CastId, c.CasterId, c.SkillId, c.Phase, c.Seconds, c.GateSeconds, c.Geometry, c.BarSeconds);
+    public static ChannelEventDto ToDto(ChannelRecord c) => new(c.CastId, c.CasterId, c.SkillId, c.Phase, c.Seconds, c.GateSeconds, c.Geometry, c.BarSeconds, c.Radius);
 
     public static BuffEventDto ToDto(BuffRecord b) => new(b.EntityId, b.BuffId, b.Duration, b.Applied, b.Stacks, b.Charges, b.Element);
     public static BuffProcEventDto ToDto(BuffProcRecord p) => new(p.EntityId, p.BuffId, p.Kind, p.OtherEntityId, p.ChargesLeft);

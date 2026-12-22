@@ -53,7 +53,9 @@ public sealed class SkillCastSpec
     public double PulseManaCost { get; set; }
     /// <summary>Thời gian gồng = Delay + (số nhịp − 1) × WaveInterval của Effects[PulseEffectIndex] (đổi theo cấp ô kéo dài khúc).</summary>
     public bool HoldFromPulses { get; set; }
-    public bool LocksSkillSlots { get; set; }
+    /// <summary>Đang gồng chiêu này thì bấm lại chính nó không có tác dụng; chiêu khác vẫn ngắt để đổi.
+    /// Cố ý khác map gốc: z8j khoá mọi ô 2..14 suốt cầm khúc.</summary>
+    public bool BlocksRecast { get; set; }
     public bool ScaleSongInterval { get; set; }
     public double PulseTimerStep { get; set; }
     public string PulseAnim { get; set; } = "";

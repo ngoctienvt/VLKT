@@ -40,6 +40,18 @@ public abstract class NativePreset
     /// <summary>Buff vừa phát huy tác dụng hoặc nhịp độc vừa gây sát thương; other = vị trí người liên quan (nếu có).</summary>
     public virtual void Proc(Vector3? other) { }
 
+    /// <summary>Bán kính thật (mét) của đòn do host báo, đã cộng mật tịch.</summary>
+    public virtual void SetReach(float radius) { }
+
+    /// <summary>Một nhịp của khúc đàn vừa ra; gọi ngay trước khi báo trúng đòn của nhịp đó.</summary>
+    public virtual void Beat() { }
+
+    /// <summary>Một làn đạn của nhịp vừa bay đi theo hướng này (toạ độ thế giới).</summary>
+    public virtual void Shot(Vector3 direction) { }
+
+    /// <summary>Khúc đàn đủ nhịp (không phải bị ngắt): cho phép chạy đoạn kết. Gọi ngay trước khi huỷ hiệu ứng.</summary>
+    public virtual void Complete() { }
+
     protected DischargeMesh AddDischarge(NativePalette p, float intensity = 2.2f)
     {
         var m = new DischargeMesh(p, intensity);

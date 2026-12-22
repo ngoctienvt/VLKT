@@ -81,6 +81,7 @@ public partial class VfxLab
             else if (step.Kind == "wave")
                 After(gate + Number("burst", (float)eff.Delay), () => _player?.PlaceScatter(added, aim));
         }
+        if (s.Cast is { HoldFromPulses: true, PulseEffectIndex: >= 0 }) return; // cầm khúc: VfxLabSongs báo theo nhịp
         for (int i = 0; i < s.Effects.Count; i++)
             if (string.IsNullOrEmpty(s.Effects[i].ZoneGroup) && s.Effects[i] is { Waves: > 1, Radius: > 3 }) SchedulePlainZone(castId, i, s.Effects[i], gate, aim);
     }

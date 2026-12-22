@@ -184,6 +184,9 @@ public sealed class ProcDef
     public int NoKhiGain { get; set; }
     /// <summary>Phụ hiệu nâng xác suất đẩy lùi lên 100% (vd. Chước Diệm Huyền Mang).</summary>
     public bool KnockbackGuaranteed { get; set; }
+    /// <summary>Phụ hiệu trừ nội lực mục tiêu là người chơi: tỉ lệ (0..1) của nội lực tối đa, trừ cả khi né
+    /// (map gốc: IsUnitType(lu, UNIT_TYPE_HERO), SetUnitState đứng ngoài VrK).</summary>
+    public double PlayerManaLossOfMaxPct { get; set; }
     /// <summary>Phụ hiệu gắn thêm buff này lên mọi mục tiêu trúng đòn của lần thi triển.</summary>
     public BuffDefinition? TargetBuff { get; set; }
     /// <summary>

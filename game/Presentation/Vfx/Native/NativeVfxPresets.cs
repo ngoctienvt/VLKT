@@ -25,6 +25,10 @@ public static class NativeVfxPresets
         "gu_deliver_poison", "gu_deliver_blood", "gu_deliver_jade", "silk_thread", "silk_burst", "claw_marks", "gu_stream", "gu_swarm_zone", "shadow_web",
         "gu_crawl", "gu_cling_wind", "gu_cling_bite", "gu_cling_web", "blood_veins", "silk_cocoon_back", "silk_ankles", "silk_wrists", "silk_bound",
         "claw_wounds", "moth_powder", "moth_orbit", "centipede_guard", "cocoon_shell", "jade_gu",
+        "water_draw", "water_blade", "water_cut", "heaven_sound",
+        "moon_song", "dew_song", "petal_song", "raven_song", "scent_song", "wing_wheel", "tide_wave", "jade_cut", "tide_cut",
+        "dew_seal", "dew_seal_frost", "dew_weigh", "petal_daze", "petal_daze_long", "petal_shed", "raven_drag", "raven_bind", "scent_daze",
+        "tide_ankles", "tide_mark", "jade_wound", "raven_cloak", "water_film",
     };
 
     public static NativePreset? Create(string name) => name switch
@@ -70,6 +74,37 @@ public static class NativeVfxPresets
         "smoke_veil" => new SmokeVeilPreset(),
         "brush_stroke" => new BrushStrokePreset(),
         "brush_hit" => new BrushHitPreset(),
+        // Tiếng đàn hoá nước (Nga My Tục Gia). Lưỡi nước rộng 3.75 m, bay 15 m/s như làn đạn Tùy Ý Khúc; đàn nước nhận bán kính thật từ host.
+        "water_draw" => new WaterDrawPreset(),
+        "water_blade" => new WaterBladePreset(3.75f, 15f),
+        "water_cut" => new WaterCutPreset(),
+        "heaven_sound" => new HeavenSoundPreset(9.375f),
+        "jade_cut" => new WaterCutPreset(1.4f, jade: true),
+        "tide_cut" => new WaterCutPreset(1.7f),
+        // Khí kình của từng khúc; bán kính là số gốc, host báo số thật lúc bắt đầu khúc.
+        "moon_song" => new MoonSongPreset(4.6875f),
+        "dew_song" => new DewSongPreset(7.5f),
+        "petal_song" => new PetalSongPreset(5.15625f),
+        "raven_song" => new RavenSongPreset(7.8125f),
+        "scent_song" => new ScentSongPreset(9.375f),
+        // Phẫn Cầm rộng 5.625 m bay 15 m/s; Bích Hải rộng 7.8125 m.
+        "wing_wheel" => new WingWheelPreset(5.625f, 15f),
+        "tide_wave" => new TideWavePreset(7.8125f),
+        // Khí bám trên người.
+        "dew_seal" => new QiBindPreset(new(QiLook.Dew, 0.80f, 0.06f, 4, 0.10f, 1.6f, QiMote.Drop, 6)),
+        "dew_seal_frost" => new QiBindPreset(new(QiLook.Moon, 0.80f, 0.16f, 6, 0.14f, 1.6f, QiMote.Drop, 14)),
+        "dew_weigh" => new QiBindPreset(new(QiLook.Dew, 0.66f, 0.05f, 2, 0.12f, 0.7f, QiMote.Drop, 12, Fall: true)),
+        "petal_daze" => new QiBindPreset(new(QiLook.Peach, 1.02f, 0.06f, 3, 0.26f, -4.2f, QiMote.Petal, 8)),
+        "petal_daze_long" => new QiBindPreset(new(QiLook.Peach, 1.02f, 0.14f, 5, 0.32f, -4.2f, QiMote.Petal, 14)),
+        "petal_shed" => new QiBindPreset(new(QiLook.Peach, 0.52f, 0.08f, 2, 0.14f, 0.9f, QiMote.Petal, 9, Fall: true)),
+        "raven_drag" => new QiBindPreset(new(QiLook.Raven, 0.20f, 0.12f, 3, 0.20f, 1.1f, QiMote.Feather, 8, Fall: true)),
+        "raven_bind" => new QiBindPreset(new(QiLook.Raven, 0.22f, 0.30f, 6, 0.36f, 2.4f, QiMote.Feather, 14)),
+        "scent_daze" => new QiBindPreset(new(QiLook.Scent, 0.98f, 0.08f, 3, 0.24f, 2.6f, QiMote.Petal, 5)),
+        "tide_ankles" => new QiBindPreset(new(QiLook.Tide, 0.06f, 0.06f, 5, 0.26f, 1.8f, QiMote.Drop, 10)),
+        "tide_mark" => new QiBindPreset(new(QiLook.Tide, 0.60f, 0.10f, 3, 0.08f, 1.0f, QiMote.Drop, 10, Fall: true)),
+        "jade_wound" => new QiBindPreset(new(QiLook.Jade, 0.48f, 0.10f, 3, 0.12f, 0.5f, QiMote.Drop, 6, Pulse: 1f)),
+        "raven_cloak" => new QiBindPreset(new(QiLook.Raven, 0.62f, 0.16f, 5, 0.30f, 1.3f, QiMote.Feather, 10, Flare: true)),
+        "water_film" => new WaterFilmPreset(),
         _ => CreateGu(name),
     };
 

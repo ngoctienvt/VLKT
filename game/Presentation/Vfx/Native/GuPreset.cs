@@ -18,6 +18,28 @@ public sealed record GuLook(Color Shell, Color Mark, Color Rim, Color Wing, floa
     public static readonly GuLook Shadow = new(new("0f1c12"), new("2c4a2c"), new("7fae6a"), new("0f1c12"), 0.25f);
 }
 
+/// <summary>Màu cánh hoa hay lông vũ: thân, màu xen kẽ, mũi, viền bắt sáng; Barbs = độ rõ của sợi lông.</summary>
+public sealed record PlumeLook(Color Body, Color Alt, Color Tip, Color Rim, float Barbs = 0)
+{
+    public static readonly PlumeLook Peach = new(new("e3a3ad"), new("efc4c6"), new("f8e4e0"), new("fff3ee"));
+    public static readonly PlumeLook Raven = new(new("171b22"), new("1f2630"), new("0d0f14"), new("8fa3b4"), 1);
+    public static readonly PlumeLook WhiteDown = new(new("eceeea"), new("dfe6e4"), new("f8faf6"), new("ffffff"), 0.7f);
+}
+
+/// <summary>Màu khí kình: phần tối ở đuôi, thân, mép sắc.</summary>
+public sealed record QiLook(Color Shadow, Color Mid, Color High)
+{
+    public static readonly QiLook Heaven = new(new("3f6d76"), new("a3c6c2"), new("fbfdf0"));
+    public static readonly QiLook Moon = new(new("33425e"), new("9db3cd"), new("f6f9fd"));
+    public static readonly QiLook Eclipse = new(new("0b0e18"), new("2a3348"), new("dfe8f4"));
+    public static readonly QiLook Dew = new(new("3f6a70"), new("a4cbc8"), new("f1fbf7"));
+    public static readonly QiLook Peach = new(new("8f5a66"), new("e0aab0"), new("fff4ef"));
+    public static readonly QiLook Raven = new(new("07080d"), new("161b26"), new("7d8fa2"));
+    public static readonly QiLook Scent = new(new("7fa59b"), new("e3bcc6"), new("fff3f0"));
+    public static readonly QiLook Jade = new(new("4a7a6c"), new("a9cfbd"), new("f7fdf8"));
+    public static readonly QiLook Tide = new(new("2c5862"), new("7fb0b8"), new("f0faf7"));
+}
+
 /// <summary>
 /// Khung chung cho hiệu ứng cổ trùng: tạo các lô (trùng, tơ, kén, giọt độc, bong bóng), xoá và đẩy chúng mỗi khung,
 /// và các phép đặt vật theo hướng đi. Lớp con chỉ viết <see cref="Draw"/>.
@@ -87,6 +109,43 @@ public abstract class GuPreset : NativePreset
 
     protected SolidBatch Shaded(int capacity, Mesh mesh, string shader, string name, int priority) => Keep(AddShaded(capacity, mesh, shader, name, priority));
 
+    /// <summary>Lô cung khí. wide = bề dày so với bán kính; sweep: đầu sáng đuôi mờ như vệt kiếm; stand: dựng thành tường khí.</summary>
+    protected SolidBatch Qi(int capacity, QiLook look, float wide, bool sweep = false, bool stand = false, string name = "Qi")
+    {
+        var s = Shaded(capacity, SongMeshes.Arc, SongShaders.Qi, name, 2);
+        s.Material.SetShaderParameter("shadow", look.Shadow);
+        s.Material.SetShaderParameter("mid", look.Mid);
+        s.Material.SetShaderParameter("high", look.High);
+        s.Material.SetShaderParameter("wide", wide);
+        s.Material.SetShaderParameter("sweep", sweep ? 1f : 0f);
+        s.Material.SetShaderParameter("stand", stand ? 1f : 0f);
+        return s;
+    }
+
+    /// <summary>Một cung khí: tâm at, mặt phẳng nghiêng theo tilt, giữa cung ở góc angle, mép sắc cách tâm radius, cao height.</summary>
+    protected static void Arc(SolidBatch batch, Vector3 at, Basis tilt, float angle, float span, float radius, float height, float opacity, float gone, float seed)
+    {
+        if (opacity < 0.01f || gone >= 1 || radius < 0.02f) return;
+        batch.Emit(new Transform3D(tilt * new Basis(Vector3.Up, -angle) * Basis.FromScale(new Vector3(radius, Math.Max(0.01f, height), radius)), at), new Color(seed, opacity, gone, span));
+    }
+
+    /// <summary>Lô cánh hoa hay lông vũ.</summary>
+    protected SolidBatch Plumes(int capacity, Mesh mesh, PlumeLook look, string name)
+    {
+        var s = Shaded(capacity, mesh, SongShaders.Plume, name, 0);
+        s.Material.SetShaderParameter("body", look.Body);
+        s.Material.SetShaderParameter("alt", look.Alt);
+        s.Material.SetShaderParameter("tip", look.Tip);
+        s.Material.SetShaderParameter("rim", look.Rim);
+        s.Material.SetShaderParameter("barbs", look.Barbs);
+        return s;
+    }
+
+    /// <summary>Vật nhẹ lộn vòng khi bay: hướng quay theo seed và thời gian.</summary>
+    protected static Transform3D Tumble(Vector3 at, float size, float seed, float t, float spin = 2.4f) =>
+        new(Basis.FromEuler(new Vector3(seed * 40 + t * spin, seed * 71 + t * spin * 0.7f, seed * 23 + t * spin * 0.5f)).Scaled(Vector3.One * size), at);
+
+    protected static readonly SolidLook ClearDrop = new(new("a9c9cc"), new("a9c9cc"), new("eefaf5"), 0.55f, 0.08f, 2f);
     protected static readonly SolidLook PoisonDrop = new(new("5d7a16"), new("5d7a16"), new("c3e04a"), 0.1f, 0.1f, 2f);
     protected static readonly SolidLook BloodDrop = new(new("6a0d0b"), new("6a0d0b"), new("d8402a"), 0.1f, 0.1f, 2f);
     protected static readonly SolidLook MilkDrop = new(new("cfd9ae"), new("cfd9ae"), new("f2ffd8"), 0f, 0.2f, 2f);
@@ -99,7 +158,18 @@ public abstract class GuPreset : NativePreset
         return Keep(b);
     }
 
+    protected BillboardBatch Boards(int capacity, string shader, string name, int priority) => Keep(AddBillboards(capacity, shader, name, priority));
+
     protected BillboardBatch Mist(int capacity, Color tint, Color under) => Keep(AddSmoke(capacity, tint, under));
+
+    /// <summary>Tia nước bắn lên rồi vỡ thành bọt.</summary>
+    protected BillboardBatch Splashes(int capacity, Color body, Color foam)
+    {
+        var b = Keep(AddBillboards(capacity, ElementShaders.Splash, "Splash", 2));
+        b.Material.SetShaderParameter("body", body);
+        b.Material.SetShaderParameter("foam", foam);
+        return b;
+    }
 
     protected SparkBatch Dust(int baseCount)
     {

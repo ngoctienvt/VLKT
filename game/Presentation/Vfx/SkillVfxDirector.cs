@@ -103,10 +103,11 @@ public partial class SkillVfxDirector : Node3D
         if (_skills.TryGetValue(c.SkillId, out var channel) && channel.Cast is { HoldFromPulses: true, FlyHeight: > 0 } song
             && FindActorForEntity(c.CasterId) is { } performer)
             ActorForm?.Invoke(performer, song, c.Phase == "start" ? c.Seconds : 0);
+        if (c.Phase == "start") _player?.SetReach(c.CastId, (float)c.Radius);
         if (c.Phase == "release") _player?.Release(c.CastId, geometry: c.Geometry);
         else if (c.Phase == "interrupt") _player?.Interrupt(c.CastId);
         else if (c.Phase == "end" && _skills.TryGetValue(c.SkillId, out var ended) && ended.Cast?.HoldFromPulses == true)
-            _player?.Interrupt(c.CastId);
+            _player?.Complete(c.CastId);
         if (c.Phase is "form" or "formend")
         {
             var actor = FindActorForEntity(c.CasterId);

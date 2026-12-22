@@ -46,6 +46,8 @@ public sealed class PendingStrike
     public SkillEffectDef? Effect;
     public int TotalWaves = 1;
     public bool KnockbackGuaranteed;
+    /// <summary>Tỉ lệ nội lực tối đa mà mục tiêu là người chơi mất khi phụ hiệu của đợt phát động.</summary>
+    public double PlayerManaLossOfMaxPct;
     public string? ZoneGroup;
     public int ZoneInstanceId;
     /// <summary>Lần lặp tại chỗ (SkillEffectDef.RepeatTicks) và vị trí người thi triển lúc thi triển (CasterReturnAfterSeconds).</summary>

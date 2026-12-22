@@ -14,7 +14,7 @@ public sealed partial class CombatWorld
         result = null;
         if (!caster.IsAlive) { error = "Nhân vật đã tử vong."; return false; }
         if (!caster.Buffs.CanCast) { error = "Đang bị khống chế, không thể xuất chiêu."; return false; }
-        if (skill.Slot is >= 2 and <= 14 && ChannelOf(caster)?.Skill.Cast?.LocksSkillSlots == true)
+        if (ChannelOf(caster) is { } playing && playing.Skill.Id == skill.Id && playing.Skill.Cast!.BlocksRecast)
         { error = "Đang diễn tấu cầm khúc!"; return false; }
         if (FormBlocksCast(caster, out error)) return false;
         if (skill.IsPassive) { error = "Kỹ năng bị động, không thể thi triển."; return false; }

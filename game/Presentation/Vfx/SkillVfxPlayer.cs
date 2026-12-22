@@ -50,6 +50,7 @@ public sealed class SkillVfxPlayer
         // Các tia xuyên mục tiêu trong một quạt dùng chung số nhịp, không dùng chung vòng đời.
         bool contact = effect.StopOnFirstHit || effect.BurstRadius > 0;
         if (step.Speed <= 0 || (contact && _contactFlights.ContainsKey(key))) return;
+        if (_casts.TryGetValue(launch.CastId, out var song)) ChannelPreset(song)?.Shot(WorldDir((float)launch.AngleDeg));
         var context = new VfxCastContext(null, origin, 1f, origin, null);
         double distance = step.Distance;
         if (effect.SampleMissileDisc && effect.BurstRadius <= 0 && effect.TurnPerStepDeg <= 0)
@@ -232,6 +233,29 @@ public sealed class SkillVfxPlayer
         StopChannelFx(cast);
     }
 
+    /// <summary>Khúc đàn đủ nhịp: hình chạy đoạn kết rồi mới tắt.</summary>
+    public void Complete(int castId)
+    {
+        if (_casts.TryGetValue(castId, out var cast)) ChannelPreset(cast)?.Complete();
+        Interrupt(castId);
+    }
+
+    /// <summary>Host báo bán kính thật của đòn mỗi nhịp.</summary>
+    public void SetReach(int castId, float radius)
+    {
+        if (radius > 0 && _casts.TryGetValue(castId, out var cast)) ChannelPreset(cast)?.SetReach(radius);
+    }
+
+    private static Native.NativePreset? ChannelPreset(Cast cast) =>
+        GodotObject.IsInstanceValid(cast.ChannelFx) ? cast.ChannelFx!.Preset : null;
+
+    /// <summary>Hình dựng sẵn giữ suốt khúc đàn: báo mọi đợt trúng của khúc để vẽ vào từng nạn nhân.</summary>
+    private void TrackSong(Cast cast)
+    {
+        if (cast.Skill.Cast?.HoldFromPulses != true || cast.ChannelFx is not { Preset: not null } fx) return;
+        for (int i = 0; i < cast.Skill.Effects.Count; i++) TrackZone(cast.Id, i, fx);
+    }
+
     private static void StopChannelFx(Cast cast)
     {
         var fx = cast.ChannelFx;
@@ -273,6 +297,7 @@ public sealed class SkillVfxPlayer
     public void Pulse(int castId)
     {
         if (!_casts.TryGetValue(castId, out var cast)) return;
+        ChannelPreset(cast)?.Beat();
         foreach (var step in cast.Skill.Vfx.Steps)
             if (step.OnChannelPulse) Run(step, 0, cast);
     }
@@ -302,10 +327,16 @@ public sealed class SkillVfxPlayer
             case "channelPoint":
                 cast.ChannelFx = Spawn(st.Model, c.CasterPos, -1);
                 if (cast.ChannelFx != null) cast.ChannelFx.Scale = Vector3.One * (float)st.Scale;
+                // Chiêu bắn theo hướng: hình dựng sẵn quay +X về hướng thi triển.
+                if (cast.ChannelFx?.Preset != null) cast.ChannelFx.Rotation = new Vector3(0, Mathf.DegToRad(BaseDeg(c)), 0);
+                TrackSong(cast);
                 break;
             case "attach":
                 if (cast.Skill.Cast?.HoldFromPulses == true)
+                {
                     cast.ChannelFx = Attach(st.Model, st.Anchor, -1f, c);
+                    TrackSong(cast);
+                }
                 else
                     Attach(st.Model, st.Anchor, (float)st.Hold, c);
                 break;

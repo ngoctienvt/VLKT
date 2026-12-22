@@ -15,6 +15,17 @@ public partial class VfxLab
 {
     private const double BenchWarmup = 2, BenchSeconds = 5;
 
+    /// <summary>Hình giữ suốt khúc đàn, mỗi nhịp trúng 15 nạn nhân (số người tối đa mỗi nhịp) theo đúng nhịp của chiêu.</summary>
+    private void BenchSong(SkillDefinition song)
+    {
+        if (song.Vfx.Steps.FirstOrDefault(s => s.Kind is "channelPoint" or "attach") is not { } step || Spawn(step.Model, Vector3.Zero, -1f) is not { } fx) return;
+        float reach = (float)Math.Max(3, song.Effects[song.Cast!.PulseEffectIndex].Radius);
+        var victims = Enumerable.Range(0, 15).Select(i => new Vector3(Mathf.Cos(i * 2.4f), 0, Mathf.Sin(i * 2.4f)) * reach * Mathf.Sqrt((i + 0.5f) / 15)).ToList();
+        var beat = new Timer { WaitTime = song.Effects[song.Cast.PulseEffectIndex].WaveInterval, Autostart = true };
+        beat.Timeout += () => { fx.Preset?.Beat(); fx.Strike(victims); };
+        AddChild(beat);
+    }
+
     private async void RunBench(string keys, string quality)
     {
         try
@@ -34,6 +45,7 @@ public partial class VfxLab
                     float a = i * Mathf.Tau / skills.Count, r = skills.Count > 1 ? 4f : 0f;
                     if (Spawn(st.Model, new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r), (float)st.Hold) is { } fx) { fx.Scale = Vector3.One * (float)st.Scale; live.Add(fx); }
                 }
+            foreach (var song in skills.Where(s => s.Cast is { HoldFromPulses: true, PulseEffectIndex: >= 0 })) BenchSong(song);
             int mobs = (int)Number("bench-mobs", 0);
             for (int i = 0; i < mobs; i++)
             {

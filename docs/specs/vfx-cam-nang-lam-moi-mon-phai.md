@@ -88,6 +88,8 @@ Cách dùng: chuyển công thức hình và nhịp sang shader Godot, không ch
 - **Hình bám trên người bị chìm hoặc lơ lửng:** khung bao lưới cao hơn người thật (3,0 m so với 2,3 m). `BodyPreset.Fit` đo theo xương đầu, sau khi hoạt hoạ đứng đã chạy. Quái gù (`Stooped`) thì đặt vật lên trên lưng, không đặt sau lưng.
 - **Sợi quấn thành khung thẳng:** chia cung thành đoạn ngắn (`BodyPreset.Wrap`), cho mỗi vòng nghiêng khác nhau.
 - **Côn trùng thành đốm neon:** vỏ gần đen, viền sáng rất nhẹ, màu độc chỉ ở khớp và giọt.
+- **Vẽ vật thật thay vì hiệu ứng:** ở Nga My, dây tơ mảnh và cây đàn nước lớn bị chê xấu, không liên quan. Vẽ thứ chiêu gây ra (sóng âm, kiếm khí, gió, sương), không vẽ nhạc cụ hay sợi dây.
+- **Mọi chiêu ra cùng một kiểu cung khí:** kiếm khí chỉ hợp vài chiêu. Chọn cách riêng cho từng chiêu (vòm âm, bầy cánh, bão hoa, gợn nước) rồi đặt ảnh cả phái cạnh nhau để so.
 - **Thu bán kính thì mọi thứ thấp theo:** chỉnh lại chiều cao riêng, không phóng cả preset.
 
 ## 7. Kiểm tra trước khi báo xong

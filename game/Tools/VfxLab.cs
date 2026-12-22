@@ -79,7 +79,8 @@ public partial class VfxLab : Node3D
         if (castKey != "") GetTree().CreateTimer(0.6).Timeout += () => { var sk = _sectSkills.FirstOrDefault(x => x.Hotkey == castKey); if (sk != null) Cast(sk); };
         float shotAt = float.TryParse(args.FirstOrDefault(a => a.StartsWith("at="))?.Substring(3), out var sa) ? sa : 1.2f;
         string shot = args.FirstOrDefault(a => a.StartsWith("shot="))?.Substring(5) ?? "";
-        if (shot != "")
+        if (shot != "" && Arg("shots") is { } series) ShootSeries(shot, series);
+        else if (shot != "")
         {
             if (args.Contains("close")) { _dist = Number("dist", 7); _target = new Vector3(Number("look", 0), _dist < 6 ? 1.1f : 2, 0); UpdateCam(); }
             GetTree().CreateTimer(shotAt).Timeout += () => { GetViewport().GetTexture().GetImage().SavePng(shot); GetTree().Quit(); };
