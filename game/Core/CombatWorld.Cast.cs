@@ -812,7 +812,7 @@ public sealed partial class CombatWorld
             {
                 Id = NewSpawnId("summon"), Name = def.UnitId, UnitTypeId = def.UnitId, Team = caster.Team,
                 OwnerId = caster.Id, IsSummon = true, LifetimeRemaining = def.Lifetime,
-                X = res.TargetX + Math.Cos(a) * 1.2, Z = res.TargetZ + Math.Sin(a) * 1.2, ExpReward = 0
+                X = res.TargetX + Math.Cos(a) * 1.2, Z = res.TargetZ + Math.Sin(a) * 1.2
             };
             s.BaseStats = SummonStats?.Invoke(def.UnitId, caster) ?? new CombatStats { MaxHp = 1000, NgoaiCong = 60, NoiKich = 60, BaseAttackCooldown = 2.0 };
             s.CurrentHp = s.BaseStats.MaxHp;

@@ -36,7 +36,6 @@ public sealed class CombatEntity
     public double HomeZ { get; set; }
     public double FacingDeg { get; set; } = 270.0;
     public double RespawnSeconds { get; set; } = 12.0;
-    public long ExpReward { get; set; } = 80;
     public string DropTableId { get; set; } = "drop_train_lv1";
 
     /// <summary>Thể lực dùng cho Khinh Công: tối đa StaminaMax, hồi 1 điểm mỗi StaminaRegenSeconds.</summary>
@@ -391,7 +390,7 @@ public sealed class CombatEntity
                 pendingCleanse |= buff.Def.CleanseControls;
                 (cleansers ??= new()).Add(buff);
             }
-            if (buff.Def.TickDamage > 0)
+            if (buff.Def.TickDamage > 0 && (!buff.Def.TickNeedsLivingSource || DamageSink?.ResolveEntity?.Invoke(buff.SourceEntityId) is not { IsAlive: false }))
             {
                 double tick = buff.Def.TickDamage * (!IsBoss && !IsPlayer ? buff.Def.NonBossTickMult : 1.0);
                 if (buff.Def.TickBonusIfBearerBuff.Length > 0 && Buffs.ActiveBuffs.Any(b => b.Def.Id == buff.Def.TickBonusIfBearerBuff))

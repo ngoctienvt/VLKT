@@ -17,7 +17,7 @@ namespace VLKT.UI;
 /// </summary>
 public partial class NpcDialogWindow : GameWindow
 {
-    private enum ViewMode { Menu, ShopGrid, Sell, Enhance, Quest }
+    private enum ViewMode { Menu, ShopGrid, Sell, Enhance, Quest, SuMon }
 
     private readonly MainController _main;
     private string _npcId = "";
@@ -51,6 +51,7 @@ public partial class NpcDialogWindow : GameWindow
         _rawUnitId = string.IsNullOrWhiteSpace(rawUnitId) ? null : rawUnitId;
         _displayNameOverride = string.IsNullOrWhiteSpace(displayNameOverride) ? null : displayNameOverride;
         _sellSelected.Clear();
+        _xaPhuTab = 0;
         _npc = _main.Content.Npcs.GetValueOrDefault(npcId)
             ?? _main.Content.Npcs.GetValueOrDefault("npc_giang_ho");
 
@@ -113,6 +114,9 @@ public partial class NpcDialogWindow : GameWindow
                 break;
             case ViewMode.Quest:
                 BuildQuestView(s);
+                break;
+            case ViewMode.SuMon:
+                BuildSuMonView(s);
                 break;
         }
     }
@@ -230,6 +234,8 @@ public partial class NpcDialogWindow : GameWindow
 
     private void HandleMenuOption(int optId, string title, PlayerSession s)
     {
+        if (optId == SuMonMenuOption) { OpenSuMon(s); return; }
+
         // 1. Kiểm tra nếu option mở lưới 5×4 (theo đúng bJoo trong war3map.readable.j)
         var grid = _main.Content.NpcCatalog.GetOptionGrid(optId, _binding?.UnitId ?? _rawUnitId);
         if (grid != null && grid.Slots.Any(x => x > 0))
@@ -421,7 +427,14 @@ public partial class NpcDialogWindow : GameWindow
 
     private void BuildShopGridView(PlayerSession s)
     {
-        SetContentSize(new Vector2(395, 375));
+        SetContentSize(new Vector2(395, IsXaPhu ? 415 : 375));
+        if (IsXaPhu)
+        {
+            BuildXaPhuTabs();
+            if (_xaPhuTab == 1) { BuildXaPhuIndirect(s); return; }
+            BuildXaPhuDirect(s);
+            return;
+        }
 
         var gridPanel = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
         var grid = new GridContainer { Columns = 5 };
@@ -522,7 +535,7 @@ public partial class NpcDialogWindow : GameWindow
             return;
         }
         _main.Net.DoUiAction("shop_slot", slot.Id.ToString(), "", qty);
-        if (slot.ActionKind is "teleport" or "dungeon_challenge" or "dungeon_enter" or "dungeon_reduce")
+        if (slot.Id == XaPhuTeleport.OwnSectSlot || slot.ActionKind is "teleport" or "dungeon_challenge" or "dungeon_enter" or "dungeon_reduce")
             Manager?.Close(WindowId);
         else
             ScheduleRefresh();

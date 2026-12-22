@@ -41,7 +41,8 @@ public static class ActorOverhead
         bool alive = hp > 0.5f;
         bool selected = key == ctx.SelectedKey, hovered = key == ctx.HoverKey;
         float dist = new Vector2(node.GlobalPosition.X - ctx.LocalPos.X, node.GlobalPosition.Z - ctx.LocalPos.Z).Length();
-        bool near = kind != "M" || dist <= FarDistance || selected;
+        // Boss luôn có thông tin trên đầu để người chơi theo dõi dù đứng xa hay chưa chọn mục tiêu.
+        bool near = kind != "M" || dist <= FarDistance || selected || isBoss;
         bool friendly = kind is "P" or "C";
         bool elite = kind == "M" && !isBoss && VLKT.Core.MobEliteRules.IsEliteName(name);
 
@@ -54,7 +55,7 @@ public static class ActorOverhead
             lbl.Visible = near && alive;
         }
         // Tinh Anh luôn hiện thanh máu (khung xanh) khi ở gần để dễ nhận ra giữa bãi quái
-        bool showBar = alive && near && maxHp > 0 && (friendly || elite || selected || hovered || hp < maxHp - 0.5f);
+        bool showBar = alive && near && maxHp > 0 && (friendly || isBoss || elite || selected || hovered || hp < maxHp - 0.5f);
         var bar = node.GetNodeOrNull<OverheadHpBar>(OverheadHpBar.NodeName);
         if (bar != null)
         {

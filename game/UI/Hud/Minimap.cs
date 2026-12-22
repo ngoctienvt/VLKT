@@ -9,7 +9,7 @@ namespace VLKT.UI;
 /// <summary>
 /// Minimap vuông (dưới-trái): mặc định hiện toàn bộ bản đồ thế giới. Kéo chuột trái trên bản đồ để dời khung nhìn
 /// sang vùng khác (thôi bám nhân vật), chuột phải hoặc nút ◎ để bám lại nhân vật. Chỉ vẽ nhân vật mình và người chơi
-/// co-op (có tên; ra ngoài khung thì ghim ở mép), không vẽ quái. NPC và điểm thu thập chỉ hiện khi đã phóng to.
+/// co-op (có tên; ra ngoài khung thì ghim ở mép), và boss thế giới. NPC và điểm thu thập chỉ hiện khi đã phóng to.
 /// Bấm (không kéo) vào bản đồ để kéo camera tới đó (F1 để quay lại). Nút ⤢ phóng to / thu nhỏ khung minimap.
 /// </summary>
 public partial class Minimap : Control
@@ -137,6 +137,7 @@ public partial class Minimap : Control
             var br = ToLocal(WorldHalfExtent, WorldHalfExtent);
             DrawTextureRect(_map, new Rect2(tl, br - tl), false);
         }
+        DrawAreaLabel();
         var store = Actors?.Invoke();
         var content = Content?.Invoke();
         bool detail = _zoom <= 2;   // toàn bản đồ thì quá dày: NPC / điểm thu thập chỉ hiện khi đã phóng to
@@ -171,10 +172,15 @@ public partial class Minimap : Control
         string localKey = LocalKey?.Invoke() ?? "";
         if (store != null)
         {
-            // Chỉ người chơi co-op (không vẽ quái, đồng hành, vật rơi). Ra ngoài khung thì ghim ở mép, vẫn kèm tên.
+            // Người chơi co-op và boss. Boss ra ngoài khung thì ghim ở mép để vẫn biết hướng.
             var font = ThemeDB.FallbackFont;
             foreach (var a in store.All.Values)
             {
+                if (a.Kind == "M" && IsMinimapBoss(a))
+                {
+                    DrawBossMarker(a, font);
+                    continue;
+                }
                 if (a.Kind != "P" || a.Key == localKey) continue;
                 var lp = ToLocal(a.X, a.Z);
                 var p = new Vector2(Mathf.Clamp(lp.X, 6, Size.X - 6), Mathf.Clamp(lp.Y, 6, Size.Y - 6));
@@ -197,6 +203,39 @@ public partial class Minimap : Control
             }
         }
         DrawRect(new Rect2(Vector2.Zero, Size), new Color(UiColors.Jade, 0.8f), false, 2);
+    }
+
+    private void DrawBossMarker(ActorInfo boss, Font font)
+    {
+        var lp = ToLocal(boss.X, boss.Z);
+        var p = new Vector2(Mathf.Clamp(lp.X, 8, Size.X - 8), Mathf.Clamp(lp.Y, 8, Size.Y - 8));
+        bool inside = p == lp;
+        var color = new Color(1f, 0.32f, 0.18f);
+        DrawStar(p, inside ? 8 : 6, color);
+        string label = boss.Name;
+        const int fs = 11;
+        float w = font.GetStringSize(label, HorizontalAlignment.Left, -1, fs).X;
+        var tp = new Vector2(Mathf.Clamp(p.X - w / 2, 2, Mathf.Max(2, Size.X - w - 2)), p.Y + 10);
+        DrawStringOutline(font, tp, label, HorizontalAlignment.Left, -1, fs, 3, new Color(0, 0, 0, 0.9f));
+        DrawString(font, tp, label, HorizontalAlignment.Left, -1, fs, new Color(1f, 0.72f, 0.35f));
+    }
+
+    private static bool IsMinimapBoss(ActorInfo actor)
+        => actor.IsBoss
+           // Chỉ boss xuất hiện theo lịch / sự kiện mới có dấu trên minimap.
+           && (actor.Key.StartsWith("M_wb_", StringComparison.Ordinal)
+               || actor.Key.StartsWith("M_caothu_", StringComparison.Ordinal)
+               || actor.Key.StartsWith("M_bpy_", StringComparison.Ordinal));
+
+    private void DrawAreaLabel()
+    {
+        string area = UiTextFormatter.Zone(Session?.Invoke()?.ZoneId ?? "world");
+        const int fs = 12;
+        float width = ThemeDB.FallbackFont.GetStringSize(area, HorizontalAlignment.Left, -1, fs).X + 12;
+        var rect = new Rect2((Size.X - width) / 2, 5, width, fs + 8);
+        DrawStyleBox(new StyleBoxFlat { BgColor = new Color(0.02f, 0.05f, 0.06f, 0.78f), CornerRadiusTopLeft = 4, CornerRadiusTopRight = 4, CornerRadiusBottomLeft = 4, CornerRadiusBottomRight = 4 }, rect);
+        DrawString(ThemeDB.FallbackFont, new Vector2(rect.Position.X + 6, rect.Position.Y + fs + 1), area,
+            HorizontalAlignment.Left, -1, fs, new Color(0.85f, 0.95f, 0.92f));
     }
 
     /// <summary>Khoáng, gỗ, tơ, da, thảo dược.</summary>
