@@ -35,6 +35,15 @@
                      "sizeBytes":  107971389,
                      "contentHash":  "4c6fceacbf905f1eab14e29cc63692e46d43b617cdfa64744fb9dfa53bdf261d",
                      "checkFile":  "data/raw/ability-art.json"
+                 },
+                 {
+                     "id":  "data-v2026.12.22-5",
+                     "asset":  "vlkt-data.zip",
+                     "url":  "https://github.com/ngoctienvt/VLKT/releases/download/v2026.12.22-5/vlkt-data.zip",
+                     "sha256":  "17db9a1ab554f66751d97e7853595d7bfabb86b1f341675952ef171467e2bbfb",
+                     "sizeBytes":  1607962,
+                     "contentHash":  "c40fbfc6acd9c75216ec134acea91514dab43392bb13ed180c8211a96ad494a5",
+                     "checkFile":  "data/raw/abilities.json"
                  }
              ]
 }
