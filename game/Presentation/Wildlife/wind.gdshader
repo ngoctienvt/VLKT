@@ -8,6 +8,10 @@ uniform float extent;
 uniform float breeze=1.0;
 uniform float cut=0.4;
 uniform float flutter=1.0;
+uniform bool soft=false;
+uniform vec3 hero=vec3(10000.);
+uniform vec4 pulse=vec4(0.);
+uniform float age=1.;
 void vertex(){
  vec3 wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  float h=clamp((VERTEX.y-anchor)/max(0.005,extent),0.,1.);
@@ -22,6 +26,17 @@ void vertex(){
  vec2 sway=dir*(.050*wave+.042)+vec2(.006,.014)*sin(t*2.68-wp.z);
  vec3 d=vec3(sway.x,-.004*abs(wave),sway.y)*flex;
  d+=vec3(.008,.011,.006)*flutter*fluttering*breeze*h*min(5.,height);
+ if(soft){
+     vec2 gap=wp.xz-hero.xz;
+     float bend=(1.-smoothstep(.13,1.13,length(gap)))*(1.-smoothstep(.9,2.,abs(wp.y-hero.y)));
+     d.xz+=gap/max(.09,length(gap))*.43*bend*h;
+     d.y-=bend*h*.17;
+     if(age<1.){
+         vec2 v=wp.xz-pulse.xz;
+         float ring=1.-smoothstep(.15,1.35,abs(length(v)-age*pulse.w));
+         d.xz+=v/max(.1,length(v))*ring*(1.-age)*h*.66;
+     }
+ }
  VERTEX+=(inverse(mat3(MODEL_MATRIX))*d);
 }
 void fragment(){

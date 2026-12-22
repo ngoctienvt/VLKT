@@ -9,7 +9,13 @@ var beds=preload("res://Presentation/Wildlife/FlowerBeds.gd").new()
 var world
 var clock=0.
 var wind_speed=1.
+var brushes=[]
+var wave_life=0.
+var hero_pos=Vector3.ONE*10000
+var impulse=Vector3.ZERO
+var extent=0.
 var camera_rig: Node3D
+var atmosphere: Node
 var meshes={}
 var wings=[]
 var flies=[]
@@ -32,6 +38,7 @@ func _ready():
     if DisplayServer.get_name() == "headless" or "host-dedicated" in args or "no-wildlife" in args:
         return
     await get_parent().ready
+    atmosphere = get_parent().get_node("GraphicsUpgrade")
     camera_rig = get_parent().get_node("Wc3Camera")
     var manager = get_parent().get_node("WorldManager")
     var chunks = manager.get_node("TerrainChunks")
@@ -129,7 +136,7 @@ func pollinator(center,stops,kind,seedval,zone):
         ws.append(joint)
     n.scale=Vector3.ONE*(.95+.16*sin(seedval*7.))
     var sh=shadow(zone,center,.27 if bee else .53,.17 if bee else .35,.35)
-    flies.append({"shadow":sh,"node":n,"bee":bee,"phase":seedval,"w":ws,"base":center,"stops":stops,"zone":zone})
+    flies.append({"size":n.scale.x,"shadow":sh,"node":n,"bee":bee,"phase":seedval,"w":ws,"base":center,"stops":stops,"zone":zone})
 
 func patch(center,offsets,num,idx):
     var zone=Node3D.new()
@@ -278,6 +285,10 @@ func bind_chunk(chunk):
             mat.set_shader_parameter("extent",bounds.size.y)
             mat.set_shader_parameter("breeze",wind_speed*amount)
             var entry={"mesh":mesh,"surface":j,"wind":mat,"source":null,"texture":null,"normal":null}
+            if id in PLANTS:
+                mat.set_shader_parameter("soft",true)
+                mat.set_shader_parameter("hero",hero_pos)
+                brushes.append(mat)
             winds.append(entry)
             sync_surface(entry)
 
@@ -300,7 +311,20 @@ func sync_surface(e):
         e.wind.set_shader_parameter("has_relief",normal!=null)
         e.wind.set_shader_parameter("relief",normal)
 
+func brush(where):
+    hero_pos=where
+    for m in brushes:m.set_shader_parameter("hero",where)
+
+func push_plants(where,radius):
+    impulse=where
+    extent=radius
+    wave_life=.72
+    for m in brushes:m.set_shader_parameter("pulse",Vector4(where.x,where.y,where.z,radius))
+
 func step(delta,focus):
+    if wave_life>0:
+        wave_life=max(0.,wave_life-delta)
+        for m in brushes:m.set_shader_parameter("age",1.-wave_life/.72)
     motion_dt=delta
     clock+=delta
     leaves.set_shader_parameter("current",clock)
@@ -315,11 +339,26 @@ func step(delta,focus):
         var show_zone=z[1].distance_squared_to(focus)<radius*radius
         if z[0].visible!=show_zone:z[0].visible=show_zone
     beds.update(delta,focus)
+    var activity = atmosphere.PollinatorActivity
     for f in flies:
         if not f.zone.visible:continue
+        var flying = activity > .01
+        if f.node.visible != flying:
+            f.node.visible = flying
+            f.shadow.visible = flying
+        if not flying:continue
+        var size = activity * f.size
+        if not is_equal_approx(f.node.scale.x,size):f.node.scale = Vector3.ONE*size
         visit(f,clock)
     for f in flowers:
-        if f[2].visible:f[0].rotation.z=wind_speed*.071*(sin(2.28*clock+f[1])+.65*sin(clock*3.3+f[1]*.38))
+        if not f[2].visible:continue
+        var diff=f[0].position-hero_pos
+        var tilt=diff.normalized()*.56*(1.-smoothstep(.15,1.27,diff.length()))
+        if wave_life>0:
+            var ray=f[0].position-impulse
+            tilt+=ray.normalized()*wave_life*(1.-smoothstep(0.,1.1,abs(ray.length()-extent*(1.-wave_life/.72))))
+        f[0].rotation.z=wind_speed*.071*(sin(2.28*clock+f[1])+.65*sin(clock*3.3+f[1]*.38))-tilt.x
+        f[0].rotation.x=tilt.z
     for f in fish:
         if f.zone.visible:swim(f,clock)
     for a in lilies:
