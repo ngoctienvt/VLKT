@@ -7,17 +7,6 @@ using VLKT.Core;
 
 namespace VLKT.Presentation;
 
-public sealed class AudioSettingsData
-{
-    public float MasterVolume { get; set; } = 0.85f;
-    public float MusicVolume { get; set; } = 0.45f;
-    public float SfxVolume { get; set; } = 0.85f;
-    public float UiVolume { get; set; } = 0.85f;
-    // Mặc định tắt tiếng để test không bị ồn; bật lại bằng Ctrl+S (được lưu vào file cấu hình).
-    public bool Muted { get; set; } = true;
-    public bool MusicMuted { get; set; }
-}
-
 /// <summary>
 /// Hệ thống âm thanh đầy đủ bám sát VLKT gốc (VLKT v2.396.w3x + VLKT23_Data_Pack + WC3 CASC):
 /// - Nhạc nền BGM (VLKTMusic.mp3) phát lặp vô hạn giống PlayMusic("VLKT_Data\\VLKTMusic.mp3")
@@ -80,6 +69,8 @@ public partial class AudioManager : Node
     private bool _bgmStarted;
 
     public AudioSettingsData Settings { get; private set; } = new();
+    /// <summary>Báo trạng thái tắt tiếng vừa đổi, để bảng Cài đặt khớp với phím tắt Ctrl+S.</summary>
+    public event Action<bool>? MutedChanged;
     public int CachedStreamCount => _cache.Count;
 
     public override void _Ready()
@@ -409,6 +400,7 @@ public partial class AudioManager : Node
         Settings.Muted = muted;
         ApplyBusVolumes();
         SaveSettings();
+        MutedChanged?.Invoke(muted);
     }
 
     public void ToggleMusicMute()
@@ -515,8 +507,7 @@ public partial class AudioManager : Node
             string path = ProjectSettings.GlobalizePath(SettingsUserPath);
             if (File.Exists(path))
             {
-                var loaded = JsonSerializer.Deserialize<AudioSettingsData>(File.ReadAllText(path));
-                if (loaded != null) Settings = loaded;
+                Settings = AudioSettingsData.Parse(File.ReadAllText(path));
             }
         }
         catch { /* dùng mặc định */ }
@@ -527,7 +518,7 @@ public partial class AudioManager : Node
         try
         {
             string path = ProjectSettings.GlobalizePath(SettingsUserPath);
-            File.WriteAllText(path, JsonSerializer.Serialize(Settings, new JsonSerializerOptions { WriteIndented = true }));
+            File.WriteAllText(path, Settings.ToJson());
         }
         catch { /* bỏ qua trong headless/readonly */ }
     }
