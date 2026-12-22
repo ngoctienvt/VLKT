@@ -42,7 +42,6 @@ public sealed class MobDefinition
     public double MaxHp { get; set; } = 300;
     public double Attack { get; set; } = 25;
     public double Defense { get; set; } = 10;
-    public long ExpReward { get; set; } = 80;
     public string DropTableId { get; set; } = "";
     public string? RawUnitId { get; set; }
 }

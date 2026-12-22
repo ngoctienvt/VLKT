@@ -456,7 +456,6 @@ public partial class CoopNetworkManager : Node
                 Z = 328.0,
                 HomeX = -282.0 + fallbackIdx * 4.0,
                 HomeZ = 328.0,
-                ExpReward = mobDef.ExpReward,
                 DropTableId = mobDef.DropTableId,
                 BaseStats = new CombatStats
                 {
@@ -505,7 +504,6 @@ public partial class CoopNetworkManager : Node
             FacingDeg = sp.FacingDeg,
             CollisionRadius = cat?.CollisionRadius ?? 0.5,
             RespawnSeconds = MobRespawnRules.Seconds(sp.UnitId, isBoss, MobRespawnRules.MatThatSuMon.Contains(sp.UnitId)),
-            ExpReward = cat?.ExpReward ?? (isDummy ? 0 : isBoss ? 2500 : 120),
             DropTableId = isDummy ? "" : (cat?.DropTableId ?? (isBoss ? "drop_wb_lv30" : "drop_train_lv1")),
             BaseStats = new CombatStats
             {
@@ -1432,12 +1430,7 @@ public partial class CoopNetworkManager : Node
         OnCaoThuKilled(killer, mob);
         HkhOnKill(killer, mob);
         Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
-        var source = Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId);
-        long expGain = mob.IsStaticDummy ? 0 : source != null
-            ? source.RecordKill(killer.Progression,killer.Entity.GetEffectiveStats().ExpBonusPct)
-            : mob.ExpReward > 0 ? mob.ExpReward : (def?.ExpReward ?? (mob.IsBoss ? 2500 : 120));
-        int lvGained = 0;
-        if (expGain > 0) killer.Progression.AddExp(killer.Entity, expGain, out lvGained);
+        GrantKillExperience(killer, mob, Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId));
 
         // Static dummy (Cọc Gỗ, Cơ Quan Mộc Nhân, Tháp Canh...) không rớt đồ hay tiền.
         bool currencyAwarded = false;
@@ -1540,13 +1533,6 @@ public partial class CoopNetworkManager : Node
                 q.RecordEvent("kill", mob.UnitTypeId, qDef);
         }
         RecordRepeatableKill(killer, mob);
-
-        if (lvGained > 0)
-        {
-            RefreshEntityModifiers(killer);
-            OnAudioEvent?.Invoke("levelup");
-            SendSystemMsgToPeer(killer.PeerId, $"Chúc mừng {killer.Entity.Name} tăng lên cấp {killer.Entity.Level}! (+{lvGained * 4} tiềm năng, +{lvGained} kỹ năng)");
-        }
 
         // Check active dungeon wave & boss progression
         if (ActiveDungeon != null && !ActiveDungeon.IsCompleted && !ActiveDungeon.IsFailed && ActiveDungeon.CurrentStage != null)

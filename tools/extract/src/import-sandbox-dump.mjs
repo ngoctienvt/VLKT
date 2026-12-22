@@ -25,6 +25,8 @@ function index(rows,key){
   }
   return result;
 }
+// Breakable props: chests, gates, altars, towers, devices. They are not creatures and grant no experience.
+const OBJECT_UNITS=new Set(['n05Z','n060','n066','n06R','n07A','n07B','n07C','n07D','n07E','n07F','n07G','n07J','n07K','n090','n096','n0C3','n0DK']);
 function build(){
   const validation=JSON.parse(execFileSync(process.execPath,['tools/script-analysis/validate-rpg-dumps.mjs'],{encoding:'utf8'}));
   assert.deepEqual(validation.fail,[]);
@@ -36,11 +38,15 @@ function build(){
   const units=index(raw('mob-catalog-decoded').units,'unitId');
   const drops=index(game('drops'),'id');
   assert.equal(units.size,358);
+  for(const id of OBJECT_UNITS)assert(units.has(id),id);
   const types=read('data/raw/unit-types.json');
   for(const u of units.values()){
     const abilities=types[u.unitId]?.abilities??[];
     u.noKillReward=abilities.includes('ED4N');
     u.thaiHuExperience=abilities.includes('Puf5');
+    u.isObject=OBJECT_UNITS.has(u.unitId);
+    // A creature without a map level would silently become level 1.
+    assert(u.isObject || u.isStaticDummy || Number.isInteger(u.rawLevel),`No level: ${u.unitId}`);
     assert(/^[a-zA-Z0-9]{4}$/.test(u.unitId) && u.name && u.maxHp>0,u.unitId);
     if(!u.isStaticDummy) assert(drops.has(u.dropTableId),u.unitId);
   }

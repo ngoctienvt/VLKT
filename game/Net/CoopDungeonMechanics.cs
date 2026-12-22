@@ -1088,7 +1088,6 @@ public partial class CoopNetworkManager
             HomeX = mx,
             HomeZ = mz,
             CollisionRadius = cat?.CollisionRadius ?? 0.5,
-            ExpReward = cat?.ExpReward ?? 800,
             DropTableId = dropTableId,
             BaseStats = new CombatStats
             {
@@ -1139,7 +1138,6 @@ public partial class CoopNetworkManager
             HomeX = bx,
             HomeZ = bz,
             CollisionRadius = bossCat?.CollisionRadius ?? 0.5,
-            ExpReward = bossCat?.ExpReward ?? 15000,
             DropTableId = dropTableId,
             BaseStats = new CombatStats
             {

@@ -221,6 +221,8 @@ public sealed class ProgressionState
     /// <summary>Yếu quyết đang khảm vào 5 ô mật tịch (map gốc ql[1..5]; 0 = trống).</summary>
     public List<int> YeuQuyetSlots { get; set; } = new();
 
+    private const long HoaCanhExpRatio = 100;
+
     public static long ExpRequiredForLevel(int level) => 100L * level * level;
 
     public bool AddExp(CombatEntity hero, long amount, out int levelsGained)
@@ -228,8 +230,9 @@ public sealed class ProgressionState
         levelsGained = 0;
         if (hero.Level >= 100)
         {
-            // Overflow XP after Lv100 converts to Hoá Cảnh XP per wiki!
-            HoaCanhExp += amount;
+            // Vs7: ở cấp 100, cứ 100 kinh nghiệm thành 1 kinh nghiệm Hoá Cảnh; phần đổi được phải lớn hơn 1.
+            long converted = amount / HoaCanhExpRatio;
+            if (converted > 1) HoaCanhExp += converted;
             return true;
         }
 

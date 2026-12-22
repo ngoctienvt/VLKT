@@ -36,7 +36,6 @@ public sealed class CombatEntity
     public double HomeZ { get; set; }
     public double FacingDeg { get; set; } = 270.0;
     public double RespawnSeconds { get; set; } = 12.0;
-    public long ExpReward { get; set; } = 80;
     public string DropTableId { get; set; } = "drop_train_lv1";
 
     /// <summary>Thể lực dùng cho Khinh Công: tối đa StaminaMax, hồi 1 điểm mỗi StaminaRegenSeconds.</summary>

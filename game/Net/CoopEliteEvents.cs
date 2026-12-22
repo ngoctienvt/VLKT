@@ -80,12 +80,10 @@ public partial class CoopNetworkManager
             SendSystemMsgToPeer(p.PeerId, $"{elite.Name} vừa xuất hiện gần đây! Hạ nó trong 5 phút để nhận thưởng lớn.");
     }
 
-    /// <summary>Thưởng thêm khi hạ quái Tinh Anh (gọi từ HandleMobKilled, trước phần thưởng thường).</summary>
+    /// <summary>Bạc và vật phẩm thêm khi hạ quái Tinh Anh sự kiện. Kinh nghiệm do GrantKillExperience lo.</summary>
     private void GrantEliteKillBonus(PlayerSession killer, CombatEntity mob)
     {
         if (!mob.Id.StartsWith("elite_")) return;
-        long bonusExp = Math.Max(1200, (long)mob.ExpReward * 10);
-        killer.Progression.AddExp(killer.Entity, bonusExp, out _);
         int silver = Math.Max(500, mob.Level * 200);
         killer.Inventory.Silver += silver;
 
@@ -111,7 +109,7 @@ public partial class CoopNetworkManager
                 }
             }
         }
-        SendSystemMsgToPeer(killer.PeerId, $"Đã hạ {mob.Name}: +{bonusExp:N0} kinh nghiệm, +{silver:N0} Bạc và thêm vật phẩm rơi.");
+        SendSystemMsgToPeer(killer.PeerId, $"Đã hạ {mob.Name}: +{silver:N0} Bạc và thêm vật phẩm rơi.");
         PushAllPlayerStates();
         OnPlayerStateChanged?.Invoke();
     }

@@ -4,7 +4,7 @@ namespace VLKT.Core.Tests;
 
 public class SandboxImportTests
 {
-    private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(
+    internal static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(
         Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Content")));
 
     [Fact]
@@ -111,22 +111,17 @@ public class SandboxImportTests
     }
 
     [Fact]
-    public void MobExperienceCountsEligibleKillsEvenWhenRebirthSuppressesXp()
+    public void KillCountSkipsNoRewardUnitsAndDummies()
     {
         var state = new ProgressionState();
         var units = Db.Sandbox!.Units;
-        Assert.Equal(0,units["n0DJ"].RecordKill(state,0));
+        units["n0DJ"].RecordKill(state);
+        units["n0FN"].RecordKill(state);
         Assert.Equal(0,state.MatchKills);
-        Assert.Equal(3350,units["n068"].RecordKill(state,0.25));
+        units["n068"].RecordKill(state);
         state.ChuyenSinh=3;
-        Assert.Equal(400,units["n068"].RecordKill(state,0.25));
-        var mob = new MobCatalogEntry { RawLevel=100 };
-        Assert.Equal(0,mob.RecordKill(state,0));
-        Assert.Equal(3,state.MatchKills);
-        mob.RawLevel=101;
-        Assert.Equal(804,mob.RecordKill(state,0));
-        state.ChuyenSinh=12;
-        Assert.Equal(201,mob.RecordKill(state,0));
+        units["n068"].RecordKill(state);
+        Assert.Equal(2,state.MatchKills);
     }
 
     [Fact]

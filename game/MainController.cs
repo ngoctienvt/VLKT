@@ -344,6 +344,13 @@ public partial class MainController : Node3D
             Net.RunChestSmoke(cmdArgs.Contains("server"));
             return;
         }
+        if (cmdArgs.Contains("exp-smoke"))
+        {
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-exp-" + Guid.NewGuid().ToString("N"));
+            var session = PrepareHost("exp_probe", "Solo", "thieu_lam", "tuc_gia", false, solo: true);
+            GetTree().Quit(session != null && Net.RunKillExperienceSmoke(session) ? 0 : 1);
+            return;
+        }
 #endif
         if (cmdArgs.Contains("wuji-test"))
         {
