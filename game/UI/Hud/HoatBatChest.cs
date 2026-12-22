@@ -6,12 +6,12 @@ using VLKT.Net;
 namespace VLKT.UI;
 
 /// <summary>
-/// Rương Hoạt Bát trên HUD (JASS frame F3 + rRoop + zt1vb) và số "Hoạt bát: trận/tích lũy" (cột multiboard gốc).
-/// Rương sáng và nhấp nháy khi đủ điểm nhận mốc kế tiếp; bấm để nhận ngay, không cần tới NPC.
+/// Rương Hoạt Bát trên HUD (JASS frame F3 + rRoop + zt1vb) và điểm của vòng hoạt bát hiện tại.
+/// Rương sáng và nhấp nháy khi đủ điểm nhận mốc kế tiếp; nhấp vào ô để mở cửa sổ Hoạt Bát.
 /// </summary>
 public partial class HoatBatChest : PanelContainer
 {
-    public Action? Claim;
+    public Action? Open;
 
     private readonly TextureButton _icon = new()
     {
@@ -21,6 +21,7 @@ public partial class HoatBatChest : PanelContainer
         FocusMode = FocusModeEnum.None,
         SizeFlagsVertical = SizeFlags.ShrinkCenter,
     };
+    private readonly Label _title = ScreenKit.Text("Hoạt bát", VlktTheme.FontTiny, new Color(0.90f, 0.93f, 0.96f), true);
     private readonly Label _value = ScreenKit.Text("", VlktTheme.FontBody, UiColors.GoldBright, true);
     private int _iconIndex = -1;
     private bool? _ready;
@@ -37,11 +38,19 @@ public partial class HoatBatChest : PanelContainer
         row.AddChild(_icon);
         var col = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkCenter };
         col.AddThemeConstantOverride("separation", -4);
-        col.AddChild(ScreenKit.Text("Hoạt bát", VlktTheme.FontTiny, new Color(0.90f, 0.93f, 0.96f), true));
+        col.AddChild(_title);
         col.AddChild(_value);
         row.AddChild(col);
         AddChild(row);
-        _icon.Pressed += () => Claim?.Invoke();
+        MouseDefaultCursorShape = CursorShape.PointingHand;
+        _icon.MouseDefaultCursorShape = CursorShape.PointingHand;
+        _icon.Pressed += () => Open?.Invoke();
+        GuiInput += e =>
+        {
+            if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) return;
+            AcceptEvent();
+            Open?.Invoke();
+        };
         TooltipService.Attach(this, () => _tip);
         TooltipService.Attach(_icon, () => _tip);
         SetIcon(1);
@@ -51,18 +60,20 @@ public partial class HoatBatChest : PanelContainer
     public void Refresh(PlayerSession s, ContentDatabase content)
     {
         var p = s.Progression;
+        _title.Text = $"Hoạt bát · Vòng {p.HoatBatCycles + 1}";
         _value.Text = HoatBatRules.Summary(p);
         var next = HoatBatRules.NextMilestone(p, content.NpcCatalog);
         bool ready = HoatBatRules.CanClaimNext(p, content.NpcCatalog);
         if (next is { } n) SetIcon(n.index);
         SetReady(ready);
-        string head = $"[b]Hoạt Bát[/b]\nTrong trận: {p.HoatBat:N0} · Tích lũy: {Math.Max(p.TotalHoatBat, p.HoatBat):N0}\n" +
-                      $"Hiệp Nghĩa Chi Chứng: {p.HiepNghiaChiChung:N0} (+10 mỗi 100 điểm trong trận)\n";
+        string head = $"[b]Hoạt Bát[/b]\nVòng {p.HoatBatCycles + 1}: {HoatBatRules.Summary(p)} · Tích lũy: {UiTextFormatter.Number(Math.Max(p.TotalHoatBat, p.HoatBat))}\n" +
+                      $"Hiệp Nghĩa Chi Chứng: {UiTextFormatter.Number(p.HiepNghiaChiChung)} (+10 mỗi 100 điểm)\n" +
+                      (p.HeroMedalsPending > 0 ? $"Huân Chương Anh Hùng chờ nhận ở NPC: {UiTextFormatter.Number(p.HeroMedalsPending)}\n" : "");
         _tip = next is not { } m
-            ? head + "Đã nhận tất cả phần thưởng hoạt bát trong trận."
-            : head + $"Mốc kế tiếp: {m.slot.MatchReward!.Points:N0} hoạt bát" +
-              (m.slot.MatchReward.Points >= HoatBatRules.HighMilestonePoints ? " (cần tích lũy 10.000)" : "") +
-              (ready ? "\n[color=#7CFC9A]Bấm rương để nhận thưởng![/color]" : "\nTham gia hoạt động, phụ bản, nhiệm vụ để nhận điểm.");
+            ? head + "Thiếu dữ liệu thưởng Hoạt Bát."
+            : head + $"Mốc kế tiếp: {UiTextFormatter.Number(m.slot.MatchReward!.Points)} hoạt bát" +
+              (ready ? "\n[color=#7CFC9A]Có rương chờ nhận![/color]" : "") +
+              "\nNhấp để xem cách hoạt động, quà từng rương và cách kiếm điểm.";
     }
 
     private void SetIcon(int index)

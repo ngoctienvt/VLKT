@@ -38,8 +38,15 @@ public sealed class ActorAnimator
     /// <summary>Khác null khi actor đang bay (Khinh Công): tốc độ clip chân trên không, ưu tiên hơn chạy bộ.</summary>
     public float? AirborneLegSpeed { get; set; }
 
+    /// <summary>Đang cưỡi thú: đứng và chạy dùng clip ngồi ("gold") của nhân vật.</summary>
+    public bool Riding { get; set; }
+    private readonly string? _rideStandClip, _rideWalkClip;
+
+    private readonly Node3D _root;
+
     public ActorAnimator(Node3D actorRoot)
     {
+        _root = actorRoot;
         _ap = FindAnimationPlayer(actorRoot);
         if (_ap == null) return;
 
@@ -53,6 +60,10 @@ public sealed class ActorAnimator
 
         _walkClip = PickBest(all, "walk", exclude: new[] { "gold", "defend", "alternate", "spin" })
                  ?? PickBest(all, "walk", exclude: Array.Empty<string>());
+
+        _rideStandClip = CollectAll(all, "gold", new[] { "work", "attack" }).FirstOrDefault(n => n.Contains("stand", StringComparison.OrdinalIgnoreCase));
+        _rideWalkClip = CollectAll(all, "gold", new[] { "work", "attack" }).FirstOrDefault(n => n.Contains("walk", StringComparison.OrdinalIgnoreCase))
+                        ?? _rideStandClip;
 
         _attackClips.AddRange(CollectAll(all, "attack", exclude: new[] { "off", "spin", "gold" }));
         if (_attackClips.Count == 0)
@@ -170,6 +181,7 @@ public sealed class ActorAnimator
                 _actionLockTimer = Math.Clamp(len, 0.35, 0.85);
                 return;
             }
+            if (serverAnim == "Attack") Lunge();
         }
 
         // Keep playing active Attack/Spell swing until finished (allow slight cancel if moving away)
@@ -192,12 +204,35 @@ public sealed class ActorAnimator
 
         bool shouldWalk = serverAnim == "Walk" || (string.IsNullOrEmpty(serverAnim) && isMoving);
         string? locoClip = (shouldWalk ? null : ResolveOverride()) ?? (shouldWalk ? (_walkClip ?? _standClip) : _standClip);
+        if (Riding && _rideStandClip != null) locoClip = ResolveOverride() ?? (shouldWalk ? _rideWalkClip : _rideStandClip);
         // WC3: clip walk phát nhanh/chậm theo tốc độ chạy / "walk" của UnitUI.slk (anh hùng H000..H00I = 250 wc3 = 3.906 m/s).
-        _ap.SpeedScale = shouldWalk ? Mathf.Clamp(actualSpeedMps / WalkAnimSpeedMps, 0.9f, 2.25f) : 1.0f;
+        _ap.SpeedScale = shouldWalk && !Riding ? Mathf.Clamp(actualSpeedMps / WalkAnimSpeedMps, 0.9f, 2.25f) : 1.0f;
         if (!string.IsNullOrEmpty(locoClip) && (_ap.CurrentAnimation != locoClip || !_ap.IsPlaying()))
         {
             _ap.Play(locoClip);
         }
+    }
+
+    private Tween? _lunge;
+    private Vector3 _bodyRest;
+
+    /// <summary>Model không có clip đánh (thỏ, thú nhỏ): lấy đà rồi chồm tới trước một nhịp để thấy được đòn đánh.</summary>
+    private void Lunge()
+    {
+        if (_ap?.GetParent() is not Node3D body || body == _root || body.GetParent() is not Node3D holder || !body.IsInsideTree()) return;
+        if (_lunge is { } old && old.IsValid()) old.Kill(); else _bodyRest = body.Position;
+        var rest = _bodyRest;
+        // Mặt trước của actor là +X; đổi độ dài mét sang hệ của nút chứa model.
+        var toHolder = holder.GlobalBasis.Inverse();
+        var forward = toHolder * _root.GlobalBasis.X.Normalized();
+        var up = toHolder * Vector3.Up;
+        _lunge = body.CreateTween();
+        _lunge.TweenMethod(Callable.From<float>(k =>
+        {
+            float reach = k < 0.3f ? -0.14f * Mathf.Sin(k / 0.3f * Mathf.Pi * 0.5f) : Mathf.Lerp(-0.14f, 0.8f, Mathf.SmoothStep(0.3f, 0.58f, k)) * (1 - Mathf.SmoothStep(0.62f, 1f, k));
+            float hop = k < 0.3f ? 0 : 0.32f * Mathf.Sin((k - 0.3f) / 0.7f * Mathf.Pi);
+            body.Position = rest + forward * reach + up * hop;
+        }), 0f, 1f, 0.52f);
     }
 
     /// <summary>Phát clip từ trạng thái "Clip:&lt;tên&gt;*&lt;tốc độ&gt;"; không có clip đó thì dùng clip Spell kế tiếp.</summary>
@@ -240,6 +275,9 @@ public sealed class ActorAnimator
         return PickBest(all, "stand", exclude: new[] { "hit", "channel", "death", "gold", "defend", "alternate" })
             ?? PickBest(all, "stand", exclude: new[] { "death" });
     }
+
+    /// <summary>Clip đi của model; null nếu không có.</summary>
+    public static string? WalkClip(AnimationPlayer ap) => PickBest(ap.GetAnimationList(), "walk", new[] { "gold", "defend", "alternate", "spin" });
 
     private static string? PickBest(string[] names, string keyword, string[] exclude)
     {

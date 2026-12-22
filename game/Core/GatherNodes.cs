@@ -8,7 +8,12 @@ namespace VLKT.Core;
 /// </summary>
 public static class GatherNodes
 {
-    public const double ChannelSeconds = 3.5;
+    public const double ChannelSeconds = 3.5, MinChannelSeconds = .5;
+
+    /// <summary>z_N: 3,5 giây trừ phần giảm theo Lịch Duyệt và Cuốc Thần Nông, tối thiểu 0,5 giây.</summary>
+    public static double Seconds(ProgressionState p) =>
+        Math.Max(MinChannelSeconds, ChannelSeconds - LichDuyetRules.GatherCut(LichDuyetRules.Level(p))
+            - (p.KyTran.CuocThanNong ? KyTranCacRules.CuocCut : 0));
 
     /// <summary>Động tác khi thu thập: clip <see cref="Skill.WorkClip"/> phát lặp suốt thời gian thu thập.</summary>
     public static string WorkAnimState(Skill skill) => SkillCastSpec.RepeatClipState(skill.WorkClip, 1);
@@ -103,8 +108,12 @@ public static class GatherNodes
         return false;
     }
 
-    /// <summary>z_b không tính phần thưởng VIP (Sz7/Sz8/SzV): 1–2 nguyên liệu, 10% ra 3.</summary>
-    public static int RollQuantity(Random rng) => rng.NextDouble() * 100 < 10 ? 3 : rng.Next(1, 3);
+    /// <summary>z_b: 1–2 nguyên liệu, 10% ra 3; rồi bonusPct % thêm 1 (Thần Nông Đơn, Cuốc Thần Nông).</summary>
+    public static int RollQuantity(Random rng, int bonusPct = 0)
+    {
+        int qty = rng.NextDouble() * 100 < 10 ? 3 : rng.Next(1, 3);
+        return bonusPct > 0 && rng.NextDouble() * 100 < bonusPct ? qty + 1 : qty;
+    }
 
     /// <summary>sB6bc: cộng nguyên liệu và độ thành thục, lên cấp khi đạt me[cấp].</summary>
     public static bool Gather(ProgressionState p, Region region, Random rng, string materialName, out string message)
@@ -112,7 +121,7 @@ public static class GatherNodes
         if (!CanGather(p, region, out message)) return false;
         string skill = region.Skill.Key;
         string key = $"{skill}:{region.Tier}";
-        int qty = RollQuantity(rng);
+        int qty = RollQuantity(rng, KyTranCacRules.GatherBonus(p));
         int count = p.CraftResources.GetValueOrDefault(key);
         if (count > int.MaxValue - qty)
         {

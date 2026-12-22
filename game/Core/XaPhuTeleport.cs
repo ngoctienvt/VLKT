@@ -69,6 +69,9 @@ public static class XaPhuTeleport
         _ => null
     };
 
+    /// <summary>Ô "Di Chuyển Về Bổn Môn" (F6 = 20 của zbb: bb[bq]).</summary>
+    public const int OwnSectSlot = 700;
+
     public static Destination? ForSlot(int slotId) => JassIndexForSlot(slotId) is int f ? ForJassIndex(f) : null;
 
     public static Destination? ForJassIndex(int f) => f switch

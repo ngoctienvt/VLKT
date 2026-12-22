@@ -17,6 +17,8 @@ public static class UiSettings
     public static bool ShowDamageNumbers { get; set; } = true;
     /// <summary>Hào quang kéo dài của buff / debuff trên người (loé + tên lúc nhận luôn hiện).</summary>
     public static bool ShowBuffAuras { get; set; } = true;
+    /// <summary>Ngoại trang, vòng sáng và dáng vũ khí của người chơi khác.</summary>
+    public static bool ShowOthersLook { get; set; } = true;
     public static bool ShowTutorial { get; set; } = true;   // tắt được trong Cài đặt
     public static bool TutorialDone { get; set; }
     public static int MaxFps { get; set; }          // 0 = không giới hạn
@@ -42,6 +44,7 @@ public static class UiSettings
         UiScale = Mathf.Clamp((float)(double)cfg.GetValue("ui", "scale", 1.0), 0.75f, 2f);
         ShowDamageNumbers = (bool)cfg.GetValue("ui", "damage_numbers", true);
         ShowBuffAuras = (bool)cfg.GetValue("ui", "buff_auras", true);
+        ShowOthersLook = (bool)cfg.GetValue("ui", "others_look", true);
         ShowTutorial = (bool)cfg.GetValue("ui", "show_tutorial", true);
         TutorialDone = (bool)cfg.GetValue("ui", "tutorial_done", false);
     }
@@ -57,6 +60,7 @@ public static class UiSettings
         cfg.SetValue("ui", "scale", (double)UiScale);
         cfg.SetValue("ui", "damage_numbers", ShowDamageNumbers);
         cfg.SetValue("ui", "buff_auras", ShowBuffAuras);
+        cfg.SetValue("ui", "others_look", ShowOthersLook);
         cfg.SetValue("ui", "show_tutorial", ShowTutorial);
         cfg.SetValue("ui", "tutorial_done", TutorialDone);
         cfg.SetValue("ui", "inventory_tab", InventoryTab);

@@ -278,41 +278,42 @@ public class ShopResourceTests
     }
 
     [Fact]
-    public void ActivityPersistsOnReconnectButOnlyTotalsCarryToNextMatch()
+    public void ActivityCycleSurvivesReconnectAndNewMatch()
     {
         var match=Guid.NewGuid();
         state.EnterActivityMatch(match);
         state.AddPoint("hoat_bat",100);
-        state.MatchKills=801;
+        state.ActivityKills=11;
         state.ClaimedRewards.Add("activity_total_1");
         Assert.True(Buy(115));
         state.ClaimHeroMedal();
         var saved=System.Text.Json.JsonSerializer.Serialize(state);
         var restored=System.Text.Json.JsonSerializer.Deserialize<ProgressionState>(saved)!;
         restored.EnterActivityMatch(match);
-        Assert.Equal(801,restored.MatchKills);
+        Assert.Equal(11,restored.ActivityKills);
         Assert.Contains("hoatbat_100",restored.ClaimedRewards);
         restored.ClaimHeroMedal();
         Assert.Equal(1,restored.HeroMedals);
         restored.EnterActivityMatch(Guid.NewGuid());
-        Assert.Equal(0,restored.MatchKills);
-        Assert.Equal(0,restored.HoatBat);
-        Assert.Equal(0,restored.MatchMedalsClaimed);
+        Assert.Equal(11,restored.ActivityKills);
+        Assert.Equal(100,restored.HoatBat);
+        Assert.Equal(0,restored.HeroMedalsPending);
         Assert.Equal(1,restored.HeroMedals);
         Assert.Equal(100,restored.TotalHoatBat);
-        Assert.DoesNotContain("hoatbat_100",restored.ClaimedRewards);
+        Assert.Contains("hoatbat_100",restored.ClaimedRewards);
         Assert.Contains("activity_total_1",restored.ClaimedRewards);
     }
 
     [Fact]
-    public void MedalsUseActivityThresholdsWithoutSpendingAndCapAtTwenty()
+    public void MedalsAccumulatePerHundredPointsWithoutLimit()
     {
-        state.HoatBat=99;
+        state.AddPoint("hoat_bat",99);
         state.ClaimHeroMedal();
         Assert.Equal(0,state.HeroMedals);
-        state.HoatBat=2300;
-        for(int i=0;i<23;i++) state.ClaimHeroMedal();
-        Assert.Equal(20,state.HeroMedals);
+        state.AddPoint("hoat_bat",2201);
+        state.ClaimHeroMedal();
+        state.ClaimHeroMedal();
+        Assert.Equal(23,state.HeroMedals);
         Assert.Equal(2300,state.HoatBat);
         state.EnterActivityMatch(Guid.NewGuid());
         Assert.Equal(2300,state.TotalHoatBat);
@@ -446,11 +447,11 @@ public class ShopResourceTests
     }
 
     [Fact]
-    public void ActivityChecksKillsOrderLifetimeAndSpace()
+    public void ActivityChecksPointsOrderAndSpace()
     {
-        state.MatchKills=799;
+        state.HoatBat=99;
         Assert.False(Buy(115));
-        state.MatchKills=6400;
+        state.HoatBat=400;
         Assert.False(Buy(116));
         InventoryCapacityTests.Fill(inv);
         Assert.True(Buy(115));
@@ -465,12 +466,11 @@ public class ShopResourceTests
         Assert.Empty(state.GemStock);
         Assert.True(Buy(120));
         Assert.True(Buy(121));
-        state.TotalHoatBat=9999;
-        Assert.False(Buy(538));
-        state.TotalHoatBat=10000;
         Assert.True(Buy(538));
+        Assert.Equal(8,state.ClaimedRewards.Count);
         Assert.True(Buy(539));
-        Assert.Equal(9,state.ClaimedRewards.Count);
+        Assert.Empty(state.ClaimedRewards);
+        Assert.Equal(1,state.HoatBatCycles);
         Assert.Equal(2,state.GemStock.Where(x=>x.Key%8==2).Sum(x=>x.Value));
         Assert.Equal(2,state.GemStock.Where(x=>x.Key%8==3).Sum(x=>x.Value));
         var flames=Db.Sandbox!.Links.Where(x=>x.ItemId is >=497 and <=501).Select(x=>x.RuntimeId).ToHashSet();

@@ -30,6 +30,18 @@ public partial class SkillVfxDirector : Node3D
     public HashSet<string> CastSkillIds { get; } = new();
     public VfxModelLibrary Library => _lib;
     private SkillVfxPlayer? _player;
+    private MobAttackVfx? _mobAttacks;
+    /// <summary>Hình đòn đánh thường của quái (đạn, vết trúng).</summary>
+    public MobAttackVfx MobAttacks
+    {
+        get
+        {
+            if (_mobAttacks != null) return _mobAttacks;
+            AddChild(_mobAttacks = new MobAttackVfx { Name = "MobAttacks" });
+            _mobAttacks.Setup(FindActorForEntity, (x, z) => _height(x, z));
+            return _mobAttacks;
+        }
+    }
 
     public override void _ExitTree()
     {
@@ -47,6 +59,7 @@ public partial class SkillVfxDirector : Node3D
         int ovr = _lib.LoadOverrides(skills.Values);
         if (ovr > 0) GD.Print($"[VFX] {ovr} VFX thay thế từ {_lib.OverridesDir}");
         _findActor = findActor; _localEntityId = localEntityId; _camera = camera;
+        _ = MobAttacks; // dựng sớm để kịp nạp shader trước đòn đánh đầu tiên
     }
 
     public void OnCombatEvent(string kind, string json)
@@ -71,6 +84,8 @@ public partial class SkillVfxDirector : Node3D
                         (_player ??= new SkillVfxPlayer(this, _lib)).LaunchFromHost(launch, step, Ground(launch.X, launch.Z), skill.Effects[launch.EffectIndex]);
                     break;
                 case CombatNetEvents.Cast: OnCast(CombatNetEvents.Deserialize<CastEventDto>(json)!); break;
+                case CombatNetEvents.MobShot: MobAttacks.Shoot(CombatNetEvents.Deserialize<MobShotDto>(json)!); break;
+                case CombatNetEvents.MobHit: MobAttacks.Hit(CombatNetEvents.Deserialize<MobHitDto>(json)!); break;
                 case CombatNetEvents.Hit: OnHit(CombatNetEvents.Deserialize<HitEventDto>(json)!); break;
                 case CombatNetEvents.ZoneEnd:
                     if (CombatNetEvents.Deserialize<ZoneEndDto>(json) is { } zone) _player?.EndZone(zone.CastId, zone.EffectIndex);

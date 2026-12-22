@@ -114,7 +114,8 @@ public partial class CoopNetworkManager
 
         foreach (var p in Sessions.Values)
         {
-            var r = CaoThuMonPhaiEvent.RewardFor(p.Entity.ChuyenSinh, cs, _rng, p.Progression.HiepNghia >= 180 * RepeatableQuestConst.Fh);
+            var r = CaoThuMonPhaiEvent.RewardFor(p.Entity.ChuyenSinh, cs, _rng, p.Progression.HiepNghia >= 180 * RepeatableQuestConst.Fh,
+                p.Progression.KyTran.LenhKy ? KyTranCacRules.LenhKyBonus : 0);
             if (r is not { } rw) continue;
             var env = BuildRepeatableEnv(p);
             env.GiveDanhVong(rw.DanhVong);

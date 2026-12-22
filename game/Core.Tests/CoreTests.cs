@@ -164,8 +164,10 @@ public class CoreTests
         Assert.Equal(100, hero.Level);
         Assert.Equal(1, gained);
 
-        // Overflow XP goes to HoaCanhExp
-        prog.AddExp(hero, 10000, out _);
+        // Lv100 XP converts to HoaCanhExp at 100:1; a converted amount of 1 is dropped (Vs7).
+        prog.AddExp(hero, 199, out _);
+        Assert.Equal(0, prog.HoaCanhExp);
+        prog.AddExp(hero, 1_000_099, out _);
         Assert.Equal(10000, prog.HoaCanhExp);
         Assert.True(prog.TryAdvanceHoaCanh(hero, inv, out _));
         Assert.Equal(1, prog.HoaCanhMeridian);

@@ -43,7 +43,9 @@ public static class ResourceChests
     public static double Seconds(ProgressionState p)
     {
         int lowest=Skills.Take(4).Min(skill=>Level(p,skill));
-        return 6 - Math.Max(0,lowest/2-1)*0.5;
+        // Lấy mức giảm lớn hơn giữa kỹ năng sống (xX) và Lịch Duyệt (xC), không cộng dồn.
+        double skillCut=Math.Max(0,lowest/2-1)*0.5;
+        return 6 - Math.Max(skillCut,LichDuyetRules.ChestCut(LichDuyetRules.Level(p)));
     }
 
     // vRwqn + pJvx2: supplies and life-skill materials are separate draws.
@@ -68,7 +70,7 @@ public static class ResourceChests
             p.GatherExperience[skill]=up?0:(int)exp;
             p.GatherLevels[skill]=up?level+1:level;
         }
-        p.AddPoint("hoat_bat",1);
+        p.AddPoint("hoat_bat",HoatBatRules.ResourceChest);
         int before=p.CongTrang;
         p.AddPoint("cong_trang",merit);
         message=$"Nhận {Supplies[supply-1]}, {p.CongTrang-before} Công trạng, 1 Hoạt bát và {qty} nguyên liệu cấp {tier}.";

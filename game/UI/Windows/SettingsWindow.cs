@@ -56,6 +56,7 @@ public partial class SettingsWindow : GameWindow
         col.AddChild(ScreenKit.Small("Đổi phím tắt...", () => _main.Ui.Windows.Open("keybinds"), 200));
         col.AddChild(Check("Hiện số sát thương", UiSettings.ShowDamageNumbers, v => UiSettings.ShowDamageNumbers = v));
         col.AddChild(Check("Hào quang buff / debuff trên người", UiSettings.ShowBuffAuras, v => UiSettings.ShowBuffAuras = v));
+        col.AddChild(Check("Ngoại trang và vòng sáng của người khác", UiSettings.ShowOthersLook, v => UiSettings.ShowOthersLook = v));
     }
 
     private void Commit() { UiSettings.Apply(GetWindow()); UiSettings.Save(); }
