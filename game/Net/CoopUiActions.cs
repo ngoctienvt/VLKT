@@ -214,6 +214,10 @@ public partial class CoopNetworkManager
             case "yen_tiec": msg = ActionYenTiec(s, a, n); break;
             case "event_npc": msg = ActionEventNpc(s, a, b); break;
             case "jianghu": msg = ActionJianghu(s, a, n); break;
+            case "do_kiep": return ActionTribulation(s, a == "bulk");
+            case "ngu_kiem": return ActionFlight(s);
+            case "kham_pha": return ActionExploration(s, a, b, n);
+            case "su_kien": return ActionRoadEvent(s, a, b, n);
             case "danh_hieu": msg = ActionTitle(s, a, n); break;
             case "phuc_loi": msg = ActionPhucLoi(s, n); break;
             case "ngoai_hinh": return ActionNgoaiHinh(s, a, b, n);
@@ -309,6 +313,7 @@ public partial class CoopNetworkManager
     public string ActionAbsorbChanKhi(long peerId, bool bulk)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
+        if (OfferTribulation(s, bulk, out string offer)) return offer;
         s.Progression.TryAbsorbChanKhi(bulk, out string m);
         return m;
     }
@@ -729,6 +734,7 @@ public partial class CoopNetworkManager
         if (!IsHost || peerId == 1 || !Sessions.TryGetValue(peerId, out var s)) return;
         var e = s.Entity;
         var save = Capture(s);
+        (save.PosX, save.PosZ) = (e.X, e.Z);   // bản sao để hiển thị ở client dùng vị trí thật, không phải vị trí ghi bản lưu
         var dto = new PlayerStateDto
         {
             SaveJson = JsonSerializer.Serialize(save), ZoneId = s.ZoneId, IsDebugTestMode = s.IsDebugTestMode,

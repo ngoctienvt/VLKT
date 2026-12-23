@@ -12,7 +12,7 @@ namespace VLKT.UI;
 public partial class MapWindow : GameWindow
 {
     private readonly MainController _main;
-    private readonly VBoxContainer _zones = new(), _dungeons = new();
+    private readonly VBoxContainer _zones = new(), _dungeons = new(), _exploration = new();
 
     public MapWindow(MainController main)
     {
@@ -34,6 +34,12 @@ public partial class MapWindow : GameWindow
         var d = new ScrollContainer { Name = "Phụ bản", HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         _dungeons.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; d.AddChild(_dungeons);
         tabs.AddChild(z); tabs.AddChild(d);
+        if (_main.Net.Exploration != null)
+        {
+            var k = new ScrollContainer { Name = "Khám phá", HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+            _exploration.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; k.AddChild(_exploration);
+            tabs.AddChild(k);
+        }
         Body.AddChild(tabs);
     }
 
@@ -55,6 +61,8 @@ public partial class MapWindow : GameWindow
             row.AddChild(b);
             _zones.AddChild(row);
         }
+        if (_main.Net.Exploration is { } map)
+            ExplorationTab.Fill(_exploration, map, s.Progression, tome => _main.Net.DoUiAction("kham_pha", "doi_trang", n: tome));
         var activeDg = _main.Net.LocalDungeonState;
         if (activeDg != null && !activeDg.Completed && !activeDg.Failed)
         {

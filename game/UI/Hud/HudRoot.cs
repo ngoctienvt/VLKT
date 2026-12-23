@@ -135,6 +135,7 @@ public partial class HudRoot : Control
         Callable.From(() => SyncRequiredHudWidth(bottomRow)).CallDeferred();
 
         // Nối dữ liệu và hành động
+        Map.Terrain = () => _main.World.Terrain;
         Map.Actors = () => _main.ActorInfos;
         Map.LocalKey = () => _main.LocalPeerKey;
         Map.Content = () => _main.Content;
@@ -156,6 +157,9 @@ public partial class HudRoot : Control
         HoatBat.Open = () => OnMenu?.Invoke("hoatbat");
         Zone.Rows = () => _main.Net.ChienTich;
         Quests.PlayerPos = () => _main.ActorInfos.Get(_main.LocalPeerKey) is { } me ? new Vector2(me.X, me.Z) : null;
+        Map.Exploration = () => _main.Net.Exploration;
+        Map.RoadEvent = () => _main.Net.LocalRoadEvent;
+        Map.Climate = () => _main.Net.WorldHours is { } hours ? WorldClock.Describe(hours) : "";
         Map.QuestTargets = () => Quests.TargetPoints;
 
         // Màn trọng thương nằm trên cùng, trạng thái do host quyết định

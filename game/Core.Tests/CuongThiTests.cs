@@ -442,6 +442,7 @@ public class CuongThiTests
         CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 1.6);
         Assert.Equal(new[] { 3 }, granted);
         Assert.True(boss.CorpseSealed);
+        Assert.Equal(0, boss.DeathCorpseTimer);
         Assert.Contains("Nhận được 1 Thi Phù!", notes);
 
         // Cương Thi chết để lại xác; rl 10 → 100% ra Thi Phù cùng bậc.

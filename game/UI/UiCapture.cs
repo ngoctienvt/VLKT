@@ -37,6 +37,7 @@ public partial class UiCapture : Node
         string root = ProjectSettings.GlobalizePath("res://").Replace('\\', '/');
         _outDir = args.Contains("autoplay") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "auto-combo"))
             : args.Contains("room-smoke") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "room-discovery"))
+            : args.Contains("wiki") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "wiki"))
             : args.Contains("hoatbat") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "hoatbat"))
             : args.Contains("lichduyet") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "lichduyet"))
             : args.Contains("ngoaihinh") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "ngoaihinh"))
@@ -56,6 +57,8 @@ public partial class UiCapture : Node
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1706-thieu-lam-atmosphere", "captures"))
             : mode == "terrain"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2013-semi-realistic-terrain", "captures"))
+            : mode == "seamless"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "the-gioi-lien-mach"))
             : mode == "weapons"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2128-hero-weapons", "captures"))
             : mode == "hpbars"
@@ -69,6 +72,8 @@ public partial class UiCapture : Node
             : Path.GetFullPath(Path.Combine(root, "..", "plans", "261217-1550-ui-ux-overhaul", mode));
         Directory.CreateDirectory(_outDir);
         GD.Print($"[UI_CAPTURE] mode={mode} window={size.X}x{size.Y} out={_outDir}");
+        // Ảnh chụp cần đủ cảnh ngay; riêng chuyến đi bộ qua vùng liền mạch thử đúng cách nạp dần của người chơi.
+        _main.World.StreamImmediately = mode != "seamless";
         BuildSteps();
         _ = RunAsync();
     }
@@ -145,6 +150,11 @@ public partial class UiCapture : Node
                 for (int category = 1; category <= 4; category++) _main.Net.DoUiAction("craft_gear", category.ToString(), "", 1);
                 _main.Ui.Windows.Open("inventory");
             }, 1.0));
+            return;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("wiki"))
+        {
+            BuildWikiSteps();
             return;
         }
         if (OS.GetCmdlineUserArgs().Contains("hoatbat"))
@@ -486,6 +496,11 @@ public partial class UiCapture : Node
         if (_mode == "lighting")
         {
             LightingMaterialsCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "seamless")
+        {
+            SeamlessWorldCaptureSteps.Append(_steps, _main);
             return;
         }
         if (_mode == "terrain")

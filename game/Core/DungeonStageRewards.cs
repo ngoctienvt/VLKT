@@ -57,7 +57,7 @@ public static class DungeonStageRewards
         return string.Join(", ", parts);
     }
 
-    private static string Label(string key) => key switch
+    internal static string Label(string key) => key switch
     {
         "danh_vong" => "danh vọng", "exp" => "kinh nghiệm", "bac" => "bạc", "chan_khi" => "chân khí",
         "cong_trang" => "công trạng", "su_mon" => "điểm sư môn", "hiep_nghia" => "hiệp nghĩa",

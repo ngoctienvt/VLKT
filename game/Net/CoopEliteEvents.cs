@@ -40,8 +40,9 @@ public partial class CoopNetworkManager
 
         _eliteTimer -= delta;
         if (_eliteTimer > 0) return;
-        _eliteTimer = EliteIntervalSeconds;
-        if (_eliteLife.Count >= EliteMaxAlive) return;
+        // Nội dung "Mở rộng": ban đêm Tinh Anh xuất hiện dày hơn.
+        _eliteTimer = WorldHours is { } now ? WorldClock.EliteInterval(now, EliteIntervalSeconds) : EliteIntervalSeconds;
+        if (_eliteLife.Count >= (WorldHours is { } hours ? WorldClock.EliteMax(hours, EliteMaxAlive) : EliteMaxAlive)) return;
 
         var players = Sessions.Values
             .Where(p => !p.Death.IsDead && (ActiveDungeon == null || p.ZoneId != ActiveDungeonZoneId))

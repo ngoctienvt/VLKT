@@ -17,6 +17,8 @@ public sealed class CombatEntity
     /// <summary>Quái Tinh Anh (map gốc zzl / ability Dl9M), xem <see cref="MobEliteRules"/>.</summary>
     public bool IsElite { get; set; }
     public bool IsStaticDummy { get; set; }
+    /// <summary>Model riêng của quái sự kiện (nội dung "Mở rộng"); null = theo loại quái.</summary>
+    public string? LookModel { get; set; }
     /// <summary>Số người chơi đang tính vào độ khó của quái này; đổi qua <see cref="CoopBalance.SetPartySize"/>.</summary>
     public int PartySize { get; internal set; } = 1;
     public bool IsInternalAttack { get; set; }
@@ -352,7 +354,7 @@ public sealed class CombatEntity
         {
             DeathCorpseTimer = Math.Max(0, DeathCorpseTimer - dt);
         }
-        foreach (var k in new List<string>(SkillCooldowns.Keys))
+        if (SkillCooldowns.Count > 0) foreach (var k in new List<string>(SkillCooldowns.Keys))
         {
             SkillCooldowns[k] = Math.Max(0, SkillCooldowns[k] - dt);
             if (SkillCooldowns[k] <= 0) SkillCooldowns.Remove(k);

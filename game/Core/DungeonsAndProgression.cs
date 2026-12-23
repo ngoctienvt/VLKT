@@ -34,6 +34,8 @@ public sealed class ProgressionState
     public CoMauState CoMau { get; set; } = new();
     /// <summary>Linh Điêu (Thúy Yên Linh Nữ): cấp, độ đói khát, ngũ hành.</summary>
     public LinhDieuState LinhDieu { get; set; } = new();
+    /// <summary>Khám phá của nội dung "Mở rộng": điểm đã tìm thấy, vùng đã tới, trang mật tịch.</summary>
+    public ExplorationState Exploration { get; set; } = new();
     public Dictionary<string,int> GatherLevels { get; set; } = new();
     public Dictionary<string,int> GatherExperience { get; set; } = new();
     public Dictionary<int, int> MilitarySupplies { get; set; } = new();
@@ -332,6 +334,16 @@ public sealed class ProgressionState
         int inferredTotal = KinhMachPoints + Acupoints.Values.Sum();
         if (TotalKinhMachPointsEarned < inferredTotal)
             TotalKinhMachPointsEarned = Math.Min(KinhMachCatalog.MaxTotalKinhMachPoints, inferredTotal);
+    }
+
+    /// <summary>Cảnh giới sẽ lên nếu dung nạp lần này được; null nếu không lên cảnh giới.</summary>
+    public int? RealmAfterAbsorb(bool bulk)
+    {
+        NormalizeKinhMachState();
+        long step = Math.Min(bulk ? KinhMachCatalog.AbsorbStepBulk : KinhMachCatalog.AbsorbStepNormal, KhiHaiCap - DanDienChanKhi);
+        if (step <= 0 || ChanKhi < step) return null;
+        int realm = KinhMachCatalog.ComputeDanDienRealm(DanDienChanKhi + step);
+        return realm > DanDienRealm ? realm : null;
     }
 
     public bool TryAbsorbChanKhi(bool bulk, out string message)
