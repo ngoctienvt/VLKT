@@ -53,6 +53,15 @@
                      "sizeBytes":  1080714,
                      "contentHash":  "ce2d61dd3a7330c4138822c2c35b05803506f872e5345e8d0b9a694a160f5e4e",
                      "checkFile":  "data/raw/models/war3mapImported/NDTH_quyvuongnew.glb"
+                 },
+                 {
+                     "id":  "data-v2026.12.23-3",
+                     "asset":  "vlkt-data.zip",
+                     "url":  "https://github.com/ngoctienvt/VLKT/releases/download/v2026.12.23-3/vlkt-data.zip",
+                     "sha256":  "4175c649f811c7ee915a0b1aee660d375bcab400abd1d43fd8c68dde3b256f5b",
+                     "sizeBytes":  7517229,
+                     "contentHash":  "0a6592dc11c608969cb46ea994f38fb54ce8336f8be50e4acdb88eab4384d25a",
+                     "checkFile":  "data/raw/icons/items/item-icons.json"
                  }
              ]
 }
