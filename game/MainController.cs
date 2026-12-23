@@ -1013,10 +1013,16 @@ public partial class MainController : Node3D
         return (info.X, info.Z, radius);
     }
 
+    /// <summary>Thời gian tối đa để dựng hình nhân vật mới trong một snapshot; phần dư sang snapshot sau.</summary>
+    private const double ActorBuildBudgetMs = 6;
+    /// <summary>Ai đứng gần chừng này thì đang ở trên màn hình: có model là dựng luôn, không đợi lượt.</summary>
+    private const float ActorBuildFirstMeters = 30f;
+
     private void HandleSnapshot(string payload)
     {
         if (string.IsNullOrEmpty(payload)) return;
         var seen = new HashSet<string>();
+        double buildMs = 0;
         double hostTime = Net.LastSnapshotHostTime;
         _playout.Observe(hostTime, LocalSeconds, 1.0 / Math.Max(1f, Net.SnapshotRateHz));
 
@@ -1088,6 +1094,11 @@ public partial class MainController : Node3D
             }
             if (!_actorNodes.TryGetValue(key, out var node))
             {
+                // Model chưa nạp xong, hoặc khung hình này đã dựng đủ: để snapshot sau dựng tiếp.
+                if (key != _localPeerKey && !World.StreamImmediately
+                    && (buildMs >= ActorBuildBudgetMs && _localPos.DistanceTo(targetPos) > ActorBuildFirstMeters
+                        || !ActorModelReady(kind, sectKey, name, unitTypeId))) continue;
+                long buildStart = System.Diagnostics.Stopwatch.GetTimestamp();
                 node = CreateActorVisual(key, kind, name, sectKey, kind == "L" ? int.Parse(f[3]) : 0, unitTypeId, isBoss, facingDeg, chuyenSinh);
                 node.Position = targetPos;
                 _actorsRoot.AddChild(node);
@@ -1106,6 +1117,7 @@ public partial class MainController : Node3D
                 if (kind == "P") _actorSectIds[key] = sectKey;
                 if (isBoss) _actorBossCs[key] = chuyenSinh;
                 if (eliteNow) _actorEliteLook.Add(key); else _actorEliteLook.Remove(key);
+                buildMs += System.Diagnostics.Stopwatch.GetElapsedTime(buildStart).TotalMilliseconds;
                 newlyCreated = true;
                 if (key == _localPeerKey)
                 {
@@ -1277,6 +1289,52 @@ public partial class MainController : Node3D
         return "war3mapImported/Item_ruongvatpham.glb";
     }
 
+    /// <summary>Model của quái theo unit-models.json; null nếu bảng không có hoặc không ghi file.</summary>
+    private UnitModelMeta? MobModelMeta(string unitTypeId)
+    {
+        if (string.IsNullOrEmpty(unitTypeId)) return null;
+        if (!_unitModels.TryGetValue(unitTypeId, out var meta)
+            && Content.Mobs.TryGetValue(unitTypeId, out var mobDef) && !string.IsNullOrWhiteSpace(mobDef.RawUnitId))
+            _unitModels.TryGetValue(mobDef.RawUnitId, out meta);
+        return meta != null && !string.IsNullOrWhiteSpace(meta.Glb) ? meta : null;
+    }
+
+    /// <summary>File GLB (tính từ data/raw/models) của người chơi, đồng hành hoặc quái.</summary>
+    private string ActorModelPath(string kind, string sectId, string unitTypeId)
+    {
+        if (kind == "P")
+        {
+            string baseSect = sectId.Split(':', 2)[0];
+            // Model theo nhánh từ hero H000..H00I của map gốc, rồi mới tới sect-models.json.
+            return HeroModels.For(sectId)
+                ?? _sectModelPaths.GetValueOrDefault(sectId)
+                ?? _sectModelPaths.GetValueOrDefault(baseSect)
+                ?? "war3mapImported/hero_thieulamquyennew6.glb";
+        }
+        if (kind == "C")
+        {
+            // Standard VLKT companion/pet model (Linh Nhi), or specific pet unitTypeId if provided
+            if (PetLookModel(unitTypeId) is { } lookGlb) return lookGlb;
+            if (!string.IsNullOrEmpty(unitTypeId) && _unitModels.TryGetValue(unitTypeId, out var petMeta) && !string.IsNullOrWhiteSpace(petMeta.Glb))
+                return petMeta.Glb;
+            return CuongThiData.ByUnit(unitTypeId)?.Glb ?? LinhDieuRules.GlbFor(unitTypeId) ?? "war3mapImported/pet_linhnhi.glb";
+        }
+        return MobModelMeta(unitTypeId)?.Glb ?? CuongThiData.ByUnit(unitTypeId)?.Glb ?? "war3mapImported/Creep_luumanh.glb";
+    }
+
+    /// <summary>Người chơi và hình đồng hành phát hạt đúng dữ liệu gốc, bám xương, nên không lơ lửng khi cưỡi thú.</summary>
+    private bool UsesMdxEmitters(string kind, string unitTypeId) => kind == "P" || kind == "C" && PetLookModel(unitTypeId) != null;
+
+    /// <summary>True khi dựng được hình này mà không phải đọc file model; chưa thì luồng nền đang nạp.</summary>
+    private bool ActorModelReady(string kind, string sectId, string displayName, string unitTypeId)
+    {
+        string models = Path.Combine(World.RawDataDir, "models");
+        if (kind == "L") return VfxSidecarLoader.TemplateReady(Path.Combine(models, ResolveLootModelPath(unitTypeId, out _)));
+        if (kind == "P" && HeroModels.IsWuji(sectId, displayName) && !VfxSidecarLoader.TemplateReady(Path.Combine(models, HeroModels.WujiModel)))
+            return false;
+        return VfxSidecarLoader.TemplateReady(Path.Combine(models, ActorModelPath(kind, sectId, unitTypeId)), UsesMdxEmitters(kind, unitTypeId));
+    }
+
     private Node3D CreateActorVisual(string key, string kind, string displayName, string sectId, int rarityInt, string unitTypeId = "", bool isBoss = false, float facingDeg = 270f, int chuyenSinh = 0)
     {
         var root = new Node3D { Name = key };
@@ -1383,48 +1441,16 @@ public partial class MainController : Node3D
         float ringRadius = kind == "C" ? 0.48f : 0.56f;
         string glbRel;
 
-        if (kind == "P")
+        glbRel = ActorModelPath(kind, sectId, unitTypeId);
+        if (kind == "C")
         {
-            string baseSect = sectId.Contains(':') ? sectId.Split(':', 2)[0] : sectId;
-            // Model theo nhánh từ hero H000..H00I của map gốc, rồi mới tới sect-models.json.
-            glbRel = HeroModels.For(sectId)
-                ?? _sectModelPaths.GetValueOrDefault(sectId)
-                ?? _sectModelPaths.GetValueOrDefault(baseSect)
-                ?? "war3mapImported/hero_thieulamquyennew6.glb";
+            if (LinhDieuRules.GlbFor(unitTypeId) == glbRel) modelScale = (float)LinhDieuRules.ModelScale;
         }
-        else if (kind == "C")
-        {
-            // Standard VLKT companion/pet model (Linh Nhi), or specific pet unitTypeId if provided
-            if (PetLookModel(unitTypeId) is { } lookGlb)
-                glbRel = lookGlb;
-            else if (!string.IsNullOrEmpty(unitTypeId) && _unitModels.TryGetValue(unitTypeId, out var petMeta) && !string.IsNullOrWhiteSpace(petMeta.Glb))
-                glbRel = petMeta.Glb;
-            else if (CuongThiData.ByUnit(unitTypeId) is { } petType)
-                glbRel = petType.Glb;
-            else if (LinhDieuRules.GlbFor(unitTypeId) is { } linhDieuGlb)
-            {
-                glbRel = linhDieuGlb;
-                modelScale = (float)LinhDieuRules.ModelScale;
-            }
-            else
-                glbRel = "war3mapImported/pet_linhnhi.glb";
-        }
-        else
+        else if (kind == "M")
         {
             // Real WC3 mob/boss model from unit-models.json (100% map-accurate!)
-            UnitModelMeta? meta = null;
-            if (!string.IsNullOrEmpty(unitTypeId))
+            if (MobModelMeta(unitTypeId) is { } meta)
             {
-                if (!_unitModels.TryGetValue(unitTypeId, out meta)
-                    && Content.Mobs.TryGetValue(unitTypeId, out var mobDef)
-                    && !string.IsNullOrWhiteSpace(mobDef.RawUnitId))
-                {
-                    _unitModels.TryGetValue(mobDef.RawUnitId, out meta);
-                }
-            }
-            if (meta != null && !string.IsNullOrWhiteSpace(meta.Glb))
-            {
-                glbRel = meta.Glb;
                 modelScale = Mathf.Clamp(meta.ModelScale > 0.05f ? meta.ModelScale : 1.0f, 0.2f, 5.0f);
                 ringRadius = isBoss
                     ? (float)ActorVisualSize.BossRingRadius(chuyenSinh)
@@ -1432,12 +1458,10 @@ public partial class MainController : Node3D
             }
             else if (CuongThiData.ByUnit(unitTypeId) is { } corpseType)
             {
-                glbRel = corpseType.Glb;
                 modelScale = (float)corpseType.ModelScale;
             }
             else
             {
-                glbRel = "war3mapImported/Creep_luumanh.glb";
                 modelScale = isBoss ? 1.4f : 1.0f;
                 ringRadius = isBoss ? (float)ActorVisualSize.BossRingRadius(chuyenSinh) : 0.52f;
             }
@@ -1458,8 +1482,7 @@ public partial class MainController : Node3D
             }
             else GD.PushWarning("[Wuji] GLB unavailable, using branch model.");
         }
-        // Người chơi và hình đồng hành phát hạt đúng dữ liệu gốc, bám xương, nên không lơ lửng khi cưỡi thú.
-        realModel ??= kind == "P" || kind == "C" && PetLookModel(unitTypeId) != null ? VfxSidecarLoader.LoadModelWithMdxEmitters(fullGlb) : VfxSidecarLoader.LoadModelWithVfx(fullGlb);
+        realModel ??= UsesMdxEmitters(kind, unitTypeId) ? VfxSidecarLoader.LoadModelWithMdxEmitters(fullGlb) : VfxSidecarLoader.LoadModelWithVfx(fullGlb);
         float visualHeight = 1.90f;
         if (realModel != null)
         {

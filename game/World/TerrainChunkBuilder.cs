@@ -191,9 +191,10 @@ public static class TerrainChunkBuilder
     };
 
     /// <summary>
-    /// Build a 32x32 cell terrain chunk mesh (ground + cliffs/ramps) and optional water mesh.
+    /// Mảng đỉnh của một chunk địa hình 32x32 ô (mặt đất, vách, dốc) và của mặt nước nếu có. Chỉ tính toán, chưa đụng tới trình vẽ,
+    /// nên gọi được từ luồng khác.
     /// </summary>
-    public static (ArrayMesh terrainMesh, ArrayMesh? waterMesh) BuildChunk(
+    public static (Godot.Collections.Array terrain, Godot.Collections.Array? water) BuildChunkArrays(
         TerrainData data,
         int startCellX,
         int startCellY,
@@ -302,15 +303,22 @@ public static class TerrainChunkBuilder
 
         st.GenerateNormals();
         st.GenerateTangents();
-        var terrainMesh = st.Commit();
+        var terrain = st.CommitToArrays();
 
-        ArrayMesh? waterMesh = null;
+        Godot.Collections.Array? water = null;
         if (hasWater)
         {
             waterSt.GenerateNormals();
-            waterMesh = waterSt.Commit();
+            water = waterSt.CommitToArrays();
         }
-        return (terrainMesh, waterMesh);
+        return (terrain, water);
+    }
+
+    public static ArrayMesh ToMesh(Godot.Collections.Array arrays)
+    {
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+        return mesh;
     }
 
     private static Color ComputeCornerColor(TerrainData data, int idx, bool isCliff, float shdMul)

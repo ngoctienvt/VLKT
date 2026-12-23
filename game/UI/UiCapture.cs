@@ -72,6 +72,8 @@ public partial class UiCapture : Node
             : Path.GetFullPath(Path.Combine(root, "..", "plans", "261217-1550-ui-ux-overhaul", mode));
         Directory.CreateDirectory(_outDir);
         GD.Print($"[UI_CAPTURE] mode={mode} window={size.X}x{size.Y} out={_outDir}");
+        // Ảnh chụp cần đủ cảnh ngay; riêng chuyến đi bộ qua vùng liền mạch thử đúng cách nạp dần của người chơi.
+        _main.World.StreamImmediately = mode != "seamless";
         BuildSteps();
         _ = RunAsync();
     }
