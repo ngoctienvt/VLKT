@@ -37,7 +37,7 @@ public partial class CoopNetworkManager
         boss.RespawnSeconds = double.MaxValue;
         boss.DropTableId = "";
         boss.Invulnerable = true;
-        boss.ActionLockTimer = BoPhiYenRules.FrozenSeconds;
+        boss.Paused = true;
         Mobs[boss.Id] = (boss, BuildMobAi(BoPhiYenRules.UnitId), "world", 0.0);
         s.Inventory.RemoveItem(def.Id, 1);
         _bpyMobId = boss.Id;
@@ -54,7 +54,7 @@ public partial class CoopNetworkManager
         if (!Mobs.TryGetValue(_bpyMobId, out var m)) { _bpyMobId = null; return; }
         double before = _bpyAge;
         _bpyAge += delta;
-        if (before < BoPhiYenRules.FrozenSeconds && _bpyAge >= BoPhiYenRules.FrozenSeconds) m.entity.Invulnerable = false;
+        if (before < BoPhiYenRules.FrozenSeconds && _bpyAge >= BoPhiYenRules.FrozenSeconds) m.entity.Invulnerable = m.entity.Paused = false;
         if (_bpyAge >= BoPhiYenRules.LifetimeSeconds && m.entity.IsAlive)
         {
             Mobs.Remove(_bpyMobId);

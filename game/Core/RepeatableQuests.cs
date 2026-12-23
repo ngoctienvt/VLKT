@@ -142,15 +142,8 @@ public sealed class RepeatableQuestEnv
     /// <summary>VsS: tổng tiền theo bạc, 1 vàng = Fh bạc (E5/Fh = vàng, phần dư = bạc).</summary>
     public void GiveBac(long amount)
     {
-        if (amount <= 0) return;
         // Bản gốc kẹp ở 9.999 vàng vì giới hạn lưu trữ của WC3; ở đây chỉ chặn tràn số.
-        // Cộng riêng phần bạc và phần vàng để không phải quy đổi cả ví ra bạc (dễ tràn long).
-        const long fh = RepeatableQuestConst.Fh;
-        long silver = Inv.Silver + amount % fh;
-        long addGold = amount / fh + silver / fh;
-        if (Inv.Gold > long.MaxValue - addGold) { Inv.Gold = long.MaxValue; Inv.Silver = fh - 1; return; }
-        Inv.Gold += addGold;
-        Inv.Silver = silver % fh;
+        if (amount > 0) Inv.AddSilver(amount);
     }
 
     public bool SpendBac(long amount)

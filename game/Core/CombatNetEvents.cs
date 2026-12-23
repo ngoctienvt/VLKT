@@ -36,7 +36,8 @@ public sealed record MissileLaunchDto(int CastId, string CasterId, string SkillI
     double X, double Z, double AngleDeg, string? TargetId = null, double Speed = 0, double Seconds = 0,
     double StopRadius = 0, double ArrivalRadius = 0, double TailSeconds = 0);
 public sealed record HitEventDto(int CastId, int StrikeIndex, string CasterId, string SkillId, int EffectIndex,
-    int Wave, double X, double Z, List<HitDto> Hits, bool GroundWarning = false, bool FollowUp = false);
+    int Wave, double X, double Z, List<HitDto> Hits, bool GroundWarning = false, bool FollowUp = false,
+    string PetId = "", string PetUnit = "", double DirX = 0, double DirZ = 0, bool Blast = false);
 
 /// <summary>Trận pháp / vùng bị huỷ trước hạn (đặt quá số vùng cho phép, người đặt tử vong, đổi màn): hình của vùng phải tắt theo.</summary>
 public sealed record ZoneEndDto(int CastId, int EffectIndex);
@@ -66,7 +67,7 @@ public static class CombatNetEvents
 
     public static HitEventDto ToDto(StrikeRecord s, System.Func<string, CombatEntity?> find) => new(
         s.CastId, s.StrikeIndex, s.CasterId, s.SkillId, s.EffectIndex, s.Wave, s.X, s.Z,
-        s.Hits.Select(h => { var v = find(h.VictimId); return new HitDto(h.VictimId, h.Damage, h.IsCrit, h.IsDodged, h.Killed, v?.X ?? s.X, v?.Z ?? s.Z) { DirectHpLoss = h.DirectHpLoss }; }).ToList(), FollowUp: s.FollowUp);
+        s.Hits.Select(h => { var v = find(h.VictimId); return new HitDto(h.VictimId, h.Damage, h.IsCrit, h.IsDodged, h.Killed, v?.X ?? s.X, v?.Z ?? s.Z) { DirectHpLoss = h.DirectHpLoss }; }).ToList(), false, s.FollowUp, s.PetId, s.PetUnit, s.DirX, s.DirZ, s.Blast);
 
     public static ChannelEventDto ToDto(ChannelRecord c) => new(c.CastId, c.CasterId, c.SkillId, c.Phase, c.Seconds, c.GateSeconds, c.Geometry, c.BarSeconds, c.Radius);
 

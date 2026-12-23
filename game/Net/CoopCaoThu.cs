@@ -44,7 +44,7 @@ public partial class CoopNetworkManager
                     RemoveEventNpc("caothu_npc");
                     break;
                 case CaoThuEventKind.BossUnfrozen:
-                    if (_caoThuBossMobId != null && Mobs.TryGetValue(_caoThuBossMobId, out var b)) b.entity.Invulnerable = false;
+                    if (_caoThuBossMobId != null && Mobs.TryGetValue(_caoThuBossMobId, out var b)) b.entity.Invulnerable = b.entity.Paused = false;
                     break;
                 case CaoThuEventKind.BossExpired:
                     if (_caoThuBossMobId != null && Mobs.TryGetValue(_caoThuBossMobId, out var m) && m.entity.IsAlive)
@@ -96,7 +96,7 @@ public partial class CoopNetworkManager
         boss.RespawnSeconds = double.MaxValue;
         boss.DropTableId = ""; // zXH tự rơi đồ
         boss.Invulnerable = true;
-        boss.ActionLockTimer = CaoThuMonPhaiEvent.FrozenSeconds;
+        boss.Paused = true;
         Mobs[boss.Id] = (boss, BuildMobAi(entry.BossUnitId), "world", 0.0);
         _caoThuBossMobId = boss.Id;
         BroadcastChatAll("[Hệ thống]", $"{s.Entity.Name} đã khiêu chiến cao thủ môn phái {boss.Name} chuyển sinh {cs}");

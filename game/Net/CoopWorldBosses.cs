@@ -55,6 +55,7 @@ public partial class CoopNetworkManager
         TickCaoThu(delta);
         TickTuLinh(delta);
         TickYenTiec(delta);
+        TickTimedNpcs(delta);
         TickBoPhiYen(delta);
         TickItemSummons(delta);
         TickTombBoss(delta);

@@ -129,6 +129,7 @@ public sealed class MobAiController
     {
         if (!mob.IsAlive) { Missiles.Clear(); return; } // kẻ bắn chết thì đạn đang bay không gây sát thương (VjQ)
         if (mob.IsStaticDummy) return;
+        if (mob.Paused) { Swing.Cancel(); return; }
         if (Missiles.Any)
             foreach (var struck in Missiles.Advance(mob, BasicAttack?.MissileSpeed ?? 0, dt, t => Contains(players, t)))
                 LandBasicAttack(mob, struck, rng, onHit, onEffects);

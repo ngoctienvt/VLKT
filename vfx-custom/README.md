@@ -16,6 +16,8 @@ bấm **Lưu vào game** để ghi `overrides.json`.
   - `linger`: bám lên từng người trúng đòn, trúng lại thì kéo dài. `wave`: nổ tại chỗ khi đòn trễ của chiêu phát ra.
   - `effectIndex`: bước thuộc hiệu ứng thứ mấy của chiêu. `directOnly`: chỉ hiện ở đòn trực tiếp, bỏ qua nhịp độc đi kèm. `duringChannel`: hiện trong lúc gồng.
 - `buffs`: khoá là id buff hoặc debuff, giá trị như một bước preset. Hình này thay hình chung trên người mang, kể cả quái, và nhận thời gian còn lại, số lần còn lại, lúc buff phát huy tác dụng.
+  Thêm `"wearer": "pet"` thì chỉ áp dụng khi buff nằm trên thú triệu hồi.
+- `events`: hình cho sự kiện không thuộc bước nào của chiêu. Khoá: `<mã thú>:attack` (đòn của thú), `<mã boss>:attack` (đòn thường của boss, hình gom quanh đúng người trúng), `<mã thú>:expired` (thú biến mất), `<mã chiêu>:created | sealed | fizzle | blast` (gọi được, phong ấn được, thất bại, nổ xác), `pet_aura:hit` (khói độc quanh thú trúng người).
 
 ## Hiệu ứng dựng bằng code (`"kind": "preset"`)
 
@@ -28,6 +30,8 @@ bấm **Lưu vào game** để ghi `overrides.json`.
 - `chain_seal` (xích phong bế 3.125 m), `blink_depart`, `blink_arrive`, `smoke_veil`, `brush_stroke`, `brush_hit`.
 
 Nhóm cổ trùng (Ngũ Độc Cổ Sư): `gu_hand_*` (cổ trùng quanh tay khi gồng), `gu_deliver_*`, `gu_stream`, `gu_swarm_zone` (5,47 m), `shadow_web` (6,25 m), `silk_burst` (4,69 m), `claw_marks`; bám trên người: `gu_crawl`, `gu_cling_*`, `blood_veins`, `silk_*`, `claw_wounds`, `moth_powder`, `moth_orbit`, `centipede_guard`, `cocoon_shell`, `jade_gu`.
+
+Nhóm Ngũ Độc Tà Hiệp: `gather_ghost | miasma | blood`, `corpse_*`, `soul_*`, `death_blade`, `death_blade_cross`, `venom_slash`, `seeping_cut`, `ghost_fire`, `creeping_miasma`, `miasma_lick`, `blood_frenzy`, `blood_veil`, `abyss_rise | appear | sink`, `reaper_cleave`, `pet_*` (đòn từng Cương Thi).
 
 Xem buff trong phòng thử: `debuffs=id,id` (lên mục tiêu), `buffs=id,id` (lên người tung), `remain=`, `charges=`, `proc=`, `end=` (giây), `burst=` (giây nổ của đòn trễ), `quality=Low`. Đo FPS có nhiều nạn nhân: thêm `bench-mobs=10 debuffs=...`.
 

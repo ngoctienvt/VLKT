@@ -224,6 +224,10 @@ public sealed class ProgressionState
     /// <summary>Tầng phụ Mật Tịch Cao Cấp theo JASS oJ0mi: rl[lk] = qV / 10 khi qL == 2 (0..10).</summary>
     public int MatTichCaoCapLevel => MatTichTier >= 2 ? Math.Clamp(MatTichLevel / 10, 0, 10) : 0;
     public HashSet<string> ClaimedRewards { get; set; } = new();
+    /// <summary>Tầng Yêu Tháp đã thông quan nhưng chưa nhận thưởng ở Diệp Tử Thu.</summary>
+    public List<int> YeuThapPending { get; set; } = new();
+    /// <summary>SzA: sát lục chi khí của phòng, theo nửa đạo (xem SatLucRules).</summary>
+    public int SatLucChiKhi { get; set; }
     /// <summary>Yếu quyết đã nâng Cao Cấp (map gốc qn == 2), theo chỉ số 1..12.</summary>
     public List<int> YeuQuyetCaoCap { get; set; } = new();
     /// <summary>Yếu quyết đang khảm vào 5 ô mật tịch (map gốc ql[1..5]; 0 = trống).</summary>
@@ -604,6 +608,8 @@ public sealed class DungeonStageDef
     public double MobRespawnSeconds { get; set; } = 0;
     /// <summary>True = Boss xuất hiện ngay đầu ải (cùng quái hộ vệ nếu có); False = phải diệt hết MobKillTarget rồi Boss mới xuất hiện.</summary>
     public bool BossSpawnsWithWave { get; set; } = false;
+    /// <summary>True = Boss chỉ xuất hiện khi người chơi dùng vật triệu hồi trong ải, không tự ra đầu ải hay khi diệt hết quái.</summary>
+    public bool BossSummonedByPlayer { get; set; } = false;
     /// <summary>True = bắt buộc phải diệt đủ MobKillTarget mới qua ải/ra Boss; False = quái hộ vệ là tùy chọn, chỉ cần diệt Boss.</summary>
     public bool? MobsRequiredToClear { get; set; }
     /// <summary>Số lần phải tiêu diệt Boss chính (mặc định 1; vd Bá Kiều Tử Quang Các ải 2 = 3 lần).</summary>
@@ -722,8 +728,14 @@ public sealed class DungeonInstance
         int resolvedBosses = bossCount >= 0 ? bossCount : (stg?.EffectiveBossCount ?? 0);
         TotalBosses = Math.Max(0, resolvedBosses);
         RemainingBosses = TotalBosses;
-        BossSpawned = bossAlreadySpawned || (TotalBosses > 0 && TotalWaveMobs == 0);
+        BossSpawned = bossAlreadySpawned || (TotalBosses > 0 && TotalWaveMobs == 0 && stg?.BossSummonedByPlayer != true);
         WaitingForNextStage = false;
+    }
+
+    /// <summary>Ải có BossSummonedByPlayer: Boss vừa được gọi ra, hoặc vừa biến mất vì hết giờ.</summary>
+    public void SetSummonedBoss(bool present)
+    {
+        if (CurrentStage?.BossSummonedByPlayer == true) BossSpawned = present;
     }
 
     /// <summary>Ghi nhận 1 quái yêu cầu bị hạ. Trả về true nếu vừa hoàn thành toàn bộ chỉ tiêu quái (để gọi Boss hoặc qua ải nếu ải không có Boss).</summary>

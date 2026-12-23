@@ -23,6 +23,17 @@ public sealed class MobCatalogEntry
     public IEnumerable<string> RecordKill(ProgressionState state) =>
         IsStaticDummy || NoKillReward ? Array.Empty<string>() : HoatBatRules.RecordKill(state);
 
+    /// <summary>Hệ ngũ hành sẵn có của unit (ability GH[1..6] trong map gốc, đọc bằng z8E / zqE).</summary>
+    public ElementType Element { get; set; } = ElementType.VoHe;
+    /// <summary>Unit không có hệ sẵn, map gốc gắn ngẫu nhiên Kim..Thổ mỗi lần sinh (GH[GetRandomInt(1,5)]).</summary>
+    public bool RandomElement { get; set; }
+
+    private static readonly ElementType[] FiveElements =
+        { ElementType.Kim, ElementType.Moc, ElementType.Thuy, ElementType.Hoa, ElementType.Tho };
+
+    /// <summary>Hệ của một con vừa sinh ra.</summary>
+    public ElementType RollElement(Random rng) => RandomElement ? FiveElements[rng.Next(FiveElements.Length)] : Element;
+
     public bool IsStaticDummy { get; set; }
     public double MaxHp { get; set; } = 300;
     public double Attack { get; set; } = 25;

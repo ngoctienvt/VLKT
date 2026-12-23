@@ -84,7 +84,7 @@ public partial class CoopNetworkManager
     {
         if (!mob.Id.StartsWith("elite_")) return;
         int silver = Math.Max(500, mob.Level * 200);
-        killer.Inventory.Silver += silver;
+        killer.Inventory.AddSilver(silver);
 
         if (!string.IsNullOrEmpty(mob.DropTableId) && Content.DropTables.TryGetValue(mob.DropTableId, out var dt))
         {

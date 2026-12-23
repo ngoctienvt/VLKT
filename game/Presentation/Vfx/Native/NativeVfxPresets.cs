@@ -9,7 +9,7 @@ namespace VLKT.Presentation.Vfx.Native;
 /// Danh mục hiệu ứng dựng sẵn cho kiểu thay thế <c>"kind": "preset"</c> trong vfx-custom/overrides.json.
 /// Tên preset là chung (không gắn với kỹ năng nào); overrides.json quyết định model gốc nào dùng preset nào.
 /// </summary>
-public static class NativeVfxPresets
+public static partial class NativeVfxPresets
 {
     private const float FormationRadius = 7.8125f;
 
@@ -151,8 +151,17 @@ public static class NativeVfxPresets
         "centipede_guard" => new CentipedeGuardPreset(),
         "cocoon_shell" => new CocoonShellPreset(),
         "jade_gu" => new JadeGuPreset(),
-        _ => null,
+        _ => CreateCorpse(name),
     };
+
+    /// <summary>Bọc một preset dựng sẵn thành hiệu ứng giữ tới khi Destroy hoặc Cancel.</summary>
+    public static MdxEffect Wrap(NativePreset preset, string name)
+    {
+        preset.Hold = -1;
+        var fx = MdxEffect.Custom(preset.Root, -1, preset.Life, preset.Tick, preset);
+        fx.Name = name;
+        return fx;
+    }
 
     /// <summary>
     /// Bọc preset thành MdxEffect để mọi chỗ gọi dùng như model gốc: hold âm = giữ tới khi Destroy() (gồng, đạn, buff),

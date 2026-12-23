@@ -59,7 +59,7 @@ public partial class CoopNetworkManager
         if (_hoangKimAccum >= 1.0 && WorldBossSchedule is { } sched)
         {
             _hoangKimAccum = 0;
-            Rpc(MethodName.RpcHoangKim, JsonSerializer.Serialize(sched.Remaining()));
+            Rpc(MethodName.RpcHoangKim, JsonSerializer.Serialize(ActivityTimersForClients(sched)));
         }
         if (_dirtyAccum >= DirtyCheckInterval)
         {

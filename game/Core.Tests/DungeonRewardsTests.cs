@@ -106,8 +106,6 @@ public class DungeonRewardsTests
             {
                 var items = Db.Sandbox!.RollPersonalRewards(run, rng).ToList();
                 Assert.All(items, id => Assert.True(Db.Items.ContainsKey(id), id));
-                if (d.Id == "cuu_tang_yeu_thap")
-                    Assert.Contains(stage.StageIndex <= 3 ? "km_dong_nhan" : stage.StageIndex <= 6 ? "km_ngan_nhan" : "km_kim_nhan", items);
                 foreach (string id in new[] { stage.DropTableId, stage.MobDropTableId, stage.ChestDropTableId }
                     .Concat((stage.ExtraBosses ?? []).Select(b => b.DropTableId)).Where(x => !string.IsNullOrEmpty(x)))
                 {

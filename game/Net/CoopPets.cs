@@ -92,12 +92,12 @@ public partial class CoopNetworkManager
     private void AppendPetSnapshot(List<string> parts, string zoneId)
     {
         foreach (var p in PetsInZone(zoneId))
-            parts.Add(FormattableString.Invariant($"C|{p.Id}|{p.Name}|{p.Level}|{p.X:F2}|{p.Z:F2}|{p.CurrentHp:F0}|{p.GetEffectiveStats().MaxHp:F0}|{p.FacingDeg:F0}|{p.AnimState}|{p.ActionSeq}|{p.UnitTypeId}"));
+            parts.Add(FormattableString.Invariant($"C|{p.Id}|{p.Name}|{p.Level}|{p.X:F2}|{p.Z:F2}|{p.CurrentHp:F0}|{p.GetEffectiveStats().MaxHp:F0}|{p.FacingDeg:F0}|{p.AnimState}|{p.ActionSeq}|{p.UnitTypeId}|{p.OwnerId}"));
         if (Combat == null) return;
         foreach (var c in Combat.Corpses)
         {
             if (!ZoneSpace.Same(SessionOfEntity(c.OwnerId)?.ZoneId, zoneId)) continue;
-            parts.Add(FormattableString.Invariant($"M|{c.Id}|Thi thể {c.Name}|1|{c.X:F2}|{c.Z:F2}|0|1|0|{c.UnitId}|270|0|Death|0"));
+            parts.Add(FormattableString.Invariant($"M|{c.Id}|Thi thể {c.Name}|1|{c.X:F2}|{c.Z:F2}|0|1|0|{c.UnitId}|{c.FacingDeg:F0}|0|Death|0||{c.OwnerId}|{c.Remaining:F1}|{(c.FromPet ? 1 : 0)}"));
         }
     }
 

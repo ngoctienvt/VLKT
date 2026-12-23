@@ -20,9 +20,15 @@ public partial class CoopNetworkManager
         RepeatableResult r = opt switch
         {
             "37" => EventNpcRules.UseToaYeuChung(env),
-            "54" => EventNpcRules.UpgradeGear(env, EventNpcRules.TuQuangViemDe, Content.Items.ContainsKey),
-            "80" => EventNpcRules.UpgradeGear(env, EventNpcRules.LongDang, Content.Items.ContainsKey),
-            "122" => EventNpcRules.UpgradeGear(env, EventNpcRules.PhungVu, Content.Items.ContainsKey),
+            "54" or "80" or "122" or "83" or "119" or "120" or "125" or "126" =>
+                EventNpcRules.UpgradeGear(env, EventNpcRules.GearUpgradeFor(int.Parse(opt))!, Content.Items.ContainsKey, Content.GearCodeOf),
+            "52" => NpcServiceRewards.ClaimDangVu(env, BranchIndex(s), Content.NpcCatalog.GetShopSlot(NpcServiceRewards.DangVuShopSlot)?.OutputItemId),
+            "67" or "68" or "69" => UseDungeonRitual(s, env, opt, npcUnit),
+            "53" => NpcServiceRewards.ExchangeQuanCongBai(env),
+            "106" => NpcServiceRewards.ClaimGuildWelfare(env),
+            "112" => NpcServiceRewards.BuyTinhKhac(env, BranchIndex(s), id => Content.Items.GetValueOrDefault(id)?.Name),
+            "132" => NpcServiceRewards.ClaimYeuThap(env, id => s.Progression.KinhMachItemUses.GetValueOrDefault(id) > 0),
+            "97" => ClaimTietHa(s, env),
             "100" => EventItemRules.ClaimDieuGiay(env),
             "101" => EventItemRules.Craft(env, 1),
             "102" => EventItemRules.Craft(env, 2),
@@ -36,8 +42,11 @@ public partial class CoopNetworkManager
             "141" => EventNpcRules.DaTauNpcItem(env, npcName),
             _ => new RepeatableResult(false, new List<string> { "Lựa chọn chưa được hỗ trợ." }),
         };
+        if (r.Ok) OnAudioEvent?.Invoke("gold");
         return r.Message;
     }
+
+    private static int BranchIndex(PlayerSession s) => KinhMachCatalog.ResolveWc3SectIndex(s.Entity.SectId, s.Entity.Branch);
 
     /// <summary>z1U: Dưa Hấu, Diều Giấy, Kỷ Yếu, Lưu Bút.</summary>
     private string? TryUseEventItem(PlayerSession s, ItemDefinition def)

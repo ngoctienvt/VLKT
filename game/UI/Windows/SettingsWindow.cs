@@ -80,7 +80,7 @@ public partial class SettingsWindow : GameWindow
     private Control MuteCheck()
     {
         var audio = _main.Audio;
-        var c = new CheckBox { Text = "Tắt tiếng (Ctrl+S)", ButtonPressed = audio.Settings.Muted };
+        var c = new CheckBox { Text = "Tắt tiếng (Ctrl+S)", ButtonPressed = audio.IsMuted };
         c.Toggled += audio.SetMuted;
         // Ctrl+S có thể đổi trạng thái khi bảng đã dựng xong.
         audio.MutedChanged += c.SetPressedNoSignal;

@@ -348,6 +348,20 @@ public partial class NpcDialogWindow : GameWindow
             case 54: // Nâng Cấp Trang Bị Tử Quang Viêm Đế (zCC)
             case 80: // Nâng Cấp Trang Bị Long Đằng (zCA)
             case 122: // Nâng Cấp Trang Bị Phụng Vũ (zCq)
+            case 83: // Vũ Khí Chiến Cuồng (cs8e2)
+            case 119: // Vũ Khí Sát Tinh (bJ32)
+            case 120: // Chiến Khí Sát Thần (ywvj)
+            case 125: // Vô Cực Giới Chỉ (zXw 1)
+            case 126: // Minh Tinh Giới Chỉ (zXw 2)
+            case 67: // Triệu Hồi Sát Lục Quỷ Đế (lajys)
+            case 68: // Cắm Du Long Kiếm (zK8)
+            case 69: // Trận Pháp Thạch Cổ (xnhq)
+            case 52: // Thú Cưỡi Đằng Vụ (zLl)
+            case 53: // Đổi Quân Công Bài (zKh)
+            case 106: // Phúc Lợi Bang Hội (z_s)
+            case 112: // Vũ Khí Tinh Khắc (du9s)
+            case 132: // Thưởng Cửu Tầng Yêu Tháp (zXi)
+            case 97: // Tiết Hạ (z1h)
             case 100: // Thưởng Tích Lũy Diều Giấy (z13)
             case 101: // Ghép Kỷ Yếu (z1Z 1)
             case 102: // Ghép Lưu Bút (z1Z 2)
@@ -383,10 +397,7 @@ public partial class NpcDialogWindow : GameWindow
             case 71: // Giảm Cấp Độ Cao Thủ (zX2)
                 _main.Net.DoUiAction("cao_thu", _binding?.UnitId ?? _rawUnitId ?? "", "reduce");
                 break;
-            case 72: // Khiêu Chiến Nhất Phẩm Đường
-                _main.Net.DoUiAction("dungeon", "nhat_pham_duong", "normal");
-                Manager?.Close(WindowId);
-                break;
+            case 72: // Lý Nguyên Khánh: Khiêu Chiến Nhất Phẩm Đường (pelr gọi các đợt của Yến Tiệc Long Môn)
             case 73: // Yến Tiệc Long Môn
                 _main.Net.DoUiAction("dungeon", "yen_tiec_long_mon", "normal");
                 Manager?.Close(WindowId);

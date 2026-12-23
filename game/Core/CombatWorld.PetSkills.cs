@@ -35,7 +35,7 @@ public sealed partial class CombatWorld
         {
             CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = 0, Effect = blast,
             Skill = skill, Caster = caster, Level = lv, DueAt = Time,
-            OriginX = target.X, OriginZ = target.Z, CenterX = target.X, CenterZ = target.Z
+            OriginX = target.X, OriginZ = target.Z, CenterX = target.X, CenterZ = target.Z, Blast = true
         });
         RemovePet(target);
         return def.ThenDamageMult;
@@ -100,6 +100,7 @@ public sealed partial class CombatWorld
             if (pq > 0 && pet.CurrentHp / pq > d.DrainPetPct)
             {
                 pet.CurrentHp -= d.DrainPetPct * pq;
+                bearer.NoteBuffProc(buff, BuffProcKind.PetDrain, pet.Id);
                 bearer.CurrentHp = Math.Min(bearer.GetEffectiveStats().MaxHp, bearer.CurrentHp + d.DrainPetPct * pq);
             }
         }
@@ -114,7 +115,7 @@ public sealed partial class CombatWorld
             ExecuteStrike(new PendingStrike
             {
                 CastId = 0, EffectIndex = 0, Effect = eff, Skill = PetAuraSkill, Caster = owner, Level = 1, DueAt = Time,
-                OriginX = bearer.X, OriginZ = bearer.Z, CenterX = bearer.X, CenterZ = bearer.Z
+                OriginX = bearer.X, OriginZ = bearer.Z, CenterX = bearer.X, CenterZ = bearer.Z, VisualPet = bearer.IsSummon ? bearer : null
             });
         }
     }
@@ -178,12 +179,12 @@ public sealed partial class CombatWorld
             .OrderBy(c => double.Hypot(c.X - res.TargetX, c.Z - res.TargetZ)).FirstOrDefault();
         (CombatEntity? e, string raw) mob = default;
         if (petCorpse == null) mob = AllEntities()
-            .Where(e => !e.IsAlive && !e.IsPlayer && !e.CorpseSealed && double.Hypot(e.X - res.TargetX, e.Z - res.TargetZ) <= def.Radius)
+            .Where(e => !e.IsAlive && !e.IsPlayer && !e.CorpseSealed && e.DeathCorpseTimer > 0 && double.Hypot(e.X - res.TargetX, e.Z - res.TargetZ) <= def.Radius)
             .Select(e => ((CombatEntity?)e, RawUnitIdOf?.Invoke(e) ?? e.UnitTypeId))
             .Where(t => CuongThiData.SealTiers.Any(s => s.Unit == t.Item2))
             .OrderBy(t => double.Hypot(t.Item1!.X - res.TargetX, t.Item1.Z - res.TargetZ)).FirstOrDefault();
-        if (petCorpse == null && mob.e == null) return;
-        if (HasBagSpace != null && !HasBagSpace(caster)) { Notify(caster, "Hành trang không đủ chỗ trống."); return; }
+        if (petCorpse == null && mob.e == null) { Fizzle(caster, res); return; }
+        if (HasBagSpace != null && !HasBagSpace(caster)) { Notify(caster, "Hành trang không đủ chỗ trống."); Fizzle(caster, res); return; }
         int tier = 0;
         if (petCorpse != null)
         {
@@ -194,9 +195,18 @@ public sealed partial class CombatWorld
             var st = CuongThiData.SealTiers.First(s => s.Unit == mob.raw);
             if ((st.MinLevel > 0 && wg14 >= st.MinLevel) || (st.MinRl > 0 && rl >= st.MinRl)) tier = st.Tier;
         }
-        if (tier == 0) return;
+        if (tier == 0) { Fizzle(caster, res); return; }
+        var sealedAt = petCorpse != null
+            ? new SummonRecord(petCorpse.Id, caster.Id, res.SkillId, petCorpse.UnitId, petCorpse.X, petCorpse.Z, 0)
+            : new SummonRecord(mob.e!.Id, caster.Id, res.SkillId, mob.raw, mob.e.X, mob.e.Z, 0);
         GrantThiPhu?.Invoke(caster, tier);
-        if (petCorpse != null) Corpses.Remove(petCorpse); else mob.e!.CorpseSealed = true;
+        if (petCorpse != null) Corpses.Remove(petCorpse);
+        else { mob.e!.CorpseSealed = true; mob.e.DeathCorpseTimer = 0; } // RemoveUnit(BL): xác biến mất ngay
+        OnSummon?.Invoke(sealedAt, "sealed");
         Notify(caster, "Nhận được 1 Thi Phù!");
     }
+
+    /// <summary>Chiêu lên thi thể không thành (không có xác, thiếu cấp, thiếu Tà Linh, đầy hành trang): báo để vẽ khói tắt tại điểm nhắm.</summary>
+    private void Fizzle(CombatEntity caster, SkillCastResult res)
+        => OnSummon?.Invoke(new SummonRecord("", caster.Id, res.SkillId, "", res.TargetX, res.TargetZ, 0), "fizzle");
 }

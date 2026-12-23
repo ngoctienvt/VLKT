@@ -78,7 +78,7 @@ public partial class CoopNetworkManager
             ignoreDodgeRoll: !oneHit && tst.BoQuaNeTranhPct > 0 ? _rng.NextDouble() : 1.0,
             blockRoll: !oneHit && tst.BlockChancePct > 0 ? _rng.NextDouble() : 1.0,
             procDamageRoll: heroStats.ProcDamageBonusPct > 0 ? _rng.NextDouble() : 1.0);
-        double dealt = res.IsDodged ? 0 : (oneHit ? Math.Max(res.FinalDamage, mob.CurrentHp) : res.FinalDamage);
+        double dealt = res.IsDodged || mob.Invulnerable ? 0 : (oneHit ? Math.Max(res.FinalDamage, mob.CurrentHp) : res.FinalDamage);
         if (!res.IsDodged)
         {
             mob.CurrentHp = Math.Max(0, mob.CurrentHp - dealt);

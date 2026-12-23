@@ -6,6 +6,7 @@ import {buildRings} from './shop-rings.mjs';
 import {bindShopResources} from './shop-resources.mjs';
 import {applyActivityCycleTexts} from './activity-cycle-texts.mjs';
 import {removeVipTexts} from './remove-vip-texts.mjs';
+import {mobElement} from './mob-elements.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -46,6 +47,7 @@ function build(){
     const abilities=types[u.unitId]?.abilities??[];
     u.noKillReward=abilities.includes('ED4N');
     u.thaiHuExperience=abilities.includes('Puf5');
+    Object.assign(u,mobElement(u.unitId,abilities));
     u.isObject=OBJECT_UNITS.has(u.unitId);
     // A creature without a map level would silently become level 1.
     assert(u.isObject || u.isStaticDummy || Number.isInteger(u.rawLevel),`No level: ${u.unitId}`);

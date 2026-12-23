@@ -20,6 +20,10 @@ public sealed class PendingStrike
     public CombatEntity? Target;
     /// <summary>Đòn của thú tính cho chủ (Caster = chủ): thú để hồi máu theo đòn.</summary>
     public CombatEntity? SourcePet;
+    /// <summary>Thú mang hào quang vừa gây đòn: chỉ để vẽ, không cộng hồi máu hay hệ số đòn thú như SourcePet.</summary>
+    public CombatEntity? VisualPet;
+    /// <summary>Đòn do thú của mình phát nổ (PetDetonate).</summary>
+    public bool Blast;
     public bool WaveProcResolved;
     /// <summary>Phụ hiệu lăn theo đợt (ProcPerWave) đã phát động: mở OnHit có OnHitRequiresProc.</summary>
     public bool WaveProcHit;
@@ -255,7 +259,7 @@ public sealed partial class CombatWorld
             Summons.RemoveAt(i);
             // Cương Thi chết để lại xác của chủ: Ngự Thi Thuật gọi lại được, Phong Ma Tà Chú phong ấn được.
             if (!s.IsAlive && s.PetKind != "" && CuongThiData.ByUnit(s.UnitTypeId) is { Tier: > 0 } ct)
-                Corpses.Add(new Corpse { Id = NewSpawnId("corpse"), OwnerId = s.OwnerId, UnitId = ct.UnitId, Name = ct.Name, X = s.X, Z = s.Z, Remaining = CuongThiRules.CorpseSeconds, FromPet = true });
+                Corpses.Add(new Corpse { Id = NewSpawnId("corpse"), OwnerId = s.OwnerId, UnitId = ct.UnitId, Name = ct.Name, X = s.X, Z = s.Z, FacingDeg = s.FacingDeg, Remaining = CuongThiRules.CorpseSeconds, FromPet = true });
             OnSummon?.Invoke(new SummonRecord(s.Id, s.OwnerId, "", s.UnitTypeId, s.X, s.Z, 0), "expired");
         }
     }

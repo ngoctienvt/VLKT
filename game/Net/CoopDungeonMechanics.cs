@@ -65,6 +65,7 @@ public partial class CoopNetworkManager
     private void ResetDungeonStageRuntime()
     {
         _npdShieldBroken = false;
+        ResetDungeonRituals();
         _dgStageElapsed = 0;
         _dgWaveTimer = 0;
         _dgMechanicTimer = 0;
@@ -121,7 +122,9 @@ public partial class CoopNetworkManager
                 var r = _dgPendingRespawns[i];
                 _dgPendingRespawns.RemoveAt(i);
                 int aliveWave = CountAliveDungeonMobs("dg_mob_");
-                if (ActiveDungeon.RemainingWaveMobs > aliveWave || stg.MechanicType == "tvtc_ai1_bon_vo_ruou")
+                if (stg.BossSummonedByPlayer)
+                    SpawnSingleDungeonMob(ActiveDungeonZoneId, stg, r.unitId, r.cx, r.cz, r.spread, r.dropId, "dg_add_");
+                else if (ActiveDungeon.RemainingWaveMobs > aliveWave || stg.MechanicType == "tvtc_ai1_bon_vo_ruou")
                 {
                     SpawnSingleDungeonMob(ActiveDungeonZoneId, stg, r.unitId, r.cx, r.cz, r.spread, r.dropId, "dg_mob_");
                 }
@@ -191,7 +194,10 @@ public partial class CoopNetworkManager
                 TickTvtcAi2HoTong(dt, stg);
                 break;
             case "tvtc_ai4_ngu_hon_thach":
-                TickTvtcAi4NguHonThach(dt, stg);
+                TickStoneFormation(dt, stg);
+                break;
+            case SatLucMechanic:
+                TickSatLucBoss(dt);
                 break;
             case "npd_ai4_phan_don":
                 TickNpdAi4PhanDon(dt);
@@ -432,9 +438,7 @@ public partial class CoopNetworkManager
             {
                 ElementType[] elems = { ElementType.Kim, ElementType.Moc, ElementType.Thuy, ElementType.Hoa, ElementType.Tho };
                 boss.BaseStats.Element = elems[_rng.Next(elems.Length)];
-                boss.BaseStats.GiamStNgoaiPct = Math.Max(0, boss.BaseStats.GiamStNgoaiPct - 0.50);
-                boss.BaseStats.GiamStNoiPct = Math.Max(0, boss.BaseStats.GiamStNoiPct - 0.50);
-                BroadcastChatAll("[Tàng Kiếm]", $"Cửu Tuyệt Kiếm Ma đã mất thuộc tính Âm và đổi ngũ hành sang hệ {boss.BaseStats.Element}!");
+                BroadcastChatAll("[Tàng Kiếm]", $"Cửu Tuyệt Kiếm Ma đã mất thuộc tính Âm và đổi ngũ hành sang hệ {UiTextFormatter.Element(boss.BaseStats.Element)}!");
             }
         }
     }
@@ -692,30 +696,6 @@ public partial class CoopNetworkManager
         }
     }
 
-    // Thư Viện Thạch Cổ Ải 4 (L99942-99972): mỗi 6s gọi 1 Ngự Hồn Thạch (tổng 15 viên gồm 1 viên lúc đầu), >3 viên cùng lúc -> thất bại
-    private void TickTvtcAi4NguHonThach(double dt, DungeonStageDef stg)
-    {
-        if (ActiveDungeon == null || ActiveDungeon.BossSpawned) return;
-        if (_dgMechanicCounter == 0) _dgMechanicCounter = 1; // 1 viên đã sinh ngay đầu ải
-        _dgMechanicTimer += dt;
-        if (_dgMechanicTimer < 6.0) return;
-        _dgMechanicTimer -= 6.0;
-
-        if (_dgMechanicCounter < 15)
-        {
-            _dgMechanicCounter++;
-            double cx = stg.MobCenterX ?? ActiveDungeon.Def.EntryX;
-            double cz = stg.MobCenterZ ?? ActiveDungeon.Def.EntryZ;
-            SpawnSingleDungeonMob(ActiveDungeonZoneId, stg, "n07K", cx, cz, stg.MobSpreadRadius, "drop_tvtc_mob", "dg_mob_");
-            int alive = CountAliveDungeonMobs("dg_mob_");
-            if (alive > 3)
-            {
-                ActiveDungeon.FailByWipe();
-                FailDungeon("Số lượng Ngự Hồn Thạch vượt quá 3, vượt ải thất bại!");
-            }
-        }
-    }
-
     // Thiết lập các đối tượng bổ sung ngay đầu ải theo cơ chế JASS
     private void InitDungeonStageMechanics(string zoneId, DungeonStageDef stg)
     {
@@ -723,6 +703,9 @@ public partial class CoopNetworkManager
         double cz = stg.MobCenterZ ?? stg.BossSpawnZ ?? ActiveDungeon!.Def.EntryZ;
         switch (stg.MechanicType)
         {
+            case SwordAltarMechanic:
+                SealSwordAltarBoss();
+                break;
             case "tang_kiem_lu_huong":
                 // Chính xác JASS L96386-96393: 32 Tàng Kiếm Đệ Tử = 4 con trên mỗi 8 đảo đá Sw, S0, Sb, SN, Sp, Sf, SW, Su (không bao giờ rơi xuống nước!)
                 (double x, double z)[] tkIslands =
@@ -867,9 +850,7 @@ public partial class CoopNetworkManager
         // Tàng Kiếm Ải 5: mỗi Ngũ Hành Du Long Kiếm (n060) phá hủy gọi 5 Ngũ Hành Thủ Vệ (n05Q)
         if (stg.MechanicType == "tang_kiem_ngu_hanh" && mob.UnitTypeId == "n060")
         {
-            for (int i = 0; i < 5; i++)
-                SpawnSingleDungeonMob(ActiveDungeonZoneId, stg, "n05Q", mob.X, mob.Z, 4.0, "drop_tk_mob", "dg_add_");
-            BroadcastChatAll("[Tàng Kiếm]", "Rút Ngũ Hành Du Long Kiếm — 5 Ngũ Hành Thủ Vệ xuất hiện!");
+            DrawSword(mob, stg);
         }
 
         // Thiên Môn Trận Ải 1: phá nhầm Trận Nhãn trước khi 3 cửa kia vỡ -> hồi sinh Trận Nhãn +30% HP & hồi đầy các cửa khác
@@ -1072,8 +1053,6 @@ public partial class CoopNetworkManager
             ? $"{idPrefix}{ActiveDungeon.InstanceId}_{stg.StageIndex}_{fixedSuffix.Value}"
             : $"{idPrefix}{ActiveDungeon.InstanceId}_{stg.StageIndex}_{Guid.NewGuid().ToString("N")[..6]}";
 
-        // Thuộc tính Âm (ZNqk / GH[6] trong war3map.readable.j L105651-105754): giảm 50% sát thương Ngoại & Nội
-        bool isAmElement = unitId is "n07F" or "n0ED" or "n0EE";
         // Quái nội công: công gốc nằm ở phần nội, phần vật lý còn 10 (hhhs), như quái ngoài bản đồ.
         bool isInternal = cat?.IsInternalAttack == true && !isStaticProp;
         var ent = new CombatEntity
@@ -1099,8 +1078,7 @@ public partial class CoopNetworkManager
                 NoiKich = isInternal ? gAtk : 0,
                 NgoaiPhong = gPhyDef,
                 NoiPhong = gIntDef,
-                GiamStNgoaiPct = isAmElement ? 0.50 : 0.0,
-                GiamStNoiPct = isAmElement ? 0.50 : 0.0,
+                Element = cat?.RollElement(_rng) ?? ElementType.VoHe,
                 BaseAttackCooldown = cat?.AttackCooldown > 0 ? cat.AttackCooldown : 1.35,
                 TocChay = gMove
             }.WithJassMobStats(cat?.RawLevel ?? ActiveDungeon.Def.ReqLevel, Math.Max(cat?.ChuyenSinh ?? 0, ActiveDungeon.EffectiveChuyenSinh), false, scaled: true),
@@ -1152,8 +1130,7 @@ public partial class CoopNetworkManager
                 NgoaiPhong = bossCat?.NgoaiPhong ?? (40 + stg.StageIndex * 15),
                 NoiPhong = bossCat?.NoiPhong ?? (40 + stg.StageIndex * 15),
                 VoCuPct = bossCat?.VoCuPct ?? 0,
-                GiamStNgoaiPct = bossUnitId == "n05X" ? 0.50 : 0.0, // Cửu Tuyệt Kiếm Ma khởi đầu mang hệ Âm (GH[6]) trong 3 phút đầu
-                GiamStNoiPct = bossUnitId == "n05X" ? 0.50 : 0.0,
+                Element = bossCat?.RollElement(_rng) ?? ElementType.VoHe,
                 BaseAttackCooldown = bossCat?.AttackCooldown > 0 ? bossCat.AttackCooldown : 1.35,
                 TocChay = bossCat?.MoveSpeed ?? 280
             }.WithJassMobStats(bossCat?.RawLevel ?? 1, Math.Max(bossCat?.ChuyenSinh ?? 0, ActiveDungeon.EffectiveChuyenSinh), true, scaled: true,

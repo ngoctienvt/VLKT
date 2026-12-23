@@ -115,6 +115,8 @@ public partial class ZoneInfoPanel : VBoxContainer
             counter = d.TotalBosses > 1
                 ? $"Boss còn lại: {d.RemainingBosses}/{d.TotalBosses}"
                 : "Mục tiêu: Tiêu diệt Boss!";
+        else if (d.TotalMobs == 0 && d.TotalBosses > 0)
+            counter = "Boss chưa xuất hiện";
         else
             counter = $"Mục tiêu còn lại: {d.RemainingMobs}/{d.TotalMobs}";
         string objLine = !string.IsNullOrWhiteSpace(d.ObjectiveText) ? $"\n{d.ObjectiveText}" : "";

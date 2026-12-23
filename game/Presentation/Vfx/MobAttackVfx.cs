@@ -91,6 +91,7 @@ public partial class MobAttackVfx : Node3D
         if (_hits.Count >= MaxHits || !Near(ground)) return;
         var def = MobAttackCatalog.For(hit.UnitId);
         var kind = MaterialOf(def) is { } m ? Enum.Parse<MobHit>(m.ToString()) : def?.Claws == true ? MobHit.Claw : MobHit.Blade;
+        if (PlaySignature(hit, def?.UnitId ?? hit.UnitId, ground)) return;
         var preset = new MobHitPreset(kind);
         var fx = MdxEffect.Custom(preset.Root, 0, preset.Life, preset.Tick, preset);
         var victim = _findActor(hit.VictimId);
@@ -101,6 +102,35 @@ public partial class MobAttackVfx : Node3D
         if (_findActor(hit.MobId) is { } mob) preset.SetSource(mob.GlobalPosition + Vector3.Up * chest);
         if (victim != null) _hits.Add((fx, victim, chest));
         Impacts++;
+    }
+
+    /// <summary>Tầm hình quanh người trúng của đòn boss, đòn chí mạng to hơn (mét).</summary>
+    private const float SignatureReach = 1.7f, SignatureCritReach = 2.2f;
+    private readonly Dictionary<string, int> _turns = new(StringComparer.Ordinal);
+
+    /// <summary>Hình đòn riêng theo loại quái, khoá "&lt;mã đơn vị&gt;:attack" trong mục events của overrides.json.</summary>
+    public Func<string, VfxOverrideEntry?> SignatureOf { get; set; } = _ => null;
+
+    /// <summary>Đòn riêng của boss: cùng hình với Cương Thi luyện từ nó, nhưng gom quanh đúng một người trúng.</summary>
+    private bool PlaySignature(MobHitDto hit, string unit, Vector3 ground)
+    {
+        if (SignatureOf(unit + ":attack") is not { } art || NativeVfxPresets.Effect(art, 0) is not { } fx) return false;
+        if (fx.Preset is not PetStrikePreset strike) { fx.QueueFree(); return false; }
+        var victim = _findActor(hit.VictimId);
+        var mob = _findActor(hit.MobId);
+        var feet = victim?.GlobalPosition ?? ground;
+        var from = mob?.GlobalPosition ?? feet + Vector3.Left;
+        var facing = (feet - from) with { Y = 0 };
+        if (_turns.Count > 128) _turns.Clear();
+        int turn = _turns[hit.MobId] = _turns.GetValueOrDefault(hit.MobId) + 1;
+        strike.FocusOn(hit.Crit ? SignatureCritReach : SignatureReach);
+        strike.Blow = new PetBlow(from, mob == null ? 3f : HeightOf(mob, hit.UnitId), facing.LengthSquared() > 1e-4f ? facing.Normalized() : Vector3.Right, turn, 0,
+            new[] { new PetVictim(feet, victim == null ? 1.15f : ChestOf(victim, hit.VictimId)) });
+        AddChild(fx);
+        fx.GlobalPosition = feet;
+        if (victim != null) _hits.Add((fx, victim, 0));
+        Impacts++;
+        return true;
     }
 
     /// <summary>

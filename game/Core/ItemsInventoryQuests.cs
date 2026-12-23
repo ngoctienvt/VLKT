@@ -141,6 +141,22 @@ public sealed class Inventory
     /// <summary>Tổng ngân lượng quy ra bạc (1 vàng = Fh bạc), như bản gốc: thiếu bạc thì vàng bù vào.</summary>
     public long TotalSilverValue => Gold > (long.MaxValue - Silver) / RepeatableQuestConst.Fh ? long.MaxValue : Gold * RepeatableQuestConst.Fh + Silver;
 
+    /// <summary>
+    /// Cộng bạc rồi tự đổi mỗi Fh bạc thành 1 vàng như VsS bản gốc, nên phần bạc luôn dưới Fh.
+    /// Gọi với 0 để quy đổi số bạc đang dồn (file lưu cũ).
+    /// </summary>
+    public void AddSilver(long amount)
+    {
+        if (amount < 0) return;
+        const long fh = RepeatableQuestConst.Fh;
+        // Cộng riêng phần bạc và phần vàng để không phải quy đổi cả ví ra bạc (dễ tràn long).
+        long silver = Silver % fh + amount % fh;
+        long addGold = Silver / fh + amount / fh + silver / fh;
+        if (Gold > long.MaxValue - addGold) { Gold = long.MaxValue; Silver = fh - 1; return; }
+        Gold += addGold;
+        Silver = silver % fh;
+    }
+
     /// <summary>Đủ trả <paramref name="silverCost"/> bạc (tính cả vàng bù), sau khi đã giữ lại <paramref name="reserveGold"/> vàng.</summary>
     public bool CanAffordSilver(long silverCost, long reserveGold = 0)
     {

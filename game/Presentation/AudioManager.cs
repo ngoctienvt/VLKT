@@ -126,7 +126,7 @@ public partial class AudioManager : Node
             }
             else if (key.Keycode == Key.S)
             {
-                SetMuted(!Settings.Muted);
+                SetMuted(!IsMuted);
                 GetViewport().SetInputAsHandled();
             }
         }
@@ -395,11 +395,22 @@ public partial class AudioManager : Node
         SaveSettings();
     }
 
+    /// <summary>
+    /// Chạy từ mã nguồn (Godot editor, run-vlkt.bat, các lệnh thử) thì vào game im lặng. Bản đóng gói luôn theo cài đặt của người chơi.
+    /// Bật lại bằng Ctrl+S hoặc ô "Tắt tiếng", chỉ cho lần chạy đó và không ghi vào file cài đặt.
+    /// </summary>
+    private static readonly bool FromSource = OS.HasFeature("editor");
+    private bool _sourceMuted = FromSource;
+
+    /// <summary>Tiếng đang tắt hay không, gồm cả lúc tự tắt khi chạy thử từ mã nguồn.</summary>
+    public bool IsMuted => FromSource ? _sourceMuted : Settings.Muted;
+
     public void SetMuted(bool muted)
     {
-        Settings.Muted = muted;
+        if (FromSource) _sourceMuted = muted;
+        else Settings.Muted = muted;
         ApplyBusVolumes();
-        SaveSettings();
+        if (!FromSource) SaveSettings();
         MutedChanged?.Invoke(muted);
     }
 
@@ -480,10 +491,10 @@ public partial class AudioManager : Node
 
     private void ApplyBusVolumes()
     {
-        ApplyBus(BusMaster, Settings.MasterVolume, Settings.Muted);
-        ApplyBus(BusMusic, Settings.MusicVolume, Settings.Muted || Settings.MusicMuted);
-        ApplyBus(BusSfx, Settings.SfxVolume, Settings.Muted);
-        ApplyBus(BusUi, Settings.UiVolume, Settings.Muted);
+        ApplyBus(BusMaster, Settings.MasterVolume, IsMuted);
+        ApplyBus(BusMusic, Settings.MusicVolume, IsMuted || Settings.MusicMuted);
+        ApplyBus(BusSfx, Settings.SfxVolume, IsMuted);
+        ApplyBus(BusUi, Settings.UiVolume, IsMuted);
     }
 
     private static void ApplyBus(string busName, float linear, bool muted)

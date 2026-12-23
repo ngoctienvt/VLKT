@@ -431,6 +431,10 @@ public partial class CoopNetworkManager : Node
                     {
                         // Boss Hoàng Kim / boss thế giới một lần do lịch edpy1 tạo (CoopWorldBosses), không đặt sẵn.
                         if (Content.WorldBosses.IsScheduled(sp.UnitId)) continue;
+                        // Boss cốt truyện chỉ hiện khi nói chuyện đúng bước nhiệm vụ (CoopStoryQuests.SpawnStoryBoss).
+                        if (Content.Story?.IsQuestSummoned(sp.UnitId) == true) continue;
+                        // NPC trung lập hiện theo giờ (CoopTimedNpcs), không phải quái.
+                        if (TimedEventNpcs.IsTimedNpc(sp.UnitId)) continue;
                         var ent = BuildMobEntity($"boss_{sp.UnitId}_{bossIdx++}", sp, isPreplacedBoss: true);
                         var ai = BuildMobAi(sp.UnitId);
                         Mobs[ent.Id] = (ent, ai, "world", 0.0);
@@ -519,6 +523,7 @@ public partial class CoopNetworkManager : Node
                 NgoaiPhong = defPhy,
                 NoiPhong = defInt,
                 VoCuPct = cat?.VoCuPct ?? 0,
+                Element = cat?.RollElement(_rng) ?? ElementType.VoHe,
                 BaseAttackCooldown = cat?.AttackCooldown > 0 ? cat.AttackCooldown : 1.35,
                 TocChay = cat?.MoveSpeed ?? (isDummy ? 0 : 240)
             }.WithJassMobStats(cat?.RawLevel ?? Math.Max(1, sp.Level), cat?.ChuyenSinh ?? 0, isBoss, scaled: false),
@@ -761,7 +766,7 @@ public partial class CoopNetworkManager : Node
                     }
                 }
                 // Attack player's target if nearby
-                if (!string.IsNullOrEmpty(s.AutoAttackTargetMobId) && Mobs.TryGetValue(s.AutoAttackTargetMobId, out var cmt) && cmt.entity.IsAlive)
+                if (!string.IsNullOrEmpty(s.AutoAttackTargetMobId) && Mobs.TryGetValue(s.AutoAttackTargetMobId, out var cmt) && cmt.entity is { IsAlive: true, Invulnerable: false })
                 {
                     if (s.Companion.AttackCooldownTimer <= 0 && double.Hypot(cmt.entity.X - s.Companion.X, cmt.entity.Z - s.Companion.Z) < 6.0)
                     {
@@ -975,8 +980,9 @@ public partial class CoopNetworkManager : Node
                 if (!inHeroRange && !inCamRange) continue;
                 if (!_snapTokenCache.TryGetValue(m.entity, out var tok))
                 {
+                    var stats = m.entity.GetEffectiveStats();
                     tok = FormattableString.Invariant(
-                        $"M|{m.entity.Id}|{m.entity.Name}|{m.entity.Level}|{m.entity.X:F2}|{m.entity.Z:F2}|{m.entity.CurrentHp:F0}|{m.entity.GetEffectiveStats().MaxHp:F0}|{(m.entity.IsBoss ? 1 : 0)}|{m.entity.UnitTypeId}|{m.entity.FacingDeg:F0}|{m.entity.ChuyenSinh}|{m.entity.AnimState}|{m.entity.ActionSeq}");
+                        $"M|{m.entity.Id}|{m.entity.Name}|{m.entity.Level}|{m.entity.X:F2}|{m.entity.Z:F2}|{m.entity.CurrentHp:F0}|{stats.MaxHp:F0}|{(m.entity.IsBoss ? 1 : 0)}|{m.entity.UnitTypeId}|{m.entity.FacingDeg:F0}|{m.entity.ChuyenSinh}|{m.entity.AnimState}|{m.entity.ActionSeq}|{(int)stats.Element}");
                     _snapTokenCache[m.entity] = tok;
                 }
                 parts.Add(tok);
@@ -1119,6 +1125,8 @@ public partial class CoopNetworkManager : Node
             AutoCastSkillId = loaded?.AutoCastSkillId ?? "",
             AutoPlay = loaded?.AutoPlay ?? new Core.AutoPlay.AutoPlayConfig()
         };
+
+        session.Inventory.AddSilver(0); // file lưu cũ có thể còn dồn bạc chưa đổi sang vàng
 
         if (loaded != null && Content.Sandbox is { } saveCatalog)
         {
@@ -1366,7 +1374,7 @@ public partial class CoopNetworkManager : Node
                 return;
             }
         }
-        if (loot.Silver > 0) s.Inventory.Silver += loot.Silver;
+        if (loot.Silver > 0) s.Inventory.AddSilver(loot.Silver);
         GroundLoots.Remove(lootId);
         OnAudioEvent?.Invoke(loot.Silver > 0 && string.IsNullOrEmpty(loot.ItemId) ? "gold" : "loot");
         SendSystemMsgToPeer(peerId, $"Đã nhặt: {loot.DisplayName}");
@@ -1443,12 +1451,13 @@ public partial class CoopNetworkManager : Node
     private void HandleMobKilled(PlayerSession killer, CombatEntity mob)
     {
         mob.AnimState = "Death";
-        mob.DeathCorpseTimer = 1.6;
+        Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
+        mob.DeathCorpseTimer = CuongThiRules.CorpseSecondsAfterDeath(string.IsNullOrEmpty(def?.RawUnitId) ? mob.UnitTypeId : def.RawUnitId);
         GrantEliteKillBonus(killer, mob);
         OnWorldMobKilled(killer, mob);
         OnCaoThuKilled(killer, mob);
         HkhOnKill(killer, mob);
-        Content.Mobs.TryGetValue(mob.UnitTypeId, out var def);
+        OnKillGainSatLuc(mob);
         GrantKillExperience(killer, mob, Content.Sandbox?.Units.GetValueOrDefault(def?.RawUnitId ?? mob.UnitTypeId));
 
         // Static dummy (Cọc Gỗ, Cơ Quan Mộc Nhân, Tháp Canh...) không rớt đồ hay tiền.
@@ -1508,7 +1517,7 @@ public partial class CoopNetworkManager : Node
 
                     foreach (var p in paid)
                     {
-                        if (silverEach > 0) p.Inventory.Silver += silverEach;
+                        if (silverEach > 0) p.Inventory.AddSilver(silverEach);
                         if (goldEach > 0) p.Inventory.Gold += goldEach;
                         if (goldEach > 0 || mob.IsBoss)
                         {
@@ -1560,6 +1569,13 @@ public partial class CoopNetworkManager : Node
                 {
                     PushAllPlayerStates();
                     OnPlayerStateChanged?.Invoke();
+                }
+                else if (curStg.BossSummonedByPlayer && curStg.MobRespawnSeconds > 0)
+                {
+                    // Quái quanh vật triệu hồi hồi sinh liên tục, không tính vào chỉ tiêu ải (Quỷ Môn đèn 3)
+                    _dgPendingRespawns.Add((_dgStageElapsed + curStg.MobRespawnSeconds, mob.UnitTypeId,
+                        curStg.MobCenterX ?? mob.HomeX, curStg.MobCenterZ ?? mob.HomeZ,
+                        curStg.MobSpreadRadius, ResolveDungeonMobDropTableId(ActiveDungeon.Def, curStg)));
                 }
                 else if (mob.Id.StartsWith("dg_mob_"))
                 {
@@ -1985,7 +2001,7 @@ public partial class CoopNetworkManager : Node
         if (qp == null || !Content.Quests.TryGetValue(questId, out var def)) return "Chưa hoàn thành mục tiêu nhiệm vụ.";
         qp.TurnedIn = true;
         s.Progression.AddExp(s.Entity, def.RewardExp, out _);
-        s.Inventory.Silver += def.RewardSilver;
+        s.Inventory.AddSilver(def.RewardSilver);
         if (def.RewardGold > 0) s.Inventory.Gold += def.RewardGold;
         if (def.RewardChanKhi > 0) s.Progression.ChanKhi += def.RewardChanKhi;
         if (def.RewardKinhMachPoints > 0) s.Progression.AddKinhMachPoints(def.RewardKinhMachPoints);
@@ -2197,7 +2213,7 @@ public partial class CoopNetworkManager : Node
 
         int killTarget = stg.EffectiveMobKillTarget;
         bool isEscortStage = stg.MechanicType == "tvtc_ai2_ho_tong";
-        bool spawnBossNow = !isEscortStage && stg.HasAnyBoss && (stg.BossSpawnsWithWave || killTarget == 0);
+        bool spawnBossNow = !isEscortStage && stg.HasAnyBoss && !stg.BossSummonedByPlayer && (stg.BossSpawnsWithWave || killTarget == 0);
         ActiveDungeon.BeginCurrentStage(isEscortStage ? 1 : killTarget, stg.EffectiveBossCount, bossAlreadySpawned: spawnBossNow);
 
         if (spawnBossNow)

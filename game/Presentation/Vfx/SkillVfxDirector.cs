@@ -39,6 +39,7 @@ public partial class SkillVfxDirector : Node3D
             if (_mobAttacks != null) return _mobAttacks;
             AddChild(_mobAttacks = new MobAttackVfx { Name = "MobAttacks" });
             _mobAttacks.Setup(FindActorForEntity, (x, z) => _height(x, z));
+            _mobAttacks.SignatureOf = EventArt;
             return _mobAttacks;
         }
     }
@@ -218,6 +219,8 @@ public partial class SkillVfxDirector : Node3D
 
     private void OnHit(HitEventDto h)
     {
+        if (h.PetId != "") OnPetHit(h);
+        if (h.Blast && PlayEvent(h.SkillId + ":blast", Ground(h.X, h.Z), h.CasterId, VictimsOf(h))) return;
         if (h.EffectIndex < 0 || !_skills.TryGetValue(h.SkillId, out var skill)) return;
         if (skill.Vfx.Archetype == "NoVisual") return;
         // Piercing missiles emit hit events without ending their flight.
@@ -362,7 +365,7 @@ public partial class SkillVfxDirector : Node3D
 
     private void OnSummon(SummonEventDto s)
     {
-        if (s.Phase != "created") return;
+        if (OnPetEvent(s) || s.Phase != "created") return;
         _skills.TryGetValue(s.SkillId, out var sk);
         var tint = VfxModelLibrary.TintFor(sk?.Vfx.Element ?? "");
         Place(VfxProcedural.Pillar(tint, 0.8f, 6f, 1.2f), Ground(s.X, s.Z), 1f, 1.5f);
