@@ -44,6 +44,15 @@
                      "sizeBytes":  1607962,
                      "contentHash":  "c40fbfc6acd9c75216ec134acea91514dab43392bb13ed180c8211a96ad494a5",
                      "checkFile":  "data/raw/abilities.json"
+                 },
+                 {
+                     "id":  "data-v2026.12.23-1",
+                     "asset":  "vlkt-data.zip",
+                     "url":  "https://github.com/ngoctienvt/VLKT/releases/download/v2026.12.23-1/vlkt-data.zip",
+                     "sha256":  "b629e4eb7bba7066c20916e164c7bc32f3bd88589902f7d466294d5946ba2b3c",
+                     "sizeBytes":  1080714,
+                     "contentHash":  "ce2d61dd3a7330c4138822c2c35b05803506f872e5345e8d0b9a694a160f5e4e",
+                     "checkFile":  "data/raw/models/war3mapImported/NDTH_quyvuongnew.glb"
                  }
              ]
 }
