@@ -5,8 +5,9 @@ using System.Text.RegularExpressions;
 
 namespace VLKT.Core;
 
-/// <summary>Một vùng chữ nhật của map gốc được dời nguyên khối (đơn vị ô địa hình WC3 = 2 m, gốc ở góc tây nam).</summary>
-public sealed record WorldBlock(string Id, int SrcX, int SrcY, int Width, int Height, int DstX, int DstY)
+/// <summary>Một vùng chữ nhật của map gốc được dời nguyên khối (đơn vị ô địa hình WC3 = 2 m, gốc ở góc tây nam).
+/// <paramref name="Island"/>: đất nối quanh vùng này là biển.</summary>
+public sealed record WorldBlock(string Id, int SrcX, int SrcY, int Width, int Height, int DstX, int DstY, bool Island = false)
 {
     public bool ContainsSrc(double tx, double ty, double margin = 0)
         => tx >= SrcX - margin && tx <= SrcX + Width + margin && ty >= SrcY - margin && ty <= SrcY + Height + margin;
@@ -80,18 +81,28 @@ public sealed class WorldLayout
     }
 
     /// <summary>
-    /// Thế giới của công tắc "Mở rộng": sáu vùng phía bắc Trung Nguyên liền nhau; các vùng khác vẫn ở map cũ và đi bằng cổng.
+    /// Thế giới của công tắc "Mở rộng": mười sáu vùng ngoài trời liền nhau, Đào Hoa Đảo ra bằng thuyền; hang động và phó bản vẫn ở map cũ, đi bằng cổng.
     /// Đổi bất cứ con số nào ở đây thì phải đổi Id, vì Id nằm trong bước bắt tay giữa chủ phòng và bạn chơi.
     /// </summary>
-    public static readonly WorldLayout Expanded = new("lm2", 480, 864,
+    public static readonly WorldLayout Expanded = new("lm3", 704, 992,
         new[]
         {
-            new WorldBlock("bien_kinh", 8, 4, 128, 128, 202, 520),
-            new WorldBlock("nga_my", 309, 80, 102, 60, 162, 665),
-            new WorldBlock("thieu_lam", 154, 4, 62, 91, 287, 671),
-            new WorldBlock("vo_dang", 231, 69, 63, 92, 71, 671),
-            new WorldBlock("giang_tan", 6, 151, 130, 56, 46, 594),
-            new WorldBlock("duong_mon", 231, 4, 111, 50, 22, 776),
+            new WorldBlock("bien_kinh", 8, 4, 128, 128, 374, 656),
+            new WorldBlock("nga_my", 309, 80, 102, 60, 334, 801),
+            new WorldBlock("thieu_lam", 154, 4, 62, 91, 459, 807),
+            new WorldBlock("vo_dang", 231, 69, 63, 92, 243, 807),
+            new WorldBlock("giang_tan", 6, 151, 130, 56, 218, 730),
+            new WorldBlock("duong_mon", 231, 4, 111, 50, 194, 912),
+            new WorldBlock("diem_thuong", 357, 4, 54, 61, 528, 666),
+            new WorldBlock("cai_bang", 426, 4, 48, 122, 366, 508),
+            new WorldBlock("tay_song_bac", 154, 109, 63, 75, 556, 565),
+            new WorldBlock("tay_song_nam", 154, 195, 63, 49, 465, 576),
+            new WorldBlock("dai_ly", 379, 212, 46, 87, 610, 668),
+            new WorldBlock("ngu_doc", 380, 155, 94, 49, 547, 781),
+            new WorldBlock("dao_hoa_dao", 181, 420, 51, 49, 394, 906, Island: true),
+            new WorldBlock("phuong_tuong", 264, 258, 52, 91, 138, 716),
+            new WorldBlock("quang_minh_dinh", 68, 356, 83, 56, 27, 776),
+            new WorldBlock("con_lon", 328, 308, 30, 37, 152, 833),
         },
         new[]
         {
@@ -101,42 +112,90 @@ public sealed class WorldLayout
             "f->DE", "W->Dd",   // Biện Kinh <-> Giang Tân
             "h->DA", "T->DC",   // Nga My <-> Võ Đang
             "Q->D9", "j->Dx",   // Võ Đang <-> Giang Tân
+            "r->DL", "v->DH",   // Biện Kinh <-> Điểm Thương Sơn
+            "u->DV", "a->Dz",   // Biện Kinh <-> Cái Bang
+            "t->DO", "k->Dn", "S8->Sz", "SV->SL",   // Điểm Thương Sơn <-> Tây Song Bắc, Tây Song Bắc <-> Tây Song Nam
+            "Y->DX", "Z->DK",   // Điểm Thương Sơn <-> Đại Lý
+            "Dy->DT", "Dh->D5", // Đại Lý <-> Ngũ Độc
+            "ln->gk", "lo->l1", "HX->HC", "HK->HA", // Phượng Tường <-> Quang Minh Đỉnh, Côn Lôn
         },
         new WorldRoad[]
         {
-            new(264.6, 648, 260.9, 665),
-            new(324.1, 648, 299.1, 671),
-            // Đường lớn đông - tây từ cổng tây bắc Biện Kinh, qua ngã tư (148, 657) tới Võ Đang và cổng tây Giang Tân
-            new(208, 644.5, 204, 657, 5, OpensGate: true),
-            new(204, 657, 148, 657, 5),
-            new(148, 657, 105, 660, 5),
-            new(105, 660, 105, 671, 5),
-            new(105, 660, 33, 656, 5),
-            new(33, 656, 33, 636, 5),
-            new(33, 636, 46, 635, 5),
+            new(436.6, 784, 432.9, 801),
+            new(496.1, 784, 471.1, 807),
+            // Đường lớn đông - tây từ cổng tây bắc Biện Kinh, qua ngã tư (320, 793) tới Võ Đang và cổng tây Giang Tân
+            new(380, 780.5, 376, 793, 5, OpensGate: true),
+            new(376, 793, 320, 793, 5),
+            new(320, 793, 277, 796, 5),
+            new(277, 796, 277, 807, 5),
+            new(277, 796, 205, 792, 5),
+            new(205, 792, 205, 772, 5),
+            new(205, 772, 218, 771, 5),
             // Đường núi bắc - nam giữa Võ Đang và Nga My, lên Dương Môn
-            new(148, 657, 148, 708, 5),
-            new(148, 708, 148, 784, 5),
-            new(148, 784, 133, 784, 5),
-            new(134, 708, 148, 708, 5),
-            new(148, 708, 162, 708, 5),
+            new(320, 793, 320, 844, 5),
+            new(320, 844, 320, 920, 5),
+            new(320, 920, 305, 920, 5),
+            new(306, 844, 320, 844, 5),
+            new(320, 844, 334, 844, 5),
             // Cổng tây Biện Kinh, men phía nam Giang Tân tới cổng nam
-            new(202, 589, 190, 586, 5),
-            new(190, 586, 59, 586, 5),
-            new(59, 586, 59, 594, 5),
+            new(374, 725, 362, 722, 5),
+            new(362, 722, 231, 722, 5),
+            new(231, 722, 231, 730, 5),
+            // Biện Kinh - Điểm Thương Sơn
+            new(501, 717, 529, 717, 5),
+            // Điểm Thương Sơn xuống Tây Song Bắc (hai cổng) và Tây Song Nam
+            new(542, 667, 542, 632, 5),
+            new(542, 632, 542, 615, 5),
+            new(542, 615, 539, 594, 5),
+            new(539, 594, 527, 594, 5),
+            new(542, 632, 556, 632, 5),
+            new(542, 615, 556, 615, 5),
+            // Cổng nam Biện Kinh - Cái Bang
+            new(434, 657, 428, 642, 5),
+            new(428, 642, 428, 531, 5),
+            new(428, 531, 413, 531, 5),
+            // Điểm Thương Sơn - Đại Lý (cổng tây, cổng đông), nhánh lên Ngũ Độc
+            new(581, 684, 596, 684, 5),
+            new(596, 684, 596, 702, 5),
+            new(596, 702, 610, 702, 5),
+            new(596, 702, 596, 768, 5),
+            new(596, 768, 636, 768, 5),
+            new(636, 768, 636, 782, 5),
+            new(596, 684, 596, 654, 5),
+            new(596, 654, 670, 654, 5),
+            new(670, 654, 670, 678, 5),
+            new(670, 678, 655, 678, 5),
+            // Giang Tân - Phượng Tường: map gốc không có lối nào giữa hai nửa bản đồ, đường này là mới
+            new(205, 792, 200, 808, 5),
+            // Phượng Tường - Quang Minh Đỉnh, Phượng Tường - Côn Lôn
+            new(139, 761, 98, 761, 5),
+            new(98, 761, 98, 777, 5),
+            new(189, 804, 200, 808, 5),
+            new(200, 808, 200, 820, 5),
+            new(200, 820, 165, 820, 5),
+            new(165, 820, 165, 834, 5),
         },
         new[]
         {
-            (236.0, 648.0, 235.0, 665.0), (290.0, 648.0, 281.0, 662.0), (281.0, 662.0, 273.0, 684.0),
+            (408.0, 784.0, 407.0, 801.0), (462.0, 784.0, 453.0, 798.0), (453.0, 798.0, 445.0, 820.0),
             // Nhánh sông tây bắc Biện Kinh dừng thành hồ giữa Biện Kinh và Giang Tân
-            (202.0, 610.0, 190.0, 612.0), (190.0, 612.0, 189.0, 632.0),
+            (374.0, 746.0, 362.0, 748.0), (362.0, 748.0, 361.0, 768.0),
+            // Sông, suối giữa các vùng phía nam và phía đông
+            (502.0, 695.0, 528.0, 685.0), (522.0, 625.0, 517.0, 656.0), (517.0, 656.0, 515.0, 690.0),
+            (502.0, 736.0, 524.0, 746.0), (524.0, 746.0, 547.0, 786.0), (387.0, 656.0, 387.0, 644.0),
+            (387.0, 644.0, 354.0, 642.0), (354.0, 642.0, 350.0, 596.0), (462.0, 656.0, 454.0, 642.0),
+            (454.0, 642.0, 448.0, 556.0),
         },
         new[]
         {
             // Ngoài thành Biện Kinh có hào và sông cắt ngang, chỉ qua được ở các cầu (lấy từ đường A* giữa các cổng)
-            (324.1, 648.0, 299.0, 646.0), (299.0, 646.0, 289.9, 619.1), (289.9, 619.1, 240.0, 609.8), (240.0, 609.8, 234.6, 568.4), (234.6, 568.4, 219.9, 594.4),
-            (219.9, 594.4, 220.4, 616.6), (220.4, 616.6, 234.9, 634.5), (234.9, 634.5, 264.6, 648.0), (234.9, 634.5, 208.0, 644.5),
-            (220.4, 616.6, 208.0, 644.5), (219.9, 594.4, 202.0, 589.0), (234.6, 568.4, 202.0, 589.0),
+            (496.1, 784.0, 471.0, 782.0), (471.0, 782.0, 461.9, 755.1), (461.9, 755.1, 412.0, 745.8), (412.0, 745.8, 406.6, 704.4), (406.6, 704.4, 391.9, 730.4),
+            (391.9, 730.4, 392.4, 752.6), (392.4, 752.6, 406.9, 770.5), (406.9, 770.5, 436.6, 784.0), (406.9, 770.5, 380.0, 780.5),
+            (392.4, 752.6, 380.0, 780.5), (391.9, 730.4, 374.0, 725.0), (406.6, 704.4, 374.0, 725.0),
+            // Từ cổng đông và cổng nam
+            (501.0, 717.0, 487.5, 734.2), (487.5, 734.2, 496.1, 784.0), (501.0, 717.0, 489.5, 695.2), (489.5, 695.2, 487.5, 734.2), (489.5, 695.2, 465.8, 703.0),
+            (465.8, 703.0, 466.2, 742.8), (466.2, 742.8, 461.9, 755.1), (465.8, 703.0, 449.2, 691.5), (449.2, 691.5, 410.5, 699.0), (410.5, 699.0, 406.6, 704.4),
+            (489.5, 695.2, 461.2, 680.2), (461.2, 680.2, 434.0, 657.0),
         });
 
     private static (double tx, double ty) ToTile(double x, double z)

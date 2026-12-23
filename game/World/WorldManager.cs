@@ -334,6 +334,12 @@ public partial class WorldManager : Node3D
         _terrainMatSemi.SetShaderParameter("albedo_layers", set.Albedo);
         _terrainMatSemi.SetShaderParameter("normal_layers", set.Normal);
         _terrainMatSemi.SetShaderParameter("cliff_layer", set.CliffLayer);
+        if (VLKT.Core.WorldLayout.Active is { } layout
+            && SemiRealisticTerrainMaterials.BuildCanopyMap(Path.Combine(RawDataDir, "textures", "semi"), layout) is { } canopy)
+        {
+            _terrainMatSemi.SetShaderParameter("canopy_map", ImageTexture.CreateFromImage(canopy));
+            _terrainMatSemi.SetShaderParameter("has_canopy_map", true);
+        }
         if (set.BorderAlbedo != null && set.BorderNormal != null)
         {
             _terrainMatSemi.SetShaderParameter("border_albedo", set.BorderAlbedo);

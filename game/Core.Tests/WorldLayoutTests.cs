@@ -22,15 +22,18 @@ public class WorldLayoutTests
     }
 
     [Theory]
-    // Dời (ô đông, ô bắc): Biện Kinh 194, 516. Thiếu Lâm 133, 667. Nga My -147, 585. Võ Đang -160, 602. Dương Môn -209, 772. Giang Tân 40, 443.
-    [InlineData(-316, 328, 72, -704)]
-    [InlineData(-71, 323, 195, -1011)]
-    [InlineData(246, 238, -48, -932)]
-    [InlineData(13, 212, -307, -992)]
-    [InlineData(182, 425, -236, -1119)]
-    [InlineData(-442.75, 170.75, -362.75, -715.25)]
-    // Vùng không dời
-    [InlineData(100, -72, 100, -72)]
+    // Dời (ô đông, ô bắc): Biện Kinh 366, 652. Thiếu Lâm 305, 803. Nga My 25, 721. Võ Đang 12, 738. Dương Môn -37, 908. Giang Tân 212, 579.
+    [InlineData(-316, 328, 416, -976)]
+    [InlineData(-71, 323, 539, -1283)]
+    [InlineData(246, 238, 296, -1204)]
+    [InlineData(13, 212, 37, -1264)]
+    [InlineData(182, 425, 108, -1391)]
+    [InlineData(-442.75, 170.75, -18.75, -987.25)]
+    // Điểm Thương Sơn 171, 662. Côn Lôn -176, 525.
+    [InlineData(280, 400, 622, -924)]
+    [InlineData(200, -180, -152, -1230)]
+    // Phó bản không dời
+    [InlineData(-300, 60, -300, 60)]
     public void Forward_MovesPointsWithTheirRegion_AndBackwardReturns(double x, double z, double nx, double nz)
     {
         Assert.Equal((nx, nz), L.Forward(x, z));
@@ -42,8 +45,8 @@ public class WorldLayoutTests
     [Fact]
     public void Save_OnJoiningLand_UsesNearestRegionOnOriginalMap()
     {
-        // Ô (262, 656) nằm giữa Biện Kinh và Nga My.
-        double x = 262 * 2 - 480, z = 480 - 656 * 2;
+        // Ô (434, 792) nằm giữa Biện Kinh và Nga My.
+        double x = 434 * 2 - 480, z = 480 - 792 * 2;
         Assert.Equal((x, z), L.Backward(x, z));
         var (sx, sz) = L.BackwardClamped(x, z);
         Assert.Equal((-344.0, 218.0), (sx, sz));
@@ -67,10 +70,10 @@ public class WorldLayoutTests
         var raw = MapPortals.LoadRawPoints(RawDir);
         if (raw.Count == 0) return;
         var moved = MapPortals.ForLayout(raw, L);
-        Assert.Equal(raw.Count - 12, moved.All.Count);
+        Assert.Equal(raw.Count - 28, moved.All.Count);
         var east = moved.All.Single(p => p.Id == "A->D7");
         var before = raw.Single(p => p.Id == "A->D7");
-        Assert.Equal((before.SrcX + 388, before.SrcZ - 1032), (east.SrcX, east.SrcZ));
+        Assert.Equal((before.SrcX + 732, before.SrcZ - 1304), (east.SrcX, east.SrcZ));
 
         if (LoadMap() is not { } map) return;
         var bad = moved.All.Where(p => !map.IsWalkable(p.DstX, p.DstZ) && RawWalkable(raw, p.Id)).Select(p => p.Id).ToList();
@@ -111,6 +114,14 @@ public class WorldLayoutTests
     [InlineData("f->DE")]
     [InlineData("h->DA")]
     [InlineData("Q->D9")]
+    [InlineData("r->DL")]
+    [InlineData("u->DV")]
+    [InlineData("t->DO")]
+    [InlineData("S8->Sz")]
+    [InlineData("Y->DX")]
+    [InlineData("Dh->D5")]
+    [InlineData("ln->gk")]
+    [InlineData("HX->HC")]
     public void RealMap_PathfinderWalksFromOneRegionToTheOther(string gate)
     {
         if (LoadMap() is not { } map) return;
@@ -133,6 +144,8 @@ public class WorldLayoutTests
     [InlineData(2, 4)]   // Dương Môn -> Võ Đang
     [InlineData(4, 3)]   // Võ Đang -> Nga My
     [InlineData(3, 2)]   // Nga My -> Dương Môn
+    [InlineData(1, 13)]  // Thiếu Lâm -> Đại Lý
+    [InlineData(13, 11)] // Đại Lý -> Phượng Tường: đi hết bề ngang thế giới
     public void RealMap_OneOrderWalksAcrossSeveralRegions(int from, int to)
     {
         if (LoadMap() is not { } map) return;
@@ -152,13 +165,29 @@ public class WorldLayoutTests
     }
 
     [Fact]
+    public void RealMap_EveryGuideIsWalkableWithinOneMoveOrder()
+    {
+        if (LoadMap() is not { } map) return;
+        var bad = new System.Collections.Generic.List<string>();
+        foreach (var g in L.Guides)
+            foreach (var (ax, ay, bx, by) in new[] { g, (g.X2, g.Y2, g.X1, g.Y1) })
+            {
+                var (sx, sz) = map.SnapToWalkable(ax * 2 - 480, 480 - ay * 2, 8);
+                var (ex, ez) = map.SnapToWalkable(bx * 2 - 480, 480 - by * 2, 8);
+                var path = Pathfinder.FindPath(map, sx, sz, ex, ez, SeamlessRoads.MoveOrderNodes);
+                if (!SeamlessRoads.Reaches(map, path, ex, ez)) bad.Add($"({ax}, {ay}) -> ({bx}, {by}) stops at {(path.Count > 0 ? path[^1] : (sx, sz))}");
+            }
+        Assert.True(bad.Count == 0, string.Join("; ", bad));
+    }
+
+    [Fact]
     public void Stops_SkipTheRoadsInsideOneRegionAndOnTheOldMap()
     {
-        Assert.Empty(SeamlessRoads.Stops(L, (72, -704), (90, -720)));      // cùng ở Biện Kinh
-        Assert.Empty(SeamlessRoads.Stops(L, (72, -704), (100, -72)));      // đích ở map cũ
+        Assert.Empty(SeamlessRoads.Stops(L, (416, -976), (434, -992)));     // cùng ở Biện Kinh
+        Assert.Empty(SeamlessRoads.Stops(L, (416, -976), (-300, 60)));      // đích ở map cũ
         // Biện Kinh -> Dương Môn: ra cổng tây bắc, qua hai ngã tư, tới cổng đông Dương Môn
-        Assert.Equal(new[] { (-64.0, -809.0), (-72, -834), (-184, -834), (-184, -936), (-184, -1088), (-214, -1088) },
-            SeamlessRoads.Stops(L, (-60, -800), (-236, -1119)));
+        Assert.Equal(new[] { (280.0, -1081.0), (272, -1106), (160, -1106), (160, -1208), (160, -1360), (130, -1360) },
+            SeamlessRoads.Stops(L, (284, -1072), (108, -1391)));
     }
 
     [Fact]
@@ -178,7 +207,10 @@ public class WorldLayoutTests
             for (double s = 0; s <= len; s += 1)
             {
                 double h = SeamlessTerrain.SampleHeight(t, r.X1 + (r.X2 - r.X1) * s / len, r.Y1 + (r.Y2 - r.Y1) * s / len);
-                Assert.True(h > -217, $"height {h:0} is under water at {s:0} of road {r}");
+                // Ngũ Độc là vùng lội nước nên đầu đường ở mép vùng cũng ngập như trong vùng.
+                double tx = r.X1 + (r.X2 - r.X1) * s / len, ty = r.Y1 + (r.Y2 - r.Y1) * s / len;
+                if (L.Blocks.Min(b => WorldLayout.RectDistance(b, tx, ty)) > 2)
+                    Assert.True(h > -217, $"height {h:0} is under water at {s:0} of road {r}");
                 if (!double.IsNaN(prev)) Assert.True(Math.Abs(h - prev) < 64, $"step {h - prev:0} at {s:0} of road {r}");
                 prev = h;
             }
