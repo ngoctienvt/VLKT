@@ -22,6 +22,7 @@ public partial class CharacterSelectScreen : UiScreen
 
     private VBoxContainer _list = null!;
     private VBoxContainer _detail = null!;
+    private Button? _play;
     private IReadOnlyList<SaveSlotSummary> _slots = Array.Empty<SaveSlotSummary>();
     private SaveSlotSummary? _selected;
     private readonly ButtonGroup _group = new();
@@ -67,7 +68,8 @@ public partial class CharacterSelectScreen : UiScreen
         _ => "Chọn nhân vật để chơi một mình.",
     };
 
-    private string PlayText() => Mode switch { FrontEndMode.Host => "Mở phòng", FrontEndMode.Join => "Kết nối", _ => "Vào game" };
+    private string PlayText() => Mode switch { FrontEndMode.Host => "Mở phòng", FrontEndMode.Join => "Kết nối", _ => "Vào game" }
+        + (Expansion && Mode != FrontEndMode.Join ? " (Mở rộng)" : "");
 
     public void Reload()
     {
@@ -99,6 +101,7 @@ public partial class CharacterSelectScreen : UiScreen
     private void ShowDetail()
     {
         foreach (var c in _detail.GetChildren()) { _detail.RemoveChild(c); c.QueueFree(); }
+        _play = null;
         var (tools, check) = ScreenKit.TestToolsBox(TestQuick);
         check.Toggled += on => { TestQuick = on; };
 
@@ -132,13 +135,18 @@ public partial class CharacterSelectScreen : UiScreen
         var del = ScreenKit.Small("Xoá nhân vật", () => ConfirmDelete(s), 150);
         row.AddChild(del);
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
-        row.AddChild(ScreenKit.Big(PlayText(), () => Play(s), 240, true));
+        _play = ScreenKit.Big(PlayText(), () => Play(s), 240, true);
+        row.AddChild(_play);
         _detail.AddChild(row);
     }
 
     private void AddExpansionBox()
     {
-        if (Mode != FrontEndMode.Join) _detail.AddChild(ScreenKit.ExpansionBox(Expansion, on => Expansion = on));
+        if (Mode != FrontEndMode.Join) _detail.AddChild(ScreenKit.ExpansionBox(Expansion, on =>
+        {
+            Expansion = on;
+            if (_play != null) _play.Text = PlayText();
+        }));
     }
 
     private void Play(SaveSlotSummary s)
