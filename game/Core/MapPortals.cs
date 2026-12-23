@@ -21,18 +21,26 @@ public sealed class MapPortals
 {
     public IReadOnlyList<MapPortal> All { get; }
 
-    public MapPortals(IReadOnlyList<MapPortal> portals) => All = portals;
+    /// <summary>Đầu ra của mọi cổng, kể cả cổng đã thay bằng đường đi bộ.</summary>
+    public IReadOnlyList<(double X, double Z)> Exits { get; }
+
+    public MapPortals(IReadOnlyList<MapPortal> portals, IReadOnlyList<(double X, double Z)>? exits = null)
+    {
+        All = portals;
+        Exits = exits ?? portals.Select(p => (p.DstX, p.DstZ)).ToList();
+    }
 
     /// <summary>Đưa cổng sang vị trí mới; bỏ các cổng đã thay bằng đường đi bộ.</summary>
     public static MapPortals ForLayout(IEnumerable<MapPortal> portals, WorldLayout? layout)
     {
         if (layout == null) return new MapPortals(portals.ToList());
-        return new MapPortals(portals.Where(p => !layout.RemovedPortals.Contains(p.Id)).Select(p =>
+        var moved = portals.Select(p =>
         {
             var (sx, sz) = layout.Forward(p.SrcX, p.SrcZ);
             var (dx, dz) = layout.Forward(p.DstX, p.DstZ);
             return p with { SrcX = sx, SrcZ = sz, DstX = dx, DstZ = dz };
-        }).ToList());
+        }).ToList();
+        return new MapPortals(moved.Where(p => !layout.RemovedPortals.Contains(p.Id)).ToList(), moved.Select(p => (p.DstX, p.DstZ)).ToList());
     }
 
     public static MapPortals LoadFromRaw(string rawDir)

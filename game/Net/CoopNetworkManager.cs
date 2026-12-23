@@ -287,7 +287,7 @@ public partial class CoopNetworkManager : Node
             return;
 
         s.MoveWaypoints.Clear();
-        var path = Pathfinder.FindPath(Pathing, s.Entity.X, s.Entity.Z, goalX, goalZ, maxExpandedNodes: 12000);
+        var path = SeamlessRoads.FindPath(Pathing, WorldLayout.Active, s.Entity.X, s.Entity.Z, goalX, goalZ);
         if (path.Count > 0)
         {
             foreach (var pt in path) s.MoveWaypoints.Enqueue(pt);

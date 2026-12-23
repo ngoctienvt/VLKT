@@ -31,7 +31,7 @@ public static class SeamlessWorldSwitch
     /// <summary>Gọi trước khi nạp dữ liệu map.</summary>
     public static void Apply()
     {
-        var wanted = Enabled ? WorldLayout.Trial : null;
+        var wanted = Enabled ? WorldLayout.Expanded : null;
         if (WorldLayout.Active == wanted) return;
         WorldLayout.Active = wanted;
         GD.Print(wanted == null ? "[VLKT] Original world layout" : $"[VLKT] Seamless world layout: {wanted.Id} ({wanted.TilesX}x{wanted.TilesY})");

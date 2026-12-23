@@ -10,7 +10,7 @@ namespace VLKT.Core.Tests;
 /// <summary>Bố cục "thế giới liền mạch". Gọi thẳng layout thay vì đặt WorldLayout.Active, vì các test chạy song song.</summary>
 public class WorldLayoutTests
 {
-    private static readonly WorldLayout L = WorldLayout.Trial;
+    private static readonly WorldLayout L = WorldLayout.Expanded;
     private static readonly string RawDir = TestPaths.RawDir;
 
     [Fact]
@@ -22,10 +22,13 @@ public class WorldLayoutTests
     }
 
     [Theory]
-    // Quảng trường Biện Kinh: dời 162 ô đông, 516 ô bắc. Thiếu Lâm: 101, 667. Nga My: -179, 585.
-    [InlineData(-316, 328, 8, -704)]
-    [InlineData(-71, 323, 131, -1011)]
-    [InlineData(246, 238, -112, -932)]
+    // Dời (ô đông, ô bắc): Biện Kinh 194, 516. Thiếu Lâm 133, 667. Nga My -147, 585. Võ Đang -160, 602. Dương Môn -209, 772. Giang Tân 40, 443.
+    [InlineData(-316, 328, 72, -704)]
+    [InlineData(-71, 323, 195, -1011)]
+    [InlineData(246, 238, -48, -932)]
+    [InlineData(13, 212, -307, -992)]
+    [InlineData(182, 425, -236, -1119)]
+    [InlineData(-442.75, 170.75, -362.75, -715.25)]
     // Vùng không dời
     [InlineData(100, -72, 100, -72)]
     public void Forward_MovesPointsWithTheirRegion_AndBackwardReturns(double x, double z, double nx, double nz)
@@ -39,8 +42,8 @@ public class WorldLayoutTests
     [Fact]
     public void Save_OnJoiningLand_UsesNearestRegionOnOriginalMap()
     {
-        // Ô (230, 656) nằm giữa Biện Kinh và Nga My.
-        double x = 230 * 2 - 480, z = 480 - 656 * 2;
+        // Ô (262, 656) nằm giữa Biện Kinh và Nga My.
+        double x = 262 * 2 - 480, z = 480 - 656 * 2;
         Assert.Equal((x, z), L.Backward(x, z));
         var (sx, sz) = L.BackwardClamped(x, z);
         Assert.Equal((-344.0, 218.0), (sx, sz));
@@ -59,15 +62,15 @@ public class WorldLayoutTests
     }
 
     [Fact]
-    public void RealMap_FourGatesBecomeRoads_OthersMoveWithTheirRegion()
+    public void RealMap_GatesBetweenJoinedRegionsBecomeRoads_OthersMoveWithTheirRegion()
     {
         var raw = MapPortals.LoadRawPoints(RawDir);
         if (raw.Count == 0) return;
         var moved = MapPortals.ForLayout(raw, L);
-        Assert.Equal(raw.Count - 4, moved.All.Count);
+        Assert.Equal(raw.Count - 12, moved.All.Count);
         var east = moved.All.Single(p => p.Id == "A->D7");
         var before = raw.Single(p => p.Id == "A->D7");
-        Assert.Equal((before.SrcX + 324, before.SrcZ - 1032), (east.SrcX, east.SrcZ));
+        Assert.Equal((before.SrcX + 388, before.SrcZ - 1032), (east.SrcX, east.SrcZ));
 
         if (LoadMap() is not { } map) return;
         var bad = moved.All.Where(p => !map.IsWalkable(p.DstX, p.DstZ) && RawWalkable(raw, p.Id)).Select(p => p.Id).ToList();
@@ -75,7 +78,7 @@ public class WorldLayoutTests
     }
 
     [Fact]
-    public void RealMap_ThreeRegionsAreOneWalkableLand()
+    public void RealMap_JoinedRegionsAreOneWalkableLand()
     {
         if (LoadMap() is not { } map) return;
         var raw = MapPortals.LoadRawPoints(RawDir);
@@ -96,7 +99,7 @@ public class WorldLayoutTests
             if (!region[i]) continue;
             double tx = i % map.Width / 4.0, ty = i / map.Width / 4.0;
             double d = Math.Min(L.Blocks.Min(b => WorldLayout.RectDistance(b, tx, ty)),
-                L.Roads.Min(r => SeamlessTerrain.SegmentDistance(tx, ty, r) - SeamlessTerrain.RoadHalfWidth - 2));
+                L.Roads.Min(r => r.Distance(tx, ty) - r.HalfWidth - 2));
             Assert.True(d <= .5, $"walkable tile {tx}, {ty} outside the regions and roads");
         }
     }
@@ -104,6 +107,10 @@ public class WorldLayoutTests
     [Theory]
     [InlineData("P->D2")]
     [InlineData("w->Dg")]
+    [InlineData("N->DF")]
+    [InlineData("f->DE")]
+    [InlineData("h->DA")]
+    [InlineData("Q->D9")]
     public void RealMap_PathfinderWalksFromOneRegionToTheOther(string gate)
     {
         if (LoadMap() is not { } map) return;
@@ -112,9 +119,46 @@ public class WorldLayoutTests
         var (bx, bz) = L.Forward(p.DstX, p.DstZ);
         (ax, az) = map.SnapToWalkable(ax, az, 8);
         (bx, bz) = map.SnapToWalkable(bx, bz, 8);
-        var path = Pathfinder.FindPath(map, ax, az, bx, bz, 12000);
-        Assert.NotEmpty(path);
-        Assert.True(double.Hypot(path[^1].x - bx, path[^1].z - bz) < 1.5);
+        foreach (var ((sx, sz), (gx, gz)) in new[] { ((ax, az), (bx, bz)), ((bx, bz), (ax, az)) })
+        {
+            var path = SeamlessRoads.FindPath(map, L, sx, sz, gx, gz);
+            Assert.NotEmpty(path);
+            Assert.True(double.Hypot(path[^1].x - gx, path[^1].z - gz) < 1.5, $"stopped at {path[^1]}");
+        }
+    }
+
+    [Theory]
+    // Điểm đi Xa Phu (chỉ số JASS): từ môn phái này chạy bộ một mạch tới môn phái kia
+    [InlineData(1, 2)]   // Thiếu Lâm -> Dương Môn
+    [InlineData(2, 4)]   // Dương Môn -> Võ Đang
+    [InlineData(4, 3)]   // Võ Đang -> Nga My
+    [InlineData(3, 2)]   // Nga My -> Dương Môn
+    public void RealMap_OneOrderWalksAcrossSeveralRegions(int from, int to)
+    {
+        if (LoadMap() is not { } map) return;
+        (double x, double z) At(int f)
+        {
+            var p = XaPhuTeleport.ForJassIndex(f)!.Points[0];
+            var (x, z) = L.Forward(p.X, p.Z);
+            return map.SnapToWalkable(x, z, 8);
+        }
+        foreach (var (a, b) in new[] { (At(from), At(to)), (At(to), At(from)) })
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var path = SeamlessRoads.FindPath(map, L, a.x, a.z, b.x, b.z);
+            Console.WriteLine($"{from}->{to} {watch.ElapsedMilliseconds} ms, {path.Count} points");
+            Assert.True(SeamlessRoads.Reaches(map, path, b.x, b.z), $"stopped at {path[^1]}, wanted {b}");
+        }
+    }
+
+    [Fact]
+    public void Stops_SkipTheRoadsInsideOneRegionAndOnTheOldMap()
+    {
+        Assert.Empty(SeamlessRoads.Stops(L, (72, -704), (90, -720)));      // cùng ở Biện Kinh
+        Assert.Empty(SeamlessRoads.Stops(L, (72, -704), (100, -72)));      // đích ở map cũ
+        // Biện Kinh -> Dương Môn: ra cổng tây bắc, qua hai ngã tư, tới cổng đông Dương Môn
+        Assert.Equal(new[] { (-64.0, -809.0), (-72, -834), (-184, -834), (-184, -936), (-184, -1088), (-214, -1088) },
+            SeamlessRoads.Stops(L, (-60, -800), (-236, -1119)));
     }
 
     [Fact]
@@ -122,23 +166,93 @@ public class WorldLayoutTests
     {
         if (LoadTerrain() is not { } src) return;
         var t = SeamlessTerrain.Build(src, L, new[] { "Adrg" });
-        Assert.Equal((481, 801), (t.Width, t.Height));
+        Assert.Equal((L.TilesX + 1, L.TilesY + 1), (t.Width, t.Height));
         foreach (var b in L.Blocks)
             for (int y = 0; y <= b.Height; y += 7)
                 for (int x = 0; x <= b.Width; x += 7)
                     Assert.Equal(src.GroundHeight[(b.SrcY + y) * src.Width + b.SrcX + x], t.GroundHeight[(b.DstY + y) * t.Width + b.DstX + x]);
-        // Trên hai lối đi, độ dốc giữa hai đỉnh kề nhau luôn đi được (dưới 1 m trên 2 m).
+        // Trên mọi lối đi: luôn cao hơn mặt nước (-217,6), và độ dốc giữa hai đỉnh kề nhau luôn đi được (dưới 1 m trên 2 m).
         foreach (var r in L.Roads)
         {
             double prev = double.NaN, len = double.Hypot(r.X2 - r.X1, r.Y2 - r.Y1);
             for (double s = 0; s <= len; s += 1)
             {
                 double h = SeamlessTerrain.SampleHeight(t, r.X1 + (r.X2 - r.X1) * s / len, r.Y1 + (r.Y2 - r.Y1) * s / len);
+                Assert.True(h > -217, $"height {h:0} is under water at {s:0} of road {r}");
                 if (!double.IsNaN(prev)) Assert.True(Math.Abs(h - prev) < 64, $"step {h - prev:0} at {s:0} of road {r}");
                 prev = h;
             }
         }
     }
+
+    [Fact]
+    public void RealMap_EachRoadLeadsThroughItsOwnGate()
+    {
+        // Mọi vùng thông nhau vẫn có thể là nhờ đi vòng: từng cổng phải thông thẳng ra con đường thay nó.
+        if (LoadMap() is not { } map) return;
+        foreach (var p in MapPortals.LoadRawPoints(RawDir).Where(p => L.RemovedPortals.Contains(p.Id)))
+        {
+            var (x, z) = L.Forward(p.DstX, p.DstZ);
+            var road = L.Roads.MinBy(r => Math.Min(r.Distance((x + 480) / 2, (480 - z) / 2), 99))!;
+            var block = L.Blocks.Single(b => b.ContainsDst((x + 480) / 2, (480 - z) / 2));
+            // Điểm giữa đường, cách mép vùng 3 ô
+            var (ox, oy) = Enumerable.Range(0, 400).Select(i => i / 400.0)
+                .Select(t => (road.X1 + (road.X2 - road.X1) * t, road.Y1 + (road.Y2 - road.Y1) * t))
+                .MinBy(q => Math.Abs(WorldLayout.RectDistance(block, q.Item1, q.Item2) - 3));
+            (x, z) = map.SnapToWalkable(x, z, 8);
+            var path = Pathfinder.FindPath(map, ox * 2 - 480, 480 - oy * 2, x, z, 3000);
+            Assert.True(SeamlessRoads.Reaches(map, path, x, z), $"{p.Id} is closed: from tile ({ox:0}, {oy:0}) to ({x:0}, {z:0})");
+        }
+    }
+
+    [Fact]
+    public void RealMap_EverythingWalkableToOnTheOldMapStaysWalkableTo()
+    {
+        string file = Path.Combine(RawDir, "world-spawns.json");
+        if (LoadMap() is not { } map || PathingMap.LoadFromRaw(RawDir) is not { } old || !File.Exists(file)) return;
+        var points = new System.Collections.Generic.List<(string name, double x, double z)>();
+        using var doc = JsonDocument.Parse(File.ReadAllText(file));
+        foreach (string kind in new[] { "npcs", "worldCreeps", "worldBosses" })
+            foreach (var e in doc.RootElement.GetProperty(kind).EnumerateArray())
+                points.Add((kind, e.GetProperty("x").GetDouble() / 64, -e.GetProperty("y").GetDouble() / 64));
+        points.AddRange(XaPhuAreas.All.Select(a => (a.Id, a.Point.X, a.Point.Z)));
+        for (int f = 1; f <= 13; f++) points.AddRange(XaPhuTeleport.ForJassIndex(f)!.Points.Select(p => ($"xa phu {f}", p.X, p.Z)));
+        foreach (var r in Story().Regions) points.Add(($"story {r.Rect}", r.CenterWorld.X, r.CenterWorld.Z));
+
+        // Phần đất chính của mỗi vùng trên map gốc: loang từ các cổng nay đã thành đường.
+        var raw = MapPortals.LoadRawPoints(RawDir);
+        var gates = raw.Where(p => L.RemovedPortals.Contains(p.Id)).ToList();
+        var before = Flood(old, gates.Select(p => (p.DstX, p.DstZ)));
+        var after = Flood(map, raw, "P->D2");
+        bool On(PathingMap m, bool[] land, double x, double z)
+        {
+            (x, z) = m.SnapToWalkable(x, z, 6);
+            var (cx, cy) = m.WorldToCell(x, z);
+            return land[cy * m.Width + cx];
+        }
+        int joined = 0;
+        foreach (var (name, x, z) in points)
+        {
+            if (!On(old, before, x, z)) continue;
+            joined++;
+            var (nx, nz) = L.Forward(x, z);
+            Assert.True(On(map, after, nx, nz), $"{name} ({x:0}, {z:0}) is cut off at ({nx:0}, {nz:0})");
+        }
+        Assert.True(joined > 600, $"only {joined} points checked");
+    }
+
+    [Fact]
+    public void RemovedGates_CarryNoStoryStep()
+    {
+        // Bước cốt truyện đặt trên ô cổng sẽ kẹt nếu cổng đó thành đường đi vòng qua được.
+        var raw = MapPortals.LoadRawPoints(RawDir);
+        var regions = Story().Regions;
+        Assert.NotEmpty(regions);
+        foreach (var p in raw.Where(p => L.RemovedPortals.Contains(p.Id)))
+            Assert.DoesNotContain(regions, r => r.ContainsWorld(p.SrcX, p.SrcZ) || r.ContainsWorld(p.DstX, p.DstZ));
+    }
+
+    private static StoryQuestCatalog Story() => StoryQuestCatalog.Parse(File.ReadAllText(Path.Combine(TestPaths.ContentDir, "story-quests.json")));
 
     private static bool RawWalkable(System.Collections.Generic.List<MapPortal> raw, string id)
     {
@@ -155,6 +269,7 @@ public class WorldLayoutTests
     [Theory]
     [InlineData("Sai phiên bản/giao thức/dữ liệu! Host=1.0/p9/lm1/ABCD, bạn=1.0/p9/ABCD", true)]
     [InlineData("Sai phiên bản/giao thức/dữ liệu! Host=1.0/p9/ABCD, bạn=1.0/p9/lm1/ABCD", false)]
+    [InlineData("Sai phiên bản/giao thức/dữ liệu! Host=1.0/p9/lm2/ABCD, bạn=1.0/p9/ABCD", true)]
     [InlineData("Phòng đã đủ người.", null)]
     public void HostUsesLayout_ReadsTheHostSideOfARejection(string message, bool? expected)
         => Assert.Equal(expected, WorldLayout.HostUsesLayout(message));
@@ -162,12 +277,19 @@ public class WorldLayoutTests
     private static bool[] Flood(PathingMap map, System.Collections.Generic.List<MapPortal> raw, string gate)
     {
         var p = raw.Single(q => q.Id == gate);
-        var (x, z) = L.Forward(p.SrcX, p.SrcZ);
-        (x, z) = map.SnapToWalkable(x, z, 8);
-        var (cx, cy) = map.WorldToCell(x, z);
+        return Flood(map, new[] { L.Forward(p.SrcX, p.SrcZ) });
+    }
+
+    private static bool[] Flood(PathingMap map, System.Collections.Generic.IEnumerable<(double x, double z)> starts)
+    {
         var seen = new bool[map.Width * map.Height];
         var stack = new System.Collections.Generic.Stack<int>();
-        stack.Push(cy * map.Width + cx);
+        foreach (var (x, z) in starts)
+        {
+            var (sx, sz) = map.SnapToWalkable(x, z, 8);
+            var (cx, cy) = map.WorldToCell(sx, sz);
+            stack.Push(cy * map.Width + cx);
+        }
         while (stack.Count > 0)
         {
             int i = stack.Pop();

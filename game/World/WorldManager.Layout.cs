@@ -67,13 +67,15 @@ public partial class WorldManager
         {
             var source = doodads.Select(d => (
                 _doodadTypes.TryGetValue(d.Id, out var t) ? SeamlessTerrain.KindOf(t.Name) : SeamlessTerrain.PropKind.None,
-                (double)d.X, (double)d.Y)).ToList();
+                d.Id, (double)d.X, (double)d.Y)).ToList();
             var added = SeamlessTerrain.BuildProps(layers, layout, source).ConvertAll(p => new DoodadEntry
             {
                 Id = doodads[p.Template].Id, Variation = doodads[p.Template].Variation, Scale = doodads[p.Template].Scale,
                 X = p.X, Y = p.Y, Z = p.Z, Angle = p.Angle,
             });
             foreach (var d in doodads) (d.X, d.Y) = MoveWc3(d.X, d.Y);
+            doodads.RemoveAll(d => SeamlessTerrain.InOpenedGate(layout, (d.X / 64.0 + WorldLayout.HalfExtent) / WorldLayout.TileMeters,
+                (d.Y / 64.0 + WorldLayout.HalfExtent) / WorldLayout.TileMeters));
             doodads.AddRange(added);
             GD.Print($"[VLKT] Seamless layout: {added.Count} trees/rocks added on the joining land, {closedGates.Count} gates replaced by roads");
         }

@@ -4,4 +4,4 @@ Thư mục này chỉ chứa dữ liệu tự thiết kế, không có trong map
 
 - Chỉ nạp khi phòng bật công tắc "Mở rộng" (`SeamlessWorldSwitch.Enabled`). Tắt công tắc thì game phải chạy y như map gốc.
 - Mỗi file ghi rõ nguồn là "tự thiết kế" và lý do của các con số, vì không có JASS để đối chiếu.
-- Bố cục ba vùng liền nhau hiện nằm trong code: `WorldLayout.Trial` (game/Core/WorldLayout.cs).
+- Bố cục sáu vùng liền nhau hiện nằm trong code: `WorldLayout.Expanded` (game/Core/WorldLayout.cs).

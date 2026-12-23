@@ -126,7 +126,7 @@ public static class ScreenKit
         var check = new CheckBox { Text = "Mở rộng (bản thử)", ButtonPressed = on };
         check.Toggled += pressed => changed(pressed);
         v.AddChild(check);
-        v.AddChild(Dim("Biện Kinh, Thiếu Lâm và Nga My liền nhau, đi bộ qua lại không cần cổng. Phần này không có trong map gốc. Bạn vào phòng sẽ tự chuyển theo.", VlktTheme.FontTiny));
+        v.AddChild(Dim("Biện Kinh, Thiếu Lâm, Nga My, Võ Đang, Dương Môn và Giang Tân liền nhau, đi bộ qua lại không cần cổng. Phần này không có trong map gốc. Bạn vào phòng sẽ tự chuyển theo.", VlktTheme.FontTiny));
         card.AddChild(v);
         return card;
     }
