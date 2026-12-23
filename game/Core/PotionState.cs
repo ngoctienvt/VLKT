@@ -23,7 +23,7 @@ public sealed class PotionState
     {
         if (!owner.IsAlive || stack.ItemId != rule.Id || stack.Quantity <= 0 || !inventory.Bag.Contains(stack))
             return "Không thể dùng dược phẩm.";
-        if (owner.Level < rule.Level || owner.ChuyenSinh < rule.Cs)
+        if (!PotionSlotRules.CanUse(owner, rule))
             return "Cấp độ không đủ để sử dụng dược phẩm!";
         var channel = rule.Hp ? _hp : _mp;
         if (channel.Remaining > 0) return "Dược phẩm đang trong thời gian giãn cách!";

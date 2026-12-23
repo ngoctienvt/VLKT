@@ -43,7 +43,7 @@ public partial class HudRoot : Control
     private int _lastLevel;
     private double _accum;
 
-    public void Initialize(MainController main, Action<string> useItem)
+    public void Initialize(MainController main, Action<bool> usePotion)
     {
         _main = main;
         Name = "HudRoot";
@@ -144,7 +144,7 @@ public partial class HudRoot : Control
         Map.PanCamera = (x, z) => _main.Wc3Cam.PanTo(x, z);
         Chat.Submit = txt => _main.Net.SendChatOrCommand(txt);
         Actions.CastKey = key => _main.CastHotkeySkill(key);
-        Actions.UseItem = useItem;
+        Actions.UsePotion = usePotion;
         Actions.ToggleRide = () => _main.Net.DoUiAction("ngoai_hinh", "ride");
         Actions.ToggleCompanion = () => _main.Net.DoUiAction("companion");
         Actions.ToggleAutoCast = skillId => _main.Net.DoUiAction("autocast", skillId);
@@ -270,7 +270,7 @@ public partial class HudRoot : Control
             if (_main.SelectedEntityId.Length > 0) { _main.ClearSelection(); GetViewport().SetInputAsHandled(); return; }
             _main.Ui.Windows.Open("pause"); GetViewport().SetInputAsHandled();
         }
-        else if (k.Keycode == Key.Key1) { Actions.UseItem?.Invoke("pot_hp_1"); }
-        else if (k.Keycode == Key.Key2) { Actions.UseItem?.Invoke("pot_mp_1"); }
+        else if (k.Keycode == Key.Key1) { Actions.UsePotion?.Invoke(true); }
+        else if (k.Keycode == Key.Key2) { Actions.UsePotion?.Invoke(false); }
     }
 }
