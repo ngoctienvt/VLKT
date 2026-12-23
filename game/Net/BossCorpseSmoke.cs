@@ -63,6 +63,82 @@ public partial class CoopNetworkManager
         Mobs[mob.Id] = (mob, BuildMobAi("n01A"), "world", 0.0);
         Combat.Sink.Apply(hero.Entity, mob, 1e15, "");
         Check("quái thường vẫn 1,6 giây", Math.Abs(mob.DeathCorpseTimer - CuongThiRules.MobCorpseSeconds) < 1e-9);
+
+        // Thi Phù mua ở Vưu Dung: dùng ra thi thể, Ngự Thi Thuật gọi dậy thành Cương Thi.
+        string shopCharm = Content.NpcCatalog.GetShopSlot(109)!.OutputItemId;
+        hero.Inventory.AddItem(shopCharm, 1);
+        int bought = hero.Inventory.CountOf(shopCharm);
+        string used = ActionUseOrEquipItem(hero.PeerId, hero.Inventory.Bag.First(i => i.ItemId == shopCharm).InstanceId);
+        var laid = Combat.Corpses.FirstOrDefault(c => c.OwnerId == hero.Entity.Id && c.UnitId == "n002");
+        Check($"dùng Thi Phù mua ở cửa hàng ({used})", laid != null && hero.Inventory.CountOf(shopCharm) == bought - 1);
+        if (laid == null) return false;
+        hero.Entity.SkillLevels["ngu_doc_01"] = hero.Entity.SkillLevels["ngu_doc_02"] = 1;
+        hero.Entity.Potentials.ThanPhap = 100;
+        Check("tung Ngự Thi Thuật", Combat.TryCast(hero.Entity, Content.Skills["ngu_doc_02"], null, laid.X, laid.Z, out _, out err));
+        if (!string.IsNullOrEmpty(err)) GD.Print("[CorpseSmoke] " + err);
+        await Wait(2.5);
+        Check("có Cương Thi theo chủ", Combat.PetOf(hero.Entity, "cuong_thi")?.UnitTypeId == "n002");
+        Combat.RemovePet(Combat.PetOf(hero.Entity, "cuong_thi")!);
+        ok &= await RunSealEveryBoss(hero, Boss, Charms);
+        return ok;
+    }
+
+    /// <summary>Cả 18 boss: hạ, phong ấn ở đúng cấp tối thiểu, dùng phù vừa nhận, gọi dậy đúng Cương Thi cùng tên.</summary>
+    private async Task<bool> RunSealEveryBoss(PlayerSession hero, Func<string, string, double, CombatEntity> spawn, Func<int> charms)
+    {
+        bool ok = true;
+        Engine.TimeScale = 4;
+        async Task<bool> Until(Func<bool> done)
+        {
+            for (int i = 0; i < 40 && !done(); i++) await ToSignal(GetTree().CreateTimer(0.1), SceneTreeTimer.SignalName.Timeout);
+            return done();
+        }
+        bool Cast(string skill, double x, double z)
+        {
+            hero.Entity.SkillCooldowns.Clear();
+            hero.Entity.CurrentMp = hero.Entity.BaseStats.MaxMp;
+            bool cast = Combat!.TryCast(hero.Entity, Content.Skills[skill], null, x, z, out _, out var err);
+            if (!cast) GD.Print($"[CorpseSmoke] {skill}: {err}");
+            return cast;
+        }
+
+        hero.Entity.Potentials.ThanPhap = 10_000;
+        hero.Entity.Invulnerable = true; // quái đi ngang không được cắt ngang bài thử
+        foreach (var (unit, tier, minLevel, minRl) in CuongThiData.SealTiers)
+        {
+            var type = CuongThiData.ByTier(tier)!;
+            string step = "hạ boss";
+            var boss = spawn(unit, "wb_seal_" + unit, 2);
+            Combat!.Sink.Apply(hero.Entity, boss, 1e15, "");
+            bool pass = !boss.IsAlive;
+            if (pass)
+            {
+                step = "phong ấn";
+                int before = charms();
+                hero.Entity.SkillLevels["ngu_doc_14"] = Math.Max(1, minLevel);
+                hero.Entity.MatTichCaoCapLevel = minRl;
+                pass = Cast("ngu_doc_14", boss.X, boss.Z) && await Until(() => charms() == before + 1);
+            }
+            if (pass)
+            {
+                step = "dùng phù";
+                var charm = hero.Inventory.Bag.FirstOrDefault(i => JassIndexOfItem(i.ItemId) == type.ThiPhuItem);
+                if (charm != null) ActionUseOrEquipItem(hero.PeerId, charm.InstanceId);
+                pass = Combat.Corpses.Any(c => c.OwnerId == hero.Entity.Id && c.UnitId == type.UnitId);
+            }
+            if (pass)
+            {
+                step = "gọi dậy";
+                var corpse = Combat.Corpses.First(c => c.OwnerId == hero.Entity.Id && c.UnitId == type.UnitId);
+                pass = Cast("ngu_doc_02", corpse.X, corpse.Z) && await Until(() => Combat.PetOf(hero.Entity, "cuong_thi")?.UnitTypeId == type.UnitId);
+            }
+            ok &= pass;
+            GD.Print($"[CorpseSmoke] {(pass ? "PASS" : "FAIL ở bước " + step)} {boss.Name} ({unit}) -> {type.Name}");
+            if (Combat.PetOf(hero.Entity, "cuong_thi") is { } pet) Combat.RemovePet(pet); // không để lại xác cũ cạnh xác boss sau
+            Combat.Corpses.Clear();
+            boss.DeathCorpseTimer = 0; // lượt trượt không để xác lại cho lượt sau
+        }
+        Engine.TimeScale = 1;
         return ok;
     }
 }

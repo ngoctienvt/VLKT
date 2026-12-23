@@ -68,7 +68,7 @@ public partial class CoopNetworkManager
             ai.Update(pet, enemies, delta, _rng,
                 onHit: (victim, dmg) =>
                 {
-                    EmitCombatVfx("companion", (float)victim.X, (float)victim.Z, (float)dmg.FinalDamage, dmg.IsCrit);
+                    EmitCombatVfx(CombatWorld.PetAttackSkillId, (float)victim.X, (float)victim.Z, (float)dmg.FinalDamage, dmg.IsCrit);
                     if (Mobs.TryGetValue(victim.Id, out var vm)) vm.ai.OnAttackedBy(pet);
                     if (!victim.IsAlive && victim.Team != pet.Team && Mobs.ContainsKey(victim.Id)) HandleMobKilled(owner, victim);
                 },

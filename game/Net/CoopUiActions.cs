@@ -28,7 +28,6 @@ public sealed class DungeonStateDto
     public double Remaining { get; set; }
     public bool Completed { get; set; }
     public bool Failed { get; set; }
-    public bool Hell { get; set; }
 }
 
 public sealed class PlayerStateDto
@@ -92,7 +91,6 @@ public partial class CoopNetworkManager
         Remaining = d.RemainingSeconds,
         Completed = d.IsCompleted,
         Failed = d.IsFailed,
-        Hell = d.Difficulty == DungeonDifficulty.Hell,
     };
 
     // ---- Điểm vào duy nhất cho UI ----
@@ -164,7 +162,7 @@ public partial class CoopNetworkManager
             case "accept": msg = ActionAcceptQuest(peerId, a); break;
             case "turnin": msg = ActionTurnInQuest(peerId, a); break;
             case "dungeon":
-                msg = ActionStartDungeon(peerId, a, b == "hell" ? DungeonDifficulty.Hell : DungeonDifficulty.Normal, startStageIndex: Math.Max(0, n));
+                msg = ActionStartDungeon(peerId, a, startStageIndex: Math.Max(0, n));
                 break;
             case "dungeon_jump_stage":
                 msg = ActionJumpDungeonStage(peerId, Math.Max(0, n));
@@ -274,7 +272,7 @@ public partial class CoopNetworkManager
             string.Join(',', p.YeuQuyetSlots), string.Join(',', p.YeuQuyetCaoCap),
             p.GuildFund, p.TichLuy, p.CongTrang, p.QuanCong, p.SuMonPoints, p.HiepNghia, p.HiepNghiaChiChung, p.ClaimedRewards.Count, p.TotalHoatBat, p.HeroMedals, p.EventPoints, p.MocNhanPoints, p.HoatBat, p.HoatBatCycles, p.HeroMedalsPending, p.NguSacChiTinh, p.CsPath.ToString(),
             ActiveDungeon?.InstanceId ?? "", ActiveDungeon?.CurrentStageIndex ?? -1, ActiveDungeon?.IsCompleted ?? false,
-            ActiveDungeon?.Def.Id ?? "", ActiveDungeon?.Difficulty.ToString() ?? "",
+            ActiveDungeon?.Def.Id ?? "",
             p.Repeatable.DaTauPoints, p.Repeatable.DaTauSelector, p.Repeatable.DaTauDone, p.Repeatable.DaTauMilestone,
             p.Repeatable.SuMonPoints, p.Repeatable.SuMonAccepted, p.Repeatable.SuMonMob, p.Repeatable.SuMonBoss, p.Repeatable.SuMonRemaining,
             p.Repeatable.SuMonCancels, p.Repeatable.SuMonMilestone, p.Repeatable.SuMonInMatThat, string.Join(',', p.Repeatable.SuMonOffers.Select(o => o.UnitId)), p.Repeatable.TanThuStage, p.Repeatable.TanThuRabbits);
@@ -477,12 +475,12 @@ public partial class CoopNetworkManager
             case "dungeon_enter":
             {
                 string dgId = string.IsNullOrEmpty(slot.TargetId) ? "tang_kiem" : slot.TargetId;
-                return ActionStartDungeon(peerId, dgId, DungeonDifficulty.Normal);
+                return ActionStartDungeon(peerId, dgId);
             }
             case "dungeon_reduce":
             {
                 string dgId = string.IsNullOrEmpty(slot.TargetId) ? "tang_kiem" : slot.TargetId;
-                return ActionStartDungeon(peerId, dgId, DungeonDifficulty.Normal, reducedDifficulty: true);
+                return ActionReduceDungeon(peerId, dgId);
             }
             case "cs_advance":
                 return ActionChuyenSinh(peerId, s.Progression.CsPath.ToString());
@@ -688,7 +686,7 @@ public partial class CoopNetworkManager
     {
         if (ActiveDungeon != null && !Sessions.Values.Any(p => p.ZoneId == ActiveDungeonZoneId))
         {
-            ClearDungeonMobs();
+            ClearDungeonRun();
             ActiveDungeon = null;
             ActiveDungeonZoneId = "";
         }

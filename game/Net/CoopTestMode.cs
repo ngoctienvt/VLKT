@@ -85,14 +85,12 @@ public partial class CoopNetworkManager
                     return true;
                 }
                 var dgId = parts[1].ToLowerInvariant();
-                var dgDiff = DungeonDifficulty.Normal;
                 int dgStageIdx = 0;
                 for (int i = 2; i < parts.Length; i++)
                 {
-                    if (parts[i].Equals("hell", StringComparison.OrdinalIgnoreCase)) dgDiff = DungeonDifficulty.Hell;
-                    else if (int.TryParse(parts[i], out int stgNum) && stgNum > 0) dgStageIdx = stgNum - 1;
+                    if (int.TryParse(parts[i], out int stgNum) && stgNum > 0) dgStageIdx = stgNum - 1;
                 }
-                TestSay(peerId, ActionStartDungeon(peerId, dgId, dgDiff, startStageIndex: dgStageIdx));
+                TestSay(peerId, ActionStartDungeon(peerId, dgId, startStageIndex: dgStageIdx));
                 return true;
             case "/dgclear":
                 if (!s.IsDebugTestMode) { TestSay(peerId, "Cần chế độ test (Test Nhanh) trước."); return true; }

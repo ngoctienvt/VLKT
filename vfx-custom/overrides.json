@@ -122,9 +122,20 @@
     "ngu_doc_10#+hon": { "kind": "preset", "preset": "soul_gather", "stepKind": "attach", "anchor": "origin", "duringChannel": true },
     "ngu_doc_13#+khe": { "kind": "preset", "preset": "abyss_rise", "stepKind": "attach", "anchor": "origin", "duringChannel": true },
     "ngu_doc_14#+rut": { "kind": "preset", "preset": "corpse_draw", "stepKind": "point", "anchor": "target", "duringChannel": true },
-    "ngu_doc_14#+tay": { "kind": "preset", "preset": "gather_miasma", "stepKind": "attach", "anchor": "origin", "duringChannel": true }
+    "ngu_doc_14#+tay": { "kind": "preset", "preset": "gather_miasma", "stepKind": "attach", "anchor": "origin", "duringChannel": true },
+    "vo_dang_tg_08#+an": { "kind": "preset", "preset": "ink_vanish", "stepKind": "point", "anchor": "caster" },
+    "vo_dang_tg_10#+roi": { "kind": "preset", "preset": "ink_vanish", "stepKind": "point", "anchor": "caster" },
+    "vo_dang_tg_10#+don": { "kind": "preset", "preset": "ink_cleave", "stepKind": "wave", "effectIndex": 0 },
+    "vo_dang_tg_10#+trung": { "kind": "preset", "preset": "ink_hit", "stepKind": "hit", "anchor": "chest" },
+    "thieu_lam_vt_02#+chuong": { "kind": "preset", "preset": "golden_palm", "stepKind": "hit", "anchor": "chest", "effectIndex": 1 },
+    "thieu_lam_vt_12#+trao": { "kind": "preset", "preset": "dragon_claw", "stepKind": "hit", "anchor": "chest", "effectIndex": 1 }
   },
   "buffs": {
+    "buff_dgt_anh_hung_khi": { "kind": "preset", "preset": "hero_spirit" },
+    "buff_dgc_huyen_than_quyet": { "kind": "preset", "preset": "phantom_spirit" },
+    "tyln_phong_hoa_aura": { "kind": "preset", "preset": "blossom_wind" },
+    "vdb_tan_anh_quyet": { "kind": "preset", "preset": "ink_shadow" },
+    "buff_vdb_tan_anh": { "kind": "preset", "preset": "ink_shadow" },
     "thi_liet_ma_cong": { "kind": "preset", "preset": "blood_frenzy", "wearer": "pet" },
     "doc_co": { "kind": "preset", "preset": "gu_crawl" },
     "thi_co": { "kind": "preset", "preset": "blood_veins" },

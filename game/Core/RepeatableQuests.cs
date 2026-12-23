@@ -432,8 +432,8 @@ public static partial class SuMonRules
 
         int sfv = st.SuMonBoss != "" ? 2 : 1;
         if (env.Rng.NextDouble() * 100 <= 10 && env.GiveItem(182)) env.Say("Bạn nhận được 1 Bộ Nấu Bếp!");
-        st.SuMonPoints++;
-        if (env.Rng.NextDouble() * 100 <= 15 * sfv || st.SuMonPoints % 5 == 0)
+        st.SuMonPoints += EarnRate;
+        if (env.Rng.NextDouble() * 100 <= 15 * sfv || st.SuMonPoints / EarnRate % 5 == 0)   // mỗi 5 nhiệm vụ
         {
             if (env.GiveItem(201)) env.Say("Bạn nhận được Lệnh Bài Sư Môn!");
         }
@@ -457,14 +457,14 @@ public static partial class SuMonRules
         // z1f và Mật Thất: R2I trước khi nhân Lệnh Thư và boss.
         double scale = 1 + .01 * env.SuMonBonusPercent();
         return ((long)((6 + 2 * tier) * RepeatableQuestConst.FZ * scale) * sfv,
-            (int)((90 + 10 * tier) * scale) * ov * sfv, (int)((45 + 5 * tier) * scale) * sfv);
+            (int)((90 + 10 * tier) * scale) * ov * sfv * EarnRate, (int)((45 + 5 * tier) * scale) * sfv);
     }
 
     private static void ApplySuMonReward(RepeatableQuestEnv env, int tier, int ov, int sfv, bool chamber)
     {
         int unit = RepeatableQuestConst.FZ;
         var (exp, diem, danhVong) = chamber && env.GuildRank == 0
-            ? (6 * unit + 2 * unit * tier * sfv, 90 + 10 * tier * ov * sfv, 45 + 5 * tier * sfv)
+            ? (6 * unit + 2 * unit * tier * sfv, (90 + 10 * tier * ov * sfv) * EarnRate, 45 + 5 * tier * sfv)
             : BaseReward(env, tier, ov, sfv);
         env.Say($"Hoàn thành nhiệm vụ Sư Môn nhận được phần thưởng {exp} kinh nghiệm, {diem} cống hiến sư môn, {danhVong} danh vọng");
         env.Prog.AddPoint("su_mon", diem);
@@ -533,7 +533,7 @@ public static partial class SuMonRules
         st.SuMonInMatThat = false;
         int sfv = st.SuMonBoss != "" ? 2 : 1;
         int tier = st.SuMonTier;
-        st.SuMonPoints++;
+        st.SuMonPoints += EarnRate;
         int ov = 1;
         if (env.Rng.NextDouble() * 100 <= 20 && env.TakeItem(200))
         {

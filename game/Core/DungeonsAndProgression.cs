@@ -226,6 +226,8 @@ public sealed class ProgressionState
     public HashSet<string> ClaimedRewards { get; set; } = new();
     /// <summary>Tầng Yêu Tháp đã thông quan nhưng chưa nhận thưởng ở Diệp Tử Thu.</summary>
     public List<int> YeuThapPending { get; set; } = new();
+    /// <summary>S2y: số tầng Yêu Tháp đã vượt trong lượt leo hiện tại (tính theo chủ phòng).</summary>
+    public int YeuThapCleared { get; set; }
     /// <summary>SzA: sát lục chi khí của phòng, theo nửa đạo (xem SatLucRules).</summary>
     public int SatLucChiKhi { get; set; }
     /// <summary>Yếu quyết đã nâng Cao Cấp (map gốc qn == 2), theo chỉ số 1..12.</summary>
@@ -563,13 +565,14 @@ public sealed class ProgressionState
     };
 }
 
-public enum DungeonDifficulty { Normal, Hell }
-
 public sealed class DungeonSpawnPoint
 {
     public double X { get; set; }
     public double Z { get; set; }
     public double Spread { get; set; } = 3.0;
+    /// <summary>Kích thước vùng chữ nhật (rect gốc); khác 0 thì chọn ngẫu nhiên đều trong vùng thay cho <see cref="Spread"/>.</summary>
+    public double Width { get; set; }
+    public double Depth { get; set; }
     public string UnitId { get; set; } = "";
     public int Count { get; set; } = 1;
 }
@@ -584,9 +587,11 @@ public sealed class DungeonBossSpawnDef
     public double? SpawnZ { get; set; }
     /// <summary>Độ trễ xuất hiện (giây) sau khi bắt đầu ải (vd Lỗ Trí Thâm 180s, Lâm Xung 420s ở Lương Sơn Bạc ải 3).</summary>
     public double SpawnDelaySeconds { get; set; } = 0;
+    /// <summary>Các boss này đều đã ngã trước giờ hẹn thì đồng hồ ải nhảy tới giờ hẹn của boss này (lu1l1).</summary>
+    public List<string>? SkipWhenDead { get; set; }
 }
 
-public sealed class DungeonStageDef
+public sealed partial class DungeonStageDef
 {
     public int StageIndex { get; set; }
     public string Name { get; set; } = "";
@@ -629,7 +634,6 @@ public sealed class DungeonStageDef
     public string MobDropTableId { get; set; } = "";
     /// <summary>Yêu cầu Chuyển Sinh tối thiểu để kích hoạt ải này (0 = luôn có).</summary>
     public int MinChuyenSinh { get; set; } = 0;
-    public bool HellOnly { get; set; } = false;
     public double? PlayerSpawnX { get; set; }
     public double? PlayerSpawnZ { get; set; }
     /// <summary>Danh sách tọa độ/đảo chính xác từ JASS để sinh quái/vật thể (tránh sinh rải vòng tròn rơi xuống nước).</summary>
@@ -646,7 +650,7 @@ public sealed class DungeonStageDef
     public int EffectiveMobKillTarget => EffectiveMobsRequired ? (MobKillTarget > 0 ? MobKillTarget : MobCount) : 0;
 }
 
-public sealed class DungeonDefinition
+public sealed partial class DungeonDefinition
 {
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
@@ -654,23 +658,19 @@ public sealed class DungeonDefinition
     public double EntryX { get; set; }
     public double EntryZ { get; set; }
     public int ReqLevel { get; set; } = 50;
+    /// <summary>Đã chuyển sinh vẫn phải đủ cấp (Tàng Kiếm).</summary>
+    public bool LevelAlwaysRequired { get; set; }
     public int ReqChuyenSinh { get; set; } = 0;
-    public int HellReqChuyenSinh { get; set; } = 7;
     public double TimeLimitSeconds { get; set; } = 1800; // 30m
-    public int RewardGold { get; set; } = 50;
-    public long RewardChanKhi { get; set; } = 5000;
-    public long RewardExp { get; set; } = 50000;
-    public string RewardPointKey { get; set; } = "hiep_nghia";
-    public int RewardPointAmount { get; set; } = 300;
     public List<DungeonStageDef> Stages { get; set; } = new();
 }
 
 public sealed class DungeonInstance
 {
-    internal HashSet<string> AwardedDrops { get; } = new();
+    /// <summary>Món OncePerRun đã rơi trong lượt này, nhớ riêng từng người vì mỗi người có lượt tung riêng.</summary>
+    internal HashSet<(string Owner, string ItemId)> AwardedDrops { get; } = new();
     public string InstanceId { get; } = Guid.NewGuid().ToString("N")[..8];
     public DungeonDefinition Def { get; }
-    public DungeonDifficulty Difficulty { get; }
     public int EffectiveChuyenSinh { get; }
     public IReadOnlyList<DungeonStageDef> ActiveStages { get; }
     public int CurrentStageIndex { get; private set; }
@@ -681,25 +681,24 @@ public sealed class DungeonInstance
     public bool BossSpawned { get; private set; }
     public bool WaitingForNextStage { get; private set; }
     public double RemainingSeconds { get; private set; }
+    public double ElapsedSeconds { get; private set; }
     public bool IsCompleted { get; private set; }
     public bool IsFailed { get; private set; }
 
     public bool HasNextStage => CurrentStageIndex + 1 < ActiveStages.Count;
     public DungeonStageDef? NextStage => HasNextStage ? ActiveStages[CurrentStageIndex + 1] : null;
 
-    public DungeonInstance(DungeonDefinition def, DungeonDifficulty difficulty, int effectiveChuyenSinh = -1)
+    /// <param name="highestMemberCs">Chuyển sinh cao nhất trong đội; ải đòi cao hơn mức này thì không ai vào được nên bỏ. -1 = không xét.</param>
+    public DungeonInstance(DungeonDefinition def, int effectiveChuyenSinh = -1, int highestMemberCs = -1)
     {
         Def = def;
-        Difficulty = difficulty;
-        EffectiveChuyenSinh = effectiveChuyenSinh >= 0
-            ? effectiveChuyenSinh
-            : (difficulty == DungeonDifficulty.Hell ? Math.Max(def.ReqChuyenSinh, def.HellReqChuyenSinh) : def.ReqChuyenSinh);
+        EffectiveChuyenSinh = effectiveChuyenSinh >= 0 ? effectiveChuyenSinh : def.ReqChuyenSinh;
 
         var filtered = new List<DungeonStageDef>();
         foreach (var st in def.Stages)
         {
-            if (st.HellOnly && difficulty != DungeonDifficulty.Hell) continue;
             if (st.MinChuyenSinh > 0 && EffectiveChuyenSinh < st.MinChuyenSinh) continue;
+            if (highestMemberCs >= 0 && highestMemberCs < st.MemberMinChuyenSinh) continue;
             filtered.Add(st);
         }
         if (filtered.Count == 0 && def.Stages.Count > 0)
@@ -711,9 +710,8 @@ public sealed class DungeonInstance
     public bool CanEnter(CombatEntity hero, out string reason, bool bypassRequirements = false)
     {
         if (bypassRequirements) { reason = "OK"; return true; }
-        int reqCs = Difficulty == DungeonDifficulty.Hell ? Def.HellReqChuyenSinh : Def.ReqChuyenSinh;
-        if (hero.ChuyenSinh < reqCs) { reason = $"Cần Chuyển Sinh {reqCs}."; return false; }
-        if (hero.ChuyenSinh == 0 && hero.Level < Def.ReqLevel) { reason = $"Cần cấp {Def.ReqLevel}."; return false; }
+        if (hero.ChuyenSinh < Def.ReqChuyenSinh) { reason = $"Cần Chuyển Sinh {Def.ReqChuyenSinh}."; return false; }
+        if ((hero.ChuyenSinh == 0 || Def.LevelAlwaysRequired) && hero.Level < Def.ReqLevel) { reason = $"Cần cấp {Def.ReqLevel}."; return false; }
         reason = "OK";
         return true;
     }
@@ -730,6 +728,7 @@ public sealed class DungeonInstance
         RemainingBosses = TotalBosses;
         BossSpawned = bossAlreadySpawned || (TotalBosses > 0 && TotalWaveMobs == 0 && stg?.BossSummonedByPlayer != true);
         WaitingForNextStage = false;
+        if (stg is { StageTimeLimitSeconds: > 0 }) RemainingSeconds = stg.StageTimeLimitSeconds;
     }
 
     /// <summary>Ải có BossSummonedByPlayer: Boss vừa được gọi ra, hoặc vừa biến mất vì hết giờ.</summary>
@@ -768,12 +767,26 @@ public sealed class DungeonInstance
     public void Tick(double dt)
     {
         if (IsCompleted || IsFailed) return;
+        ElapsedSeconds += dt;
+        if (WaitingForNextStage && CurrentStage is { StageTimeLimitSeconds: > 0 }) return;
         RemainingSeconds -= dt;
         if (RemainingSeconds <= 0)
         {
             RemainingSeconds = 0;
-            IsFailed = true;
+            if (Def.TimeoutCompletes) TimedOut = true;
+            else IsFailed = true;
         }
+    }
+
+    /// <summary>Hết giờ ở phụ bản có <see cref="DungeonDefinition.TimeoutCompletes"/>: chờ máy chủ kết thúc bình thường.</summary>
+    public bool TimedOut { get; private set; }
+
+    /// <summary>Rút đồng hồ xuống tối đa <paramref name="seconds"/> giây; trả về true nếu có rút.</summary>
+    public bool CutTimeTo(double seconds)
+    {
+        if (IsCompleted || IsFailed || WaitingForNextStage || RemainingSeconds <= seconds) return false;
+        RemainingSeconds = seconds;
+        return true;
     }
 
     /// <summary>Cả tổ đội đều trọng thương: phụ bản thất bại ngay (theo bản gốc: "Tất cả người chơi đều trọng thương, khiêu chiến thất bại").</summary>

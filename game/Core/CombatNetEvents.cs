@@ -7,7 +7,7 @@ namespace VLKT.Core;
 /// <summary>Phiên bản giao thức chiến đấu co-op. Tăng khi đổi định dạng sự kiện; host từ chối client lệch bản.</summary>
 public static class NetProtocol
 {
-    public const int Version = 10; // Đạn và vết đánh thường của quái (mobshot / mobhit).
+    public const int Version = 11; // Vết đánh thường của nhân vật (herohit).
 }
 
 public readonly record struct ScatterPoint(double X, double Z);
@@ -56,10 +56,13 @@ public sealed record MobShotDto(string MobId, string UnitId, string TargetId);
 /// <summary>Đòn đánh thường của quái trúng mục tiêu (không gửi khi bị né), để vẽ vết đánh / đạn vỡ.</summary>
 public sealed record MobHitDto(string MobId, string UnitId, string VictimId, double X, double Z, bool Crit);
 
+/// <summary>Đòn đánh thường của nhân vật hay đồng hành trúng mục tiêu (không gửi khi bị né), để vẽ vết trúng theo vũ khí.</summary>
+public sealed record HeroHitDto(string AttackerId, string VictimId, HeroStrike Strike, double X, double Z, bool Crit);
+
 /// <summary>Tuần tự hoá sự kiện chiến đấu thành JSON để gửi qua RPC và để test round-trip.</summary>
 public static class CombatNetEvents
 {
-    public const string Launch = "launch", Cast = "cast", Hit = "hit", Buff = "buff", Trap = "trap", Summon = "summon", Channel = "channel", ProcText = "proc", BuffProc = "buffproc", ZoneEnd = "zoneend", MobShot = "mobshot", MobHit = "mobhit";
+    public const string Launch = "launch", Cast = "cast", Hit = "hit", Buff = "buff", Trap = "trap", Summon = "summon", Channel = "channel", ProcText = "proc", BuffProc = "buffproc", ZoneEnd = "zoneend", MobShot = "mobshot", MobHit = "mobhit", HeroHit = "herohit";
 
     public static CastEventDto ToDto(SkillCastResult r) => new(r.CastId, r.CasterId, r.SkillId, r.Level,
         r.OriginX, r.OriginZ, r.DirX, r.DirZ, r.TargetX, r.TargetZ, r.TargetId, r.Dashed, r.DashEndX, r.DashEndZ,

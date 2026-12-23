@@ -27,7 +27,7 @@ public partial class CoopNetworkManager
         MobCatalog.TryGetValue(BoPhiYenRules.UnitId, out var cat);
         int baseCs = cat?.ChuyenSinh ?? 0;
         var (hp, armor, dmg) = CaoThuMonPhaiEvent.TierDelta(baseCs, cs);
-        var st = boss.BaseStats.WithJassMobStats(cat?.RawLevel ?? boss.Level, Math.Max(cs, baseCs), true, scaled: true, baseChuyenSinh: baseCs);
+        var st = boss.BaseStats.WithJassMobStats(cat?.RawLevel ?? boss.Level, Math.Max(cs, baseCs), true, scaled: true, baseChuyenSinh: baseCs, bossBase: cat?.JassCombatStats);
         st.MaxHp += hp;
         st.NgoaiPhong += armor;
         st.NoiPhong += armor;
@@ -72,7 +72,7 @@ public partial class CoopNetworkManager
         string who = summoner?.Entity.Name ?? killer.Entity.Name;
         BroadcastChatAll("[Hệ thống]", $"Đội ngũ của {who} tại Dã Trư Lâm đánh bại Bộ Phi Yên chuyển sinh {_bpyTier} nhận được phần thưởng cao quý!");
         var rw = BoPhiYenRules.Reward(_bpyTier, _rng);
-        ApplyWorldBossReward(summoner ?? killer, mob, rw);
+        ApplyWorldBossReward(summoner ?? killer, mob, rw, () => BoPhiYenRules.Reward(_bpyTier, _rng));
         if (summoner != null)
         {
             var (tt, hn) = BoPhiYenRules.SummonerReward(_bpyTier);

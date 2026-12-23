@@ -102,47 +102,88 @@ public sealed class SoulArrivePreset : GuPreset
     }
 }
 
-/// <summary>Đòn của Oán Hồn: bầy bóng hồn lao xuyên qua từng người trúng; đợt sau từ hướng ngược lại. Phủ đúng vùng của đòn.</summary>
+/// <summary>
+/// Đòn của Oán Hồn: một hồn lớn cùng bầy hồn nhỏ hơn lao từ thân nó xuyên hết vùng, vuốt ma cào trên từng người trúng, khói âm kéo sát đất;
+/// đợt sau cả bầy quay ngược về thân.
+/// </summary>
 public sealed class SoulSwarmPreset : PetStrikePreset
 {
-    private const int PerVictim = 3, Loose = 7;
-    private readonly SolidBatch _souls;
+    private const int Escorts = 4, Rakes = 3, Trail = 26;
+    private const float Flight = 0.40f, Contact = 0.13f;
+    private readonly SolidBatch _souls, _rakes;
     private readonly BillboardBatch _mist;
 
     public SoulSwarmPreset() : base(WaveRadius("n003"))
     {
-        _souls = Shaded(MaxVictims * PerVictim + Loose, CorpseKit.WraithQuad, CorpseShaders.Wraith, "Souls", 2);
-        _mist = Mist(30, CorpseLooks.VoidTint, CorpseLooks.VoidUnder);
+        _souls = Shaded(1 + Escorts, CorpseKit.WraithQuad, CorpseShaders.Wraith, "Souls", 2);
+        _souls.Material.SetShaderParameter("core", new Color("8fa39c"));
+        _souls.Material.SetShaderParameter("body", new Color("1d2a2e"));
+        _souls.Material.SetShaderParameter("deep", new Color("05080a"));
+        _rakes = Slashes(MaxVictims * Rakes, SlashLook.Ghost, "Rakes");
+        _mist = Mist(Trail + MaxVictims * 3, CorpseLooks.VoidTint, CorpseLooks.VoidUnder);
     }
 
-    public override float Life => 0.62f;
+    public override float Life => 0.66f;
 
     protected override void DrawBlow(float t)
     {
-        float turn = Heading + (Blow.Wave % 2 == 0 && Blow.Turn % 2 == 0 ? 0 : MathF.PI);
+        bool leaving = Blow.Turn % 2 != 0;
+        var ahead = Radial(Heading, 0, 1);
+        var across = Radial(Heading + MathF.PI / 2, 0, 1);
+        var home = PetAt with { Y = 0 };
+        float back = Math.Clamp(-home.Dot(ahead), 0.5f, Radius);
         var rng = new VfxStream(Seed, 1);
-        void Fly(Vector3 through, float a, float late, float size, float seed)
+        _souls.Material.SetShaderParameter("clock", t);
+
+        // Đi: toả từ thân Oán Hồn ra hết vùng. Về: từ mép vùng gom lại vào thân.
+        void Fly(float side, float late, float length, float wide, float height, float seed)
         {
-            float k = (t - late) / 0.42f;
+            float k = (t - late) / Flight;
             if (k is <= 0 or >= 1) return;
-            var d = Radial(a, 0, 1);
-            Vector3 P(float u) => through + d * (Radius * 0.85f * (2 * u - 1)) + Vector3.Up * (0.5f * (2 * u - 1) * (2 * u - 1) + 0.12f * MathF.Sin(u * 9 + seed * 20));
-            CorpseKit.Wraith(_souls, P(k), P(k + 0.02f) - P(k), 1.9f * size, 0.85f * size, seed, 0.95f * Smooth(k / 0.12f), Smooth((k - 0.66f) / 0.34f), 1);
+            Vector3 P(float u)
+            {
+                float s = leaving ? u : 1 - u;
+                var p = ahead * Mathf.Lerp(-back, Radius * 0.95f, s) + across * (side * Radius * 0.72f * MathF.Sin(MathF.PI * 0.5f * s));
+                return p with { Y = Ground(p.X, p.Z) + height + 0.35f * (2 * u - 1) * (2 * u - 1) };
+            }
+            float go = k * (1.35f - 0.35f * k);
+            CorpseKit.Wraith(_souls, P(go), P(go + 0.03f) - P(go), length * Smooth(0.35f + k * 2.2f), wide, seed, Smooth(k / 0.10f), Smooth((k - 0.62f) / 0.38f), 1);
         }
+        Fly(0, 0, 5.8f, 1.95f, 1.45f, rng.Next());
+        for (int i = 0; i < Escorts; i++)
+        {
+            float side = (i - 1.5f) / 1.5f;
+            Fly(side, 0.04f + 0.05f * (i % 2), 4.6f, 0.95f, 0.7f + 0.5f * (i % 2), rng.Next());
+        }
+
+        // Vuốt ma cào chéo trên đúng người trúng, lượt về cào ngược lại.
+        var toward = (across * Side + Vector3.Down * 0.8f).Normalized();
         int slot = 0;
         foreach (var v in Victims)
         {
-            for (int i = 0; i < PerVictim; i++) Fly(v.Feet + Vector3.Up * v.Chest, turn + (i - 1) * 0.5f + 0.15f * rng.Next(), 0.05f * i + 0.02f * slot, 1 - 0.12f * i, rng.Next());
-            float hit = (t - 0.2f) / 0.34f;
+            // Nạn nhân nhỏ như thỏ thì vuốt vẫn đủ lớn để thấy.
+            var chest = v.Feet + Vector3.Up * Math.Max(0.8f, v.Chest);
+            float size = Math.Max(0.85f, v.Chest / 1.15f), start = Contact + 0.015f * slot;
+            for (int i = 0; i < Rakes; i++)
+            {
+                float late = start + 0.018f * i, k = Sat((t - late) / 0.11f), reach = 2.1f * size;
+                SlashTrail.Emit(_rakes, chest + ahead * ((i - 1) * 0.62f * size - reach * 0.8f), ahead, toward, 2.0f, reach, 0.62f * size, 1 - (1 - k) * (1 - k), Smooth((t - late - 0.18f) / 0.28f), 1, (i * 0.31f + slot * 0.17f) % 1);
+            }
+            float hit = (t - start) / 0.42f;
             for (int i = 0; i < 3 && hit is > 0 and < 1; i++)
-                _mist.Emit(v.Feet + Vector3.Up * v.Chest + Radial(i * 2.1f, 0.1f * i, 0.3f + 0.35f * hit), 0.6f + 0.5f * hit, 0.6f + 0.5f * hit, new Color(i * 0.3f, 0.75f * (1 - hit), hit, 0));
+                _mist.Emit(chest + ahead * (leaving ? 0.6f : -0.6f) * hit + Radial(i * 2.1f, 0.15f * i, 0.25f + 0.4f * hit), 0.8f + 0.7f * hit, 0.8f + 0.7f * hit, new Color(i * 0.3f, 0.6f * (1 - hit), hit, 0));
             slot++;
         }
-        for (int i = 0; i < Loose; i++)
+
+        // Khói âm kéo sát đất sau lưng bầy hồn, phủ hết vùng trúng.
+        for (int i = 0; i < Trail; i++)
         {
-            float off = (i + 0.5f) / Loose * 2 - 1;
-            var side = Radial(turn + MathF.PI / 2, 0, off * Radius * 0.72f);
-            Fly(side + Vector3.Up * (0.7f + 0.8f * rng.Next()), turn + 0.2f * (rng.Next() - 0.5f), 0.1f * rng.Next(), 0.75f, rng.Next());
+            float along = rng.Next(), side = rng.Next() * 2 - 1, seed = rng.Next(), age = t - 0.06f - 0.22f * (leaving ? along : 1 - along);
+            float k = age / 0.4f;
+            if (k is <= 0 or >= 1) continue;
+            var p = ahead * Mathf.Lerp(-Radius, Radius, along) * MathF.Sqrt(1 - side * side * 0.8f) + across * (side * Radius * 0.85f) + ahead * ((leaving ? 0.9f : -0.9f) * k);
+            float s = 0.7f + 0.9f * k;
+            _mist.Emit(p with { Y = Ground(p.X, p.Z) + 0.25f + 0.25f * k }, s, s, new Color(seed, 0.42f * Smooth(k * 6) * (1 - k), k, 0));
         }
     }
 }

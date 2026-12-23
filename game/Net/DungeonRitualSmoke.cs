@@ -29,7 +29,7 @@ public partial class CoopNetworkManager
         hero.Entity.Invulnerable = true;
 
         // Tàng Kiếm ải 5
-        GD.Print("[RitualSmoke] " + ActionStartDungeon(hero.PeerId, "tang_kiem", DungeonDifficulty.Normal, false, 4));
+        GD.Print("[RitualSmoke] " + ActionStartDungeon(hero.PeerId, "tang_kiem", 4));
         var boss = AliveDungeonBoss();
         Check("Đại Trưởng Lão có mặt và bị phong ấn", boss is { UnitTypeId: "n05W", Invulnerable: true });
         double attack = boss!.BaseStats.NgoaiCong + boss.BaseStats.NoiKich;
@@ -63,7 +63,7 @@ public partial class CoopNetworkManager
 
         // Thư Viện Thạch Cổ ải 4
         ActionLeaveDungeon(hero.PeerId);
-        GD.Print("[RitualSmoke] " + ActionStartDungeon(hero.PeerId, "thu_vien_thach_co", DungeonDifficulty.Normal, false, 3));
+        GD.Print("[RitualSmoke] " + ActionStartDungeon(hero.PeerId, "thu_vien_thach_co", 3));
         await Wait(7);
         Check("chưa khởi động thì chưa có đá", Alive("n07K") == 0 && AliveDungeonBoss() == null);
         Go(TranPhapThachCo.x, TranPhapThachCo.z);
@@ -82,28 +82,32 @@ public partial class CoopNetworkManager
             TickStoneFormation(StoneFormation.IntervalSeconds, ActiveDungeon!.CurrentStage!);
         }
 
-        // Quỷ Môn đèn 3
+        // Quỷ Môn Hồi Lang: khu mở ngoài bản đồ chung
         ActionLeaveDungeon(hero.PeerId);
-        GD.Print("[RitualSmoke] " + ActionStartDungeon(hero.PeerId, "quy_mon_hoi_lang", DungeonDifficulty.Normal, false, 2));
-        Check("Quỷ Đế chưa tự xuất hiện", AliveDungeonBoss() == null && Alive("n0BM") == 14 && Alive("n0BN") == 16);
+        GD.Print("[RitualSmoke] " + ActionStartDungeon(hero.PeerId, "quy_mon_hoi_lang", 0));
+        CombatEntity? Zone(string unit) => Mobs.Values.Where(m => m.entity.IsAlive && m.entity.UnitTypeId == unit && m.zoneId == "world").Select(m => m.entity).FirstOrDefault();
+        int ZoneCount(string unit) => Mobs.Values.Count(m => m.entity.IsAlive && m.entity.UnitTypeId == unit && m.zoneId == "world");
+        Check("vào khu mở, không tạo lượt phụ bản", ActiveDungeon == null && ZoneSpace.IsOverworld(hero.ZoneId));
+        Check($"14 Oán Linh, 16 Đao Binh ({ZoneCount("n0BM")}/{ZoneCount("n0BN")})", ZoneCount("n0BM") == 14 && ZoneCount("n0BN") == 16);
         hero.Progression.SatLucChiKhi = 0;
-        Kill(Mobs.Values.First(m => m.entity.UnitTypeId == "n0BM" && m.entity.IsAlive).entity);
+        Kill(Zone("n0BM")!);
         Check("hạ một quái được 1 đạo (2 nửa)", hero.Progression.SatLucChiKhi == 2);
         Go(HuyetHonThach.x, HuyetHonThach.z);
-        Check("chưa đủ thì không gọi được", Use("67", "n0BU").Contains("Cần 300") && AliveDungeonBoss() == null);
+        Check("chưa đủ thì không gọi được", Use("67", "n0BU").Contains("Cần 300") && Zone("n0BQ") == null);
         hero.Progression.SatLucChiKhi = 600;
         Use("67", "n0BU");
-        Check("đủ 300 đạo gọi được, khí về 0", AliveDungeonBoss()?.UnitTypeId == "n0BQ" && hero.Progression.SatLucChiKhi == 0);
-        TickSatLucBoss(SatLucRules.BossLifetimeSeconds);
-        Check("quá 10 phút thì biến mất", AliveDungeonBoss() == null && !ActiveDungeon!.BossSpawned);
+        Check("đủ 300 đạo gọi được, khí về 0", Zone("n0BQ") != null && hero.Progression.SatLucChiKhi == 0);
+        TickQuyMon(SatLucRules.BossLifetimeSeconds);
+        Check("quá 10 phút thì biến mất, đèn 3 chưa sáng", Zone("n0BQ") == null && !_quyMon.Lamps[2]);
         await Wait(10.5);
-        Check($"quái hồi sinh sau 10 giây ({Alive("n0BM")})", Alive("n0BM") == 14);
+        Check($"quái hồi sinh sau 10 giây ({ZoneCount("n0BM")})", ZoneCount("n0BM") == 14);
         hero.Progression.SatLucChiKhi = 600;
         Go(HuyetHonThach.x, HuyetHonThach.z);
         Use("67", "n0BU");
-        Kill(AliveDungeonBoss()!);
-        Check("gọi lại và hạ thì qua ải", ActiveDungeon!.WaitingForNextStage || ActiveDungeon.CurrentStageIndex > 2);
-        ActionLeaveDungeon(hero.PeerId);
+        int before = hero.Progression.HiepNghia;
+        Kill(Zone("n0BQ")!);
+        Check("gọi lại và hạ thì đèn 3 sáng", _quyMon.Lamps[2]);
+        GD.Print($"[RitualSmoke] hiệp nghĩa {before} -> {hero.Progression.HiepNghia}");
 
         // Nút NPC
         hero.Inventory.Bag.Clear();

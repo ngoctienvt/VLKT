@@ -222,7 +222,7 @@ public partial class UiCapture : Node
             {
                 _steps.Add(("", () => {
                     var net = _main.Net;
-                    GD.Print("[LootTest] " + net.ActionStartDungeon(1, "sat_thu_duong", Core.DungeonDifficulty.Normal, startStageIndex: 17));
+                    GD.Print("[LootTest] " + net.ActionStartDungeon(1, "sat_thu_duong", startStageIndex: 17));
                     net.HandleLocalChat(1, "/dgclear");
                     if (!net.Mobs.Values.Any(m => m.entity.UnitTypeId == "n090" && m.entity.IsAlive))
                     {
@@ -243,7 +243,7 @@ public partial class UiCapture : Node
             }
             _steps.Add(("", () => {
                 _main.Hud.NewHud?.HideTutorial();
-                GD.Print("[LootTest] " + _main.Net.ActionStartDungeon(1, "tang_kiem", Core.DungeonDifficulty.Normal, startStageIndex: 6));
+                GD.Print("[LootTest] " + _main.Net.ActionStartDungeon(1, "tang_kiem", startStageIndex: 6));
             }, 1.5));
             _steps.Add(("result", () => {
                 _main.Net.HandleLocalChat(1, "/dgclear");

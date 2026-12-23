@@ -330,7 +330,7 @@ public partial class NpcDialogWindow : GameWindow
                 ConfirmDialog.Ask("Tẩy toàn bộ điểm Tiềm Năng đã phân bổ?", () => _main.Net.DoUiAction("reset_potentials"), "Tẩy điểm");
                 break;
             case 51: // Mật Thất Sư Môn
-                _main.Net.DoUiAction("dungeon", "mat_that_su_mon", "normal");
+                _main.Net.DoUiAction("dungeon", "mat_that_su_mon");
                 Manager?.Close(WindowId);
                 break;
             case 74: // Thiết Lập Yến Tiệc Bang Hội (z1O)
@@ -399,15 +399,15 @@ public partial class NpcDialogWindow : GameWindow
                 break;
             case 72: // Lý Nguyên Khánh: Khiêu Chiến Nhất Phẩm Đường (pelr gọi các đợt của Yến Tiệc Long Môn)
             case 73: // Yến Tiệc Long Môn
-                _main.Net.DoUiAction("dungeon", "yen_tiec_long_mon", "normal");
+                _main.Net.DoUiAction("dungeon", "yen_tiec_long_mon");
                 Manager?.Close(WindowId);
                 break;
             case 129: // Vào Yêu Tháp
-                _main.Net.DoUiAction("dungeon", "cuu_tang_yeu_thap", "normal");
+                _main.Net.DoUiAction("dungeon", "cuu_tang_yeu_thap");
                 Manager?.Close(WindowId);
                 break;
             case 145: // Thánh Chiến Quang Minh Đỉnh
-                _main.Net.DoUiAction("dungeon", "quang_minh_dinh", "normal");
+                _main.Net.DoUiAction("dungeon", "quang_minh_dinh");
                 Manager?.Close(WindowId);
                 break;
             case 148: // Lưu Điểm Hồi Sinh
@@ -419,7 +419,7 @@ public partial class NpcDialogWindow : GameWindow
             case -200: // Fallback Dungeon
                 if (!string.IsNullOrEmpty(_npc?.DungeonId))
                 {
-                    _main.Net.DoUiAction("dungeon", _npc.DungeonId, "normal");
+                    _main.Net.DoUiAction("dungeon", _npc.DungeonId);
                     Manager?.Close(WindowId);
                 }
                 break;

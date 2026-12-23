@@ -445,7 +445,7 @@ public sealed class DropTable
         return (res.Silver, res.Items);
     }
 
-    public DropRollResult RollDetailed(double luckStat, Random rng, double dropRateMul = 1.0, double currencyMul = 1.0, int effectiveCs = 0, int playerCount = 1, DungeonInstance? dungeon = null, bool? stageClear = null)
+    public DropRollResult RollDetailed(double luckStat, Random rng, double dropRateMul = 1.0, double currencyMul = 1.0, int effectiveCs = 0, int playerCount = 1, DungeonInstance? dungeon = null, bool? stageClear = null, string owner = "")
     {
         double clampedRateMul = Math.Max(0.0, dropRateMul);
         double clampedCurrencyMul = Math.Max(0.0, currencyMul);
@@ -483,7 +483,7 @@ public sealed class DropTable
         {
             if (stageClear.HasValue && e.OnStageClear != stageClear.Value) continue;
             if (effectiveCs < e.MinChuyenSinh || stage < e.MinStage) continue;
-            if (e.OncePerRun && dungeon?.AwardedDrops.Contains(e.ItemId) == true) continue;
+            if (e.OncePerRun && dungeon?.AwardedDrops.Contains((owner, e.ItemId)) == true) continue;
             if (e.ExclusiveGroup != null && claimed?.Contains(e.ExclusiveGroup) == true) continue;
             string pickedId = e.PickItem(rng);
             if (string.IsNullOrWhiteSpace(pickedId)) continue;
@@ -503,7 +503,7 @@ public sealed class DropTable
             if (e.Guaranteed || (chance > 0.0 && rng.NextDouble() < chance))
             {
                 if (e.ExclusiveGroup != null) (claimed ??= new()).Add(e.ExclusiveGroup);
-                if (e.OncePerRun) dungeon?.AwardedDrops.Add(e.ItemId);
+                if (e.OncePerRun) dungeon?.AwardedDrops.Add((owner, e.ItemId));
                 (e.Guaranteed ? guaranteedDrops : optionalDrops).Add((pickedId, qty));
             }
             else if (!string.IsNullOrEmpty(e.OtherwiseItemId))

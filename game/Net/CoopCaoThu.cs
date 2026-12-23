@@ -84,9 +84,7 @@ public partial class CoopNetworkManager
         MobCatalog.TryGetValue(entry.BossUnitId, out var cat);
         int baseCs = cat?.ChuyenSinh ?? 0;
         var (hp, armor, dmg) = CaoThuMonPhaiEvent.TierDelta(baseCs, cs);
-        boss.BaseStats.PhaDichPct = 0;
-        boss.BaseStats.VoCuPct = cat?.VoCuPct ?? 0;
-        var st = boss.BaseStats.WithJassMobStats(cat?.RawLevel ?? boss.Level, Math.Max(cs, baseCs), true, scaled: true, baseChuyenSinh: baseCs);
+        var st = boss.BaseStats.WithJassMobStats(cat?.RawLevel ?? boss.Level, Math.Max(cs, baseCs), true, scaled: true, baseChuyenSinh: baseCs, bossBase: cat?.JassCombatStats);
         st.MaxHp += hp;
         st.NgoaiPhong += armor;
         st.NoiPhong += armor;
@@ -127,13 +125,12 @@ public partial class CoopNetworkManager
             env.GiveHoatBat(rw.HoatBat);
         }
 
-        // Cùng hạt giống nên trang bị giống nhau; sách môn phái xét theo phái của từng người.
-        int seed = _rng.Next();
+        // Mỗi người tung riêng; sách môn phái xét theo phái của từng người.
         foreach (var p in LootRecipients(killer, mob))
         {
             int b2 = KinhMachCatalog.ResolveWc3SectIndex(p.Entity.SectId, p.Entity.Branch);
             int k = 0;
-            foreach (int jass in CaoThuMonPhaiEvent.Drops(entry.Index, cs, b2, new Random(seed)))
+            foreach (int jass in CaoThuMonPhaiEvent.Drops(entry.Index, cs, b2, _rng))
             {
                 string? id = ResolveJassItem(jass);
                 if (id == null) { GD.Print($"[CAOTHU] thiếu vật phẩm JASS {jass}"); continue; }

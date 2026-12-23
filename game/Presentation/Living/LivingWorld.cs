@@ -48,7 +48,9 @@ public partial class LivingWorld : Node3D
 
     private void Impact(string skill, float x, float z, float damage, bool crit)
     {
-        if (_cooldown>0 || damage<=0 || (!crit && skill is "attack" or "mob_attack")) return;
+        // Đòn đánh thường lặp liên tục và đã có hình riêng: không thổi vòng bụi theo từng nhát, kể cả chí mạng.
+        if (skill is VLKT.Core.CombatWorld.PetAttackSkillId or "attack" or "companion") return;
+        if (_cooldown>0 || damage<=0 || (!crit && skill == "mob_attack")) return;
         var p = new Vector3(x,_game.World.SampleActorHeight(x,z),z);
         if (p.DistanceSquaredTo(_game.Wc3Cam.GlobalPosition)>625) return;
         _cooldown=.28f;

@@ -140,7 +140,7 @@ public static class EventItemRules
             case EvOp.Point:
             {
                 int v = env.Rng.Next(r.A, r.B + 1);
-                if (r.Key == "su_mon") GiveSuMon(env.Prog, v); else env.Prog.AddPoint(r.Key, v);
+                if (r.Key == "su_mon") GiveSuMon(env.Prog, v * SuMonRules.EarnRate); else env.Prog.AddPoint(r.Key, v);
                 break;
             }
             case EvOp.MountShard: env.State.MountShards += r.A; break;

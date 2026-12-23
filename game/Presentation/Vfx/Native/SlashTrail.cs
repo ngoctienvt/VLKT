@@ -11,6 +11,7 @@ public sealed record SlashLook(Color Shadow, Color Mid, Color High, float Solid 
     public static readonly SlashLook Bone = new(new("3d3427"), new("a8987a"), new("f6ecd4"), 0.5f);
     public static readonly SlashLook Venom = new(new("161b0a"), new("3d4519"), new("858552"), 0.75f, 0.7f);
     public static readonly SlashLook Reaper = new(new("030304"), new("120607"), new("a32214"), 1f);
+    public static readonly SlashLook Ghost = new(new("0a1114"), new("5f7d79"), new("eef7f1"), 0.45f);
     public static readonly SlashLook Ember = new(new("6a1c06"), new("e8691e"), new("ffc878"), 0f, 0f);
 }
 

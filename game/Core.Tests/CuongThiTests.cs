@@ -392,6 +392,25 @@ public class CuongThiTests
         Assert.Equal(0, boss.DeathCorpseTimer);                  // phong ấn xong hoặc hết giờ: xác biến mất
     }
 
+    [Theory]
+    [InlineData(0, 2, 0, 3)]      // chưa có Mật Tịch Cao Cấp: xác Cương Thi vô ích dù nằm đúng điểm nhắm, vẫn lấy boss
+    [InlineData(10, 2, 0, 1)]     // cả hai lấy được: xác Cương Thi gần điểm nhắm hơn
+    [InlineData(10, 3, 0, 3)]     // cả hai lấy được: xác boss gần điểm nhắm hơn
+    public void PhongMaTaChu_PetCorpseNextToBoss_DoesNotBlockTheBoss(int rl, double aimX, double aimZ, int expectedTier)
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_14"] = 2;
+        hero.MatTichCaoCapLevel = rl;
+        var granted = new List<int>();
+        w.GrantThiPhu = (_, t) => granted.Add(t);
+        w.Corpses.Add(new Corpse { Id = "c", OwnerId = hero.Id, UnitId = "n002", X = 2, Z = 0, Remaining = 90, FromPet = true });
+        var boss = CombatTestKit.Dummy("b", 3, 0); boss.UnitTypeId = "n03X"; boss.CurrentHp = 0; boss.DeathCorpseTimer = 90;
+        all.Add(boss); w.Register(boss);
+        Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_14"], null, aimX, aimZ, out _, out var err), err);
+        CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 1.6);
+        Assert.Equal(new[] { expectedTier }, granted);
+    }
+
     [Fact]
     public void PhongMaTaChu_LevelTooLow_KeepsBossCorpse()
     {

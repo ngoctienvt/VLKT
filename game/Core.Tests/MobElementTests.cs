@@ -43,6 +43,6 @@ public class MobElementTests
 
     [Fact]
     public void AllSixElements_AreUsedByCatalog()
-        => Assert.Equal(new[] { 43, 36, 34, 38, 39, 26 }, new[] { ElementType.Kim, ElementType.Moc, ElementType.Thuy, ElementType.Hoa, ElementType.Tho, ElementType.AmHe }
+        => Assert.Equal(new[] { 43, 36, 34, 38, 40, 26 }, new[] { ElementType.Kim, ElementType.Moc, ElementType.Thuy, ElementType.Hoa, ElementType.Tho, ElementType.AmHe }
             .Select(e => Db.Sandbox!.Units.Values.Count(u => u.Element == e)));
 }

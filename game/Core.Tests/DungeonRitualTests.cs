@@ -11,7 +11,7 @@ public class DungeonRitualTests
 
     private static DungeonInstance At(string id, int stage)
     {
-        var run = new DungeonInstance(Db.Dungeons[id], DungeonDifficulty.Normal, 12);
+        var run = new DungeonInstance(Db.Dungeons[id], 12);
         Assert.True(run.JumpToStage(stage - 1));
         var stg = run.CurrentStage!;
         run.BeginCurrentStage(stg.EffectiveMobKillTarget, stg.EffectiveBossCount, stg.BossSpawnsWithWave && !stg.BossSummonedByPlayer);
@@ -86,7 +86,6 @@ public class DungeonRitualTests
     }
 
     [Theory]
-    [InlineData("quy_mon_hoi_lang", 3)]
     [InlineData("thu_vien_thach_co", 4)]
     public void Summoned_boss_stage_starts_without_its_boss_and_clears_when_the_boss_dies(string id, int stage)
     {

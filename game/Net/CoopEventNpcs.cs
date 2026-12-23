@@ -76,7 +76,8 @@ public partial class CoopNetworkManager
     }
 
     /// <summary>zC9 cho cả đội, phần người nhận (bạc, đá) và vật phẩm rơi tại chỗ boss.</summary>
-    private void ApplyWorldBossReward(PlayerSession killer, CombatEntity mob, WorldBossKillReward rw)
+    /// <param name="rollDrops">Tạo bảng rơi cho từng người, khi chính bảng đó có phần ngẫu nhiên; bỏ trống thì dùng <paramref name="rw"/>.</param>
+    private void ApplyWorldBossReward(PlayerSession killer, CombatEntity mob, WorldBossKillReward rw, Func<WorldBossKillReward>? rollDrops = null)
     {
 
         if (rw.Party is { } party)
@@ -90,15 +91,13 @@ public partial class CoopNetworkManager
             }
 
         BuildRepeatableEnv(killer).GiveBac(rw.KillerSilver);
-        // Cùng hạt giống nên cả đội ra cùng món; phù Tuyệt Thế chỉ đổi vũ khí của người đang dùng phù.
-        int seed = _rng.Next(), weaponSeed = _rng.Next();
+        // Mỗi người tung riêng; phù Tuyệt Thế chỉ đổi vũ khí của người đang dùng phù.
         foreach (var p in LootRecipients(killer, mob))
         {
             var env = BuildRepeatableEnv(p);
             env.State.EnterMatch(p.Progression.ActivityMatchId);
             int b2 = KinhMachCatalog.ResolveWc3SectIndex(p.Entity.SectId, p.Entity.Branch);
-            var weaponRng = new Random(weaponSeed);
-            var drops = WorldBossRewards.Roll(rw, new Random(seed), () => EventNpcRules.RollTuyetThe(env.State, b2, weaponRng));
+            var drops = WorldBossRewards.Roll(rollDrops?.Invoke() ?? rw, _rng, () => EventNpcRules.RollTuyetThe(env.State, b2, _rng));
             foreach (var (slot, qty) in drops.Stones)
             {
                 EventItemRules.GiveStone(env, slot, qty);

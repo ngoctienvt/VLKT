@@ -130,6 +130,7 @@ public partial class CoopNetworkManager
             return;
         }
         if (OnBoPhiYenKilled(killer, mob)) return;
+        if (OnQuyMonKilled(killer, mob)) return;
         if (_itemSummons.ContainsKey(mob.Id)) { RewardItemSummon(killer, mob); return; }
         if (_wbMobs.Contains(mob.Id)) OnWorldBossKillRewards(killer, mob);
         if (_summonedWorldBosses.Remove(mob.Id)) return;
@@ -179,9 +180,17 @@ public partial class CoopNetworkManager
     /// <summary>JASS J4Fr: vật phẩm thu thập VmP + phần thưởng Tinh Anh (CreepKillDrops), rơi tại chỗ quái.</summary>
     private void DropCreepKillItems(PlayerSession killer, IReadOnlyList<PlayerSession> recipients, CombatEntity mob, string rawUnitId)
     {
+        // Trong phụ bản và với boss, mỗi người có lượt tung riêng, theo May mắn của chính người đó.
+        if (IsDungeonMobId(mob.Id) || mob.IsBoss)
+            foreach (var p in recipients) DropCreepRoll(killer, [p], mob, rawUnitId, p.Entity.GetEffectiveStats().MayMan);
+        else DropCreepRoll(killer, recipients, mob, rawUnitId, killer.Entity.GetEffectiveStats().MayMan);
+    }
+
+    private void DropCreepRoll(PlayerSession killer, IReadOnlyList<PlayerSession> recipients, CombatEntity mob, string rawUnitId, double luck)
+    {
         bool elite = _eliteBase.ContainsKey(mob.Id);
         int k = 0;
-        foreach (var d in CreepKillDrops.Roll(rawUnitId, elite, killer.Entity.GetEffectiveStats().MayMan, _rng))
+        foreach (var d in CreepKillDrops.Roll(rawUnitId, elite, luck, _rng))
         {
             string? id = d.IsGear ? $"map_equip_{d.Index}" : ResolveJassItem(d.Index);
             if (id == null || !Content.Items.ContainsKey(id)) { Godot.GD.Print($"[DROP] thiếu vật phẩm JASS {d.Index}"); continue; }

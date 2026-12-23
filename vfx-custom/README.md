@@ -35,4 +35,14 @@ Nhóm Ngũ Độc Tà Hiệp: `gather_ghost | miasma | blood`, `corpse_*`, `soul
 
 Xem buff trong phòng thử: `debuffs=id,id` (lên mục tiêu), `buffs=id,id` (lên người tung), `remain=`, `charges=`, `proc=`, `end=` (giây), `burst=` (giây nổ của đòn trễ), `quality=Low`. Đo FPS có nhiều nạn nhân: thêm `bench-mobs=10 debuffs=...`.
 
+Đòn của đệ phải xem cả trong trận thật (phòng thử không chạy phần phản hồi trúng đòn của game): `Godot --path game -- mob-attack-smoke pets=n003,n002`, ảnh nằm ở `saves/mob-attack-smoke/pet_*.png`.
+
 Đo tốc độ khung: `Godot --path game res://VfxLab.tscn -- hero=minh_giao:tran_binh video bench=Q,W,E,R,T quality=High` (hoặc `Low`; `bench=none` đo nền trống).
+
+## Không có hình dự phòng
+
+Chiêu, bẫy, đạn hay thú thiếu hình thì game không vẽ gì, chỉ hiện số sát thương và ghi `[VFX] thiếu hình: <mã>` vào nhật ký (castall-smoke in danh sách ở dòng `[CASTALL_VFX]`). `VfxCoverageTests` báo đỏ kèm tên khi một chiêu chủ động, thú hoặc boss chưa có hình riêng; bị động thì không cần hình.
+
+Hình bù cho chiêu lẻ: `hero_spirit`, `phantom_spirit`, `blossom_wind` (9,375 m), `ink_vanish`, `ink_shadow`, `ink_cleave` (3,125 m), `ink_hit`, `golden_palm`, `dragon_claw`.
+
+Vết trúng đòn đánh thường của nhân vật chọn theo vũ khí của nhánh (`HeroStrikes` trong Core, `HeroHitPreset`). Xem trong trận thật: `Godot --path game -- mob-attack-smoke heroes=all`, hoặc `heroes=thieu_lam:vo_tong+thieu_lam_vt_12` để tung chiêu trước rồi đánh; ảnh ở `saves/mob-attack-smoke/hero_*.png`.

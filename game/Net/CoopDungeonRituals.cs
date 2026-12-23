@@ -9,21 +9,17 @@ namespace VLKT.Net;
 /// </summary>
 public partial class CoopNetworkManager
 {
-    private const string SwordAltarMechanic = "tang_kiem_ngu_hanh", StoneFormationMechanic = "tvtc_ai4_ngu_hon_thach", SatLucMechanic = "quy_mon_sat_luc";
+    private const string SwordAltarMechanic = "tang_kiem_ngu_hanh", StoneFormationMechanic = "tvtc_ai4_ngu_hon_thach";
     private const double RitualRange = 8;
     private static readonly (double x, double z) HuyetHonThach = (-9344 / 64.0, -8704 / 64.0), TranPhapThachCo = (4159.2 / 64, -24723.5 / 64);
 
     private SwordAltarRitual _swordAltar = new();
     private StoneFormation _stoneFormation = new();
-    private string? _satLucBossId;
-    private double _satLucBossAge;
 
     private void ResetDungeonRituals()
     {
         _swordAltar = new();
         _stoneFormation = new();
-        _satLucBossId = null;
-        _satLucBossAge = 0;
     }
 
     /// <summary>SzA là số chung của cả trận; ở đây nằm trong hồ sơ của chủ phòng nên còn nguyên qua các lần chơi.</summary>
@@ -138,36 +134,5 @@ public partial class CoopNetworkManager
         BroadcastChatAll("[Thư Viện Thạch Cổ]", "Tổ đội vượt qua Trận Pháp Thạch Cổ, tiếp tục đánh bại Tư Mã Nhạn Nam!");
         ActiveDungeon.SetSummonedBoss(true);
         SpawnCurrentDungeonStageBoss(ActiveDungeonZoneId);
-    }
-
-    private bool SummonSatLuc(PlayerSession s, RepeatableQuestEnv env)
-    {
-        if (!InStage(s, SatLucMechanic)) { env.Say("Chỉ triệu hồi được Sát Lục Quỷ Đế ở đèn 3 Quỷ Môn Hồi Lang!"); return false; }
-        if (!Near(s, HuyetHonThach.x, HuyetHonThach.z)) { env.Say("Hãy đến gần Huyết Hồn Thạch."); return false; }
-        if (_satLucBossId != null) { env.Say("Sát Lục Quỷ Đế đang có mặt!"); return false; }
-        if (SatLucOwner is not { } p || !SatLucRules.TrySummon(p))
-        {
-            env.Say($"Cần 300 đạo sát lục chi khí! (đang có {(SatLucOwner?.SatLucChiKhi ?? 0) / 2})");
-            return false;
-        }
-        ActiveDungeon!.SetSummonedBoss(true);
-        SpawnCurrentDungeonStageBoss(ActiveDungeonZoneId);
-        _satLucBossId = AliveDungeonBoss()?.Id;
-        _satLucBossAge = 0;
-        BroadcastChatAll("[Quỷ Môn Hồi Lang]", "Sát Lục Quỷ Đế xuất hiện!");
-        env.Say("Đã triệu hồi Sát Lục Quỷ Đế.");
-        return true;
-    }
-
-    private void TickSatLucBoss(double dt)
-    {
-        if (_satLucBossId == null) return;
-        if (!Mobs.TryGetValue(_satLucBossId, out var boss) || !boss.entity.IsAlive) { _satLucBossId = null; return; }
-        _satLucBossAge += dt;
-        if (_satLucBossAge < SatLucRules.BossLifetimeSeconds) return;
-        Mobs.Remove(_satLucBossId);
-        _satLucBossId = null;
-        ActiveDungeon?.SetSummonedBoss(false);
-        BroadcastChatAll("[Quỷ Môn Hồi Lang]", "Sát Lục Quỷ Đế biến mất!");
     }
 }

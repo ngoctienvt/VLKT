@@ -175,14 +175,23 @@ public sealed partial class CombatWorld
         var def = eff.SealCorpse ?? new SealCorpseDef();
         int wg14 = caster.SkillLevels.GetValueOrDefault(res.SkillId);
         int rl = caster.MatTichCaoCapLevel;
-        var petCorpse = Corpses.Where(c => c.FromPet && double.Hypot(c.X - res.TargetX, c.Z - res.TargetZ) <= def.Radius)
-            .OrderBy(c => double.Hypot(c.X - res.TargetX, c.Z - res.TargetZ)).FirstOrDefault();
-        (CombatEntity? e, string raw) mob = default;
-        if (petCorpse == null) mob = AllEntities()
-            .Where(e => !e.IsAlive && !e.IsPlayer && !e.CorpseSealed && e.DeathCorpseTimer > 0 && double.Hypot(e.X - res.TargetX, e.Z - res.TargetZ) <= def.Radius)
+        double Away(double x, double z) => double.Hypot(x - res.TargetX, z - res.TargetZ);
+        // Bản gốc lấy xác đầu tiên trong nhóm (không định thứ tự): bỏ qua xác chắc chắn không ra phù, rồi lấy xác gần điểm nhắm nhất.
+        var petCorpse = Corpses.Where(c => c.FromPet && Away(c.X, c.Z) <= def.Radius)
+            .OrderBy(c => Away(c.X, c.Z)).FirstOrDefault();
+        bool CanSeal(string raw) => CuongThiData.SealTiers.First(s => s.Unit == raw) is var st
+            && ((st.MinLevel > 0 && wg14 >= st.MinLevel) || (st.MinRl > 0 && rl >= st.MinRl));
+        (CombatEntity? e, string raw) mob = AllEntities()
+            .Where(e => !e.IsAlive && !e.IsPlayer && !e.CorpseSealed && e.DeathCorpseTimer > 0 && Away(e.X, e.Z) <= def.Radius)
             .Select(e => ((CombatEntity?)e, RawUnitIdOf?.Invoke(e) ?? e.UnitTypeId))
             .Where(t => CuongThiData.SealTiers.Any(s => s.Unit == t.Item2))
-            .OrderBy(t => double.Hypot(t.Item1!.X - res.TargetX, t.Item1.Z - res.TargetZ)).FirstOrDefault();
+            .OrderByDescending(t => CanSeal(t.Item2)).ThenBy(t => Away(t.Item1!.X, t.Item1.Z)).FirstOrDefault();
+        if (petCorpse != null && mob.e != null)
+        {
+            bool petOk = rl > 0, bossOk = CanSeal(mob.raw);
+            bool takePet = petOk != bossOk ? petOk : Away(petCorpse.X, petCorpse.Z) <= Away(mob.e.X, mob.e.Z);
+            if (takePet) mob = default; else petCorpse = null;
+        }
         if (petCorpse == null && mob.e == null) { Fizzle(caster, res); return; }
         if (HasBagSpace != null && !HasBagSpace(caster)) { Notify(caster, "Hành trang không đủ chỗ trống."); Fizzle(caster, res); return; }
         int tier = 0;
@@ -192,8 +201,7 @@ public sealed partial class CombatWorld
         }
         else
         {
-            var st = CuongThiData.SealTiers.First(s => s.Unit == mob.raw);
-            if ((st.MinLevel > 0 && wg14 >= st.MinLevel) || (st.MinRl > 0 && rl >= st.MinRl)) tier = st.Tier;
+            if (CanSeal(mob.raw)) tier = CuongThiData.SealTiers.First(s => s.Unit == mob.raw).Tier;
         }
         if (tier == 0) { Fizzle(caster, res); return; }
         var sealedAt = petCorpse != null

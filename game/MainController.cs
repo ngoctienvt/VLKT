@@ -205,7 +205,7 @@ public partial class MainController : Node3D
         AutoPlay.Initialize(this);
         Net.OnStateSnapshotReceived += HandleSnapshot;
         Net.OnLocalCastPredicted += HandleLocalCastPredicted;
-        Net.OnCombatVfxEvent += SpawnCombatVfx;
+        Net.OnCombatVfxEvent += ShowCombatNumber;
         Net.OnDungeonTelegraph += SpawnDungeonTelegraph;
         _vfxDirector = new VLKT.Presentation.Vfx.SkillVfxDirector { Name = "SkillVfxDirector" };
         AddChild(_vfxDirector);
@@ -213,7 +213,7 @@ public partial class MainController : Node3D
             _floatText.Spawn(pos + Vector3.Up, VLKT.Presentation.FloatKind.HpPercent, pct);
         _vfxDirector.Setup(Content.Skills, World.RawDataDir, (x, z) => World.SampleActorHeight(x, z),
             ActorNodeForEntity,
-            () => $"player_{Multiplayer.GetUniqueId()}", Wc3Cam.Camera);
+            () => $"player_{Multiplayer.GetUniqueId()}");
         Net.OnCombatNetEvent += _vfxDirector.OnCombatEvent;
         _vfxDirector.PetStruck += (petId, victims) =>
         {
@@ -365,6 +365,13 @@ public partial class MainController : Node3D
             Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-exp-" + Guid.NewGuid().ToString("N"));
             var session = PrepareHost("exp_probe", "Solo", "thieu_lam", "tuc_gia", false, solo: true);
             GetTree().Quit(session != null && Net.RunKillExperienceSmoke(session) ? 0 : 1);
+            return;
+        }
+        if (cmdArgs.Contains("dungeon-smoke"))
+        {
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-dungeon-" + Guid.NewGuid().ToString("N"));
+            var session = PrepareHost("dungeon_probe", "Solo", "thieu_lam", "tuc_gia", false, solo: true);
+            GetTree().Quit(session != null && Net.RunDungeonFlowSmoke(session) ? 0 : 1);
             return;
         }
         if (cmdArgs.Contains("boss-corpse-smoke"))
@@ -617,8 +624,8 @@ public partial class MainController : Node3D
             bool done = cmdArgs.Contains("stress") ? Net.StressDone : Net.LastCastAll is { Done: true };
             if (!done && ticks < 2400) return;
             var r = Net.LastCastAll;
-            GD.Print($"[CASTALL_VFX] castEvents={_vfxDirector.CastEventsSeen} skillsWithCast={_vfxDirector.CastSkillIds.Count} spawned={_vfxDirector.SpawnedTotal} modelsLoaded={_vfxDirector.Library.LoadedCount} modelsMissing={_vfxDirector.Library.MissingCount}");
-            if (fpsN > 0) GD.Print($"[CASTALL_FPS] min={fpsMin:F0} avg={fpsSum / fpsN:F0} samples={fpsN} lights<={VLKT.Presentation.Vfx.SkillVfxDirector.MaxActiveLights}");
+            GD.Print($"[CASTALL_VFX] castEvents={_vfxDirector.CastEventsSeen} skillsWithCast={_vfxDirector.CastSkillIds.Count} spawned={_vfxDirector.SpawnedTotal} modelsLoaded={_vfxDirector.Library.LoadedCount} modelsMissing={_vfxDirector.Library.MissingCount} missing={string.Join(',', _vfxDirector.Library.MissingNames)}");
+            if (fpsN > 0) GD.Print($"[CASTALL_FPS] min={fpsMin:F0} avg={fpsSum / fpsN:F0} samples={fpsN}");
             GD.Print($"[CASTALL_DONE] passed={r?.Passed ?? 0} total={r?.Total ?? 0} failures={(r?.Failures.Count ?? -1)} timedOut={!done}");
             timer.Stop();
             // Common skills occur on multiple branches; verify both the IDs and the number of casts.
@@ -1760,128 +1767,15 @@ public partial class MainController : Node3D
         tween.TweenCallback(Callable.From(() => { if (GodotObject.IsInstanceValid(root)) root.QueueFree(); }));
     }
 
-    private void SpawnCombatVfx(string skillId, float x, float z, float dmg, bool isCrit)
+    /// <summary>
+    /// Mỗi đòn trúng: tiếng va chạm và số sát thương, không vẽ hiệu ứng. Hình của chiêu, đòn tay, thú và quái đều do SkillVfxDirector dựng;
+    /// đòn chưa có hình riêng (phản đòn, nội tại) chỉ hiện số.
+    /// </summary>
+    private void ShowCombatNumber(string skillId, float x, float z, float dmg, bool isCrit)
     {
         if (skillId == "attack") Audio.PlayAttack3D(x, z, "metal");
         else if (skillId == "mob_attack") Audio.PlayAttack3D(x, z, "bash");
-
-        float y = (World.SampleActorHeight(x, z)) + 0.6f;
-
-        // Chiêu có archetype VFX riêng do SkillVfxDirector dựng; ở đây chỉ hiện số sát thương.
-        if (Content.Skills.TryGetValue(skillId, out var directed) && !string.IsNullOrEmpty(directed.Vfx.Archetype))
-        {
-            SpawnDamageText(x, y, z, dmg, isCrit);
-            return;
-        }
-        // Vết đánh và đạn của quái do MobAttackVfx vẽ theo loại quái.
-        if (skillId == "mob_attack")
-        {
-            SpawnDamageText(x, y, z, dmg, isCrit, taken: true);
-            return;
-        }
-
-        Color vfxColor = isCrit ? new Color(1.0f, 0.45f, 0.12f) : new Color(1.0f, 0.82f, 0.25f);
-
-        var vfxRoot = new Node3D();
-        AddChild(vfxRoot);
-        vfxRoot.GlobalPosition = new Vector3(x, y, z);
-
-        // 0. Spawn REAL extracted VLKT .glb skill effect model with additive glow blending!
-        if (Content.Skills.TryGetValue(skillId, out var skDef) && !string.IsNullOrEmpty(skDef.VfxModelPath))
-        {
-            string fullVfxGlb = Path.Combine(World.RawDataDir, skDef.VfxModelPath);
-            var realVfx = VfxSidecarLoader.LoadModelWithVfx(fullVfxGlb, isVfxEffect: true, vfxTint: vfxColor);
-            if (realVfx != null)
-            {
-                realVfx.Scale = new Vector3(1.8f, 1.8f, 1.8f);
-                vfxRoot.AddChild(realVfx);
-                var ap = FindAnimationPlayer(realVfx);
-                if (ap != null && ap.GetAnimationList().Length > 0)
-                    ap.Play(ap.GetAnimationList()[0]);
-            }
-        }
-
-        // 1. GPUParticles3D martial-arts Qi burst (additive glowing sparks)
-        bool isBasicHit = skillId == "attack";
-        var pMat = new ParticleProcessMaterial
-        {
-            EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere,
-            EmissionSphereRadius = isBasicHit ? 0.3f : 1.1f,
-            Direction = new Vector3(0, 1, 0),
-            Spread = 85f,
-            InitialVelocityMin = isBasicHit ? 2.0f : 4.5f,
-            InitialVelocityMax = isBasicHit ? 4.5f : 9.0f,
-            Gravity = new Vector3(0, -4.0f, 0),
-            ScaleMin = 0.18f,
-            ScaleMax = isBasicHit ? 0.35f : 0.65f,
-            Color = vfxColor
-        };
-        var quad = new QuadMesh { Size = new Vector2(0.55f, 0.55f) };
-        quad.Material = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles,
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-            BlendMode = BaseMaterial3D.BlendModeEnum.Add,
-            AlbedoTexture = VfxSidecarLoader.GetSoftGlowTexture(),
-            AlbedoColor = vfxColor,
-            EmissionEnabled = true,
-            Emission = vfxColor,
-            EmissionEnergyMultiplier = 3.0f
-        };
-        var burst = new GpuParticles3D
-        {
-            Amount = isBasicHit ? 24 : 96,
-            Lifetime = isBasicHit ? 0.35f : 0.65f,
-            OneShot = true,
-            Explosiveness = 0.9f,
-            ProcessMaterial = pMat,
-            DrawPass1 = quad,
-            Emitting = true
-        };
-        vfxRoot.AddChild(burst);
-
-        // 2. Dynamic Light Flash illuminating ground & buildings
-        var flash = new OmniLight3D
-        {
-            LightColor = vfxColor,
-            LightEnergy = isBasicHit ? 2.0f : 5.0f,
-            OmniRange = isBasicHit ? 4.5f : 10.0f
-        };
-        vfxRoot.AddChild(flash);
-
-        // 3. Expanding & Fading Martial-Arts Shockwave Ring for skills
-        if (skillId != "attack")
-        {
-            var ringMat = new StandardMaterial3D
-            {
-                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-                BlendMode = BaseMaterial3D.BlendModeEnum.Add,
-                AlbedoColor = new Color(vfxColor.R, vfxColor.G, vfxColor.B, 0.75f),
-                EmissionEnabled = true,
-                Emission = vfxColor,
-                EmissionEnergyMultiplier = 2.6f
-            };
-            var ring = new MeshInstance3D
-            {
-                Mesh = new TorusMesh { InnerRadius = 0.65f, OuterRadius = 0.82f },
-                Position = new Vector3(0, -0.35f, 0),
-                Scale = new Vector3(0.4f, 0.4f, 0.4f),
-                MaterialOverride = ringMat
-            };
-            vfxRoot.AddChild(ring);
-
-            var tw = CreateTween();
-            tw.SetParallel(true);
-            tw.TweenProperty(ring, "scale", new Vector3(3.8f, 1.0f, 3.8f), 0.45f).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-            tw.TweenProperty(ringMat, "albedo_color:a", 0.0f, 0.45f);
-            tw.TweenProperty(flash, "light_energy", 0.0f, 0.45f);
-        }
-
-        SpawnDamageText(x, y, z, dmg, isCrit);
-
-        GetTree().CreateTimer(0.8).Timeout += () => { if (IsInstanceValid(vfxRoot)) vfxRoot.QueueFree(); };
+        SpawnDamageText(x, World.SampleActorHeight(x, z) + 0.6f, z, dmg, isCrit, taken: skillId == "mob_attack");
     }
 
     private void SpawnDamageText(float x, float y, float z, float dmg, bool isCrit, bool taken = false)
