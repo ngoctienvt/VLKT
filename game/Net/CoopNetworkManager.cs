@@ -1132,7 +1132,7 @@ public partial class CoopNetworkManager : Node
             Level = loaded?.Level ?? 1,
             Exp = loaded?.Exp ?? 0,
             ChuyenSinh = session.Progression.ChuyenSinh,
-            SkillPoints = loaded?.SkillPoints ?? 5,
+            SkillPoints = loaded?.SkillPoints ?? SkillPointRules.StartingPoints,
             X = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosX : -316.0,
             Z = (loaded != null && (Math.Abs(loaded.PosX) > 0.1 || Math.Abs(loaded.PosZ) > 0.1)) ? loaded.PosZ : 328.0,
             Potentials = loaded?.Potentials ?? new PotentialStats { UnspentPoints = 4 } /* map gốc: cấp 1 có 4 điểm (qJ), trần 2 (qt) */,

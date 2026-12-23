@@ -2,24 +2,6 @@ namespace VLKT.Core;
 
 public sealed record PotionRule(string Id, string Name, int Level, int Cs, bool Hp, int Amount, int Line);
 
-public static class PotionPicker
-{
-    /// <summary>Dược phẩm mạnh nhất trong túi mà nhân vật đủ cấp và chuyển sinh để dùng; null nếu không có.</summary>
-    public static ItemInstance? Strongest(CombatEntity owner, Inventory inventory, IReadOnlyDictionary<string, ItemDefinition> items, bool hp)
-    {
-        ItemInstance? best = null;
-        int bestAmount = 0;
-        foreach (var stack in inventory.Bag)
-        {
-            if (stack.Quantity <= 0 || items.GetValueOrDefault(stack.ItemId)?.Potion is not { } rule || rule.Hp != hp) continue;
-            if (owner.Level < rule.Level || owner.ChuyenSinh < rule.Cs || rule.Amount <= bestAmount) continue;
-            best = stack;
-            bestAmount = rule.Amount;
-        }
-        return best;
-    }
-}
-
 // zzB/zzE: cooldown shared across ranks, potency captured on use, first tick after one second.
 public sealed class PotionState
 {
@@ -41,7 +23,7 @@ public sealed class PotionState
     {
         if (!owner.IsAlive || stack.ItemId != rule.Id || stack.Quantity <= 0 || !inventory.Bag.Contains(stack))
             return "Không thể dùng dược phẩm.";
-        if (owner.Level < rule.Level || owner.ChuyenSinh < rule.Cs)
+        if (!PotionSlotRules.CanUse(owner, rule))
             return "Cấp độ không đủ để sử dụng dược phẩm!";
         var channel = rule.Hp ? _hp : _mp;
         if (channel.Remaining > 0) return "Dược phẩm đang trong thời gian giãn cách!";

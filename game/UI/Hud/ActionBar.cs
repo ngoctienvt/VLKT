@@ -20,7 +20,7 @@ public partial class ActionBar : HBoxContainer
 
     public HotbarLayout Layout { get; set; } = new();
     public Action<string>? CastKey;
-    /// <summary>Uống dược phẩm mạnh nhất dùng được (true: sinh lực, false: nội lực).</summary>
+    /// <summary>Uống bình ở ô 1 (true, sinh lực) hoặc ô 2 (false, nội lực).</summary>
     public Action<bool>? UsePotion;
     /// <summary>Chuột phải ô kỹ năng chính: bật/tắt tự động dùng khi đánh thường.</summary>
     public Action<string>? ToggleAutoCast;
@@ -38,13 +38,15 @@ public partial class ActionBar : HBoxContainer
     private ContentDatabase _content = null!;
     private List<SkillDefinition> _branchSkills = new();
     private string _branchKey = "";
+    private PlayerSession? _session;
+    private PopupMenu? _potionMenu;
 
     public override void _Ready()
     {
         MouseFilter = MouseFilterEnum.Ignore;
         AddThemeConstantOverride("separation", 4);
-        _hpPot = MakePotion("1", () => UsePotion?.Invoke(true));
-        _mpPot = MakePotion("2", () => UsePotion?.Invoke(false));
+        _hpPot = MakePotion("1", hp: true);
+        _mpPot = MakePotion("2", hp: false);
         AddChild(new Control { CustomMinimumSize = new Vector2(8, 0), MouseFilter = MouseFilterEnum.Ignore });
         foreach (var k in MainKeys.Concat(ExtraKeys)) AddChild(MakeSkillSlot(k));
         _autoBtn = new HudButton("Auto: Tắt", "icons/shop/BTNvatpham_494.png", "auto_toggle", new Vector2(96, SlotSize), 28);
@@ -66,13 +68,50 @@ public partial class ActionBar : HBoxContainer
         AddChild(_autoBtn);
     }
 
-    private ItemSlot MakePotion(string key, Action use)
+    private ItemSlot MakePotion(string key, bool hp)
     {
         var s = new ItemSlot(SlotSize);
         s.SetHotkey(key);
-        s.LeftClicked = use;
+        s.LeftClicked = () => UsePotion?.Invoke(hp);
+        s.RightClicked = () => OpenPotionMenu(s, hp);
+        s.CanDrop = d => DraggedPotion(d) is { } p && p.Hp == hp;
+        s.Dropped = d => { if (DraggedPotion(d) is { } p) ChoosePotion(hp, p.Id); };
         AddChild(s);
         return s;
+    }
+
+    private PotionRule? DraggedPotion(SlotDragData d) => d.Source != "bag" ? null
+        : _session?.Inventory.Bag.FirstOrDefault(i => i.InstanceId == d.Key) is { } inst ? _content.Items.GetValueOrDefault(inst.ItemId)?.Potion : null;
+
+    private void ChoosePotion(bool hp, string itemId)
+    {
+        Layout.ChoosePotion(hp, itemId);
+        LayoutChanged?.Invoke();
+    }
+
+    /// <summary>Danh sách bình đang có để chọn cho ô, dòng đầu là tự động.</summary>
+    private void OpenPotionMenu(ItemSlot slot, bool hp)
+    {
+        if (_session is not { } s) return;
+        _potionMenu?.QueueFree();
+        var menu = _potionMenu = new PopupMenu();
+        string chosen = Layout.PotionId(hp);
+        var ids = new List<string> { "" };
+        menu.AddRadioCheckItem("Tự động: loại mạnh nhất dùng được", 0);
+        foreach (var p in PotionSlotRules.Owned(s.Inventory, _content.Items, hp))
+        {
+            bool usable = PotionSlotRules.CanUse(s.Entity, p);
+            string need = usable ? "" : $" (cần {UiTextFormatter.LevelReq(p.Level, p.Cs)})";
+            menu.AddRadioCheckItem($"{p.Name}, {UiTextFormatter.Number(p.Amount)}/giây x{s.Inventory.CountOf(p.Id)}{need}", ids.Count);
+            menu.SetItemDisabled(ids.Count, !usable);
+            ids.Add(p.Id);
+        }
+        menu.SetItemChecked(Math.Max(0, ids.IndexOf(chosen)), true);
+        menu.IdPressed += id => ChoosePotion(hp, ids[(int)id]);
+        AddChild(menu);
+        menu.ResetSize();
+        var at = slot.GetScreenPosition();
+        menu.Popup(new Rect2I((int)at.X, (int)at.Y - menu.Size.Y - 6, menu.Size.X, menu.Size.Y));
     }
 
     private ItemSlot MakeSkillSlot(string key)
@@ -115,6 +154,7 @@ public partial class ActionBar : HBoxContainer
     public void Refresh(PlayerSession s, ContentDatabase content, ActorInfoStore actors, string localKey, string selectedKey, bool bossActive = false)
     {
         _content = content;
+        _session = s;
         var e = s.Entity;
         var sect = content.Sects.GetValueOrDefault(e.SectId);
         var branch = sect?.Branches.FirstOrDefault(b => b.Id == e.Branch) ?? sect?.Branches.FirstOrDefault();
@@ -193,13 +233,19 @@ public partial class ActionBar : HBoxContainer
 
     private void RefreshPotion(ItemSlot slot, bool hp, PlayerSession s, double cooldown)
     {
-        string itemId = PotionPicker.Strongest(s.Entity, s.Inventory, _content.Items, hp)?.ItemId ?? (hp ? "pot_hp_1" : "pot_mp_1");
+        string chosen = Layout.PotionId(hp);
+        var rule = PotionSlotRules.Pick(s.Entity, s.Inventory, _content.Items, hp, chosen);
+        string itemId = rule?.Id ?? (hp ? "pot_hp_1" : "pot_mp_1");
         int count = s.Inventory.Bag.Where(i => i.ItemId == itemId).Sum(i => i.Quantity);
         var def = _content.Items.GetValueOrDefault(itemId);
         string name = def?.Name ?? (hp ? "Dược Phẩm Hồi Sinh Lực" : "Dược Phẩm Hồi Nội Lực");
         var icon = def == null || string.IsNullOrEmpty(def.IconPath) ? null : UiAssets.Load(def.IconPath);
         slot.SetContent(icon, name[..1], hp ? UiColors.Hp : UiColors.Mp, count, 0, count == 0);
         slot.SetCooldown(cooldown, PotionState.CooldownSeconds);
-        slot.TooltipProvider = () => $"[b]{name}[/b]\nCòn {count}\n[color=#9fb5b0]Tự chọn loại mạnh nhất trong túi mà bạn dùng được.[/color]" + (count == 0 ? "\n[color=#ffa633]Hết! Mua ở Chủ Tiệm Dược Phẩm tại Biện Kinh.[/color]" : "");
+        slot.TooltipProvider = () => $"[b]{name}[/b]\nCòn {count}"
+            + (rule == null ? "" : $"\nHồi {UiTextFormatter.Number(rule.Amount)} {(hp ? "sinh lực" : "nội lực")} mỗi giây trong 10 giây.")
+            + (rule == null ? "" : rule.Id == chosen ? "\n[color=#ffdb66]Loại bạn đã chọn.[/color]" : "\n[color=#7fff00]Tự động: loại mạnh nhất dùng được.[/color]")
+            + "\n[color=#9fb5b0]Chuột phải, hoặc kéo bình từ Hành Trang vào đây, để chọn loại khác.[/color]"
+            + (count == 0 ? "\n[color=#ffa633]Hết! Mua ở Chủ Tiệm Dược Phẩm tại Biện Kinh.[/color]" : "");
     }
 }

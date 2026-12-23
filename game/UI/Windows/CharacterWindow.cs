@@ -139,7 +139,7 @@ public partial class CharacterWindow : GameWindow
                 }
                 slot.SetEmpty(es == _selected ? UiColors.Accent : null);
                 slot.RightClicked = null; slot.DragData = null;
-                slot.TooltipProvider = () => $"[b]{UiTextFormatter.Slot(es)}[/b]\n[color=#9fb5b0]Trống. Chuột phải vật phẩm trong Hành Trang để mặc.[/color]";
+                slot.TooltipProvider = () => $"[b]{UiTextFormatter.Slot(es)}[/b]\n[color=#9fb5b0]{(KimXaRule.PartOf(es) >= 0 ? "Chưa có. Chế tạo ở Mạc Tam tại Đại Lý, làm xong là mặc luôn." : "Trống. Chuột phải vật phẩm trong Hành Trang để mặc.")}[/color]";
                 continue;
             }
             var def = _main.Content.Items.GetValueOrDefault(inst.ItemId);

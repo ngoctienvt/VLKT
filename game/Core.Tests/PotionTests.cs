@@ -35,7 +35,7 @@ public class PotionTests
     [Fact]
     public void PickerTakesStrongestUsablePotionOfTheRequestedKind()
     {
-        string? Pick(bool hp) => PotionPicker.Strongest(player, bag, Db.Items, hp)?.ItemId;
+        string? Pick(bool hp) => PotionSlotRules.Pick(player, bag, Db.Items, hp, "")?.Id;
         Assert.Null(Pick(true));
         bag.AddItem("pot_hp_1"); bag.AddItem("pot_hp_3"); bag.AddItem("pot_hp_2"); bag.AddItem("pot_mp_1"); bag.AddItem("pot_mp_2");
         player.Level=49;

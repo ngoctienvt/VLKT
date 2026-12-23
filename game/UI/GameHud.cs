@@ -129,8 +129,10 @@ public partial class GameHud : CanvasLayer
     private void UsePotion(bool hp)
     {
         _main.AutoPlay?.NotifyManualInput();
-        var inst = _currentSession is { } s ? PotionPicker.Strongest(s.Entity, s.Inventory, _main.Content.Items, hp) : null;
-        if (inst != null) _main.Net.DoUiAction("use", inst.InstanceId);
+        if (_currentSession is not { } s) return;
+        var rule = PotionSlotRules.Pick(s.Entity, s.Inventory, _main.Content.Items, hp, NewHud.Actions.Layout.PotionId(hp));
+        if (rule != null) _main.Net.DoUiAction("use", s.Inventory.Bag.First(i => i.ItemId == rule.Id && i.Quantity > 0).InstanceId);
+        else if (PotionSlotRules.Owned(s.Inventory, _main.Content.Items, hp).Count > 0) ToastService.Show("Chưa đủ cấp để dùng loại bình đang có.", ToastKind.Warn);
         else ToastService.Show("Hết thuốc! Mua thêm ở Chủ Tiệm Dược Phẩm tại Biện Kinh.", ToastKind.Warn);
     }
 
