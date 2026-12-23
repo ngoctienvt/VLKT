@@ -14,6 +14,8 @@ public partial class CharacterSelectScreen : UiScreen
     public string SaveRoot { get; set; } = "";
     public ContentDatabase Content { get; set; } = null!;
     public bool TestQuick { get; set; }
+    /// <summary>Lựa chọn "Mở rộng" cho phòng sắp mở.</summary>
+    public bool Expansion { get; set; }
     private Label _hint = null!;
     public Action? OnCreate;
     public Action<CharacterChoice, bool>? OnPlay;
@@ -103,6 +105,7 @@ public partial class CharacterSelectScreen : UiScreen
         if (_selected == null)
         {
             _detail.AddChild(ScreenKit.Dim("Chọn một nhân vật ở danh sách bên trái, hoặc tạo mới."));
+            AddExpansionBox();
             _detail.AddChild(tools);
             return;
         }
@@ -121,6 +124,7 @@ public partial class CharacterSelectScreen : UiScreen
         info.AddChild(ScreenKit.Dim($"Đang ở: {UiTextFormatter.Zone(s.ZoneId)}\nLưu lần cuối: {s.SavedAtUtc.ToLocalTime():dd/MM/yyyy HH:mm}"));
         head.AddChild(info);
         _detail.AddChild(head);
+        AddExpansionBox();
         _detail.AddChild(tools);
 
         var row = new HBoxContainer();
@@ -130,6 +134,11 @@ public partial class CharacterSelectScreen : UiScreen
         row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         row.AddChild(ScreenKit.Big(PlayText(), () => Play(s), 240, true));
         _detail.AddChild(row);
+    }
+
+    private void AddExpansionBox()
+    {
+        if (Mode != FrontEndMode.Join) _detail.AddChild(ScreenKit.ExpansionBox(Expansion, on => Expansion = on));
     }
 
     private void Play(SaveSlotSummary s)

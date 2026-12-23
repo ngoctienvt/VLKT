@@ -115,6 +115,20 @@ public static class ScreenKit
     }
 
     /// <summary>Khung "Công cụ test" gom mọi tuỳ chọn debug, có nhãn rõ ràng và mô tả từng thứ nó cho.</summary>
+    /// <summary>Khung bật nội dung tự thiết kế, chỉ hiện khi chơi đơn hoặc làm chủ phòng (khách theo phòng).</summary>
+    public static PanelContainer ExpansionBox(bool on, Action<bool> changed)
+    {
+        var card = Card(null, 10);
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 4);
+        var check = new CheckBox { Text = "Mở rộng (bản thử)", ButtonPressed = on };
+        check.Toggled += pressed => changed(pressed);
+        v.AddChild(check);
+        v.AddChild(Dim("Biện Kinh, Thiếu Lâm và Nga My liền nhau, đi bộ qua lại không cần cổng. Phần này không có trong map gốc. Bạn vào phòng sẽ tự chuyển theo.", VlktTheme.FontTiny));
+        card.AddChild(v);
+        return card;
+    }
+
     public static (PanelContainer box, CheckBox check) TestToolsBox(bool initial, string extraWarning = "")
     {
         var card = Card(null, 10);

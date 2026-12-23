@@ -32,6 +32,15 @@ public sealed class WorldLayout
     /// <summary>Bố cục đang dùng; null = map gốc. Đặt một lần lúc khởi động, trước khi nạp dữ liệu.</summary>
     public static WorldLayout? Active { get; set; }
 
+    /// <summary>
+    /// Đọc lời từ chối của chủ phòng ("Sai phiên bản… Host=…, bạn=…"): phòng đó có bật bố cục mới không; null nếu không phải lời từ chối ấy.
+    /// </summary>
+    public static bool? HostUsesLayout(string rejection)
+    {
+        int host = rejection.IndexOf("Host=", StringComparison.Ordinal), mine = rejection.IndexOf(", bạn=", StringComparison.Ordinal);
+        return host < 0 || mine < host ? null : rejection[host..mine].Contains($"/{Trial.Id}/", StringComparison.Ordinal);
+    }
+
     public string Id { get; }
     public int TilesX { get; }
     public int TilesY { get; }

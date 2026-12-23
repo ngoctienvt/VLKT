@@ -13,14 +13,17 @@ public partial class WorldManager
     private const string PortalDoodadId = "D069";
     private const double PortalDoodadRadius = 5;
 
+    private static readonly ZoneDefinition[] OriginalZones = (ZoneDefinition[])Zones.Clone();
+
     private void ApplyWorldLayout()
     {
         SeamlessWorldSwitch.Apply();
-        if (WorldLayout.Active == null) return;
         for (int i = 0; i < Zones.Length; i++)
         {
-            var (x, z) = MapPoint(Zones[i].DefaultSpawnGodot.X, Zones[i].DefaultSpawnGodot.Z);
-            Zones[i] = Zones[i] with { DefaultSpawnGodot = new Vector3(x, 0f, z) };
+            // Tính từ bảng gốc, vì cảnh có thể được nạp lại với bố cục khác trong cùng một lần chạy.
+            var origin = OriginalZones[i].DefaultSpawnGodot;
+            var (x, z) = MapPoint(origin.X, origin.Z);
+            Zones[i] = OriginalZones[i] with { DefaultSpawnGodot = new Vector3(x, 0f, z) };
         }
         CurrentZone = Zones[0];
     }

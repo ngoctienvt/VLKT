@@ -152,6 +152,13 @@ public class WorldLayoutTests
         return new PathingMap(L.TilesX * 4, L.TilesY * 4, m.OffsetX, m.OffsetY, m.CellWc3Size, SeamlessTerrain.BuildPathing(m.Flags, L));
     }
 
+    [Theory]
+    [InlineData("Sai phiên bản/giao thức/dữ liệu! Host=1.0/p9/lm1/ABCD, bạn=1.0/p9/ABCD", true)]
+    [InlineData("Sai phiên bản/giao thức/dữ liệu! Host=1.0/p9/ABCD, bạn=1.0/p9/lm1/ABCD", false)]
+    [InlineData("Phòng đã đủ người.", null)]
+    public void HostUsesLayout_ReadsTheHostSideOfARejection(string message, bool? expected)
+        => Assert.Equal(expected, WorldLayout.HostUsesLayout(message));
+
     private static bool[] Flood(PathingMap map, System.Collections.Generic.List<MapPortal> raw, string gate)
     {
         var p = raw.Single(q => q.Id == gate);
