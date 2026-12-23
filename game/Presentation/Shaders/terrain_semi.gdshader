@@ -125,7 +125,7 @@ struct Surface {
     float roughness;
 };
 
-Surface sample_material(Corner c, vec2 uv, vec2 uv_detail, vec2 cell_uv) {
+Surface sample_material(Corner c, vec2 uv, vec2 uv_detail, vec2 cell_uv, vec2 natural_warp) {
     Surface s;
     if (c.layer < 0) {
         s.albedo = has_atlas ? sample_wc3_solid(c.tile, c.variation, cell_uv).rgb : vec3(0.45, 0.42, 0.36);
@@ -138,6 +138,8 @@ Surface sample_material(Corner c, vec2 uv, vec2 uv_detail, vec2 cell_uv) {
     vec2 uv_main = rotate ? uv.yx : uv;
     // Adjust natural material scale only. Keep steps, masonry, wood and trim aligned.
     if (c.layer >= 0 && c.layer <= 2) { uv_main *= 0.80; }
+    // Bẻ nhẹ toạ độ đất cỏ để các đốm đậm nhạt không lặp thành lưới ô vuông.
+    if ((c.flags & FLAG_MAN_MADE) == 0) { uv_main += natural_warp; }
     float layer = float(c.layer);
     vec4 a = texture(albedo_layers, vec3(uv_main, layer), -0.48);
     vec4 n = texture(normal_layers, vec3(uv_main, layer), -0.25);
@@ -225,7 +227,7 @@ bool is_designed_edge(Corner k00, Corner k10, Corner k01, Corner k11) {
 // Toạ độ được làm lệch bằng nhiễu TRƯỚC khi chọn đỉnh; lệch sau khi chọn thì hai ô kề nhau lệch nhau ở mép chung, lộ ra khối vuông.
 const int MAX_BLEND = 4;
 
-void blend_ground(vec2 grid, vec2 world_xz, vec2 uv, vec2 uv_detail, vec2 cell_uv,
+void blend_ground(vec2 grid, vec2 world_xz, vec2 uv, vec2 uv_detail, vec2 cell_uv, vec2 natural_warp,
                   out vec3 albedo, out vec3 n_ts, out float rough) {
     vec2 bend = vec2(fbm(world_xz * 0.31), fbm(world_xz * 0.31 + 23.7)) - 0.5;
     vec2 fray = vec2(fbm(world_xz * 1.7 + 5.3), fbm(world_xz * 1.7 + 61.9)) - 0.5;
@@ -263,7 +265,7 @@ void blend_ground(vec2 grid, vec2 world_xz, vec2 uv, vec2 uv_detail, vec2 cell_u
     float score[MAX_BLEND];
     float top = 0.0;
     for (int k = 0; k < count; k++) {
-        s[k] = sample_material(found[k], uv, uv_detail, cell_uv);
+        s[k] = sample_material(found[k], uv, uv_detail, cell_uv, natural_warp);
         // Vật liệu "cao" hơn thắng ở chỗ giáp nhau: cỏ mọc qua khe đá. Chỉ tác dụng khi vật liệu có mặt đáng kể.
         score[k] = weight[k] + (s[k].height - 0.5) * blend_height_contrast * smoothstep(0.02, 0.25, weight[k]);
         top = max(top, score[k]);
@@ -316,14 +318,16 @@ void fragment() {
     vec3 albedo;
     vec3 n_ts;
     float rough;
+    vec2 natural_warp = vec2(value_noise(world_xz * 0.071 + 3.1) + 0.35 * value_noise(world_xz * 0.19 + 9.7),
+                             value_noise(world_xz * 0.071 + 47.3) + 0.35 * value_noise(world_xz * 0.19 + 71.9)) * 0.45;
     vec2 local_raw = vec2(fx - float(cx), fy - float(cy));
     if (is_designed_edge(k00, k10, k01, k11)) {
         // Sàn giáp sàn, hoặc nền có dải viền: mỗi đỉnh lưới sở hữu ô vuông 1×1 quanh nó, ranh giới thẳng qua giữa ô như WC3.
-        Surface s00 = sample_material(k00, uv, uv_detail, cell_uv);
-        Surface s10 = (k10.key == k00.key) ? s00 : sample_material(k10, uv, uv_detail, cell_uv);
-        Surface s01 = (k01.key == k00.key) ? s00 : (k01.key == k10.key ? s10 : sample_material(k01, uv, uv_detail, cell_uv));
+        Surface s00 = sample_material(k00, uv, uv_detail, cell_uv, natural_warp);
+        Surface s10 = (k10.key == k00.key) ? s00 : sample_material(k10, uv, uv_detail, cell_uv, natural_warp);
+        Surface s01 = (k01.key == k00.key) ? s00 : (k01.key == k10.key ? s10 : sample_material(k01, uv, uv_detail, cell_uv, natural_warp));
         Surface s11 = (k11.key == k00.key) ? s00
-            : (k11.key == k10.key ? s10 : (k11.key == k01.key ? s01 : sample_material(k11, uv, uv_detail, cell_uv)));
+            : (k11.key == k10.key ? s10 : (k11.key == k01.key ? s01 : sample_material(k11, uv, uv_detail, cell_uv, natural_warp)));
         vec2 q = smoothstep(vec2(0.49), vec2(0.51), local_raw);
         vec4 bw = vec4((1.0 - q.x) * (1.0 - q.y), q.x * (1.0 - q.y), (1.0 - q.x) * q.y, q.x * q.y);
         albedo = s00.albedo * bw.x + s10.albedo * bw.y + s01.albedo * bw.z + s11.albedo * bw.w;
@@ -333,7 +337,7 @@ void fragment() {
             apply_border(k00, k10, k01, k11, local_raw, world_xz, albedo, n_ts, rough);
         }
     } else {
-        blend_ground(vec2(fx, fy), world_xz, uv, uv_detail, cell_uv, albedo, n_ts, rough);
+        blend_ground(vec2(fx, fy), world_xz, uv, uv_detail, cell_uv, natural_warp, albedo, n_ts, rough);
     }
 
     // Biến thiên sáng tối tầm rộng (vài chục mét) để mắt không bắt được chu kỳ lặp.

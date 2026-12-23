@@ -31,7 +31,7 @@ Godot 4.7 (C#) remake of the Warcraft III map VLKT. Game logic lives in `game/Co
 
 ### Exception: "Mở rộng" content
 
-On 2026-12-23 TRINH approved phase 0 of the open-world plan, which sets up this exception, and then phase 1 batch A (joining Võ Đang, Dương Môn and Giang Tân). Each later phase still needs TRINH's go-ahead. Self-designed content is exempt from the "no effects outside the map" rule only when all of these hold:
+On 2026-12-23 TRINH approved phase 0 of the open-world plan, which sets up this exception, then phase 1 batch A (joining Võ Đang, Dương Môn and Giang Tân), and then batches B, C and D together (all other outdoor regions, with Đào Hoa Đảo reached by boat). Each later phase still needs TRINH's go-ahead. Self-designed content is exempt from the "no effects outside the map" rule only when all of these hold:
 
 - It is active only when the room's "Mở rộng" switch is on (`SeamlessWorldSwitch.Enabled`, off by default). With the switch off, behaviour must stay identical to the port.
 - Its data lives in `game/Content/mo-rong/`, never in the generated `game/Content/*.json` or the extract overrides, and is marked as self-designed.

@@ -58,6 +58,7 @@ public partial class CoopNetworkManager
     /// <summary>Đang thu thập thì lệnh mới ngắt việc thu thập; mở rương thì vẫn chặn lệnh như trước.</summary>
     private bool BusyWithWork(PlayerSession player)
     {
+        if (player.Ferry != null) return true;
         if (player.OpeningChest == null) return false;
         if (!_gatherNodes.ContainsKey(player.OpeningChest)) return true;
         EndWork(player);

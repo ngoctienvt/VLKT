@@ -91,7 +91,7 @@ public static class LiveSelfSync
         Hp = e.CurrentHp, Mp = e.CurrentMp, NoKhi = e.NoKhi,
         Level = e.Level, Exp = e.Exp, Silver = e.Inventory?.Silver ?? 0, Gold = e.Inventory?.Gold ?? 0,
         MoveSpeed = e.GetEffectiveStats().EffectiveMoveSpeed,
-        CanMove = e.Buffs.CanMove && !e.IsDisplaced && !e.IsChanneling && !e.IsDancing,
+        CanMove = e.Buffs.CanMove && !e.IsDisplaced && !e.IsChanneling && !e.IsDancing && e.AnimState != FerryRide.AnimState,
     };
 
     /// <summary>Client: áp trạng thái sống lên thực thể gương (buff chỉ để hiển thị và tính chỉ số trong cửa sổ).</summary>

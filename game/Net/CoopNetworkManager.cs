@@ -33,6 +33,8 @@ public sealed class PlayerSession
 {
     internal string? OpeningChest;
     internal TownScroll? ReturnScroll;
+    /// <summary>Chuyến thuyền đang đi.</summary>
+    internal FerryRide? Ferry;
     internal double ReturnSeconds;
     /// <summary>Đích chạy tiếp sau khi xuống xe (nút đi nhanh của Sư Môn).</summary>
     internal (double X, double Z)? ReturnRunTo;
@@ -157,6 +159,8 @@ public partial class CoopNetworkManager : Node
         ViewFocusPos = new Vector2((float)viewX, (float)viewZ);
         LoadMapPortals();
         Pathing = PathingMap.LoadFromRaw(RawDataDir);
+        if (WorldLayout.Active is { } layout && Pathing is { } map)
+            System.Threading.Tasks.Task.Run(() => SeamlessRoads.Prepare(map, layout));
         if (Pathing != null)
         {
             GD.Print($"[VLKT] PathingMap loaded: {Pathing.Width}x{Pathing.Height} ({Pathing.CellMeters:F2}m/cell)");
@@ -583,13 +587,14 @@ public partial class CoopNetworkManager : Node
             if (s.PendingMove is { } pm && s.RepathCooldown <= 0)
             {
                 s.PendingMove = null;
-                if (!s.Death.IsDead && s.OpeningChest == null && !s.Entity.IsDancing && string.IsNullOrEmpty(s.AutoAttackTargetMobId))
+                if (!s.Death.IsDead && s.OpeningChest == null && s.Ferry == null && !s.Entity.IsDancing && string.IsNullOrEmpty(s.AutoAttackTargetMobId))
                     IssueMoveOrder(s, pm.x, pm.z, forceRecompute: false);
             }
             if (TickPlayerDeath(s, delta))
             {
                 s.OpeningChest = null;
                 s.ReturnScroll = null;
+                s.Ferry = null;
                 s.Recovery.Advance(delta); // Keep the clock running but discard ticks while dead.
                 continue;
             }
@@ -606,7 +611,8 @@ public partial class CoopNetworkManager : Node
             }
 
             // Đang gồng: đứng yên, không đánh thường, không đi (mọi lệnh mới đã huỷ gồng ở Handle*).
-            bool ordersPaused = TickReturnScroll(s, delta) || TickChest(s,delta) || s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true || s.Entity.IsDancing;
+            bool aboard = TickFerry(s, delta);
+            bool ordersPaused = aboard || TickReturnScroll(s, delta) || TickChest(s,delta) || s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true || s.Entity.IsDancing;
             TickPlayerConfuse(s, delta);
             if (!ordersPaused) TickAttackMove(s);
 
@@ -697,12 +703,12 @@ public partial class CoopNetworkManager : Node
 
             if (s.Entity.ActionLockTimer <= 0)
             {
-                s.Entity.AnimState = playerMoved ? "Walk" : "Stand";
+                s.Entity.AnimState = s.Ferry != null ? FerryRide.AnimState : playerMoved ? "Walk" : "Stand";
             }
             if (playerMoved) TickMapPortals(s);
 
             // Companion AI (Đồng Hành)
-            if (s.Companion != null)
+            if (s.Companion != null && !aboard)
             {
                 s.Companion.Tick(delta);
                 double targetCx = s.Entity.X - 2.2;
@@ -2027,6 +2033,7 @@ public partial class CoopNetworkManager : Node
         s.ReturnScroll = null;
         s.ReturnRunTo = null;
         s.OpeningChest = null;
+        s.Ferry = null;
         (x, z) = ResolveWalkablePos(x, z);
         s.ZoneId = zoneId;
         s.Entity.X = x;

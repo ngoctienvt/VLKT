@@ -165,29 +165,49 @@ public class WorldLayoutTests
     }
 
     [Fact]
-    public void RealMap_EveryGuideIsWalkableWithinOneMoveOrder()
+    public void RealMap_OneOrderFromTheCityReachesEverySectAndTheIslandDock()
     {
         if (LoadMap() is not { } map) return;
+        var build = System.Diagnostics.Stopwatch.StartNew();
+        SeamlessRoads.Prepare(map, L);
+        Console.WriteLine($"network {build.ElapsedMilliseconds} ms");
+        (double x, double z) At(double x, double z) { (x, z) = L.Forward(x, z); return map.SnapToWalkable(x, z, 8); }
+        var plaza = At(-316, 328);
         var bad = new System.Collections.Generic.List<string>();
-        foreach (var g in L.Guides)
-            foreach (var (ax, ay, bx, by) in new[] { g, (g.X2, g.Y2, g.X1, g.Y1) })
+        double slowest = 0;
+        void Check(string name, (double x, double z) a, (double x, double z) b)
+        {
+            var end = FerryRide.Dock(L, a, b) ?? b;   // Thúy Yên ở Đào Hoa Đảo: tới bến rồi đi thuyền
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var path = SeamlessRoads.FindPath(map, L, a.x, a.z, b.x, b.z);
+            slowest = Math.Max(slowest, watch.Elapsed.TotalMilliseconds);
+            if (!SeamlessRoads.Reaches(map, path, end.x, end.z)) bad.Add($"{name}: stopped at tile ({(path[^1].x + 480) / 2:0.0}, {(480 - path[^1].z) / 2:0.0})");
+        }
+        for (int f = 1; f <= 13; f++)
+            foreach (var p in XaPhuTeleport.ForJassIndex(f)!.Points)
             {
-                var (sx, sz) = map.SnapToWalkable(ax * 2 - 480, 480 - ay * 2, 8);
-                var (ex, ez) = map.SnapToWalkable(bx * 2 - 480, 480 - by * 2, 8);
-                var path = Pathfinder.FindPath(map, sx, sz, ex, ez, SeamlessRoads.MoveOrderNodes);
-                if (!SeamlessRoads.Reaches(map, path, ex, ez)) bad.Add($"({ax}, {ay}) -> ({bx}, {by}) stops at {(path.Count > 0 ? path[^1] : (sx, sz))}");
+                if (!L.Blocks.Any(b => b.ContainsSrc((p.X + 480) / 2, (480 - p.Z) / 2))) continue;
+                var there = At(p.X, p.Z);
+                Check($"to {f}", plaza, there);
+                Check($"from {f}", there, plaza);
             }
+        Console.WriteLine($"slowest order {slowest:0} ms");
         Assert.True(bad.Count == 0, string.Join("; ", bad));
+        // Bấm vào chỗ không đứng được (ô (640, 700) trong Đại Lý bị chặn bốn phía) thì tới sát bên
+        var beside = SeamlessRoads.FindPath(map, L, plaza.x, plaza.z, 640 * 2 - 480, 480 - 700 * 2)[^1];
+        Assert.InRange(double.Hypot(beside.x - 800, beside.z + 920), 0, 12);
+        Assert.True(slowest < 60, $"an order took {slowest:0} ms");   // khung hình phải dưới 0,1 giây
     }
 
     [Fact]
-    public void Stops_SkipTheRoadsInsideOneRegionAndOnTheOldMap()
+    public void RealMap_StopsSkipTheRoadsInsideOneRegionAndOnTheOldMap()
     {
-        Assert.Empty(SeamlessRoads.Stops(L, (416, -976), (434, -992)));     // cùng ở Biện Kinh
-        Assert.Empty(SeamlessRoads.Stops(L, (416, -976), (-300, 60)));      // đích ở map cũ
+        if (LoadMap() is not { } map) return;
+        Assert.Empty(SeamlessRoads.Stops(map, L, (416, -976), (434, -992)));     // cùng ở Biện Kinh
+        Assert.Empty(SeamlessRoads.Stops(map, L, (416, -976), (-300, 60)));      // đích ở map cũ
         // Biện Kinh -> Dương Môn: ra cổng tây bắc, qua hai ngã tư, tới cổng đông Dương Môn
         Assert.Equal(new[] { (280.0, -1081.0), (272, -1106), (160, -1106), (160, -1208), (160, -1360), (130, -1360) },
-            SeamlessRoads.Stops(L, (284, -1072), (108, -1391)));
+            SeamlessRoads.Stops(map, L, (284, -1072), (108, -1391)));
     }
 
     [Fact]
@@ -282,6 +302,45 @@ public class WorldLayoutTests
         Assert.NotEmpty(regions);
         foreach (var p in raw.Where(p => L.RemovedPortals.Contains(p.Id)))
             Assert.DoesNotContain(regions, r => r.ContainsWorld(p.SrcX, p.SrcZ) || r.ContainsWorld(p.DstX, p.DstZ));
+    }
+
+    [Fact]
+    public void RealMap_FerryCarriesBothWaysBetweenTheIslandAndTheMainland()
+    {
+        if (LoadMap() is not { } map) return;
+        var portals = MapPortals.ForLayout(MapPortals.LoadRawPoints(RawDir), L);
+        var terrain = LoadTerrain() is { } src ? SeamlessTerrain.Build(src, L, new[] { "Adrg" }) : null;
+        var ferry = Assert.Single(L.Ferries);
+        foreach (var (id, back) in new[] { (ferry.OutPortal, ferry.BackPortal), (ferry.BackPortal, ferry.OutPortal) })
+        {
+            var portal = portals.All.Single(p => p.Id == id);
+            var landing = portals.All.Single(p => p.Id == back);
+            // Lệnh đi sang bờ kia dẫn tới đúng ô cổng ở bến bên này
+            var (sx, sz) = (landing.DstX, landing.DstZ);
+            var dock = FerryRide.Dock(L, (sx, sz), (portal.DstX, portal.DstZ));
+            Assert.NotNull(dock);
+            var walk = SeamlessRoads.FindPath(map, L, sx, sz, portal.DstX, portal.DstZ);
+            Assert.True(portal.Contains(walk[^1].x, walk[^1].z), $"{id}: walked to {walk[^1]}, dock is at ({portal.SrcX}, {portal.SrcZ})");
+
+            var ride = FerryRide.Board(L, portal)!;
+            Assert.InRange(ride.Seconds, 5, 25);
+            Assert.True(portal.Contains(ride.X, ride.Z));
+            for (double t = 0; !ride.Done; t += .1)
+            {
+                Assert.True(t < 30);
+                var before = (ride.X, ride.Z);
+                ride.Advance(.1);
+                Assert.True(double.Hypot(ride.X - before.X, ride.Z - before.Z) <= FerryRide.MetersPerSecond * .1 + 1e-9);
+                double tx = (ride.X + 480) / 2, ty = (480 - ride.Z) / 2;
+                // Giữa hai bến luôn là mặt nước
+                if (terrain != null && ferry.Points.Skip(1).SkipLast(1).Any(p => double.Hypot(p.X - tx, p.Y - ty) < 1))
+                    Assert.True(SeamlessTerrain.SampleHeight(terrain, tx, ty) < -217.6, $"aground at tile {tx:0}, {ty:0}");
+            }
+            Assert.True(double.Hypot(ride.X - portal.DstX, ride.Z - portal.DstZ) < 10);
+        }
+        Assert.Null(FerryRide.Dock(L, (416, -976), (434, -992)));
+        Assert.Null(FerryRide.Dock(L, (416, -976), (-300, 60)));       // hang động ở map cũ
+        Assert.Null(FerryRide.Board(null, portals.All[0]));
     }
 
     private static StoryQuestCatalog Story() => StoryQuestCatalog.Parse(File.ReadAllText(Path.Combine(TestPaths.ContentDir, "story-quests.json")));

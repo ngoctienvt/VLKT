@@ -191,6 +191,40 @@ public static class TerrainChunkBuilder
     };
 
     /// <summary>
+    /// Water quad only when water flag is set AND water is genuinely deeper than shallow/raised stone docks
+    /// (trong WC3, sàn đá Liên Hoàn Sào có gh=-224, wl=-217.6 -> chênh 0.10m không phải mặt hồ; mặt hồ thật gh=-256 -> chênh 0.60m)
+    /// </summary>
+    private static bool IsDeepWater(TerrainData data, int cx, int cy)
+    {
+        if (cx < 0 || cy < 0 || cx >= data.Meta.CellsX || cy >= data.Meta.CellsY) return false;
+        int i = cy * data.Meta.Width + cx, up = i + data.Meta.Width;
+        if (((data.Flags[i] | data.Flags[i + 1] | data.Flags[up] | data.Flags[up + 1]) & 4) == 0) return false;
+        float depth = data.WaterLevel[i] - data.GroundHeight[i] + (data.WaterLevel[i + 1] - data.GroundHeight[i + 1])
+            + (data.WaterLevel[up] - data.GroundHeight[up]) + (data.WaterLevel[up + 1] - data.GroundHeight[up + 1]);
+        return depth * 0.25f * TerrainData.Wc3ToGodotScale > 0.22f;
+    }
+
+    /// <summary>
+    /// Mặt nước kéo thêm một ô vào bờ dốc, để đường mép nước là chỗ mặt đất cắt mặt nước chứ không phải cạnh ô vuông.
+    /// Null nếu ô không phải bờ (sàn đá phẳng ngập nông vẫn không có nước).
+    /// </summary>
+    private static float? BankWaterLevel(TerrainData data, int cx, int cy)
+    {
+        int i = cy * data.Meta.Width + cx, up = i + data.Meta.Width;
+        float a = data.GroundHeight[i], b = data.GroundHeight[i + 1], c = data.GroundHeight[up], d = data.GroundHeight[up + 1];
+        float low = MathF.Min(MathF.Min(a, b), MathF.Min(c, d)), high = MathF.Max(MathF.Max(a, b), MathF.Max(c, d));
+        if (high - low < 2f) return null;
+        for (int y = cy - 1; y <= cy + 1; y++)
+            for (int x = cx - 1; x <= cx + 1; x++)
+                if (IsDeepWater(data, x, y))
+                {
+                    float level = data.WaterLevel[y * data.Meta.Width + x];
+                    if (low < level) return level * TerrainData.Wc3ToGodotScale;
+                }
+        return null;
+    }
+
+    /// <summary>
     /// Mảng đỉnh của một chunk địa hình 32x32 ô (mặt đất, vách, dốc) và của mặt nước nếu có. Chỉ tính toán, chưa đụng tới trình vẽ,
     /// nên gọi được từ luồng khác.
     /// </summary>
@@ -269,34 +303,29 @@ public static class TerrainChunkBuilder
                 AddVertex(st, p01, c01, uv01, tw01);
                 AddVertex(st, p11, c11, uv11, tw11);
 
-                // Water quad only when water flag is set AND water is genuinely deeper than shallow/raised stone docks
-                // (trong WC3, sàn đá Liên Hoàn Sào có gh=-224, wl=-217.6 -> chênh 0.10m không phải mặt hồ; mặt hồ thật gh=-256 -> chênh 0.60m)
-                bool waterCell = ((data.Flags[i00] | data.Flags[i10] | data.Flags[i01] | data.Flags[i11]) & 4) != 0;
-                if (waterCell)
+                bool deep = IsDeepWater(data, cx, cy);
+                float? bankLevel = deep ? null : BankWaterLevel(data, cx, cy);
+                if (deep || bankLevel.HasValue)
                 {
-                    float wy00 = data.WaterLevel[i00] * TerrainData.Wc3ToGodotScale;
-                    float wy10 = data.WaterLevel[i10] * TerrainData.Wc3ToGodotScale;
-                    float wy01 = data.WaterLevel[i01] * TerrainData.Wc3ToGodotScale;
-                    float wy11 = data.WaterLevel[i11] * TerrainData.Wc3ToGodotScale;
-                    float avgDepth = ((wy00 - p00.Y) + (wy10 - p10.Y) + (wy01 - p01.Y) + (wy11 - p11.Y)) * 0.25f;
-                    if (avgDepth > 0.22f)
-                    {
-                        hasWater = true;
-                        Vector3 w00 = new(p00.X, wy00, p00.Z);
-                        Vector3 w10 = new(p10.X, wy10, p10.Z);
-                        Vector3 w01 = new(p01.X, wy01, p01.Z);
-                        Vector3 w11 = new(p11.X, wy11, p11.Z);
-                        Color wc = new(0.15f, 0.45f, 0.65f, 0.72f);
+                    float wy00 = bankLevel ?? data.WaterLevel[i00] * TerrainData.Wc3ToGodotScale;
+                    float wy10 = bankLevel ?? data.WaterLevel[i10] * TerrainData.Wc3ToGodotScale;
+                    float wy01 = bankLevel ?? data.WaterLevel[i01] * TerrainData.Wc3ToGodotScale;
+                    float wy11 = bankLevel ?? data.WaterLevel[i11] * TerrainData.Wc3ToGodotScale;
+                    hasWater = true;
+                    Vector3 w00 = new(p00.X, wy00, p00.Z);
+                    Vector3 w10 = new(p10.X, wy10, p10.Z);
+                    Vector3 w01 = new(p01.X, wy01, p01.Z);
+                    Vector3 w11 = new(p11.X, wy11, p11.Z);
+                    Color wc = new(0.15f, 0.45f, 0.65f, 0.72f);
 
-                        // CW = front-facing +Y UP in Godot 4 (matching ground triangles)
-                        AddVertex(waterSt, w00, wc, uv00);
-                        AddVertex(waterSt, w01, wc, uv01);
-                        AddVertex(waterSt, w10, wc, uv10);
+                    // CW = front-facing +Y UP in Godot 4 (matching ground triangles)
+                    AddVertex(waterSt, w00, wc, uv00);
+                    AddVertex(waterSt, w01, wc, uv01);
+                    AddVertex(waterSt, w10, wc, uv10);
 
-                        AddVertex(waterSt, w10, wc, uv10);
-                        AddVertex(waterSt, w01, wc, uv01);
-                        AddVertex(waterSt, w11, wc, uv11);
-                    }
+                    AddVertex(waterSt, w10, wc, uv10);
+                    AddVertex(waterSt, w01, wc, uv01);
+                    AddVertex(waterSt, w11, wc, uv11);
                 }
             }
         }

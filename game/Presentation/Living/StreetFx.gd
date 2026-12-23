@@ -16,6 +16,8 @@ func setup(manager):
     land=manager
     add_child(birds)
     add_child(tracks)
+    var landing=land.MapPointFlat(Vector2(ferry.berth.x,ferry.berth.z))
+    ferry.berth=Vector3(landing.x,ferry.berth.y,landing.y)
     add_child(ferry)
     wood.albedo_color=Color("56291c")
     wood.roughness=.81

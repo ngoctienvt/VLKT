@@ -134,6 +134,10 @@ public partial class MainController : Node3D
     private VLKT.Presentation.Vfx.SkillVfxDirector _vfxDirector = null!;
     private BuffFeedback _buffFeedback = null!;
     private string _localPeerKey = "P_1";
+    private readonly Presentation.FerryBoats _ferryBoats = new() { Name = "FerryBoats" };
+    /// <summary>Độ cao đứng: người đang ngồi thuyền đứng trên sàn thuyền chứ không phải đáy hồ.</summary>
+    private float ActorHeight(string animState, float x, float z)
+        => animState == FerryRide.AnimState ? Presentation.FerryBoats.DeckHeight : World.SampleActorHeight(x, z);
     private int _localLevel = 1;
     /// <summary>Thể lực Khinh Công của nhân vật cục bộ theo snapshot host: phần nguyên = điểm đầy, phần lẻ = tiến độ hồi.</summary>
     public float LocalStamina { get; private set; } = CombatEntity.StaminaMax;
@@ -180,6 +184,7 @@ public partial class MainController : Node3D
         AddChild(Graphics);
         var startZone = World.CurrentZone;
         Graphics.ApplyRegion(startZone.Id, World.SampleActorHeight(startZone.DefaultSpawnGodot.X, startZone.DefaultSpawnGodot.Z), instant: true);
+        AddChild(_ferryBoats);
         World.ZoneEntered += (zone, x, z) => Graphics.ApplyRegion(zone.Id, World.SampleActorHeight(x, z));
 
         Audio = new AudioManager { Name = "AudioManager" };
@@ -732,7 +737,7 @@ public partial class MainController : Node3D
             {
                 float hx = (float)hs.Entity.X;
                 float hz = (float)hs.Entity.Z;
-                float hy = World.SampleActorHeight(hx, hz);
+                float hy = ActorHeight(hs.Entity.AnimState, hx, hz);
                 st.TargetPos = new Vector3(hx, hy, hz);
                 st.TargetYaw = Mathf.DegToRad((float)hs.Entity.FacingDeg);
                 st.AnimState = hs.Entity.AnimState;
@@ -750,7 +755,7 @@ public partial class MainController : Node3D
                 float fx = (float)ix, fz = (float)iz;
                 Vector2 step = new(fx - cur.X, fz - cur.Z);
                 distSq = step.LengthSquared() / MathF.Max(dt * dt, 1e-6f) * 0.0025f; // quy về quãng đi trong 1/20 s cho ngưỡng "đang đi"
-                float groundY = World.SampleActorHeight(fx, fz);
+                float groundY = ActorHeight(st.AnimState, fx, fz);
                 float y = step.LengthSquared() > 64f ? groundY : Mathf.Lerp(cur.Y, groundY, heightAlpha);
                 node.GlobalPosition = new Vector3(fx, y, fz);
             }
@@ -769,7 +774,7 @@ public partial class MainController : Node3D
             {
                 Vector3 next = cur.Lerp(st.TargetPos, posAlpha);
                 // Bước lên/xuống đầu cầu: làm mượt độ cao thay vì giật lên ván cầu trong 1 khung hình.
-                if (World.Terrain != null) next.Y = Mathf.Lerp(cur.Y, World.SampleActorHeight(next.X, next.Z), heightAlpha);
+                if (World.Terrain != null) next.Y = Mathf.Lerp(cur.Y, ActorHeight(st.AnimState, next.X, next.Z), heightAlpha);
                 node.GlobalPosition = next;
             }
 
@@ -781,17 +786,20 @@ public partial class MainController : Node3D
 
             if (_actorAnimators.TryGetValue(key, out var animator))
             {
-                bool isMoving = st.AnimState == "Walk" || distSq > 0.004f;
+                bool aboard = st.AnimState == FerryRide.AnimState;
+                bool isMoving = !aboard && (st.AnimState == "Walk" || distSq > 0.004f);
+                if (aboard && key.StartsWith("P_")) _ferryBoats.Carry(key, node.GlobalPosition, st.TargetYaw);
                 _forms.Apply(node, animator, delta);
                 if (_lookViews.TryGetValue(key, out var lookView))
                 {
                     lookView.Update(isMoving, st.AnimState == "Death");
                     animator.Riding = lookView.Riding;
                 }
-                animator.Update(delta, st.AnimState, st.ActionSeq, isMoving, st.MoveSpeedMps);
+                animator.Update(delta, aboard ? "Stand" : st.AnimState, st.ActionSeq, isMoving, st.MoveSpeedMps);
             }
         }
 
+        _ferryBoats.Tick(delta, Wc3Cam.GlobalPosition, Graphics.TimeOfDayHours);
         UpdateBuffFeedback(delta);
         World.UpdateStreamingAround(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
         Net.ViewFocusPos = new Vector2(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
@@ -1062,7 +1070,7 @@ public partial class MainController : Node3D
             if (kind == "M" && f.Length > 13) int.TryParse(f[13], out actionSeq);
             else if (kind == "P" && f.Length > 12) int.TryParse(f[12], out actionSeq);
             else if (kind == "C" && f.Length > 10) int.TryParse(f[10], out actionSeq);
-            float y = World.SampleActorHeight(x, z);
+            float y = ActorHeight(animState, x, z);
             if (kind != "L") ActorInfos.Update(new ActorInfo(key, kind, name, level, hp, maxHp, isBoss, chuyenSinh, x, z, unitTypeId));
 
             Vector3 targetPos = new(x, y, z);

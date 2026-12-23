@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace VLKT.Core;
 
@@ -46,6 +47,8 @@ public static class SeamlessTerrain
     public const double RimTiles = 20;
     /// <summary>Bề rộng mặt biển quanh đảo, rộng hơn để từ bờ không nhìn thấy biên.</summary>
     public const double SeaTiles = 32;
+    /// <summary>Khe rộng tới 2 × (RimTiles + GapFillTiles) giữa hai vùng được lấp kín.</summary>
+    private const double GapFillTiles = 10;
     /// <summary>Bãi cạn từ mép đảo ra tới đáy biển.</summary>
     private const double BeachTiles = 7;
     /// <summary>Bề dày sườn núi hai bên lối đi và lòng sông khi chúng đi xa các vùng.</summary>
@@ -129,9 +132,26 @@ public static class SeamlessTerrain
         return island == double.MaxValue ? double.MaxValue : (island - land) / 2 + 2 * Noise(tx / 8, ty / 8, 91);
     }
 
+    /// <summary>Khoảng cách (ô) tới vùng gần nhất, tính gần hơn ở giữa hai vùng để khe giữa chúng không bị thủng thành khoảng đen.</summary>
+    private static double LandDistance(WorldLayout l, double tx, double ty)
+    {
+        double first = double.MaxValue, second = double.MaxValue;
+        foreach (var b in l.Blocks)
+        {
+            if (b.Island) continue;
+            double d = WorldLayout.RectDistance(b, tx, ty);
+            if (d < first) (first, second) = (d, first);
+            else second = Math.Min(second, d);
+        }
+        return Math.Min(first, (first + second) / 2 - GapFillTiles);
+    }
+
+    private static double IslandDistance(WorldLayout l, double tx, double ty)
+        => l.Blocks.Where(b => b.Island).Select(b => WorldLayout.RectDistance(b, tx, ty)).DefaultIfEmpty(double.MaxValue).Min();
+
     /// <summary>Khoảng cách (ô) vượt ra ngoài dải đất: dương thì để biên đen.</summary>
-    private static double BeyondLand(WorldBlock nearest, double block, double road, double river)
-        => Math.Min(block - (nearest.Island ? SeaTiles : RimTiles), Math.Min(road - RoadsideTiles, river - RiverHalfWidth - RoadsideTiles));
+    private static double BeyondLand(double block, double island, double road, double river)
+        => Math.Min(Math.Min(block - RimTiles, island - SeaTiles), Math.Min(road - RoadsideTiles, river - RiverHalfWidth - RoadsideTiles));
 
     // ---------------- địa hình ----------------
 
@@ -199,22 +219,28 @@ public static class SeamlessTerrain
         var wet = new bool[w * h];     // mép vùng gần nhất là nước: sông / hồ chảy tiếp ra ngoài
         var inland = new double[w * h];
 
-        for (int y = 0; y < h; y++)
+        // Từng ô tính độc lập nên chạy song song vẫn ra cùng một kết quả trên mọi máy.
+        Parallel.For(0, h, y =>
+        {
             for (int x = 0; x < w; x++)
             {
                 int tx = x0 + x, ty = y0 + y, i = y * w + x;
                 var (b, d) = Nearest(l, tx, ty);
-                int ex = Math.Clamp(tx, b.DstX, b.DstX + b.Width), ey = Math.Clamp(ty, b.DstY, b.DstY + b.Height);
+                // Lệch theo nhiễu để bờ nước lượn tự nhiên thay vì kéo thẳng một vạch từ góc vùng ra ngoài.
+                double bend = Smooth(0, 6, d);
+                int ex = (int)Math.Round(Math.Clamp(tx + 4 * bend * Noise(tx / 5.0, ty / 5.0, 97), b.DstX, b.DstX + b.Width));
+                int ey = (int)Math.Round(Math.Clamp(ty + 4 * bend * Noise(tx / 5.0, ty / 5.0, 101), b.DstY, b.DstY + b.Height));
                 height[i] = t.GroundHeight[ey * tw + ex];
                 fixedPoint[i] = d == 0;
                 inland[i] = Inland(l, tx, ty);
                 if (d > 0 && inland[i] < 0)
                 {
                     fixedPoint[i] = true;
-                    height[i] += (float)((RiverBed - height[i]) * Smooth(0, BeachTiles, Math.Min(d, WorldLayout.RectDistance(l.Blocks.First(k => k.Island), tx, ty))));
+                    height[i] += (float)((RiverBed - height[i]) * Smooth(0, BeachTiles, Math.Min(d, IslandDistance(l, tx, ty))));
                 }
                 wet[i] = d > 0 && height[i] < WaterBank;
             }
+        });
 
         // Mặt phẳng căng giữa các mép vùng: khớp đúng độ cao ở mép, ở giữa chuyển dần.
         for (int pass = 0; pass < 500; pass++)
@@ -232,7 +258,8 @@ public static class SeamlessTerrain
         byte grass = (byte)Tile("Adrg"), path = (byte)Tile("cVc2"), scrub = (byte)Tile("Zdrg"), rock = (byte)Tile("cAc1");
         byte[] variations = { 0, 0, 4, 8, 12, 16, 17 };
 
-        for (int y = 0; y < h; y++)
+        Parallel.For(0, h, y =>
+        {
             for (int x = 0; x < w; x++)
             {
                 int i = y * w + x, tx = x0 + x, ty = y0 + y, o = ty * tw + tx;
@@ -240,7 +267,7 @@ public static class SeamlessTerrain
                 if (d == 0) continue;
                 t.GroundTexture[o] = rock;
                 double road = RoadEdge(l, tx, ty), river = RiverDistance(l, tx, ty);
-                if (BeyondLand(b, d, road, river) > 2.5 * Noise(tx / 7.0, ty / 7.0, 5)) continue;   // để nguyên biên đen
+                if (BeyondLand(LandDistance(l, tx, ty), IslandDistance(l, tx, ty), road, river) > 2.5 * Noise(tx / 7.0, ty / 7.0, 5)) continue;   // để nguyên biên đen
 
                 double ridge = 1 - Math.Abs(Noise(tx / 9.0, ty / 9.0, 31));
                 double open = 1 - Smooth(0, 5, road);
@@ -270,6 +297,7 @@ public static class SeamlessTerrain
                 // Sườn dốc dùng vật liệu vách đá: shader bật vách khi hai đỉnh kề khác bậc.
                 t.LayerHeight[o] = (byte)(mountain > .3 ? (tx + ty) & 1 : 0);
             }
+        });
     }
 
     private static int IndexOf(IReadOnlyList<string> list, string value)
@@ -293,12 +321,14 @@ public static class SeamlessTerrain
             int pad = (int)r.HalfWidth + 4;
             int ax = (int)((Math.Min(r.X1, r.X2) - pad) * 4), bx = (int)((Math.Max(r.X1, r.X2) + pad) * 4);
             int ay = (int)((Math.Min(r.Y1, r.Y2) - pad) * 4), by = (int)((Math.Max(r.Y1, r.Y2) + pad) * 4);
-            for (int cy = ay; cy < by; cy++)
+            Parallel.For(ay, by, cy =>
+            {
                 for (int cx = ax; cx < bx; cx++)
                 {
                     double tx = (cx + .5) / 4, ty = (cy + .5) / 4;
                     if (InOpenedGate(l, tx, ty) || (Nearest(l, tx, ty).distance > 0 && IsOpen(l, tx, ty))) dst[cy * dw + cx] = Walkable;
                 }
+            });
         }
         return dst;
     }
@@ -349,7 +379,7 @@ public static class SeamlessTerrain
                 double px = tx + Hash(tx, ty, 81), py = ty + Hash(tx, ty, 82);
                 var (b, d) = Nearest(l, px, py);
                 double road = RoadEdge(l, px, py);
-                if (d < .6 || Inland(l, px, py) < 0 || BeyondLand(b, d, road, RiverDistance(l, px, py)) > -2) continue;
+                if (d < .6 || Inland(l, px, py) < 0 || BeyondLand(LandDistance(l, px, py), double.MaxValue, road, RiverDistance(l, px, py)) > -2) continue;
                 double z = SampleHeight(t, px, py);
                 if (z < WaterBank) continue;
                 if (l.Roads.Min(r => r.Distance(px, py)) < 2.6) continue;   // chừa đường mòn

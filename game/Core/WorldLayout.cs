@@ -23,6 +23,10 @@ public sealed record WorldRoad(double X1, double Y1, double X2, double Y2, doubl
     public double Distance(double tx, double ty) => WorldLayout.SegmentDistance(tx, ty, X1, Y1, X2, Y2);
 }
 
+/// <summary>Tuyến thuyền giữa hai bến: bước vào ô cổng <paramref name="OutPortal"/> ở điểm đầu (hay <paramref name="BackPortal"/> ở điểm cuối)
+/// thì đi thuyền dọc các điểm này (ô địa hình, vị trí mới) thay vì dịch chuyển.</summary>
+public sealed record WorldFerry(string OutPortal, string BackPortal, IReadOnlyList<(double X, double Y)> Points);
+
 /// <summary>
 /// Bố cục "thế giới liền mạch": dữ liệu gốc (địa hình, quái, NPC, nhiệm vụ, hằng số trong code) giữ nguyên toạ độ map WC3,
 /// chỉ đổi sang vị trí mới lúc nạp / lúc dùng. Vùng đất mới nằm phía bắc map cũ (hàng ô từ 480 trở lên) nên không vị trí mới
@@ -63,12 +67,13 @@ public sealed class WorldLayout
     public IReadOnlyList<WorldRoad> Roads { get; }
     /// <summary>Lòng sông nối nước giữa hai vùng.</summary>
     public IReadOnlyList<(double X1, double Y1, double X2, double Y2)> Rivers { get; }
-    /// <summary>Các chặng đi được có sẵn trong vùng khó đi, chỉ để dẫn đường (<see cref="SeamlessRoads"/>), không đổi địa hình.</summary>
-    public IReadOnlyList<(double X1, double Y1, double X2, double Y2)> Guides { get; }
+
+    /// <summary>Đường ra các đảo.</summary>
+    public IReadOnlyList<WorldFerry> Ferries { get; }
 
     public WorldLayout(string id, int tilesX, int tilesY, IReadOnlyList<WorldBlock> blocks, IEnumerable<string> removedPortals,
         IReadOnlyList<WorldRoad> roads, IReadOnlyList<(double, double, double, double)> rivers,
-        IReadOnlyList<(double, double, double, double)> guides)
+        IReadOnlyList<WorldFerry> ferries)
     {
         Id = id;
         TilesX = tilesX;
@@ -77,7 +82,7 @@ public sealed class WorldLayout
         RemovedPortals = removedPortals.ToHashSet(StringComparer.Ordinal);
         Roads = roads;
         Rivers = rivers;
-        Guides = guides;
+        Ferries = ferries;
     }
 
     /// <summary>
@@ -188,14 +193,8 @@ public sealed class WorldLayout
         },
         new[]
         {
-            // Ngoài thành Biện Kinh có hào và sông cắt ngang, chỉ qua được ở các cầu (lấy từ đường A* giữa các cổng)
-            (496.1, 784.0, 471.0, 782.0), (471.0, 782.0, 461.9, 755.1), (461.9, 755.1, 412.0, 745.8), (412.0, 745.8, 406.6, 704.4), (406.6, 704.4, 391.9, 730.4),
-            (391.9, 730.4, 392.4, 752.6), (392.4, 752.6, 406.9, 770.5), (406.9, 770.5, 436.6, 784.0), (406.9, 770.5, 380.0, 780.5),
-            (392.4, 752.6, 380.0, 780.5), (391.9, 730.4, 374.0, 725.0), (406.6, 704.4, 374.0, 725.0),
-            // Từ cổng đông và cổng nam
-            (501.0, 717.0, 487.5, 734.2), (487.5, 734.2, 496.1, 784.0), (501.0, 717.0, 489.5, 695.2), (489.5, 695.2, 487.5, 734.2), (489.5, 695.2, 465.8, 703.0),
-            (465.8, 703.0, 466.2, 742.8), (466.2, 742.8, 461.9, 755.1), (465.8, 703.0, 449.2, 691.5), (449.2, 691.5, 410.5, 699.0), (410.5, 699.0, 406.6, 704.4),
-            (489.5, 695.2, 461.2, 680.2), (461.2, 680.2, 434.0, 657.0),
+            // Bến hồ Nga My - bãi nam Đào Hoa Đảo
+            new WorldFerry("iu->iv", "ir->ia", new[] { (422.4, 840.9), (427.0, 847.0), (427.0, 872.0), (421.0, 890.0), (410.0, 902.0), (405.1, 907.4) }),
         });
 
     private static (double tx, double ty) ToTile(double x, double z)
