@@ -252,12 +252,8 @@ public sealed class CombatEntity
         return mult;
     }
 
-    public int SkillPointCostFor(SkillDefinition skill)
-    {
-        if (skill.SkillPointCost > 0) return skill.SkillPointCost;
-        int cur = SkillLevels.GetValueOrDefault(skill.Id, 0);
-        return cur < 3 ? 1 : cur < 6 ? 2 : cur < 9 ? 3 : 5;
-    }
+    public int SkillPointCostFor(SkillDefinition skill) =>
+        SkillPointRules.CostFrom(skill, SkillLevels.GetValueOrDefault(skill.Id, 0));
 
     public bool CanLearnSkill(SkillDefinition skill, out string reason)
     {

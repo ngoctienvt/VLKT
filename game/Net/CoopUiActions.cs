@@ -579,18 +579,18 @@ public partial class CoopNetworkManager
         return "Đột phá Mật Tịch Cao Cấp thành công! Kỹ năng ô 14 đạt cấp 10 — tiếp tục tu luyện để tăng tầng Cao Cấp (1–10)!";
     }
 
+    /// <summary>Chiêu đầu của nhánh, có sẵn cấp 1 từ lúc tạo nhân vật.</summary>
+    private string StartingSkillId(CombatEntity hero)
+    {
+        var branches = Content.Sects.GetValueOrDefault(hero.SectId)?.Branches;
+        return (branches?.FirstOrDefault(b => b.Id == hero.Branch) ?? branches?.FirstOrDefault())?.SkillIds.FirstOrDefault() ?? "";
+    }
+
     public string ActionResetSkills(long peerId)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
-        int refund = 0;
-        foreach (var k in s.Entity.SkillLevels.Keys.ToList())
-        {
-            if (Content.Skills.TryGetValue(k, out var skDef) && skDef.IsMatTich) continue;
-            int lv = s.Entity.SkillLevels[k];
-            if (lv > 1) { refund += lv - 1; s.Entity.SkillLevels[k] = 1; }
-        }
+        int refund = SkillPointRules.Reset(s.Entity, Content.Skills, StartingSkillId(s.Entity));
         if (refund <= 0) return "Chưa có điểm kỹ năng nào để tẩy.";
-        s.Entity.SkillPoints += refund;
         RefreshEntityModifiers(s);
         return $"Đã tẩy điểm kỹ năng và hoàn trả {refund} điểm!";
     }
