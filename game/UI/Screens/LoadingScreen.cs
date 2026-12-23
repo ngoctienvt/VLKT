@@ -8,14 +8,14 @@ namespace VLKT.UI;
 /// <summary>Màn tải: tên khu vực, thanh tiến độ theo từng bước thật, mẹo chơi ngẫu nhiên.</summary>
 public partial class LoadingScreen : UiScreen
 {
-    private static readonly string[] Tips =
+    private static string[] Tips => new[]
     {
-        "Nhấn B để xem thuộc tính nhân vật, I mở túi đồ, K mở kỹ năng.",
+        $"Nhấn {Keybinds.Label("character")} để xem Nhân Vật, {Keybinds.Label("inventory")} mở Hành Trang, {Keybinds.Label("skills")} mở Kỹ Năng.",
         "Chuột phải trên mặt đất để di chuyển, chuột phải vào quái để tự đánh.",
         "Nhấn Enter để chat. Gõ /help để xem các lệnh.",
-        "Nhấn M để mở bản đồ và dịch chuyển giữa các khu vực.",
-        "Nhấn U để mở Chuyển Sinh, Hoá Cảnh, Kinh Mạch và Kim Xà.",
-        "Các phím Q W E R D F Z X C T dùng để tung chiêu thức.",
+        $"Nhấn {Keybinds.Label("map")} để mở bản đồ và dịch chuyển giữa các khu vực.",
+        $"Nhấn {Keybinds.Label("progression")} để mở Tiến Cấp: Chuyển Sinh, Hoá Cảnh và Kim Xà.",
+        "Phím dùng chiêu in ở góc mỗi ô trên thanh kỹ năng.",
         "Giữ Shift khi nhấp vào vật phẩm để dùng hoặc trang bị nhanh.",
         "Chơi co-op: bạn bè vào phòng bằng IP Radmin hiện ở màn sảnh.",
     };

@@ -17,6 +17,7 @@ public partial class UiCapture : Node
     private MainController _main = null!;
     private string _mode = "after";
     private string _outDir = "";
+    private int _stepIndex;
     private readonly List<(string name, Action setup, double wait)> _steps = new();
 
     public void Begin(MainController main, string mode)
@@ -36,6 +37,7 @@ public partial class UiCapture : Node
         var size = DisplayServer.WindowGetSize();
         string root = ProjectSettings.GlobalizePath("res://").Replace('\\', '/');
         _outDir = args.Contains("autoplay") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "auto-combo"))
+            : args.Contains("audit") ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "ui-audit"))
             : args.Contains("room-smoke") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "room-discovery"))
             : args.Contains("wiki") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "wiki"))
             : args.Contains("hoatbat") ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "hoatbat"))
@@ -61,6 +63,8 @@ public partial class UiCapture : Node
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "the-gioi-lien-mach"))
             : mode == "weapons"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2128-hero-weapons", "captures"))
+            : mode == "boss-dps"
+            ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "boss-dps"))
             : mode == "hpbars"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1647-hp-bar-polish", "captures"))
             : mode == "tanthu-ui"
@@ -86,6 +90,7 @@ public partial class UiCapture : Node
 
     private void BuildSteps()
     {
+        if (OS.GetCmdlineUserArgs().Contains("audit")) { BuildAuditSteps(); return; }
         if (OS.GetCmdlineUserArgs().Contains("autoplay"))
         {
             _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-auto-" + Guid.NewGuid().ToString("N"));
@@ -302,7 +307,7 @@ public partial class UiCapture : Node
             _steps.Add(("", () => {
                 _main.Hud.NewHud?.HideTutorial();
                 var inv = _main.Net.LocalSession!.Inventory;
-                inv.Bag.Insert(0, new Core.ItemInstance { ItemId = "eq_1336_diet_yen_dao", EnhanceLevel = 10, SocketedGems = ["gem_hong_1"] });
+                inv.Bag.Insert(0, new Core.ItemInstance { ItemId = "eq_1336_diet_yen_dao", EnhanceLevel = 10, SocketedGems = [Core.GemRules.Id(1, 5)] });
                 inv.Bag.Add(new Core.ItemInstance { ItemId = "map_equip_6701", EnhanceLevel = 7 });
                 _main.Ui.Windows.Open("inventory")!.Refresh();
             }, 0.6));
@@ -376,39 +381,33 @@ public partial class UiCapture : Node
                     { GD.PushError("Cannot exchange herbs"); GetTree().Quit(4); return; }
                 beforeBrew = session.Inventory.Bag.Where(x=>x.ItemId=="pot_hp_1").Sum(x=>x.Quantity);
                 _main.Hud.NewHud?.HideTutorial();
-                var window=_main.Ui.Windows.Open("progression")!;
-                window.FindChildren("*","TabContainer",true,false).OfType<TabContainer>().First().CurrentTab=4;
+                LifeSkillSlots()[9].LeftClicked!();   // Luyện Đan, trang thuốc sinh lực
             }, 1.0));
             _steps.Add(("brewed", () => {
-                var window = _main.Ui.Windows.Open("progression")!;
-                var button = window.FindChildren("*","Button",true,false).OfType<Button>()
-                    .FirstOrDefault(x=>x.Text=="Kim Sáng Tán" && x.IsVisibleInTree() && !x.Disabled);
-                if (button==null) { GD.PushError("Missing active brew button"); GetTree().Quit(5); return; }
                 var session = _main.Net.LocalSession!;
                 var stock = session.Progression.CraftResources;
                 int a = stock["KjFc:1"], b = stock["KjFc:2"];
-                button.EmitSignal(Button.SignalName.Pressed);
+                LifeSkillSlots()[10].LeftClicked!();   // thuốc cấp 1
                 int delta = session.Inventory.Bag.Where(x=>x.ItemId=="pot_hp_1").Sum(x=>x.Quantity)-beforeBrew;
                 GD.Print($"[BrewSmoke] hp={delta} herbs={a-stock["KjFc:1"]},{b-stock["KjFc:2"]}");
                 if (delta!=20 || a-stock["KjFc:1"]!=4 || b-stock["KjFc:2"]!=4) GetTree().Quit(6);
             }, 0.8));
             _steps.Add(("forge", () => {
-                var window=_main.Ui.Windows.Open("progression")!;
-                window.FindChildren("*","TabContainer",true,false).OfType<TabContainer>().First().CurrentTab=5;
+                LifeSkillSlots()[5].LeftClicked!();   // Rèn vũ khí
             },0.8));
             _steps.Add(("forged", () => {
-                var window=_main.Ui.Windows.Open("progression")!;
                 var session=_main.Net.LocalSession!;
                 var stock=session.Progression.CraftResources;
                 int ore=stock.GetValueOrDefault("Eitn:1"), wood=stock.GetValueOrDefault("KW7k:1");
-                var button=window.FindChildren("*","Button",true,false).OfType<Button>().FirstOrDefault(x=>x.Text=="Vũ khí" && x.IsVisibleInTree());
-                if (button==null || button.Disabled) { GD.PushError("Weapon crafting unavailable"); GetTree().Quit(7); return; }
-                button.EmitSignal(Button.SignalName.Pressed);
+                LifeSkillSlots()[10].LeftClicked!();   // vũ khí cấp 1
                 string id=session.Inventory.Bag.Last().ItemId;
                 GD.Print($"[GearSmoke] {id} ore={ore-stock["Eitn:1"]} wood={wood-stock["KW7k:1"]}");
-                if (id is not ("map_equip_3010" or "map_equip_3011" or "map_equip_3012") || ore-stock["Eitn:1"]!=3 || wood-stock["KW7k:1"]!=3) GetTree().Quit(8);
+                int branch=VLKT.Core.KinhMachCatalog.ResolveWc3SectIndex(session.Entity.SectId,session.Entity.Branch);
+                var pool=_main.Net.Content.Sandbox!.GearPools.Single(x=>x.Tier==1 && x.Category==1 && x.Branch==branch);
+                bool inPool=Enumerable.Range(pool.First,pool.Count).Any(i=>id==$"map_equip_{i}");
+                if (!inPool || ore-stock["Eitn:1"]!=3 || wood-stock["KW7k:1"]!=3) GetTree().Quit(8);
             },0.8));
-            _steps.Add(("", () => _main.Ui.Windows.Close("progression"), 0.3));
+            _steps.Add(("", () => _main.Ui.Windows.Close("lifeskill"), 0.3));
             foreach (var (unit,option,label) in new[]{("n03M",139,"herbs"),("n0CU",91,"pills")})
             {
                 _steps.Add(("", () => {
@@ -467,6 +466,14 @@ public partial class UiCapture : Node
             }
             return;
         }
+#if DEBUG
+        if (_mode == "boss-dps")
+        {
+            _main.Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-bossdps-" + Guid.NewGuid().ToString("N"));
+            BossDpsCaptureSteps.Append(_steps, _main);
+            return;
+        }
+#endif
         if (_mode == "hpbars")
         {
             HpBarCaptureSteps.Append(_steps, _main);
@@ -540,6 +547,9 @@ public partial class UiCapture : Node
         }
     }
 
+    /// <summary>Ô của bảng Kỹ Năng Sống: 0..9 là nghề (9 = Luyện Đan), 10..19 là món cấp 1..10.</summary>
+    private ItemSlot[] LifeSkillSlots() => _main.Ui.Windows.Open("lifeskill")!.FindChildren("*", "Control", true, false).OfType<ItemSlot>().ToArray();
+
     private void HoverGear(string window, string title)
     {
         var slot = _main.Ui.Windows.Open(window)!.FindChildren("*", "Control", true, false)
@@ -550,8 +560,9 @@ public partial class UiCapture : Node
 
     private async System.Threading.Tasks.Task RunAsync()
     {
-        foreach (var (name, setup, wait) in _steps)
+        for (_stepIndex = 0; _stepIndex < _steps.Count; _stepIndex++)   // bước đang chạy có thể chèn thêm bước ngay sau nó
         {
+            var (name, setup, wait) = _steps[_stepIndex];
             setup();
             await ToSignal(GetTree().CreateTimer(wait), SceneTreeTimer.SignalName.Timeout);
             if (string.IsNullOrEmpty(name)) continue;

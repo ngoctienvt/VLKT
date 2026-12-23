@@ -47,25 +47,27 @@ public partial class InventoryWindow
             string tip = ItemTooltip.Build(inst, s, _main.Content);
             if (def?.IsConsumable == true) tip += "\n[color=#9fb5b0]Chuột phải: dùng[/color]";
             else if (def != null && def.Slot != EquipSlot.None) tip += "\n[color=#9fb5b0]Chuột phải: mặc[/color]";
-            return tip;
+            return tip + "\n[color=#9fb5b0]Kéo ra ngoài: thả xuống đất cho đồng đội nhặt[/color]";
         };
         slot.RightClicked = () => _main.Net.DoUiAction("use", inst.InstanceId);
-        slot.ShiftLeftClicked = () => { if (inst.Quantity > 1) AskSplit(inst, def?.Name ?? "vật phẩm"); };
+        slot.ShiftLeftClicked = () => { if (inst.Quantity > 1) AskQuantity($"Tách {name}", "Tách", inst.Quantity - 1, inst.Quantity / 2, n => _main.Net.DoUiAction("split", inst.InstanceId, "", n)); };
         slot.DragData = new SlotDragData { Source = "bag", Key = inst.InstanceId, Icon = icon };
         slot.DraggedOutside = point =>
         {
             if (GetGlobalRect().HasPoint(point)) return;
-            ConfirmDialog.Ask($"Vứt {def?.Name ?? "vật phẩm"} (x{inst.Quantity})? Không thể lấy lại.", () => _main.Net.DoUiAction("drop", inst.InstanceId), "Vứt");
+            if (inst.Quantity > 1) AskQuantity($"Thả {name} xuống đất", "Thả", inst.Quantity, inst.Quantity, n => _main.Net.DoUiAction("drop", inst.InstanceId, "", n));
+            else ConfirmDialog.Ask($"Thả {name} xuống đất? Ai ở gần cũng nhặt được, sau {ThrownItems.LifeSeconds / 60:0} phút sẽ biến mất.",
+                () => _main.Net.DoUiAction("drop", inst.InstanceId, "", 1), "Thả");
         };
         return match;
     }
 
-    private void AskSplit(ItemInstance inst, string name)
+    private void AskQuantity(string title, string okText, int max, int value, System.Action<int> accept)
     {
-        var dlg = new ConfirmationDialog { Title = $"Tách {name}", OkButtonText = "Tách", CancelButtonText = "Huỷ" };
-        var box = new SpinBox { MinValue = 1, MaxValue = inst.Quantity - 1, Value = Mathf.Max(1, inst.Quantity / 2), Suffix = $"/ {inst.Quantity}" };
+        var dlg = new ConfirmationDialog { Title = title, OkButtonText = okText, CancelButtonText = "Huỷ" };
+        var box = new SpinBox { MinValue = 1, MaxValue = max, Value = Mathf.Max(1, value), Suffix = $"/ {max}" };
         dlg.AddChild(box);
-        dlg.Confirmed += () => { _main.Net.DoUiAction("split", inst.InstanceId, "", (int)box.Value); dlg.QueueFree(); };
+        dlg.Confirmed += () => { accept((int)box.Value); dlg.QueueFree(); };
         dlg.Canceled += dlg.QueueFree;
         AddChild(dlg);
         dlg.PopupCentered(new Vector2I(320, 120));

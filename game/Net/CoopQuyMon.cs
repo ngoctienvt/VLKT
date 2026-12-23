@@ -112,7 +112,7 @@ public partial class CoopNetworkManager
             if (DungeonRewards.Manual(mob.UnitTypeId, p.Entity.ChuyenSinh, def.ReqChuyenSinh) is int book && ResolveJassItem(book) is { } id)
             {
                 DungeonRewards.Give(p.Inventory, id);
-                SendSystemMsgToPeer(p.PeerId, $"Nhận được {Content.Items[id].Name}.");
+                SayReward(p.PeerId, $"Nhận được {Content.Items[id].Name}.");
             }
             if (mob.UnitTypeId != QuyMonZone.LaThien) continue;
             p.Progression.DungeonClears++;

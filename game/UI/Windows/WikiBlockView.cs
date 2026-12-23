@@ -8,12 +8,14 @@ namespace VLKT.UI;
 /// <summary>Vẽ từng khối nội dung wiki.</summary>
 internal static class WikiBlockView
 {
-    public static Control Create(WikiBlock b, Action<string> onLink, float labelWidth) => b.Kind switch
+    public static Control Create(WikiBlock b, Action<string> onLink, float labelWidth, WikiGearState gear) => b.Kind switch
     {
         WikiBlockKind.Heading => Heading(b.Text),
         WikiBlockKind.List => List(b),
         WikiBlockKind.Facts => Facts(b, labelWidth),
         WikiBlockKind.Entry => Entry(b, onLink),
+        WikiBlockKind.GearSet => WikiGearView.GearSet(b, gear, labelWidth),
+        WikiBlockKind.Evolution => WikiGearView.Evolution(b, gear, onLink),
         _ => Wrapped(b.Text, VlktTheme.FontSmall, UiColors.Text),
     };
 

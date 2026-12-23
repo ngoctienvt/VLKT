@@ -38,13 +38,27 @@ public sealed class MobSkillBrain
     /// <summary>Map gốc: boss bị sát thương có 3% ra lệnh chainlightning (chiêu Điểm) nhắm nguồn sát thương.</summary>
     public const double PointOnDamageChancePct = 3.0;
 
+    /// <summary>Map gốc (z01, gọi cuối z0X / z0K / z0C): 0,75 giây sau mỗi chiêu, boss được lệnh đánh kẻ địch gần nhất trong 2000 wc3.</summary>
+    public const double RetargetDelay = 0.75, RetargetRange = 2000.0 / 64;
+    private double _retargetTimer = -1;
+
     public MobSkillBrain(MobSkillKitDef kit) => _kit = kit;
+
+    /// <summary>Đếm giờ sau chiêu; true đúng một lần khi tới lúc chọn lại kẻ địch gần nhất.</summary>
+    public bool RetargetDue(double dt) => _retargetTimer >= 0 && (_retargetTimer -= dt) < 0;
+
+    private bool Cast(CombatEntity mob, SkillDefinition skill, CombatEntity target, Func<CombatEntity, SkillDefinition, CombatEntity, bool> tryCast)
+    {
+        if (!tryCast(mob, skill, target)) return false;
+        _retargetTimer = RetargetDelay;
+        return true;
+    }
 
     /// <summary>Ra lệnh chiêu Điểm ngay (nếu có và hồi xong); thành công thì hẹn chiêu Đường thẳng nối tiếp như z0O.</summary>
     public bool CastPoint(CombatEntity mob, CombatEntity target, Func<CombatEntity, SkillDefinition, CombatEntity, bool> tryCast)
     {
         if (_kit.Point == null || double.Hypot(target.X - mob.X, target.Z - mob.Z) > _kit.Point.Range) return false;
-        if (!tryCast(mob, _kit.Point, target)) return false;
+        if (!Cast(mob, _kit.Point, target, tryCast)) return false;
         _target = target;
         _followTimer = _kit.LineAfterPointSeconds;
         return true;
@@ -73,13 +87,13 @@ public sealed class MobSkillBrain
         if (_target is { IsAlive: false }) _target = null;
         if (_followTimer >= 0 && (_followTimer -= dt) < 0 && _target != null && _kit.Line != null
             && double.Hypot(_target.X - mob.X, _target.Z - mob.Z) < _kit.LineAfterPointMaxRange)
-            tryCast(mob, _kit.Line, _target);
+            Cast(mob, _kit.Line, _target, tryCast);
         if (_reactTimer < 0 || (_reactTimer -= dt) >= 0) return;
         _reactTimer = -1;
         if (_target == null) return;
         double dist = double.Hypot(_target.X - mob.X, _target.Z - mob.Z);
-        if (_kit.Instant != null && tryCast(mob, _kit.Instant, _target)) return;
-        if (_kit.Line != null && dist <= _kit.Line.Range && tryCast(mob, _kit.Line, _target)) return;
+        if (_kit.Instant != null && Cast(mob, _kit.Instant, _target, tryCast)) return;
+        if (_kit.Line != null && dist <= _kit.Line.Range && Cast(mob, _kit.Line, _target, tryCast)) return;
         CastPoint(mob, _target, tryCast);
     }
 }

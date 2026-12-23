@@ -174,7 +174,7 @@ public static partial class WikiBuilder
             return false;
         }
         var rng = new System.Random(1);
-        string At(int cs) => CaoThuMonPhaiEvent.RewardFor(cs, cs, rng, true) is { } w ? $"{N(w.DanhVong)} danh vọng, {N(w.SuMon)} cống hiến sư môn, {N(w.Exp)} kinh nghiệm" : "";
+        string At(int cs) => CaoThuMonPhaiEvent.RewardFor(cs, cs, rng, true) is { } w ? $"{N(w.DanhVong)} danh vọng, {N(w.SuMon)} cống hiến sư môn, {N(ExperienceRate.Of(w.Exp))} kinh nghiệm" : "";
         p.Heading("Phần thưởng").Facts(("Cao thủ chuyển sinh 1", At(1)), ("Cao thủ chuyển sinh 6", At(6)), ("Cao thủ chuyển sinh 12", At(12)));
         p.Text("Mọi người đều nhận, trừ ai kém cao thủ hơn 2 cấp chuyển sinh.");
         var gear = Enumerable.Range(0, 300).SelectMany(_ => CaoThuMonPhaiEvent.Drops(master.Index, 1, 0, rng)).Distinct().Order().Select(c.Item).OfType<ItemDefinition>().ToList();

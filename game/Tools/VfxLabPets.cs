@@ -49,7 +49,7 @@ public partial class VfxLab
             director.Setup(_content.Skills, raw, (_, _) => 0, id => bodies.GetValueOrDefault(id)?.Node, () => hero.Id);
             var feedback = new BuffFeedback();
             AddChild(feedback);
-            feedback.Setup(_content, _ => null, (_, _) => false, id => director.Library is { UseOverrides: true, Overrides: { } set } && set.Buffs.TryGetValue(id, out var art) ? art : null);
+            feedback.Setup(_content, (_, _) => false, id => director.Library is { UseOverrides: true, Overrides: { } set } && set.Buffs.TryGetValue(id, out var art) ? art : null);
             feedback.SourceOf = actor => actor.HasMeta(UndeadLook.HeightMeta) ? SkillVfxPlayer.HandOf(bodies[hero.Id].Node) : null;
             WireLabEvents(world, director, feedback);
 

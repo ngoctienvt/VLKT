@@ -15,6 +15,9 @@ data/raw/*
 data/raw/icons/*
 !data/raw/icons/currency/
 !data/raw/icons/currency/*.png
+# Authored wuxia status icons (tools/scripts/build-status-icons.py).
+!data/raw/icons/status/
+!data/raw/icons/status/*.png
 # Only authored skill definitions, never snapshots, locks or transient files.
 !/tools/extract/data/
 /tools/extract/data/*
@@ -58,3 +61,5 @@ playtest-logs/
 # Throwaway files: put them in _tmp/, clean with don-rac.bat
 /_*
 /*.err
+# Ban export va goi phat hanh (tools/scripts/publish-release.ps1).
+/build/

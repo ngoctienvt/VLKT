@@ -147,7 +147,7 @@ public partial class AutoPlayDriver : Node
         AutoSkillSet set = State.Sequence.BossActive ? s.AutoPlay.Boss : s.AutoPlay;
         if (set.Combo.Contains(skillId) && !set.IsSkillDisabled(skillId))
         {
-            ToastService.Show("Hãy bỏ chiêu khỏi combo trong F7 trước khi tắt.", ToastKind.Warn);
+            ToastService.Show($"Hãy bỏ chiêu khỏi combo trong bảng Auto (phím {Keybinds.Label("autoplay")}) trước khi tắt.", ToastKind.Warn);
             return;
         }
         bool manual = set.GetReserveMode(skillId) == ReserveSkillMode.Manual;
@@ -358,6 +358,7 @@ public partial class AutoPlayDriver : Node
                 // Điểm thu thập kỹ năng sống không bao giờ mất: Auto mà nhặt thì sẽ đứng thu thập mãi.
                 if (GatherNodes.SkillForItem(info.UnitTypeId) != null) continue;
                 string lootId = info.Key.StartsWith("L_") ? info.Key[2..] : info.Key;
+                if (ThrownItems.IsThrown(lootId)) continue;   // đồ thả cho nhau: chỉ nhặt tay
                 loots.Add(new AutoLootInfo(lootId, info.UnitTypeId, info.X, info.Z));
             }
         }

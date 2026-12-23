@@ -31,13 +31,17 @@ public partial class KinhMachWindow : GameWindow
         _main = main;
         WindowId = "kinhmach";
         WindowTitle = "Kinh Mạch";
-        HotkeyHint = "L";
+       
         HelpText = "Nhấp huyệt vị để đả thông (tốn 1 điểm Kinh Mạch). Nhấp Đan Điền ở giữa để dung nạp 20.000 chân khí (giữ Shift để nạp 100.000). Dùng Đồng/Ngân/Kim Nhân để mở rộng Khí Hải.";
         SetContentSize(new Vector2(CanvasW, CanvasH + 54));
     }
 
     protected override void Build()
     {
+        var root = new VBoxContainer();
+        root.AddThemeConstantOverride("separation", 6);
+        Body.AddChild(root);
+
         // Thanh thông tin trên cùng
         var bar = new HBoxContainer { CustomMinimumSize = new Vector2(CanvasW, 42) };
         bar.AddThemeConstantOverride("separation", 14);
@@ -63,7 +67,7 @@ public partial class KinhMachWindow : GameWindow
         bar.AddChild(_lblChanKhi);
         bar.AddChild(_lblDanDien);
         bar.AddChild(_btnReset);
-        Body.AddChild(bar);
+        root.AddChild(bar);
 
         // Khung canvas 1024x576 chứa FrameUI_KinhMach.png + 60 huyệt + Đan Điền
         var canvas = new Control
@@ -203,7 +207,7 @@ public partial class KinhMachWindow : GameWindow
         TooltipService.Attach(danDienBtn, BuildDanDienTooltip);
         canvas.AddChild(danDienBtn);
 
-        Body.AddChild(canvas);
+        root.AddChild(canvas);
     }
 
     private static void AddBranchTag(Control parent, string text, Vector2 pos)

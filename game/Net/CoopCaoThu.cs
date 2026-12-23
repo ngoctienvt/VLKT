@@ -38,7 +38,7 @@ public partial class CoopNetworkManager
                 case CaoThuEventKind.NpcSpawned:
                     SetEventNpc(new EventNpc("caothu_npc", ev.Entry.NpcUnitId, ev.Entry.Name,
                         (float)(ev.Entry.Spawn.X / 64.0), (float)(-ev.Entry.Spawn.Y / 64.0)));
-                    BroadcastChatAll("[Hệ thống]", ev.Entry.Announce);
+                    BroadcastChatAll(ChatFeed.EventSender, ev.Entry.Announce);
                     break;
                 case CaoThuEventKind.NpcExpired:
                     RemoveEventNpc("caothu_npc");
@@ -51,7 +51,7 @@ public partial class CoopNetworkManager
                     {
                         Mobs.Remove(_caoThuBossMobId);
                         _caoThuBossMobId = null;
-                        BroadcastChatAll("[Hệ thống]", "Cao Thủ Môn Phái đã biến mất!");
+                        BroadcastChatAll(ChatFeed.EventSender, "Cao Thủ Môn Phái đã biến mất!");
                     }
                     break;
             }
@@ -65,7 +65,7 @@ public partial class CoopNetworkManager
         if (op == "reduce")
         {
             string msg = _caoThu.CycleReduce();
-            BroadcastChatAll("[Hệ thống]", msg);
+            BroadcastChatAll(ChatFeed.EventSender, msg);
             return msg;
         }
         if (!_eventNpcs.TryGetValue("caothu_npc", out var npc)) return "Cao Thủ Môn Phái không còn ở đây.";
@@ -97,7 +97,7 @@ public partial class CoopNetworkManager
         boss.Paused = true;
         Mobs[boss.Id] = (boss, BuildMobAi(entry.BossUnitId), "world", 0.0);
         _caoThuBossMobId = boss.Id;
-        BroadcastChatAll("[Hệ thống]", $"{s.Entity.Name} đã khiêu chiến cao thủ môn phái {boss.Name} chuyển sinh {cs}");
+        BroadcastChatAll(ChatFeed.EventSender, $"{s.Entity.Name} đã khiêu chiến cao thủ môn phái {boss.Name} chuyển sinh {cs}");
         return $"Khiêu chiến {boss.Name} (chuyển sinh {cs}).";
     }
 
@@ -107,7 +107,7 @@ public partial class CoopNetworkManager
         if (_caoThu == null || mob.Id != _caoThuBossMobId || _caoThu.Boss is not { } entry) return;
         int cs = _caoThu.BossChuyenSinh;
         _caoThu.NotifyBossKilled();
-        BroadcastChatAll("[Hệ thống]", $"{killer.Entity.Name} đánh bại cao thủ môn phái {mob.Name}, tất cả người chơi nhận được phần thưởng!");
+        BroadcastChatAll(ChatFeed.EventSender, $"{killer.Entity.Name} đánh bại cao thủ môn phái {mob.Name}, tất cả người chơi nhận được phần thưởng!");
         HkhRecord(killer, 32);   // zXH: Vbd(lk,4,32)
 
         foreach (var p in Sessions.Values)
@@ -119,7 +119,7 @@ public partial class CoopNetworkManager
             env.GiveDanhVong(rw.DanhVong);
             EventItemRules.GiveSuMon(p.Progression, rw.SuMon);
             env.GiveExp(rw.Exp);
-            SendSystemMsgToPeer(p.PeerId, $"Đánh bại Cao Thủ Môn Phái nhận được {rw.DanhVong} danh vọng, {rw.SuMon} điểm sư môn, {rw.Exp:N0} kinh nghiệm.");
+            SayReward(p.PeerId, $"Đánh bại Cao Thủ Môn Phái nhận được {rw.DanhVong} danh vọng, {rw.SuMon} điểm sư môn, {ExperienceRate.Of(rw.Exp):N0} kinh nghiệm.");
             if (rw.HiepNghiaRoll)
                 p.Progression.HiepNghia = (int)Math.Min(180L * RepeatableQuestConst.Fh, (long)p.Progression.HiepNghia + 100);
             env.GiveHoatBat(rw.HoatBat);

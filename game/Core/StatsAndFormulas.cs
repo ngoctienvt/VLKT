@@ -214,6 +214,8 @@ public sealed class CombatStats
     public double TocChay { get; set; } = 320;
     public bool IsMounted { get; set; }
     public bool IsDuongMonMountedWithoutKyThuat { get; set; }
+    /// <summary>Số lần học Kỵ Thuật: mỗi lần nâng trần tốc cưỡi của Dương Môn thêm 30, tối đa bằng trần chung (Fl = $280 + 30 × Kf).</summary>
+    public int KyThuat { get; set; }
 
     public double TrietTieuNgoaiPct { get; set; } // capped at 0.40
     public double TrietTieuNoiPct { get; set; }   // capped at 0.40
@@ -310,7 +312,7 @@ public sealed class CombatStats
     {
         get
         {
-            double cap = !IsMounted ? 522.0 : (IsDuongMonMountedWithoutKyThuat ? 640.0 : 840.0);
+            double cap = !IsMounted ? 522.0 : (IsDuongMonMountedWithoutKyThuat ? Math.Min(840.0, 640.0 + 30 * KyThuat) : 840.0);
             return Math.Clamp(TocChay, 50.0, cap);
         }
     }
@@ -385,6 +387,7 @@ public sealed class CombatStats
             TocChay = baseStats.TocChay,
             IsMounted = baseStats.IsMounted,
             IsDuongMonMountedWithoutKyThuat = baseStats.IsDuongMonMountedWithoutKyThuat,
+            KyThuat = baseStats.KyThuat,
             TrietTieuNgoaiPct = baseStats.TrietTieuNgoaiPct,
             TrietTieuNoiPct = baseStats.TrietTieuNoiPct,
             BaoKich = baseStats.BaoKich,

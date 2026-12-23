@@ -11,28 +11,44 @@ namespace VLKT.UI;
 /// </summary>
 public static class Keybinds
 {
-    public static readonly (string action, string label, Key key)[] Defaults =
+    private const string Windows = "Mở bảng", Skills = "Thanh kỹ năng", Moves = "Di chuyển và chiến đấu", Auto = "Tự động đánh", Test = "Công cụ test";
+    public const string EscapeLabel = "Esc";
+
+    /// <summary>Thứ tự ở đây là thứ tự trong bảng Phím tắt; <c>group</c> là tiêu đề nhóm.</summary>
+    public static readonly (string action, string label, Key key, string group)[] Defaults =
     {
-        ("slot_Q", "Kỹ năng ô Q", Key.Q), ("slot_W", "Kỹ năng ô W", Key.W), ("slot_E", "Kỹ năng ô E", Key.E),
-        ("slot_R", "Kỹ năng ô R", Key.R), ("slot_D", "Kỹ năng ô D", Key.D), ("slot_F", "Kỹ năng ô F", Key.F),
-        ("slot_Z", "Kỹ năng ô Z", Key.Z), ("slot_X", "Kỹ năng ô X", Key.X), ("slot_C", "Kỹ năng ô C", Key.C),
-        ("slot_T", "Kỹ năng ô T", Key.T), ("slot_G", "Kỹ năng nhóm G", Key.G), ("slot_S", "Kỹ năng nhóm S", Key.S),
-        ("attack_move", "Tấn công - di chuyển (chọn quái hoặc nơi)", Key.A),
-        ("character", "Nhân Vật", Key.B), ("inventory", "Hành Trang", Key.I), ("skills", "Kỹ Năng", Key.K),
-        ("mattich", "Mật Tịch", Key.Y), ("lifeskill", "Kỹ Năng Sống", Key.O), ("quests", "Sổ Nhiệm Vụ", Key.J),
-        ("activity", "Thời Gian Hoạt Động", Key.Tab), ("guild", "Bang Hội", Key.H),
-        ("kinhmach", "Kinh Mạch", Key.L), ("progression", "Tiến Cấp", Key.U), ("map", "Bản Đồ & Phụ Bản", Key.M),
-        ("lichduyet", "Lịch Duyệt & Phúc Lợi", Key.N),
-        ("settings", "Cài Đặt", Key.P),
-        ("wiki", "Wiki Tra Cứu", Key.F5),
-        ("jianghu_cast", "Mật Tịch Giang Hồ: thi triển", Key.V),
-        ("khinh_cong_alt", "Khinh Công (phím phụ, như ô C)", Key.Space),
-        ("camera_mode", "Đổi chế độ camera (tự do / khóa nhân vật)", Key.F2),
-        ("ngu_kiem", "Ngự kiếm phi hành (nội dung Mở rộng)", Key.F4),
-        ("ride", "Lên / xuống thú cưỡi", Key.F3),
-        ("auto_toggle", "Bật/tắt chế độ Auto", Key.F6),
-        ("autoplay", "Cấu hình chế độ Auto", Key.F7),
-        ("test_sect", "Đổi Phái (test)", Key.F8),
+        ("character", "Nhân Vật", Key.B, Windows), ("inventory", "Hành Trang", Key.I, Windows), ("skills", "Kỹ Năng", Key.K, Windows),
+        ("mattich", "Mật Tịch", Key.Y, Windows), ("kinhmach", "Kinh Mạch", Key.L, Windows), ("progression", "Tiến Cấp (Chuyển Sinh, Hoá Cảnh)", Key.U, Windows),
+        ("lifeskill", "Kỹ Năng Sống", Key.O, Windows), ("quests", "Nhiệm Vụ", Key.J, Windows), ("map", "Bản Đồ và Phụ Bản", Key.M, Windows),
+        ("activity", "Thời Gian Hoạt Động", Key.Tab, Windows), ("guild", "Bang Hội", Key.H, Windows),
+        ("lichduyet", "Lịch Duyệt và Phúc Lợi", Key.N, Windows), ("settings", "Cài Đặt", Key.P, Windows), ("wiki", "Wiki Tra Cứu", Key.F5, Windows),
+        ("boss_dps", "Sát thương lên boss phụ bản (DPS)", Key.F10, Windows),
+        ("slot_Q", "Ô kỹ năng 1", Key.Q, Skills), ("slot_W", "Ô kỹ năng 2", Key.W, Skills), ("slot_E", "Ô kỹ năng 3", Key.E, Skills),
+        ("slot_R", "Ô kỹ năng 4", Key.R, Skills), ("slot_D", "Ô kỹ năng 5", Key.D, Skills), ("slot_F", "Ô kỹ năng 6", Key.F, Skills),
+        ("slot_Z", "Ô kỹ năng 7", Key.Z, Skills), ("slot_X", "Ô kỹ năng 8", Key.X, Skills), ("slot_C", "Ô kỹ năng 9 (Khinh Công)", Key.C, Skills),
+        ("slot_T", "Ô kỹ năng 10", Key.T, Skills), ("slot_G", "Ô kỹ năng 11 (nếu phái có)", Key.G, Skills), ("slot_S", "Ô kỹ năng 12 (nếu phái có)", Key.S, Skills),
+        ("jianghu_cast", "Thi triển Mật Tịch Giang Hồ", Key.V, Skills),
+        ("attack_move", "Vừa đi vừa đánh (rồi bấm chọn quái hoặc nơi)", Key.A, Moves),
+        ("khinh_cong_alt", "Khinh Công (phím phụ)", Key.Space, Moves),
+        ("ride", "Lên / xuống thú cưỡi", Key.F3, Moves),
+        ("ngu_kiem", "Ngự kiếm phi hành (nội dung Mở rộng)", Key.F4, Moves),
+        ("camera_mode", "Camera tự do / khoá theo nhân vật", Key.F2, Moves),
+        ("auto_toggle", "Bật / tắt Auto", Key.F6, Auto), ("autoplay", "Cấu hình Auto", Key.F7, Auto),
+        ("test_sect", "Đổi phái, vào ải nhanh", Key.F8, Test),
+    };
+
+    /// <summary>Phím cố định: chỉ để xem trong bảng Phím tắt và không cho hành động khác chiếm.</summary>
+    public static readonly (string keys, string label)[] Fixed =
+    {
+        ("Chuột phải", "Di chuyển, đánh quái, nhặt đồ"), ("Chuột trái", "Chọn mục tiêu, nói chuyện với NPC"),
+        ("1", "Uống thuốc sinh lực"), ("2", "Uống thuốc nội lực"), ("F1", "Đưa camera về nhân vật"),
+        ("Enter", "Gõ chat"), (EscapeLabel, "Đóng bảng đang mở, hoặc mở Menu"), ("Ctrl + S", "Tắt / bật toàn bộ âm thanh"), ("Ctrl + M", "Tắt / bật nhạc nền"),
+    };
+
+    private static readonly Dictionary<Key, string> Reserved = new()
+    {
+        [Key.Key1] = "Uống thuốc sinh lực", [Key.Key2] = "Uống thuốc nội lực", [Key.F1] = "Đưa camera về nhân vật",
+        [Key.Enter] = "Gõ chat", [Key.KpEnter] = "Gõ chat",
     };
 
     private static readonly Dictionary<string, Key> Map = Defaults.ToDictionary(d => d.action, d => d.key);
@@ -40,7 +56,14 @@ public static class Keybinds
 
     public static Key KeyFor(string action) => Map.TryGetValue(action, out var k) ? k : Key.None;
 
-    public static string Label(string action) => OS.GetKeycodeString(KeyFor(action));
+    public static string Label(string action) => NameOf(KeyFor(action));
+
+    /// <summary>Tên phím ngắn gọn để in lên nắp phím.</summary>
+    public static string NameOf(Key key) => key switch
+    {
+        Key.None => "", Key.Space => "Cách", Key.Escape => EscapeLabel, Key.Pageup => "PgUp", Key.Pagedown => "PgDn", Key.Delete => "Del", Key.Insert => "Ins",
+        _ => OS.GetKeycodeString(key),
+    };
 
     /// <summary>Hành động đang gắn với phím này, hoặc "" nếu không có.</summary>
     public static string ActionFor(Key key)
@@ -52,6 +75,7 @@ public static class Keybinds
     /// <summary>Đổi phím. Nếu phím đã được hành động khác dùng thì không đổi và trả về nhãn hành động đó.</summary>
     public static string? TryRebind(string action, Key key)
     {
+        if (Reserved.TryGetValue(key, out var used)) return used;
         var other = ActionFor(key);
         if (other.Length > 0 && other != action) return Defaults.First(d => d.action == other).label;
         Map[action] = key;

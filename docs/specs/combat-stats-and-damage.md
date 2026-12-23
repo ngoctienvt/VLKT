@@ -242,6 +242,13 @@ if damage > 0 and lifestealPct > 0:
   - Khi bị đánh: `30%` kiểm tra leash reset (nếu xa vị trí gốc `> 4000` thì hồi 100% HP và quay về).
   - `3%` tung kỹ năng `chainlightning` vào mục tiêu.
   - Khi `HP <= 50%`: kích hoạt Cuồng Bạo (`DsP` / `'M2Ar'`).
+- **Boss chọn mục tiêu**:
+  - Map gốc (`z01`, gọi cuối `z0X` / `z0K` / `z0C`): `0,75` giây sau mỗi chiêu, boss được lệnh đánh kẻ địch gần nhất trong `2000`.
+  - Không có trong JASS (theo yêu cầu người chơi): boss đang đuổi một người ngoài tầm mà bị người đứng gần hơn đánh thì quay sang người đó.
+- **Thú triệu hồi của người chơi** (`PetTargeting`, `FollowMover`), khác map gốc theo yêu cầu người chơi:
+  - Tốc độ không thấp hơn tốc độ của chủ. Map gốc: tốc độ riêng của từng loại, xét vị trí chủ mỗi 2 giây (`xey1`).
+  - Thứ tự mục tiêu: con chủ đang đánh, con đang đánh chủ, con đang đánh đồng đội, quái đứng yên (chỉ khi chủ dừng). Đã đánh boss thì giữ boss.
+  - Bỏ đánh chạy về khi xa chủ quá `16 m`; chủ chạy khỏi quái thường thì quá `7,8 m` (hoặc tầm phát hiện của thú nếu lớn hơn). Xa quá `1500` hoặc kẹt đường `1,5` giây thì dịch tới cạnh chủ.
 
 ---
 
@@ -266,4 +273,4 @@ Lực chiến = 300 * c8 + 120 * c2
 
 `zoJ` hiển thị cấp trang bị bằng `c2` khi KK ≤ 100. Khi KK > 100, cấp hiển thị là `c8 + KK - 90`, còn chỉ số và giá bán vẫn dùng `c2` ở trên. Giá bán là `1000 * c8 + 80 * c2` nhân 1 cho phòng cụ, 1,5 cho vũ khí hoặc 2 cho trang sức (Fh = 1000 theo `tools/script-analysis/verify-quest-init.mjs`).
 
-Chạy `node tools/extract/src/extract-jass-gear.mjs` từ thư mục gốc để dựng lại `jass-gear.json` sau khi thay đổi nguồn trang bị hoặc cửa hàng. Khi nạp, game liên kết mã rơi phụ bản dạng `eq_<hex>_...` và đầu ra cửa hàng cố định với trang bị `zpa`. Mã trong bản lưu được giữ nguyên. Dùng tham số Godot `-- ui-capture gear-tooltip` để kiểm tra hành trang và xem trước nâng cấp.
+Chạy `node tools/extract/src/extract-gear-icons.mjs` (trích icon gốc còn thiếu vào `data/raw`) rồi `node tools/extract/src/extract-jass-gear.mjs` từ thư mục gốc để dựng lại `jass-gear.json` sau khi thay đổi nguồn trang bị hoặc cửa hàng. Khi nạp, game liên kết mã rơi phụ bản dạng `eq_<hex>_...` và đầu ra cửa hàng cố định với trang bị `zpa`. Mã trong bản lưu được giữ nguyên. Dùng tham số Godot `-- ui-capture gear-tooltip` để kiểm tra hành trang và xem trước nâng cấp. `node tools/extract/src/audit-item-icons.mjs` báo lỗi nếu còn vật phẩm, ô cửa hàng hoặc kỹ năng thiếu icon.

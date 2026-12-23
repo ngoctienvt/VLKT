@@ -877,7 +877,9 @@ public partial class CoopNetworkManager
                 if (dist <= 350.0 / 64.0)
                 {
                     double maxHp = boss.GetEffectiveStats().MaxHp;
-                    boss.CurrentHp = Math.Max(1.0, boss.CurrentHp - maxHp * 0.07);
+                    double hpBefore = boss.CurrentHp;
+                    boss.CurrentHp = Math.Max(1.0, hpBefore - maxHp * 0.07);
+                    Combat?.Sink.Report(null, boss, hpBefore - boss.CurrentHp, new DamageTag(DamageOrigin.Mechanic));
                     BroadcastChatAll("[Tử Quang Các]", "Cơ quan bị phá hủy, sinh lực của Tiệt Hoành Thú giảm đi 7%!");
                     if (boss.CurrentHp / Math.Max(1.0, maxHp) <= 0.30)
                     {

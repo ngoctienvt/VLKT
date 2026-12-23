@@ -30,10 +30,7 @@ public sealed partial class WikiContext
         _key = key ?? (_ => "");
         _spawns = (spawns ?? Array.Empty<WikiSpawn>()).ToLookup(s => s.UnitId);
         _runtimeIds = (db.Sandbox?.Links ?? Array.Empty<MapItemLink>()).GroupBy(l => l.ItemId).ToDictionary(g => g.Key, g => g.First().RuntimeId);
-        _places = XaPhuAreas.All.Select(a => (a.Name, a.Point.X, a.Point.Z)).ToList();
-        for (int f = 1; f <= 13; f++)
-            if (XaPhuTeleport.ForJassIndex(f) is { } d)
-                _places.AddRange(d.Points.Select(p => (d.Name, p.X, p.Z)));
+        _places = PlaceNames.All().ToList();
     }
 
     /// <summary>" (phím M)", rỗng khi hành động chưa gắn phím.</summary>
@@ -66,22 +63,7 @@ public sealed partial class WikiContext
     public IEnumerable<WikiSpawn> Spawns(string unitId) => _spawns[unitId];
 
     /// <summary>Tên nơi gần toạ độ này nhất, kèm hướng và khoảng cách khi không đứng ngay đó. Rỗng khi quá xa mọi nơi đã đặt tên.</summary>
-    public string Place(double x, double z)
-    {
-        var (name, px, pz) = _places.MinBy(p => double.Hypot(p.X - x, p.Z - z));
-        double dist = double.Hypot(px - x, pz - z);
-        if (dist <= XaPhuAreas.HereRadius) return name;
-        if (dist > 160) return "";
-        return $"{Direction(x - px, z - pz)} {name}, cách khoảng {Math.Round(dist / 10) * 10:0} m";
-    }
-
-    /// <summary>Hướng nhìn từ gốc: +X là đông, +Z là nam.</summary>
-    private static string Direction(double dx, double dz)
-    {
-        string[] dirs = { "phía đông", "phía đông nam", "phía nam", "phía tây nam", "phía tây", "phía tây bắc", "phía bắc", "phía đông bắc" };
-        int oct = ((int)Math.Round(Math.Atan2(dz, dx) / (Math.PI / 4)) + 8) % 8;
-        return dirs[oct];
-    }
+    public string Place(double x, double z) => PlaceNames.Describe(_places, x, z, 160);
 
     /// <summary>Những nơi một loại quái / NPC đứng, nơi đông nhất trước.</summary>
     public string Where(string unitId, int max = 2) => string.Join("; ", Spawns(unitId)

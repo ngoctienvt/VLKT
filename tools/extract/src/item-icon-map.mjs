@@ -11,6 +11,24 @@ function getExtractedIcons() {
   return extractedIcons;
 }
 
+/** Icon gốc trong map cho vật phẩm mà bảng trích cũ đang mượn hình của món khác (chạy extract-gear-icons.mjs để có file). */
+const ORIGINAL_ICONS = {
+  mat_manh_thien_thach: 'icons/shop/thienthach1.png',
+  mat_thien_thach: 'icons/shop/thienthach2.png',
+  mat_thien_thach_tinh_thach: 'icons/shop/thienthach3.png',
+  mat_da_gau: 'icons/shop/BTNvatpham_18.png',
+  mat_da_su_tinh: 'icons/shop/BTNvatpham_164.png',
+  mat_tang_kiem_lenh: 'icons/shop/BTNvatpham_176.png',
+  mat_linh_chu_to: 'icons/lifeskill/BTNnguyenlieu_to1.png',
+  gem_hong_2: 'icons/shop/daquy1_2.png',
+  gem_lam_2: 'icons/shop/daquy4_2.png',
+  gem_luc_1: 'icons/shop/daquy2_1.png',
+  gem_hoang_1: 'icons/shop/daquy3_1.png',
+  arm_hao_hiep: 'icons/shop/TB_ao_3.png',
+  arm_kim_ngoc: 'icons/shop/TB_ao_4.png',
+  mount_xich_tho: 'icons/cosmetics/BTNicon_thucuoi7.png',
+};
+
 /** Chọn khoá icon (data/raw/icons/items/<khoá>.png) ưu tiên icon chuẩn riêng từng vật phẩm VLKT. */
 export function iconKindFor(item) {
   const icons = getExtractedIcons();
@@ -34,9 +52,9 @@ export function iconKindFor(item) {
 }
 
 export const iconPathFor = (item) =>
-  typeof item.iconPath === 'string' && item.iconPath.length > 0
-    ? item.iconPath
-    : `icons/items/${iconKindFor(item)}.png`;
+  ORIGINAL_ICONS[item.id]
+    ?? (typeof item.iconPath === 'string' && item.iconPath.length > 0 ? item.iconPath : null)
+    ?? `icons/items/${iconKindFor(item)}.png`;
 
 /** Chọn model 3D rơi đất chuẩn VLKT v2.396 (data/raw/models/...) theo đúng chủng loại và chiều cao chuẩn trong map. */
 export function dropModelFor(item) {

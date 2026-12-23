@@ -122,29 +122,23 @@ public class CoreTests
             {
                 Id = "wpn_dao_1", Name = "Thiếu Lâm Giới Đao", Slot = EquipSlot.Weapon, MaxSockets = 2,
                 BaseModifiers = { new StatModifier("item", StatKey.NgoaiCong, 100) }
-            },
-            ["gem_atk_1"] = new()
-            {
-                Id = "gem_atk_1", Name = "Hồng Bảo Thạch Cấp 1", IsGem = true,
-                BaseModifiers = { new StatModifier("gem", StatKey.NgoaiCong, 25) }
             }
         };
 
         var hero = new CombatEntity { Id = "p1", Level = 10 };
         var inv = new Inventory { Silver = 1000 };
         inv.AddItem("wpn_dao_1", 1, stackable: false);
-        inv.AddItem("gem_atk_1", 1);
 
         string instId = inv.Bag[0].InstanceId;
         Assert.True(inv.TryEquip(instId, hero, catalog, out _));
-        Assert.True(inv.TryEnhance(instId, 200, out _));
-        Assert.True(inv.TrySocketGem(instId, "gem_atk_1", catalog, out _));
+        inv.Equipped[EquipSlot.Weapon].EnhanceLevel = 1;
+        inv.Equipped[EquipSlot.Weapon].SocketedGems.Add(GemRules.Id(1, 1));
 
         var mods = inv.CollectEquipmentModifiers(catalog);
-        // 100 * 1.08 (enhance +1) + 25 (gem) = 133
+        // 100 * 1.08 (enhance +1) + 200 (Huyết Trích cấp 1 trên vũ khí) = 308
         double totalAtk = 0;
         foreach (var m in mods) if (m.Stat == StatKey.NgoaiCong) totalAtk += m.Value;
-        Assert.Equal(133.0, totalAtk, precision: 2);
+        Assert.Equal(308.0, totalAtk, precision: 2);
 
         var dt = new DropTable { Id = "t1", MinSilver = 10, MaxSilver = 20, Entries = { new DropEntry { ItemId = "gem_atk_1", BaseChance = 1.0 } } };
         var (silver, items) = dt.Roll(0, new Random(42));
@@ -164,10 +158,10 @@ public class CoreTests
         Assert.Equal(100, hero.Level);
         Assert.Equal(1, gained);
 
-        // Lv100 XP converts to HoaCanhExp at 100:1; a converted amount of 1 is dropped (Vs7).
-        prog.AddExp(hero, 199, out _);
+        // Lv100 XP is doubled, then converts to HoaCanhExp at 100:1; a converted amount of 1 is dropped (Vs7).
+        prog.AddExp(hero, 99, out _);
         Assert.Equal(0, prog.HoaCanhExp);
-        prog.AddExp(hero, 1_000_099, out _);
+        prog.AddExp(hero, 500_049, out _);
         Assert.Equal(10000, prog.HoaCanhExp);
         Assert.True(prog.TryAdvanceHoaCanh(hero, inv, out _));
         Assert.Equal(1, prog.HoaCanhMeridian);
@@ -341,14 +335,14 @@ public class CoreTests
                 Assert.True(inv.Equipped.ContainsKey(EquipSlot.KimXaBoots));
                 Assert.True(inv.Equipped.ContainsKey(EquipSlot.KimXaBadge));
                 Assert.Equal(DebugLoadout.DebugEnhanceLevel, inv.Equipped[EquipSlot.Weapon].EnhanceLevel);
-                Assert.Equal(3, inv.Equipped[EquipSlot.Weapon].SocketedGems.Count);
+                Assert.Equal(2, inv.Equipped[EquipSlot.Weapon].SocketedGems.Count);
                 Assert.False(entity.BaseStats.IsMounted);
 
                 // Essential consumables, gems, and progression materials in bag
                 Assert.Contains(inv.Bag, i => i.ItemId == "pot_hp_1" && i.Quantity == 99);
                 Assert.Contains(inv.Bag, i => i.ItemId == "pot_mp_1" && i.Quantity == 99);
-                Assert.Contains(inv.Bag, i => i.ItemId == "gem_hong_1" && i.Quantity >= 10);
-                Assert.Contains(inv.Bag, i => i.ItemId == "gem_lam_1" && i.Quantity >= 10);
+                Assert.Equal(10, GemRules.Stock(prog, 1, 1));
+                Assert.Equal(10, GemRules.Stock(prog, 2, 1));
                 Assert.Contains(inv.Bag, i => i.ItemId == "mat_linh_phach" && i.Quantity >= 20);
                 Assert.Contains(inv.Bag, i => i.ItemId == "mat_tay_tam_1" && i.Quantity >= 20);
                 Assert.Contains(inv.Bag, i => i.ItemId == "mat_luyen_lo_1" && i.Quantity >= 20);

@@ -27,6 +27,17 @@ public static class ActivityTable
         [TaiNguyen] = new(TaiNguyen, ResourceChests.Period, ResourceChests.Lifetime),
     };
 
+    /// <summary>Hoạt động chưa có lời rao riêng khi mở (boss, Quỷ Môn, Cao Thủ, Long Môn Yến, rương đã tự rao).</summary>
+    public static readonly IReadOnlyDictionary<int, string> Announced = new Dictionary<int, string>
+    {
+        [TangKiem] = "Tàng Kiếm Sơn Trang", [ThaiHu] = "Thái Hư Huyễn Cảnh", [SatThuDuong] = "Sát Thủ Đường",
+        [LuongSonBac] = "Lương Sơn Bạc", [TanLang] = "Tần Lăng 2",
+    };
+
+    /// <summary>Các hoạt động chuyển từ đóng sang mở trong khoảng (from, to].</summary>
+    public static IEnumerable<int> OpenedBetween(double from, double to) =>
+        Rows.Values.Where(r => Math.Floor(to / r.Period) > Math.Floor(from / r.Period)).Select(r => r.Slot);
+
     /// <summary>Đang mở: giây còn lại tới lúc đóng. Chưa mở: giây còn lại tới lần mở kế.</summary>
     public static (double Seconds, bool Alive) Remaining(int slot, double time)
     {

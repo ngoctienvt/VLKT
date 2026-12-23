@@ -15,9 +15,8 @@ public abstract partial class GameWindow : Control
     public WindowStyle ChromeStyle { get; set; } = WindowStyle.Jade;
     private string _windowTitle = "";
     /// <summary>Tiêu đề; đổi sau khi cửa sổ đã dựng (ví dụ tên NPC) sẽ cập nhật ngay.</summary>
-    public string WindowTitle { get => _windowTitle; set { _windowTitle = value; if (_title != null) _title.Text = value; } }
+    public string WindowTitle { get => _windowTitle; set { _windowTitle = value; if (_title == null) return; _title.Text = value; CallDeferred(nameof(FitToContent)); } }
     public string HelpText { get; set; } = "";
-    public string HotkeyHint { get; set; } = "";
     public MarginContainer Body { get; private set; } = null!;
 
     private Label _title = null!;
@@ -33,6 +32,8 @@ public abstract partial class GameWindow : Control
         _contentMin = size;
         CustomMinimumSize = new Vector2(size.X, size.Y + HeaderH);
         Size = CustomMinimumSize;
+        // Đặt lại cỡ khi nội dung không đổi thì MinimumSizeChanged không phát, nên phải tự đo lại.
+        if (Body != null) CallDeferred(nameof(FitToContent));
     }
 
     public override void _Ready()
@@ -72,18 +73,28 @@ public abstract partial class GameWindow : Control
             MouseFilter = MouseFilterEnum.Ignore,
             ThemeTypeVariation = "OutlinedLabel",
             HorizontalAlignment = isParchment ? HorizontalAlignment.Center : HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Center
+            VerticalAlignment = VerticalAlignment.Center,
+            TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis
         };
         _title.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         _title.OffsetLeft = isParchment ? 24 : 38;
-        _title.OffsetRight = isParchment ? -24 : -64;
+        var key = new KeyCap { Action = WindowId };
+        if (WindowId == "pause") key.SetKey(Keybinds.EscapeLabel);
+        float keyRoom = key.Text.Length > 0 ? 50 : 0;
+        _title.OffsetRight = isParchment ? -24 - keyRoom : -64 - keyRoom;
         _title.AddThemeFontSizeOverride("font_size", VlktTheme.FontBody + 2);
         _title.AddThemeColorOverride("font_color", isParchment ? UiColors.GoldBright : Colors.White);
         header.AddChild(_title);
+        // Phím mở / đóng bảng này, đặt cạnh nút ? và X
+        key.SetAnchorsPreset(LayoutPreset.CenterRight);
+        key.GrowHorizontal = GrowDirection.Begin;
+        key.GrowVertical = GrowDirection.Both;
+        key.OffsetRight = key.OffsetLeft = -64;
+        header.AddChild(key);
 
         // Nút ? và X nằm đè lên hai nút đã vẽ sẵn trong art (cách mép phải 55px và 34px)
         header.AddChild(MakeHit(new Vector2(-55, 6), "Hướng dẫn", () => ToggleHelp(), isParchment ? "?" : ""));
-        header.AddChild(MakeHit(new Vector2(-34, 6), $"Đóng (ESC){(string.IsNullOrEmpty(HotkeyHint) ? "" : $" • phím {HotkeyHint}")}", () => Manager?.Close(WindowId), isParchment ? "✕" : ""));
+        header.AddChild(MakeHit(new Vector2(-34, 6), "Đóng (Esc)", () => Manager?.Close(WindowId), isParchment ? "✕" : ""));
 
         Body = new MarginContainer { MouseFilter = MouseFilterEnum.Pass };
         Body.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
@@ -97,18 +108,32 @@ public abstract partial class GameWindow : Control
         FitToContent();
     }
 
+    /// <summary>Bề rộng để tiêu đề hiện đủ chữ cạnh nút ? và X.</summary>
+    private float TitleWidth() => _title.GetThemeFont("font").GetStringSize(_title.Text, HorizontalAlignment.Left, -1, _title.GetThemeFontSize("font_size")).X
+        + _title.OffsetLeft - _title.OffsetRight + 2;
+
     private const float BodyPadX = 20, BodyPadY = HeaderH + 4 + 10;
 
     private void FitToContent()
     {
         if (Body == null || !IsInstanceValid(Body)) return;
         var need = Body.GetCombinedMinimumSize() + new Vector2(BodyPadX, BodyPadY);
+        need.X = Mathf.Max(need.X, TitleWidth());
         var cur = CustomMinimumSize;
         var grow = new Vector2(Mathf.Max(cur.X, Mathf.Ceil(need.X)), Mathf.Max(cur.Y, Mathf.Ceil(need.Y)));
         if (grow == cur) return;
         CustomMinimumSize = grow;
         Size = new Vector2(Mathf.Max(Size.X, grow.X), Mathf.Max(Size.Y, grow.Y));
         PivotOffset = Size / 2;
+        KeepBottomOnScreen();
+    }
+
+    /// <summary>Cửa sổ vừa cao thêm có thể thò đáy ra ngoài màn hình: đẩy lên cho thấy hết, nhưng không che thanh tiêu đề.</summary>
+    private void KeepBottomOnScreen()
+    {
+        if (!IsInsideTree()) return;
+        float limit = GetViewportRect().Size.Y - Size.Y - 6;
+        if (Position.Y > limit) Position = new Vector2(Position.X, Mathf.Max(0, limit));
     }
 
     private Button MakeHit(Vector2 offsetFromRight, string tip, System.Action onClick, string glyph = "")

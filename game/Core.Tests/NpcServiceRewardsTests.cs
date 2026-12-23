@@ -155,16 +155,15 @@ public class NpcServiceRewardsTests
     public void Guild_welfare_pays_one_tier_per_click_up_to_the_guild_level()
     {
         var env = Env();
-        env.Prog.GuildLevel = 10;
-        Assert.False(NpcServiceRewards.ClaimGuildWelfare(env).Ok);   // chưa có bang
-        env.Prog.GuildName = "Bang";
-        env.Prog.GuildLevel = 2;
+        env.Prog.HiepNghia = 3_999;
+        Assert.False(NpcServiceRewards.ClaimGuildWelfare(env).Ok);   // bang cấp 1 chưa có thưởng
+        env.Prog.HiepNghia = 4_000;
         Assert.True(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
         Assert.False(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
         Assert.Equal(20_000, Bac(env.Inv));
         Assert.Equal(20, Count(env.Inv, EquipmentEnhanceLogic.StoneManhId));
         Assert.Equal(10_000, env.Prog.GuildFund);
-        env.Prog.GuildLevel = 10;
+        env.Prog.HiepNghia = 180_000;
         for (int i = 0; i < 8; i++) Assert.True(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
         Assert.False(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
         Assert.Equal(540_000, Bac(env.Inv));                    // 20+30+…+100 vàng

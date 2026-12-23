@@ -72,6 +72,7 @@ public partial class CoopNetworkManager
     {
         string unit = WorldBossUnitOf(mob.Id);
         if (Content.WorldBosses?.KillRewards.GetValueOrDefault(unit) is not { } rw) return;
+        BroadcastChatAll(ChatFeed.EventSender, $"{killer.Entity.Name} đánh bại {mob.Name}!");
         ApplyWorldBossReward(killer, mob, rw);
     }
 
@@ -87,7 +88,7 @@ public partial class CoopNetworkManager
                 env.GiveDanhVong(party.DanhVong);
                 env.GiveBac(party.Silver);
                 env.GiveHoatBat(party.HoatBat);
-                SendSystemMsgToPeer(p.PeerId, $"Phần thưởng đánh bại {mob.Name}: {party.DanhVong} danh vọng, {party.Silver} bạc");
+                SayReward(p.PeerId, $"Phần thưởng đánh bại {mob.Name}: {party.DanhVong} danh vọng, {party.Silver} bạc");
             }
 
         BuildRepeatableEnv(killer).GiveBac(rw.KillerSilver);
@@ -101,7 +102,7 @@ public partial class CoopNetworkManager
             foreach (var (slot, qty) in drops.Stones)
             {
                 EventItemRules.GiveStone(env, slot, qty);
-                SendSystemMsgToPeer(p.PeerId, $"Nhận được {qty} {(slot == 1 ? "Mảnh Thiên Thạch" : slot == 2 ? "Thiên Thạch" : "Thiên Thạch Tinh Thạch")}!");
+                SayReward(p.PeerId, $"Nhận được {qty} {(slot == 1 ? "Mảnh Thiên Thạch" : slot == 2 ? "Thiên Thạch" : "Thiên Thạch Tinh Thạch")}!");
             }
 
             int k = 0;

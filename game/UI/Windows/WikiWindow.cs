@@ -31,7 +31,6 @@ public partial class WikiWindow : GameWindow
     {
         _main = main;
         WindowId = "wiki"; WindowTitle = "Wiki Võ Lâm Kỳ Trận";
-        HotkeyHint = Keybinds.Label("wiki");
         HelpText = "Gõ vào ô tìm kiếm để tra nhân vật, kỹ năng, boss, phụ bản hoặc vật phẩm. Gõ không dấu cũng được.";
         SetContentSize(new Vector2(1000, 580));
     }
@@ -51,6 +50,10 @@ public partial class WikiWindow : GameWindow
         {
             if (_main.Net.LocalSession?.Entity is { } hero) Go($"sect/{hero.SectId}/{hero.Branch}");
         }, 116));
+        top.AddChild(ScreenKit.Small("Build của tôi", () =>
+        {
+            if (_main.Net.LocalSession?.Entity is { } hero) Go(WikiBuilder.BuildId(hero.SectId, hero.Branch));
+        }, 106));
         _search = new LineEdit { PlaceholderText = "Tìm boss, kỹ năng, phụ bản, vật phẩm...", ClearButtonEnabled = true, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         _search.TextChanged += _ => FillTree();
         _search.TextSubmitted += _ => OpenFirstHit();
@@ -84,7 +87,21 @@ public partial class WikiWindow : GameWindow
         Reload();
     }
 
-    public override void OnOpened() => _search.CallDeferred(Control.MethodName.GrabFocus);
+    public override void OnOpened()
+    {
+        _search.CallDeferred(Control.MethodName.GrabFocus);
+        RefreshGear();
+    }
+
+    /// <summary>Trang có thẻ trang bị phải vẽ lại khi mở, vì đồ đang mặc có thể đã đổi từ lần xem trước. Giữ nguyên chỗ đang đọc.</summary>
+    private async void RefreshGear()
+    {
+        if (_book?.Find(_page) is not { } page || !page.Blocks.Any(b => b.Kind is WikiBlockKind.GearSet or WikiBlockKind.Evolution)) return;
+        int at = _scroll.ScrollVertical;
+        ShowPage(_page);
+        for (int i = 0; i < 2; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        if (IsInstanceValid(_scroll)) _scroll.ScrollVertical = at;
+    }
 
     /// <summary>Ô tìm kiếm giữ con trỏ nên HUD bỏ qua phím tắt; riêng phím wiki vẫn phải đóng được cửa sổ.</summary>
     public override void _Input(InputEvent @event)
@@ -97,7 +114,6 @@ public partial class WikiWindow : GameWindow
 
     private void Reload()
     {
-        HotkeyHint = Keybinds.Label("wiki");
         var watch = Stopwatch.StartNew();
         _book = BuildBook();
         GD.Print($"[Wiki] {_book.Pages.Count} trang, dựng trong {watch.ElapsedMilliseconds} ms");
@@ -253,9 +269,10 @@ public partial class WikiWindow : GameWindow
         foreach (var c in _content.GetChildren()) { _content.RemoveChild(c); c.QueueFree(); }
         _blocks.Clear();
         AddTitle(page);
+        var gear = new WikiGearState(_main.Content, _main.Net.LocalSession);
         foreach (var b in page.Blocks)
         {
-            var control = WikiBlockView.Create(b, link => Go(link), LabelWidth);
+            var control = WikiBlockView.Create(b, link => Go(link), LabelWidth, gear);
             _content.AddChild(control);
             _blocks.Add(control);
         }
@@ -275,6 +292,13 @@ public partial class WikiWindow : GameWindow
         text.AddChild(WikiBlockView.Wrapped(page.Subtitle.Length > 0 ? $"{path}  ·  {page.Subtitle}" : path, VlktTheme.FontSmall, UiColors.TextDim));
         head.AddChild(text);
         _content.AddChild(head);
+    }
+
+    /// <summary>Cuộn trang đến vị trí cho trước (dùng khi chụp thử giao diện).</summary>
+    public async void ScrollPage(int y)
+    {
+        for (int i = 0; i < 2; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        _scroll.ScrollVertical = y;
     }
 
     /// <summary>Cuộn tới kết quả tìm và nháy sáng một lần. Đợi hai khung hình để chữ xuống dòng xong, vị trí mới đúng.</summary>

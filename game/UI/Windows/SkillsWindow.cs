@@ -21,7 +21,7 @@ public partial class SkillsWindow : GameWindow
     public SkillsWindow(MainController main)
     {
         _main = main;
-        WindowId = "skills"; WindowTitle = "Kỹ Năng Môn Phái"; HotkeyHint = "K";
+        WindowId = "skills"; WindowTitle = "Kỹ Năng Môn Phái";
         HelpText = "Bấm vào kỹ năng để nâng cấp bằng điểm kỹ năng. Kéo kỹ năng xuống thanh hành động để đổi phím. Mũi tên sáng là đã đủ tiền đề.";
         SetContentSize(new Vector2(650, 650));
     }
@@ -43,7 +43,7 @@ public partial class SkillsWindow : GameWindow
 
         var treeFrame = new PanelContainer { ThemeTypeVariation = "InsetPanel", SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         var scroll = new ScrollContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        _canvas = new SkillTreeCanvas { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _canvas = new SkillTreeCanvas { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, HotkeyOf = id => _main.Hud.NewHud?.Actions.HotkeyFor(id) };
         scroll.AddChild(_canvas);
         treeFrame.AddChild(scroll);
         v.AddChild(treeFrame);
@@ -83,6 +83,8 @@ public partial class SkillsWindow : GameWindow
 /// <summary>Vùng vẽ cây kỹ năng: nền tranh môn phái chìm, đặt ô theo cột nhánh và độ sâu tiền đề, vẽ mũi tên nối.</summary>
 public partial class SkillTreeCanvas : Control
 {
+    /// <summary>Phím đang gán cho kỹ năng trên thanh kỹ năng (null nếu chưa đặt lên thanh).</summary>
+    public System.Func<string, string?>? HotkeyOf { get; init; }
     private const float Cell = 70, GapX = 18, GapY = 34, HeaderH = 30, ColGap = 22;
     private readonly Dictionary<string, ItemSlot> _slots = new();
     private readonly Dictionary<string, Label> _badges = new();
@@ -194,14 +196,14 @@ public partial class SkillTreeCanvas : Control
         QueueRedraw();
     }
 
-    private static string Tip(SkillDefinition k, int lv, bool can, string reason, CombatEntity e, ContentDatabase c)
+    private string Tip(SkillDefinition k, int lv, bool can, string reason, CombatEntity e, ContentDatabase c)
     {
         string status;
         if (lv >= k.MaxLevel) status = "[color=#ffd166]★ Đã đạt cấp tối đa.[/color]";
         else if (can) status = $"[color=#73eb85]▲ Bấm để nâng lên cấp {lv + 1} (tốn {e.SkillPointCostFor(k)} điểm kỹ năng).[/color]";
         else status = $"[color=#ff6b5c]✖ {SkillTooltip.Esc(reason)}[/color]";
         if (!k.IsPassive && lv > 0) status += "\n[color=#9fb5b0]Kéo xuống thanh phím tắt để gán phím.[/color]";
-        return SkillTooltip.Build(k, lv, e, k.Hotkey, status);
+        return SkillTooltip.Build(k, lv, e, HotkeyOf?.Invoke(k.Id), status);
     }
 
     public override void _Draw()

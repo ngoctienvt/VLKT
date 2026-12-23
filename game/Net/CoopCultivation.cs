@@ -215,7 +215,7 @@ public partial class CoopNetworkManager
             (friend.X, friend.Z) = (x - Math.Cos(yaw) * 1.8, z + Math.Sin(yaw) * 1.8);
             friend.FacingDeg = s.Entity.FacingDeg;
             friend.AnimState = SwordFlight.AnimState;
-            s.CompanionWaypoints.Clear();
+            s.CompanionFollow.Reset();
         }
         if (!flight.Landing || flight.Goal != null) return true;
         EndFlight(s);

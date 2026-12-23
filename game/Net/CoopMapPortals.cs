@@ -114,7 +114,7 @@ public partial class CoopNetworkManager
             (friend.X, friend.Z) = ride.Behind(1.6);
             friend.FaceTowards(ride.X, ride.Z);
             friend.AnimState = FerryRide.AnimState;
-            s.CompanionWaypoints.Clear();
+            s.CompanionFollow.Reset();
         }
         if (!ride.Done) return true;
         s.Ferry = null;

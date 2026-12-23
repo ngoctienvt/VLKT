@@ -86,6 +86,47 @@ public class GearStatsTests
     }
 
     [Theory]
+    [InlineData(308, 6101, 6201)]
+    [InlineData(320, 6113, 6213)]
+    [InlineData(449, 6114, 6214)]
+    [InlineData(734, 6118, 6218)]
+    public void PhaQuanUpgradesTheMatchingTuyetTheWeapon(int slotId, int from, int to)
+    {
+        var slot = Db.NpcCatalog.GetShopSlot(slotId)!;
+        var hero = new CombatEntity { Level = 100, ChuyenSinh = 5 };
+        var state = new ProgressionState { ChuyenSinh = 5 };
+        state.CraftResources[EventNpcRules.OreTier10] = state.CraftResources[EventNpcRules.WoodTier10] = 5;
+        var inv = new Inventory { Gold = 500 };
+        inv.AddItem("orig_64_that_thai_linh_lung", 1);
+        inv.AddItem("dg_aa_pha_quan_lenh", 1);
+
+        // Vũ khí Tuyệt Thế của nhánh khác không dùng được và không mất gì.
+        inv.Bag.Add(new ItemInstance { ItemId = $"map_equip_{(from == 6101 ? 6102 : 6101)}" });
+        Assert.False(NpcShopLogic.TryPurchaseOrCraft(slot, hero, inv, state, Db, 1, out _));
+        Assert.Equal(500, inv.Gold);
+        inv.Bag.RemoveAt(inv.Bag.Count - 1);
+
+        inv.Bag.Add(new ItemInstance { ItemId = $"map_equip_{from}", EnhanceLevel = 7, SocketedGems = ["gem_hong_1", "gem_lam_1"] });
+        Assert.True(NpcShopLogic.TryPurchaseOrCraft(slot, hero, inv, state, Db, 1, out var message), message);
+        var made = Assert.Single(inv.Bag);
+        Assert.Equal(to, Db.GearCodeOf(made.ItemId));
+        Assert.Equal(7, made.EnhanceLevel);
+        Assert.Equal(new[] { "gem_hong_1", "gem_lam_1" }, made.SocketedGems);
+        Assert.Equal(0, inv.Gold);
+        Assert.Equal(0, state.CraftResources[EventNpcRules.OreTier10]);
+        Assert.Equal(0, state.CraftResources[EventNpcRules.WoodTier10]);
+    }
+
+    [Fact]
+    public void EveryTuyetTheWeapon_IncludingDrops_CanBecomePhaQuan()
+    {
+        var targets = Db.NpcCatalog.ShopSlots.Values.SelectMany(s => s.UpgradeTargets).ToLookup(x => x.Key, x => Db.GearCodeOf(x.Value));
+        var peerless = Db.Items.Keys.Where(id => Db.GearCodeOf(id) is >= 6101 and <= 6118).ToList();
+        Assert.True(peerless.Count >= 18);
+        Assert.All(peerless, id => Assert.Equal(Db.GearCodeOf(id) + 100, Assert.Single(targets[id])));
+    }
+
+    [Theory]
     [InlineData("orig_576_tang_kiem_tu_kim_mao")]
     [InlineData("map_equip_5301")]
     public void TangKiemUpgradeKeepsEnhancementAndBothSockets(string id)

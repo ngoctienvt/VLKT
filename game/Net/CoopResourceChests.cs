@@ -37,8 +37,7 @@ public partial class CoopNetworkManager
         }
         string regions = string.Join(", ",wave.Select(x=>x.Region).Distinct());
         GD.Print($"[Sandbox] Resource chests: {wave.Length} at {regions}");
-        foreach (long peer in Sessions.Keys)
-            SendSystemMsgToPeer(peer,$"Rương Tài Nguyên xuất hiện ở {regions}.");
+        BroadcastChatAll(ChatFeed.EventSender, $"Rương Tài Nguyên xuất hiện ở {regions}.");
     }
 
     private void BeginChest(PlayerSession player, GroundLoot chest)
@@ -72,14 +71,16 @@ public partial class CoopNetworkManager
             if (FinishGather(player,chest)) BeginGather(player,chest,announce:false);
             return player.OpeningChest != null;
         }
-        if (ResourceChests.TryReward(player.Progression,_rng,out var message))
+        bool opened = ResourceChests.TryReward(player.Progression,_rng,out var message);
+        if (opened)
         {
             GroundLoots.Remove(chest.LootId);
             GD.Print($"[Sandbox] Resource chest claimed by peer {player.PeerId}");
             PushAllPlayerStates();
             OnPlayerStateChanged?.Invoke();
         }
-        SendSystemMsgToPeer(player.PeerId,message);
+        if (opened) SendRewardToPeer(player.PeerId, message);
+        else SendSystemMsgToPeer(player.PeerId,message);
         return false;
     }
 

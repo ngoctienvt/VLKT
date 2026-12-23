@@ -33,6 +33,23 @@ public class PotionTests
         Assert.Empty(bag.Bag);
     }
     [Fact]
+    public void PickerTakesStrongestUsablePotionOfTheRequestedKind()
+    {
+        string? Pick(bool hp) => PotionPicker.Strongest(player, bag, Db.Items, hp)?.ItemId;
+        Assert.Null(Pick(true));
+        bag.AddItem("pot_hp_1"); bag.AddItem("pot_hp_3"); bag.AddItem("pot_hp_2"); bag.AddItem("pot_mp_1"); bag.AddItem("pot_mp_2");
+        player.Level=49;
+        Assert.Equal("pot_hp_1",Pick(true));
+        Assert.Equal("pot_mp_1",Pick(false));
+        player.Level=100;
+        Assert.Equal("pot_hp_2",Pick(true));
+        Assert.Equal("pot_mp_2",Pick(false));
+        player.ChuyenSinh=1;
+        Assert.Equal("pot_hp_3",Pick(true));
+        Drink("pot_hp_3");
+        Assert.Equal("pot_hp_2",Pick(true));
+    }
+    [Fact]
     public void HighestRankRequiresBothLevelAndRebirthAndDeathStopsTicks()
     {
         Assert.Equal(20,Db.Items.Values.Count(x=>x.Potion != null));

@@ -7,12 +7,10 @@ namespace VLKT.UI;
 
 /// <summary>
 /// Thanh đỉnh giữa chuẩn VLKT 2.396:
-/// Trái: 6 phím tắt nhanh (TAB, H, U, N, M, J, P) · Giữa: Banner Lực Chiến đỏ son (có số +/- bay lên) · Phải: Bạc & Vàng.
+/// Banner Lực Chiến đỏ son (có số +/- bay lên), Bạc và Vàng. Nút mở bảng nằm hết ở <see cref="MenuBar"/>.
 /// </summary>
 public partial class CurrencyPanel : HBoxContainer
 {
-    public Action<string>? OnQuickMenu;
-
     private readonly Label _power = ScreenKit.Text("", VlktTheme.FontHeader, Colors.White, true, HorizontalAlignment.Center);
     private readonly Label _silver = ScreenKit.Text("", VlktTheme.FontBody, new Color(0.90f, 0.93f, 0.96f), true);
     private readonly Label _gold = ScreenKit.Text("", VlktTheme.FontBody, UiColors.GoldBright, true);
@@ -22,19 +20,6 @@ public partial class CurrencyPanel : HBoxContainer
     {
         MouseFilter = MouseFilterEnum.Ignore;
         AddThemeConstantOverride("separation", 12);
-
-        // 7 phím tắt nhanh trên đỉnh (chuẩn vị trí bản gốc: TAB, H, U, N, M, J, P), thêm WIKI
-        var quickBox = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkCenter };
-        quickBox.AddThemeConstantOverride("separation", 4);
-        AddQuick(quickBox, "activity", "TAB", "Thời Gian Hoạt Động (TAB)");
-        AddQuick(quickBox, "guild", "H", "Bang Hội (H)");
-        AddQuick(quickBox, "progression", "U", "Tiến Cấp (U)");
-        AddQuick(quickBox, "lichduyet", "N", "Lịch Duyệt & Phúc Lợi (N)");
-        AddQuick(quickBox, "map", "M", "Bản Đồ & Phụ Bản (M)");
-        AddQuick(quickBox, "quests", "J", "Nhiệm Vụ (J)");
-        AddQuick(quickBox, "settings", "P", "Cài Đặt (P)");
-        AddQuick(quickBox, "wiki", "WIKI", "Wiki tra cứu (F5)");
-        AddChild(quickBox);
 
         // Banner Lực Chiến đỏ son ở tâm
         var powerBanner = new PanelContainer { ThemeTypeVariation = "CrimsonBanner", MouseFilter = MouseFilterEnum.Stop, CustomMinimumSize = new Vector2(186, 36) };
@@ -50,22 +35,6 @@ public partial class CurrencyPanel : HBoxContainer
         // 2 ô tiền tệ Bạc / Vàng dạng thẻ ngọc dùng icon PNG gốc của game
         AddChild(MakeCurrencyPill(UiAssets.SilverIconPath, _silver, "[b]Bạc[/b]\nTiền giao dịch cơ bản dùng mua dược phẩm, cường hoá và dịch vụ."));
         AddChild(MakeCurrencyPill(UiAssets.GoldIconPath, _gold, "[b]Vàng[/b]\nTiền quý dùng cho vật phẩm cao cấp và mở rộng."));
-    }
-
-    private void AddQuick(HBoxContainer parent, string id, string label, string tip)
-    {
-        var b = new Button
-        {
-            Text = label,
-            CustomMinimumSize = new Vector2(label.Length > 2 ? 42 : 30, 30),
-            FocusMode = FocusModeEnum.None,
-            ThemeTypeVariation = "SlotButton"
-        };
-        b.AddThemeFontSizeOverride("font_size", VlktTheme.FontTiny);
-        b.AddThemeColorOverride("font_color", UiColors.GoldBright);
-        b.Pressed += () => OnQuickMenu?.Invoke(id);
-        TooltipService.Attach(b, $"[b]{tip}[/b]");
-        parent.AddChild(b);
     }
 
     private static PanelContainer MakeCurrencyPill(string iconPath, Label value, string tip)

@@ -80,7 +80,10 @@ public partial class CoopNetworkManager
             statProcRoll: _rng.NextDouble());
         double dealt = res.IsDodged ? 0 : DamageNegateRules.Apply(mob, res.FinalDamage, _rng);
         if (dealt <= 0) return;
-        mob.CurrentHp = Math.Max(0, mob.CurrentHp - dealt);
+        double before = mob.CurrentHp;
+        mob.CurrentHp = Math.Max(0, before - dealt);
+        Combat?.Sink.Report(hero, mob, before - mob.CurrentHp,
+            new DamageTag(DamageOrigin.JianghuTome, $"mattichgh_{c8}", ElementMult: DamageTag.ElementOf(res, bonus.Kind)));
         OnMobDamaged(mob, hero);
         EmitCombatVfx("attack", (float)mob.X, (float)mob.Z, (float)dealt, res.IsCrit);
         if (!mob.IsAlive)

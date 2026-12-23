@@ -1,149 +1,116 @@
 using System;
-using System.Linq;
 using Godot;
 
 namespace VLKT.UI;
 
 /// <summary>
-/// Cụm góc dưới-phải chuẩn VLKT 2.396:
-/// Dòng đếm ngược báo danh hoạt động phía trên + hàng nút menu chính dùng icon PNG gốc của game + nhóm công cụ test.
+/// Menu chính (dưới-phải), liệt kê các bảng của game (riêng Hoạt Động nằm dưới khung nhân vật). Chỉ năm bảng dùng thường xuyên nằm sẵn trên màn hình;
+/// phần còn lại nằm trong bảng bung của nút "Xem thêm", tự đóng khi chọn, bấm ra ngoài hoặc nhấn Esc.
 /// </summary>
 public partial class MenuBar : VBoxContainer
 {
     public Action<string>? OnMenu;
 
-    private readonly Label _ticker = ScreenKit.Text("", VlktTheme.FontTiny + 1, UiColors.GoldBright, true, HorizontalAlignment.Right);
-    private double _tickerTime;
+    private static readonly (string id, string name, string icon, string what)[] Main =
+    {
+        ("character", "Nhân Vật", "icons/shop/BTNvatpham_33.png", "Trang bị đang mặc, thuộc tính, điểm tiềm năng và danh hiệu."),
+        ("inventory", "Hành Trang", "icons/shop/BTNvatpham_169.png", "Túi đồ, dùng vật phẩm, khảm đá."),
+        ("skills", "Kỹ Năng", "icons/shop/BTNButton_kythuat.png", "Học và nâng chiêu môn phái, kéo chiêu xuống thanh kỹ năng."),
+        ("quests", "Nhiệm Vụ", "icons/shop/BTNvatpham_421.png", "Nhiệm vụ đang làm, có thể nhận và đã xong."),
+        ("map", "Bản Đồ", "icons/shop/BTNvatpham_44.png", "Dịch chuyển giữa các khu vực và vào phụ bản."),
+    };
+    private static readonly (string id, string name, string icon, string what)[] More =
+    {
+        ("mattich", "Mật Tịch", "ui/items/mattich_1_1.png", "Mật tịch môn phái, yếu quyết và mật tịch giang hồ."),
+        ("kinhmach", "Kinh Mạch", "icons/shop/BTNvatpham_396.png", "Đả thông huyệt đạo và dung nạp chân khí."),
+        ("progression", "Tiến Cấp", "icons/shop/chuyensinhan2.png", "Chuyển Sinh, Hoá Cảnh và Kim Xà."),
+        ("lifeskill", "Kỹ Năng Sống", "icons/shop/BTNButtonIcon_cuonghoa.png", "Thu thập nguyên liệu, rèn trang bị, luyện đan."),
+        ("lichduyet", "Lịch Duyệt", "icons/shop/BTNvatpham_142.png", "Cấp Lịch Duyệt, nhận Phúc Lợi, đổi Ngoại Hình và mua ở Kỳ Trân Các."),
+        ("guild", "Bang Hội", "icons/shop/BTNvatpham_84.png", "Thông tin bang, thành viên và phúc lợi bang."),
+        ("ride", "Thú Cưỡi", "icons/cosmetics/BTNicon_thucuoi1.png", "Lên hoặc xuống thú cưỡi. Chọn thú trong Lịch Duyệt, mục Ngoại Hình."),
+        ("companion", "Đồng Hành", "icons/cosmetics/Pet_icon26.png", "Gọi hoặc giải tán người bạn đồng hành."),
+        ("wiki", "Wiki", "ui/items/mattich_2_1.png", "Tra cứu vật phẩm, quái, phụ bản và cách chơi ngay trong game."),
+        ("settings", "Cài Đặt", "icons/shop/STIButton_CoQuan.png", "Âm thanh, đồ hoạ, giao diện và đổi phím tắt."),
+        ("pause", "Menu", "icons/shop/BTNvatpham_158.png", "Lưu game, về Biện Kinh, xem phím tắt, thoát."),
+    };
+
+    private static readonly Vector2 MainSize = new(70, 48);
+    private const int MainIcon = 26, MoreColumns = 2;
+
+    private readonly PanelContainer _more = new() { ThemeTypeVariation = "HudPanel", Visible = false };
+
+    /// <summary>Nút chữ, không icon: đây là chỗ mở thêm chứ không phải một bảng như các nút bên cạnh.</summary>
+    private readonly Button _moreToggle = new() { Text = ClosedText, CustomMinimumSize = new Vector2(100, MainSize.Y), FocusMode = FocusModeEnum.None, ThemeTypeVariation = "SlotButton" };
+    private const string ClosedText = "Xem thêm ▲", OpenText = "Thu gọn ▼";
+
+    public bool MoreOpen
+    {
+        get => _more.Visible;
+        set { _more.Visible = value; _moreToggle.Text = value ? OpenText : ClosedText; }
+    }
 
     public override void _Ready()
     {
         MouseFilter = MouseFilterEnum.Ignore;
         AddThemeConstantOverride("separation", 4);
 
-        _ticker.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        _ticker.MouseFilter = MouseFilterEnum.Stop;
-        TooltipService.Attach(_ticker, "[b]Lịch Báo Danh Hoạt Động[/b]\nBấm [color=#ffd166]TAB[/color] để mở bảng Thời Gian Hoạt Động đầy đủ.");
-        _ticker.GuiInput += e =>
+        var grid = new GridContainer { Columns = MoreColumns };
+        grid.AddThemeConstantOverride("h_separation", 2);
+        grid.AddThemeConstantOverride("v_separation", 2);
+        foreach (var item in More) grid.AddChild(MoreButton(item));
+        _more.SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
+        _more.AddChild(grid);
+        AddChild(_more);
+
+        var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ShrinkEnd };
+        row.AddThemeConstantOverride("separation", 2);
+        foreach (var (id, name, icon, what) in Main)
         {
-            if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
-                OnMenu?.Invoke("activity");
-        };
-        AddChild(_ticker);
-
-        var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, Alignment = AlignmentMode.End };
-        row.AddThemeConstantOverride("separation", 4);
-
-        // 6 nút cốt lõi theo đúng thứ tự VLKT 2.396 + Kinh Mạch — dùng icon PNG gốc từ data/raw
-        AddIconBtn(row, "character", "Nhân Vật", "B", "icons/shop/KX_cuonghoa_ao.png");
-        AddIconBtn(row, "inventory", "Hành Trang", "I", "icons/shop/BTNruonghoatbat1.png");
-        AddIconBtn(row, "skills", "Kỹ Năng", "K", "icons/shop/BTNButton_kythuat.png");
-        AddIconBtn(row, "mattich", "Mật Tịch", "Y", "ui/items/mattich_1_1.png");
-        AddIconBtn(row, "lifeskill", "K.N Sống", "O", "icons/shop/BTNButtonIcon_cuonghoa.png");
-        AddIconBtn(row, "quests", "Nhiệm Vụ", "J", "icons/shop/BTNButton_baodanh.png");
-        AddIconBtn(row, "kinhmach", "Kinh Mạch", "L", "icons/shop/BTNthuongchuyensinh1.png");
-
-        var sep = new ColorRect { Color = new Color(UiColors.Jade, 0.5f), CustomMinimumSize = new Vector2(2, 42), SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore };
-        row.AddChild(sep);
-
-        AddTestBtn(row, "test_sect", "Phái", "Đổi Phái nhanh", "F8");
-        AddTestBtn(row, "test_home", "Về", "Về Biện Kinh", "");
-        AddTestBtn(row, "test_save", "Lưu", "Lưu nhân vật (-save)", "");
+            var b = MainButton(name, icon, id);
+            b.Pressed += () => Choose(id);
+            b.Describe(() => name, () => what);
+            row.AddChild(b);
+        }
+        _moreToggle.AddThemeFontSizeOverride("font_size", VlktTheme.FontTiny);
+        _moreToggle.AddThemeColorOverride("font_color", UiColors.GoldBright);
+        _moreToggle.AddThemeStyleboxOverride("normal", QuietBox());
+        _moreToggle.Pressed += () => MoreOpen = !MoreOpen;
+        row.AddChild(_moreToggle);
         AddChild(row);
-        UpdateTicker();
     }
 
-    public override void _Process(double delta)
+    private static StyleBoxFlat QuietBox() => VlktTheme.Flat(new Color(UiColors.SlotBg, 0.45f), Colors.Transparent, 3, 0, 2, 2);
+
+    /// <summary>Nền mờ, không viền để hàng nút chìm vào cảnh; rê chuột mới sáng lên.</summary>
+    private static HudButton MainButton(string name, string icon, string action)
     {
-        if (!IsVisibleInTree()) return;
-        _tickerTime += delta;
-        if (_tickerTime >= 1.0)
+        var b = new HudButton(name, icon, action, MainSize, MainIcon);
+        b.AddThemeStyleboxOverride("normal", QuietBox());
+        return b;
+    }
+
+    private HudEntryButton MoreButton((string id, string name, string icon, string what) item)
+    {
+        var b = new HudEntryButton(item.id, item.name, item.icon, item.what);
+        b.Pressed += () => Choose(item.id);
+        return b;
+    }
+
+    private void Choose(string id)
+    {
+        MoreOpen = false;
+        OnMenu?.Invoke(id);
+    }
+
+    public override void _Input(InputEvent @event)
+    {
+        if (!MoreOpen || !IsVisibleInTree()) return;
+        if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
-            _tickerTime = 0;
-            UpdateTicker();
+            MoreOpen = false;
+            GetViewport().SetInputAsHandled();
         }
-    }
-
-    private void UpdateTicker()
-    {
-        var now = Time.GetTicksMsec() / 1000;
-        string Fmt(ulong periodSec, ulong offsetSec)
-        {
-            ulong rem = periodSec - ((now + offsetSec) % periodSec);
-            return $"{rem / 60:D2}m : {rem % 60:D2}s";
-        }
-        _ticker.Text =
-            $"- Thái Hư Huyền Cảnh báo danh: {Fmt(900, 380)}\n" +
-            $"- Sát Thủ Đường báo danh: {Fmt(900, 320)}\n" +
-            $"- Lương Sơn Bạc báo danh: {Fmt(600, 320)}";
-    }
-
-    private void AddIconBtn(HBoxContainer row, string id, string name, string defaultHk, string iconPath)
-    {
-        var b = new Button
-        {
-            CustomMinimumSize = new Vector2(64, 54),
-            ClipContents = true,
-            FocusMode = FocusModeEnum.None,
-            ThemeTypeVariation = "SlotButton"
-        };
-        var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, Alignment = BoxContainer.AlignmentMode.Center };
-        v.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        v.AddThemeConstantOverride("separation", 1);
-
-        var tex = UiAssets.Load(iconPath);
-        var ic = new TextureRect
-        {
-            Texture = tex,
-            CustomMinimumSize = new Vector2(34, 34),
-            SizeFlagsHorizontal = SizeFlags.ShrinkCenter,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        // Tên nằm gọn dưới icon (cắt nếu dài), phím tắt là nhãn nhỏ ở góc trên phải: trước đây "Tên(Phím)" rộng hơn nút nên chữ các nút đè lên nhau.
-        var lbl = ScreenKit.Text(name, VlktTheme.FontTiny - 1, UiColors.GoldBright, true, HorizontalAlignment.Center);
-        lbl.MouseFilter = MouseFilterEnum.Ignore;
-        lbl.ClipText = true;
-        lbl.CustomMinimumSize = new Vector2(60, 0);
-        var hkLbl = ScreenKit.Text("", VlktTheme.FontTiny - 2, Colors.White, true, HorizontalAlignment.Right);
-        hkLbl.MouseFilter = MouseFilterEnum.Ignore;
-        hkLbl.SetAnchorsAndOffsetsPreset(LayoutPreset.TopRight);
-        hkLbl.OffsetLeft = -24; hkLbl.OffsetRight = -3; hkLbl.OffsetTop = 1; hkLbl.OffsetBottom = 14;
-
-        void SyncLabel()
-        {
-            string hk = Keybinds.Defaults.Any(d => d.action == id) ? Keybinds.Label(id) : defaultHk;
-            hkLbl.Text = hk;
-        }
-        SyncLabel();
-        if (Keybinds.Defaults.Any(d => d.action == id)) Keybinds.Changed += () => { if (IsInstanceValid(hkLbl)) SyncLabel(); };
-
-        v.AddChild(ic);
-        v.AddChild(lbl);
-        b.AddChild(v);
-        b.AddChild(hkLbl);
-        b.Pressed += () => OnMenu?.Invoke(id);
-        TooltipService.Attach(b, () =>
-        {
-            string hk = Keybinds.Defaults.Any(d => d.action == id) ? Keybinds.Label(id) : defaultHk;
-            return $"[b]{name}[/b]" + (hk.Length > 0 ? $"  [color=#ffd166]({hk})[/color]" : "");
-        });
-        row.AddChild(b);
-    }
-
-    private void AddTestBtn(HBoxContainer row, string id, string label, string name, string hotkey)
-    {
-        var b = new Button
-        {
-            Text = label,
-            CustomMinimumSize = new Vector2(38, 52),
-            FocusMode = FocusModeEnum.None,
-            ThemeTypeVariation = "SlotButton"
-        };
-        b.AddThemeFontSizeOverride("font_size", VlktTheme.FontTiny);
-        b.AddThemeColorOverride("font_color", UiColors.Warn);
-        b.Pressed += () => OnMenu?.Invoke(id);
-        TooltipService.Attach(b, $"[b]{name}[/b]" + (hotkey.Length > 0 ? $"  [color=#ffd166]({hotkey})[/color]" : "") + "\n[color=#ffa633]Công cụ test[/color]");
-        row.AddChild(b);
+        // Bấm ra ngoài thì đóng nhưng không nuốt cú bấm, để vẫn đánh hoặc di chuyển được ngay.
+        else if (@event is InputEventMouseButton { Pressed: true } && !GetGlobalRect().HasPoint(GetGlobalMousePosition())) MoreOpen = false;
     }
 }

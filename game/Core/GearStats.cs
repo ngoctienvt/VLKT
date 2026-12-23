@@ -34,7 +34,9 @@ public static class GearStats
             yield return m with { Source = $"equip:{def.Id}", Value = value };
         }
         foreach (string id in inst.SocketedGems)
-            if (catalog.TryGetValue(id, out var gem))
+            if (GemRules.TryParse(id, out int type, out int grade))
+                foreach (var m in GemRules.Modifiers(def.Slot, type, grade)) yield return m;
+            else if (catalog.TryGetValue(id, out var gem))
                 foreach (var m in gem.BaseModifiers)
                     yield return m with { Source = $"gem:{id}" };
     }

@@ -325,29 +325,6 @@ public sealed class Inventory
         Bag.AddRange(sorted);
     }
 
-    public bool TrySocketGem(string equipInstanceId, string gemItemId, IReadOnlyDictionary<string, ItemDefinition> catalog, out string error)
-    {
-        var eq = Equipped.Values.Concat(Bag).FirstOrDefault(i => i.InstanceId == equipInstanceId);
-        if (eq == null || !catalog.TryGetValue(eq.ItemId, out var eqDef)) { error = "Không tìm thấy trang bị."; return false; }
-        if (eq.SocketedGems.Count >= eqDef.MaxSockets) { error = "Trang bị đã kín lỗ khảm."; return false; }
-        if (!catalog.TryGetValue(gemItemId, out var gemDef) || !gemDef.IsGem) { error = "Vật phẩm không phải đá khảm."; return false; }
-        if (!RemoveItem(gemItemId, 1)) { error = "Không có đá khảm trong túi."; return false; }
-
-        eq.SocketedGems.Add(gemItemId);
-        error = "";
-        return true;
-    }
-
-    public bool TryEnhance(string equipInstanceId, int silverCost, out string error)
-    {
-        var eq = Equipped.Values.Concat(Bag).FirstOrDefault(i => i.InstanceId == equipInstanceId);
-        if (eq == null) { error = "Không tìm thấy trang bị."; return false; }
-        if (eq.EnhanceLevel >= 15) { error = "Đã đạt cường hóa tối đa (+15)."; return false; }
-        if (!TrySpendSilver(silverCost)) { error = $"Cần {silverCost} bạc (thiếu bạc sẽ dùng vàng bù)."; return false; }
-        eq.EnhanceLevel++;
-        error = "";
-        return true;
-    }
 
     public List<StatModifier> CollectEquipmentModifiers(
         IReadOnlyDictionary<string, ItemDefinition> catalog,

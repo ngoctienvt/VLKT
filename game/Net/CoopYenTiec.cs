@@ -22,7 +22,7 @@ public partial class CoopNetworkManager
             _chefExpireAt = _yenTiecClock + YenTiecRules.ChefLifetimeSeconds;
             var (cx, cy) = YenTiecRules.LaCenter;
             SetEventNpc(new EventNpc("yentiec_chef", "n097", "Đầu Bếp Bang Hội", (float)(cx / 64.0), (float)(-cy / 64.0)));
-            BroadcastChatAll("[Hệ thống]", "Đầu Bếp Bang Hội xuất hiện tại Nam Biện Kinh !");
+            BroadcastChatAll(ChatFeed.EventSender, "Đầu Bếp Bang Hội xuất hiện tại Nam Biện Kinh !");
         }
         if (_chefExpireAt > 0 && _yenTiecClock >= _chefExpireAt)
         {
@@ -43,7 +43,7 @@ public partial class CoopNetworkManager
                 EventItemRules.GiveChanKhi(s.Progression, (long)r.ChanKhi);
                 s.Progression.HiepNghia = (int)Math.Min(180L * RepeatableQuestConst.Fh, (long)s.Progression.HiepNghia + r.CongHien);
                 SendSystemMsgToPeer(peer, $"Thời gian yến tiệc bang hội còn lại: {(f.TicksLeft - 1) * 10} giây{(f.Bonus > 0 ? ". Đã sử dụng Thiên Đao Tửu." : ".")}");
-                SendSystemMsgToPeer(peer, $"Từ yến tiệc bang hội nhận được {r.Exp:N0} kinh nghiệm, {r.ChanKhi:N0} chân khí, {r.CongHien} cống hiến bang.");
+                SendSystemMsgToPeer(peer, $"Từ yến tiệc bang hội nhận được {ExperienceRate.Of(r.Exp):N0} kinh nghiệm, {r.ChanKhi:N0} chân khí, {r.CongHien} cống hiến bang.");
             }
             if (--f.TicksLeft <= 0) EndFeast(peer, s, f);
         }

@@ -60,6 +60,7 @@ public partial class CoopNetworkManager
     private void ClearDungeonRun()
     {
         ClearDungeonMobs(includeBosses: true);
+        SettleBossMeters();
         ClearDungeonChests();
         ClearDungeonFixtures();
         _stageGather.Stop();

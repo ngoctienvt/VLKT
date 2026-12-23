@@ -26,7 +26,7 @@ public partial class CoopNetworkManager
             long gain = KillExperience.For(target, s.Entity.Level, s.Progression.ChuyenSinh, s.Entity.GetEffectiveStats().ExpBonusPct);
             gain = KyTranCacRules.KillExp(s.Progression, gain);
             s.Progression.AddExp(s.Entity, gain, out int levels);
-            if (shared) SendSystemMsgToPeer(s.PeerId, $"Hạ {mob.Name}: +{gain:N0} kinh nghiệm.");
+            if (shared) SayReward(s.PeerId, $"Hạ {mob.Name}: +{ExperienceRate.Of(gain):N0} kinh nghiệm.");
             if (levels > 0) AnnounceLevelUp(s, levels);
         }
     }

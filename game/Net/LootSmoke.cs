@@ -68,6 +68,8 @@ public partial class CoopNetworkManager
         {
             Expect("one copy picked up by each client", players.All(p => p.Inventory.Bag.Any(i => _lootSmokeItems[p.PeerId].Contains(i.ItemId))));
             GroundLoots.Clear();
+            ExpectThrownItemChangesHands(players[0], players[1]);
+            GroundLoots.Clear();
             var at = players[0].Entity;
             var bossProbe = new CombatEntity { Id = "loot_probe_boss", UnitTypeId = "n0E7", IsBoss = true, X = at.X, Z = at.Z };
             for (int i = 0; i < 20; i++) ApplyWorldBossReward(players[0], bossProbe, BoPhiYenRules.Reward(5, _rng), () => BoPhiYenRules.Reward(5, _rng));
@@ -101,6 +103,29 @@ public partial class CoopNetworkManager
 
     private readonly System.Collections.Generic.Dictionary<long, System.Collections.Generic.HashSet<string>> _lootSmokeItems = new();
     private bool _lootSmokeFailed;
+
+    /// <summary>Người này thả, người kia nhặt: đồ cường hoá giữ nguyên, thuốc không bị tự hút lại.</summary>
+    private void ExpectThrownItemChangesHands(PlayerSession giver, PlayerSession taker)
+    {
+        (taker.Entity.X, taker.Entity.Z) = (giver.Entity.X, giver.Entity.Z);
+        string gear = Content.Items.Values.First(i => i.Slot == EquipSlot.Weapon).Id;
+        string potion = Content.Items.Values.First(i => i.Slot == EquipSlot.None && AutoPickupRules.IsHpMpPotion(i)).Id;
+        var sword = new ItemInstance { ItemId = gear, EnhanceLevel = 7 };
+        var stack = new ItemInstance { ItemId = potion, Quantity = 5 };
+        giver.Inventory.Bag.Add(sword);
+        giver.Inventory.Bag.Add(stack);
+        GD.Print("[LootSmoke] " + ExecuteUiAction(giver.PeerId, "drop", sword.InstanceId, "", 1).Message);
+        GD.Print("[LootSmoke] " + ExecuteUiAction(giver.PeerId, "drop", stack.InstanceId, "", 3).Message);
+        TickAutoPickup();
+        var thrown = GroundLoots.Values.Where(l => l.Thrown != null).ToList();
+        Expect("thrown items stay on the ground and both players see them", thrown.Count == 2 && stack.Quantity == 2
+            && thrown.All(l => CanSeeLoot(giver, l) && CanSeeLoot(taker, l)));
+        int potions = taker.Inventory.CountOf(potion);
+        foreach (var l in thrown) HandlePickupLoot(taker.PeerId, l.LootId);
+        Expect("teammate picks up the thrown items", taker.Inventory.CountOf(potion) == potions + 3
+            && taker.Inventory.Bag.Any(i => i.ItemId == gear && i.EnhanceLevel == 7)
+            && !giver.Inventory.Bag.Contains(sword) && GroundLoots.Values.All(l => l.Thrown == null));
+    }
 
     private void ExpectSameLoot(string label, System.Collections.Generic.List<PlayerSession> players)
     {
@@ -140,7 +165,8 @@ public partial class CoopNetworkManager
     {
         string probe = "loot_probe_" + Guid.NewGuid().ToString("N")[..6];
         bool requested = false;
-        string picked = "";
+        string picked = "", bossReward = "";
+        OnChatMessage += (sender, text) => { if (sender == ChatFeed.RewardSender && text.StartsWith("Hạ ")) bossReward = text; };
         OnStateSnapshotReceived += payload =>
         {
             var rows = payload.Split(';').Where(r => r.StartsWith("L|") && !r.EndsWith("|I06W") && !r.Contains("|gather")).Select(r => r.Split('|')).ToList();
@@ -155,7 +181,8 @@ public partial class CoopNetworkManager
             }
             if (picked != "" && LocalSession?.Inventory.Bag.Any(i => i.ItemId == picked) == true)
             {
-                GD.Print($"[LootSmoke] CLIENT PASS picked {picked}");
+                Expect("boss reward line reached this client: " + bossReward, bossReward != "");
+                if (!_lootSmokeFailed) GD.Print($"[LootSmoke] CLIENT PASS picked {picked}");
                 picked = "";
             }
         };

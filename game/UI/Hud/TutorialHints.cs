@@ -9,13 +9,13 @@ namespace VLKT.UI;
 public partial class TutorialHints : PanelContainer
 {
     // (nội dung, neo ngang 0..1, neo dọc 0..1, mũi tên chỉ vào vùng nào)
-    private static readonly (string text, float ax, float ay, string where)[] Steps =
+    private static (string text, float ax, float ay, string where)[] Steps => new (string, float, float, string)[]
     {
         ("Chuột phải lên mặt đất để di chuyển nhân vật.", 0.5f, 0.55f, ""),
-        ("Chuột phải lên quái để tấn công. Nhấn A rồi bấm vào quái để tấn công theo hướng chỉ định.", 0.5f, 0.55f, ""),
-        ("Nhấn Q W E R D F Z X C T để dùng chiêu. Kéo kỹ năng từ cửa sổ Kỹ Năng (K) vào thanh này để đổi ô.", 0.5f, 0.80f, "▼ Thanh kỹ năng"),
+        ($"Chuột phải lên quái để tấn công. Nhấn {Keybinds.Label("attack_move")} rồi bấm vào quái để tấn công theo hướng chỉ định.", 0.5f, 0.55f, ""),
+        ($"Phím in trên góc mỗi ô là phím dùng chiêu đó. Mở bảng Kỹ Năng ({Keybinds.Label("skills")}) và kéo chiêu vào thanh này để đổi ô.", 0.5f, 0.80f, "▼ Thanh kỹ năng"),
         ("Bấm vào NPC có dấu ! vàng để nhận nhiệm vụ, dấu ? xanh để trả nhiệm vụ.", 0.5f, 0.45f, ""),
-        ("Nhấn I mở Hành Trang, B mở Nhân Vật, M mở Bản Đồ. Gõ /help trong khung chat để xem các lệnh.", 0.82f, 0.80f, "Menu ở góc dưới phải ▶"),
+        ("Các bảng mở từ menu này, bấm Xem thêm để xem đủ. Phím tắt in ngay trên nút, đổi phím trong Cài Đặt.", 0.82f, 0.80f, "Menu ở góc dưới phải ▶"),
     };
 
     private int _step;

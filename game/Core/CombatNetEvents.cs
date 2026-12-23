@@ -7,7 +7,7 @@ namespace VLKT.Core;
 /// <summary>Phiên bản giao thức chiến đấu co-op. Tăng khi đổi định dạng sự kiện; host từ chối client lệch bản.</summary>
 public static class NetProtocol
 {
-    public const int Version = 11; // Vết đánh thường của nhân vật (herohit).
+    public const int Version = 12; // Bảng đo sát thương boss phụ bản (RpcBossMeters).
 }
 
 public readonly record struct ScatterPoint(double X, double Z);

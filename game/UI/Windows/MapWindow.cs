@@ -13,18 +13,19 @@ public partial class MapWindow : GameWindow
 {
     private readonly MainController _main;
     private readonly VBoxContainer _zones = new(), _dungeons = new(), _exploration = new();
+    private TabContainer _tabs = null!;
 
     public MapWindow(MainController main)
     {
         _main = main;
-        WindowId = "map"; WindowTitle = "Bản Đồ & Phụ Bản"; HotkeyHint = "M";
+        WindowId = "map"; WindowTitle = "Bản Đồ & Phụ Bản";
         HelpText = "Chọn khu vực để dịch chuyển. Phụ bản: số đỏ là yêu cầu bạn chưa đạt. Địa Ngục là chế độ khó cần Chuyển Sinh cao hơn.";
         SetContentSize(new Vector2(640, 600));
     }
 
     protected override void Build()
     {
-        var tabs = new TabContainer
+        _tabs = new TabContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
@@ -33,15 +34,17 @@ public partial class MapWindow : GameWindow
         _zones.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; z.AddChild(_zones);
         var d = new ScrollContainer { Name = "Phụ bản", HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         _dungeons.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; d.AddChild(_dungeons);
-        tabs.AddChild(z); tabs.AddChild(d);
+        _tabs.AddChild(z); _tabs.AddChild(d);
         if (_main.Net.Exploration != null)
         {
             var k = new ScrollContainer { Name = "Khám phá", HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
             _exploration.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; k.AddChild(_exploration);
-            tabs.AddChild(k);
+            _tabs.AddChild(k);
         }
-        Body.AddChild(tabs);
+        Body.AddChild(_tabs);
     }
+
+    public void ShowDungeons() => _tabs.CurrentTab = 1;
 
     public override void Refresh()
     {

@@ -44,7 +44,7 @@ public partial class CoopNetworkManager
         _bpySummoner = s.PeerId;
         _bpyTier = cs;
         _bpyAge = 0;
-        BroadcastChatAll("[Hệ thống]", $"Bộ Phi Yên xuất hiện ở Dã Trư Lâm do {s.Entity.Name} triệu hồi!!!");
+        BroadcastChatAll(ChatFeed.EventSender, $"Bộ Phi Yên xuất hiện ở Dã Trư Lâm do {s.Entity.Name} triệu hồi!!!");
         return "";
     }
 
@@ -59,7 +59,7 @@ public partial class CoopNetworkManager
         {
             Mobs.Remove(_bpyMobId);
             _bpyMobId = null;
-            BroadcastChatAll("[Hệ thống]", "Bộ Phi Yên đã biến mất!");
+            BroadcastChatAll(ChatFeed.EventSender, "Bộ Phi Yên đã biến mất!");
         }
     }
 
@@ -70,7 +70,7 @@ public partial class CoopNetworkManager
         _bpyMobId = null;
         var summoner = Sessions.TryGetValue(_bpySummoner, out var sm) ? sm : null;
         string who = summoner?.Entity.Name ?? killer.Entity.Name;
-        BroadcastChatAll("[Hệ thống]", $"Đội ngũ của {who} tại Dã Trư Lâm đánh bại Bộ Phi Yên chuyển sinh {_bpyTier} nhận được phần thưởng cao quý!");
+        BroadcastChatAll(ChatFeed.EventSender, $"Đội ngũ của {who} tại Dã Trư Lâm đánh bại Bộ Phi Yên chuyển sinh {_bpyTier} nhận được phần thưởng cao quý!");
         var rw = BoPhiYenRules.Reward(_bpyTier, _rng);
         ApplyWorldBossReward(summoner ?? killer, mob, rw, () => BoPhiYenRules.Reward(_bpyTier, _rng));
         if (summoner != null)
@@ -79,7 +79,7 @@ public partial class CoopNetworkManager
             var env = BuildRepeatableEnv(summoner);
             if (tt > 0) EventItemRules.GiveStone(env, 2, tt);
             summoner.Progression.AddPoint("hiep_nghia", hn);
-            SendSystemMsgToPeer(summoner.PeerId, $"Nhận được {tt} Thiên Thạch, {hn} hiệp nghĩa!");
+            SayReward(summoner.PeerId, $"Nhận được {tt} Thiên Thạch, {hn} hiệp nghĩa!");
         }
         return true;
     }

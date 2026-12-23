@@ -6,6 +6,9 @@ public sealed record MatchReward(int Points,int Gold,int Energy,int Merit,int Gu
     public int GemGrade { get; init; }
     public string[] GemNames { get; init; } = Array.Empty<string>();
 
+    /// <summary>xih4: mốc nào cũng cộng 100 cống hiến bang.</summary>
+    public const int ContributionPerClaim = 100;
+
     public bool Claim(ProgressionState state, Inventory inv, ContentDatabase db, int qty, out string message)
     {
         string key=HoatBatRules.ClaimKey(Points);
@@ -48,8 +51,9 @@ public sealed record MatchReward(int Points,int Gold,int Energy,int Merit,int Gu
         state.ChanKhi+=Energy;
         state.DanhVong+=Points;
         state.CongTrang+=Merit;
+        state.AddPoint("hiep_nghia",ContributionPerClaim);
         state.ClaimedRewards.Add(key);
-        message=$"Mốc {Points} hoạt bát: {Energy} chân khí, {Points} danh vọng, {Merit} công trạng, " + message;
+        message=$"Mốc {Points} hoạt bát: {Energy} chân khí, {Points} danh vọng, {Merit} công trạng, {ContributionPerClaim} cống hiến bang, " + message;
         if (Points==HoatBatRules.CycleLength)
         {
             int gift = HoatBatRules.StartNextCycle(state);

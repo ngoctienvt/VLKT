@@ -392,11 +392,11 @@ public sealed partial class CombatWorld
                 }
                 if (h == 0)
                     foreach (var debuff in eff.PreDamageDebuffs)
-                        GiveBuff(p.Caster, v, debuff, null);
+                        GiveBuff(p.Caster, v, debuff, null, p.Skill.Id, StrikeTag(p).PetUnit);
                 double directLoss = h == 0 && eff.ApplyHpLossBeforeRoll && !v.Invulnerable
                     && eff.TargetHpLossPct is > 0 and < 1 && !(eff.TargetHpLossNonBoss && v.IsBoss)
                     && (eff.TargetHpLossChancePct >= 100 || Rng.NextDouble() * 100 < eff.TargetHpLossChancePct) ? eff.TargetHpLossPct : 0;
-                if (directLoss > 0) v.CurrentHp *= 1 - directLoss;
+                if (directLoss > 0) LoseHpPct(p, v, directLoss);
                 var atk = p.Caster.GetEffectiveStats();
                 // Coating already captured Ot at application; OO and oQ remain live per tick.
                 if (p.EffectIndex == -1) { atk = atk.Clone(); atk.DocSat = 0; }
@@ -461,10 +461,11 @@ public sealed partial class CombatWorld
                     double spMax = sp.GetEffectiveStats().MaxHp;
                     sp.CurrentHp = Math.Min(spMax, sp.CurrentHp + eff.SourcePetHealPctMaxHp * spMax + eff.SourcePetHealPctOfFlat * flat);
                 }
-                if (h == 0 && lossLands && !eff.ApplyHpLossBeforeRoll && eff.TargetHpLossPct > 0 && !v.Invulnerable) v.CurrentHp *= 1.0 - eff.TargetHpLossPct;
-                bool killed = !dr.IsDodged && !noDamage && dealt > 0 && Sink.Apply(p.Caster, v, dealt, p.Skill.Id);
+                if (h == 0 && lossLands && !eff.ApplyHpLossBeforeRoll && eff.TargetHpLossPct > 0 && !v.Invulnerable) LoseHpPct(p, v, eff.TargetHpLossPct);
+                bool killed = !dr.IsDodged && !noDamage && dealt > 0 && Sink.Apply(p.Caster, v, dealt, p.Skill.Id,
+                    StrikeTag(p) with { IsDot = p.EffectIndex == -1, ElementMult = DamageTag.ElementOf(dr, eff.DamageKind, eff.Quang) });
                 if (h == 0 && lossLands && !killed && !v.Invulnerable && eff.PostDamageHpLossPct > 0)
-                    v.CurrentHp *= 1.0 - eff.PostDamageHpLossPct;
+                    LoseHpPct(p, v, eff.PostDamageHpLossPct);
                 // Phản đòn sát thương kỹ năng (DtJ = 93: La Hán Trận, Càn Khôn Đại Na Di).
                 if (dealt > 0 && def.ReflectDamagePct > 0 && p.Caster.IsAlive && !ReferenceEquals(p.Caster, v))
                     Sink.Apply(v, p.Caster, dealt * def.ReflectDamagePct, "reflect");
@@ -475,7 +476,7 @@ public sealed partial class CombatWorld
                 // Né: không sát thương, không mất sinh lực / nội lực, buff có lợi không áp; debuff (khống chế) vẫn dính
                 // vì trong JASS các zz? gọi độc lập với VrK.
                 bool dodged = dr.IsDodged;
-                void Give(BuffDefinition b) { if (!dodged || b.IsDebuff) GiveBuff(p.Caster, v, b, null); }
+                void Give(BuffDefinition b) { if (!dodged || b.IsDebuff) GiveBuff(p.Caster, v, b, null, p.Skill.Id, StrikeTag(p).PetUnit); }
                 if (eff.Buff != null)
                 {
                     var lb = LeveledBuff(p.Caster, eff, p.Level);
@@ -506,7 +507,7 @@ public sealed partial class CombatWorld
                 double hpLoss = eff.NonBossTargetHpLossPct + eff.NonBossTargetHpLossPerLevel * p.Level;
                 if (h == 0 && !dodged && hpLoss > 0 && !v.IsBoss && !v.Invulnerable
                     && v.CurrentHp / Math.Max(1.0, def.MaxHp) > hpLoss)
-                    v.CurrentHp *= 1.0 - hpLoss;
+                    LoseHpPct(p, v, hpLoss);
                 if (h == 0 && eff.CasterHealPerHitChancePct > 0 && Rng.NextDouble() * 100 < eff.CasterHealPerHitChancePct)
                     HealPct(p.Caster, eff.CasterHealPerHitPctMaxHp);
                 if (h == 0 && eff.CasterBuffPerHit is { } cbh && eff.CasterBuffPerHitChancePct > 0
@@ -631,6 +632,20 @@ public sealed partial class CombatWorld
                 Skill = parent.Skill, Effect = poison, Caster = caster, Target = victim, Level = level,
                 DueAt = Time + tick, Wave = tick - 1, TotalWaves = 3, CenterX = victim.X, CenterZ = victim.Z
             });
+    }
+
+    private static DamageTag StrikeTag(PendingStrike p)
+    {
+        var pet = p.SourcePet ?? p.VisualPet ?? p.CreditPet;
+        return new DamageTag(pet != null ? DamageOrigin.Pet : DamageOrigin.Skill, p.Skill.Id, pet?.UnitTypeId ?? "");
+    }
+
+    /// <summary>SetUnitState của map gốc: trừ pct sinh lực hiện có, đứng ngoài cổng sát thương nên phải tự báo thống kê.</summary>
+    private void LoseHpPct(PendingStrike p, CombatEntity victim, double pct)
+    {
+        double before = victim.CurrentHp;
+        victim.CurrentHp *= 1.0 - pct;
+        Sink.Report(p.Caster, victim, before - victim.CurrentHp, StrikeTag(p) with { IsHpLoss = true });
     }
 
     private static BuffDefinition StunBuff(double seconds) => new()

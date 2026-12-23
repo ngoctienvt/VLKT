@@ -185,13 +185,26 @@ public partial class NpcDialogWindow : GameWindow
         }
     }
 
+    private const int OptionFontSize = 14;
+    private const float OptionWidth = 360, OptionPadX = 10, OptionPadY = 7;
+
+    /// <summary>Chiều cao ô vừa đủ cho mô tả đã xuống dòng (đo ở bề rộng nhỏ nhất của ô).</summary>
+    private static float OptionHeight(string title, string desc)
+    {
+        var font = UiAssets.Font ?? ThemeDB.FallbackFont;
+        float inner = OptionWidth - 2 * OptionPadX;
+        float Lines(string text) => font.GetMultilineStringSize(text, HorizontalAlignment.Left, inner, OptionFontSize).Y;
+        float height = Lines($"- {title}:") + (string.IsNullOrWhiteSpace(desc) ? 0 : Lines(desc));
+        return Mathf.Max(38, Mathf.Ceil(height) + 2 * OptionPadY);
+    }
+
     private static Button CreateMenuOptionButton(string title, string desc)
     {
         var btn = new Button
         {
             FocusMode = Control.FocusModeEnum.None,
             Alignment = HorizontalAlignment.Left,
-            CustomMinimumSize = new Vector2(360, string.IsNullOrWhiteSpace(desc) ? 38 : 54),
+            CustomMinimumSize = new Vector2(OptionWidth, OptionHeight(title, desc)),
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
         };
         var normal = new StyleBoxFlat
@@ -218,12 +231,13 @@ public partial class NpcDialogWindow : GameWindow
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             AnchorRight = 1,
             AnchorBottom = 1,
-            OffsetLeft = 10,
-            OffsetRight = -10,
-            OffsetTop = 5,
-            OffsetBottom = -5,
+            OffsetLeft = OptionPadX,
+            OffsetRight = -OptionPadX,
+            OffsetTop = OptionPadY,
+            OffsetBottom = -OptionPadY,
+            VerticalAlignment = VerticalAlignment.Center,
         };
-        rtb.AddThemeFontSizeOverride("normal_font_size", 14);
+        rtb.AddThemeFontSizeOverride("normal_font_size", OptionFontSize);
         string text = string.IsNullOrWhiteSpace(desc)
             ? $"[color=#ffd24a]- {title}:[/color]"
             : $"[color=#ffd24a]- {title}:[/color]\n[color=#e8efe9]{desc}[/color]";
@@ -448,7 +462,7 @@ public partial class NpcDialogWindow : GameWindow
         }
 
         var gridPanel = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
-        var grid = new GridContainer { Columns = 5 };
+        var grid = new GridContainer { Columns = 5, SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
         grid.AddThemeConstantOverride("h_separation", 6);
         grid.AddThemeConstantOverride("v_separation", 6);
         gridPanel.AddChild(grid);
@@ -546,7 +560,7 @@ public partial class NpcDialogWindow : GameWindow
             return;
         }
         _main.Net.DoUiAction("shop_slot", slot.Id.ToString(), "", qty);
-        if (slot.Id == XaPhuTeleport.OwnSectSlot || slot.ActionKind is "teleport" or "dungeon_challenge" or "dungeon_enter" or "dungeon_reduce")
+        if (slot.Id == XaPhuTeleport.OwnSectSlot || NpcServiceExchange.IsScout(slot.Id) || slot.ActionKind is "teleport" or "dungeon_challenge" or "dungeon_enter" or "dungeon_reduce")
             Manager?.Close(WindowId);
         else
             ScheduleRefresh();
@@ -606,6 +620,21 @@ public partial class NpcDialogWindow : GameWindow
             bool ok = s.Progression.ChuyenSinh >= slot.CraftMinRebirth;
             checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Chuyển sinh: {s.Progression.ChuyenSinh}/{slot.CraftMinRebirth}[/color]");
         }
+        void Check(bool ok, string text) => checks.Add($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]{text}[/color]");
+        var prog = s.Progression;
+        if (slot.MinLevel > 0) Check(prog.ChuyenSinh > 0 || s.Entity.Level >= slot.MinLevel, $"Cấp nhân vật: {s.Entity.Level}/{slot.MinLevel}");
+        if (slot.RequiredClaim.Length > 0) { bool ok = prog.ClaimedRewards.Contains(slot.RequiredClaim); Check(ok, ok ? "Đã nhận thưởng yêu cầu" : slot.RequiredClaimText); }
+        if (GemRules.TryParse(slot.OutputItemId, out int gemType, out int gemGrade))
+            checks.Add($"Trong kho: {GemRules.Stock(prog, gemType, gemGrade)}/{EventNpcRules.GemStockCap} {GemRules.NameOf(gemType, gemGrade)}");
+        if (NpcServiceExchange.RingOf(slot.Id) > 0)
+        {
+            int rings = NpcServiceExchange.RingCountOf(prog, s.Inventory, slot.Id);
+            Check(rings > 0, $"Đang có: {rings} vòng");
+        }
+        if (slot.Id == NpcServiceExchange.KyThuatSlot)
+            Check(prog.KyThuat < NpcServiceExchange.KyThuatMax(prog), $"Đã học: {prog.KyThuat}/{NpcServiceExchange.KyThuatMax(prog)} lần");
+        if (NpcServiceExchange.IsScout(slot.Id))
+            Check(s.Inventory.CanAffordSilver(NpcServiceExchange.ScoutCost(prog)), $"Phí đưa đường: {NpcServiceExchange.ScoutCost(prog):N0} bạc");
         if (slot.ResourceOutput.Length > 0)
             checks.Add($"Trong kho: {NpcShopLogic.ResourceCount(s.Progression, slot.ResourceOutput):N0} {slot.Title}");
         if (slot.PriceGold > 0)
@@ -650,7 +679,7 @@ public partial class NpcDialogWindow : GameWindow
         {
             sb.Append("\n\n[color=#9fb5b0]Hiện có:[/color]\n").Append(string.Join("\n", checks));
         }
-        sb.Append(slot.ActionKind == "craft_upgrade"
+        sb.Append(slot.ActionKind is "craft_upgrade" or "gem_exchange" or NpcServiceExchange.ActionKind
             ? "\n[color=#9fb5b0]Bấm chuột: thực hiện một lần[/color]"
             : "\n[color=#9fb5b0]Bấm chuột: thực hiện · Shift+Bấm: mua x10[/color]");
         return sb.ToString();
@@ -661,7 +690,7 @@ public partial class NpcDialogWindow : GameWindow
     private void BuildSellView(PlayerSession s)
     {
         SetContentSize(new Vector2(420, 460));
-        _content.AddChild(ScreenKit.Text("Bấm để chọn nhiều vật phẩm rồi bấm \"Bán đã chọn\". Chuột phải: bán ngay một món.", VlktTheme.FontSmall, UiColors.TextDim, false));
+        _content.AddChild(ScreenKit.Wrapped("Bấm để chọn nhiều vật phẩm rồi bấm \"Bán đã chọn\". Chuột phải: bán ngay một món.", 390, VlktTheme.FontSmall, UiColors.TextDim));
 
         var sc = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         var grid = new GridContainer { Columns = 6 };
@@ -751,13 +780,13 @@ public partial class NpcDialogWindow : GameWindow
     {
         SetContentSize(new Vector2(460, 440));
         var equips = s.Inventory.Equipped.Values.Concat(s.Inventory.Bag)
-            .Where(i => _main.Content.Items.GetValueOrDefault(i.ItemId)?.Slot != EquipSlot.None)
+            .Where(i => _main.Content.Items.GetValueOrDefault(i.ItemId) is { } d && EquipmentEnhanceLogic.CanEnhance(d.Slot))
             .ToList();
 
         if (equips.Count > 0 && !equips.Any(e => e.InstanceId == _selectedEnhanceInstanceId))
             _selectedEnhanceInstanceId = equips[0].InstanceId;
 
-        _content.AddChild(ScreenKit.Text("Chọn trang bị (đang mặc hoặc trong túi) để Cường Hóa / Hạ Cấp:", VlktTheme.FontSmall, UiColors.TextDim, false));
+        _content.AddChild(ScreenKit.Wrapped("Chọn trang bị (đang mặc hoặc trong túi) để Cường Hóa / Tách Cường Hóa:", 430, VlktTheme.FontSmall, UiColors.TextDim));
 
         var sc = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, CustomMinimumSize = new Vector2(0, 150) };
         var grid = new GridContainer { Columns = 7 };
@@ -782,20 +811,22 @@ public partial class NpcDialogWindow : GameWindow
         var selected = equips.FirstOrDefault(e => e.InstanceId == _selectedEnhanceInstanceId);
         if (selected != null && _main.Content.Items.TryGetValue(selected.ItemId, out var selDef))
         {
-            var (goldCost, stoneId, stoneName, stoneQty) = EquipmentEnhanceLogic.GetEnhanceCost(selected.EnhanceLevel);
-            int haveStone = s.Inventory.Bag.Where(i => i.ItemId == stoneId).Sum(i => i.Quantity);
+            var cost = EquipmentEnhanceLogic.GetEnhanceCost(selected.EnhanceLevel, selDef.Slot);
+            int maxLevel = EquipmentEnhanceLogic.MaxLevelOf(selDef);
+            int haveStone = s.Inventory.Bag.Where(i => i.ItemId == cost.StoneId).Sum(i => i.Quantity);
             var card = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
             var cv = new VBoxContainer();
             cv.AddThemeConstantOverride("separation", 4);
-            cv.AddChild(ScreenKit.Text($"{selDef.Name} (+{selected.EnhanceLevel})", VlktTheme.FontBody, UiColors.ForRarity(selDef.Rarity), true));
-            string costText = selected.EnhanceLevel >= 15 ? "Đã đạt tối đa (+15)" :
-                $"Yêu cầu lên +{selected.EnhanceLevel + 1}: {goldCost} Vàng (có {s.Inventory.Gold}) + {stoneQty} {stoneName} (có {haveStone})";
-            cv.AddChild(ScreenKit.Text(costText, VlktTheme.FontSmall, UiColors.Text, false));
+            cv.AddChild(ScreenKit.Wrapped($"{selDef.Name} (+{selected.EnhanceLevel})", 400, VlktTheme.FontBody, UiColors.ForRarity(selDef.Rarity), true));
+            string costText = selected.EnhanceLevel >= maxLevel ? $"Phẩm trang bị này chỉ cường hóa tới +{maxLevel}." :
+                $"Yêu cầu lên +{selected.EnhanceLevel + 1}: {cost.SilverText} (có {UiTextFormatter.Number(s.Inventory.Gold)} vàng) + {cost.StoneQty} {cost.StoneName} (có {haveStone})";
+            cv.AddChild(ScreenKit.Wrapped(costText, 400, VlktTheme.FontSmall, UiColors.Text));
             var btnRow = new HBoxContainer();
             btnRow.AddThemeConstantOverride("separation", 8);
             var enhBtn = ScreenKit.Big("Cường Hóa", () => { _main.Net.DoUiAction("enhance_stone", selected.InstanceId); ScheduleRefresh(); }, 140, true);
-            enhBtn.Disabled = selected.EnhanceLevel >= 15;
-            var downBtn = ScreenKit.Small("Hạ Cấp (-1)", () => { _main.Net.DoUiAction("downgrade_equip", selected.InstanceId); ScheduleRefresh(); }, 110);
+            enhBtn.Disabled = selected.EnhanceLevel >= maxLevel;
+            var downBtn = ScreenKit.Small("Tách Cường Hóa", () => ConfirmDialog.Ask($"Tách toàn bộ cường hóa khỏi {selDef.Name}? Trang bị về +0, nhận lại đá và 70% ngân lượng.",
+                () => { _main.Net.DoUiAction("downgrade_equip", selected.InstanceId); ScheduleRefresh(); }, "Tách"), 135);
             downBtn.Disabled = selected.EnhanceLevel <= 0;
             btnRow.AddChild(enhBtn);
             btnRow.AddChild(downBtn);
@@ -830,7 +861,7 @@ public partial class NpcDialogWindow : GameWindow
         var qids = _npc?.QuestIds ?? new List<string>();
         if (qids.Count == 0)
         {
-            list.AddChild(ScreenKit.Text("Hiện tại ta chưa có nhiệm vụ nào giao cho hiệp khách.", VlktTheme.FontSmall, UiColors.TextDim, false));
+            list.AddChild(ScreenKit.Wrapped("Hiện tại ta chưa có nhiệm vụ nào giao cho hiệp khách.", 430, VlktTheme.FontSmall, UiColors.TextDim));
         }
         else
         {
@@ -840,12 +871,12 @@ public partial class NpcDialogWindow : GameWindow
                 var prog = s.Quests.FirstOrDefault(x => x.QuestId == qid);
                 var card = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
                 var v = new VBoxContainer();
-                v.AddChild(ScreenKit.Text(q.Title, VlktTheme.FontBody, UiColors.Accent, true));
+                v.AddChild(ScreenKit.Wrapped(q.Title, 410, VlktTheme.FontBody, UiColors.Accent, true));
                 var d = ScreenKit.Text(q.Description, VlktTheme.FontSmall, UiColors.Text, false);
                 d.AutowrapMode = TextServer.AutowrapMode.WordSmart;
                 d.CustomMinimumSize = new Vector2(410, 0);
                 v.AddChild(d);
-                v.AddChild(ScreenKit.Text(QuestLogWindow.RewardText(q, _main.Content), VlktTheme.FontSmall, UiColors.Good, false));
+                v.AddChild(ScreenKit.Wrapped(QuestLogWindow.RewardText(q, _main.Content), 410, VlktTheme.FontSmall, UiColors.Good));
                 bool lvOk = s.Entity.Level >= q.ReqLevel && s.Progression.ChuyenSinh >= q.ReqChuyenSinh;
                 var btn = new Button { FocusMode = Control.FocusModeEnum.None, SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd };
                 string id = qid;

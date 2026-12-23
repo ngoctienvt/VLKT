@@ -133,13 +133,19 @@ for (const rawPath of new Set(iconPathsBySlot.values())) {
   if (!res && !norm.includes('\\')) {
     res = r.read(`ReplaceableTextures\\CommandButtons\\${norm}`, { trackMissing: false });
   }
+  // Map ghi .tga nhưng có texture chỉ đóng gói .blp (VK_quat_515, TB_non_402...).
+  if (!res && /\.tga$/i.test(norm)) {
+    const blp = norm.replace(/\.tga$/i, '.blp');
+    res = r.read(blp, { trackMissing: false }) ?? r.read(`war3mapImported\\${blp}`, { trackMissing: false });
+  }
   if (!res) {
     missing++;
+    console.warn(`  missing shop icon: ${norm}`);
     continue;
   }
 
   try {
-    const ext = path.extname(norm).toLowerCase() || '.blp';
+    const ext = path.extname(res.resolvedPath || norm).toLowerCase() || '.blp';
     const { pngBuffer } = textureToPngBuffer(res.buffer, ext);
     const fname = `${safeFileName(norm)}.png`;
     fs.writeFileSync(path.join(OUT_DIR, fname), pngBuffer);

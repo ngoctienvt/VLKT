@@ -9,7 +9,7 @@ public class GuildQuestTests
 {
     private static RepeatableQuestEnv Env(int guildLevel = 4) => new()
     {
-        Prog = new ProgressionState { GuildName = "Bang", GuildLevel = guildLevel },
+        Prog = new ProgressionState { HiepNghia = GuildRank.RequiredFor(guildLevel) },
         Inv = new Inventory { Silver = 0, Gold = 0 },
         Hero = new CombatEntity { Id = "h", IsPlayer = true, Level = 90, ChuyenSinh = 2 },
         Rng = new Random(5),
@@ -49,7 +49,7 @@ public class GuildQuestTests
         Assert.Equal(1, env.CountItem(GuildQuestRules.SinhThanCang));
         Assert.Equal(1, env.CountItem(GuildQuestRules.KinhMachKimNhan));
         Assert.Equal(3 + 5, env.Prog.GuildTokens);
-        Assert.Equal(3 * 300 + 1000, env.Prog.HiepNghia);
+        Assert.Equal(16_000 + 3 * 300 + 1000, env.Prog.HiepNghia);
         // 3 × (7 + 3·CF)·Fh + 5·FZ
         Assert.Equal(3 * 13_000 + 50_000, env.Inv.Gold * 1000 + env.Inv.Silver - bac0);
         Assert.Equal(1, env.CountItem(0x1C3));

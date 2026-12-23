@@ -350,6 +350,9 @@ public static class EventNpcRules
     public static readonly GearUpgradeRecipe MinhTinh = new("Minh Tinh Giới Chỉ", 7204, 7206, 7200, 8400, 20L * DF, 0, 50,
         new[] { (169, 1), (415, 1), (316, 1000) }, "Cần đặt Nhật Nguyệt Giới Chỉ trong hành trang!", "Yêu cầu 2000 vàng!");
 
+    /// <summary>Các lựa chọn NPC có công thức nâng trang bị.</summary>
+    public static readonly int[] GearUpgradeOptions = { 54, 80, 122, 83, 119, 120, 125, 126 };
+
     /// <summary>Lựa chọn NPC → công thức.</summary>
     public static GearUpgradeRecipe? GearUpgradeFor(int option) => option switch
     {

@@ -20,9 +20,8 @@ public partial class ActionBar : HBoxContainer
 
     public HotbarLayout Layout { get; set; } = new();
     public Action<string>? CastKey;
-    public Action<string>? UseItem;
-    public Action? ToggleCompanion;
-    public Action? ToggleRide;
+    /// <summary>Uống dược phẩm mạnh nhất dùng được (true: sinh lực, false: nội lực).</summary>
+    public Action<bool>? UsePotion;
     /// <summary>Chuột phải ô kỹ năng chính: bật/tắt tự động dùng khi đánh thường.</summary>
     public Action<string>? ToggleAutoCast;
     /// <summary>Chuột phải ô kỹ năng: bật/tắt Auto dùng chiêu đó.</summary>
@@ -35,10 +34,7 @@ public partial class ActionBar : HBoxContainer
 
     private readonly Dictionary<string, ItemSlot> _slots = new();
     private ItemSlot _hpPot = null!, _mpPot = null!;
-    private Button _companion = null!;
-    private Button _ride = null!;
-    private bool _riding, _canRide;
-    private Button _autoBtn = null!;
+    private HudButton _autoBtn = null!;
     private ContentDatabase _content = null!;
     private List<SkillDefinition> _branchSkills = new();
     private string _branchKey = "";
@@ -47,26 +43,11 @@ public partial class ActionBar : HBoxContainer
     {
         MouseFilter = MouseFilterEnum.Ignore;
         AddThemeConstantOverride("separation", 4);
-        _hpPot = MakePotion("1", () => UseItem?.Invoke("pot_hp_1"));
-        _mpPot = MakePotion("2", () => UseItem?.Invoke("pot_mp_1"));
+        _hpPot = MakePotion("1", () => UsePotion?.Invoke(true));
+        _mpPot = MakePotion("2", () => UsePotion?.Invoke(false));
         AddChild(new Control { CustomMinimumSize = new Vector2(8, 0), MouseFilter = MouseFilterEnum.Ignore });
         foreach (var k in MainKeys.Concat(ExtraKeys)) AddChild(MakeSkillSlot(k));
-        _companion = new Button { Text = "Đồng\nhành", CustomMinimumSize = new Vector2(64, SlotSize), FocusMode = FocusModeEnum.None };
-        _companion.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
-        _companion.Pressed += () => ToggleCompanion?.Invoke();
-        TooltipService.Attach(_companion, "[b]Đồng Hành[/b]\nGọi hoặc giải tán người bạn đồng hành.");
-        AddChild(_companion);
-
-        _ride = new Button { CustomMinimumSize = new Vector2(72, SlotSize), FocusMode = FocusModeEnum.None };
-        _ride.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
-        _ride.Pressed += () => ToggleRide?.Invoke();
-        TooltipService.Attach(_ride, () => $"[b]Thú cưỡi[/b] (phím {Keybinds.Label("ride")})\n" +
-            (_riding ? "Đang cưỡi, bấm để xuống." : _canRide ? "Bấm để lên thú, chạy nhanh hơn." : $"[color=#ffa633]Chưa có thú cưỡi.[/color] {NgoaiHinhRules.FirstMountHint}") +
-            $"\n[color=#9fb5b0]Chọn thú: phím {Keybinds.Label("lichduyet")}, Ngoại Hình, Thú cưỡi.[/color]");
-        AddChild(_ride);
-
-        _autoBtn = new Button { Text = "Auto\nTắt", CustomMinimumSize = new Vector2(68, SlotSize), FocusMode = FocusModeEnum.None };
-        _autoBtn.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
+        _autoBtn = new HudButton("Auto: Tắt", "icons/shop/BTNvatpham_494.png", "auto_toggle", new Vector2(96, SlotSize), 28);
         _autoBtn.Pressed += () => CycleAutoTier?.Invoke();
         _autoBtn.GuiInput += ev =>
         {
@@ -76,13 +57,12 @@ public partial class ActionBar : HBoxContainer
                 AcceptEvent();
             }
         };
-        TooltipService.Attach(_autoBtn, () =>
-            "[b]Chế độ Auto[/b] (F6 bật/tắt · F7 cấu hình)\n" +
+        _autoBtn.Describe(() => "Chế độ Auto", () =>
             "• [color=#9fb5b0]Tắt[/color]: Tự chơi hoàn toàn.\n" +
             "• [color=#7fff00]Sinh tồn[/color]: Tự uống thuốc máu/nội lực và dùng chiêu cứu nguy.\n" +
             "• [color=#5fa8ff]Chiến đấu[/color]: Giữ buff/toggle và xoay vòng chiêu lên quái bạn chọn (không tự đi).\n" +
             "• [color=#ffdb66]Treo máy[/color]: Tự tìm quái quanh điểm neo, di chuyển, đánh và nhặt đồ.\n" +
-            "[color=#9fb5b0]Chuột trái: chuyển mức · Chuột phải: mở bảng cấu hình.[/color]");
+            $"[color=#9fb5b0]Chuột trái: chuyển mức · Chuột phải hoặc phím {Keybinds.Label("autoplay")}: mở bảng cấu hình.[/color]");
         AddChild(_autoBtn);
     }
 
@@ -152,17 +132,11 @@ public partial class ActionBar : HBoxContainer
             slot.Visible = !isExtra || sk != null;
             RefreshSkillSlot(slot, key, sk, e, target, me, s.AutoCastSkillId, auto);
         }
-        RefreshPotion(_hpPot, "pot_hp_1", s, "Dược Phẩm Hồi Sinh Lực", e.Potions.HpCooldownRemaining);
-        RefreshPotion(_mpPot, "pot_mp_1", s, "Dược Phẩm Hồi Nội Lực", e.Potions.MpCooldownRemaining);
-        _companion.Text = s.Companion != null ? "Giải\ntán" : "Đồng\nhành";
-        bool wears = s.Inventory.Equipped.ContainsKey(EquipSlot.Mount);
-        _riding = NgoaiHinhRules.IsRiding(s.Progression, e, wears);
-        _canRide = NgoaiHinhRules.MountToRide(s.Progression, e, wears) != null;
-        _ride.Text = (_riding ? "Xuống thú\n" : "Lên thú\n") + Keybinds.Label("ride");
-        _ride.Modulate = _riding ? UiColors.GoldBright : _canRide ? Colors.White : new Color(1, 1, 1, .5f);
+        RefreshPotion(_hpPot, true, s, e.Potions.HpCooldownRemaining);
+        RefreshPotion(_mpPot, false, s, e.Potions.MpCooldownRemaining);
         var tier = s.AutoPlay.Tier;
-        _autoBtn.Text = "Auto\n" + VLKT.AutoPlay.AutoPlayDriver.TierLabel(tier);
-        _autoBtn.Modulate = tier switch
+        _autoBtn.Caption = "Auto: " + VLKT.AutoPlay.AutoPlayDriver.TierLabel(tier);
+        _autoBtn.Tint = tier switch
         {
             Core.AutoPlay.AutoPlayTier.Off => Colors.White,
             Core.AutoPlay.AutoPlayTier.Survival => new Color(0.65f, 1.0f, 0.65f),
@@ -181,7 +155,7 @@ public partial class ActionBar : HBoxContainer
             slot.SetCooldown(0, 0); slot.SetLocked(false);
             slot.DragData = null;
             slot.TooltipWidth = 0;
-            slot.TooltipProvider = () => $"[b]Ô {key}[/b]\n[color=#9fb5b0]Trống. Kéo kỹ năng từ cửa sổ Kỹ Năng (K) vào đây.[/color]";
+            slot.TooltipProvider = () => $"[b]Ô phím {Keybinds.Label("slot_" + key)}[/b]\n[color=#9fb5b0]Trống. Mở bảng Kỹ Năng (phím {Keybinds.Label("skills")}) rồi kéo chiêu vào đây.[/color]";
             return;
         }
         int lv = e.SkillLevels.GetValueOrDefault(sk.Id, 0);
@@ -214,17 +188,18 @@ public partial class ActionBar : HBoxContainer
                 ? "\n[color=#7fff00]Auto: Bật.[/color] [color=#9fb5b0]Chuột phải để tắt auto cho chiêu này.[/color]"
                 : "\n[color=#ffa633]Auto: Tắt (tự bấm).[/color] [color=#9fb5b0]Chuột phải để bật lại.[/color]";
         slot.TooltipWidth = SkillTooltip.Width;
-        slot.TooltipProvider = () => SkillTooltip.Build(sk, lv, e, key, state);
+        slot.TooltipProvider = () => SkillTooltip.Build(sk, lv, e, Keybinds.Label("slot_" + key), state);
     }
 
-    private void RefreshPotion(ItemSlot slot, string itemId, PlayerSession s, string fallbackName, double cooldown)
+    private void RefreshPotion(ItemSlot slot, bool hp, PlayerSession s, double cooldown)
     {
+        string itemId = PotionPicker.Strongest(s.Entity, s.Inventory, _content.Items, hp)?.ItemId ?? (hp ? "pot_hp_1" : "pot_mp_1");
         int count = s.Inventory.Bag.Where(i => i.ItemId == itemId).Sum(i => i.Quantity);
         var def = _content.Items.GetValueOrDefault(itemId);
-        string name = def?.Name ?? fallbackName;
+        string name = def?.Name ?? (hp ? "Dược Phẩm Hồi Sinh Lực" : "Dược Phẩm Hồi Nội Lực");
         var icon = def == null || string.IsNullOrEmpty(def.IconPath) ? null : UiAssets.Load(def.IconPath);
-        slot.SetContent(icon, name[..1], itemId.Contains("hp") ? UiColors.Hp : UiColors.Mp, count, 0, count == 0);
+        slot.SetContent(icon, name[..1], hp ? UiColors.Hp : UiColors.Mp, count, 0, count == 0);
         slot.SetCooldown(cooldown, PotionState.CooldownSeconds);
-        slot.TooltipProvider = () => $"[b]{name}[/b]\nCòn {count}" + (count == 0 ? "\n[color=#ffa633]Hết! Mua ở Chủ Tiệm Dược Phẩm tại Biện Kinh.[/color]" : "");
+        slot.TooltipProvider = () => $"[b]{name}[/b]\nCòn {count}\n[color=#9fb5b0]Tự chọn loại mạnh nhất trong túi mà bạn dùng được.[/color]" + (count == 0 ? "\n[color=#ffa633]Hết! Mua ở Chủ Tiệm Dược Phẩm tại Biện Kinh.[/color]" : "");
     }
 }

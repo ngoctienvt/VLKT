@@ -20,8 +20,19 @@ public partial class UiCapture
         }, 1));
         WikiWindow Win() => (WikiWindow)_main.Ui.Windows.Open("wiki")!;
         foreach (string id in new[] { "sect", "sect/thieu_lam/tuc_gia", "mech/element", "mech/exp", "grow/rebirth", "grow/kinhmach", "boss/schedule", "boss/n08B", "boss/n0C7",
-                     "dungeon", "dungeon/tang_kiem", "act/datau", "quest/1", "npc/shop", "area/leveling", "start/keys" })
+                     "dungeon", "dungeon/tang_kiem", "act/datau", "quest/1", "npc/shop", "area/leveling", "start/keys", "gear", "gear/tu-quang", "build" })
             _steps.Add((id.Replace('/', '-'), () => { Win().Go(id); }, 0.7));
+        // Cho nhân vật vài món thật để thấy dấu đang mặc, trong túi và chưa mặc được.
+        _steps.Add(("", () =>
+        {
+            var hero = _main.Net.LocalSession!;
+            hero.Entity.Level = 100;
+            hero.Progression.ChuyenSinh = hero.Entity.ChuyenSinh = 4;
+            foreach (int code in new[] { 5501, 5502 }.Select(c => c + 5 * 13)) hero.Inventory.Equipped[_main.Content.Items[$"map_equip_{code}"].Slot] = new() { ItemId = $"map_equip_{code}", EnhanceLevel = 5 };
+            hero.Inventory.Bag.Add(new() { ItemId = $"map_equip_{5503 + 5 * 13}" });
+        }, 0.3));
+        foreach (int i in Enumerable.Range(0, 5))
+            _steps.Add(($"build-{i}", () => { Win().Go("build/thieu_lam/tuc_gia"); Win().ScrollPage(new[] { 0, 420, 2600, 5200, 7600 }[i]); }, 0.7));
         _steps.Add(("search-item", () => Win().Search("linh uan phu"), 1.6));
         _steps.Add(("search-boss", () => Win().Search("hoa ky lan"), 1.6));
         _steps.Add(("search-none", () => Win().Search("khongcogi"), 0.7));

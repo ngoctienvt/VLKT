@@ -41,6 +41,11 @@ public static class UiColors
     public static readonly Color InkRed = new(0.68f, 0.14f, 0.11f);
     public static readonly Color InkBlue = new(0.12f, 0.25f, 0.56f);
 
+    // Thanh sát thương theo ngũ hành: có lợi, trung tính, bất lợi
+    public static readonly Color ElementAdvantage = new(0.30f, 0.76f, 0.38f);
+    public static readonly Color ElementNeutral = new(0.56f, 0.60f, 0.62f);
+    public static readonly Color ElementDisadvantage = new(0.86f, 0.28f, 0.24f);
+
     // Thanh chỉ số
     public static readonly Color Hp = new(0.84f, 0.16f, 0.14f);
     public static readonly Color Mp = new(0.16f, 0.45f, 0.90f);

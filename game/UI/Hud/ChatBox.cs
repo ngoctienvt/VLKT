@@ -5,19 +5,18 @@ using VLKT.Core;
 
 namespace VLKT.UI;
 
-public enum ChatChannel { Player, System }
-
 /// <summary>
-/// Khung chat (dưới-trái): tab Tất cả / Đội / Hệ thống, Enter để gõ, mờ dần khi không dùng.
+/// Khung chat (dưới-trái): tab Tất cả / Đội / Sự kiện / Thưởng / Hệ thống, Enter để gõ, mờ dần khi không dùng.
 /// Lệnh test (-sm, -nc, -save, /test...) vẫn gửi nguyên văn lên máy chủ; riêng /help xử lý tại chỗ.
 /// </summary>
 public partial class ChatBox : PanelContainer
 {
-    public const string Placeholder = "Enter: chat hoặc lệnh — gõ /help để xem lệnh";
+    public const string Placeholder = "Enter để chat, /help để xem lệnh";
+    public static readonly Vector2 BoxSize = new(440, 250);
     public Action<string>? Submit;
 
-    private readonly string[] _tabs = { "Tất cả", "Đội", "Hệ thống" };
-    private readonly RichTextLabel[] _logs = new RichTextLabel[3];
+    private readonly string[] _tabs = { "Tất cả", "Đội", "Sự kiện", "Thưởng", "Hệ thống" };   // sau "Tất cả" là đúng thứ tự ChatChannel
+    private readonly RichTextLabel[] _logs = new RichTextLabel[5];
     private TabBar _bar = null!;
     private LineEdit _input = null!;
     private double _idle;
@@ -30,10 +29,11 @@ public partial class ChatBox : PanelContainer
         ThemeTypeVariation = "HudPanel";
         AddThemeStyleboxOverride("panel", VlktTheme.Flat(new Color(0.03f, 0.06f, 0.07f, 0.88f), UiColors.JadeDark, 4, 1, 6, 6));
         MouseFilter = MouseFilterEnum.Stop;
-        CustomMinimumSize = new Vector2(360, 185);
+        CustomMinimumSize = BoxSize;
         var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Pass };
         v.AddThemeConstantOverride("separation", 4);
         _bar = new TabBar { TabCloseDisplayPolicy = TabBar.CloseButtonDisplayPolicy.ShowNever, FocusMode = FocusModeEnum.None };
+        _bar.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
         foreach (var t in _tabs) _bar.AddTab(t);
         _bar.TabChanged += _ => ShowTab();
         v.AddChild(_bar);
@@ -62,7 +62,7 @@ public partial class ChatBox : PanelContainer
     {
         if (string.IsNullOrWhiteSpace(bbcode)) return;
         _logs[0].AppendText(bbcode + "\n");
-        _logs[ch == ChatChannel.Player ? 1 : 2].AppendText(bbcode + "\n");
+        _logs[1 + (int)ch].AppendText(bbcode + "\n");
         _idle = 0;
     }
 

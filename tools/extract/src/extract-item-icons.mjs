@@ -64,6 +64,16 @@ for (let lv = 1; lv <= 9; lv++) {
   EXACT_ICONS[`kimxa_boots_${lv}`] = `war3mapImported\\KX_giay${suffix}`;
   EXACT_ICONS[`kimxa_badge_${lv}`] = `war3mapImported\\KX_huychuong${suffix}`;
 }
+// Từ cấp 3 icon đổi theo hệ (SSu: 1 Sức mạnh, 2 Phòng ngự, 3 Nội công); hệ 1 đã nằm ở tên không hậu tố.
+for (let lv = 3; lv <= 9; lv++) for (const school of [2, 3]) {
+  EXACT_ICONS[`kimxa_cloak_${lv}_${school}`] = `war3mapImported\\KX_aochoang${lv}_${school}.tga`;
+  EXACT_ICONS[`kimxa_boots_${lv}_${school}`] = `war3mapImported\\KX_giay${lv}_${school}.tga`;
+  EXACT_ICONS[`kimxa_badge_${lv}_${school}`] = `war3mapImported\\KX_huychuong${lv}_${school}.tga`;
+}
+// Mật tịch ở ô trang bị: mattich_item_<cấp sách>_<B2>.
+for (const tier of [1, 2]) for (let b2 = 1; b2 <= 19; b2++) EXACT_ICONS[`mattich_${tier}_${b2}`] = `war3mapImported\\mattich_item_${tier}_${b2}.blp`;
+// Thú cưỡi ở ô trang bị.
+for (let id = 1; id <= 21; id++) EXACT_ICONS[`thucuoi_${id}`] = `war3mapImported\\thucuoi${id}.tga`;
 
 const r = new AssetResolver();
 await r.open();

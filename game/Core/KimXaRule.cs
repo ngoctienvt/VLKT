@@ -6,6 +6,43 @@ public sealed record KimXaPiece(int Tier = 0, int School = 0, int Enhance = 0)
     public string Label => School switch { 1 => "Sức mạnh", 2 => "Phòng ngự", 3 => "Nội công", _ => "Chưa có" };
 }
 
+/// <summary>Kim Xà luyện ở Mạc Tam nằm trong tiến trình nhân vật, không phải vật phẩm mặc: nối từng món với ô trang bị tương ứng.</summary>
+public static class KimXaSlots
+{
+    /// <summary>Chỉ số món trong <see cref="ProgressionState.KimXa"/>, hoặc -1 nếu không phải ô Kim Xà.</summary>
+    public static int PartFor(EquipSlot slot) => slot switch
+    {
+        EquipSlot.KimXaCloak => 0,
+        EquipSlot.KimXaBadge => 1,
+        EquipSlot.KimXaBoots => 2,
+        _ => -1
+    };
+
+    /// <summary>Món đã luyện đang ở ô này, null nếu chưa luyện.</summary>
+    public static KimXaPiece? PieceAt(ProgressionState state, EquipSlot slot)
+        => PartFor(slot) is var part and >= 0 && state.KimXa[part] is { Tier: > 0 } piece ? piece : null;
+
+    /// <summary>Icon theo cấp và hệ như map gốc: hai cấp đầu dùng chung một hình, từ cấp 3 mỗi hệ một hình.</summary>
+    public static string IconPath(EquipSlot slot, KimXaPiece piece)
+        => $"icons/items/{ItemId(slot, piece.Tier)}{(piece is { Tier: > 2, School: 2 or 3 } ? $"_{piece.School}" : "")}.png";
+
+    /// <summary>Vật phẩm cùng cấp, dùng để lấy tên và độ hiếm.</summary>
+    public static string ItemId(EquipSlot slot, int tier) => slot switch
+    {
+        EquipSlot.KimXaCloak => $"kimxa_cloak_{tier}",
+        EquipSlot.KimXaBadge => $"kimxa_badge_{tier}",
+        EquipSlot.KimXaBoots => $"kimxa_boots_{tier}",
+        _ => ""
+    };
+
+    /// <summary>Chỉ số riêng của món ở ô này, chưa tính thưởng bộ.</summary>
+    public static IEnumerable<StatModifier> PieceModifiers(ProgressionState state, EquipSlot slot)
+    {
+        int part = PartFor(slot);
+        return part < 0 ? [] : KimXaRule.Modifiers(state.KimXa.Select((p, i) => i == part ? p : new KimXaPiece()).ToArray(), 0);
+    }
+}
+
 public sealed record KimXaRule(string Operation, int Part, int School, KimXaCost[] Costs)
 {
     public KimXaCost? Quote(ProgressionState state)

@@ -2,18 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using VLKT.Core;
 
 namespace VLKT.UI;
 
 /// <summary>
 /// Mở/đóng/toggle cửa sổ: mỗi id một instance, ngăn xếp ESC (đóng cửa sổ trên cùng), nhớ vị trí kéo,
-/// cửa sổ mới xếp cạnh nhau thay vì đè lên nhau.
+/// mỗi lúc chỉ một cửa sổ trừ các cặp dùng chung (<see cref="WindowStacking"/>), khi đó xếp cạnh nhau.
 /// </summary>
 public partial class WindowManager : Control
 {
     private readonly Dictionary<string, Func<GameWindow>> _factories = new();
     private readonly Dictionary<string, GameWindow> _windows = new();
     private readonly List<string> _openOrder = new();
+    /// <summary>Cửa sổ con đang thay chỗ cửa sổ chính: đóng cửa sổ con thì mở lại cửa sổ chính.</summary>
+    private readonly HashSet<string> _returnsToParent = new();
     private readonly Dictionary<string, Vector2> _savedPositions = new();
 
     public event Action? WindowsChanged;
@@ -46,6 +49,11 @@ public partial class WindowManager : Control
             _windows[id] = w;
         }
         bool wasOpen = w.Visible;
+        if (!wasOpen)
+        {
+            if (WindowStacking.ParentOf(id) is { } parent && IsOpen(parent)) _returnsToParent.Add(id);
+            foreach (var other in OpenIds.Where(o => !WindowStacking.CanCoexist(o, id)).ToList()) Hide(other);
+        }
         w.Visible = true;
         _openOrder.Remove(id);
         _openOrder.Add(id);
@@ -63,13 +71,19 @@ public partial class WindowManager : Control
 
     public void Close(string id)
     {
-        if (_windows.TryGetValue(id, out var w) && w.Visible)
-        {
-            w.Visible = false;
-            Sound?.Invoke("click");
-            _openOrder.Remove(id);
-            WindowsChanged?.Invoke();
-        }
+        if (!IsOpen(id)) return;
+        bool back = _returnsToParent.Contains(id);
+        Hide(id);
+        Sound?.Invoke("click");
+        if (back && WindowStacking.ParentOf(id) is { } parent) Open(parent);
+        WindowsChanged?.Invoke();
+    }
+
+    private void Hide(string id)
+    {
+        _windows[id].Visible = false;
+        _openOrder.Remove(id);
+        _returnsToParent.Remove(id);
     }
 
     public void Toggle(string id)
@@ -79,7 +93,8 @@ public partial class WindowManager : Control
 
     public void CloseAll()
     {
-        foreach (var id in _openOrder.ToList()) Close(id);
+        foreach (var id in OpenIds.ToList()) Hide(id);
+        WindowsChanged?.Invoke();
     }
 
     /// <summary>ESC: đóng cửa sổ trên cùng. Trả true nếu có cửa sổ vừa đóng.</summary>
@@ -104,7 +119,7 @@ public partial class WindowManager : Control
     /// <summary>Gọi khi dữ liệu người chơi đổi: chỉ làm tươi các cửa sổ đang mở.</summary>
     public void RefreshOpen()
     {
-        foreach (var w in _windows.Values) if (w.Visible) w.Refresh();
+        foreach (var w in _windows.Values.Where(w => w.Visible).ToList()) w.Refresh();
     }
 
     /// <summary>Xếp cạnh các cửa sổ đang mở: thử vị trí từ trái sang phải, không đè lên cửa sổ nào.</summary>

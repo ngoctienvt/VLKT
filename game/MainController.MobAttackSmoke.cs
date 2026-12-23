@@ -27,6 +27,7 @@ public partial class MainController
         Directory.CreateDirectory(dir);
         await ToSignal(GetTree().CreateTimer(4), SceneTreeTimer.SignalName.Timeout);
         if (args.FirstOrDefault(a => a.StartsWith("pets="))?[5..] is { Length: > 0 } pets) { await RunPetAttackSmoke(s, pets, dir); return; }
+        if (args.FirstOrDefault(a => a.StartsWith("follow="))?[7..] is { Length: > 0 } follower) { await RunFollowSmoke(s, follower, dir); return; }
         if (args.FirstOrDefault(a => a.StartsWith("heroes="))?[7..] is { Length: > 0 } heroes) { await RunHeroAttackSmoke(s, heroes, dir); return; }
         int hits = 0, shots = 0;
         string wanted = "";

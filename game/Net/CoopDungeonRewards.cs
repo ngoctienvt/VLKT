@@ -18,7 +18,7 @@ public partial class CoopNetworkManager
             double bonus = member.Progression.KyTran.LenhKy ? KyTranCacRules.LenhKyBonus : 0;
             string text = DungeonStageRewards.Grant(BuildRepeatableEnv(member), stage, run.EffectiveChuyenSinh, bonus, DateTimeOffset.UtcNow);
             if (text.Length == 0) continue;
-            SendSystemMsgToPeer(member.PeerId, $"Vượt ải {run.Def.Name} nhận được {text}.");
+            SayReward(member.PeerId, $"Vượt ải {run.Def.Name} nhận được {text}.");
             GD.Print($"[StageReward] dungeon={run.Def.Id} stage={stage.StageIndex} peer={member.PeerId} {text}");
         }
     }
@@ -40,7 +40,7 @@ public partial class CoopNetworkManager
             foreach (var group in Content.Sandbox?.RollPersonalRewards(run, _rng).GroupBy(id => id).ToList() ?? [])
             {
                 DungeonRewards.Give(member.Inventory, group.Key, group.Count());
-                SendSystemMsgToPeer(member.PeerId, $"Thưởng phụ bản: {Content.Items[group.Key].Name} x{group.Count()}.");
+                SayReward(member.PeerId, $"Thưởng phụ bản: {Content.Items[group.Key].Name} x{group.Count()}.");
                 GD.Print($"[StageLoot] peer={member.PeerId} item={group.Key} qty={group.Count()}");
             }
         if (activity <= 0) return;
@@ -54,10 +54,10 @@ public partial class CoopNetworkManager
             if (run.Def.Id == "thai_hu" && Content.Sandbox is { } sandbox)
             {
                 string reward = sandbox.AwardThaiHuRing(member.Progression, run.CurrentStageIndex + 1, killedUnitId, _rng);
-                SendSystemMsgToPeer(member.PeerId, reward);
+                SendRewardToPeer(member.PeerId, reward);
                 GD.Print($"[ThaiHu] stage={run.CurrentStageIndex + 1} unit={killedUnitId} {reward}");
             }
-            SendSystemMsgToPeer(member.PeerId, $"{stage.Name}: +{activity} Hoạt Bát.");
+            SayReward(member.PeerId, $"{stage.Name}: +{activity} Hoạt Bát.");
             foreach (var line in hoatBatLines.Skip(1)) SendSystemMsgToPeer(member.PeerId, line);
         }
         GD.Print($"[Dungeon] {run.Def.Id} stage={run.CurrentStageIndex + 1} activity={activity}");
@@ -73,7 +73,7 @@ public partial class CoopNetworkManager
             X = killer.Entity.X, Z = killer.Entity.Z, DespawnTimer = 180
         };
         GroundLoots[loot.LootId] = loot;
-        SendSystemMsgToPeer(member.PeerId, $"Rơi trên mặt đất: {itemDef.Name}. Hãy nhặt phần thưởng.");
+        SayReward(member.PeerId, $"Rơi trên mặt đất: {itemDef.Name}. Hãy nhặt phần thưởng.");
         GD.Print($"[StageLoot] dungeon={run.Def.Id} stage={run.CurrentStageIndex + 1} peer={member.PeerId} item={id} loot={loot.LootId}");
     }
 }

@@ -1,10 +1,11 @@
 // Trang bị zpa(...) trong JASS mà sandbox.json chưa có (craftedGear/tierGear/assassinWeapons):
 // chỉ số theo zoJ (công thức theo bậc g = B7 và cấp c2), tên theo tooltip Q0EK/AEds (vũ khí) và RYb9 (trang bị),
-// icon icons/shop/<oF>_<dq>.png nếu có file. Ghi game/Content/jass-gear.json.
+// icon icons/shop/<oF>_<dq>.png (chạy extract-gear-icons.mjs trước; thiếu file thì báo lỗi). Ghi game/Content/jass-gear.json.
 // Chạy: VLKT_ROOT=<repo> node tools/extract/src/extract-jass-gear.mjs
 import fs from 'node:fs';
 import { readGearSets } from './gear-set-bonuses.mjs';
 import path from 'node:path';
+import { gearIconName, gearIconPrefixes, gearSlotConstants, jassNumber } from './gear-icon-names.mjs';
 
 const root = process.env.VLKT_ROOT || process.cwd();
 const jassPath = [path.join(root, 'data/raw/war3map.readable.j'), path.join(root, 'VLKT v2.396_decoded.j')].find(p => fs.existsSync(p));
@@ -13,10 +14,8 @@ const J = fs.readFileSync(jassPath, 'utf8');
 const abilities = JSON.parse(fs.readFileSync(path.join(root, 'data/raw/abilities.json'), 'utf8'));
 const sandbox = JSON.parse(fs.readFileSync(path.join(root, 'game/Content/sandbox.json'), 'utf8'));
 
-const slotConst = {};
-const head = J.match(/function vP8p takes nothing returns boolean\r?\n((?:local integer \w+=\$?\w+\r?\n)+)/);
-for (const [, k, v] of head[1].matchAll(/local integer (\w+)=(\$[0-9A-F]+)/g)) slotConst[k] = parseInt(v.slice(1), 16);
-const num = x => slotConst[x] ?? (x.startsWith('$') ? parseInt(x.slice(1), 16) : Number(x));
+const slotConst = gearSlotConstants(J);
+const num = x => jassNumber(x, slotConst);
 
 // zoJ: giá trị theo g (c8) và l (c2).
 const F = {
@@ -51,8 +50,7 @@ const S = {
 };
 const SLOT = { 1: 'Helm', 2: 'Armor', 3: 'Pants', 4: 'Ring1', 5: 'Ring2', 6: 'Weapon' };
 const RARITY = { 1: 'Green', 2: 'Green', 3: 'Purple', 4: 'Gold', 5: 'Platinum', 6: 'Platinum' };
-const ICON = { 1: 'TB_non', 2: 'TB_ao', 3: 'TB_quan', 4: 'TB_nhan', 5: 'TB_boi' };
-for (const [, cl, name] of J.matchAll(/SaveStr\(la,z7w\(oF,6\),(\d+),"(\w+)"\)/g)) ICON[`6:${cl}`] = name;
+const ICON = gearIconPrefixes(J);
 
 const tip = id => abilities[id].tip.split(',');
 const W1 = tip('Q0EK'), W2 = tip('AEds'), A = tip('RYb9');
@@ -78,13 +76,13 @@ export function buildGear(r) {
   }
   const ni = num(r[12]);
   const name = OG === 6 ? (ni > 400 ? W2[ni - 401] : W1[ni - 1]) : A[ni - 1];
-  const prefix = OG === 6 ? ICON[`6:${cl}`] : ICON[OG];
-  const icon = `icons/shop/${prefix}_${num(r[13])}.png`;
+  const icon = `icons/shop/${gearIconName(r, ICON, slotConst)}.png`;
   const item = {
     id: `map_equip_${od * 100 + om}`, name, slot: SLOT[OG], rarity: RARITY[g], maxSockets: 2,
     reqLevel: req <= 100 ? req : 1, reqChuyenSinh: Math.max(0, req - 100), baseModifiers: mods,
   };
-  if (fs.existsSync(path.join(root, 'data/raw', icon))) item.iconPath = icon;
+  if (!fs.existsSync(path.join(root, 'data/raw', icon))) throw new Error(`Missing gear icon ${icon} for ${item.id}`);
+  item.iconPath = icon;
   if (num(r[3]) !== 0) item.jassSect = num(r[3]);
   if (r[11] !== '0') item.jassSet = num(r[11]);
   if (unmodeled.length) item.unmodeled = unmodeled;
@@ -104,6 +102,8 @@ for (const k of ['craftedGear', 'tierGear', 'assassinWeapons', 'thaiHu', 'rings'
 const out = [];
 // Keep grade and requirement even for gear already supplied by sandbox.
 const ranks = new Map();
+// Icon gốc của món đã có ở sandbox nhưng sandbox đang mượn icon của bộ khác.
+const icons = {};
 for (const [, text] of J.matchAll(/^call zpa\(([^)]*)\)/gm)) {
   const row = text.split(',');
   const it = buildGear(row);
@@ -114,6 +114,7 @@ for (const [, text] of J.matchAll(/^call zpa\(([^)]*)\)/gm)) {
     if (summary(it) !== summary(previous) || it.slot !== previous.slot)
       mismatches.push({code, slot: it.slot, old: summary(previous), expected: summary(it)});
   }
+  if (previous && !(code in icons) && path.basename(previous.iconPath || '') !== path.basename(it.iconPath)) icons[code] = it.iconPath;
   if (it.jassSet) {
     if (!sets.some(s => s.setId === 'zpa_' + it.jassSet)) throw new Error('Missing set ' + it.jassSet);
     setMembers[code] = 'zpa_' + it.jassSet;
@@ -145,7 +146,7 @@ for (const slot of Object.values(sandbox.npc.shopSlots)) {
   if (matches.length === 1) shopGear[id] = Number(matches[0].id.slice(10));
 }
 if (mismatches.length) throw new Error('Sandbox gear differs from zpa: ' + JSON.stringify(mismatches.slice(0, 3)));
-fs.writeFileSync(path.join(root, 'game/Content/jass-gear.json'), JSON.stringify({ items: out, ranges, shopGear, sets, setMembers }, null, 1) + '\n');
+fs.writeFileSync(path.join(root, 'game/Content/jass-gear.json'), JSON.stringify({ items: out, icons, ranges, shopGear, sets, setMembers }, null, 1) + '\n');
 console.log('Checked sandbox gear against zpa, sets:', sets.length, 'members:', Object.keys(setMembers).length);
 console.log('Fixed zpa shop outputs:', Object.keys(shopGear).length);
 console.log(`jass-gear: ${out.length} items, ${out.filter(x => x.iconPath).length} with icons, ${out.filter(x => x.unmodeled).length} with unmodeled affixes`);

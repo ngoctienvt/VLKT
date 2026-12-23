@@ -42,7 +42,10 @@ public static class ItemTooltip
             sb.AppendLine($"Lỗ khảm: {inst.SocketedGems.Count}/{def.MaxSockets}");
             foreach (var id in inst.SocketedGems)
                 if (content.Items.TryGetValue(id, out var gem))
-                    sb.AppendLine($"• {gem.Name}: {string.Join(", ", gem.BaseModifiers.Select(StatLabels.Line))}");
+                {
+                    var stats = GemRules.TryParse(id, out int type, out int grade) ? GemRules.Modifiers(def.Slot, type, grade) : gem.BaseModifiers;
+                    sb.AppendLine($"• {gem.Name}: {string.Join(", ", stats.Select(StatLabels.Line))}");
+                }
         }
 
         if (!string.IsNullOrEmpty(def.SetId) && content.Sets.TryGetValue(def.SetId, out var setDef))

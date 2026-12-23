@@ -40,7 +40,7 @@ public partial class CoopNetworkManager
         else _itemSummons.Add(boss.Id, new(rule, s.PeerId));
         if (kind is 10 or 11) _itemSummonCounts[kind] = _itemSummonCounts.GetValueOrDefault(kind) + 1;
         Godot.GD.Print($"[Summon] peer={s.PeerId} kind={kind} boss={boss.Id} zone={s.ZoneId}");
-        BroadcastChatAll("[Hệ thống]", $"{s.Entity.Name} triệu hồi {boss.Name}!");
+        BroadcastChatAll(ChatFeed.EventSender, $"{s.Entity.Name} triệu hồi {boss.Name}!");
         return "";
     }
 
@@ -63,7 +63,7 @@ public partial class CoopNetworkManager
         if (entry.Rule.OwnerOnly)
         {
             bool ok = entry.Rule.AwardOwner(BuildRepeatableEnv(killer), entry.Owner, killer.PeerId);
-            SendSystemMsgToPeer(killer.PeerId, ok ? "Đã nhận thưởng hạ mục tiêu triệu hồi." : "Bạn không phải người triệu hồi.");
+            if (!ok) SendSystemMsgToPeer(killer.PeerId, "Bạn không phải người triệu hồi.");
             if (ok) PushAllPlayerStates();
         }
         else killer.Progression.ChanKhi += (entry.Rule.Kind == 10 ? 3 : 5) * RepeatableQuestConst.FZ;

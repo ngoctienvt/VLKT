@@ -12,6 +12,12 @@ public sealed class CombatDamageSink
     public event Action<CombatEntity?, CombatEntity, string>? OnKilled;
     public event Action<CombatEntity?, CombatEntity, double, string>? OnDamaged;
 
+    /// <summary>
+    /// Mọi lần mất máu có người gây, kể cả các nguồn trừ máu trực tiếp không đi qua Apply (đánh thường, thú cắn, trừ % sinh lực).
+    /// Chỉ để thống kê: phát trước OnKilled, không kéo theo phản đòn hay luật nào.
+    /// </summary>
+    public event Action<DamageReport>? OnReported;
+
     /// <summary>Tra entity theo id (độc tick chỉ lưu id nguồn).</summary>
     public Func<string, CombatEntity?>? ResolveEntity { get; set; }
 
@@ -25,18 +31,27 @@ public sealed class CombatDamageSink
     public Action<CombatEntity, BuffInstance>? OnBuffTick { get; set; }
 
     /// <summary>Trừ máu; trả về true nếu nạn nhân chết ở lần này. Chủ triệu hồi được tính là người gây.</summary>
-    public bool Apply(CombatEntity? source, CombatEntity victim, double amount, string skillId)
+    public bool Apply(CombatEntity? source, CombatEntity victim, double amount, string skillId, DamageTag? tag = null)
     {
         if (!victim.IsAlive || victim.Invulnerable || amount <= 0) return false; // SetUnitInvulnerable chặn mọi sát thương
         var credited = ResolveCredit(source);
         if (credited is { OneHitKill: true } && !victim.IsPlayer && !victim.IsStaticDummy)
             amount = Math.Max(amount, victim.CurrentHp);
-        victim.CurrentHp = Math.Max(0, victim.CurrentHp - amount);
+        double before = victim.CurrentHp;
+        victim.CurrentHp = Math.Max(0, before - amount);
+        Report(source, victim, before - victim.CurrentHp, tag ?? DamageTag.FromSource(skillId));
         OnDamaged?.Invoke(credited, victim, amount, skillId);
         ReflectDealtDamage(source, victim, skillId);
         if (victim.IsAlive) return false;
         OnKilled?.Invoke(credited, victim, skillId);
         return true;
+    }
+
+    /// <summary>Báo số máu vừa mất cho bên thống kê; không trừ máu. Nơi trừ máu trực tiếp gọi ngay sau khi trừ.</summary>
+    public void Report(CombatEntity? source, CombatEntity victim, double hpLost, DamageTag tag)
+    {
+        if (hpLost <= 0 || !double.IsFinite(hpLost)) return;
+        OnReported?.Invoke(new DamageReport(ResolveCredit(source), victim, hpLost, tag));
     }
 
     /// <summary>
@@ -59,13 +74,13 @@ public sealed class CombatDamageSink
     public const double ReflectHeroFactor = 0.6;
 
     /// <summary>Nhịp độc: map gốc gây bằng VrK nên cũng qua bước hóa giải của bộ xử lý sát thương (Tục Mệnh Quyết XfsF, Ab...).</summary>
-    public bool ApplyDotTick(string sourceId, CombatEntity victim, double amount, string buffId)
+    public bool ApplyDotTick(string sourceId, CombatEntity victim, double amount, string buffId, DamageTag? tag = null)
     {
         var source = string.IsNullOrEmpty(sourceId) ? null : ResolveEntity?.Invoke(sourceId);
         if (DotMult != null) amount *= DotMult(source, victim, buffId);
         if (Roll != null) amount = DamageNegateRules.Apply(victim, amount, Roll);
         if (amount <= 0) return false;
-        return Apply(source, victim, amount, buffId);
+        return Apply(source, victim, amount, buffId, tag ?? new DamageTag(DamageOrigin.Skill, buffId, IsDot: true));
     }
 
     private CombatEntity? ResolveCredit(CombatEntity? source)

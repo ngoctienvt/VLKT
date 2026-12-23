@@ -10,10 +10,31 @@ namespace VLKT.Net;
 public partial class CoopNetworkManager
 {
     private readonly Dictionary<string, MobAiController> _petAi = new();
-    private readonly Dictionary<string, double> _petFollowTimer = new();
+    private readonly Dictionary<string, PetFollowState> _petFollow = new();
 
-    // xey1: mỗi 2s, xa chủ > 1500 wc3 thì dịch tới sau lưng chủ; > 500 đi về, > 200 vừa đi vừa đánh.
+    private sealed class PetFollowState
+    {
+        public readonly FollowMover Mover = new();
+        /// <summary>Số giây còn đứng ở điểm được chỉ định (Dẫn Hồn Tà Chú) trước khi quay lại theo chủ.</summary>
+        public double Hold;
+        /// <summary>Bị bỏ xa: bỏ đánh, chạy về tới gần chủ mới nhận mục tiêu lại.</summary>
+        public bool Recalled;
+        /// <summary>Quái thú tự chọn đánh; xét lại mỗi PetThinkSeconds.</summary>
+        public CombatEntity? Pick;
+        public double Think;
+    }
+
+    // xey1: xa chủ > 1500 wc3 thì dịch tới sau lưng chủ; > 500 bỏ đánh chạy về. Bản gốc xét mỗi 2 giây nên thú đi từng đoạn
+    // rồi dừng và chạy theo tốc độ riêng; ở đây xét liên tục và chạy ngang tốc độ chủ (yêu cầu của người chơi).
     private const double PetTeleportRange = 1500.0 / 64, PetMoveRange = 500.0 / 64, PetBehind = 100.0 / 64;
+    /// <summary>Nhiều thú cùng theo thì con sau đứng xa hơn con trước chừng này để không chồng lên nhau.</summary>
+    private const double PetSpacing = 1.7, PetRejoinSlack = 0.8;
+    /// <summary>Đang đánh boss, hoặc chủ đứng lại, thì thú được xa chủ tới chừng này; chủ chạy khỏi quái thường thì chỉ trong LeashRange.</summary>
+    private const double PetAssistRange = 16.0;
+    private const double PetThinkSeconds = 0.4, OwnerHitMemorySeconds = 4.0, OwnerHitKeepSeconds = 1.5;
+
+    /// <summary>Con quái chủ vừa đánh trúng bằng chiêu hoặc đòn thường, để thú phụ đánh cùng.</summary>
+    private readonly Dictionary<string, (CombatEntity Mob, double At)> _ownerHits = new();
 
     private PlayerSession? SessionOfEntity(string entityId) => Sessions.Values.FirstOrDefault(s => s.Entity.Id == entityId);
 
@@ -28,8 +49,10 @@ public partial class CoopNetworkManager
         var t = CuongThiData.ByUnit(pet.UnitTypeId);
         ai = new MobAiController
         {
-            AggroRange = t?.AcquireRange ?? 500.0 / 64, LeashRange = Math.Max(PetMoveRange, t?.AcquireRange ?? 0), AttackRange = t?.AttackRange ?? 1.8,
-            ProvokedAggroRange = t?.AcquireRange ?? 500.0 / 64, HealOnReturnHome = false,
+            // Host tự chọn mục tiêu (PetTargeting) nên tầm của AI chỉ cần đủ rộng để không tự bỏ mục tiêu đó.
+            AggroRange = PetTeleportRange, LeashRange = Math.Max(PetMoveRange, t?.AcquireRange ?? 0), AttackRange = t?.AttackRange ?? 1.8,
+            ProvokedAggroRange = PetTeleportRange, HealOnReturnHome = false,
+            WaypointReach = 0.08,
         };
         _petAi[pet.Id] = ai;
         return ai;
@@ -39,41 +62,119 @@ public partial class CoopNetworkManager
     {
         if (Combat == null) return;
         foreach (var id in _petAi.Keys.Where(id => !Combat.Summons.Any(p => p.Id == id && p.IsAlive)).ToList())
-        { _petAi.Remove(id); _petFollowTimer.Remove(id); }
+        { _petAi.Remove(id); _petFollow.Remove(id); }
         foreach (var pet in PlayerPets().ToList())
         {
             var owner = SessionOfEntity(pet.OwnerId);
             if (owner == null) { pet.CurrentHp = 0; continue; }
             pet.Tick(delta);
             var ai = PetAiFor(pet);
-            double fr = owner.Entity.FacingDeg * Math.PI / 180.0;
-            double bx = owner.Entity.X - Math.Cos(fr) * PetBehind, bz = owner.Entity.Z + Math.Sin(fr) * PetBehind;
-            double t = _petFollowTimer.GetValueOrDefault(pet.Id) - delta;
-            if (t <= 0)
+            var follow = PetFollowFor(pet);
+            double behind = PetBehind + PetSpacing * PlayerPets().TakeWhile(p => p != pet).Count(p => p.OwnerId == pet.OwnerId);
+            double speed = FollowMover.SpeedMps(pet, owner.Entity);
+            ai.MoveSpeedMps = speed;
+            follow.Hold = Math.Max(0, follow.Hold - delta);
+            if (OwnerDistance(pet, owner) > PetTeleportRange || follow.Mover.IsStuck)
             {
-                t = 2.0;
-                if (double.Hypot(owner.Entity.X - pet.X, owner.Entity.Z - pet.Z) > PetTeleportRange)
-                {
-                    pet.X = bx; pet.Z = bz;
-                    ai.ForcedTarget = null;
-                    Combat.SetDanHonMark(owner.Entity, null);
-                }
-                pet.HomeX = bx; pet.HomeZ = bz;
+                double fr = owner.Entity.FacingDeg * Math.PI / 180.0;
+                (pet.X, pet.Z) = ResolveWalkablePos(owner.Entity.X - Math.Cos(fr) * behind, owner.Entity.Z + Math.Sin(fr) * behind);
+                follow.Mover.Reset();
+                follow.Hold = 0;
+                ai.ForcedTarget = null;
+                Combat.SetDanHonMark(owner.Entity, null);
             }
-            _petFollowTimer[pet.Id] = t;
             if (ai.ForcedTarget is { IsAlive: false }) { ai.ForcedTarget = null; Combat.SetDanHonMark(owner.Entity, null); }
-            var enemies = Mobs.Values.Where(m => m.entity.IsAlive && (m.zoneId == "world" || ZoneSpace.Same(m.zoneId, owner.ZoneId))
-                && Math.Abs(m.entity.X - pet.X) < 20 && Math.Abs(m.entity.Z - pet.Z) < 20).Select(m => m.entity).ToList();
+            UpdatePetRecall(pet, ai, follow, owner, behind);
+            // Không có điểm chỉ định thì "nhà" là chỗ đang đứng: việc đi theo chủ do FollowMover lo.
+            if (follow.Hold <= 0) { pet.HomeX = pet.X; pet.HomeZ = pet.Z; }
+            var enemies = new List<CombatEntity>(2);
+            if (!follow.Recalled && ThinkPetTarget(pet, owner, ai, follow, delta) is { } pick) enemies.Add(pick);
             if (ai.ForcedTarget != null && !enemies.Contains(ai.ForcedTarget)) enemies.Add(ai.ForcedTarget);
             ai.Update(pet, enemies, delta, _rng,
                 onHit: (victim, dmg) =>
                 {
                     EmitCombatVfx(CombatWorld.PetAttackSkillId, (float)victim.X, (float)victim.Z, (float)dmg.FinalDamage, dmg.IsCrit);
-                    if (Mobs.TryGetValue(victim.Id, out var vm)) vm.ai.OnAttackedBy(pet);
+                    if (Mobs.TryGetValue(victim.Id, out var vm)) vm.ai.OnAttackedBy(pet, victim);
                     if (!victim.IsAlive && victim.Team != pet.Team && Mobs.ContainsKey(victim.Id)) HandleMobKilled(owner, victim);
                 },
                 pathing: Pathing,
                 onAttacked: (attacker, victim) => { Combat?.ReactToBasicAttack(attacker, victim); Combat?.OnPetAttack(attacker, victim); });
+            if (follow.Hold <= 0 && pet.IsAlive && ai.State == MobAiState.Idle && ai.CurrentTargetId == "" && CanPetWalk(pet))
+                follow.Mover.Update(pet, owner.Entity, behind, speed, delta, Pathing);
+            else follow.Mover.Reset();
+        }
+    }
+
+    /// <summary>
+    /// Host: đồng hành, thú hoặc Linh Điêu của chính người chơi trên máy này, để vẽ thẳng từ mô phỏng như nhân vật mình
+    /// thay vì trễ qua snapshot. null nếu không phải.
+    /// </summary>
+    internal CombatEntity? LocalFollower(string entityId)
+    {
+        if (!IsHost || LocalSession is not { } me) return null;
+        if (me.Companion?.Id == entityId) return me.Companion;
+        if (_linhDieuFollowers.TryGetValue(me.PeerId, out var bird) && bird.Id == entityId) return bird;
+        if (Combat == null) return null;
+        foreach (var p in Combat.Summons)
+            if (p.Id == entityId) return p.PetKind != "" && p.OwnerId == me.Entity.Id ? p : null;
+        return null;
+    }
+
+    private PetFollowState PetFollowFor(CombatEntity pet)
+        => _petFollow.TryGetValue(pet.Id, out var f) ? f : _petFollow[pet.Id] = new PetFollowState();
+
+    private static double OwnerDistance(CombatEntity pet, PlayerSession owner)
+        => double.Hypot(owner.Entity.X - pet.X, owner.Entity.Z - pet.Z);
+
+    private static bool OwnerRunning(PlayerSession owner) => owner.Entity.AnimState == "Walk";
+
+    private static double PetRange(MobAiController ai, PlayerSession owner, PetFollowState follow)
+        => OwnerRunning(owner) && follow.Pick is not { IsAlive: true, IsBoss: true } ? ai.LeashRange : Math.Max(ai.LeashRange, PetAssistRange);
+
+    private CombatEntity? ThinkPetTarget(CombatEntity pet, PlayerSession owner, MobAiController ai, PetFollowState follow, double delta)
+    {
+        follow.Think -= delta;
+        if (follow.Think > 0 && follow.Pick is null or { IsAlive: true }) return follow.Pick;
+        follow.Think = PetThinkSeconds;
+        double range = PetRange(ai, owner, follow) + ai.AttackRange;
+        var near = Mobs.Values.Where(m => m.entity.Id != ai.UnreachableTargetId && (m.zoneId == "world" || ZoneSpace.Same(m.zoneId, owner.ZoneId))
+            && Math.Abs(m.entity.X - owner.Entity.X) <= range && Math.Abs(m.entity.Z - owner.Entity.Z) <= range)
+            .Select(m => new PetTargeting.Candidate(m.entity, m.ai.CurrentTargetId));
+        double acquire = CuongThiData.ByUnit(pet.UnitTypeId)?.AcquireRange ?? PetMoveRange;
+        return follow.Pick = PetTargeting.Pick(pet, owner.Entity, near, OwnerTargetId(owner), follow.Pick?.Id ?? "", OwnerRunning(owner), range, acquire);
+    }
+
+    /// <summary>Con chủ đang đánh thường, không có thì con chủ vừa đánh trúng bằng chiêu.</summary>
+    private string OwnerTargetId(PlayerSession owner)
+    {
+        if (!string.IsNullOrEmpty(owner.AutoAttackTargetMobId)) return owner.AutoAttackTargetMobId;
+        return _ownerHits.TryGetValue(owner.Entity.Id, out var hit) && hit.Mob.IsAlive && Combat!.Time - hit.At <= OwnerHitMemorySeconds ? hit.Mob.Id : "";
+    }
+
+    private void NoteOwnerHit(DamageReport report)
+    {
+        if (report.Credited is not { IsPlayer: true } hero || report.Victim.Team == hero.Team || report.Tag.IsDot
+            || report.Tag.Origin is not (DamageOrigin.Skill or DamageOrigin.BasicAttack or DamageOrigin.JianghuTome)) return;
+        double now = Combat!.Time;
+        // Chiêu diện rộng trúng nhiều con: giữ con đầu, chỉ đổi khi chủ thôi đánh nó hoặc nó chết.
+        if (_ownerHits.TryGetValue(hero.Id, out var last) && last.Mob != report.Victim && last.Mob.IsAlive && now - last.At < OwnerHitKeepSeconds) return;
+        _ownerHits[hero.Id] = (report.Victim, now);
+    }
+
+    private static bool CanPetWalk(CombatEntity pet)
+        => pet.Buffs.CanMove && !pet.Buffs.IsConfused && !pet.IsDisplaced && !pet.Paused && pet.BaseStats.TocChay > 0;
+
+    private static void UpdatePetRecall(CombatEntity pet, MobAiController ai, PetFollowState follow, PlayerSession owner, double behind)
+    {
+        double distance = OwnerDistance(pet, owner);
+        if (ai.ForcedTarget != null || follow.Hold > 0) { follow.Recalled = false; return; }
+        if (follow.Recalled) follow.Recalled = distance > behind + PetRejoinSlack;
+        else if (distance > PetRange(ai, owner, follow))
+        {
+            follow.Recalled = true;
+            follow.Pick = null;
+            follow.Think = 0;
+            pet.ActionLockTimer = 0;
         }
     }
 
@@ -86,7 +187,7 @@ public partial class CoopNetworkManager
         Combat!.SetDanHonMark(s.Entity, null);
         if (target != null && target.Team != pet.Team) { ai.ForcedTarget = target; Combat.SetDanHonMark(s.Entity, target); return; }
         ai.ForcedTarget = null;
-        if (double.Hypot(tx - s.Entity.X, tz - s.Entity.Z) < 800.0 / 64) { pet.HomeX = tx; pet.HomeZ = tz; _petFollowTimer[pet.Id] = 2.0; }
+        if (double.Hypot(tx - s.Entity.X, tz - s.Entity.Z) < 800.0 / 64) { pet.HomeX = tx; pet.HomeZ = tz; PetFollowFor(pet).Hold = 2.0; }
     }
 
     private void AppendPetSnapshot(List<string> parts, string zoneId)

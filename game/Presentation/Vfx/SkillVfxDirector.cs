@@ -296,7 +296,7 @@ public partial class SkillVfxDirector : Node3D
         }
         var actor = FindActorForEntity(b.EntityId);
         if (actor == null) return;
-        // Choáng (sao ThunderclapTarget trên đầu) và hình chung của buff/debuff: BuffFeedback dựng theo danh sách buff.
+        // Choáng (khí xoáy trên đầu) và hình chung của buff/debuff: BuffFeedback dựng theo danh sách buff.
         if (b.BuffId.StartsWith("stun", StringComparison.Ordinal)) return;
         // Boss Cuồng Bạo: map gốc AddSpecialEffectTarget(RoarCaster, boss, "origin") một lần khi bật.
         if (b.BuffId == BossRageRules.AuraBuffId)

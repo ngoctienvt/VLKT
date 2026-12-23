@@ -17,6 +17,20 @@ public partial class MainController
 
     private const string OwnerMeta = "pet_owner";
 
+    private const float GaitStartMps = 0.6f, GaitStopMps = 0.3f, GaitTeleportMeters = 2f;
+
+    /// <summary>
+    /// Đồng hành và thú được vẽ trễ hơn trạng thái host gửi, nên bước chân phải theo quãng đường đang vẽ thật:
+    /// không đi tại chỗ khi đã dừng, không lướt khi clip đứng, và nhịp chân đúng tốc độ.
+    /// </summary>
+    private static void UpdateGait(ActorSyncState st, Vector3 from, Vector3 to, float dt)
+    {
+        float moved = new Vector2(to.X - from.X, to.Z - from.Z).Length();
+        if (dt <= 0 || moved > GaitTeleportMeters) return;
+        st.GaitSpeed = Mathf.Lerp(st.GaitSpeed, moved / dt, 1f - Mathf.Exp(-20f * dt));
+        st.GaitMoving = st.GaitSpeed > (st.GaitMoving ? GaitStopMps : GaitStartMps);
+    }
+
     /// <summary>Tay của chủ con thú này; null nếu không phải thú có chủ đang thấy.</summary>
     private Vector3? PetOwnerHand(Node3D pet) =>
         pet.HasMeta(OwnerMeta) && ActorNodeForEntity((string)pet.GetMeta(OwnerMeta)) is { } owner && IsInstanceValid(owner) ? Presentation.Vfx.SkillVfxPlayer.HandOf(owner) : null;

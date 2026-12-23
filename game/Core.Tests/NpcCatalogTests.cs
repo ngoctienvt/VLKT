@@ -79,7 +79,8 @@ public class NpcCatalogTests
         inv.AddItem("orig_64_that_thai_linh_lung", 1, true);
         inv.AddItem("mat_tang_kiem_lenh", 1, true);
         inv.AddItem("mat_thien_thach_tinh_thach", 20, true);
-        var prereqSlot = db.NpcCatalog.GetShopSlot(349)!; // Thiên Chi Tàng Kiếm Tử Kim Mão
+        var prereqSlot = db.NpcCatalog.GetShopSlot(351)!; // Thiên Chi Tàng Kiếm Ô Tàm Phục
+        inv.AddItem(db.NpcCatalog.GetShopSlot(349)!.OutputItemId, 1, false); // nón cùng bộ không được dùng thay
         inv.AddItem(prereqSlot.OutputItemId, 1, false);
         var source = inv.Bag.Single(i => i.ItemId == prereqSlot.OutputItemId);
         source.EnhanceLevel = 8;
@@ -100,24 +101,27 @@ public class NpcCatalogTests
     public void EnhanceDowngradeAndCombineStone_WorkAuthentically()
     {
         var db = LoadContent();
-        var inv = new Inventory { Gold = 20 };
+        var inv = new Inventory { Gold = 20, Silver = 0 };
         inv.AddItem("wpn_tan_thu", 1, false);
-        inv.AddItem(EquipmentEnhanceLogic.StoneManhId, 6, true);
+        inv.AddItem(EquipmentEnhanceLogic.StoneManhId, 9, true);
         string eqId = inv.Bag.First(i => i.ItemId == "wpn_tan_thu").InstanceId;
+        int Stones(string id) => inv.Bag.Where(i => i.ItemId == id).Sum(i => i.Quantity);
 
-        // Cường hóa +0 -> +1 (tốn 1 vàng + 1 Mảnh Thiên Thạch)
+        // Vũ khí +0 → +1: 1.200 bạc và 4 Mảnh Thiên Thạch.
         Assert.True(EquipmentEnhanceLogic.TryEnhanceAuthentic(inv, eqId, db, out _));
         Assert.Equal(1, inv.Bag.First(i => i.InstanceId == eqId).EnhanceLevel);
-        Assert.Equal(19, inv.Gold);
+        Assert.Equal((18, 800), (inv.Gold, inv.Silver));
+        Assert.Equal(5, Stones(EquipmentEnhanceLogic.StoneManhId));
 
-        // Ghép 5 Mảnh Thiên Thạch + 1 vàng -> 1 Thiên Thạch
+        // Ghép 5 Mảnh Thiên Thạch + 1 vàng → 1 Thiên Thạch.
         Assert.True(EquipmentEnhanceLogic.TryCombineStone(inv, 1, out _));
-        Assert.Equal(18, inv.Gold);
-        Assert.Equal(1, inv.Bag.Where(i => i.ItemId == EquipmentEnhanceLogic.StoneThienThachId).Sum(i => i.Quantity));
+        Assert.Equal(17, inv.Gold);
+        Assert.Equal(1, Stones(EquipmentEnhanceLogic.StoneThienThachId));
 
-        // Hạ cấp +1 -> +0 và hoàn lại 1 Mảnh Thiên Thạch
+        // Tách về +0: trả đủ 4 mảnh và 70% của 1.200 bạc.
         Assert.True(EquipmentEnhanceLogic.TryDowngrade(inv, eqId, db, out _));
         Assert.Equal(0, inv.Bag.First(i => i.InstanceId == eqId).EnhanceLevel);
-        Assert.Equal(1, inv.Bag.Where(i => i.ItemId == EquipmentEnhanceLogic.StoneManhId).Sum(i => i.Quantity));
+        Assert.Equal(4, Stones(EquipmentEnhanceLogic.StoneManhId));
+        Assert.Equal(17 * 1000 + 800 + 840, inv.Gold * 1000L + inv.Silver);
     }
 }

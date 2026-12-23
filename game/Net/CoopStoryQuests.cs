@@ -96,6 +96,7 @@ public partial class CoopNetworkManager
         foreach (var r in cat.Regions)
             if (StoryQuestRules.GetStep(s.Progression, r.Chain) == r.Step && r.ContainsWorld(x, z)) { near = true; break; }
         if (!near) return;
+        using var rewards = TrackRewards("Nhiệm vụ", s);
         var res = StoryQuestRules.OnEnterRegion(cat, BuildRepeatableEnv(s), BuildStoryWorld(s, null), x, z);
         if (res.Lines.Count > 0) SendSystemMsgToPeer(s.PeerId, res.Message);
         if (res.Ok) { RefreshEntityModifiers(s); OnAudioEvent?.Invoke("quest_complete"); }

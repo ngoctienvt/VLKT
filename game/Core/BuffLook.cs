@@ -80,6 +80,10 @@ public static class BuffLooks
         return new BuffLook(motif, Hash(d.Id), d.IsDebuff) { Element = element ?? "" };
     }
 
+    /// <summary>Kiểu hình của buff; có khống chế hoặc sát thương theo nhịp thì xếp vào nhóm bất lợi dù chưa đánh dấu IsDebuff.</summary>
+    public static BuffMotif MotifOf(BuffDefinition d)
+        => d.IsDebuff || d.Control != ControlStatus.None || d.TickDamage > 0 ? DebuffMotif(d) : BuffMotifOf(d);
+
     private static BuffMotif DebuffMotif(BuffDefinition d)
     {
         var c = d.Control;

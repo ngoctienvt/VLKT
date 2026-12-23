@@ -106,7 +106,7 @@ public sealed class RepeatableQuestEnv
     public Func<string, string> UnitName { get; init; } = id => id;
 
     public RepeatableQuestState State => Prog.Repeatable;
-    public int GuildRank => string.IsNullOrWhiteSpace(Prog.GuildName) ? 0 : Math.Clamp(Prog.GuildLevel, 0, 11);
+    public int GuildRank => Prog.GuildLevel;
 
     public double DaTauMultiplier()
     {
@@ -466,7 +466,7 @@ public static partial class SuMonRules
         var (exp, diem, danhVong) = chamber && env.GuildRank == 0
             ? (6 * unit + 2 * unit * tier * sfv, (90 + 10 * tier * ov * sfv) * EarnRate, 45 + 5 * tier * sfv)
             : BaseReward(env, tier, ov, sfv);
-        env.Say($"Hoàn thành nhiệm vụ Sư Môn nhận được phần thưởng {exp} kinh nghiệm, {diem} cống hiến sư môn, {danhVong} danh vọng");
+        env.Say($"Hoàn thành nhiệm vụ Sư Môn nhận được phần thưởng {ExperienceRate.Of(exp)} kinh nghiệm, {diem} cống hiến sư môn, {danhVong} danh vọng");
         env.Prog.AddPoint("su_mon", diem);
         env.GiveDanhVong(danhVong);
         env.GiveExp(exp);
@@ -585,7 +585,7 @@ public static partial class SuMonRules
         env.GiveExp(5L * RepeatableQuestConst.DF);
         env.GiveDanhVong(500);
         env.GiveItem(193, tuChan);
-        env.Say($"Nhận thưởng mốc nhiệm vụ sư môn {st.SuMonMilestone * 10}: 50 vạn kinh nghiệm, 500 điểm cống hiến sư môn, 500 danh vọng, {extra}");
+        env.Say($"Nhận thưởng mốc nhiệm vụ sư môn {st.SuMonMilestone * 10}: {ExperienceRate.Of(50)} vạn kinh nghiệm, 500 điểm cống hiến sư môn, 500 danh vọng, {extra}");
         return env.Done();
     }
 
@@ -762,7 +762,7 @@ public static class TanThuRules
     {
         long sum = 0;
         for (int i = Math.Max(0, st.TanThuStage); i < Stages.Length; i++) sum += (long)Stages[i].ExpMul * RepeatableQuestConst.Fh;
-        return sum;
+        return ExperienceRate.Of(sum);
     }
 
     /// <summary>

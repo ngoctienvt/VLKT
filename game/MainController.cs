@@ -56,6 +56,9 @@ public partial class MainController : Node3D
         public double LeapSeconds;
         public int ActionSeq;
         public float MoveSpeedMps = 4.0f;
+        /// <summary>Đồng hành / thú: tốc độ đang vẽ thật trên màn hình và trạng thái đi suy ra từ đó (UpdateGait).</summary>
+        public float GaitSpeed;
+        public bool GaitMoving;
         /// <summary>Vị trí theo thời gian host, dùng để vẽ người/quái khác trễ một nhịp cố định cho mượt.</summary>
         public readonly PositionTimeline Timeline = new();
     }
@@ -263,7 +266,7 @@ public partial class MainController : Node3D
         };
         _buffFeedback = new BuffFeedback { Name = "BuffFeedback", SourceOf = PetOwnerHand };
         AddChild(_buffFeedback);
-        _buffFeedback.Setup(Content, model => _vfxDirector.Library.Spawn(model, Colors.White), _vfxDirector.HasBuffArt,
+        _buffFeedback.Setup(Content, _vfxDirector.HasBuffArt,
             id => _vfxDirector.Library is { UseOverrides: true, Overrides: { } set } && set.Buffs.TryGetValue(id, out var art) ? art : null);
         Net.OnCombatNetEvent += (kind, json) =>
         {
@@ -411,6 +414,18 @@ public partial class MainController : Node3D
             GetTree().Quit(session != null && Net.RunDungeonFlowSmoke(session) ? 0 : 1);
             return;
         }
+        if (cmdArgs.Contains("boss-meter-smoke"))
+        {
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-meter-" + Guid.NewGuid().ToString("N"));
+            var session = PrepareHost("meter_probe", "Solo", "ngu_doc", "thi_hon", false, solo: true);
+            if (session == null) { GetTree().Quit(1); return; }
+            Net.RunBossMeterSmoke(session).ContinueWith(t => Callable.From(() =>
+            {
+                if (t.IsFaulted) GD.PrintErr(t.Exception);
+                GetTree().Quit(t.IsCompletedSuccessfully && t.Result ? 0 : 1);
+            }).CallDeferred());
+            return;
+        }
         if (cmdArgs.Contains("boss-corpse-smoke"))
         {
             Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-corpse-" + Guid.NewGuid().ToString("N"));
@@ -503,6 +518,7 @@ public partial class MainController : Node3D
                 : cmdArgs.Contains("seamless") ? "seamless"
                 : cmdArgs.Contains("terrain") ? "terrain"
                 : cmdArgs.Contains("lighting") ? "lighting"
+                : cmdArgs.Contains("boss-dps") ? "boss-dps"
                 : cmdArgs.Contains("weapons") ? "weapons"
                 : cmdArgs.Contains("hpbars") ? "hpbars"
                 : cmdArgs.Contains("readability") ? "readability"
@@ -535,6 +551,13 @@ public partial class MainController : Node3D
         {
             if (cmdArgs.Contains("room-smoke"))
                 Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-room-" + Guid.NewGuid().ToString("N"));
+#if DEBUG
+            if (cmdArgs.Contains("boss-meter-net"))
+            {
+                Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-meter-host-" + Guid.NewGuid().ToString("N"));
+                Net.RunBossMeterHostSmoke();
+            }
+#endif
             if (Net.HostRoom(dedicated: true) != Error.Ok) GetTree().Quit(1);
         }
     }
@@ -616,6 +639,9 @@ public partial class MainController : Node3D
         Net.OnCombatNetEvent += (k, _) => { if (k == "cast") casts++; else if (k == "hit") hits++; };
         Net.OnSystemMessage += m => { if (m.Contains("Sai phiên bản")) reject = m; };
         if (args.Contains("watch")) WatchPetVisuals(args);
+#if DEBUG
+        if (args.Contains("boss-meter-net")) Net.PrintBossMeters("client");
+#endif
         if (Net.JoinRoom("127.0.0.1") != Error.Ok) { GD.Print("[JOIN_SMOKE] connect-failed"); GetTree().Quit(2); return; }
         GetTree().CreateTimer(0.8).Timeout += () =>
             Net.SendJoinHandshake("join_smoke", "Khach", "con_lon", Content.Sects["con_lon"].Branches[0].Id, true, bad ? "0.0.1-old/p0" : null);
@@ -823,11 +849,23 @@ public partial class MainController : Node3D
                 st.MoveSpeedMps = (float)(hs.Entity.GetEffectiveStats().EffectiveMoveSpeed / 64.0);
             }
 
+            // Đồng hành/thú của mình trên máy host cũng vẽ thẳng như nhân vật mình, nếu không nó luôn trễ hơn chủ và đi giật
+            bool ownFollower = false;
+            if (Net.IsHost && key.StartsWith("C_", StringComparison.Ordinal) && Net.LocalFollower(key[2..]) is { } follower)
+            {
+                float ex = (float)follower.X, ez = (float)follower.Z;
+                st.TargetPos = new Vector3(ex, ActorHeight(follower.AnimState, ex, ez), ez);
+                st.TargetYaw = Mathf.DegToRad((float)follower.FacingDeg);
+                st.AnimState = follower.AnimState;
+                st.ActionSeq = follower.ActionSeq;
+                ownFollower = true;
+            }
+
             Vector3 cur = node.GlobalPosition;
             Vector2 horizDiff = new(st.TargetPos.X - cur.X, st.TargetPos.Z - cur.Z);
             float distSq = horizDiff.LengthSquared();
             bool flying = st.AnimState == SwordFlight.AnimState;
-            if ((key != _localPeerKey || flying && !Net.IsHost) && _playout.IsInitialized
+            if (!ownFollower && (key != _localPeerKey || flying && !Net.IsHost) && _playout.IsInitialized
                 && st.Timeline.TrySample(renderTime, out double ix, out double iz))
             {
                 // Người/quái khác: nội suy giữa các snapshot theo đồng hồ host (trễ cố định), không kéo dần về khung mới nhất.
@@ -896,7 +934,15 @@ public partial class MainController : Node3D
                     lookView.Update(isMoving, st.AnimState == "Death");
                     animator.Riding = lookView.Riding;
                 }
-                animator.Update(delta, aboard ? "Stand" : st.AnimState, st.ActionSeq, isMoving, st.MoveSpeedMps);
+                string anim = aboard ? "Stand" : st.AnimState;
+                bool gaited = !aboard && key.StartsWith("C_", StringComparison.Ordinal);
+                if (gaited)
+                {
+                    UpdateGait(st, cur, node.GlobalPosition, dt);
+                    if (anim is "Stand" or "Walk") anim = st.GaitMoving ? "Walk" : "Stand";
+                    isMoving = st.GaitMoving;
+                }
+                animator.Update(delta, anim, st.ActionSeq, isMoving, gaited ? st.GaitSpeed : st.MoveSpeedMps, cancelActionOnWalk: gaited);
             }
         }
 
@@ -1252,7 +1298,8 @@ public partial class MainController : Node3D
                 Vector2 snapDelta = new(targetPos.X - st.TargetPos.X, targetPos.Z - st.TargetPos.Z);
                 float snapDist = snapDelta.Length();
                 float snapDt = 1f / MathF.Max(1f, Net.SnapshotRateHz);
-                if (snapDist > 0.02f && snapDist < 8f)
+                if (kind == "C") st.TargetYaw = Mathf.DegToRad(facingDeg);
+                else if (snapDist > 0.02f && snapDist < 8f)
                 {
                     st.MoveSpeedMps = Mathf.Lerp(st.MoveSpeedMps, snapDist / snapDt, 0.35f);
                     // WC3 GLB models face +X; R_y(yaw)*(1,0,0) = (cos(yaw), 0, -sin(yaw)) -> yaw = atan2(-dz, dx)

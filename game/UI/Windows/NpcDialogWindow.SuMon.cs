@@ -44,7 +44,7 @@ public partial class NpcDialogWindow
                 var o = st.SuMonOffers[i];
                 var (exp, diem, danhVong) = SuMonRules.RewardPreview(env, o.Tier, o.Kind == SuMonKind.Boss);
                 var btn = CreateMenuOptionButton(SuMonRules.OfferTitle(o, env.UnitName),
-                    $"{UiTextFormatter.Number(exp)} kinh nghiệm, {diem} cống hiến, {danhVong} danh vọng");
+                    $"{UiTextFormatter.Number(ExperienceRate.Of(exp))} kinh nghiệm, {diem} cống hiến, {danhVong} danh vọng");
                 btn.Pressed += () => { _main.Net.DoUiAction("su_mon_pick", "", "", index); ScheduleRefresh(); };
                 _content.AddChild(btn);
             }

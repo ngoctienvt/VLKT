@@ -16,6 +16,8 @@ public partial class ActivityTimerWindow : GameWindow
     private sealed record ActivityEntry(string Name, int Column, int Slot, string Location, string IconPath)
     {
         public bool IsHoangKim => Slot >= 12;
+        /// <summary>Có trong danh sách vào phụ bản của bảng Bản Đồ.</summary>
+        public bool IsDungeon => Column == 0 && Slot != ActivityTable.TaiNguyen;
     }
 
     private static readonly ActivityEntry[] Entries =
@@ -51,6 +53,7 @@ public partial class ActivityTimerWindow : GameWindow
         new("Hoàng Long", 3, 23, "", "ui/exact/boss_hoang_long.png"),
     };
 
+    private const float HeaderHeight = 52;   // đủ hai dòng chữ, để bốn cột bắt đầu thẳng hàng
     private static readonly string[] ColumnHeaders = { "Phụ Bản", "Boss\nHoạt Động", "Boss\nHoàng Kim", "Boss\nHoàng Kim" };
 
     private readonly MainController _main;
@@ -62,8 +65,8 @@ public partial class ActivityTimerWindow : GameWindow
     public ActivityTimerWindow(MainController main)
     {
         _main = main;
-        WindowId = "activity"; WindowTitle = "Thời Gian Hoạt Động"; HotkeyHint = "TAB";
-        HelpText = "Theo dõi thời gian mở Phụ Bản và xuất hiện Boss Hoàng Kim. Xanh lá: sắp mở (< 2 phút) hoặc đang mở; Vàng: sắp tới (< 5 phút). Bấm vào ô để mở Bản Đồ.";
+        WindowId = "activity"; WindowTitle = "Thời Gian Hoạt Động";
+        HelpText = "Theo dõi thời gian mở Phụ Bản và xuất hiện Boss Hoàng Kim. Xanh lá: sắp mở (< 2 phút) hoặc đang mở; Vàng: sắp tới (< 5 phút). Rê chuột để xem khu vực, bấm ô phụ bản để mở danh sách phụ bản.";
         SetContentSize(new Vector2(624, 496));
     }
 
@@ -90,9 +93,11 @@ public partial class ActivityTimerWindow : GameWindow
             var colBox = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
             colBox.AddThemeConstantOverride("separation", 4);
 
-            var head = new PanelContainer { CustomMinimumSize = new Vector2(0, 38) };
+            var head = new PanelContainer { CustomMinimumSize = new Vector2(0, HeaderHeight) };
             head.AddThemeStyleboxOverride("panel", VlktTheme.Flat(UiColors.JadeDark, UiColors.Jade, 3, 1, 4, 2));
-            head.AddChild(ScreenKit.Text(ColumnHeaders[c], VlktTheme.FontTiny + 1, UiColors.GoldBright, true, HorizontalAlignment.Center));
+            var headText = ScreenKit.Text(ColumnHeaders[c], VlktTheme.FontTiny + 1, UiColors.GoldBright, true, HorizontalAlignment.Center);
+            headText.VerticalAlignment = VerticalAlignment.Center;
+            head.AddChild(headText);
             colBox.AddChild(head);
 
             foreach (var entry in Entries.Where(e => e.Column == c))
@@ -104,7 +109,7 @@ public partial class ActivityTimerWindow : GameWindow
         board.AddChild(cols);
         root.AddChild(board);
 
-        var legend = ScreenKit.Text("Xanh lá: Sắp mở / Đang ra   ·   Vàng: Dưới 5 phút   ·   Bấm vào mục để mở Bản Đồ & Phụ Bản", VlktTheme.FontTiny, UiColors.TextDim, false, HorizontalAlignment.Center);
+        var legend = ScreenKit.Text("Xanh lá: Sắp mở / Đang ra   ·   Vàng: Dưới 5 phút   ·   Rê chuột để xem khu vực", VlktTheme.FontTiny, UiColors.TextDim, false, HorizontalAlignment.Center);
         root.AddChild(legend);
         UpdateFilterVisuals();
         UpdateTimers();
@@ -171,14 +176,12 @@ public partial class ActivityTimerWindow : GameWindow
         string cycle = hkDef != null
             ? $"Chu kỳ: {hkDef.PeriodSeconds / 60:0.#} phút, tồn tại {hkDef.LifetimeSeconds / 60:0.#} phút"
             : $"Chu kỳ: {ActivityTable.Rows[entry.Slot].Period / 60.0:0.#} phút, mở {ActivityTable.Rows[entry.Slot].Active / 60.0:0.#} phút";
-        TooltipService.Attach(card, $"[b]{hkDef?.Name ?? entry.Name}[/b]\nKhu vực: [color=#73eb85]{location}[/color]\n{cycle}\n[color=#9fb5b0]Bấm để mở Bản Đồ & Phụ Bản.[/color]");
+        TooltipService.Attach(card, $"[b]{hkDef?.Name ?? entry.Name}[/b]\nKhu vực: [color=#73eb85]{location}[/color]\n{cycle}" + (entry.IsDungeon ? "\n[color=#9fb5b0]Bấm để mở danh sách phụ bản.[/color]" : ""));
+        if (entry.IsDungeon) card.MouseDefaultCursorShape = CursorShape.PointingHand;
         card.GuiInput += e =>
         {
-            if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
-            {
-                _main.Ui.Windows.Open("map");
-                ToastService.Show($"{entry.Name} — {location}", ToastKind.Info, 3.5);
-            }
+            if (entry.IsDungeon && e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }
+                && _main.Ui.Windows.Open("map") is MapWindow map) map.ShowDungeons();
         };
 
         _cells.Add((entry, timer, card));

@@ -46,6 +46,7 @@ public partial class CoopNetworkManager
         _tombBoss = boss.Id;
         Mobs[boss.Id] = (boss, BuildMobAi(spawn.unit), "world", 0);
         _wbMobs.Add(boss.Id);
+        BroadcastChatAll(ChatFeed.EventSender, $"{boss.Name} xuất hiện tại Tần Lăng 1!");
         Godot.GD.Print($"[TombBoss] {boss.Id} table={boss.DropTableId} x={spawn.x} y={spawn.y}");
     }
 
@@ -61,6 +62,7 @@ public partial class CoopNetworkManager
         TickTombBoss(delta);
         TickStorySpawns(delta);
         _wbSched ??= new WorldBossScheduler(Content.WorldBosses, _rng);
+        AnnounceActivityOpenings(_wbSched.Time);
 
         foreach (var id in _wbMobs.ToList())
         {
@@ -77,7 +79,7 @@ public partial class CoopNetworkManager
                     bool removed = false;
                     if (Mobs.TryGetValue(mid, out var m) && m.entity.IsAlive) { Mobs.Remove(mid); removed = true; }
                     if (!Mobs.ContainsKey(mid)) ForgetWorldBoss(mid);
-                    if (removed && !string.IsNullOrEmpty(ev.Announce)) BroadcastChatAll("[Hệ thống]", ev.Announce);
+                    if (removed && !string.IsNullOrEmpty(ev.Announce)) BroadcastChatAll(ChatFeed.EventSender, ev.Announce);
                 }
                 continue;
             }
@@ -103,7 +105,7 @@ public partial class CoopNetworkManager
                 _wbMobSlot[boss.Id] = ev.Slot;
             }
             Godot.GD.Print($"[WORLDBOSS] {boss.Name} ({boss.Id}) tại {ev.X:F0},{ev.Y:F0}");
-            if (!string.IsNullOrEmpty(ev.Announce)) BroadcastChatAll("[Hệ thống]", ev.Announce);
+            if (!string.IsNullOrEmpty(ev.Announce)) BroadcastChatAll(ChatFeed.EventSender, ev.Announce);
         }
     }
 
@@ -119,11 +121,12 @@ public partial class CoopNetworkManager
         if (mob.Id == _tombBoss)
         {
             _tombBoss = null;
+            BroadcastChatAll(ChatFeed.EventSender, $"{killer.Entity.Name} tại Tần Lăng 1 đánh bại {mob.Name}!");
             foreach (var p in Sessions.Values)
             {
                 if (!TombBossSchedule.InRegion(p.Entity.X,p.Entity.Z)) continue;
                 TombBossSchedule.Award(BuildRepeatableEnv(p));
-                SendSystemMsgToPeer(p.PeerId, $"Tần Lăng – {mob.Name}: +200 danh vọng, +6.000 bạc, +8 hoạt bát.");
+                SayReward(p.PeerId, $"Tần Lăng – {mob.Name}: +200 danh vọng, +6.000 bạc, +8 hoạt bát.");
                 Godot.GD.Print($"[TombBoss] kill={mob.Id} rewardPeer={p.PeerId}");
             }
             PushAllPlayerStates();

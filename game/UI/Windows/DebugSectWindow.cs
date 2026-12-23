@@ -18,7 +18,7 @@ public partial class DebugSectWindow : GameWindow
     public DebugSectWindow(MainController main)
     {
         _main = main;
-        WindowId = "test_sect"; WindowTitle = "Công cụ test — Phái & Phụ bản"; HotkeyHint = "F8";
+        WindowId = "test_sect"; WindowTitle = "Công cụ test — Phái & Phụ bản";
         HelpText = "Đổi nhanh phái/nhánh (cấp 100, CS 4) hoặc mở ngay bất kỳ phụ bản nào (Thường / Địa Ngục) không cần điều kiện.";
         SetContentSize(new Vector2(640, 620));
     }

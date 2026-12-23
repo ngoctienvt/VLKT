@@ -55,6 +55,8 @@ public static partial class WikiBuilder
         var growth = ProgressionState.MatTichGrowthFor(s.Id, b.Id);
         page.List($"Mật Tịch của nhánh tăng: {string.Join(", ", new[] { (growth.Sm, StatKey.SucManh), (growth.Gc, StatKey.GanCot), (growth.Nc, StatKey.NoiCong), (growth.Tp, StatKey.ThanPhap) }.Where(g => g.Item1 > 0).OrderByDescending(g => g.Item1).Select(g => StatLabels.Name(g.Item2)))}.");
 
+        if (skills.Count > 0) page.Entry("", "Build và trang bị của nhánh", "", "Bộ môn phái, đồ nên mặc theo mốc và món đi cùng chiêu.", BuildId(s.Id, b.Id));
+
         page.Heading("Kỹ năng chủ động");
         foreach (var k in skills.Where(k => !k.IsPassive)) AddSkill(page, c, k);
         page.Heading("Kỹ năng bị động");

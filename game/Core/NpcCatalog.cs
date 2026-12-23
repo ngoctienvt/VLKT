@@ -38,7 +38,7 @@ public sealed class NpcShopSlotDef
     public KimXaRule? KimXa { get; set; }
     public string ActionKind { get; set; } = "buy_item";
     public string TargetId { get; set; } = "";
-    public bool UsesThaiHuRings => Id is >= 83 and <= 88 or >= 497 and <= 501 or >= 770 and <= 772;
+    public bool UsesThaiHuRings => Id is 40 or >= 83 and <= 88 or >= 497 and <= 501 or >= 770 and <= 772;
     public bool RequireFreeSlot { get; set; }
     public Dictionary<string,string> UpgradeTargets { get; set; } = new();
     public bool PendingEquipmentOutput { get; set; }
@@ -67,6 +67,13 @@ public sealed class NpcShopSlotDef
     public string GuildBoost { get; set; } = "";
     public int PointCost { get; set; }
     public int ReqLevel { get; set; } = 1;
+    /// <summary>Cấp nhân vật tối thiểu để mua (ReqLevel chỉ là cấp sử dụng món đồ).</summary>
+    public int MinLevel { get; set; }
+    /// <summary>Khóa trong ClaimedRewards phải có trước khi nhận.</summary>
+    public string RequiredClaim { get; set; } = "";
+    public string RequiredClaimText { get; set; } = "";
+    /// <summary>Đầu ra là Trấn Phái Bảo Điển của nhánh nhân vật.</summary>
+    public bool BranchBookOutput { get; set; }
     public int ReqChuyenSinh { get; set; } = 0;
     public string RequiredSect { get; set; } = "";
     public string RequiredBranch { get; set; } = "";
@@ -167,6 +174,18 @@ public static class NpcShopLogic
         return true;
     }
 
+    private static bool ExchangeGem(NpcShopSlotDef slot, ProgressionState prog, out string message)
+    {
+        if (!GemRules.TryParse(slot.OutputItemId, out int type, out int grade)) { message = "Không xác định được đá quý."; return false; }
+        int have = prog.GetPoint(slot.PointType);
+        if (have < slot.PointCost)
+        { message = $"Không đủ {PointDisplayName(slot.PointType)} (cần {slot.PointCost:N0}, hiện có {have:N0})."; return false; }
+        if (EventNpcRules.AddGem(prog, type, grade, 1) == 0) { message = "Kho đá quý đã đầy."; return false; }
+        prog.AddPoint(slot.PointType, -slot.PointCost);
+        message = $"Nhận được 1 {GemRules.NameOf(type, grade)}.";
+        return true;
+    }
+
     private static bool ExchangeHiepNghia(NpcShopSlotDef slot, CombatEntity entity, Inventory inv,
         ProgressionState prog, ContentDatabase db, int qty, out string message)
     {
@@ -249,6 +268,9 @@ public static class NpcShopLogic
         "moc_nhan" => "Tích lũy Mộc Nhân",
         "su_kien" => "Điểm sự kiện",
         "ngu_sac" => "Ngũ Sắc Chi Tinh",
+        "tu_quang" => "Tích lũy Tử Quang Các",
+        "da_quy" => "Tích lũy đá quý",
+        "lenh_bai_bang" => "Lệnh Bài Bang Hội",
         _ => "Tích lũy"
     };
 
@@ -331,6 +353,8 @@ public static class NpcShopLogic
         }
         if (slot.ActionKind == "point_exchange")
             return ExchangePoints(slot, prog, qty, out message);
+        if (slot.ActionKind == NpcServiceExchange.ActionKind) { message = "Lựa chọn này không bán vật phẩm."; return false; }
+        if (slot.ActionKind == "gem_exchange") return ExchangeGem(slot, prog, out message);
         if (slot.ActionKind == "guild_shop")
             return GuildShop.Buy(slot,inv,prog,content,qty,DateTimeOffset.UtcNow,out message);
         if (slot.ActionKind == "hiep_nghia_exchange")
@@ -418,6 +442,10 @@ public static class NpcShopLogic
             message = "Số lượng không hợp lệ.";
             return false;
         }
+        if (slot.MinLevel > 0 && prog.ChuyenSinh == 0 && entity.Level < slot.MinLevel)
+        { message = $"Cần đạt cấp {slot.MinLevel}."; return false; }
+        if (slot.RequiredClaim.Length > 0 && !prog.ClaimedRewards.Contains(slot.RequiredClaim))
+        { message = slot.RequiredClaimText; return false; }
         if (slot.MountFg == 7 && prog.Repeatable.MountShards < 100)
         {
             message = $"Không đủ Mảnh Thú Cưỡi: {prog.Repeatable.MountShards}/100";
@@ -523,7 +551,8 @@ public static class NpcShopLogic
         // z0z: cuốn chưa có (hoặc Lăng Ba Vi Bộ chưa cấp 10) thì hấp thụ, còn lại trả Tier(c8) Mảnh Mật Tịch mỗi lần.
         bool unlock = slot.TomeId > 0 && (!JianghuTomeRules.Owns(prog, slot.TomeId)
             || slot.TomeId == JianghuTomeRules.LangBaVuBo && JianghuTomeRules.Level(prog, slot.TomeId) < JianghuTomeRules.MaxLevel);
-        string outputId = slot.TomeId > 0 ? slot.DuplicateFragmentId : OutputForBranch(slot, entity);
+        string outputId = slot.TomeId > 0 ? slot.DuplicateFragmentId
+            : slot.BranchBookOutput ? BranchBook(entity, content)?.RuntimeId ?? "" : OutputForBranch(slot, entity);
         if (slot.UpgradeTargets.Count > 0)
         {
             if (prereqEquip == null || !slot.UpgradeTargets.TryGetValue(prereqEquip.ItemId,out var target) ||
@@ -620,91 +649,5 @@ public static class NpcShopLogic
             ? $"Chế tạo / nâng cấp thành công: {outDef!.Name}!"
             : $"Đã mua {outDef!.Name}{(delivered > 1 ? $" x{delivered}" : "")}.";
         return true;
-    }
-}
-
-public static class EquipmentEnhanceLogic
-{
-    public const string StoneManhId = "mat_manh_thien_thach";
-    public const string StoneThienThachId = "mat_thien_thach";
-    public const string StoneTinhThachId = "mat_thien_thach_tinh_thach";
-
-    public static (int goldCost, string stoneId, string stoneName, int stoneQty) GetEnhanceCost(int currentLevel)
-    {
-        if (currentLevel < 5)
-            return (Math.Max(1, currentLevel + 1), StoneManhId, "Mảnh Thiên Thạch", 1);
-        if (currentLevel < 10)
-            return (5 + (currentLevel - 4) * 2, StoneThienThachId, "Thiên Thạch", 1);
-        return (15 + (currentLevel - 9) * 5, StoneTinhThachId, "Thiên Thạch Tinh Thạch", 1);
-    }
-
-    public static bool TryEnhanceAuthentic(Inventory inv, string equipInstanceId, ContentDatabase db, out string message)
-    {
-        var eq = inv.Equipped.Values.Concat(inv.Bag).FirstOrDefault(i => i.InstanceId == equipInstanceId);
-        if (eq == null) { message = "Không tìm thấy trang bị."; return false; }
-        if (eq.EnhanceLevel >= 15) { message = "Trang bị đã đạt cường hóa tối đa (+15)."; return false; }
-
-        var (goldCost, stoneId, stoneName, stoneQty) = GetEnhanceCost(eq.EnhanceLevel);
-        if (inv.Gold < goldCost)
-        {
-            message = $"Cần {goldCost} vàng để cường hóa trang bị (hiện có {inv.Gold} vàng).";
-            return false;
-        }
-        int haveStone = inv.Bag.Where(i => i.ItemId == stoneId).Sum(i => i.Quantity);
-        if (haveStone < stoneQty)
-        {
-            message = $"Cần {stoneQty} {stoneName} để cường hóa lên +{eq.EnhanceLevel + 1}.";
-            return false;
-        }
-
-        inv.Gold -= goldCost;
-        inv.RemoveItem(stoneId, stoneQty);
-        eq.EnhanceLevel++;
-        string name = db.Items.GetValueOrDefault(eq.ItemId)?.Name ?? "Trang bị";
-        message = $"Cường hóa {name} thành công lên +{eq.EnhanceLevel} (-{goldCost} vàng, -{stoneQty} {stoneName})!";
-        return true;
-    }
-
-    public static bool TryDowngrade(Inventory inv, string equipInstanceId, ContentDatabase db, out string message)
-    {
-        var eq = inv.Equipped.Values.Concat(inv.Bag).FirstOrDefault(i => i.InstanceId == equipInstanceId);
-        if (eq == null) { message = "Không tìm thấy trang bị."; return false; }
-        if (eq.EnhanceLevel <= 0) { message = "Trang bị đang ở +0, không thể hạ cấp."; return false; }
-
-        int prevLv = eq.EnhanceLevel - 1;
-        var (_, stoneId, stoneName, _) = GetEnhanceCost(prevLv);
-        eq.EnhanceLevel = prevLv;
-        inv.AddItem(stoneId, 1, true);
-        string name = db.Items.GetValueOrDefault(eq.ItemId)?.Name ?? "Trang bị";
-        message = $"Đã hạ cấp {name} xuống +{eq.EnhanceLevel} và thu hồi 1 {stoneName}.";
-        return true;
-    }
-
-    public static bool TryCombineStone(Inventory inv, int tier, out string message)
-    {
-        if (tier == 1)
-        {
-            if (inv.Gold < 1) { message = "Cần 1 vàng để ghép Mảnh Thiên Thạch."; return false; }
-            int have = inv.Bag.Where(i => i.ItemId == StoneManhId).Sum(i => i.Quantity);
-            if (have < 5) { message = $"Cần 5 Mảnh Thiên Thạch (hiện có {have})."; return false; }
-            inv.Gold -= 1;
-            inv.RemoveItem(StoneManhId, 5);
-            inv.AddItem(StoneThienThachId, 1, true);
-            message = "Ghép thành công 1 Thiên Thạch (-5 Mảnh Thiên Thạch, -1 vàng)!";
-            return true;
-        }
-        if (tier == 2)
-        {
-            if (inv.Gold < 4) { message = "Cần 4 vàng để ghép Thiên Thạch."; return false; }
-            int have = inv.Bag.Where(i => i.ItemId == StoneThienThachId).Sum(i => i.Quantity);
-            if (have < 5) { message = $"Cần 5 Thiên Thạch (hiện có {have})."; return false; }
-            inv.Gold -= 4;
-            inv.RemoveItem(StoneThienThachId, 5);
-            inv.AddItem(StoneTinhThachId, 1, true);
-            message = "Ghép thành công 1 Thiên Thạch Tinh Thạch (-5 Thiên Thạch, -4 vàng)!";
-            return true;
-        }
-        message = "Cấp ghép đá không hợp lệ.";
-        return false;
     }
 }

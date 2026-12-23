@@ -69,7 +69,7 @@ public static class GuildQuestRules
     public static RepeatableResult Talk(RepeatableQuestEnv env)
     {
         var st = env.State;
-        int guildLevel = string.IsNullOrWhiteSpace(env.Prog.GuildName) ? 0 : env.Prog.GuildLevel;
+        int guildLevel = env.Prog.GuildLevel;
         if (guildLevel < MinGuildLevel) { env.Say("Bang hội đạt cấp 4 mới có thể tiếp nhận nhiệm vụ!"); return env.Done(false); }
         if (!env.HasFreeSlot) { env.Say("Cần tối thiểu 1 ô trống trong hành trang!"); return env.Done(false); }
         int cs = env.Hero.ChuyenSinh;

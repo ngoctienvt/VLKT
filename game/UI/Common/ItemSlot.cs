@@ -21,7 +21,7 @@ public partial class ItemSlot : Control
     private readonly Label _glyph = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
     private readonly Label _count = new() { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
     private readonly Label _plus = new() { MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
-    private readonly Label _hotkey = new() { MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
+    private readonly KeyCap _hotkey = new() { Position = new Vector2(2, 2) };
     private readonly ColorRect _dim = new() { Color = new Color(0, 0, 0, 0.55f), MouseFilter = MouseFilterEnum.Ignore, Visible = false };
     private readonly Label _cdText = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = "OutlinedLabel" };
     private readonly CooldownSweep _sweep = new();
@@ -80,7 +80,7 @@ public partial class ItemSlot : Control
 
     public override void _Ready()
     {
-        foreach (var c in new Control[] { _icon, _glyph, _dim, _sweep, _cdText, _lock, _count, _plus, _hotkey })
+        foreach (var c in new Control[] { _icon, _glyph, _dim, _sweep, _cdText, _lock, _count, _plus })
         {
             c.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
             AddChild(c);
@@ -92,9 +92,7 @@ public partial class ItemSlot : Control
         _plus.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
         _plus.AddThemeColorOverride("font_color", UiColors.Accent);
         _plus.OffsetLeft = 3; _plus.OffsetTop = 0;
-        _hotkey.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
-        _hotkey.AddThemeColorOverride("font_color", UiColors.Accent);
-        _hotkey.OffsetLeft = 3; _hotkey.OffsetTop = 0;
+        AddChild(_hotkey);
         _cdText.AddThemeFontSizeOverride("font_size", VlktTheme.FontHeader);
         _lock.AddThemeFontSizeOverride("font_size", VlktTheme.FontHeader);
         TooltipService.Attach(this, () => TooltipProvider?.Invoke() ?? "", () => TooltipWidth);
@@ -164,9 +162,9 @@ public partial class ItemSlot : Control
         SetContent(null, "", frame ?? UiColors.JadeDark);
     }
 
-    public void SetHotkey(string key) => _hotkey.Text = key;
+    public void SetHotkey(string key) => _hotkey.SetKey(key);
 
-    public void SetLocked(bool locked) { _lock.Visible = locked; _dim.Visible = locked; }
+    public void SetLocked(bool locked) { _lock.Visible = locked; _dim.Visible = locked; _glyph.Visible = !locked; }
 
     public void SetDim(bool dim) => _dim.Visible = dim;
 

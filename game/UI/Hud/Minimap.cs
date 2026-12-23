@@ -7,7 +7,7 @@ using VLKT.Presentation;
 namespace VLKT.UI;
 
 /// <summary>
-/// Minimap vuông (dưới-trái): mặc định hiện toàn bộ bản đồ thế giới. Kéo chuột trái trên bản đồ để dời khung nhìn
+/// Bản đồ vuông trong MinimapPanel: mặc định hiện toàn bộ bản đồ thế giới. Kéo chuột trái trên bản đồ để dời khung nhìn
 /// sang vùng khác (thôi bám nhân vật), chuột phải hoặc nút ◎ để bám lại nhân vật. Chỉ vẽ nhân vật mình và người chơi
 /// co-op (có tên; ra ngoài khung thì ghim ở mép), và boss thế giới. NPC và điểm thu thập chỉ hiện khi đã phóng to.
 /// Bấm (không kéo) vào bản đồ để kéo camera tới đó (F1 để quay lại). Nút ⤢ phóng to / thu nhỏ khung minimap.
@@ -21,7 +21,7 @@ public partial class Minimap : Control
         : new Rect2(-SourceHalfExtent, -SourceHalfExtent, SourceHalfExtent * 2, SourceHalfExtent * 2);
     private readonly float[] _radii;
     private const float DragThreshold = 4f;
-    private const float LargeScale = 2f;
+    private const float LargeScale = 1.6f;
 
     public Action<float, float>? PanCamera;
     public Func<ActorInfoStore>? Actors;
@@ -70,16 +70,12 @@ public partial class Minimap : Control
         _map = UiAssets.Load("textures/minimap.png");
         TooltipService.Attach(this, "Bản đồ — kéo chuột trái để xem vùng khác, chuột phải / ◎ để về nhân vật.\n"
             + "Bấm để camera nhìn tới đó (F1 để quay lại). Cuộn chuột để phóng to / thu nhỏ, ⤢ để mở rộng khung.");
-        AddZoomButton("+", new Vector2(4, 4), () => SetZoom(_zoom - 1));
-        AddZoomButton("−", new Vector2(4, 32), () => SetZoom(_zoom + 1));
-        AddZoomButton("◎", new Vector2(4, 60), Recenter);
-        AddZoomButton("⤢", new Vector2(4, 88), ToggleLarge);
     }
 
     /// <summary>Bám lại nhân vật mình.</summary>
     public void Recenter() { _follow = true; _center = ClampCenter(_playerPos); QueueRedraw(); }
 
-    private void ToggleLarge()
+    public void ToggleLarge()
     {
         _large = !_large;
         float s = _large ? _baseSize * LargeScale : _baseSize;
@@ -95,13 +91,8 @@ public partial class Minimap : Control
         return new Vector2(Mathf.Clamp(c.X, mid.X - limX, mid.X + limX), Mathf.Clamp(c.Y, mid.Y - limZ, mid.Y + limZ));
     }
 
-    private void AddZoomButton(string text, Vector2 pos, Action act)
-    {
-        var b = new Button { Text = text, Position = pos, CustomMinimumSize = new Vector2(24, 24), FocusMode = FocusModeEnum.None };
-        b.AddThemeFontSizeOverride("font_size", VlktTheme.FontBody);
-        b.Pressed += act;
-        AddChild(b);
-    }
+    public void ZoomIn() => SetZoom(_zoom - 1);
+    public void ZoomOut() => SetZoom(_zoom + 1);
 
     private void SetZoom(int z, Vector2? anchorLocal = null)
     {
@@ -161,7 +152,7 @@ public partial class Minimap : Control
             DrawTextureRect(_map, new Rect2(tl, br - tl), false);
             DrawExploration(new Rect2(tl, br - tl));
         }
-        DrawAreaLabel();
+        DrawClimate();
         var store = Actors?.Invoke();
         var content = Content?.Invoke();
         bool detail = _zoom <= 2;   // toàn bản đồ thì quá dày: NPC / điểm thu thập chỉ hiện khi đã phóng to
@@ -289,15 +280,9 @@ public partial class Minimap : Control
                || actor.Key.StartsWith("M_caothu_", StringComparison.Ordinal)
                || actor.Key.StartsWith("M_bpy_", StringComparison.Ordinal));
 
-    private void DrawAreaLabel()
+    /// <summary>Dòng giờ / thời tiết ở đáy bản đồ (tên khu vực nằm trên thanh tiêu đề của khung).</summary>
+    private void DrawClimate()
     {
-        string area = UiTextFormatter.Zone(Session?.Invoke()?.ZoneId ?? "world");
-        const int fs = 12;
-        float width = ThemeDB.FallbackFont.GetStringSize(area, HorizontalAlignment.Left, -1, fs).X + 12;
-        var rect = new Rect2((Size.X - width) / 2, 5, width, fs + 8);
-        DrawStyleBox(new StyleBoxFlat { BgColor = new Color(0.02f, 0.05f, 0.06f, 0.78f), CornerRadiusTopLeft = 4, CornerRadiusTopRight = 4, CornerRadiusBottomLeft = 4, CornerRadiusBottomRight = 4 }, rect);
-        DrawString(ThemeDB.FallbackFont, new Vector2(rect.Position.X + 6, rect.Position.Y + fs + 1), area,
-            HorizontalAlignment.Left, -1, fs, new Color(0.85f, 0.95f, 0.92f));
         if (Climate?.Invoke() is not { Length: > 0 } climate) return;
         const int small = 11;
         float w = ThemeDB.FallbackFont.GetStringSize(climate, HorizontalAlignment.Left, -1, small).X;

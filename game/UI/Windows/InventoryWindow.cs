@@ -23,7 +23,7 @@ public partial class InventoryWindow : GameWindow
     public InventoryWindow(MainController main)
     {
         _main = main;
-        WindowId = "inventory"; WindowTitle = "Hành Trang"; HotkeyHint = "I";
+        WindowId = "inventory"; WindowTitle = "Hành Trang";
         HelpText = "Chuột phải để dùng hoặc mặc. Shift + chuột trái để tách chồng. Kéo trong nhóm để đổi chỗ, kéo ra ngoài để vứt. Chấm vàng đánh dấu đồ mới, nền đỏ báo chưa đủ cấp hoặc chuyển sinh.";
         SetContentSize(new Vector2(668, 626));
     }
@@ -99,11 +99,7 @@ public partial class InventoryWindow : GameWindow
         tools.AddThemeConstantOverride("separation", 6);
         var gem = ScreenKit.Small("Khảm Đá", () => _main.Ui.Windows.Open("socket"), 102);
         TooltipService.Attach(gem, "Mở cửa sổ khảm đá vào trang bị.");
-        var mt = ScreenKit.Small("Mật Tịch", () => _main.Ui.Windows.Open("mattich"), 102);
-        TooltipService.Attach(mt, "Mở cửa sổ Mật Tịch & Yếu Quyết (Y).");
-        var ch = ScreenKit.Small("Nhân Vật", () => _main.Ui.Windows.Open("character"), 102);
-        TooltipService.Attach(ch, "Mở cửa sổ trang bị Nhân Vật (B).");
-        tools.AddChild(gem); tools.AddChild(mt); tools.AddChild(ch);
+        tools.AddChild(gem);
         _coMauBtn = ScreenKit.Small("Cổ Mẫu", () => _main.Ui.Windows.Open("comau"), 102);
         TooltipService.Attach(_coMauBtn, "Xem Cổ Mẫu và cho Cổ Mẫu ăn (Ngũ Độc Cổ Sư).");
         _coMauBtn.Visible = false;

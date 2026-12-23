@@ -48,19 +48,18 @@ public sealed class BuffIcons
         return For(def.Id) ?? Generic(def);
     }
 
-    /// <summary>Buff không tra được nguồn (khống chế của boss, buff dựng trong code): icon WC3 theo loại hiệu ứng.</summary>
+    /// <summary>Thư mục icon trạng thái phong cách kiếm hiệp (vẽ bằng tools/scripts/build-status-icons.py), tên file = tên BuffMotif viết thường.</summary>
+    public const string StatusIconDir = "icons/status/";
+
+    /// <summary>
+    /// Buff không tra được nguồn (khống chế của boss, buff dựng trong code): icon theo loại hiệu ứng,
+    /// cùng cách phân loại với hào quang trên người (<see cref="BuffLooks"/>) nên icon và hình luôn khớp nhau.
+    /// </summary>
     public static string Generic(BuffDefinition def)
     {
-        var c = def.Control;
-        if ((c & (ControlStatus.Stun | ControlStatus.Knockdown | ControlStatus.Knockback)) != 0) return "icons/PASBTNBash.png";
-        if ((c & ControlStatus.Root) != 0) return "icons/BTNEnsnare.png";
-        if ((c & ControlStatus.Seal) != 0) return "icons/BTNSilence.png";
-        if ((c & ControlStatus.Confuse) != 0) return "icons/BTNCharm.png";
-        if ((c & ControlStatus.Wounded) != 0) return "icons/BTNCripple.png";
-        if ((c & ControlStatus.Slow) != 0) return "icons/BTNSlowOn.png";
-        if (def.TickDamage > 0) return def.TickDamageKind == DamageKind.Poison ? "icons/BTNShadowStrike.png" : "icons/BTNImmolationOn.png";
-        if (def.TickHeal > 0) return "icons/BTNRejuvenation.png";
-        return def.IsDebuff ? "icons/BTNCurseOn.png" : "icons/BTNInnerFireOn.png";
+        if (def.Stealth) return StatusIconDir + "stealth.png";
+        var motif = BuffLooks.MotifOf(def);
+        return StatusIconDir + (motif == BuffMotif.None ? BuffMotif.Blessing : motif).ToString().ToLowerInvariant() + ".png";
     }
 
     public string? For(string buffId)

@@ -67,7 +67,7 @@ public static partial class WikiBuilder
     /// <summary>Tổng thưởng khi vượt hết các ải, từ chuyển sinh thấp nhất vào được tới chuyển sinh 12.</summary>
     private static (string, string)[] StageRewardRows(DungeonDefinition d)
     {
-        long Total(string key, int cs) => new DungeonInstance(d, cs, cs).ActiveStages.Sum(s => s.Rewards?.GetValueOrDefault(key)?.At(cs) ?? 0);
+        long Total(string key, int cs) => (key == "exp" ? ExperienceRate.Multiplier : 1) * new DungeonInstance(d, cs, cs).ActiveStages.Sum(s => s.Rewards?.GetValueOrDefault(key)?.At(cs) ?? 0);
         return d.Stages.SelectMany(s => s.Rewards?.Keys ?? Enumerable.Empty<string>()).Distinct()
             .Select(key => (key, low: Total(key, d.ReqChuyenSinh), high: Total(key, 12)))
             .Where(r => r.high > 0)

@@ -22,6 +22,8 @@ public sealed class PendingStrike
     public CombatEntity? SourcePet;
     /// <summary>Thú mang hào quang vừa gây đòn: chỉ để vẽ, không cộng hồi máu hay hệ số đòn thú như SourcePet.</summary>
     public CombatEntity? VisualPet;
+    /// <summary>Thú đã ra đòn gốc sinh ra hiệu ứng con này: chỉ để ghi nhận nguồn sát thương.</summary>
+    public CombatEntity? CreditPet;
     /// <summary>Đòn do thú của mình phát nổ (PetDetonate).</summary>
     public bool Blast;
     public bool WaveProcResolved;

@@ -8,18 +8,23 @@ namespace VLKT.UI;
 
 /// <summary>
 /// HUD chính kiểu MMO hiện đại: các khối nhỏ neo ở 4 góc, giữa và đáy để thoáng cho chiến đấu.
-/// Trên-trái: nhân vật + đồng đội · Trên-giữa: mục tiêu · Trên-phải: minimap, khu vực, nhiệm vụ ·
-/// Dưới-trái: chat · Dưới-giữa: thanh thi triển, thanh hành động, EXP · Dưới-phải: lực chiến/tiền + menu.
+/// Trên-trái: nhân vật + đồng đội · Trên-giữa: mục tiêu · Trên-phải: giờ, Chiến Tích, nhiệm vụ ·
+/// Dưới-trái: minimap trên khung chat · Dưới-giữa: thanh thi triển, thanh hành động, EXP · Dưới-phải: lực chiến/tiền + menu.
 /// </summary>
 public partial class HudRoot : Control
 {
     public const int Margin = 12;
+    /// <summary>Bề rộng chung của cột trên-phải: giờ, Chiến Tích, nhiệm vụ.</summary>
+    public const int RightColumnWidth = 248;
+    private const int MinimapWidth = 208;
 
     public PlayerFrame Player { get; } = new();
     public PartyFrames Party { get; } = new();
     public TargetFrame Target { get; } = new();
-    public Minimap Map { get; } = new(176);
+    public MinimapPanel MapPanel { get; } = new(MinimapWidth);
+    public Minimap Map => MapPanel.Map;
     public ZoneInfoPanel Zone { get; } = new();
+    public BossDpsBoard BossDps { get; } = new();
     public QuestTracker Quests { get; } = new();
     public ChatBox Chat { get; } = new();
     public CastBar Cast { get; } = new();
@@ -34,7 +39,7 @@ public partial class HudRoot : Control
     public Action<string>? OnMenu
     {
         get => Menu.OnMenu;
-        set { Menu.OnMenu = value; Currency.OnQuickMenu = value; }
+        set => Menu.OnMenu = value;
     }
 
     private MainController _main = null!;
@@ -43,7 +48,7 @@ public partial class HudRoot : Control
     private int _lastLevel;
     private double _accum;
 
-    public void Initialize(MainController main, Action<string> useItem)
+    public void Initialize(MainController main, Action<bool> usePotion)
     {
         _main = main;
         Name = "HudRoot";
@@ -71,7 +76,10 @@ public partial class HudRoot : Control
 
         var tlBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkBegin };
         tlBox.AddThemeConstantOverride("separation", 6);
-        tlBox.AddChild(Player); tlBox.AddChild(Party);
+        // Hoạt Động là bảng phải xem nhiều nhất nên nằm riêng ngay dưới khung nhân vật
+        var activity = new HudEntryButton("activity", "Hoạt Động", "icons/shop/BTNButton_baodanh.png", "Giờ mở phụ bản, giờ boss xuất hiện.") { SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        activity.Pressed += () => OnMenu?.Invoke("activity");
+        tlBox.AddChild(Player); tlBox.AddChild(activity); tlBox.AddChild(Party);
         topRow.AddChild(tlBox);
 
         topRow.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
@@ -90,7 +98,7 @@ public partial class HudRoot : Control
 
         var trBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkBegin };
         trBox.AddThemeConstantOverride("separation", 6);
-        foreach (Control c in new Control[] { Zone, Quests }) { c.SizeFlagsHorizontal = SizeFlags.ShrinkEnd; trBox.AddChild(c); }
+        foreach (Control c in new Control[] { Zone, BossDps, Quests }) { c.SizeFlagsHorizontal = SizeFlags.ShrinkEnd; trBox.AddChild(c); }
         topRow.AddChild(trBox);
         hudStack.AddChild(topRow);
 
@@ -101,12 +109,12 @@ public partial class HudRoot : Control
         var bottomRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkEnd };
         bottomRow.AddThemeConstantOverride("separation", 10);
 
-        // Dưới-trái: Chat nằm trên Minimap khung ngọc bích
+        // Dưới-trái: minimap nằm ngay trên khung chat, khung chat sát góc
         var blBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkEnd };
         blBox.AddThemeConstantOverride("separation", 4);
-        Chat.CustomMinimumSize = new Vector2(360, 185);
+        MapPanel.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
+        blBox.AddChild(MapPanel);
         blBox.AddChild(Chat);
-        blBox.AddChild(WrapMinimap(Map));
         bottomRow.AddChild(blBox);
 
         bottomRow.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
@@ -122,7 +130,7 @@ public partial class HudRoot : Control
 
         bottomRow.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
 
-        // Dưới-phải: Báo danh hoạt động + Thanh menu nút có icon gốc
+        // Dưới-phải: menu chính
         Menu.SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
         Menu.SizeFlagsVertical = SizeFlags.ShrinkEnd;
         bottomRow.AddChild(Menu);
@@ -144,9 +152,7 @@ public partial class HudRoot : Control
         Map.PanCamera = (x, z) => _main.Wc3Cam.PanTo(x, z);
         Chat.Submit = txt => _main.Net.SendChatOrCommand(txt);
         Actions.CastKey = key => _main.CastHotkeySkill(key);
-        Actions.UseItem = useItem;
-        Actions.ToggleRide = () => _main.Net.DoUiAction("ngoai_hinh", "ride");
-        Actions.ToggleCompanion = () => _main.Net.DoUiAction("companion");
+        Actions.UsePotion = usePotion;
         Actions.ToggleAutoCast = skillId => _main.Net.DoUiAction("autocast", skillId);
         Actions.ToggleAutoSkill = skillId => _main.AutoPlay.ToggleSkillDisabled(skillId);
         Actions.CycleAutoTier = () => _main.AutoPlay.CycleTier();
@@ -156,6 +162,9 @@ public partial class HudRoot : Control
         Quests.OnClicked = () => OnMenu?.Invoke("quests");
         HoatBat.Open = () => OnMenu?.Invoke("hoatbat");
         Zone.Rows = () => _main.Net.ChienTich;
+        BossDps.OpenDetails = playerId => { if (_main.Ui.Windows.Open("boss_dps") is BossDpsWindow w) w.ShowPlayer(playerId); };
+        _main.Net.OnBossMetersChanged += RefreshBossDps;
+        TreeExiting += () => _main.Net.OnBossMetersChanged -= RefreshBossDps;
         Quests.PlayerPos = () => _main.ActorInfos.Get(_main.LocalPeerKey) is { } me ? new Vector2(me.X, me.Z) : null;
         Map.Exploration = () => _main.Net.Exploration;
         Map.RoadEvent = () => _main.Net.LocalRoadEvent;
@@ -169,7 +178,6 @@ public partial class HudRoot : Control
         _main.Net.OnDeathStateChanged += (dead, cd, killer, offer) => Death.SetState(dead, cd, killer, offer);
     }
 
-    /// <summary>Bọc minimap trong khung ngọc bích có thanh tiêu đề Võ Lâm Kỳ Truyền & AutoSave.</summary>
     /// <summary>Cập nhật bề rộng logic hàng đáy cần (cộng lề hai bên) và áp lại thang giao diện nếu thay đổi.</summary>
     private void SyncRequiredHudWidth(Control bottomRow)
     {
@@ -178,27 +186,6 @@ public partial class HudRoot : Control
         if (Mathf.IsEqualApprox(required, UiSettings.RequiredHudWidth)) return;
         UiSettings.RequiredHudWidth = required;
         UiSettings.ApplyUiScale(GetWindow());
-    }
-
-    private static Control WrapMinimap(Minimap map)
-    {
-        var wrap = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        wrap.AddThemeConstantOverride("separation", 2);
-        var saveLbl = ScreenKit.Text("AutoSave · Đang kết nối", VlktTheme.FontTiny, UiColors.GoldBright, true);
-        wrap.AddChild(saveLbl);
-
-        var frame = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
-        frame.AddThemeStyleboxOverride("panel", VlktTheme.Flat(UiColors.JadeDeep, UiColors.JadeLight, 4, 2, 4, 4));
-        var inner = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        inner.AddThemeConstantOverride("separation", 3);
-        var titleBar = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
-        titleBar.AddThemeStyleboxOverride("panel", VlktTheme.Flat(UiColors.JadeDark, UiColors.Jade, 2, 1, 6, 2));
-        titleBar.AddChild(ScreenKit.Text("Võ Lâm Kỳ Truyền", VlktTheme.FontSmall, UiColors.GoldBright, true, HorizontalAlignment.Center));
-        inner.AddChild(titleBar);
-        inner.AddChild(map);
-        frame.AddChild(inner);
-        wrap.AddChild(frame);
-        return wrap;
     }
 
     public void OnEnteredGame(PlayerSession s)
@@ -233,7 +220,9 @@ public partial class HudRoot : Control
         Player.SetStamina(_main.LocalStamina);
         Party.Refresh(actors, local);
         Target.Refresh(actors, _main.SelectedEntityId);
+        MapPanel.SetArea(UiTextFormatter.Zone(s.ZoneId));
         Zone.Refresh(s, _main.Net.LocalDungeonState);
+        BossDps.Visible = BossDps.HasData && _main.Net.LocalDungeonState != null;
         if (Quests.Guide == null && _main.World.WorldSpawns != null) Quests.Guide = new StoryQuestGuide(_main.Content, _main.World.WorldSpawns);
         Quests.Refresh(s, _main.Content);
         Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId, _main.AutoPlay.State.Sequence.BossActive);
@@ -244,6 +233,11 @@ public partial class HudRoot : Control
         if (s.Entity.Level > _lastLevel)
             ToastService.Show($"Lên cấp {s.Entity.Level}!", ToastKind.Good, 3.5);
         _lastLevel = s.Entity.Level;
+    }
+
+    private void RefreshBossDps()
+    {
+        if (_session != null) BossDps.Refresh(_main.Net.BossMeters, _session.PlayerId);
     }
 
     public void SetTarget(string key)
@@ -270,7 +264,7 @@ public partial class HudRoot : Control
             if (_main.SelectedEntityId.Length > 0) { _main.ClearSelection(); GetViewport().SetInputAsHandled(); return; }
             _main.Ui.Windows.Open("pause"); GetViewport().SetInputAsHandled();
         }
-        else if (k.Keycode == Key.Key1) { Actions.UseItem?.Invoke("pot_hp_1"); }
-        else if (k.Keycode == Key.Key2) { Actions.UseItem?.Invoke("pot_mp_1"); }
+        else if (k.Keycode == Key.Key1) { Actions.UsePotion?.Invoke(true); }
+        else if (k.Keycode == Key.Key2) { Actions.UsePotion?.Invoke(false); }
     }
 }

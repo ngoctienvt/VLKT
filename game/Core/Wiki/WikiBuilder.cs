@@ -9,11 +9,11 @@ namespace VLKT.Core.Wiki;
 /// </summary>
 public static partial class WikiBuilder
 {
-    public const string Start = "Bắt đầu", Sects = "Môn phái", Mechanics = "Cơ chế", Growth = "Phát triển", Bosses = "Boss",
+    public const string Start = "Bắt đầu", Sects = "Môn phái", Builds = "Build môn phái", Gear = "Trang bị", Mechanics = "Cơ chế", Growth = "Phát triển", Bosses = "Boss",
         Dungeons = "Phụ bản", Activities = "Hoạt động", Quests = "Nhiệm vụ", Npcs = "NPC", Areas = "Khu vực và quái";
 
     public static readonly IReadOnlyList<string> Categories =
-        new[] { Start, Sects, Mechanics, Growth, Bosses, Dungeons, Activities, Quests, Npcs, Areas };
+        new[] { Start, Sects, Builds, Gear, Mechanics, Growth, Bosses, Dungeons, Activities, Quests, Npcs, Areas };
 
     public const string HomeId = "start";
 
@@ -30,6 +30,10 @@ public static partial class WikiBuilder
         pages.AddRange(QuestPages(c));
         pages.AddRange(NpcPages(c));
         pages.AddRange(AreaPages(c));
+        // Hai mục này chỉ ngược lại boss, phụ bản và NPC rơi nguyên liệu nên phải dựng sau cùng.
+        var gear = new GearBook(c, pages);
+        pages.AddRange(GearPages(c, gear));
+        pages.AddRange(BuildPages(c, gear));
         return new WikiBook(Categories, pages);
     }
 
@@ -57,11 +61,14 @@ public static partial class WikiBuilder
             .Entry("", "Lộ trình cho người mới", "", "Nên làm gì từ cấp 1 đến chuyển sinh đầu tiên.", "start/path")
             .Entry("", "Ngũ hành tương khắc", "", "Vì sao cùng một chiêu lại đánh con này đau, con kia không.", "mech/element")
             .Entry("", "Tiềm năng", "", "Cộng điểm vào đâu cho đúng môn phái.", "mech/potential")
+            .Entry("", "Build môn phái", "", "Nên mặc gì theo từng mốc và nâng tiếp lên đâu.", "build")
             .Entry("", "Nội dung Mở rộng", "", "Khám phá, sự kiện dọc đường, thiên kiếp, ngự kiếm.", "start/mo-rong")
             .Heading("Trong wiki có gì");
         var about = new (string Cat, string Text)[]
         {
             (Sects, $"{c.Db.Sects.Count} môn phái, {c.Db.Sects.Values.Sum(s => s.Branches.Count)} nhánh và toàn bộ kỹ năng."),
+            (Builds, "Mỗi nhánh nên mặc gì ở từng mốc chuyển sinh, bộ môn phái tiến hoá ra sao, món nào ăn với chiêu nào."),
+            (Gear, "Các dòng trang bị, thuộc tính bộ, chuỗi nâng cấp và nơi kiếm nguyên liệu."),
             (Mechanics, "Sát thương, ngũ hành, tiềm năng, trạng thái xấu, kinh nghiệm, trọng thương."),
             (Growth, "Chuyển sinh, hóa cảnh, kinh mạch, mật tịch, cường hóa, danh hiệu."),
             (Bosses, "Nơi và giờ xuất hiện, chiêu thức, phần thưởng của từng boss."),

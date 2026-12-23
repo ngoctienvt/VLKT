@@ -10,7 +10,7 @@ public partial class PauseMenu : GameWindow
     public PauseMenu(MainController main)
     {
         _main = main;
-        WindowId = "pause"; WindowTitle = "Tạm nghỉ"; HotkeyHint = "Esc";
+        WindowId = "pause"; WindowTitle = "Tạm nghỉ";
         HelpText = "Trò chơi vẫn tiếp tục chạy khi menu mở.";
         SetContentSize(new Vector2(360, 500));
     }

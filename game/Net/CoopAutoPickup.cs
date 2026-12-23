@@ -11,7 +11,7 @@ public partial class CoopNetworkManager
         List<string>? taken = null;
         foreach (var loot in GroundLoots.Values)
         {
-            if (loot.IsResourceChest || loot.IsGatherNode || loot.Discovery != null || loot.Vein != null || loot.RoadEventId > 0 || loot.Silver > 0 || string.IsNullOrEmpty(loot.ItemId)) continue;
+            if (loot.Thrown != null || loot.IsResourceChest || loot.IsGatherNode || loot.Discovery != null || loot.Vein != null || loot.RoadEventId > 0 || loot.Silver > 0 || string.IsNullOrEmpty(loot.ItemId)) continue;
             if (!Content.Items.TryGetValue(loot.ItemId, out var def) || !AutoPickupRules.Applies(def, JassIndexOfItem(loot.ItemId))) continue;
             PlayerSession? best = null;
             double bestDist = AutoPickupRules.Range;
@@ -24,7 +24,7 @@ public partial class CoopNetworkManager
             // Túi đầy: để lại trên đất, người chơi vẫn nhặt tay được.
             if (best == null || !best.Inventory.AddItem(loot.ItemId, loot.Quantity, stackable: true)) continue;
             (taken ??= new()).Add(loot.LootId);
-            SendSystemMsgToPeer(best.PeerId, loot.Quantity > 1 ? $"Đã nhặt: {loot.DisplayName} x{loot.Quantity}" : $"Đã nhặt: {loot.DisplayName}");
+            SendRewardToPeer(best.PeerId, loot.Quantity > 1 ? $"Đã nhặt: {loot.DisplayName} ×{loot.Quantity}" : $"Đã nhặt: {loot.DisplayName}");
         }
         if (taken == null) return;
         foreach (var id in taken) GroundLoots.Remove(id);

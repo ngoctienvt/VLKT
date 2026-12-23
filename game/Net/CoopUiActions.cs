@@ -102,6 +102,7 @@ public partial class CoopNetworkManager
     {
         if (IsHost)
         {
+            using var rewards = TrackActionRewards(1, kind, a);
             var r = ExecuteUiAction(1, kind, a, b, n);
             OnUiActionResult?.Invoke(r);
             OnPlayerStateChanged?.Invoke();
@@ -117,6 +118,7 @@ public partial class CoopNetworkManager
     {
         if (!IsHost) return;
         long sender = Multiplayer.GetRemoteSenderId();
+        using var rewards = TrackActionRewards(sender, kind, a);
         var r = ExecuteUiAction(sender, kind, a, b, n);
         RpcId(sender, MethodName.RpcUiActionResult, r.Ok, r.Key, r.Message);
         PushPlayerState(sender);
@@ -151,14 +153,14 @@ public partial class CoopNetworkManager
             case "unequip": msg = ActionUnequip(peerId, a); break;
             case "sell": msg = ActionSellItem(peerId, a, Math.Max(1, n)); break;
             case "sell_many": msg = ActionSellItems(peerId, a.Split('|', StringSplitOptions.RemoveEmptyEntries)); break;
-            case "drop": msg = ActionDropItem(peerId, a); break;
+            case "drop": msg = ActionDropItem(peerId, a, n); break;
             case "respawn_town": msg = ActionRespawn(s, false); break;
             case "respawn_here": msg = ActionRespawn(s, true); break;
             case "respawn_daibi": msg = ActionAcceptDaiBi(s); break;
             case "move": msg = s.Inventory.TryMoveInSection(a, b, n == 1, Content.Items, out var mvErr) ? "" : mvErr; break;
             case "split": msg = s.Inventory.TrySplitStack(a, n, out var spErr) ? "Đã tách chồng vật phẩm." : spErr; break;
-            case "sort": s.Inventory.SortBag(Content.Items); msg = "Đã sắp xếp túi."; break;
-            case "socket": msg = s.Inventory.TrySocketGem(a, b, Content.Items, out var skErr) ? "Đã khảm đá vào trang bị." : skErr; break;
+            case "sort": s.Inventory.SortBag(Content.Items); return new UiActionResult(true, "sort.ok", "Đã sắp xếp túi.");
+            case "socket" or "unsocket" or "gem_transfer" or "gem_combine": msg = ActionGem(s, kind, a, b); break;
             case "accept": msg = ActionAcceptQuest(peerId, a); break;
             case "turnin": msg = ActionTurnInQuest(peerId, a); break;
             case "dungeon":
@@ -258,7 +260,10 @@ public partial class CoopNetworkManager
     }
 
     private string StateSignature(PlayerSession s)
-        => StateSignatureCore(s, includeVitals: true) + "|" + s.Progression.JianghuEquipped + "|" + s.Progression.JianghuTomeLevels.Values.Sum();
+        // PersistentSignature quét toàn bộ túi, tiến trình và nhiệm vụ nên trường mới thêm không bị sót (sót = thao tác đúng mà báo đỏ).
+        // Phần còn lại là trạng thái không nằm trong bản lưu mà thao tác vẫn đổi được.
+        => StateSignatureCore(s, includeVitals: true) + "|" + PersistentSignature(s) + "|" + string.Join('|',
+            s.Entity.X, s.Entity.Z, s.ReturnScroll != null, _caoThuBossMobId, _caoThu?.Reduce);
 
     private string StateSignatureCore(PlayerSession s, bool includeVitals)
     {
@@ -274,6 +279,7 @@ public partial class CoopNetworkManager
             p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
             p.CompanionTraining.Level, p.CompanionTraining.Active?.Type, p.MatTichTier, p.MatTichLevel, p.TranPhaiBookLevel,
             string.Join(',', p.YeuQuyetSlots), string.Join(',', p.YeuQuyetCaoCap),
+            string.Join(',', p.GemStock.OrderBy(g => g.Key).Select(g => $"{g.Key}:{g.Value}")), p.Repeatable.GemAccum, p.GuildTokens, p.KyThuat, p.TuQuangPoints, p.CraftResources.Values.Sum(v => (long)v),
             p.GuildFund, p.TichLuy, p.CongTrang, p.QuanCong, p.SuMonPoints, p.HiepNghia, p.HiepNghiaChiChung, p.ClaimedRewards.Count, p.TotalHoatBat, p.HeroMedals, p.EventPoints, p.MocNhanPoints, p.HoatBat, p.HoatBatCycles, p.HeroMedalsPending, p.NguSacChiTinh, p.CsPath.ToString(),
             ActiveDungeon?.InstanceId ?? "", ActiveDungeon?.CurrentStageIndex ?? -1, ActiveDungeon?.IsCompleted ?? false,
             ActiveDungeon?.Def.Id ?? "",
@@ -370,14 +376,25 @@ public partial class CoopNetworkManager
         return $"Đã bán {count} món (+{gain} bạc).";
     }
 
-    public string ActionDropItem(long peerId, string instanceId)
+    /// <summary>Thả đồ xuống cạnh chân; ai ở cùng khu vực cũng thấy và nhặt được. qty 0 = cả chồng.</summary>
+    public string ActionDropItem(long peerId, string instanceId, int qty = 0)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
-        var inst = s.Inventory.Bag.FirstOrDefault(i => i.InstanceId == instanceId);
-        if (inst == null) return "Không tìm thấy vật phẩm.";
-        s.Inventory.Bag.Remove(inst);
-        string name = Content.Items.GetValueOrDefault(inst.ItemId)?.Name ?? "vật phẩm";
-        return $"Đã vứt {name}.";
+        if (ThrownItems.TakeFromBag(s.Inventory, instanceId, qty) is not { } item) return "Không tìm thấy vật phẩm.";
+        var def = Content.Items.GetValueOrDefault(item.ItemId);
+        string name = (def?.Name ?? "vật phẩm") + (item.EnhanceLevel > 0 ? $" +{item.EnhanceLevel}" : "");
+        // Rải quanh chân để thả nhiều món không chồng khít lên nhau.
+        double angle = _rng.NextDouble() * Math.Tau, x = s.Entity.X + Math.Cos(angle) * 1.2, z = s.Entity.Z + Math.Sin(angle) * 1.2;
+        if (Pathing != null && !Pathing.IsWalkable(x, z)) (x, z) = (s.Entity.X, s.Entity.Z);
+        var loot = new GroundLoot
+        {
+            LootId = ThrownItems.IdPrefix + Guid.NewGuid().ToString("N")[..8],
+            ZoneId = s.ZoneId, ItemId = item.ItemId, Quantity = item.Quantity, Thrown = item,
+            DisplayName = name, Rarity = def?.Rarity ?? ItemRarity.Common,
+            X = x, Z = z, DespawnTimer = ThrownItems.LifeSeconds,
+        };
+        GroundLoots[loot.LootId] = loot;
+        return $"Đã thả {name}{(item.Quantity > 1 ? $" ×{item.Quantity}" : "")} xuống đất.";
     }
 
     public string ActionBuyItemQty(long peerId, string itemId, int qty)
@@ -455,16 +472,7 @@ public partial class CoopNetworkManager
         if (slotId is 36 or 37 or 38 or 123 or 124 or 125)
             return ActionRepeatableQuest(peerId, slotId);
 
-        // Option 35: Đổi Quẻ Thái Hư Bát Quái (slots 76..82, 107)
-        if (slotId is >= 76 and <= 82 or 107)
-        {
-            if (s.Inventory.Gold < 5) return "Cần 5 vàng để mở Quẻ Thái Hư Bát Quái!";
-            s.Inventory.Gold -= 5;
-            s.Progression.ChanKhi += 800;
-            s.Progression.AddPoint("cong_trang", 500);
-            OnAudioEvent?.Invoke("gold");
-            return $"Đổi {slot.Title} thành công: +800 Chân Khí, +500 Công trạng!";
-        }
+        if (slot.ActionKind == NpcServiceExchange.ActionKind) return ActionNpcService(s, slotId);
 
         switch (slot.ActionKind)
         {
@@ -500,6 +508,42 @@ public partial class CoopNetworkManager
                 return msg;
             }
         }
+    }
+
+    /// <summary>Khảm, tháo, chuyển và ghép đá quý. a = trang bị (hoặc viên đá khi ghép), b = viên đá hoặc trang bị đích.</summary>
+    private string ActionGem(PlayerSession s, string kind, string a, string b)
+    {
+        string msg;
+        bool ok = kind switch
+        {
+            "socket" => GemRules.TrySocket(s.Inventory, s.Progression, a, b, Content, out msg),
+            "unsocket" => GemRules.TryRemove(s.Inventory, s.Progression, a, b, Content, out msg),
+            "gem_transfer" => GemRules.TryTransfer(s.Inventory, a, b, Content, out msg),
+            _ => GemRules.TryCombine(s.Progression, a, out msg),
+        };
+        if (ok) RefreshEntityModifiers(s);
+        return msg;
+    }
+
+    private string ActionNpcService(PlayerSession s, int slotId)
+    {
+        var env = BuildRepeatableEnv(s);
+        if (NpcServiceExchange.ScoutDestination(slotId) is { } dest)
+        {
+            if (!env.SpendBac(NpcServiceExchange.ScoutCost(s.Progression))) return "Không đủ ngân lượng!";
+            ActionXaPhuTeleport(s, dest);
+            return $"Đã tới {dest.Name}.";
+        }
+        var r = NpcServiceExchange.IsRing(slotId) ? NpcServiceExchange.ExchangeRing(env, slotId)
+            : slotId == NpcServiceExchange.KyThuatSlot ? NpcServiceExchange.LearnKyThuat(env, s.Entity.BaseStats.IsMounted)
+            : NpcServiceExchange.ClaimGift(env, slotId, NpcServiceExchange.AllQuestsDone(s.Progression, Content.Story),
+                CombatPowerCalculator.Calculate(s.Entity.GetEffectiveStats(), s.Progression));
+        if (r.Ok)
+        {
+            RefreshEntityModifiers(s);
+            OnAudioEvent?.Invoke("gold");
+        }
+        return r.Message;
     }
 
     public string ActionEnhanceWithStone(long peerId, string equipInstanceId)
@@ -579,25 +623,31 @@ public partial class CoopNetworkManager
         return "Đột phá Mật Tịch Cao Cấp thành công! Kỹ năng ô 14 đạt cấp 10 — tiếp tục tu luyện để tăng tầng Cao Cấp (1–10)!";
     }
 
+    /// <summary>Chiêu đầu của nhánh, có sẵn cấp 1 từ lúc tạo nhân vật.</summary>
+    private string StartingSkillId(CombatEntity hero)
+    {
+        var branches = Content.Sects.GetValueOrDefault(hero.SectId)?.Branches;
+        return (branches?.FirstOrDefault(b => b.Id == hero.Branch) ?? branches?.FirstOrDefault())?.SkillIds.FirstOrDefault() ?? "";
+    }
+
     public string ActionResetSkills(long peerId)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
-        int refund = 0;
-        foreach (var k in s.Entity.SkillLevels.Keys.ToList())
-        {
-            if (Content.Skills.TryGetValue(k, out var skDef) && skDef.IsMatTich) continue;
-            int lv = s.Entity.SkillLevels[k];
-            if (lv > 1) { refund += lv - 1; s.Entity.SkillLevels[k] = 1; }
-        }
+        if (ResetBlocked(s) is { } blocked) return blocked;
+        int refund = SkillPointRules.Reset(s.Entity, Content.Skills, StartingSkillId(s.Entity));
         if (refund <= 0) return "Chưa có điểm kỹ năng nào để tẩy.";
-        s.Entity.SkillPoints += refund;
         RefreshEntityModifiers(s);
         return $"Đã tẩy điểm kỹ năng và hoàn trả {refund} điểm!";
     }
 
+    private string? ResetBlocked(PlayerSession s) =>
+        !s.Entity.IsAlive || s.Death.IsDead ? "Không thể tẩy điểm khi đang trọng thương."
+        : Combat?.IsChanneling(s.Entity) == true ? "Không thể tẩy điểm khi đang vận công." : null;
+
     public string ActionResetPotentials(long peerId)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
+        if (ResetBlocked(s) is { } blocked) return blocked;
         var p = s.Entity.Potentials;
         int refund = p.SucManh + p.GanCot + p.NoiCong + p.ThanPhap;
         if (refund <= 0) return "Chưa có điểm tiềm năng nào để tẩy.";

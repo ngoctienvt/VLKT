@@ -24,7 +24,7 @@ public partial class GuildWindow : GameWindow
     public GuildWindow(MainController main)
     {
         _main = main;
-        WindowId = "guild"; WindowTitle = "Bang Hội"; HotkeyHint = "H";
+        WindowId = "guild"; WindowTitle = "Bang Hội";
         ChromeStyle = WindowStyle.Parchment;
         HelpText = "Xem cấp Bang Hội, cống hiến, ngân quỹ và Lệnh Bài Bang Hội. Gặp Sứ Giả Bang Hội tại Biện Kinh để nhận nhiệm vụ Bang.";
         SetContentSize(new Vector2(460, 360));
@@ -63,9 +63,9 @@ public partial class GuildWindow : GameWindow
         root.AddChild(contentPanel);
 
         // Khởi tạo các nhãn cho tab Tổng Quan
-        _guildHeader = MakeInkLabel("", VlktTheme.FontHeader, UiColors.InkText, HorizontalAlignment.Center);
+        _guildHeader = MakeInkNote("", VlktTheme.FontHeader, UiColors.InkText, HorizontalAlignment.Center);
         _levelLine = MakeInkLabel("", VlktTheme.FontBody, UiColors.InkRed, HorizontalAlignment.Center);
-        _contribLine = MakeInkLabel("", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Center);
+        _contribLine = MakeInkNote("", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Center);
         _fundLine = MakeInkLabel("", VlktTheme.FontSmall, UiColors.InkBlue, HorizontalAlignment.Center);
         _expBar = new ProgressBar { CustomMinimumSize = new Vector2(0, 14), ShowPercentage = false, MaxValue = 1000 };
         VlktTheme.StyleBar(_expBar, UiColors.WoodBorder);
@@ -96,6 +96,17 @@ public partial class GuildWindow : GameWindow
         root.AddChild(foot);
     }
 
+    private const float NoteWidth = 400;
+
+    /// <summary>Dòng chữ dài trong tab: tự xuống dòng ở bề rộng của khung giấy.</summary>
+    private static Label MakeInkNote(string text, int size, Color col, HorizontalAlignment align)
+    {
+        var l = MakeInkLabel(text, size, col, align);
+        l.CustomMinimumSize = new Vector2(NoteWidth, 0);
+        l.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        return l;
+    }
+
     private static Label MakeInkLabel(string text, int size, Color col, HorizontalAlignment align)
     {
         var l = new Label { Text = text, HorizontalAlignment = align };
@@ -124,11 +135,15 @@ public partial class GuildWindow : GameWindow
         for (int i = 0; i < 3; i++)
             _tabBtns[i].AddThemeColorOverride("font_color", i == _activeTab ? UiColors.InkRed : UiColors.InkDim);
 
-        foreach (var c in _tabContent.GetChildren()) _tabContent.RemoveChild(c);
+        foreach (var c in _tabContent.GetChildren())
+        {
+            _tabContent.RemoveChild(c);
+            if (c != _guildHeader && c != _levelLine && c != _contribLine && c != _fundLine && c != _expBar) c.QueueFree();   // năm nhãn này dùng lại
+        }
 
-        string gName = string.IsNullOrWhiteSpace(p.GuildName) ? "Chưa Gia Nhập Bang Hội" : p.GuildName;
-        int gLevel = string.IsNullOrWhiteSpace(p.GuildName) ? 0 : p.GuildLevel;
-        long nextCap = (long)(gLevel + 1) * 1000;
+        int gLevel = p.GuildLevel;
+        string gName = gLevel == 0 ? "Chưa Có Bang Hội" : p.GuildName;
+        long nextCap = GuildRank.RequiredFor(gLevel + 1);
         _badgeFooter.Text = $"Lệnh Bài Bang Hội: {p.GuildTokens}";
 
         if (_activeTab == 0)
@@ -145,22 +160,21 @@ public partial class GuildWindow : GameWindow
             _tabContent.AddChild(_contribLine);
             _tabContent.AddChild(_expBar);
             _tabContent.AddChild(_fundLine);
-            var note = MakeInkLabel("Hoàn thành Nhiệm Vụ Bang Hội để tăng cấp Bang và mở khóa Phúc Lợi.", VlktTheme.FontTiny, UiColors.InkDim, HorizontalAlignment.Center);
-            note.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            var note = MakeInkNote("Hoạt bát, phụ bản, nhiệm vụ và yến tiệc bang hội đều cho cống hiến bang. Đủ 1.000 điểm là có bang hội cấp 1.", VlktTheme.FontTiny, UiColors.InkDim, HorizontalAlignment.Center);
             _tabContent.AddChild(note);
         }
         else if (_activeTab == 1)
         {
-            _tabContent.AddChild(MakeInkLabel($"Danh Sách Thành Viên — {gName}", VlktTheme.FontBody, UiColors.InkText, HorizontalAlignment.Center));
-            _tabContent.AddChild(MakeInkLabel($"• {s.Entity.Name}  ·  Cấp {s.Entity.Level}  ·  {(gLevel > 0 ? "Bang Chủ" : "Tự Do")}", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
-            _tabContent.AddChild(MakeInkLabel("Mời đồng đội qua phòng Co-op để cùng tham gia hoạt động Bang Hội.", VlktTheme.FontTiny, UiColors.InkDim, HorizontalAlignment.Left));
+            _tabContent.AddChild(MakeInkNote($"Danh Sách Thành Viên — {gName}", VlktTheme.FontBody, UiColors.InkText, HorizontalAlignment.Center));
+            _tabContent.AddChild(MakeInkNote($"• {s.Entity.Name}  ·  Cấp {s.Entity.Level}  ·  {(gLevel > 0 ? "Bang Chủ" : "Tự Do")}", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
+            _tabContent.AddChild(MakeInkNote("Mời đồng đội qua phòng Co-op để cùng tham gia hoạt động Bang Hội.", VlktTheme.FontTiny, UiColors.InkDim, HorizontalAlignment.Left));
         }
         else
         {
             _tabContent.AddChild(MakeInkLabel("Phúc Lợi Cấp Bang Hội", VlktTheme.FontBody, UiColors.InkRed, HorizontalAlignment.Center));
-            _tabContent.AddChild(MakeInkLabel("• Cấp 1+: +5% Kinh Nghiệm khi đánh quái tổ đội.", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
-            _tabContent.AddChild(MakeInkLabel("• Cấp 3+: Mở đổi Lệnh Bài Bang Hội & đá cường hoá.", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
-            _tabContent.AddChild(MakeInkLabel("• Cấp 5+: +10% Sinh Lực tối đa khi tham gia Phụ Bản.", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
+            _tabContent.AddChild(MakeInkNote($"• Cấp 3+: Phá địch và Vô cụ tăng {(GuildRank.BonusPct(3) * 100):0}%, mỗi cấp sau thêm 3%. Đang có: {(GuildRank.BonusPct(gLevel) * 100):0}%.", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
+            _tabContent.AddChild(MakeInkNote($"• Cấp {GuildQuestRules.MinGuildLevel}+: nhận nhiệm vụ bang hội.", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
+            _tabContent.AddChild(MakeInkNote("• Cấp 2 đến 10: mỗi cấp nhận một lần thưởng vàng, thiên thạch và ngân quỹ; mở thêm hàng ở cửa hàng bang.", VlktTheme.FontSmall, UiColors.InkText, HorizontalAlignment.Left));
         }
     }
 }

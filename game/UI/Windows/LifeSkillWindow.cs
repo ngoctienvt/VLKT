@@ -59,7 +59,7 @@ public partial class LifeSkillWindow : GameWindow
     public LifeSkillWindow(MainController main)
     {
         _main = main;
-        WindowId = "lifeskill"; WindowTitle = "Kỹ Năng Sống"; HotkeyHint = "O";
+        WindowId = "lifeskill"; WindowTitle = "Kỹ Năng Sống";
         HelpText = "Chọn nghề ở bên trái. Nghề thu thập: rê chuột vào ô để xem số nguyên liệu đang có, bấm ô để đi tới điểm thu thập cấp đó " +
                    "(đứng cạnh rồi bấm vào điểm để thu thập liên tục). Nghề chế tạo: rê chuột xem nguyên liệu cần, bấm ô để chế tạo. " +
                    "Luyện Đan: bấm lại nút nghề để đổi thuốc sinh lực / nội lực.";
@@ -90,6 +90,7 @@ public partial class LifeSkillWindow : GameWindow
             slot.SetContent(UiAssets.Load(prof.IconPath), prof.Name[..1], UiColors.JadeLight);
             slot.LeftClicked = () => SelectProfession(idx);
             slot.TooltipProvider = () => ProfessionTooltip(prof);
+            if (prof.Kind == Kind.Gather) slot.TooltipWidth = 440;
             canvas.AddChild(slot);
         }
         for (int i = 0; i < _slots.Length; i++)
@@ -111,7 +112,7 @@ public partial class LifeSkillWindow : GameWindow
         return label;
     }
 
-    /// <summary>pi0kc: nghề thu thập hiện cấp độ, độ thành thục và nguyên liệu thu thập được tới cấp hiện tại.</summary>
+    /// <summary>pi0kc: nghề thu thập hiện cấp độ, độ thành thục, nguyên liệu thu thập được kèm nơi thu thập, dòng cấp cao nhất đã đạt tô vàng.</summary>
     private string ProfessionTooltip(Profession prof)
     {
         if (prof.Kind != Kind.Gather)
@@ -123,8 +124,12 @@ public partial class LifeSkillWindow : GameWindow
         if (p == null || data == null) return $"[b]{prof.Name}[/b]";
         int level = GatherNodes.Level(p, prof.GatherKey);
         string progress = level >= 10 ? $"Cấp độ: {level}" : $"Cấp độ: {level}  Độ thành thục: {GatherNodes.Experience(p, prof.GatherKey)}/{GatherNodes.Threshold(level)}";
-        var mats = Enumerable.Range(1, level).Select(t => $"- {data.MaterialName(prof.GatherKey, t)}");
-        return $"[b]{prof.Name}[/b]\n{progress}\n\nNguyên liệu có thể thu thập:\n{string.Join("\n", mats)}";
+        var mats = Enumerable.Range(1, level).Select(t =>
+        {
+            string line = $"Cấp {t} · {data.MaterialName(prof.GatherKey, t)}: {PlaceNames.GatherPlace(prof.GatherKey, t)}";
+            return t == level ? $"[color=#ffd36b]{line}[/color]" : line;
+        });
+        return $"[b]{prof.Name}[/b]\n{progress}\n\nNguyên liệu có thể thu thập và nơi thu thập:\n{string.Join("\n", mats)}";
     }
 
     private void SelectProfession(int index)
@@ -184,7 +189,7 @@ public partial class LifeSkillWindow : GameWindow
     {
         string name = data.MaterialName(prof.GatherKey, tier);
         slot.SetContent(UiAssets.Load($"icons/lifeskill/BTNnguyenlieu_{prof.MaterialIcon}{tier}.png"), name[..1], UiColors.JadeLight, have, dimmed: have == 0);
-        slot.TooltipProvider = () => $"[b]{name}[/b]\nSố lượng: {have}\n\n{prof.MaterialUse}" +
+        slot.TooltipProvider = () => $"[b]{name}[/b]\nSố lượng: {have}\n\n{prof.MaterialUse}\nVị trí: {PlaceNames.GatherPlace(prof.GatherKey, tier)}" +
             (unlocked ? "\n\n[color=#9fe8e0]Bấm để đi tới điểm thu thập.[/color]" : $"\n\n[color=#ff8a7a]Cần {prof.Name} cấp {tier} mới thu thập được.[/color]");
         slot.LeftClicked = () => GoToNode(prof, tier);
     }

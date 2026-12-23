@@ -51,7 +51,7 @@ public partial class CoopNetworkManager
 
         swing.Begin(hero, mob, curStats);
         // Sự kiện "bị công kích" bắn lúc bắt đầu vung (boss hẹn chiêu, quái rảnh quay sang đánh trả).
-        ai.OnAttackedBy(hero);
+        ai.OnAttackedBy(hero, mob);
         Combat?.OnHeroBasicAttackSwing(hero, mob);
         ApplyJianghuBasicAttack(s, mob);
         if (!mob.IsAlive) return;
@@ -81,7 +81,9 @@ public partial class CoopNetworkManager
         double dealt = res.IsDodged || mob.Invulnerable ? 0 : (oneHit ? Math.Max(res.FinalDamage, mob.CurrentHp) : res.FinalDamage);
         if (!res.IsDodged)
         {
-            mob.CurrentHp = Math.Max(0, mob.CurrentHp - dealt);
+            double before = mob.CurrentHp;
+            mob.CurrentHp = Math.Max(0, before - dealt);
+            Combat?.Sink.Report(hero, mob, before - mob.CurrentHp, new DamageTag(DamageOrigin.BasicAttack, ElementMult: res.ElementMultiplier));
             ApplyBossDamageReflectIfActive(hero, mob, dealt);
         }
         if (dealt > 0) OnMobDamaged(mob, hero);

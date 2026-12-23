@@ -40,7 +40,7 @@ public partial class GameHud : CanvasLayer
             PushLog($"[color=yellow]{msg}[/color]");
             if (IsLobbyVisible) ToastService.Show(msg, ToastKind.Warn, 5);   // ở sảnh thì khung chat chưa hiện nên phải báo bằng toast
         };
-        _main.Net.OnChatMessage += (who, msg) => NewHud.Chat.Add(ChatChannel.Player, $"[b][color=#9fe8e0]{who}:[/color][/b] {msg}");
+        _main.Net.OnChatMessage += OnChatLine;
         _main.Net.OnUiActionResult += OnActionResult;
         _main.Net.OnChoiceDialog += dialog => { if (_main.Ui.Windows.Open("choice") is ChoiceWindow w) w.SetDialog(dialog); };
         _main.Net.OnDungeonResult += (name, ok, sec, stages, gold, ck, reason) =>
@@ -48,6 +48,19 @@ public partial class GameHud : CanvasLayer
             if (_main.Ui.Windows.Open("dungeon_result") is DungeonResultWindow w) w.SetResult(name, ok, sec, stages, gold, ck, reason);
         };
         _main.Net.OnPlayerStateChanged += () => CallDeferred(nameof(RefreshLocalStatsDeferred));
+    }
+
+    private void OnChatLine(string sender, string text)
+    {
+        var channel = ChatFeed.ChannelOf(sender);
+        string who = ChatFeed.EscapeBbcode(sender), msg = ChatFeed.EscapeBbcode(text);
+        NewHud?.Chat.Add(channel, channel switch
+        {
+            ChatChannel.System => $"[color=yellow]{msg}[/color]",
+            ChatChannel.Reward => $"[color=#ffd166][b]{who}[/b][/color] [color=#ffe9b0]{msg}[/color]",
+            ChatChannel.Event => $"[color=#ff9f5a][b]{who}[/b][/color] [color=#ffd9bd]{msg}[/color]",
+            _ => $"[b][color=#9fe8e0]{who}:[/color][/b] {msg}",
+        });
     }
 
     private void RefreshLocalStatsDeferred()
@@ -82,6 +95,7 @@ public partial class GameHud : CanvasLayer
         w.Register("npc", () => new NpcDialogWindow(_main));
         w.Register("pause", () => new PauseMenu(_main));
         w.Register("dungeon_result", () => new DungeonResultWindow(_main));
+        w.Register("boss_dps", () => new BossDpsWindow(_main));
         w.Register("socket", () => new SocketWindow(_main));
         w.Register("keybinds", () => new KeybindsWindow());
         w.Register("settings", () => new SettingsWindow(_main));
@@ -92,12 +106,9 @@ public partial class GameHud : CanvasLayer
 
     private void OnMenu(string id)
     {
-        switch (id)
-        {
-            case "test_home": _main.TeleportLocalPlayerToZone("bien_kinh"); break;
-            case "test_save": _main.Net.SendChatOrCommand("-save"); break;
-            default: _main.Ui.Windows.Toggle(id); break;
-        }
+        if (id == "ride") _main.Net.DoUiAction("ngoai_hinh", "ride");
+        else if (id == "companion") _main.Net.DoUiAction("companion");
+        else _main.Ui.Windows.Toggle(id);
     }
 
     public void OpenNpcDialog(string npcId, string? displayNameOverride = null, string? rawUnitId = null)
@@ -115,10 +126,10 @@ public partial class GameHud : CanvasLayer
         if (_main.Ui.Windows.Open("npc") is NpcDialogWindow w) w.SetNpc(npcId, displayNameOverride, rawUnitId);
     }
 
-    private void UsePotion(string itemId)
+    private void UsePotion(bool hp)
     {
         _main.AutoPlay?.NotifyManualInput();
-        var inst = _currentSession?.Inventory.Bag.FirstOrDefault(i => i.ItemId == itemId);
+        var inst = _currentSession is { } s ? PotionPicker.Strongest(s.Entity, s.Inventory, _main.Content.Items, hp) : null;
         if (inst != null) _main.Net.DoUiAction("use", inst.InstanceId);
         else ToastService.Show("Hết thuốc! Mua thêm ở Chủ Tiệm Dược Phẩm tại Biện Kinh.", ToastKind.Warn);
     }
@@ -146,7 +157,7 @@ public partial class GameHud : CanvasLayer
             GetViewport().SetInputAsHandled();
             return;
         }
-        if (id is "character" or "inventory" or "skills" or "mattich" or "lifeskill" or "activity" or "guild" or "quests" or "kinhmach" or "progression" or "lichduyet" or "map" or "settings" or "test_sect" or "autoplay" or "wiki")
+        if (id is "character" or "inventory" or "skills" or "mattich" or "lifeskill" or "activity" or "guild" or "quests" or "kinhmach" or "progression" or "lichduyet" or "map" or "settings" or "test_sect" or "autoplay" or "wiki" or "boss_dps")
         {
             _main.Ui.Windows.Toggle(id);
             GetViewport().SetInputAsHandled();
@@ -161,7 +172,7 @@ public partial class GameHud : CanvasLayer
         _lichDuyetLevel = -1;   // nhân vật khác: lấy mốc lại, không báo lên cấp
         _rideHinted = false;
         NewHud?.OnEnteredGame(session);
-        PushLog("[color=#9fe8a0]Chào mừng tới Biện Kinh! Chuột phải: di chuyển hoặc tấn công. Click NPC để nói chuyện. Q W E R D F Z X C T: dùng chiêu. Gõ /help để xem lệnh.[/color]" +
+        PushLog("[color=#9fe8a0]Chào mừng tới Biện Kinh! Chuột phải: di chuyển hoặc tấn công. Click NPC để nói chuyện. Dùng chiêu bằng phím in trên thanh kỹ năng. Mở bảng bằng menu góc dưới phải. Gõ /help để xem lệnh.[/color]" +
                 (Keybinds.Label("wiki") is { Length: > 0 } wikiKey ? $" [color=#ffd166]Bấm {wikiKey} để mở Wiki tra cứu.[/color]" : ""));
     }
 
@@ -223,6 +234,8 @@ public partial class GameHud : CanvasLayer
             string.Join(',', inv.Bag.Select(i => i.InstanceId)),
             inv.Silver, inv.Gold, inv.Bag.Count, inv.Bag.Sum(i => (long)i.Quantity), inv.Bag.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
             inv.Equipped.Count, inv.Equipped.Values.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
+            string.Join(',', p.GemStock.OrderBy(g => g.Key).Select(g => $"{g.Key}:{g.Value}")), string.Join(',', inv.Bag.Concat(inv.Equipped.Values).SelectMany(i => i.SocketedGems)),
+            p.GuildTokens, p.KyThuat, p.Repeatable.GemAccum, p.CraftResources.Values.Sum(v => (long)v),
             s.Quests.Count, s.Quests.Sum(q => q.Counts.Values.Sum()), s.Quests.Count(q => q.Completed), s.Quests.Count(q => q.TurnedIn),
             s.Companion != null,
             p.ChuyenSinh, p.HoaCanhLevel, p.HoaCanhMeridian, p.KinhMachPoints, p.Acupoints.Values.Sum(), p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
@@ -230,6 +243,11 @@ public partial class GameHud : CanvasLayer
             string.Join(',', p.Repeatable.SuMonOffers.Select(o => o.UnitId)),
             p.MatTichTier, p.MatTichLevel, p.SuMonPoints, string.Join(',', p.YeuQuyetSlots),
             string.Join(',', p.Repeatable.YeuQuyet), string.Join(',', p.YeuQuyetCaoCap),
+            string.Join(',', inv.Equipped.OrderBy(k => k.Key).Select(k => k.Value.InstanceId)),
+            p.HoaCanhExp, p.CsPath, p.NgoaiHinh.Mount, p.NgoaiHinh.Dismounted, p.CompanionTraining.Level, p.CompanionEssences.Count,
+            p.CraftResources.Values.Sum(), p.GatherLevels.Values.Sum(), p.GatherExperience.Values.Sum(),
+            p.GuildName, p.GuildLevel, p.GuildFund, p.GuildTokens, p.HiepNghia, p.TichLuy, p.TuQuangPoints, p.CongTrang, p.QuanCong, p.MocNhanPoints,
+            p.EventPoints, p.NguSacChiTinh, p.CoMau.Hunger, p.CoMau.LineageSum, p.CoMau.Counts.Sum(), p.LinhDieu.Level, p.LinhDieu.Hunger, p.LinhDieu.Element,
             dg?.Name ?? "", dg?.Stage ?? 0, dg?.Completed ?? false, dg?.Failed ?? false);
     }
 
@@ -240,7 +258,8 @@ public partial class GameHud : CanvasLayer
     private void OnActionResult(UiActionResult r)
     {
         if (string.IsNullOrEmpty(r.Message)) return;
-        PushLog(r.Ok ? $"[color=#9fe8a0]{r.Message}[/color]" : $"[color=#ff9a8a]{r.Message}[/color]");
+        // Trả nhiệm vụ: khung chat đã có dòng [Thưởng] liệt kê đúng các khoản này.
+        if (!(r.Ok && r.Key.StartsWith("turnin."))) PushLog(r.Ok ? $"[color=#9fe8a0]{r.Message}[/color]" : $"[color=#ff9a8a]{r.Message}[/color]");
         ToastService.Show(r.Message, r.Ok ? ToastKind.Good : ToastKind.Error);
         if (r.Ok)
         {

@@ -41,7 +41,7 @@ public sealed class ProgressionState
     public Dictionary<int, int> MilitarySupplies { get; set; } = new();
     public int CongTrang { get; set; } = 0;      // Công trạng Chiến Trường (Đô Thống = 50000...)
     public int QuanCong { get; set; } = 0;       // Quân công
-    public int HiepNghia { get; set; } = 0;      // Điểm Hiệp Nghĩa
+    public int HiepNghia { get; set; } = 0;      // Cống hiến bang (cL[6]), quyết định cấp bang hội
     public int MocNhanPoints { get; set; } = 0;  // Tích lũy Mộc Nhân
     public int EventPoints { get; set; } = 0;    // Điểm Sự Kiện
     public Guid ActivityMatchId { get; set; }
@@ -91,6 +91,8 @@ public sealed class ProgressionState
     public Dictionary<int, int> ToolBag { get; set; } = new();
     /// <summary>cu: Lệnh Bài Bang Hội.</summary>
     public int GuildTokens { get; set; }
+    /// <summary>Kf: số lần đã học Kỵ Thuật.</summary>
+    public int KyThuat { get; set; }
     public long ChanKhi { get; set; } = 0;
 
     public int GetPoint(string key) => key switch
@@ -106,6 +108,8 @@ public sealed class ProgressionState
         "moc_nhan" => MocNhanPoints,
         "su_kien" => EventPoints,
         "ngu_sac" => NguSacChiTinh,
+        "da_quy" => Repeatable.GemAccum,
+        "lenh_bai_bang" => GuildTokens,
         _ => TichLuy
     };
 
@@ -125,7 +129,7 @@ public sealed class ProgressionState
                 break;
             case "quan_cong": QuanCong = Math.Max(0, QuanCong + delta); break;
             case "su_mon": SuMonPoints = Math.Max(0, SuMonPoints + delta); break;
-            case "hiep_nghia": HiepNghia = Math.Max(0, HiepNghia + delta); break;
+            case "hiep_nghia": HiepNghia = (int)Math.Clamp((long)HiepNghia + delta, 0, GuildRank.MaxContribution); break;
             case "ngan_quy": GuildFund = Math.Max(0, GuildFund + delta); break;
             case "hoat_bat":
                 long previous = Math.Max(TotalHoatBat, HoatBat);
@@ -144,6 +148,8 @@ public sealed class ProgressionState
             case "moc_nhan": MocNhanPoints = Math.Max(0, MocNhanPoints + delta); break;
             case "su_kien": EventPoints = Math.Max(0, EventPoints + delta); break;
             case "ngu_sac": NguSacChiTinh = Math.Max(0, NguSacChiTinh + delta); break;
+            case "da_quy": Repeatable.GemAccum = Math.Max(0, Repeatable.GemAccum + delta); break;
+            case "lenh_bai_bang": GuildTokens = Math.Max(0, GuildTokens + delta); break;
             default: TichLuy = Math.Max(0, TichLuy + delta); break;
         }
     }
@@ -184,9 +190,10 @@ public sealed class ProgressionState
     }
 
     // Bang Hội (Lv1..10)
-    public string GuildName { get; set; } = "";
+    /// <summary>Bang hội tính từ cống hiến bang (HiepNghia), xem <see cref="GuildRank"/>. Rỗng khi chưa đủ cấp 1.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string GuildName => GuildRank.NameOf(GuildLevel);
     public Dictionary<string,DateTimeOffset> GuildBoostUntil { get; set; } = new();
-    public int GuildLevel { get; set; } = 1;
+    [System.Text.Json.Serialization.JsonIgnore] public int GuildLevel => GuildRank.LevelOf(HiepNghia);
     // wAkg: all 99 K2 rows sum to 10 at offsets 13/14; zlx gives 18 - 10.
     public int? GuildDaTauFactor { get; set; } = 8;
     public int GuildMemberBonus { get; set; } = 8;
@@ -241,9 +248,11 @@ public sealed class ProgressionState
 
     public static long ExpRequiredForLevel(int level) => 100L * level * level;
 
-    public bool AddExp(CombatEntity hero, long amount, out int levelsGained)
+    /// <summary>Cộng kinh nghiệm từ một mức thưởng gốc, đã nhân <see cref="ExperienceRate.Multiplier"/>.</summary>
+    public bool AddExp(CombatEntity hero, long baseAmount, out int levelsGained)
     {
         levelsGained = 0;
+        long amount = ExperienceRate.Of(baseAmount);
         if (hero.Level >= 100)
         {
             // Vs7: ở cấp 100, cứ 100 kinh nghiệm thành 1 kinh nghiệm Hoá Cảnh; phần đổi được phải lớn hơn 1.
@@ -482,6 +491,7 @@ public sealed class ProgressionState
                 mods.Add(new StatModifier("nhan_sam_van_nam", key, 100));
         mods.AddRange(JianghuTomeRules.Modifiers(this));
         mods.AddRange(TitleRules.Modifiers(this));
+        mods.AddRange(GuildRank.Modifiers(GuildLevel));
         if (ChuyenSinh > 0)
         {
             // Theo bản gốc z1K (war3map.deob.j:91097): mọi hướng +35*CS cả 4 tiềm năng + hiệu ứng theo nhánh

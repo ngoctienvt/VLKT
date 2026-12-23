@@ -122,7 +122,7 @@ public sealed class ActorAnimator
         _repeatClip = null;
     }
 
-    public void Update(double dt, string serverAnim, int actionSeq, bool isMoving, float actualSpeedMps = 4.0f)
+    public void Update(double dt, string serverAnim, int actionSeq, bool isMoving, float actualSpeedMps = 4.0f, bool cancelActionOnWalk = false)
     {
         if (_ap == null || !GodotObject.IsInstanceValid(_ap)) return;
 
@@ -196,7 +196,9 @@ public sealed class ActorAnimator
         // Keep playing active Attack/Spell swing until finished (allow slight cancel if moving away)
         if (_actionLockTimer > 0)
         {
-            if (!(isMoving && _actionLockTimer < 0.28))
+            // Đồng hành/thú bỏ đòn để chạy theo chủ: chuyển sang chạy ngay, không lướt đi trong tư thế đánh.
+            bool walkedOff = cancelActionOnWalk && serverAnim == "Walk";
+            if (!walkedOff && !(isMoving && _actionLockTimer < 0.28))
                 return;
             _actionLockTimer = 0;
         }

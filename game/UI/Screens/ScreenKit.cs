@@ -66,6 +66,15 @@ public static class ScreenKit
         return l;
     }
 
+    /// <summary>Nhãn tự xuống dòng. Phải biết trước bề rộng: nhãn chưa có bề rộng xuống dòng theo từng chữ và kéo cửa sổ cao vọt.</summary>
+    public static Label Wrapped(string text, float width, int size = VlktTheme.FontSmall, Color? color = null, bool outlined = false, HorizontalAlignment align = HorizontalAlignment.Left)
+    {
+        var l = Text(text, size, color, outlined, align);
+        l.CustomMinimumSize = new Vector2(width, 0);
+        l.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        return l;
+    }
+
     public static Label Dim(string text, int size = VlktTheme.FontSmall)
     {
         var l = Text(text, size, UiColors.TextDim);

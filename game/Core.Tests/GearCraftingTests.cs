@@ -33,7 +33,9 @@ public class GearCraftingTests
         Assert.Equal("icons/lifeskill/TB_quan_63.png", Db.Items["map_equip_3007"].IconPath);
         Assert.Equal("icons/lifeskill/VK_trienthu_155.png", Db.Items["map_equip_3010"].IconPath);
         Assert.Equal("icons/lifeskill/VK_truong_166.png", Db.Items["map_equip_3013"].IconPath);
-        Assert.All(Data.CraftedGear, g => Assert.StartsWith("icons/lifeskill/", g.IconPath));
+        // 4043 trỏ tới VK_cung_1 mà map không đóng gói, nên dùng icon của món cùng tên (1006).
+        Assert.Equal("icons/shop/VK_trienthu_1.png", Db.Items["map_equip_4043"].IconPath);
+        Assert.All(Data.CraftedGear.Where(g => g.Id != "map_equip_4043"), g => Assert.StartsWith("icons/lifeskill/", g.IconPath));
     }
 
     [Fact]

@@ -23,7 +23,8 @@ public static partial class WikiBuilder
         yield return TitlePage();
     }
 
-    private static string RebirthBonus(ChuyenSinhPath path, int cs)
+    /// <summary>Chỉ số riêng của một hướng chuyển sinh (bỏ phần cộng tiềm năng chung), tính từ luật đang chạy.</summary>
+    public static string RebirthBonus(ChuyenSinhPath path, int cs)
     {
         var all = new ProgressionState { ChuyenSinh = cs, CsPath = path }.GetProgressionModifiers();
         return string.Join(", ", all.Where(m => m.Source == "chuyensinh")
@@ -124,13 +125,19 @@ public static partial class WikiBuilder
     private static WikiPage EnhancePage(WikiContext c)
     {
         var p = new WikiPage("grow/enhance", Growth, "Cường hóa, khảm đá và uẩn linh") { Subtitle = "Nâng trang bị đang mặc" };
-        p.Heading("Cường hóa").Text("Gặp Thợ Rèn Mãnh Nham hoặc Thợ Rèn Lưu. Luôn thành công, tối đa +15. Hạ cấp thì được trả lại đá, không trả vàng.");
-        p.Facts(Enumerable.Range(0, 15).Select(l => (l, cost: EquipmentEnhanceLogic.GetEnhanceCost(l)))
-            .Select(x => ($"Lên +{x.l + 1}", $"{x.cost.goldCost} vàng, {x.cost.stoneQty} {x.cost.stoneName}")).ToArray());
+        p.Heading("Cường hóa").Text("Gặp Thợ Rèn Mãnh Nham hoặc Thợ Rèn Lưu. Luôn thành công. Trang bị phổ thông và xanh tối đa +7, tím +11, hoàng kim +14, bạch kim +15. " +
+            "Trang sức không cường hóa được. Tách cường hóa đưa trang bị về +0, trả lại toàn bộ đá và 70% ngân lượng.");
+        p.Facts(Enumerable.Range(0, 15).Select(l => (l, armor: EquipmentEnhanceLogic.GetEnhanceCost(l, EquipSlot.Armor), weapon: EquipmentEnhanceLogic.GetEnhanceCost(l, EquipSlot.Weapon)))
+            .Select(x => ($"Lên +{x.l + 1}", $"nón, áo, quần: {x.armor.SilverText}, {x.armor.StoneQty} {x.armor.StoneName}; vũ khí: {x.weapon.SilverText}, {x.weapon.StoneQty} {x.weapon.StoneName}")).ToArray());
         p.List("Ghép 5 Mảnh Thiên Thạch và 1 vàng thành 1 Thiên Thạch.", "Ghép 5 Thiên Thạch và 4 vàng thành 1 Thiên Thạch Tinh Thạch.");
         p.Heading("Khảm đá quý").List(
             $"Có 4 loại đá: {string.Join(", ", EventNpcRules.GemTypeNames)}.",
-            "Trang bị có lỗ khảm thì gặp thợ rèn để khảm. Đá quý lấy từ boss, hoặc đổi Huân Chương Anh Hùng lấy túi đá.");
+            "Mỗi trang bị (trừ Kim Xà, sách và thú cưỡi) khảm được hai viên khác loại. Tháo đá không mất gì, và có thể chuyển cả hai viên sang món chưa khảm.",
+            "4 viên cùng loại cùng cấp ghép thành 1 viên cấp kế, cao nhất cấp 8. Kho giữ tối đa 80 viên mỗi loại mỗi cấp.",
+            "Đá quý lấy từ túi đá của boss và hoạt động, đổi Huân Chương Anh Hùng, tích lũy đá quý, điểm sự kiện hoặc Ngũ Sắc Chi Tinh.");
+        p.Facts(Enumerable.Range(1, GemRules.Types).Select(t => ($"{EventNpcRules.GemTypeNames[t - 1]}, mỗi cấp",
+            string.Join("; ", new[] { ("nón", EquipSlot.Helm), ("áo, quần", EquipSlot.Armor), ("trang sức", EquipSlot.Ring1), ("vũ khí", EquipSlot.Weapon) }
+                .Select(g => $"{g.Item1}: {string.Join(", ", GemRules.Modifiers(g.Item2, t, 1).Select(StatLabels.Line))}")))).ToArray());
         p.Heading("Uẩn linh").Text("Dùng Linh Uẩn Phù khi đang mặc nón, áo hoặc quần tương ứng để thêm thuộc tính. Phù rơi từ boss Hoàng Kim. " +
             "Muốn lên cấp phải dùng phù cao hơn đúng một cấp; dùng phù cùng cấp thì đổi sang thuộc tính khác.");
         p.Facts(Enumerable.Range(0, 6).Select(l => ($"Lên cấp {l + 1}", $"tỉ lệ thành công {95 - 15 * l}%")).ToArray());
@@ -218,7 +225,7 @@ public static partial class WikiBuilder
         foreach (var g in GatherNodes.Regions.GroupBy(r => r.SkillIndex))
         {
             p.Heading(GatherNodes.Skills[g.Key].ProfessionName);
-            p.Facts(g.OrderBy(r => r.Tier).Select(r => ($"Vùng cấp {r.Tier}", c.Place(r.Center.X, r.Center.Z))).ToArray());
+            p.Facts(g.OrderBy(r => r.Tier).Select(r => ($"Vùng cấp {r.Tier}", PlaceNames.GatherPlace(r.Skill.Key, r.Tier))).ToArray());
         }
         return p;
     }

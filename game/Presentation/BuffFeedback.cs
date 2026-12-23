@@ -57,7 +57,6 @@ public partial class BuffFeedback : Node3D
     private readonly Dictionary<string, Dictionary<string, (double expireAt, string element)>> _eventBuffs = new(StringComparer.Ordinal);
     private BuffCatalog _catalog = new(Array.Empty<SkillDefinition>());
     private BuffIcons? _icons;
-    private Func<string, Node3D?> _spawnModel = _ => null;
     private Func<string, string, bool> _hasSkillArt = (_, _) => false;
     private static readonly VfxOverrideEntry NoArt = new() { Kind = "preset", Preset = "none" };
     private Func<string, VfxOverrideEntry?> _artOf = _ => null;
@@ -69,14 +68,13 @@ public partial class BuffFeedback : Node3D
 
     /// <param name="hasSkillArt">(entityId, buffId) → đã có model buff gốc của chiêu (SkillVfxDirector) thì không thêm hào quang.</param>
     /// <param name="artOf">buffId → hình riêng của buff đó, null nếu không có.</param>
-    public void Setup(ContentDatabase content, Func<string, Node3D?> spawnModel, Func<string, string, bool> hasSkillArt,
+    public void Setup(ContentDatabase content, Func<string, string, bool> hasSkillArt,
         Func<string, VfxOverrideEntry?>? artOf = null)
     {
         _artOf = artOf ?? (_ => null);
         _hasSkillArt = hasSkillArt;
         _catalog = new BuffCatalog(content.Skills.Values);
         _icons = new BuffIcons(content);
-        _spawnModel = spawnModel;
     }
 
     /// <summary>Client: host báo buff gắn lên ai (chủ yếu debuff trên quái).</summary>
@@ -99,7 +97,7 @@ public partial class BuffFeedback : Node3D
             body.Proc(other);
             return;
         }
-        MakeEffect(person.Actor, t.Look, burst: true);
+        if (!t.Look.IsDebuff) MakeEffect(person.Actor, t.Look, burst: true);
     }
 
     /// <summary>Người này vừa làm việc liên quan tới buff đang mang (thú ra đòn, mục tiêu bị thú đánh): hình riêng của buff bùng một nhịp. buffId rỗng = mọi buff.</summary>
@@ -240,7 +238,7 @@ public partial class BuffFeedback : Node3D
             if (t.Aura != null && !IsInstanceValid(t.Aura)) { t.Aura = null; _auraCount = Math.Max(0, _auraCount - 1); }
             if (!want.Contains(t)) { EndAura(t); continue; }
             if (t.Aura != null || _auraCount >= MaxAurasTotal) continue;
-            t.Aura = t.Art != null ? MakeArt(p.Actor, t, isLocalHero) : MakeEffect(p.Actor, t.Look, burst: false);
+            t.Aura = t.Art != null ? MakeArt(p.Actor, t, isLocalHero) : MakeAffliction(p.Actor, t, isLocalHero) ?? MakeEffect(p.Actor, t.Look, burst: false);
             if (t.Aura != null) _auraCount++;
         }
     }
@@ -274,28 +272,25 @@ public partial class BuffFeedback : Node3D
         return fx;
     }
 
+    /// <summary>Số hình đang hiện từ mức này trở lên thì bất lợi trên người khác dùng bản nhẹ.</summary>
+    private const int LiteFrom = 10;
+
+    /// <summary>Hình bất lợi theo loại (<see cref="AfflictionPreset"/>); null với buff có lợi.</summary>
+    private MdxEffect? MakeAffliction(Node3D actor, Track t, bool isLocalHero)
+    {
+        if (!t.Look.IsDebuff || AfflictionPreset.For(t.Look) is not { } body) return null;
+        body.Remaining = (float)t.LastRemaining;
+        body.Lite = !isLocalHero && _auraCount >= LiteFrom;
+        return AfflictionPreset.Attach(actor, body);
+    }
+
     private MdxEffect? MakeEffect(Node3D actor, BuffLook look, bool burst)
     {
         float h = HeightOf(actor);
-        Node3D content;
-        Action<float>? tick;
-        // Choáng giữ hình gốc của WC3 (ThunderclapTarget: sao quay trên đầu) như trước.
-        if (!burst && look.Motif == BuffMotif.Stun && _spawnModel("ThunderclapTarget") is { } stars)
-        {
-            content = new Node3D { Name = "buff_stun" };
-            content.AddChild(stars);
-            stars.Position = new Vector3(0, h + 0.1f, 0);
-            VfxModelLibrary.PlayFirstAnimation(stars);
-            tick = null;
-        }
-        else
-        {
-            var preset = new BuffMotifPreset(look, h, burst);
-            content = new Node3D { Name = (burst ? "buff_burst_" : "buff_aura_") + look.Motif };
-            content.AddChild(preset.Root);
-            tick = preset.Tick;
-        }
-        var fx = MdxEffect.Custom(content, burst ? BuffMotifPreset.BurstLife : -1f, burst ? BuffMotifPreset.BurstLife : 1f, tick);
+        var preset = new BuffMotifPreset(look, h, burst);
+        var content = new Node3D { Name = (burst ? "buff_burst_" : "buff_aura_") + look.Motif };
+        content.AddChild(preset.Root);
+        var fx = MdxEffect.Custom(content, burst ? BuffMotifPreset.BurstLife : -1f, burst ? BuffMotifPreset.BurstLife : 1f, preset.Tick);
         actor.AddChild(fx);
         return fx;
     }
@@ -304,7 +299,16 @@ public partial class BuffFeedback : Node3D
     {
         // Hình riêng tự có đoạn xuất hiện; chỉ loé hình chung khi không dựng hình riêng.
         bool quiet = t.Look.IsDebuff && _quietUntil.GetValueOrDefault(p.EntityId) > _clock;
-        if (!quiet && (t.Art == null || !ShowAuras)) MakeEffect(p.Actor, t.Look, burst: true);
+        if (t.Look.Motif == BuffMotif.Knock)
+        {
+            if (!quiet && t.Art == null) AfflictionPreset.Attach(p.Actor, new KnockDustPreset(), 0);
+        }
+        else if (t.Look.IsDebuff && ShowAuras)
+        {
+            // Hình bất lợi tự có đoạn phát tác, không loé hình chung; bị dính lại thì hình đang có bùng một nhịp.
+            if (t.Aura is { Preset: BodyPreset body } && IsInstanceValid(t.Aura)) body.Proc(null);
+        }
+        else if (!quiet && (t.Art == null || !ShowAuras)) MakeEffect(p.Actor, t.Look, burst: true);
         if (showNames || isLocalHero) ShowName(p.Actor, t);
     }
 

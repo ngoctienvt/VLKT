@@ -76,7 +76,7 @@ public sealed partial class CombatWorld
         foreach (var c in eff.ConditionalHitBuffs)
         {
             if (!c.RequireTargetBuffs.All(id => v.Buffs.ActiveBuffs.Any(b => b.Def.Id == id))) continue;
-            if (c.TargetBuff != null) GiveBuff(p.Caster, v, c.TargetBuff, null);
+            if (c.TargetBuff != null) GiveBuff(p.Caster, v, c.TargetBuff, null, p.Skill.Id);
             if (c.CasterBuff != null && p.Caster.IsAlive)
             {
                 p.Caster.Buffs.Replace(c.CasterBuff, p.Caster.Id);

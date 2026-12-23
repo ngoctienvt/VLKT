@@ -5,11 +5,12 @@ using System.Text.RegularExpressions;
 
 namespace VLKT.Core.Wiki;
 
-public enum WikiBlockKind { Heading, Text, Facts, List, Entry }
+public enum WikiBlockKind { Heading, Text, Facts, List, Entry, GearSet, Evolution }
 
 /// <summary>
 /// Một khối nội dung của trang wiki. Chỉ là chữ thuần, không BBCode, để UI tự chọn cách trình bày và ô tìm kiếm đọc được hết.
 /// Entry = dòng có icon (chiêu, boss, vật phẩm, NPC...); Link = mã trang mở ra khi bấm; Keywords chỉ dùng để tìm.
+/// GearSet = thẻ bộ đồ: Pieces là các món, Facts là chỉ số gom theo nhóm. Evolution = chuỗi bậc trang bị trong Steps.
 /// </summary>
 public sealed record WikiBlock(WikiBlockKind Kind)
 {
@@ -21,7 +22,18 @@ public sealed record WikiBlock(WikiBlockKind Kind)
     public string Keywords { get; init; } = "";
     public IReadOnlyList<(string Label, string Value)> Facts { get; init; } = Array.Empty<(string, string)>();
     public IReadOnlyList<string> Items { get; init; } = Array.Empty<string>();
+    public IReadOnlyList<WikiPiece> Pieces { get; init; } = Array.Empty<WikiPiece>();
+    public IReadOnlyList<WikiStep> Steps { get; init; } = Array.Empty<WikiStep>();
 }
+
+/// <summary>Một món trang bị trong thẻ. Code là mã gốc, dùng để nhận ra món người chơi đang có dù mua hay nhặt.</summary>
+public sealed record WikiPiece(int Code, string ItemId, string Name, EquipSlot Slot, string Icon, ItemRarity Rarity, int Level, int ChuyenSinh);
+
+/// <summary>
+/// Một bậc trong chuỗi tiến hoá. Upgrade = nâng thẳng từ bậc trước (món cũ biến thành món này), ngược lại là thay bằng món mới.
+/// How: cần gì để có bậc này, trống khi chỉ có từ rơi đồ.
+/// </summary>
+public sealed record WikiStep(string Title, IReadOnlyList<WikiPiece> Pieces, int ChuyenSinh, bool Upgrade, string How, string Link = "");
 
 /// <summary>Một trang wiki. Group gom các trang trong cùng mục (vd. tên phái, loại boss); Subtitle là dòng phụ dưới tên trang.</summary>
 public sealed class WikiPage
@@ -55,6 +67,13 @@ public sealed class WikiPage
 
     public WikiPage Entry(string icon, string title, string meta = "", string text = "", string link = "", string keywords = "")
         => Add(new(WikiBlockKind.Entry) { Icon = icon, Title = title, Meta = meta, Text = text, Link = link, Keywords = keywords });
+
+    /// <summary>Thẻ bộ đồ: hàng icon các món, thuộc tính bộ (bonuses) và chỉ số gom theo nhóm (stats).</summary>
+    public WikiPage GearSet(string title, string meta, string text, IReadOnlyList<WikiPiece> pieces, IEnumerable<string> bonuses, IEnumerable<(string Label, string Value)> stats, string link = "")
+        => pieces.Count == 0 ? this : Add(new(WikiBlockKind.GearSet) { Title = title, Meta = meta, Text = text, Pieces = pieces, Items = bonuses.ToList(), Facts = stats.Where(s => s.Value.Length > 0).ToList(), Link = link });
+
+    public WikiPage Evolution(string title, IReadOnlyList<WikiStep> steps)
+        => steps.Count == 0 ? this : Add(new(WikiBlockKind.Evolution) { Title = title, Steps = steps });
 
     private WikiPage Add(WikiBlock b)
     {
@@ -92,7 +111,8 @@ public sealed class WikiBook
             for (int i = 0; i < p.Blocks.Count; i++)
             {
                 var b = p.Blocks[i];
-                string body = string.Join(' ', new[] { b.Text, b.Meta, b.Keywords }.Concat(b.Items).Concat(b.Facts.Select(f => $"{f.Label} {f.Value}")));
+                string body = string.Join(' ', new[] { b.Text, b.Meta, b.Keywords }.Concat(b.Items).Concat(b.Facts.Select(f => $"{f.Label} {f.Value}"))
+                    .Concat(b.Pieces.Select(x => x.Name)).Concat(b.Steps.SelectMany(s => s.Pieces.Select(x => x.Name).Append(s.Title).Append(s.How))));
                 _index.Add((p, i, b.Title.Length > 0 ? b.Title : p.Title, ItemSearch.Fold(b.Title), ItemSearch.Fold(body)));
             }
         }

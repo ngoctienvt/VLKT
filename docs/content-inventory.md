@@ -37,16 +37,20 @@ Trạng thái: `đặc tả` → `code` → `đối chiếu` → `xong`.
 | 14 | Quang Minh Đỉnh | CS7 / CS10–11 | [phuban__quangminhdinh.txt](../reference/wiki/phuban__quangminhdinh.txt) | `quang_minh_dinh` | `code` |
 | 15 | Cửu Tầng Yêu Tháp (9 tầng, tầng n cần CS n+1) | CS2–CS10 | [phuban__cuutangyeuthap.txt](../reference/wiki/phuban__cuutangyeuthap.txt) | `cuu_tang_yeu_thap` | `code` |
 
+Bảng đo sát thương boss phụ bản (tiện ích, không có ở map gốc): host đo từng boss từ đòn đầu tới khi boss chết, gồm kỹ năng, đánh thường, cương thi và thú, Hiệp Khách, phản đòn; bảng cũ giữ tới khi boss kế tiếp nhận đòn đầu. Mã: `BossDamageMeter`, `CoopBossDamageMeter`, `BossDpsBoard`, `BossDpsWindow` (phím F10). Kiểm tra: `boss-meter-smoke`, `host-dedicated boss-meter-net` cùng `join-smoke boss-meter-net`, `ui-capture boss-dps`.
+
+Build môn phái và dòng trang bị trong wiki F5 (tiện ích, không có ở map gốc): mọi số đọc từ dữ liệu và công thức đang chạy, gợi ý đồ theo mốc do `BuildAdvisor` chấm. Mã: `game/Core/Wiki/` (`WikiBuilder.Builds`, `WikiBuilder.Gear`, `GearFamilies`, `GearCosts`), `WikiGearView`. Kiểm tra: `WikiBuildTests`, `ui-capture wiki`.
+
 ## 3. Mười Bốn Hệ Thống Tính Năng
 | # | Hệ thống | Bậc mở | Wiki | Trạng thái |
 |---|---|---|---|---|
 | 1 | Nhân Vật & Thuộc Tính | Bậc 0 | [tinhnang__nhanvat.txt](../reference/wiki/tinhnang__nhanvat.txt) | `code` ([spec](specs/hethong-nhanvat-thuoctinh.md)) |
-| 2 | Trang Bị, Khảm Đá, Cường Hóa, Bộ Đồ | Bậc 0 | [tinhnang__trangbi.txt](../reference/wiki/tinhnang__trangbi.txt) | `code` |
+| 2 | Trang Bị, Khảm Đá, Cường Hóa, Bộ Đồ | Bậc 0 | [tinhnang__trangbi.txt](../reference/wiki/tinhnang__trangbi.txt) | `code` (số đọc từ JASS: `GemRules`, `EquipmentEnhanceLogic`, `ShopParity`, `NpcServiceExchange`; chưa rõ: giá bộ Tướng Quân JASS 120 vàng, mô tả 160; mốc quà Lực Chiến 76.700 dùng thang lực chiến của bản port) |
 | 3 | Dược Phẩm Bổ Trợ | Bậc 0 | [tinhnang__duocphambotro.txt](../reference/wiki/tinhnang__duocphambotro.txt) | `code` |
 | 4 | Thú Cưỡi | Bậc 0 | [tinhnang__thucuoi.txt](../reference/wiki/tinhnang__thucuoi.txt) | `code` ([spec](specs/lich-duyet.md)) |
 | 5 | Đồng Hành | Bậc 0 | [tinhnang__donghanh.txt](../reference/wiki/tinhnang__donghanh.txt) | `code` ([spec](specs/lich-duyet.md)) |
-| 6 | Kỹ Năng Sống | Bậc 0 | [tinhnang__kynangsong.txt](../reference/wiki/tinhnang__kynangsong.txt) | `code` |
-| 7 | Bang Hội (Cấp 1–10, Cửa hàng, Ngân quỹ) | Bậc 0 | [tinhnang__banghoi.txt](../reference/wiki/tinhnang__banghoi.txt) | `code` |
+| 6 | Kỹ Năng Sống | Bậc 0 | [tinhnang__kynangsong.txt](../reference/wiki/tinhnang__kynangsong.txt) | `code` (rê vào icon nghề để xem nơi thu thập từng cấp đã đạt: `PlaceNames`) |
+| 7 | Bang Hội (Cấp 1–10, Cửa hàng, Ngân quỹ) | Bậc 0 | [tinhnang__banghoi.txt](../reference/wiki/tinhnang__banghoi.txt) | `code` (cấp bang và thưởng Phá địch, Vô cụ tính từ cống hiến theo mốc của JASS: `GuildRank`) |
 | 8 | Kim Xà (Cấp 1–9: Áo Choàng, Giày, Huy Chương) | Bậc 0 (Lv60+) → CS10 | [tinhnang__kimxa.txt](../reference/wiki/tinhnang__kimxa.txt) | `code` |
 | 9 | Danh Hiệu | Bậc 0 → CS12 | [tinhnang__danhhieu.txt](../reference/wiki/tinhnang__danhhieu.txt) | `code` ([spec](specs/lich-duyet.md)) |
 | 10 | Hoá Cảnh (U — 6 cấp × 10 mạch) | Cuối Bậc 0 (Lv100) | [tinhnang__hoacanh.txt](../reference/wiki/tinhnang__hoacanh.txt) | `code` |

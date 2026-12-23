@@ -12,7 +12,7 @@ namespace VLKT.Tools;
 /// <summary>
 /// Phòng thử không có host nên giả phần host báo: hình buff / debuff bám trên người, hình bám sau khi trúng đòn, đòn nổ trễ, và các đợt trúng
 /// của vùng thường lên cọc gỗ đứng sát trong / sát ngoài mép vùng.
-/// Tham số: debuffs=id,id (lên mục tiêu), buffs=id,id (lên người thi triển), remain=giây còn lại, charges=số lần, proc=giây phát huy tác dụng,
+/// Tham số: debuffs=id,id (lên mục tiêu; nhận cả tên loại chung như stun, poison, burn), buffs=id,id (lên người thi triển), remain=giây còn lại, charges=số lần, proc=giây phát huy tác dụng,
 /// end=giây buff mất.
 /// </summary>
 public partial class VfxLab
@@ -38,6 +38,8 @@ public partial class VfxLab
         foreach (string id in ids.Split(','))
         {
             if (_ovr.Buffs.TryGetValue(id, out var art) && NativeVfxPresets.Effect(art, -1f) is { } fx) WearBuff(fx, actor, other);
+            else if (Enum.TryParse<BuffMotif>(id, true, out var motif) && AfflictionPreset.For(new BuffLook(motif, BuffLooks.Hash(id), true)) is { } affliction)
+                WearBuff(MdxEffect.Custom(affliction.Root, -1f, affliction.Life, affliction.Tick, affliction), actor, other);
             else GD.PushWarning($"[VFX] buff '{id}' không có hình riêng");
         }
     }

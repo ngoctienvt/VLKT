@@ -32,6 +32,23 @@ public class KimXaTests
         Assert.Equal(0,state.KimXaTier);
     }
     [Fact]
+    public void ForgedPiecesShowInTheirEquipmentSlots()
+    {
+        state.KimXa=new KimXaPiece[]{new(3,1,2),new(4,2,1),new()};
+        Assert.Equal(new KimXaPiece(3,1,2),KimXaSlots.PieceAt(state,EquipSlot.KimXaCloak));
+        Assert.Equal(new KimXaPiece(4,2,1),KimXaSlots.PieceAt(state,EquipSlot.KimXaBadge));
+        Assert.Null(KimXaSlots.PieceAt(state,EquipSlot.KimXaBoots));
+        Assert.Null(KimXaSlots.PieceAt(state,EquipSlot.Helm));
+        var cloak=Assert.Single(KimXaSlots.PieceModifiers(state,EquipSlot.KimXaCloak));
+        Assert.Equal((StatKey.SucManh,150.0),(cloak.Stat,cloak.Value));
+        Assert.All(KimXaSlots.PieceModifiers(state,EquipSlot.KimXaBadge),m=>Assert.Equal(30.0,m.Value));
+        Assert.Equal("icons/items/kimxa_cloak_3.png",KimXaSlots.IconPath(EquipSlot.KimXaCloak,new(3,1)));
+        Assert.Equal("icons/items/kimxa_boots_2.png",KimXaSlots.IconPath(EquipSlot.KimXaBoots,new(2,3)));
+        Assert.Equal("icons/items/kimxa_badge_9_3.png",KimXaSlots.IconPath(EquipSlot.KimXaBadge,new(9,3)));
+        foreach(var slot in new[]{EquipSlot.KimXaCloak,EquipSlot.KimXaBadge,EquipSlot.KimXaBoots})
+            for(int tier=1;tier<=9;tier++) Assert.Equal(slot,Db.Items[KimXaSlots.ItemId(slot,tier)].Slot);
+    }
+    [Fact]
     public void ThreePartsHaveIndependentCapsAndSetDependsOnSchool()
     {
         for(int i=0;i<3;i++)

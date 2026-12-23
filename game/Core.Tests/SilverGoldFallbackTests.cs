@@ -58,8 +58,11 @@ public class SilverGoldFallbackTests
     {
         var inv = new Inventory { Silver = 0, Gold = 1 };
         inv.AddItem("x", 1, stackable: false);
-        Assert.True(inv.TryEnhance(inv.Bag[0].InstanceId, 200, out _));
+        inv.AddItem(EquipmentEnhanceLogic.StoneManhId, 2);
+        var db = new ContentDatabase();
+        db.Items["x"] = new ItemDefinition { Id = "x", Name = "Nón", Slot = EquipSlot.Helm };
+        Assert.True(EquipmentEnhanceLogic.TryEnhanceAuthentic(inv, inv.Bag[0].InstanceId, db, out _));
         Assert.Equal(0, inv.Gold);
-        Assert.Equal(800, inv.Silver);
+        Assert.Equal(400, inv.Silver);
     }
 }

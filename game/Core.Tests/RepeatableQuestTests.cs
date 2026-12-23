@@ -421,7 +421,7 @@ public class RepeatableQuestTests
         Assert.Equal(10, env.Inv.Bag.Where(i => i.ItemId == EquipmentEnhanceLogic.StoneManhId).Sum(i => i.Quantity));
         Assert.True(env.Hero.Level >= 10, $"level {env.Hero.Level}");
         Assert.Equal("Đã bỏ qua Nhiệm Vụ Tân Thủ và nhận toàn bộ phần thưởng!", r.Lines[0]);
-        Assert.StartsWith("+988.000 kinh nghiệm (cấp 1 → ", r.Lines[1]);
+        Assert.StartsWith("+1.976.000 kinh nghiệm (cấp 1 → ", r.Lines[1]);
         Assert.Equal(3, r.Lines.Count);
     }
 
@@ -431,7 +431,7 @@ public class RepeatableQuestTests
         var env = Env();
         var st = env.State;
         st.TanThuStage = 7; st.TanThuRabbits = 3;
-        Assert.Equal((71 + 81 + 91 + 101) * 1000L, TanThuRules.RemainingExp(st));
+        Assert.Equal(2 * (71 + 81 + 91 + 101) * 1000L, TanThuRules.RemainingExp(st));
 
         Assert.True(TanThuRules.SkipAll(env).Ok);
         Assert.True(TanThuRules.IsDone(st));
@@ -549,7 +549,7 @@ public class RepeatableQuestTests
     [Fact]
     public void Guild_boss_chamber_truncates_before_doubling()
     {
-        var env = Env(prog: new ProgressionState { GuildName="Bang", GuildLevel=3,
+        var env = Env(prog: new ProgressionState { HiepNghia=8_000,
             GuildMemberWeight=5, GuildMemberDivisor=4, GuildMemberBonus=4 });
         env.State.SuMonBoss="boss";
         env.State.SuMonTier=2;
@@ -563,7 +563,7 @@ public class RepeatableQuestTests
     [Fact]
     public void Guild_da_tau_uses_integer_half_and_does_not_scale_flat_tenth_bonus()
     {
-        var env = Env(prog: new ProgressionState { GuildName="Bang", GuildLevel=3, GuildDaTauFactor=7 });
+        var env = Env(prog: new ProgressionState { HiepNghia=8_000, GuildDaTauFactor=7 });
         env.State.DaTauDone=9;
         env.State.DaTauSelector=12;
         env.Inv.AddItem("it12",1);
@@ -575,7 +575,7 @@ public class RepeatableQuestTests
     [Fact]
     public void Guild_defaults_match_map_without_inventing_missing_member_weight()
     {
-        var env=Env(prog:new ProgressionState { GuildName="Bang", GuildLevel=3 });
+        var env=Env(prog:new ProgressionState { HiepNghia=8_000 });
         Assert.Equal(1.21,env.DaTauMultiplier(),8);
         Assert.Equal(0,env.SuMonBonusPercent());
         env.Prog.GuildMemberWeight=17;

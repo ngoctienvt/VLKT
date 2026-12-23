@@ -323,15 +323,22 @@ public sealed class BuffMotifPreset : NativePreset
             }
             case BuffMotif.Stun:
             {
-                // Sao vàng quay vòng trên đầu.
-                n = 5;
-                for (int i = 0; i < n; i++)
-                {
-                    float a = t * 4f * s + i * MathF.Tau / n;
-                    var p = Ring(a, R * 0.55f, H + 0.25f + 0.05f * MathF.Sin(t * 6 + i));
-                    E(p, Vector3.Up, 0.05f, 0.11f, core, pw * env * 2f);
-                    E(p, Vector3.Right, 0.05f, 0.11f, spark, pw * env * 2f);
-                }
+                // Khí huyết đảo lộn: hai luồng khí vàng cuộn xoáy trên đầu, lòng trũng như miệng xoáy nước, vành ngoài chao nghiêng.
+                // Hạt chồng nhau cộng màu dễ cháy trắng: dùng sắc đậm và công suất thấp để giữ màu.
+                var gold = Color.FromHsv(Mathf.PosMod(edge.H - 0.02f, 1f), 0.88f, 1f);
+                n = Budget.Count(_burst ? 26 : 17);
+                for (int k = 0; k < 2; k++)
+                    for (int i = 0; i < n; i++)
+                    {
+                        float u = (i + 0.5f) / n;
+                        float a = t * 3.2f * s + k * MathF.PI - s * u * 4.4f;
+                        float r = R * (0.1f + 0.75f * u);
+                        float sway = 0.12f * R * u * MathF.Sin(a - t * 1.7f);
+                        var p = Ring(a, r, H + 0.2f + 0.22f * R * u * u + sway);
+                        var flow = new Vector3(-MathF.Sin(a), 0.1f, MathF.Cos(a)) * s;
+                        float taper = MathF.Sin(MathF.PI * (0.12f + 0.88f * u));
+                        E(p, flow, 0.014f + 0.03f * taper, R * (0.05f + 0.12f * u), gold, pw * env * (0.12f + 0.26f * taper) * (_burst ? 0.6f : 1f));
+                    }
                 break;
             }
             case BuffMotif.Root:

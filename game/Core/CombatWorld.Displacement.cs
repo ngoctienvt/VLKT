@@ -162,7 +162,7 @@ public sealed partial class CombatWorld
                     CastId = parent.CastId, StrikeIndex = NextStrikeIndex(parent.CastId), EffectIndex = parent.EffectIndex, Wave = w, PulseCharged = true,
                     Level = parent.Level, DueAt = Time + kid.Delay + w * kid.WaveInterval, Caster = parent.Caster, Skill = parent.Skill,
                     Effect = kid, OriginX = cx, OriginZ = cz, DirX = parent.DirX, DirZ = parent.DirZ, CenterX = cx, CenterZ = cz,
-                    PoisonSourceStrike = parent.StrikeIndex,
+                    PoisonSourceStrike = parent.StrikeIndex, CreditPet = parent.SourcePet ?? parent.VisualPet ?? parent.CreditPet,
                     DashStartX = cx, DashStartZ = cz, Target = target, DamageMult = kid.OwnDamageMult ? 1.0 : parent.DamageMult,
                     TotalWaves = Math.Max(1, kid.Waves)
                 };

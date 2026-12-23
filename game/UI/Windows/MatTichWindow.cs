@@ -27,7 +27,7 @@ public partial class MatTichWindow : GameWindow
     public MatTichWindow(MainController main)
     {
         _main = main;
-        WindowId = "mattich"; WindowTitle = "Mật Tịch"; HotkeyHint = "Y";
+        WindowId = "mattich"; WindowTitle = "Mật Tịch";
         HelpText = "Mỗi 10 cấp Sơ Cấp tăng một cấp kỹ năng, mỗi 20 cấp mở một ô khảm. Nhận Yếu Quyết từ nhiệm vụ Sư Môn. Bấm trái để khảm hoặc tháo. Tháo trước khi bấm phải để nâng cấp.";
         SetContentSize(new Vector2(744, 500));
     }
@@ -164,12 +164,12 @@ public partial class MatTichWindow : GameWindow
 
         _book.RightClicked = null;
         _book.TooltipProvider = () => "Sách trang bị: trống. Chuột phải vào sách trong Hành Trang để trang bị.";
-        _book.SetContent(UiAssets.Load("ui/items/mattich_1_1.png"), "MT", UiColors.Jade, dimmed: p.MatTichTier == 0);
+        _book.SetContent(UiAssets.Load(CharacterWindow.MatTichIcon(s)), "MT", UiColors.Jade, dimmed: p.MatTichTier == 0);
         var bonuses = p.GetProgressionModifiers(s.Entity.SectId, s.Entity.Branch).Where(m => m.Source == "mattich");
         _stats.Text = FormatStats(bonuses);
         if (s.Inventory.Equipped.TryGetValue(EquipSlot.Book, out var book) && _main.Content.Items.TryGetValue(book.ItemId, out var def))
         {
-            _book.SetContent(UiAssets.Load(def.IconPath) ?? UiAssets.Load("ui/items/mattich_1_1.png"), "MT", UiColors.ForRarity(def.Rarity), 0, book.EnhanceLevel);
+            _book.SetContent(UiAssets.Load(def.IconPath) ?? UiAssets.Load(CharacterWindow.MatTichIcon(s)), "MT", UiColors.ForRarity(def.Rarity), 0, book.EnhanceLevel);
             _book.TooltipProvider = () => ItemTooltip.Build(book, s, _main.Content) + "\nChuột phải để tháo sách";
             _book.RightClicked = () => _main.Net.DoUiAction("unequip", EquipSlot.Book.ToString());
             _stats.Text += $"\n{def.Name}  {FormatStats(def.BaseModifiers)}";

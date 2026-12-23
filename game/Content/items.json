@@ -54,7 +54,7 @@
   {
     "id": "mat_linh_phach",
     "name": "Linh Phách Đơn",
-    "description": "Nhận từ Hiệp Khách Hành (F7), dùng đột phá Hoá Cảnh.",
+    "description": "Nhận từ Hiệp Khách Hành, dùng đột phá Hoá Cảnh.",
     "slot": "None",
     "rarity": "Purple",
     "buyPriceSilver": 1000,
@@ -1041,7 +1041,7 @@
         "value": 75
       }
     ],
-    "iconPath": "icons/items/gem_hong_1.png",
+    "iconPath": "icons/shop/daquy1_2.png",
     "dropModelPath": "war3mapImported/Item_ruongvatpham.glb",
     "dropModelScale": 0.85
   },
@@ -1061,7 +1061,7 @@
         "value": 75
       }
     ],
-    "iconPath": "icons/items/gem_lam_1.png",
+    "iconPath": "icons/shop/daquy4_2.png",
     "dropModelPath": "war3mapImported/Item_ruongvatpham.glb",
     "dropModelScale": 0.85
   },
@@ -1081,7 +1081,7 @@
         "value": 450
       }
     ],
-    "iconPath": "icons/items/gem_lam_1.png",
+    "iconPath": "icons/shop/daquy2_1.png",
     "dropModelPath": "war3mapImported/Item_ruongvatpham.glb",
     "dropModelScale": 0.85
   },
@@ -1106,7 +1106,7 @@
         "value": 30
       }
     ],
-    "iconPath": "icons/items/gem_hong_1.png",
+    "iconPath": "icons/shop/daquy3_1.png",
     "dropModelPath": "war3mapImported/Item_ruongvatpham.glb",
     "dropModelScale": 0.85
   },
@@ -1163,7 +1163,7 @@
         "value": 35
       }
     ],
-    "iconPath": "icons/items/arm_tan_thu.png",
+    "iconPath": "icons/shop/TB_ao_3.png",
     "dropModelPath": "war3mapImported/Item_trangbi.glb",
     "dropModelScale": 1
   },
@@ -1194,7 +1194,7 @@
         "value": 70
       }
     ],
-    "iconPath": "icons/items/arm_tang_kiem.png",
+    "iconPath": "icons/shop/TB_ao_4.png",
     "dropModelPath": "war3mapImported/Item_trangbi.glb",
     "dropModelScale": 1
   },
@@ -1244,7 +1244,7 @@
         "value": 1800
       }
     ],
-    "iconPath": "icons/items/mount_tuyet_anh.png",
+    "iconPath": "icons/cosmetics/BTNicon_thucuoi7.png",
     "dropModelPath": "war3mapImported/Item_trunglinhthu.glb",
     "dropModelScale": 1
   },
@@ -1413,7 +1413,7 @@
     "id": "mat_manh_thien_thach",
     "name": "Mảnh Thiên Thạch",
     "description": "Nguyên liệu cường hóa trang bị (+1..+5). 5 Mảnh ghép thành 1 Thiên Thạch.",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/thienthach1.png",
     "slot": "None",
     "rarity": "Green",
     "reqLevel": 1,
@@ -1424,7 +1424,7 @@
     "id": "mat_thien_thach",
     "name": "Thiên Thạch",
     "description": "Nguyên liệu cường hóa trang bị (+6..+10). 5 Thiên Thạch ghép thành 1 Thiên Thạch Tinh Thạch.",
-    "iconPath": "icons/items/mat_luyen_lo_1.png",
+    "iconPath": "icons/shop/thienthach2.png",
     "slot": "None",
     "rarity": "Blue",
     "reqLevel": 1,
@@ -1435,7 +1435,7 @@
     "id": "mat_thien_thach_tinh_thach",
     "name": "Thiên Thạch Tinh Thạch",
     "description": "Nguyên liệu cường hóa trang bị (+11..+15) và nâng cấp trang bị Bạch Kim / Hoàng Kim.",
-    "iconPath": "icons/items/mat_linh_phach.png",
+    "iconPath": "icons/shop/thienthach3.png",
     "slot": "None",
     "rarity": "Gold",
     "reqLevel": 1,
@@ -1457,7 +1457,7 @@
     "id": "mat_tang_kiem_lenh",
     "name": "Tàng Kiếm Lệnh",
     "description": "Lệnh bài Tàng Kiếm Sơn Trang, dùng nâng cấp trang bị Thiên Chi Tàng Kiếm & Bạch Kim Viêm Đế.",
-    "iconPath": "icons/items/kimxa_badge_1.png",
+    "iconPath": "icons/shop/BTNvatpham_176.png",
     "slot": "None",
     "rarity": "Purple",
     "reqLevel": 1,
@@ -1468,7 +1468,7 @@
     "id": "mat_da_su_tinh",
     "name": "Da Sư Tinh",
     "description": "Vật phẩm chiến trường, dùng chế tạo Trang Bị Chiến Trường Trung Cấp.",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/BTNvatpham_164.png",
     "slot": "None",
     "rarity": "Purple",
     "reqLevel": 1,
@@ -1479,7 +1479,7 @@
     "id": "mat_linh_chu_to",
     "name": "Lĩnh Chu Tơ",
     "description": "Nguyên liệu chế tạo chiến bào, trang phục cao cấp.",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/lifeskill/BTNnguyenlieu_to1.png",
     "slot": "None",
     "rarity": "Blue",
     "reqLevel": 1,
@@ -1490,7 +1490,7 @@
     "id": "mat_da_gau",
     "name": "Da Gấu",
     "description": "Nguyên liệu chế tạo chiến bào, hộ giáp.",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/BTNvatpham_18.png",
     "slot": "None",
     "rarity": "Green",
     "reqLevel": 1,
@@ -13491,7 +13491,7 @@
     "id": "orig_605_dap_van_phien",
     "name": "Đạp Vân Phiến",
     "description": "",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/VK_quat_515.png",
     "slot": "None",
     "rarity": "Common",
     "reqLevel": 2,
@@ -13602,7 +13602,7 @@
     "id": "orig_610_thu_nguyet_phien",
     "name": "Thu Nguyệt Phiến",
     "description": "",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/VK_quat_524.png",
     "slot": "None",
     "rarity": "Common",
     "reqLevel": 1,
@@ -13629,7 +13629,7 @@
     "id": "orig_611_cuu_thien_thai_phuong_dau",
     "name": "Cửu Thiên Thải Phượng Đầu",
     "description": "Thuộc tính bộ (nón/áo/quần):\n- Thời gian bị trạng thái xấu - 35%\n- Tất cả thuộc tính + 80",
-    "iconPath": "icons/items/arm_tang_kiem.png",
+    "iconPath": "icons/shop/TB_non_402.png",
     "slot": "Helm",
     "rarity": "Common",
     "reqLevel": 1,
@@ -13731,7 +13731,7 @@
     "id": "orig_615_cuu_thien_thai_phuong_phien",
     "name": "Cửu Thiên Thải Phượng Phiến",
     "description": "",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/VK_quat_529.png",
     "slot": "None",
     "rarity": "Common",
     "reqLevel": 1,
@@ -13964,7 +13964,7 @@
     "id": "orig_625_bang_tam_ngoc_nu_dau_suc",
     "name": "Băng Tâm Ngọc Nữ Đầu Sức",
     "description": "Thuộc tính bộ (nón/áo/quần):\n- Thời gian bị trạng thái xấu - 35%\n- Tất cả thuộc tính + 80",
-    "iconPath": "icons/items/arm_tang_kiem.png",
+    "iconPath": "icons/shop/TB_non_402.png",
     "slot": "Helm",
     "rarity": "Common",
     "reqLevel": 1,
@@ -14093,7 +14093,7 @@
     "id": "orig_630_hoa_ha",
     "name": "Hoa Hạ",
     "description": "",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/VK_quat_531.png",
     "slot": "None",
     "rarity": "Common",
     "reqLevel": 1,
@@ -14135,7 +14135,7 @@
     "id": "orig_632_thien_nghia_linh_lung",
     "name": "Thiên Nghĩa Linh Lung",
     "description": "",
-    "iconPath": "icons/items/mat_tay_tam_1.png",
+    "iconPath": "icons/shop/VK_quat_527.png",
     "slot": "None",
     "rarity": "Common",
     "reqLevel": 1,
@@ -14891,7 +14891,7 @@
     "id": "orig_658_thanh_long_tuong_quan_quan",
     "name": "Thanh Long Tướng Quân Quán",
     "description": "Thuộc tính bộ (nón/áo/quần):\n- Sát thương phải chịu - 35%\n- Tất cả thuộc tính + 100\n- Sát thương gây ra + 30%",
-    "iconPath": "icons/items/arm_tang_kiem.png",
+    "iconPath": "icons/shop/TB_non_417.png",
     "slot": "Helm",
     "rarity": "Purple",
     "reqLevel": 1,
@@ -15074,7 +15074,7 @@
     "id": "orig_663_thanh_long_nguyen_soai_quan",
     "name": "Thanh Long Nguyên Soái Quán",
     "description": "Thuộc tính bộ (nón/áo/quần):\n- Sát thương phải chịu - 45%\n- Sinh lực + 30%\n- Tất cả thuộc tính + 150\n- Sát thương gây ra + 40%",
-    "iconPath": "icons/items/arm_tang_kiem.png",
+    "iconPath": "icons/shop/TB_non_422.png",
     "slot": "Helm",
     "rarity": "Purple",
     "reqLevel": 1,

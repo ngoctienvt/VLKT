@@ -52,7 +52,7 @@ public partial class CoopNetworkManager
     {
         SetEventNpc(new EventNpc(id, unitId, name, (float)(wx / 64.0), (float)(-wy / 64.0)));
         Godot.GD.Print($"[TIMEDNPC] {name} tại {wx:F0},{wy:F0}");
-        BroadcastChatAll("[Hệ thống]", announce);
+        BroadcastChatAll(ChatFeed.EventSender, announce);
     }
 
     /// <summary>Option 97 "Tiết Hạ" (z1h).</summary>

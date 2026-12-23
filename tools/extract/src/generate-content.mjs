@@ -253,7 +253,7 @@ const items = [
   { id: 'pot_mp_1', name: 'Tiểu Hoàn Đan', description: 'Hồi 150 Nội lực.', slot: 'None', rarity: 'Common', isConsumable: true, restoreMp: 150, buyPriceSilver: 20, sellPriceSilver: 5 },
   { id: 'mat_tay_tam_1', name: 'Tẩy Tâm Thạch Cấp 1', description: 'Mua tại Cửa Hàng Bang Hội, dùng chế tạo Kim Xà Cấp 1.', slot: 'None', rarity: 'Green', buyPriceSilver: 200, sellPriceSilver: 50 },
   { id: 'mat_luyen_lo_1', name: 'Luyện Lô Thiết Cấp 1', description: 'Rơi từ Boss Thế Giới Lv60, dùng chế tạo Kim Xà Cấp 1.', slot: 'None', rarity: 'Blue', buyPriceSilver: 500, sellPriceSilver: 100 },
-  { id: 'mat_linh_phach', name: 'Linh Phách Đơn', description: 'Nhận từ Hiệp Khách Hành (F7), dùng đột phá Hoá Cảnh.', slot: 'None', rarity: 'Purple', buyPriceSilver: 1000, sellPriceSilver: 200 },
+  { id: 'mat_linh_phach', name: 'Linh Phách Đơn', description: 'Nhận từ Hiệp Khách Hành, dùng đột phá Hoá Cảnh.', slot: 'None', rarity: 'Purple', buyPriceSilver: 1000, sellPriceSilver: 200 },
   { id: 'gem_hong_1', name: 'Hồng Bảo Thạch Cấp 1', description: 'Khảm trang bị: +25 Ngoại công.', slot: 'None', rarity: 'Blue', isGem: true, buyPriceSilver: 300, sellPriceSilver: 80, baseModifiers: [{ source: 'gem', stat: 'NgoaiCong', value: 25 }] },
   { id: 'gem_lam_1', name: 'Lam Bảo Thạch Cấp 1', description: 'Khảm trang bị: +25 Nội kích.', slot: 'None', rarity: 'Blue', isGem: true, buyPriceSilver: 300, sellPriceSilver: 80, baseModifiers: [{ source: 'gem', stat: 'NoiKich', value: 25 }] },
   { id: 'wpn_tan_thu', name: 'Tân Thủ Binh Khí', description: 'Vũ khí khởi đầu Biện Kinh.', slot: 'Weapon', rarity: 'Common', reqLevel: 1, maxSockets: 1, buyPriceSilver: 100, sellPriceSilver: 25, setId: 'set_tan_thu', baseModifiers: [{ source: 'item', stat: 'NgoaiCong', value: 30 }, { source: 'item', stat: 'NoiKich', value: 30 }] },
@@ -320,7 +320,7 @@ const npcs = [
 const quests = [
   { id: 'q_tan_thu_1', title: 'Sơ Nhập Giang Hồ', giverNpcId: 'npc_su_gia_tan_thu', description: 'Tiêu diệt 5 Sơn Tặc tại Ngoại Ô Biện Kinh.', reqLevel: 1, objectives: [{ kind: 'kill', targetId: 'son_tac_bien_kinh', requiredCount: 5 }], rewardExp: 600, rewardSilver: 300, rewardSuMonPoints: 100, rewardItems: ['wpn_tan_thu', 'pot_hp_1'] },
   { id: 'q_tan_thu_2', title: 'Diệt Trừ Dã Lang', giverNpcId: 'npc_su_gia_tan_thu', description: 'Tiêu diệt 5 Dã Lang Biện Kinh.', reqLevel: 5, objectives: [{ kind: 'kill', targetId: 'da_lang_bien_kinh', requiredCount: 5 }], rewardExp: 1500, rewardSilver: 600, rewardSuMonPoints: 250, rewardItems: ['arm_tan_thu', 'gem_hong_1'] },
-  { id: 'q_hiep_khach_hanh', title: 'Hiệp Khách Hành (F7)', giverNpcId: 'npc_su_gia_tan_thu', description: 'Tiêu diệt Thảo Khấu Đầu Lĩnh để nhận Linh Phách Đơn.', reqLevel: 25, objectives: [{ kind: 'kill', targetId: 'boss_bien_kinh_lv30', requiredCount: 1 }], rewardExp: 5000, rewardSilver: 1500, rewardSuMonPoints: 500, rewardItems: ['mat_linh_phach'] }
+  { id: 'q_hiep_khach_hanh', title: 'Hiệp Khách Hành', giverNpcId: 'npc_su_gia_tan_thu', description: 'Tiêu diệt Thảo Khấu Đầu Lĩnh để nhận Linh Phách Đơn.', reqLevel: 25, objectives: [{ kind: 'kill', targetId: 'boss_bien_kinh_lv30', requiredCount: 1 }], rewardExp: 5000, rewardSilver: 1500, rewardSuMonPoints: 500, rewardItems: ['mat_linh_phach'] }
 ];
 
 // 6. All 15 Dungeons (Bậc 0 → CS12)

@@ -108,7 +108,7 @@ public class MapItemUseTests
                     Assert.Equal((1,0,130),(env.Prog.HoaCanhLevel,env.Prog.HoaCanhMeridian,env.Hero.Potentials.UnspentPoints));
                     Assert.False(MapItemUse.Use(env,id,item.Name).used);
                     break;
-                case 495: Assert.Equal(10000,env.Prog.HoaCanhExp); break;
+                case 495: Assert.Equal(20000,env.Prog.HoaCanhExp); break;
             }
         }
     }
@@ -224,7 +224,7 @@ public class MapItemUseTests
     public void EventDescriptionsFollowTheRecipeAndUseIds()
     {
         var env = Env();
-        string[] markers = ["Bút Mực","Lưu Bút","Sổ Tay Trống","50.000","10 Diều Giấy","3 điểm","5 điểm"];
+        string[] markers = ["Bút Mực","Lưu Bút","Sổ Tay Trống","100.000–200.000","10 Diều Giấy","3 điểm","5 điểm"];
         for (int i=0;i<markers.Length;i++)
             Assert.Contains(markers[i],Db.Items[env.ResolveItem(451+i)!].Description);
     }

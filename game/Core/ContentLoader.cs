@@ -192,6 +192,10 @@ public sealed class ContentDatabase
                     or >= 549 and <= 551 or 554 or 586 or >= 668 and <= 670 or >= 741 and <= 743 or 747 or 748)
                 item.Slot = EquipSlot.None;
 
+        GemRules.Apply(db);
+        BranchDamageKind.Apply(db);
+        ExperienceRate.ApplyToDescriptions(db);
+
         byte[] hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(hashBuilder.ToString()));
         db.ContentHash = Convert.ToHexString(hashBytes)[..16];
         return db;
@@ -206,10 +210,14 @@ public sealed class JassGearFile
     public EquipmentSetDef[] Sets { get; set; } = [];
     public Dictionary<int, string> SetMembers { get; set; } = new();
     public Dictionary<int, int> ShopGear { get; set; } = new();
+    /// <summary>Mã zpa → icon gốc, cho các món sandbox.json đang mượn icon của bộ khác.</summary>
+    public Dictionary<int, string> Icons { get; set; } = new();
 
     internal void ApplyRanks(ContentDatabase db)
     {
         var items = db.Items;
+        foreach (var (code, icon) in Icons)
+            if (items.TryGetValue($"map_equip_{code}", out var gear)) gear.IconPath = icon;
         foreach (var set in Sets) db.Sets.Add(set.SetId, set);
         foreach (var (code, setId) in SetMembers)
         {
@@ -240,7 +248,7 @@ public sealed class JassGearFile
             var parts = drop.Id.Split('_', 3);
             if (parts.Length != 3 || !int.TryParse(parts[1], System.Globalization.NumberStyles.HexNumber, null, out int code)
                 || !items.TryGetValue($"map_equip_{code}", out var source) || source.Name != drop.Name) continue;
-            items[drop.Id] = source.Variant(drop.Id, drop.IconPath);
+            items[drop.Id] = source.Variant(drop.Id, source.IconPath);
             db.GearCodes[drop.Id] = code;
             resolved++;
         }
@@ -261,17 +269,16 @@ public sealed class JassGearFile
             slot.Rarity = gear.Rarity;
             slot.ReqLevel = gear.ReqLevel;
             slot.ReqChuyenSinh = gear.ReqChuyenSinh;
-            // zKz consumes the corresponding Tàng Kiếm Cao Cấp piece (5301..5306).
-            if (code is >= 6001 and <= 6006)
-            {
-                slot.UpgradeTargets[$"map_equip_{code - 700}"] = slot.OutputItemId;
-                if (db.NpcCatalog.GetShopSlot(576 + code - 6001) is { } bought)
-                    slot.UpgradeTargets[bought.OutputItemId] = slot.OutputItemId;
-            }
         }
         // zXw đọc nhẫn 7201..7206 (Thiên Địa / Nhật Nguyệt) đã ghép ở sáu ô 460..465.
         for (int ring = 0; ring < 6; ring++)
             if (db.NpcCatalog.GetShopSlot(460 + ring) is { OutputItemId.Length: > 0 } offer) db.GearCodes[offer.OutputItemId] = 7201 + ring;
+        // Trang sức Thái Hư (ô 83..88) và Đông Phương Long Châu (ô 99..101) có mã vật phẩm riêng, cùng thứ tự với 4501..4506 và 6401..6403.
+        for (int i = 0; i < 6; i++)
+            if (db.NpcCatalog.GetShopSlot(83 + i) is { OutputItemId.Length: > 0 } thaiHu) db.GearCodes.TryAdd(thaiHu.OutputItemId, 4501 + i);
+        for (int i = 0; i < 3; i++)
+            if (db.NpcCatalog.GetShopSlot(99 + i) is { OutputItemId.Length: > 0 } longChau) db.GearCodes.TryAdd(longChau.OutputItemId, 6401 + i);
+        ShopParity.Apply(db, ShopGear);
         // Fg == 7: the actual weapon (7401..7419), not the current branch, selects the output.
         if (db.NpcCatalog.GetShopSlot(748) is { } ultimate && items.ContainsKey("map_equip_8619"))
         {

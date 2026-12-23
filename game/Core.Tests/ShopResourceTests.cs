@@ -90,7 +90,7 @@ public class ShopResourceTests
         inv.AddItem("map_item_377");
         inv.AddItem("map_item_379");
         Assert.False(Buy(id));
-        state.GuildLevel=10;
+        state.HiepNghia=GuildRank.RequiredFor(10);
         state.GuildFund--;
         Assert.False(Buy(id));
         state.GuildFund++;
@@ -109,7 +109,7 @@ public class ShopResourceTests
     {
         var now=DateTimeOffset.UnixEpoch;
         state.GuildFund=40000;
-        state.GuildLevel=10;
+        state.HiepNghia=GuildRank.RequiredFor(10);
         bool Activate(DateTimeOffset t)=>GuildShop.Buy(Db.NpcCatalog.GetShopSlot(id)!,inv,state,Db,1,t,out _);
         Assert.True(Activate(now));
         Assert.False(Activate(now.AddMinutes(29)));
@@ -189,6 +189,7 @@ public class ShopResourceTests
     public void GuildCompanionPillsKeepDistinctIds()
     {
         state.GuildFund=80000;
+        state.HiepNghia=1000;   // bang hội cấp 1
         for(int id=502;id<=505;id++) Assert.True(Buy(id));
         Assert.Equal(0,state.GuildFund);
         Assert.Equal(new[]{"map_item_246","map_item_247","map_item_248","map_item_249"},inv.Bag.Select(x=>x.ItemId));

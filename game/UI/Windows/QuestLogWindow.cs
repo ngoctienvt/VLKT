@@ -27,7 +27,7 @@ public partial class QuestLogWindow : GameWindow
     public QuestLogWindow(MainController main)
     {
         _main = main;
-        WindowId = "quests"; WindowTitle = "Nhiệm Vụ"; HotkeyHint = "J";
+        WindowId = "quests"; WindowTitle = "Nhiệm Vụ";
         HelpText = "Danh sách trái hiển thị toàn bộ nhiệm vụ có thể làm, đang làm và đã xong. Bấm từng mục để xem NPC hướng dẫn, tiến độ và phần thưởng.";
         SetContentSize(new Vector2(630, 560));
     }
@@ -36,7 +36,7 @@ public partial class QuestLogWindow : GameWindow
     {
         var sb = new StringBuilder("Thưởng: ");
         var parts = new List<string>();
-        if (q.RewardExp > 0) parts.Add($"{UiTextFormatter.Number(q.RewardExp)} kinh nghiệm");
+        if (q.RewardExp > 0) parts.Add($"{UiTextFormatter.Number(ExperienceRate.Of(q.RewardExp))} kinh nghiệm");
         if (q.RewardSilver > 0) parts.Add($"{UiTextFormatter.Number(q.RewardSilver)} bạc");
         if (q.RewardSuMonPoints > 0) parts.Add($"{q.RewardSuMonPoints * SuMonRules.EarnRate} điểm sư môn");
         foreach (var id in q.RewardItems) parts.Add(c.Items.TryGetValue(id, out var it) ? it.Name : "vật phẩm");

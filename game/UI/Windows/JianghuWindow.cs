@@ -21,7 +21,7 @@ public partial class JianghuWindow : GameWindow
         _main = main;
         WindowId = "jianghu"; WindowTitle = "Mật Tịch Giang Hồ";
         HelpText = "Mỗi cuốn đã mở khóa vĩnh viễn cộng tiềm năng theo cấp. Chỉ dùng được một cuốn một lúc: bấm để dùng, bấm lại để bỏ. "
-            + "Cuốn có chiêu chủ động thi triển bằng phím V. Dùng Võ Lâm Mật Tịch cùng bậc để nâng cấp cuốn đang dùng (tối đa cấp 10).";
+            + $"Cuốn có chiêu chủ động thi triển bằng phím {Keybinds.Label("jianghu_cast")}. Dùng Võ Lâm Mật Tịch cùng bậc để nâng cấp cuốn đang dùng (tối đa cấp 10).";
         SetContentSize(new Vector2(420, 360));
     }
 

@@ -39,7 +39,7 @@ public partial class CoopNetworkManager
             foreach (var s in all) { s.Entity.X = mob.X + 10; s.Entity.Z = mob.Z; }
             far.Entity.X = mob.X + KillExperience.ShareRadius + 1;
             HandleMobKilled(killer, mob);
-            for (int i = 0; i < all.Length; i++) Check($"{name} {all[i].PlayerId}", all[i].Entity.Exp, want[i]);
+            for (int i = 0; i < all.Length; i++) Check($"{name} {all[i].PlayerId}", all[i].Entity.Exp, ExperienceRate.Of(want[i]));
             Mobs.Remove(mob.Id);
         }
 
@@ -59,7 +59,7 @@ public partial class CoopNetworkManager
         long wantDungeon = KillExperience.For(new(dungeonMob.Level, dungeonMob.ChuyenSinh), 99, 0, killer.Entity.GetEffectiveStats().ExpBonusPct);
         dungeonMob.CurrentHp = 0;
         HandleMobKilled(killer, dungeonMob);
-        Check($"quái phụ bản cấp {dungeonMob.Level} CS{dungeonMob.ChuyenSinh}", killer.Entity.Exp, wantDungeon);
+        Check($"quái phụ bản cấp {dungeonMob.Level} CS{dungeonMob.ChuyenSinh}", killer.Entity.Exp, ExperienceRate.Of(wantDungeon));
 
         foreach (var s in new[] { near, far, dead }) Sessions.Remove(s.PeerId);
         return ok;

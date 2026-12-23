@@ -113,7 +113,7 @@ public static class TitleRules
         TitleCond.SuMon => p.Repeatable.SuMonPoints,
         TitleCond.DaTauMoc => p.Repeatable.DaTauMilestone,
         TitleCond.DungeonClears => p.DungeonClears,
-        TitleCond.GuildLevel => string.IsNullOrWhiteSpace(p.GuildName) ? 0 : p.GuildLevel,
+        TitleCond.GuildLevel => p.GuildLevel,
         TitleCond.KyYeu => p.Repeatable.KyYeuClaimed ? 1 : 0,
         TitleCond.KinhMach => p.DanDienRealm,
         TitleCond.HoaCanh => p.HoaCanhLevel,

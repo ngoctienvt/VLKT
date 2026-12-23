@@ -45,6 +45,9 @@ public sealed class MobAiController
     /// <summary>Id thực thể mà quái đang nhắm đánh (chỉ đọc, phục vụ HUD/Auto).</summary>
     public string CurrentTargetId => _target is { IsAlive: true } ? _target.Id : "";
 
+    /// <summary>Mục tiêu vừa bỏ vì không tới được; rỗng nếu không có.</summary>
+    public string UnreachableTargetId => _unreachableTarget?.Id ?? "";
+
     /// <summary>Chu kỳ đánh thường WC3 (damage point, backswing, đệm tầm) của quái này.</summary>
     public BasicAttackSwing Swing { get; } = new();
 
@@ -69,6 +72,12 @@ public sealed class MobAiController
     /// <summary>Về tới nhà thì hồi đầy máu (quái thường); thú triệu hồi của người chơi không hồi.</summary>
     public bool HealOnReturnHome { get; set; } = true;
 
+    /// <summary>Tốc độ chạy (m/s) thay cho chỉ số của chính nó (thú triệu hồi chạy ngang chủ); null = theo chỉ số.</summary>
+    public double? MoveSpeedMps { get; set; }
+
+    /// <summary>Cách điểm rẽ chừng này mét thì rẽ. Thú của người chơi dùng số nhỏ để không cắt vào góc nhà rồi kẹt.</summary>
+    public double WaypointReach { get; set; } = 0.45;
+
     /// <summary>Quái được lệnh "tấn công di chuyển" tới chỗ đứng (attack point): gặp kẻ địch dọc đường thì đánh, không bỏ qua như quái về nhà.</summary>
     public bool AttackMovesHome { get; set; }
 
@@ -80,11 +89,47 @@ public sealed class MobAiController
     public MobSkillBrain? Skills { get; set; }
 
     /// <summary>Quái bị đánh thường (sự kiện "bị công kích", map gốc qsjz): boss hẹn lượt ra chiêu nhắm kẻ đánh.</summary>
-    public void OnAttackedBy(CombatEntity attacker)
+    public void OnAttackedBy(CombatEntity attacker, CombatEntity? self = null)
     {
+        if (self != null) TurnOnCloserAttacker(self, attacker);
         Skills?.Provoke(attacker);
         // Quái đang rảnh (chưa có mục tiêu sống) quay sang đánh kẻ vừa đánh mình, như creep WC3.
         if ((_target == null || !_target.IsAlive) && attacker.Team != 1) _target = attacker;
+    }
+
+    /// <summary>
+    /// Boss đang đuổi một người ngoài tầm mà bị người khác đứng gần hơn đánh thì quay sang người đó,
+    /// không dí mãi người đang chạy. Đang đánh được mục tiêu thì giữ nguyên.
+    /// </summary>
+    private void TurnOnCloserAttacker(CombatEntity mob, CombatEntity attacker)
+    {
+        if (!mob.IsBoss || State != MobAiState.Chase || HasForcedTarget || _target is not { IsAlive: true } current) return;
+        if (ReferenceEquals(attacker, current) || !attacker.IsAlive || attacker.Invulnerable || attacker.Team == mob.Team
+            || attacker.Buffs.IsStealthed || ReferenceEquals(attacker, _unreachableTarget)) return;
+        double reach = ReachTo(mob, current), toCurrent = BasicAttackSwing.Distance(mob, current);
+        if (toCurrent <= reach || BasicAttackSwing.Distance(mob, attacker) >= toCurrent) return;
+        SwitchTarget(attacker);
+    }
+
+    /// <summary>Lệnh đánh kẻ địch gần nhất của boss sau khi ra chiêu (z01).</summary>
+    private void RetargetNearest(CombatEntity mob, IReadOnlyList<CombatEntity> players)
+    {
+        CombatEntity? best = null;
+        double bestDist = MobSkillBrain.RetargetRange;
+        foreach (var p in players)
+        {
+            if (!p.IsAlive || p.Team == mob.Team || p.Buffs.IsStealthed || ReferenceEquals(p, _unreachableTarget)) continue;
+            double d = BasicAttackSwing.Distance(mob, p);
+            if (d < bestDist) (best, bestDist) = (p, d);
+        }
+        if (best != null && !ReferenceEquals(best, _target)) SwitchTarget(best);
+    }
+
+    private void SwitchTarget(CombatEntity target)
+    {
+        _target = target;
+        _waypoints.Clear();
+        ResetStuck();
     }
 
     /// <summary>
@@ -111,6 +156,7 @@ public sealed class MobAiController
             BossRageRules.OnLeashReset(mob);
             mob.CurrentHp = mob.AiLastHp = mob.GetEffectiveStats().MaxHp;
         }
+        if (source != null) TurnOnCloserAttacker(mob, source);
         if (source != null && source.IsAlive && Skills != null && tryCast != null && mob.Buffs.CanCast
             && rng.NextDouble() * 100.0 <= MobSkillBrain.PointOnDamageChancePct)
             Skills.CastPoint(mob, source, tryCast);
@@ -138,6 +184,7 @@ public sealed class MobAiController
                 LandBasicAttack(mob, struck, rng, onHit, onEffects);
         // Map gốc ra lệnh kỹ năng boss cả khi bị trói chân hay không di chuyển được; chỉ khống chế cấm chiêu mới chặn.
         if (Skills != null && tryCast != null && mob.Buffs.CanCast) Skills.Tick(mob, dt, tryCast);
+        if (Skills?.RetargetDue(dt) == true) RetargetNearest(mob, players);
         if (mob.IsDisplaced || mob.BaseStats.TocChay <= 0) { Swing.Cancel(); return; }
         if (UpdateConfused(mob, dt, rng, pathing)) return;
 
@@ -354,7 +401,11 @@ public sealed class MobAiController
             procDamageRoll: st.ProcDamageBonusPct > 0 ? rng.NextDouble() : 1.0);
         if (res.IsDodged || target.Invulnerable) return res;
         double dealt = DamageNegateRules.Apply(target, res.FinalDamage, rng);
-        target.CurrentHp = Math.Max(0, target.CurrentHp - Math.Max(0, ManaShieldRules.Apply(target, dealt)));
+        double before = target.CurrentHp;
+        target.CurrentHp = Math.Max(0, before - Math.Max(0, ManaShieldRules.Apply(target, dealt)));
+        target.DamageSink?.Report(mob, target, before - target.CurrentHp, new DamageTag(
+            mob.IsSummon ? DamageOrigin.Pet : DamageOrigin.BasicAttack, PetUnit: mob.IsSummon ? mob.UnitTypeId : "",
+            ElementMult: DamageTag.ElementOf(res, kind)));
         target.LastAttackerName = mob.Name;
         return res;
     }
@@ -395,7 +446,7 @@ public sealed class MobAiController
         if (_waypoints.Count > 0)
         {
             var wp = _waypoints.Peek();
-            if (double.Hypot(wp.x - mob.X, wp.z - mob.Z) < 0.45)
+            if (double.Hypot(wp.x - mob.X, wp.z - mob.Z) < WaypointReach)
             {
                 _waypoints.Dequeue();
             }
@@ -411,7 +462,7 @@ public sealed class MobAiController
         double d = double.Hypot(dx, dz);
         if (d < 0.05) { ResetStuck(); return; }
 
-        double speedMeters = mob.GetEffectiveStats().EffectiveMoveSpeed / 64.0;
+        double speedMeters = MoveSpeedMps ?? mob.GetEffectiveStats().EffectiveMoveSpeed / 64.0;
         double step = Math.Min(d, speedMeters * dt);
         double nx = mob.X + (dx / d) * step;
         double nz = mob.Z + (dz / d) * step;

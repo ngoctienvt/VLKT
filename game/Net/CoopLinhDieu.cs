@@ -44,7 +44,7 @@ public partial class CoopNetworkManager
         double tx = owner.X - Math.Sin(fr) * LinhDieuRules.FollowSide, tz = owner.Z - Math.Cos(fr) * LinhDieuRules.FollowSide;
         double dx = tx - f.X, dz = tz - f.Z, d = Math.Sqrt(dx * dx + dz * dz);
         if (double.Hypot(owner.X - f.X, owner.Z - f.Z) > LinhDieuRules.TeleportRange) { f.X = owner.X; f.Z = owner.Z; f.AnimState = "Stand"; return; }
-        double step = LinhDieuSpeed * delta;
+        double step = Math.Max(LinhDieuSpeed, owner.GetEffectiveStats().EffectiveMoveSpeed / 64.0) * delta;
         if (d <= 0.05) { f.AnimState = "Stand"; f.FacingDeg = owner.FacingDeg; return; }
         double k = Math.Min(1.0, step / d);
         f.X += dx * k; f.Z += dz * k;

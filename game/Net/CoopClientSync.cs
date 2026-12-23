@@ -46,6 +46,7 @@ public partial class CoopNetworkManager
     private void TickClientSync(double delta)
     {
         TickChienTich(delta);
+        TickBossMeters(delta);
         if (!IsHost || Multiplayer.MultiplayerPeer == null) return;
         _liveSelfAccum += delta;
         _dirtyAccum += delta;

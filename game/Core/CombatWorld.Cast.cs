@@ -783,7 +783,8 @@ public sealed partial class CombatWorld
         return c;
     }
 
-    private void GiveBuff(CombatEntity source, CombatEntity victim, BuffDefinition def, SkillCastResult? res)
+    private void GiveBuff(CombatEntity source, CombatEntity victim, BuffDefinition def, SkillCastResult? res,
+        string skillId = "", string petUnit = "")
     {
         if (def.SkipWhenZero && def.Modifiers.TrueForAll(m => m.Value == 0)
             && def.Control == ControlStatus.None && def.TickDamage == 0) return;
@@ -794,7 +795,7 @@ public sealed partial class CombatWorld
         def = vdef;
         var resolved = ControlResistRules.Resolve(victim, def, Rng);
         if (resolved == null) return;
-        victim.Buffs.Apply(resolved, source.Id);
+        victim.Buffs.Apply(resolved, source.Id, skillId.Length > 0 ? skillId : res?.SkillId ?? "", petUnit);
         // zzQ (choáng) và zzj (phong bế) gỡ YeC2: điệu múa đang diễn ngưng.
         if ((resolved.Control & (ControlStatus.Stun | ControlStatus.Seal)) != 0) EndDance(victim);
         RaiseBuffGiven(victim, resolved, res);

@@ -6,7 +6,7 @@ namespace VLKT.UI;
 
 /// <summary>
 /// Khung nhân vật (trên-trái) chuẩn VLKT 2.396:
-/// chân dung/biểu tượng môn phái, tên & Cấp/Chuyển, thanh HP/MP, hàng buff và bảng chỉ số nhanh chữ nổi bên dưới.
+/// chân dung/biểu tượng môn phái, tên & Cấp/Chuyển, thanh HP/MP và hàng buff. Chỉ số chi tiết xem ở bảng Nhân Vật.
 /// </summary>
 public partial class PlayerFrame : VBoxContainer
 {
@@ -24,11 +24,6 @@ public partial class PlayerFrame : VBoxContainer
     private readonly StaminaBar _stamina = new();
     private readonly BuffRow _buffs = new();
 
-    // Chỉ số nhanh chữ nổi góc trên-trái như bản gốc
-    private readonly Label _statHp = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.Good, true);
-    private readonly Label _statNgoai = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.GoldBright, true);
-    private readonly Label _statNoi = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.GoldBright, true);
-    private readonly Label _statDef = ScreenKit.Text("", VlktTheme.FontTiny + 1, UiColors.Text, true);
     private string _sectShown = "";
 
     public override void _Ready()
@@ -61,18 +56,6 @@ public partial class PlayerFrame : VBoxContainer
         v.AddChild(_buffs);
         card.AddChild(v);
         AddChild(card);
-
-        // Khối chỉ số nhanh nổi bên dưới khung nhân vật (nền rất mờ để đọc rõ trên mọi địa hình)
-        var statsCard = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
-        statsCard.AddThemeStyleboxOverride("panel", VlktTheme.Flat(new Color(0.02f, 0.06f, 0.07f, 0.42f), new Color(UiColors.Jade, 0.28f), 4, 1, 8, 4));
-        var sv = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        sv.AddThemeConstantOverride("separation", 1);
-        sv.AddChild(_statHp);
-        sv.AddChild(_statNgoai);
-        sv.AddChild(_statNoi);
-        sv.AddChild(_statDef);
-        statsCard.AddChild(sv);
-        AddChild(statsCard);
     }
 
     /// <summary>Thể lực Khinh Công từ snapshot host (phần nguyên = điểm đầy, phần lẻ = tiến độ hồi).</summary>
@@ -92,11 +75,5 @@ public partial class PlayerFrame : VBoxContainer
         _hp.Set(e.CurrentHp, st.MaxHp);
         _mp.Set(e.CurrentMp, st.MaxMp);
         _buffs.Refresh(e, content);
-
-        int hpPct = st.MaxHp > 0 ? Mathf.Clamp((int)System.Math.Round(e.CurrentHp * 100.0 / st.MaxHp), 0, 100) : 0;
-        _statHp.Text = $"Sinh lực: {UiTextFormatter.Number((long)e.CurrentHp)} ({hpPct}%)";
-        _statNgoai.Text = $"Ngoại công: {UiTextFormatter.Number((long)st.NgoaiCong)}";
-        _statNoi.Text = $"Nội công: {UiTextFormatter.Number((long)st.NoiKich)}";
-        _statDef.Text = $"Ngoại phòng: {UiTextFormatter.Number((long)st.NgoaiPhong)}  ·  Nội phòng: {UiTextFormatter.Number((long)st.NoiPhong)}";
     }
 }

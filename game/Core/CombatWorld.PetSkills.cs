@@ -7,7 +7,8 @@ namespace VLKT.Core;
 /// <summary>Chiêu tác động lên thú cưng của người thi triển (Cương Thi của Ngũ Độc Thi Hồn).</summary>
 public sealed partial class CombatWorld
 {
-    private static readonly SkillDefinition PetAuraSkill = new() { Id = "pet_aura", Name = "pet_aura" };
+    public const string PetAuraSkillId = "pet_aura";
+    private static readonly SkillDefinition PetAuraSkill = new() { Id = PetAuraSkillId, Name = "pet_aura" };
 
     /// <summary>Gỡ thú khỏi bản đồ ngay (RemoveUnit), không để lại thi thể.</summary>
     public void RemovePet(CombatEntity pet)

@@ -252,18 +252,14 @@ public sealed class CombatEntity
         return mult;
     }
 
-    public int SkillPointCostFor(SkillDefinition skill)
-    {
-        if (skill.SkillPointCost > 0) return skill.SkillPointCost;
-        int cur = SkillLevels.GetValueOrDefault(skill.Id, 0);
-        return cur < 3 ? 1 : cur < 6 ? 2 : cur < 9 ? 3 : 5;
-    }
+    public int SkillPointCostFor(SkillDefinition skill) =>
+        SkillPointRules.CostFrom(skill, SkillLevels.GetValueOrDefault(skill.Id, 0));
 
     public bool CanLearnSkill(SkillDefinition skill, out string reason)
     {
         if (skill.IsMatTich)
         {
-            reason = "Kỹ năng Mật Tịch mở khóa qua tu luyện Mật Tịch (Y) đạt cấp 10 hoặc trang bị Mật Tịch.";
+            reason = "Kỹ năng Mật Tịch mở khóa qua tu luyện Mật Tịch đạt cấp 10 hoặc trang bị Mật Tịch.";
             return false;
         }
         int cur = SkillLevels.GetValueOrDefault(skill.Id, 0);
@@ -277,7 +273,8 @@ public sealed class CombatEntity
         if (skill.RequiredLevelBase > 0)
         {
             int needLv = skill.RequiredLevelBase + skill.RequiredLevelStep * cur;
-            if (Level < needLv) { reason = $"Cần cấp nhân vật {needLv}."; return false; }
+            // znP: đã vượt chuyển sinh của chiêu thì xét cấp cao nhất từng đạt (Cc = 100), không xét cấp hiện tại.
+            if ((ChuyenSinh > needCs ? 100 : Level) < needLv) { reason = $"Cần cấp nhân vật {needLv}."; return false; }
         }
         if (!string.IsNullOrEmpty(skill.PrereqSkillId))
         {
@@ -404,7 +401,7 @@ public sealed class CombatEntity
                     tick *= buff.Def.TickBonusMult;
                 // zqi L105739: độc sát nhận vào ×(1 + Dsf).
                 if (buff.Def.TickDamageKind == DamageKind.Poison) tick *= 1.0 + GetEffectiveStats().TakeExtraPoisonPct;
-                if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, tick, buff.Def.Id);
+                if (DamageSink != null) DamageSink.ApplyDotTick(buff.SourceEntityId, this, tick, buff.Def.Id, buff.DotTag);
                 else CurrentHp = Math.Max(0, CurrentHp - tick);
             }
             if (IsAlive && (buff.Def.TickBearerMpLossPctIfPlayer > 0 || buff.Def.TickSourceHealPctMaxHp > 0 || buff.Def.TickSourceMpPctMaxMp > 0

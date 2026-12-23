@@ -156,8 +156,8 @@ public static class MapItemUse
                 message = $"Hóa Cảnh cấp {p.HoaCanhLevel}, tiềm năng +130.";
                 break;
             case 495:
-                p.HoaCanhExp += RepeatableQuestConst.FZ;
-                message = "Kinh nghiệm Hóa Cảnh +10.000.";
+                p.HoaCanhExp += ExperienceRate.Of(RepeatableQuestConst.FZ);
+                message = $"Kinh nghiệm Hóa Cảnh +{UiTextFormatter.Number(ExperienceRate.Of(RepeatableQuestConst.FZ))}.";
                 break;
             default: return (false, "Không thể sử dụng.");
         }

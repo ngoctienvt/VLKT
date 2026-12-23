@@ -244,6 +244,13 @@ public sealed class BuffInstance
     /// <summary>Số lần triệt tiêu khống chế còn lại (BuffDefinition.ControlCharges).</summary>
     public int Charges { get; set; }
 
+    /// <summary>Kỹ năng đã gắn buff và loại thú ra đòn (rỗng nếu không rõ), để tính sát thương theo nhịp về đúng nguồn.</summary>
+    public string SourceSkillId { get; init; } = "";
+    public string SourcePetUnit { get; init; } = "";
+
+    public DamageTag DotTag => new(SourcePetUnit.Length > 0 ? DamageOrigin.Pet : DamageOrigin.Skill,
+        SourceSkillId.Length > 0 ? SourceSkillId : Def.Id, SourcePetUnit, SourceSkillId.Length > 0 ? "" : Def.Name, IsDot: true);
+
     public BuffInstance(BuffDefinition def, string sourceEntityId)
     {
         Def = def;
@@ -259,7 +266,7 @@ public sealed class BuffManager
     private readonly List<BuffInstance> _buffs = new();
     public IReadOnlyList<BuffInstance> ActiveBuffs => _buffs;
 
-    public void Apply(BuffDefinition def, string sourceEntityId)
+    public void Apply(BuffDefinition def, string sourceEntityId, string sourceSkillId = "", string sourcePetUnit = "")
     {
         var existing = def.IndependentInstances ? null : _buffs.FirstOrDefault(b => b.Def.Id == def.Id);
         if (existing != null)
@@ -269,7 +276,7 @@ public sealed class BuffManager
             if (def.ControlCharges > 0) existing.Charges = def.ControlCharges;
             return;
         }
-        _buffs.Add(new BuffInstance(def, sourceEntityId));
+        _buffs.Add(new BuffInstance(def, sourceEntityId) { SourceSkillId = sourceSkillId, SourcePetUnit = sourcePetUnit });
     }
 
     /// <summary>Bỏ buff cùng Id (nếu có) rồi gắn bản mới: thi triển lại buff tự thân tính lại chỉ số như map gốc.</summary>

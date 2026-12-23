@@ -124,7 +124,7 @@ public static partial class WikiBuilder
             "Quái cấp càng cao và nhiều chuyển sinh thì cho càng nhiều kinh nghiệm.",
             $"Tinh Anh cho gấp {Num(System.Math.Round(Ratio(new KillTarget(100, 0, IsElite: true))))} lần, boss gấp {Num(KillExperience.BossMultiplier)} lần quái thường cùng cấp.",
             $"Boss và Tinh Anh chia kinh nghiệm cho mọi đồng đội trong {Num(KillExperience.ShareRadius)} m.",
-            "Trước cấp 100, một lần hạ không cho quá nửa cấp để tránh kéo cấp quá nhanh.");
+            "Trước cấp 100, một lần hạ không cho quá một cấp (chưa tính thưởng thêm) để tránh kéo cấp quá nhanh.");
         p.Heading("Hệ số theo chuyển sinh của bạn").Text("Càng chuyển sinh cao, kinh nghiệm hạ quái càng giảm. Bù lại, nhiệm vụ và phụ bản cho nhiều hơn.");
         p.Facts(Enumerable.Range(0, 7).Select(cs => (cs == 6 ? "Từ chuyển sinh 6" : $"Chuyển sinh {cs}", Pct(KillExperience.RebirthFactor(cs)))).ToArray());
         p.Heading("Ở cấp 100").Text("Mỗi 100 kinh nghiệm nhận được đổi thành 1 kinh nghiệm Hóa Cảnh.").Entry("", "Hóa Cảnh", "", "", "grow/hoacanh");

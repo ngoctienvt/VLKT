@@ -25,6 +25,7 @@ public partial class CharacterWindow : GameWindow
 
     private readonly MainController _main;
     private readonly Dictionary<EquipSlot, ItemSlot> _equip = new();
+    private readonly ItemSlot _seal = new(54) { SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
     private readonly Dictionary<string, int> _pending = new();
     private readonly Label _name = ScreenKit.Text("", VlktTheme.FontHeader, UiColors.Accent, true, HorizontalAlignment.Center);
     private readonly Label _sub = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.TextDim, false, HorizontalAlignment.Center);
@@ -39,7 +40,7 @@ public partial class CharacterWindow : GameWindow
     public CharacterWindow(MainController main)
     {
         _main = main;
-        WindowId = "character"; WindowTitle = "Nhân Vật"; HotkeyHint = "B";
+        WindowId = "character"; WindowTitle = "Nhân Vật";
         HelpText = "Chuột phải vào trang bị để tháo. Bấm chọn một ô rồi bấm Cường hoá. Tab Tiềm năng: cộng điểm vào điểm chờ rồi bấm Xác nhận.";
         SetContentSize(new Vector2(560, 820));
     }
@@ -59,7 +60,9 @@ public partial class CharacterWindow : GameWindow
         mid.AddChild(_preview);
         mid.AddChild(_power);
         top.AddChild(mid);
-        top.AddChild(SlotColumn(RightSlots));
+        var right = SlotColumn(RightSlots);
+        right.AddChild(Labeled(_seal, "Chuyển Sinh Ấn"));
+        top.AddChild(right);
         root.AddChild(top);
 
         _enhance.Pressed += () => { if (_selected != EquipSlot.None) _main.Net.DoUiAction("enhance", _selected.ToString()); };
@@ -70,9 +73,6 @@ public partial class CharacterWindow : GameWindow
         var titles = new Button { Text = "Danh Hiệu", FocusMode = Control.FocusModeEnum.None };
         titles.Pressed += () => _main.Ui.Windows.Open("titles");
         row.AddChild(titles);
-        var rank = new Button { Text = "Lịch Duyệt", FocusMode = Control.FocusModeEnum.None };
-        rank.Pressed += () => _main.Ui.Windows.Open("lichduyet");
-        row.AddChild(rank);
         root.AddChild(row);
 
         var tabs = new TabContainer { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
@@ -85,21 +85,25 @@ public partial class CharacterWindow : GameWindow
         root.AddChild(tabs);
     }
 
-    private Control SlotColumn(EquipSlot[] slots)
+    private VBoxContainer SlotColumn(EquipSlot[] slots)
     {
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 4);
         foreach (var es in slots)
         {
-            var box = new VBoxContainer();
-            var slot = new ItemSlot(54);
+            var slot = new ItemSlot(54) { SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
             _equip[es] = slot;
-            box.AddChild(slot);
-            var l = ScreenKit.Text(UiTextFormatter.Slot(es), VlktTheme.FontTiny, UiColors.TextDim, false, HorizontalAlignment.Center);
-            box.AddChild(l);
-            v.AddChild(box);
+            v.AddChild(Labeled(slot, UiTextFormatter.Slot(es)));
         }
         return v;
+    }
+
+    private static VBoxContainer Labeled(ItemSlot slot, string label)
+    {
+        var box = new VBoxContainer();
+        box.AddChild(slot);
+        box.AddChild(ScreenKit.Text(label, VlktTheme.FontTiny, UiColors.TextDim, false, HorizontalAlignment.Center));
+        return box;
     }
 
     public override void Refresh()
@@ -123,8 +127,16 @@ public partial class CharacterWindow : GameWindow
         foreach (var (es, slot) in _equip)
         {
             slot.LeftClicked = () => { _selected = es; Refresh(); };
+            var trained = TrainedAt(es, s);
             if (!s.Inventory.Equipped.TryGetValue(es, out var inst))
             {
+                if (trained != null)
+                {
+                    slot.SetContent(UiAssets.Load(trained.Icon), UiTextFormatter.Slot(es)[..1], es == _selected ? UiColors.Accent : trained.Frame, 0, trained.Enhance);
+                    slot.RightClicked = null; slot.DragData = null;
+                    slot.TooltipProvider = () => trained.Tooltip;
+                    continue;
+                }
                 slot.SetEmpty(es == _selected ? UiColors.Accent : null);
                 slot.RightClicked = null; slot.DragData = null;
                 slot.TooltipProvider = () => $"[b]{UiTextFormatter.Slot(es)}[/b]\n[color=#9fb5b0]Trống. Chuột phải vật phẩm trong Hành Trang để mặc.[/color]";
@@ -133,14 +145,67 @@ public partial class CharacterWindow : GameWindow
             var def = _main.Content.Items.GetValueOrDefault(inst.ItemId);
             var icon = def == null || string.IsNullOrEmpty(def.IconPath) ? null : UiAssets.Load(def.IconPath);
             slot.SetContent(icon, (def?.Name ?? "?")[..1], es == _selected ? UiColors.Accent : UiColors.ForRarity(def?.Rarity ?? ItemRarity.Common), 0, inst.EnhanceLevel);
-            slot.TooltipProvider = () => ItemTooltip.Build(inst, s, _main.Content) + "\n[color=#9fb5b0]Chuột phải: tháo[/color]";
+            slot.TooltipProvider = () => ItemTooltip.Build(inst, s, _main.Content) + (trained == null ? "" : "\n\n" + trained.Tooltip) + "\n[color=#9fb5b0]Chuột phải: tháo[/color]";
             slot.RightClicked = () => _main.Net.DoUiAction("unequip", es.ToString());
         }
         bool has = _selected != EquipSlot.None && s.Inventory.Equipped.ContainsKey(_selected);
         int plus = has ? s.Inventory.Equipped[_selected].EnhanceLevel : 0;
-        _enhance.Disabled = !has || plus >= 15;
-        _enhance.Text = !has ? "Chọn một trang bị để cường hoá" : plus >= 15 ? "Đã đạt tối đa (+15)"
-            : $"Cường hoá {UiTextFormatter.Slot(_selected)} (+{plus} → +{plus + 1})";
+        int max = has && _main.Content.Items.TryGetValue(s.Inventory.Equipped[_selected].ItemId, out var worn) ? EquipmentEnhanceLogic.MaxLevelOf(worn) : 0;
+        _enhance.Disabled = !has || plus >= max;
+        string? trainedHint = has ? null : TrainedAt(_selected, s)?.EnhanceHint;
+        _enhance.Text = trainedHint ?? (!has ? "Chọn một trang bị để cường hoá" : plus >= max ? max == 0 ? "Món này không cường hoá được" : $"Đã đạt tối đa (+{max})"
+            : $"Cường hoá {UiTextFormatter.Slot(_selected)} (+{plus} → +{plus + 1})");
+        RefreshRebirthSeal(s.Progression);
+    }
+
+    /// <summary>Món có nhờ tiến trình (Kim Xà ở Mạc Tam, mật tịch sư môn, thú ở Trại Ngựa): không nằm trong túi nên không tháo được, map gốc vẫn bày ở ô trang bị.</summary>
+    private sealed record TrainedGear(string Icon, Color Frame, int Enhance, string Tooltip, string EnhanceHint);
+
+    private TrainedGear? TrainedAt(EquipSlot es, PlayerSession s)
+    {
+        var p = s.Progression;
+        if (KimXaSlots.PieceAt(p, es) is { } piece)
+        {
+            var rarity = _main.Content.Items.GetValueOrDefault(KimXaSlots.ItemId(es, piece.Tier))?.Rarity ?? ItemRarity.Gold;
+            return new(KimXaSlots.IconPath(es, piece), UiColors.ForRarity(rarity), piece.Enhance, KimXaTooltip(es, piece, p), "Cường hoá Kim Xà tại Mạc Tam (Đại Lý)");
+        }
+        if (es == EquipSlot.Book && p.MatTichTier > 0)
+            return new(MatTichIcon(s), UiColors.Jade, 0,
+                $"[b]Mật Tịch {(p.MatTichTier >= 2 ? "Cao Cấp" : "Sơ Cấp")}[/b]\nCấp {p.MatTichLevel}/100{StatLines(p.GetProgressionModifiers(s.Entity.SectId, s.Entity.Branch).Where(m => m.Source == "mattich"))}" +
+                $"\n[color=#9fb5b0]Tu luyện ở bảng Mật Tịch (phím {Keybinds.Label("mattich")}).[/color]", "Tu luyện ở bảng Mật Tịch");
+        if (es == EquipSlot.Mount && NgoaiHinhRules.Mount(p.NgoaiHinh.Mount) is { } mount)
+            return new($"icons/items/thucuoi_{mount.Id}.png", UiColors.Jade, 0,
+                $"[b]{mount.Name}[/b]\nTốc chạy +{NgoaiHinhRules.RideSpeed(s.Entity, mount):0}" +
+                (p.NgoaiHinh.Dismounted ? "\n[color=#ffa633]Đang xuống thú.[/color]" : "") + $"\n[color=#9fb5b0]Phím {Keybinds.Label("ride")}: lên hoặc xuống thú. Đổi thú ở bảng Ngoại Hình.[/color]", "Thú cưỡi không cường hoá được");
+        return null;
+    }
+
+    /// <summary>Hình mật tịch theo cấp sách và nhánh võ học.</summary>
+    public static string MatTichIcon(PlayerSession s)
+        => $"icons/items/mattich_{System.Math.Clamp(s.Progression.MatTichTier, 1, 2)}_{KinhMachCatalog.ResolveWc3SectIndex(s.Entity.SectId, s.Entity.Branch)}.png";
+
+    private static string StatLines(IEnumerable<StatModifier> mods) => string.Concat(mods.Select(m => "\n" + StatLabels.Line(m)));
+
+    private string KimXaTooltip(EquipSlot es, KimXaPiece piece, ProgressionState p)
+    {
+        string name = _main.Content.Items.GetValueOrDefault(KimXaSlots.ItemId(es, piece.Tier))?.Name ?? UiTextFormatter.Slot(es);
+        string set = p.KimXaTier > 0 ? $"\n[color=#7fff00]Bộ Kim Xà cấp {p.KimXaTier}/9[/color]" : "\n[color=#9fb5b0]Cần đủ ba món cùng hệ để kích hoạt bộ.[/color]";
+        return $"[b]{name}[/b]\nHệ {piece.Label} · Cấp {piece.Tier}/9 · +{piece.Enhance}/15{StatLines(KimXaSlots.PieceModifiers(p, es))}{set}" +
+            "\n[color=#9fb5b0]Nâng cấp, cường hoá, đổi hệ tại Mạc Tam ở Đại Lý.[/color]";
+    }
+
+    /// <summary>Chuyển Sinh Ấn: map gốc bày ấn của hướng đã chọn cạnh trang bị.</summary>
+    private void RefreshRebirthSeal(ProgressionState p)
+    {
+        if (p.ChuyenSinh <= 0 || p.CsPath == ChuyenSinhPath.None)
+        {
+            _seal.SetEmpty();
+            _seal.TooltipProvider = () => "[b]Chuyển Sinh Ấn[/b]\n[color=#9fb5b0]Nhận khi chuyển sinh lần đầu.[/color]";
+            return;
+        }
+        _seal.SetContent(UiAssets.Load($"icons/shop/chuyensinhan{(int)p.CsPath}.png"), "CS", UiColors.Jade);
+        _seal.TooltipProvider = () => $"[b]Chuyển Sinh Ấn · {ProgressionWindow.PathName(p.CsPath)}[/b]\nChuyển sinh {p.ChuyenSinh}/12" +
+            StatLines(p.GetProgressionModifiers().Where(m => m.Source == "chuyensinh"));
     }
 
     private void RefreshStats(CombatEntity e, CombatStats st)

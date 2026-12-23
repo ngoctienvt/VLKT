@@ -44,7 +44,7 @@ public partial class QuestTracker : PanelContainer
         box.AddChild(row);
         AddChild(box);
         GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) OnClicked?.Invoke(); };
-        TooltipService.Attach(this, "Bấm để mở Sổ Nhiệm Vụ (J)");
+        TooltipService.Attach(this, () => $"Bấm để mở bảng Nhiệm Vụ (phím {Keybinds.Label("quests")})");
     }
 
     public void Refresh(PlayerSession s, ContentDatabase content)
@@ -93,7 +93,7 @@ public partial class QuestTracker : PanelContainer
                 if (main != null && me is { } from && Guide.Nearest(main.Target!, from) is { } at) targets.Add(at);
                 if (shown++ >= 3) continue;
                 sb.Append(shown > 1 ? "\n" : "").Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{title}[/color][/b]");
-                if (lines.Count == 0) sb.Append("\n  [color=#9fb5b0]Mở Sổ Nhiệm Vụ (J) để xem diễn biến[/color]");
+                if (lines.Count == 0) sb.Append($"\n  [color=#9fb5b0]Mở bảng Nhiệm Vụ ({Keybinds.Label("quests")}) để xem diễn biến[/color]");
                 foreach (var l in lines)
                 {
                     string col = l.Done ? UiColors.Hex(UiColors.Good) : l.Blocked ? UiColors.Hex(UiColors.Warn) : "e8e2cf";

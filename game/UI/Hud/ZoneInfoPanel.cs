@@ -8,7 +8,7 @@ namespace VLKT.UI;
 
 /// <summary>
 /// Góc trên-phải chuẩn VLKT 2.396:
-/// Thanh Tiết Khí + đồng hồ phiên chơi (viền vàng), thanh Chiến Tích / Khu Vực và tiến độ Phụ Bản khi đang đi ải.
+/// Thanh Tiết Khí + đồng hồ phiên chơi (viền vàng), thanh Chiến Tích và tiến độ Phụ Bản khi đang đi ải.
 /// </summary>
 public partial class ZoneInfoPanel : VBoxContainer
 {
@@ -23,7 +23,6 @@ public partial class ZoneInfoPanel : VBoxContainer
     private readonly Label _term = ScreenKit.Text("Mang Chủng 1", VlktTheme.FontSmall, UiColors.GoldBright, true);
     private readonly Label _clock = ScreenKit.Text("00:00:00", VlktTheme.FontSmall, UiColors.Text, true, HorizontalAlignment.Right);
     private readonly Label _rank = ScreenKit.Text("Chiến Tích (Tân Thủ)", VlktTheme.FontSmall, UiColors.Good, true, HorizontalAlignment.Center);
-    private readonly Label _zone = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.Accent, true, HorizontalAlignment.Center);
     private readonly PanelContainer _dungeonCard = new() { ThemeTypeVariation = "HudPanel", Visible = false, MouseFilter = MouseFilterEnum.Ignore };
     private readonly Label _dungeon = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.Warn, false, HorizontalAlignment.Center);
     private readonly ChienTichBoard _board = new() { Visible = false };
@@ -38,7 +37,7 @@ public partial class ZoneInfoPanel : VBoxContainer
         AddThemeConstantOverride("separation", 4);
 
         // Thẻ Tiết Khí & Đồng hồ viền vàng kim
-        var timePill = new PanelContainer { ThemeTypeVariation = "GoldPillPanel", CustomMinimumSize = new Vector2(214, 0), MouseFilter = MouseFilterEnum.Ignore };
+        var timePill = new PanelContainer { ThemeTypeVariation = "GoldPillPanel", CustomMinimumSize = new Vector2(HudRoot.RightColumnWidth, 0), MouseFilter = MouseFilterEnum.Ignore };
         var tRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         tRow.AddThemeConstantOverride("separation", 8);
         _term.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -47,14 +46,10 @@ public partial class ZoneInfoPanel : VBoxContainer
         timePill.AddChild(tRow);
         AddChild(timePill);
 
-        // Thẻ Chiến Tích / Khu Vực
-        var rankPill = new PanelContainer { ThemeTypeVariation = "GoldPillPanel", CustomMinimumSize = new Vector2(214, 0), MouseFilter = MouseFilterEnum.Stop,
+        // Thẻ Chiến Tích (tên khu vực nằm trên khung minimap)
+        var rankPill = new PanelContainer { ThemeTypeVariation = "GoldPillPanel", CustomMinimumSize = new Vector2(HudRoot.RightColumnWidth, 0), MouseFilter = MouseFilterEnum.Stop,
             MouseDefaultCursorShape = CursorShape.PointingHand };
-        var rv = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        rv.AddThemeConstantOverride("separation", 1);
-        rv.AddChild(_rank);
-        rv.AddChild(_zone);
-        rankPill.AddChild(rv);
+        rankPill.AddChild(_rank);
         AddChild(rankPill);
         // Bấm dòng Chiến Tích để mở/thu bảng như multiboard gốc
         rankPill.GuiInput += e =>
@@ -96,7 +91,6 @@ public partial class ZoneInfoPanel : VBoxContainer
         _rank.Text = $"Chiến Tích ({rankName})";
         _session = s;
         if (_board.Visible) _board.Refresh(Rows?.Invoke() ?? Array.Empty<ChienTichRow>(), s);
-        _zone.Text = UiTextFormatter.Zone(s.ZoneId);
 
         if (d == null || d.Completed || d.Failed)
         {

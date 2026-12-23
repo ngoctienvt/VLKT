@@ -43,7 +43,7 @@
   },
   {
     "id": "q_hiep_khach_hanh",
-    "title": "Hiệp Khách Hành (F7)",
+    "title": "Hiệp Khách Hành",
     "giverNpcId": "npc_su_gia_tan_thu",
     "description": "Tiêu diệt Boss Diêu Lập Thành (Ngoại Ô Biện Kinh) để nhận Linh Phách Đơn.",
     "reqLevel": 10,

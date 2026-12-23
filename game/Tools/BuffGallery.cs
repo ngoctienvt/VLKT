@@ -24,6 +24,7 @@ public partial class BuffGallery : Node3D
         (BuffMotif.Stun, "Choáng"), (BuffMotif.Root, "Tê liệt"), (BuffMotif.Slow, "Làm chậm"), (BuffMotif.Seal, "Phong bế"),
         (BuffMotif.Confuse, "Hỗn loạn"), (BuffMotif.Wounded, "Thọ thương"), (BuffMotif.Poison, "Trúng độc"), (BuffMotif.Burn, "Thiêu đốt"),
         (BuffMotif.Sunder, "Giảm phòng"), (BuffMotif.Weaken, "Giảm công"), (BuffMotif.Curse, "Bất lợi khác"),
+        (BuffMotif.Knock, "Đánh ngã"),
     };
 
     private string _shot = "";
@@ -66,29 +67,50 @@ public partial class BuffGallery : Node3D
             int r = k / cols, c = k % cols;
             int inRow = Math.Min(cols, list.Count - r * cols);
             var pos = new Vector3((c - (inRow - 1) / 2f) * sx, 0, (r - (nrows - 1) / 2f) * sz);
-            var dummy = new Node3D { Position = pos };
+            var dummy = new Node3D { Position = pos, RotationDegrees = new Vector3(0, -75, 0) };
             AddChild(dummy);
-            dummy.AddChild(new MeshInstance3D
+            dummy.AddChild(LoadHero(k) ?? new MeshInstance3D
             {
                 Mesh = new CapsuleMesh { Radius = 0.35f, Height = 1.9f }, Position = new Vector3(0, 0.95f, 0),
                 MaterialOverride = new StandardMaterial3D { AlbedoColor = debuff ? new Color(0.45f, 0.32f, 0.3f) : new Color(0.55f, 0.55f, 0.6f) },
             });
             var look = new BuffLook(motif, BuffLooks.Hash(name), debuff);
-            var aura = new BuffMotifPreset(look, 2.0f, burst: false);
-            var holder = new Node3D(); holder.AddChild(aura.Root);
-            dummy.AddChild(MdxEffect.Custom(holder, -1f, 1f, aura.Tick));
-            dummy.AddChild(new Label3D
+            if (motif == BuffMotif.Knock) AfflictionPreset.Attach(dummy, new KnockDustPreset(), 0);
+            else if (debuff && AfflictionPreset.For(look) is { } affliction) AfflictionPreset.Attach(dummy, affliction);
+            else
             {
-                Text = name, FontSize = 48, OutlineSize = 10, PixelSize = 0.01f, Position = new Vector3(0, 0.05f, 1.35f),
+                var aura = new BuffMotifPreset(look, 2.0f, burst: false);
+                var holder = new Node3D(); holder.AddChild(aura.Root);
+                dummy.AddChild(MdxEffect.Custom(holder, -1f, 1f, aura.Tick));
+            }
+            AddChild(new Label3D
+            {
+                Text = name, FontSize = 48, OutlineSize = 10, PixelSize = 0.01f, Position = pos + new Vector3(0, 0.05f, 1.35f),
                 RotationDegrees = new Vector3(-90, 0, 0), Modulate = BuffMotifPreset.TintFor(look).Lerp(Colors.White, 0.3f),
             });
             _all.Add((dummy, look));
         }
         var cam = new Camera3D { Fov = 36, Current = true };
         AddChild(cam);
-        float dist = 12f + nrows * 5.5f;
+        float dist = 9.5f + nrows * 4.2f;
         cam.Position = new Vector3(0, dist * MathF.Sin(Mathf.DegToRad(56)), dist * MathF.Cos(Mathf.DegToRad(56)));
         cam.LookAt(new Vector3(0, 0.6f, 0));
+    }
+
+    /// <summary>Nhân vật thật của các phái, đứng yên; null khi thiếu dữ liệu model. Không dùng mẫu thứ 4 và 5 vì vệt vũ khí của chúng che cảnh.</summary>
+    private static Node3D? LoadHero(int index)
+    {
+        if (HeroModels.ForB2(index is 3 or 4 ? 11 + index : 1 + index) is not { } glb) return null;
+        string path = System.IO.Path.Combine(ProjectPaths.RawDataDir, "models", glb);
+        var doc = new GltfDocument(); var state = new GltfState();
+        if (!System.IO.File.Exists(path) || doc.AppendFromFile(path, state) != Error.Ok || doc.GenerateScene(state) is not Node3D hero) return null;
+        if (hero.FindChildren("*", "AnimationPlayer", true, false).OfType<AnimationPlayer>().FirstOrDefault() is { } player
+            && player.GetAnimationList().FirstOrDefault(a => a.Contains("stand", StringComparison.OrdinalIgnoreCase)) is { } stand)
+        {
+            player.GetAnimation(stand).LoopMode = Animation.LoopModeEnum.Linear;
+            player.Play(stand);
+        }
+        return hero;
     }
 
     public override void _Process(double delta)
@@ -97,7 +119,7 @@ public partial class BuffGallery : Node3D
         if (_t >= _nextBurst)
         {
             _nextBurst += 3.0;
-            foreach (var (dummy, look) in _all)
+            foreach (var (dummy, look) in _all.Where(a => !a.look.IsDebuff))
             {
                 var b = new BuffMotifPreset(look, 2.0f, burst: true);
                 var holder = new Node3D(); holder.AddChild(b.Root);

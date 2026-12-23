@@ -25,7 +25,7 @@ public partial class LichDuyetWindow : GameWindow
     public LichDuyetWindow(MainController main)
     {
         _main = main;
-        WindowId = "lichduyet"; WindowTitle = "Lịch Duyệt"; HotkeyHint = "N";
+        WindowId = "lichduyet"; WindowTitle = "Lịch Duyệt";
         HelpText = "Lịch Duyệt tăng nhờ chơi game, không mua được và không bao giờ tụt cấp. Mỗi cấp mở thêm quyền lợi và một gói Phúc Lợi.";
         SetContentSize(new Vector2(620, 560));
     }

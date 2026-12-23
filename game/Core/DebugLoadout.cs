@@ -132,7 +132,7 @@ public static class DebugLoadout
         inventory.Gold = 10000;
         inventory.AddSilver(100000);
 
-        string primaryGemId = primaryDamage == DamageKind.Internal ? "gem_lam_1" : "gem_hong_1";
+        string primaryGemId = GemRules.Id(primaryDamage == DamageKind.Internal ? 2 : 1, 1);
         string[] equipItemIds =
         {
             "wpn_tang_kiem",
@@ -153,19 +153,19 @@ public static class DebugLoadout
             };
             if (def.MaxSockets > 0 && content.Items.ContainsKey(primaryGemId))
             {
-                for (int i = 0; i < def.MaxSockets; i++)
-                    inst.SocketedGems.Add(primaryGemId);
+                inst.SocketedGems.Add(primaryGemId);
+                inst.SocketedGems.Add(GemRules.Id(3, 1));
             }
             inventory.Equipped[def.Slot] = inst;
         }
+
+        for (int type = 1; type <= GemRules.Types; type++) progression.GemStock[GemRules.StockKey(type, 1)] = Math.Max(10, GemRules.Stock(progression, type, 1));
 
         // Essential consumables, spare gems, and progression/crafting materials in bag
         (string id, int qty)[] bagItems =
         {
             ("pot_hp_1", 99),
             ("pot_mp_1", 99),
-            ("gem_hong_1", 10),
-            ("gem_lam_1", 10),
             ("mat_linh_phach", 20),
             ("mat_tay_tam_1", 20),
             ("mat_luyen_lo_1", 20),

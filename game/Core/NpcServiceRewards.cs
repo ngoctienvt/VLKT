@@ -34,7 +34,7 @@ public static class NpcServiceRewards
         env.TakeItem(QuanCongBai);
         switch (roll)
         {
-            case 1: env.GiveExp(2L * DF); env.Say("Bạn nhận được 20 vạn kinh nghiệm!"); break;
+            case 1: env.GiveExp(2L * DF); env.Say($"Bạn nhận được {ExperienceRate.Of(20)} vạn kinh nghiệm!"); break;
             case 2: env.GiveBac(5L * Fh); env.Say("Bạn nhận được 5 lượng vàng!"); break;
             default: env.Prog.AddPoint("cong_trang", Fh); env.Say("Bạn nhận được 1000 công trạng!"); break;
         }
@@ -58,7 +58,6 @@ public static class NpcServiceRewards
 
     public static RepeatableResult ClaimGuildWelfare(RepeatableQuestEnv env)
     {
-        if (string.IsNullOrWhiteSpace(env.Prog.GuildName)) { env.Say("Bạn chưa gia nhập bang hội!"); return env.Done(false); }
         int tier = 1;
         while (tier <= GuildWelfare.Length && env.Prog.ClaimedRewards.Contains(GuildWelfareKey(tier))) tier++;
         if (tier > GuildWelfare.Length) { env.Say("Bạn đã nhận tất cả phần thưởng!"); return env.Done(false); }

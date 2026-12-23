@@ -37,7 +37,7 @@ public static class DungeonStageRewards
             switch (key)
             {
                 case "danh_vong": env.GiveDanhVong((int)amount); break;
-                case "exp": env.GiveExp(amount); break;
+                case "exp": env.GiveExp(amount); amount = ExperienceRate.Of(amount); break;
                 case "bac": env.GiveBac(amount); break;
                 case "chan_khi": env.Prog.ChanKhi += amount; break;
                 default:

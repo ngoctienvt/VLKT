@@ -214,14 +214,14 @@ public partial class MainController
         t.CreateTimer(8).Timeout += () =>
         {
             var gear = session.Inventory.Equipped.Values.Concat(session.Inventory.Bag).FirstOrDefault(i => Content.Items.TryGetValue(i.ItemId, out var d) && d.MaxSockets > 0);
-            var gem = session.Inventory.Bag.FirstOrDefault(i => Content.Items.TryGetValue(i.ItemId, out var d) && d.IsGem);
-            if (gear != null && gem != null)
+            Core.EventNpcRules.AddGem(session.Progression, 4, 1, 1);
+            if (gear != null)
             {
                 int before = gear.SocketedGems.Count;
-                var r = Net.DoUiAction("socket", gear.InstanceId, gem.ItemId);
+                var r = Net.DoUiAction("socket", gear.InstanceId, Core.GemRules.Id(4, 1));
                 GD.Print($"[FLOW] socket ok={r.Ok} msg={r.Message} lỗ {before}->{gear.SocketedGems.Count}");
             }
-            else GD.Print($"[FLOW] socket: không có trang bị có lỗ ({gear != null}) hoặc đá ({gem != null}) để thử");
+            else GD.Print($"[FLOW] socket: không có trang bị có lỗ để thử");
             CoopShot("flow-socket");
             Ui.Windows.Close("socket");
         };

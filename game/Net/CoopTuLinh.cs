@@ -119,7 +119,7 @@ public partial class CoopNetworkManager
         env.GiveItem(r.ExtraItem);
         env.GiveHoatBat(r.HoatBat);
         RefreshEntityModifiers(s);
-        return $"Độ phát triển: 5/5. Cây Tứ Linh đã trưởng thành, thu thập được thành quả! +{r.Bac / RepeatableQuestConst.Fh} lượng, +{r.Exp:N0} kinh nghiệm, +{r.ChanKhi:N0} chân khí.";
+        return $"Độ phát triển: 5/5. Cây Tứ Linh đã trưởng thành, thu thập được thành quả! +{r.Bac / RepeatableQuestConst.Fh} lượng, +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{r.ChanKhi:N0} chân khí.";
     }
 }
 
@@ -135,7 +135,7 @@ public partial class CoopNetworkManager
         var env = BuildRepeatableEnv(s);
         env.GiveExp(r.Exp);
         s.Progression.EventPoints += r.EventPoints;
-        string msg = $"Sử dụng {def.Name}: +{r.Exp:N0} kinh nghiệm, +{r.EventPoints} điểm sự kiện.";
+        string msg = $"Sử dụng {def.Name}: +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{r.EventPoints} điểm sự kiện.";
         if (r.MadeNguSac && env.GiveItem(ThanhHoaDanRules.NguSacFlame)) msg += " Nhận được Ngọn Lửa Ngũ Sắc!";
         return msg;
     }
