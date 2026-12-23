@@ -165,6 +165,39 @@ public class WorldLayoutTests
     }
 
     [Fact]
+    public void RealMap_WalkersNeverRubAgainstACornerForever()
+    {
+        if (LoadMap() is not { } map) return;
+        // Người đi đứng ở mép ô chứ không phải tâm ô: 200 chuyến giữa các điểm khám phá, mỗi bước 0,15 m như host.
+        var spots = ExplorationMap.Load(TestPaths.ContentDir, L).Spots.Where(s => s.RegionId != "dao_hoa_dao").ToList();
+        var random = new Random(7);
+        var stuck = new System.Collections.Generic.List<string>();
+        int trips = 0;
+        while (trips < 200)
+        {
+            var goal = spots[random.Next(spots.Count)];
+            var road = L.Roads[random.Next(L.Roads.Count)];
+            double x = road.X1 * 2 - 480 + random.Next(-6, 7) * .5, z = 480 - road.Y1 * 2 + random.Next(-6, 7) * .5;
+            if (!map.IsWalkable(x, z)) continue;
+            trips++;
+            var path = SeamlessRoads.FindPath(map, L, x, z, goal.X, goal.Z);
+            string trip = $"{x},{z} -> {goal.Id}";
+            int still = 0;
+            foreach (var (tx, tz) in path)
+                while (still < 10 && double.Hypot(tx - x, tz - z) is var left && left >= LocalMovePredictor.WaypointReach)
+                {
+                    double step = Math.Min(left, .15);
+                    map.TryResolveStep(x, z, x + (tx - x) / left * step, z + (tz - z) / left * step, PathingMap.DefaultActorRadius, out double nx, out double nz);
+                    still = double.Hypot(nx - x, nz - z) < step * .3 ? still + 1 : 0;
+                    (x, z) = (nx, nz);
+                }
+            if (still >= 10) stuck.Add($"{trip} at {x:0.0},{z:0.0}");
+        }
+        Console.WriteLine($"{trips} trips, {stuck.Count} stuck");
+        Assert.True(stuck.Count == 0, $"{stuck.Count}/{trips} stuck: {string.Join("; ", stuck.Take(8))}");
+    }
+
+    [Fact]
     public void RealMap_OneOrderFromTheCityReachesEverySectAndTheIslandDock()
     {
         if (LoadMap() is not { } map) return;

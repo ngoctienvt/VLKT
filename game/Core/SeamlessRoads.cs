@@ -25,15 +25,47 @@ public static class SeamlessRoads
     /// <summary>Đường đi tới đích; không tới được thì trả đoạn gần đích nhất như <see cref="Pathfinder.FindPath"/>.</summary>
     public static List<(double x, double z)> FindPath(PathingMap map, WorldLayout? layout, double x, double z, double goalX, double goalZ)
     {
+        if (layout == null) return Pathfinder.FindPath(map, x, z, goalX, goalZ, MoveOrderNodes);
         // Đích ở bên kia biển: đi ra bến, phần còn lại do thuyền chở
         if (FerryRide.Dock(layout, (x, z), (goalX, goalZ)) is { } dock) (goalX, goalZ) = dock;
-        if (layout == null || SameSide(layout, x, z, goalX, goalZ) || double.Hypot(goalX - x, goalZ - z) < NearMeters)
+        if (SameSide(layout, x, z, goalX, goalZ) || double.Hypot(goalX - x, goalZ - z) < NearMeters)
         {
             var direct = Pathfinder.FindPath(map, x, z, goalX, goalZ, MoveOrderNodes);
-            if (layout == null || Reaches(map, direct, goalX, goalZ)) return direct;
-            return NetworkOf(map, layout).Route(x, z, goalX, goalZ) ?? direct;
+            if (Reaches(map, direct, goalX, goalZ)) return ThroughCentres(map, x, z, direct);
+            return ThroughCentres(map, x, z, NetworkOf(map, layout).Route(x, z, goalX, goalZ) ?? direct);
         }
-        return NetworkOf(map, layout).Route(x, z, goalX, goalZ) ?? Pathfinder.FindPath(map, x, z, goalX, goalZ, MoveOrderNodes);
+        return ThroughCentres(map, x, z, NetworkOf(map, layout).Route(x, z, goalX, goalZ)
+            ?? Pathfinder.FindPath(map, x, z, goalX, goalZ, MoveOrderNodes));
+    }
+
+    /// <summary>
+    /// Đường được kéo căng giữa tâm các ô, còn người đi có thể đứng ở mép ô nên đoạn đầu (và chỗ nối giữa hai chặng) có khi
+    /// sượt góc tường rồi đứng đi tại chỗ. Đoạn nào sượt thì ghé tâm ô đang đứng trước.
+    /// </summary>
+    private static List<(double x, double z)> ThroughCentres(PathingMap map, double x, double z, List<(double x, double z)> path)
+    {
+        var safe = new List<(double x, double z)>(path.Count + 2);
+        var from = (x, z);
+        foreach (var to in path)
+        {
+            if (!IsClear(map, from, to))
+            {
+                var (cx, cy) = map.WorldToCell(from.x, from.z);
+                var centre = map.CellToWorld(cx, cy);
+                if (map.IsCellWalkable(cx, cy) && IsClear(map, centre, to)) safe.Add(centre);
+            }
+            safe.Add(to);
+            from = to;
+        }
+        return safe;
+    }
+
+    private static bool IsClear(PathingMap map, (double x, double z) a, (double x, double z) b)
+    {
+        double length = double.Hypot(b.x - a.x, b.z - a.z);
+        for (double at = 0; at < length; at += .2)
+            if (!map.IsWalkable(a.x + (b.x - a.x) * at / length, a.z + (b.z - a.z) * at / length)) return false;
+        return true;
     }
 
     public static bool Reaches(PathingMap map, List<(double x, double z)> path, double goalX, double goalZ)
