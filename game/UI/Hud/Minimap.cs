@@ -35,6 +35,13 @@ public partial class Minimap : Control
     /// <summary>Địa hình đang nạp, để tô phần đất nối của bố cục liền mạch.</summary>
     public Func<VLKT.World.TerrainData?>? Terrain;
 
+    /// <summary>Dữ liệu khám phá; null khi tắt "Mở rộng".</summary>
+    public Func<ExplorationMap?>? Exploration;
+    /// <summary>Sự kiện dọc đường gần đó, và dòng giờ / thời tiết chung.</summary>
+    public Func<(double X, double Z)?>? RoadEvent;
+    public Func<string>? Climate;
+    private readonly ExplorationFog _fog = new();
+
     private Texture2D? _map;
     private bool _mapComposed;
     private int _zoom;
@@ -152,6 +159,7 @@ public partial class Minimap : Control
             var tl = ToLocal(_world.Position.X, _world.Position.Y);
             var br = ToLocal(_world.End.X, _world.End.Y);
             DrawTextureRect(_map, new Rect2(tl, br - tl), false);
+            DrawExploration(new Rect2(tl, br - tl));
         }
         DrawAreaLabel();
         var store = Actors?.Invoke();
@@ -185,6 +193,13 @@ public partial class Minimap : Control
                 var c = new Vector2(Mathf.Clamp(lp.X, 8, Size.X - 8), Mathf.Clamp(lp.Y, 8, Size.Y - 8));
                 DrawStar(c, c == lp ? 8 : 6, new Color(1f, 0.85f, 0.2f));
             }
+        if (RoadEvent?.Invoke() is { } road)
+        {
+            var lp = ToLocal((float)road.X, (float)road.Z);
+            var at = new Vector2(Mathf.Clamp(lp.X, 9, Size.X - 9), Mathf.Clamp(lp.Y, 9, Size.Y - 9));
+            DrawCircle(at, 7, new Color(.85f, .35f, .1f));
+            DrawString(ThemeDB.FallbackFont, at + new Vector2(-2, 5), "!", HorizontalAlignment.Left, -1, 14, Colors.White);
+        }
         string localKey = LocalKey?.Invoke() ?? "";
         if (store != null)
         {
@@ -221,6 +236,37 @@ public partial class Minimap : Control
         DrawRect(new Rect2(Vector2.Zero, Size), new Color(UiColors.Jade, 0.8f), false, 2);
     }
 
+    private void DrawExploration(Rect2 whole)
+    {
+        if (WorldLayout.Active is not { } layout || Exploration?.Invoke() is not { } map || Session?.Invoke()?.Progression is not { } prog) return;
+        _fog.Update(layout, map, prog);
+        if (_fog.Texture != null) DrawTextureRect(_fog.Texture, whole, false);
+        foreach (var v in map.Veins)
+        {
+            var at = ToLocal((float)v.X, (float)v.Z);
+            if (at.X < 0 || at.Y < 0 || at.X > Size.X || at.Y > Size.Y || map.Region(v.RegionId) is not { } r || !ExplorationRules.VistaOpen(prog, r)) continue;
+            DrawCircle(at, 4.5f, new Color(0, 0, 0, .7f));
+            DrawCircle(at, 3f, new Color(.4f, .85f, 1f));
+        }
+        foreach (var r in map.Regions)
+        {
+            bool open = ExplorationRules.VistaOpen(prog, r);
+            foreach (var s in r.Spots)
+            {
+                bool found = ExplorationRules.Found(prog, s.Id);
+                if (!found && !open) continue;
+                var at = ToLocal((float)s.X, (float)s.Z);
+                if (at.X < 0 || at.Y < 0 || at.X > Size.X || at.Y > Size.Y) continue;
+                if (found) DrawCircle(at, 2f, new Color(.6f, .95f, .7f, .8f));
+                else
+                {
+                    DrawStringOutline(ThemeDB.FallbackFont, at + new Vector2(-4, 6), "?", HorizontalAlignment.Left, -1, 16, 4, new Color(0, 0, 0, .9f));
+                    DrawString(ThemeDB.FallbackFont, at + new Vector2(-4, 6), "?", HorizontalAlignment.Left, -1, 16, new Color(1f, .85f, .35f));
+                }
+            }
+        }
+    }
+
     private void DrawBossMarker(ActorInfo boss, Font font)
     {
         var lp = ToLocal(boss.X, boss.Z);
@@ -252,6 +298,12 @@ public partial class Minimap : Control
         DrawStyleBox(new StyleBoxFlat { BgColor = new Color(0.02f, 0.05f, 0.06f, 0.78f), CornerRadiusTopLeft = 4, CornerRadiusTopRight = 4, CornerRadiusBottomLeft = 4, CornerRadiusBottomRight = 4 }, rect);
         DrawString(ThemeDB.FallbackFont, new Vector2(rect.Position.X + 6, rect.Position.Y + fs + 1), area,
             HorizontalAlignment.Left, -1, fs, new Color(0.85f, 0.95f, 0.92f));
+        if (Climate?.Invoke() is not { Length: > 0 } climate) return;
+        const int small = 11;
+        float w = ThemeDB.FallbackFont.GetStringSize(climate, HorizontalAlignment.Left, -1, small).X;
+        var pos = new Vector2(Mathf.Max(4, (Size.X - w) / 2), Size.Y - 7);
+        DrawStringOutline(ThemeDB.FallbackFont, pos, climate, HorizontalAlignment.Left, -1, small, 4, new Color(0, 0, 0, .9f));
+        DrawString(ThemeDB.FallbackFont, pos, climate, HorizontalAlignment.Left, -1, small, new Color(1f, .9f, .62f));
     }
 
     /// <summary>Khoáng, gỗ, tơ, da, thảo dược.</summary>

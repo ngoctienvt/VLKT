@@ -58,7 +58,8 @@ public partial class CoopNetworkManager
     /// <summary>Đang thu thập thì lệnh mới ngắt việc thu thập; mở rương thì vẫn chặn lệnh như trước.</summary>
     private bool BusyWithWork(PlayerSession player)
     {
-        if (player.Ferry != null) return true;
+        if (player.Ferry != null || player.Flight != null) return true;
+        player.Meditating = null;
         if (player.OpeningChest == null) return false;
         if (!_gatherNodes.ContainsKey(player.OpeningChest)) return true;
         EndWork(player);
@@ -72,7 +73,8 @@ public partial class CoopNetworkManager
         if (!_gatherNodes.TryGetValue(loot.LootId, out var node)) return false;
         var r = node.Region;
         string name = Content.Sandbox?.MaterialName(r.Skill.Key, r.Tier) ?? $"nguyên liệu cấp {r.Tier}";
-        if (GatherNodes.Gather(player.Progression, r, _rng, name, out var message))
+        if (GatherNodes.Gather(player.Progression, r, _rng, name, out var message,
+            WorldHours is { } hours ? WorldClock.HerbBonus(hours, r.Skill.Key) : 0))
         {
             OnAudioEvent?.Invoke("loot");
             PushAllPlayerStates();

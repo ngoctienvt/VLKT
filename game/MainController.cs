@@ -48,6 +48,12 @@ public partial class MainController : Node3D
         public Vector3 TargetPos;
         public float TargetYaw;
         public string AnimState = "Stand";
+        /// <summary>Đang ngự kiếm hoặc chưa chạm đất hẳn.</summary>
+        public bool Airborne;
+        /// <summary>Đang nhảy lên hoặc xuống mỏm đá: độ cao nền đi thẳng từ chỗ bật tới chỗ đáp.</summary>
+        public Vector3? LeapFrom;
+        public Vector3 LeapTo;
+        public double LeapSeconds;
         public int ActionSeq;
         public float MoveSpeedMps = 4.0f;
         /// <summary>Vị trí theo thời gian host, dùng để vẽ người/quái khác trễ một nhịp cố định cho mượt.</summary>
@@ -63,6 +69,7 @@ public partial class MainController : Node3D
     private void HandleLocalCastPredicted(string anim, float tx, float tz)
     {
         if (!_actorStates.TryGetValue(_localPeerKey, out var st) || !_actorNodes.TryGetValue(_localPeerKey, out var node)) return;
+        if (st.AnimState == SwordFlight.AnimState) return; // đang ngự kiếm thì host không cho ra chiêu
         st.ActionSeq = Math.Max(st.ActionSeq, _predictedCast?.Seq ?? 0) + 1;
         st.AnimState = anim;
         float dx = tx - node.GlobalPosition.X, dz = tz - node.GlobalPosition.Z;
@@ -134,10 +141,27 @@ public partial class MainController : Node3D
     private VLKT.Presentation.Vfx.SkillVfxDirector _vfxDirector = null!;
     private BuffFeedback _buffFeedback = null!;
     private string _localPeerKey = "P_1";
+    private readonly Presentation.ExplorationMarkers _explorationMarkers = new() { Name = "ExplorationMarkers" };
     private readonly Presentation.FerryBoats _ferryBoats = new() { Name = "FerryBoats" };
+    private readonly Presentation.FlyingSwords _flyingSwords = new() { Name = "FlyingSwords" };
+    private void BeginJump(Node3D actor, float peak, Vector2 end, double seconds)
+    {
+        var from = actor.GlobalPosition;
+        _forms.BeginJump(actor, peak, from.DistanceTo(new Vector3(end.X, from.Y, end.Y)), seconds);
+        if (World.Ledges == null || !_actorStates.TryGetValue(actor.Name.ToString(), out var st)) return;
+        var to = new Vector3(end.X, World.SampleActorHeight(end.X, end.Y), end.Y);
+        // Chênh ít thì để bước đi bình thường lo; chỗ bật trùng chỗ đáp thì không có đường bay.
+        if (MathF.Abs(to.Y - from.Y) < .5f || new Vector2(to.X - from.X, to.Z - from.Z).LengthSquared() < .25f) return;
+        st.LeapFrom = from;
+        st.LeapTo = to;
+        st.LeapSeconds = seconds + .15;
+    }
+
+    private bool LocalFlying => _actorStates.TryGetValue(_localPeerKey, out var me) && me.AnimState == SwordFlight.AnimState;
     /// <summary>Độ cao đứng: người đang ngồi thuyền đứng trên sàn thuyền chứ không phải đáy hồ.</summary>
     private float ActorHeight(string animState, float x, float z)
-        => animState == FerryRide.AnimState ? Presentation.FerryBoats.DeckHeight : World.SampleActorHeight(x, z);
+        => animState == FerryRide.AnimState ? Presentation.FerryBoats.DeckHeight
+            : World.SampleActorHeight(x, z) + (animState == SwordFlight.AnimState ? (float)SwordFlight.HeightMeters : 0);
     private int _localLevel = 1;
     /// <summary>Thể lực Khinh Công của nhân vật cục bộ theo snapshot host: phần nguyên = điểm đầy, phần lẻ = tiến độ hồi.</summary>
     public float LocalStamina { get; private set; } = CombatEntity.StaminaMax;
@@ -181,10 +205,18 @@ public partial class MainController : Node3D
         }
 
         Graphics = new GraphicsUpgrade { Name = "GraphicsUpgrade" };
+        Graphics.SharedHours = () => Net?.WorldHours; // cảnh trời chạy trước khi Net được tạo
         AddChild(Graphics);
         var startZone = World.CurrentZone;
         Graphics.ApplyRegion(startZone.Id, World.SampleActorHeight(startZone.DefaultSpawnGodot.X, startZone.DefaultSpawnGodot.Z), instant: true);
         AddChild(_ferryBoats);
+        _flyingSwords.RawDir = () => World.RawDataDir;
+        AddChild(_flyingSwords);
+        _explorationMarkers.Height = World.SampleActorHeight;
+        _explorationMarkers.Map = () => Net.Exploration;
+        _explorationMarkers.Mark = () => Net.LocalMark;
+        _explorationMarkers.LeapKey = () => VLKT.UI.Keybinds.Label("slot_C");
+        AddChild(_explorationMarkers);
         World.ZoneEntered += (zone, x, z) => Graphics.ApplyRegion(zone.Id, World.SampleActorHeight(x, z));
 
         Audio = new AudioManager { Name = "AudioManager" };
@@ -205,6 +237,7 @@ public partial class MainController : Node3D
 
         Net = new CoopNetworkManager { Name = "CoopNetworkManager", Content = Content };
         AddChild(Net);
+        if (Net.Pathing != null && Net.Exploration != null) World.RaiseLedges(Net.Pathing, Net.Exploration);
         AddChild(new VLKT.Tools.PlaytestProbe(Net, Content.ContentHash) { Name = "PlaytestProbe" });
         AutoPlay = new VLKT.AutoPlay.AutoPlayDriver { Name = "AutoPlayDriver" };
         AddChild(AutoPlay);
@@ -256,7 +289,7 @@ public partial class MainController : Node3D
             if (seconds > 0) _forms.Begin(actor, (float)spec.FlyHeight, spec.FormAnim, seconds);
             else _forms.End(actor);
         };
-        _vfxDirector.ActorJump += (actor, peak, distance, seconds) => _forms.BeginJump(actor, peak, distance, seconds);
+        _vfxDirector.ActorJump += BeginJump;
         Net.OnCombatNetEvent += Audio.OnCombatEvent;
         Net.OnAudioEvent += cue => Audio.PlayCue(cue);
         Net.OnLocalTeleported += (zoneId, tx, tz, banner) =>
@@ -483,7 +516,7 @@ public partial class MainController : Node3D
             timer.Stop();
             foreach (var m in models)
             {
-                var fx = _vfxDirector.DebugSpawn(m, s.Entity.X, s.Entity.Z + 0.01 * 0, hold);
+                var fx = _vfxDirector.SpawnModel(m, s.Entity.X, s.Entity.Z + 0.01 * 0, hold);
                 if (args.Contains("sidecam") && fx != null)
                 {
                     var cam = GetNodeOrNull<Camera3D>("FxCam") ?? new Camera3D { Name = "FxCam", Fov = 45 };
@@ -703,6 +736,7 @@ public partial class MainController : Node3D
         float posAlpha = 1f - Mathf.Exp(-22f * dt);
         float rotAlpha = 1f - Mathf.Exp(-18f * dt);
         float heightAlpha = 1f - Mathf.Exp(-25f * dt);
+        float flyAlpha = 1f - Mathf.Exp(-3f * dt);
         if (!Net.IsHost) Net.TickClientChase(delta, ChaseTargetOf);
         UpdateWorkBar();
         double renderTime = _playout.Advance(LocalSeconds);
@@ -748,7 +782,8 @@ public partial class MainController : Node3D
             Vector3 cur = node.GlobalPosition;
             Vector2 horizDiff = new(st.TargetPos.X - cur.X, st.TargetPos.Z - cur.Z);
             float distSq = horizDiff.LengthSquared();
-            if (key != _localPeerKey && _playout.IsInitialized
+            bool flying = st.AnimState == SwordFlight.AnimState;
+            if ((key != _localPeerKey || flying && !Net.IsHost) && _playout.IsInitialized
                 && st.Timeline.TrySample(renderTime, out double ix, out double iz))
             {
                 // Người/quái khác: nội suy giữa các snapshot theo đồng hồ host (trễ cố định), không kéo dần về khung mới nhất.
@@ -778,6 +813,27 @@ public partial class MainController : Node3D
                 node.GlobalPosition = next;
             }
 
+            // Ngự kiếm: lên xuống từ từ thay vì nhảy thẳng tới độ cao bay
+            if (flying || st.Airborne)
+            {
+                var at = node.GlobalPosition;
+                float wanted = ActorHeight(st.AnimState, at.X, at.Z);
+                at.Y = Mathf.Lerp(cur.Y, wanted, flyAlpha);
+                node.GlobalPosition = at;
+                st.Airborne = flying || at.Y - wanted > .1f;
+            }
+
+            if (st.LeapFrom is { } leapFrom)
+            {
+                st.LeapSeconds -= dt;
+                var at = node.GlobalPosition;
+                Vector2 way = new(st.LeapTo.X - leapFrom.X, st.LeapTo.Z - leapFrom.Z);
+                float along = Mathf.Clamp(new Vector2(at.X - leapFrom.X, at.Z - leapFrom.Z).Dot(way) / way.LengthSquared(), 0, 1);
+                at.Y = Mathf.Lerp(leapFrom.Y, st.LeapTo.Y, along);
+                node.GlobalPosition = at;
+                if (st.LeapSeconds <= 0) st.LeapFrom = null;
+            }
+
             var visual = node.GetNodeOrNull<Node3D>(Interned.Path("ModelRoot"));
             if (visual != null)
             {
@@ -786,9 +842,10 @@ public partial class MainController : Node3D
 
             if (_actorAnimators.TryGetValue(key, out var animator))
             {
-                bool aboard = st.AnimState == FerryRide.AnimState;
+                bool aboard = st.AnimState == FerryRide.AnimState || flying;
                 bool isMoving = !aboard && (st.AnimState == "Walk" || distSq > 0.004f);
-                if (aboard && key.StartsWith("P_")) _ferryBoats.Carry(key, node.GlobalPosition, st.TargetYaw);
+                if (flying && key.StartsWith("P_")) _flyingSwords.Carry(key, node.GlobalPosition, st.TargetYaw);
+                else if (aboard && key.StartsWith("P_")) _ferryBoats.Carry(key, node.GlobalPosition, st.TargetYaw);
                 _forms.Apply(node, animator, delta);
                 if (_lookViews.TryGetValue(key, out var lookView))
                 {
@@ -799,7 +856,9 @@ public partial class MainController : Node3D
             }
         }
 
+        _flyingSwords.Tick(delta);
         _ferryBoats.Tick(delta, Wc3Cam.GlobalPosition, Graphics.TimeOfDayHours);
+        _explorationMarkers.Tick(delta, _localPos);
         UpdateBuffFeedback(delta);
         World.UpdateStreamingAround(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
         Net.ViewFocusPos = new Vector2(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
@@ -817,8 +876,8 @@ public partial class MainController : Node3D
             var hitPos = Wc3Cam.RaycastGround(GetViewport().GetMousePosition(), heroNode.GlobalPosition.Y, World.Terrain);
             if (hitPos.HasValue)
             {
-                bool onNpc = World.FindNearestNpc(hitPos.Value, 2.2f).HasValue;
-                string nearActor = FindNearestActorKey(hitPos.Value, 2.2f, includePlayer: false);
+                bool onNpc = !LocalFlying && World.FindNearestNpc(hitPos.Value, 2.2f).HasValue;
+                string nearActor = LocalFlying ? "" : FindNearestActorKey(hitPos.Value, 2.2f, includePlayer: false);
                 if (!onNpc && string.IsNullOrEmpty(nearActor) && _holdMoveThrottle.ShouldSend(hitPos.Value.X, hitPos.Value.Z))
                 {
                     // Giữ chuột: tối đa 10 lệnh/giây và chỉ khi đích đổi ≥ 0.5m (trước đây gửi mỗi khung hình, host tìm đường A* mỗi lệnh).
@@ -842,6 +901,14 @@ public partial class MainController : Node3D
             {
                 _rightPressStartedInWorld = true;
                 _attackMoveArmed = false;
+
+                if (LocalFlying)
+                {
+                    _holdMoveThrottle.Force(hitPos.Value.X, hitPos.Value.Z);
+                    Net.SendMoveOrder(hitPos.Value.X, hitPos.Value.Z);
+                    SpawnMoveIndicator(hitPos.Value);
+                    return;
+                }
 
                 // 1. Check NPC interaction first
                 var npc = World.FindNearestNpc(hitPos.Value, 3.0f);
@@ -1257,6 +1324,11 @@ public partial class MainController : Node3D
 
     private string ResolveLootModelPath(string lootItemId, out float dropScale)
     {
+        if (CoopNetworkManager.DiscoveryModel(lootItemId) is { } discovery)
+        {
+            dropScale = discovery.Scale;
+            return discovery.Model;
+        }
         if (GatherNodes.SkillForItem(lootItemId) is { } gather)
         {
             dropScale = 1.0f;
@@ -1310,6 +1382,7 @@ public partial class MainController : Node3D
     /// <summary>File GLB (tính từ data/raw/models) của người chơi, đồng hành hoặc quái.</summary>
     private string ActorModelPath(string kind, string sectId, string unitTypeId)
     {
+        if (kind != "P" && CoopNetworkManager.DiscoveryModel(unitTypeId) is { } eventModel) return eventModel.Model;
         if (kind == "P")
         {
             string baseSect = sectId.Split(':', 2)[0];
@@ -1372,7 +1445,13 @@ public partial class MainController : Node3D
                 bool isPotion = dropGlbRel.Contains("Potion", StringComparison.OrdinalIgnoreCase);
                 // Điểm thu thập (I01W/I01X/I01Y/I01Z/I07B) là item WC3 vẽ đúng cỡ model gốc (item không có tỷ lệ riêng):
                 // không chuẩn hoá chiều cao, vì các lớp sáng cao của Unit_go/Unit_khoangthach làm thân tinh thể bị thu nhỏ xíu.
-                bool isGatherNode = GatherNodes.SkillForItem(unitTypeId) != null;
+                bool isGatherNode = GatherNodes.SkillForItem(unitTypeId) != null || CoopNetworkManager.DiscoveryModel(unitTypeId) != null;
+                if (dropGlbRel.Contains("NPC_") && rawDropH > .1f)
+                {
+                    // Cao nhân: cao bằng NPC thân thiện, đứng thở như NPC
+                    dropScale = Mathf.Clamp(rawDropH, (float)ActorVisualSize.Height(ActorVisualSize.NpcMinHeight), (float)ActorVisualSize.Height(ActorVisualSize.NpcMaxHeight)) / rawDropH;
+                    _ = new ActorAnimator(lootModel);
+                }
                 float targetDropH = isPotion ? 0.42f : 0.52f;
                 float normScale = isGatherNode ? dropScale
                     : rawDropH > 0.05f ? Mathf.Clamp(targetDropH / rawDropH, 0.12f, 1.8f) : dropScale;
@@ -1502,6 +1581,14 @@ public partial class MainController : Node3D
                 float targetH = (float)ActorVisualSize.Height(ActorVisualSize.HeroHeight);
                 modelScale = rawH > 0.1f ? Mathf.Clamp(targetH / rawH, 0.15f, 4.0f) : 0.72f;
             }
+            else if (glbRel.Contains("xetieu"))
+            {
+                // Xe tiêu: giữ cỡ gốc; model quay đầu về +Z còn hướng đi tính theo +X
+                modelScale = 1f;
+                realModel.RotateY(Mathf.Pi / 2);
+            }
+            else if (kind == "C" && glbRel.Contains("NPC_") && rawH > .1f)
+                modelScale = (float)ActorVisualSize.Height(ActorVisualSize.NpcMaxHeight) / rawH;
             else if (kind == "C")
             {
                 modelScale = rawH > 0.1f ? Mathf.Clamp((float)ActorVisualSize.Height(ActorVisualSize.CompanionHeight) / rawH, 0.15f, 5.0f) : 0.65f;
@@ -1667,6 +1754,7 @@ public partial class MainController : Node3D
     /// <summary>Hiển thị vùng cảnh báo đỏ/vàng nhấp nháy trên mặt đất cho cơ chế phụ bản (nổ nửa sân Tử Quang Các Ải 4, phạm vi Cơ Quan Ải 5, tách Boss Ải 3...).</summary>
     private void SpawnDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex)
     {
+        if (shape == CoopNetworkManager.BoltShape) { SpawnBolt(cx, cz); return; }
         float y = (World.SampleActorHeight(cx, cz)) + 0.16f;
         Color baseCol = Color.FromHtml(string.IsNullOrWhiteSpace(colorHex) ? "#ff2222" : colorHex);
 
@@ -1749,6 +1837,13 @@ public partial class MainController : Node3D
             tween.TweenProperty(fillMat, "albedo_color:a", 0.22f, half);
         }
         tween.TweenCallback(Callable.From(() => { if (GodotObject.IsInstanceValid(root)) root.QueueFree(); }));
+    }
+
+    /// <summary>Thiên lôi đánh xuống một điểm.</summary>
+    private void SpawnBolt(float x, float z)
+    {
+        _vfxDirector.SpawnModel("CLTS_tiaset5", x, z, 0);
+        Audio.PlayAttack3D(x, z, "bash");
     }
 
     private void SpawnCombatVfx(string skillId, float x, float z, float dmg, bool isCrit)

@@ -351,7 +351,7 @@ public class WorldLayoutTests
         return PathingMap.LoadFromRaw(RawDir)!.IsWalkable(p.DstX, p.DstZ);
     }
 
-    private static PathingMap? LoadMap()
+    internal static PathingMap? LoadMap()
     {
         if (PathingMap.LoadFromRaw(RawDir) is not { } m) return null;
         return new PathingMap(L.TilesX * 4, L.TilesY * 4, m.OffsetX, m.OffsetY, m.CellWc3Size, SeamlessTerrain.BuildPathing(m.Flags, L));
@@ -365,13 +365,13 @@ public class WorldLayoutTests
     public void HostUsesLayout_ReadsTheHostSideOfARejection(string message, bool? expected)
         => Assert.Equal(expected, WorldLayout.HostUsesLayout(message));
 
-    private static bool[] Flood(PathingMap map, System.Collections.Generic.List<MapPortal> raw, string gate)
+    internal static bool[] Flood(PathingMap map, System.Collections.Generic.List<MapPortal> raw, string gate)
     {
         var p = raw.Single(q => q.Id == gate);
         return Flood(map, new[] { L.Forward(p.SrcX, p.SrcZ) });
     }
 
-    private static bool[] Flood(PathingMap map, System.Collections.Generic.IEnumerable<(double x, double z)> starts)
+    internal static bool[] Flood(PathingMap map, System.Collections.Generic.IEnumerable<(double x, double z)> starts)
     {
         var seen = new bool[map.Width * map.Height];
         var stack = new System.Collections.Generic.Stack<int>();

@@ -116,13 +116,13 @@ public static class GatherNodes
         return bonusPct > 0 && rng.NextDouble() * 100 < bonusPct ? qty + 1 : qty;
     }
 
-    /// <summary>sB6bc: cộng nguyên liệu và độ thành thục, lên cấp khi đạt me[cấp].</summary>
-    public static bool Gather(ProgressionState p, Region region, Random rng, string materialName, out string message)
+    /// <summary>sB6bc: cộng nguyên liệu và độ thành thục, lên cấp khi đạt me[cấp]. <paramref name="extra"/>: phần thêm của nội dung "Mở rộng".</summary>
+    public static bool Gather(ProgressionState p, Region region, Random rng, string materialName, out string message, int extra = 0)
     {
         if (!CanGather(p, region, out message)) return false;
         string skill = region.Skill.Key;
         string key = $"{skill}:{region.Tier}";
-        int qty = RollQuantity(rng, KyTranCacRules.GatherBonus(p));
+        int qty = RollQuantity(rng, KyTranCacRules.GatherBonus(p)) + extra;
         int count = p.CraftResources.GetValueOrDefault(key);
         if (count > int.MaxValue - qty)
         {

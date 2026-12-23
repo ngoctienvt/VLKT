@@ -17,6 +17,8 @@ public sealed class CombatEntity
     /// <summary>Quái Tinh Anh (map gốc zzl / ability Dl9M), xem <see cref="MobEliteRules"/>.</summary>
     public bool IsElite { get; set; }
     public bool IsStaticDummy { get; set; }
+    /// <summary>Model riêng của quái sự kiện (nội dung "Mở rộng"); null = theo loại quái.</summary>
+    public string? LookModel { get; set; }
     public bool IsInternalAttack { get; set; }
     public int Team { get; set; } // 0 = players/allies, 1 = hostile
 

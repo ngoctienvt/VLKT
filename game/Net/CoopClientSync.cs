@@ -59,7 +59,9 @@ public partial class CoopNetworkManager
                 {
                     var live = LiveSelfSync.Build(s.Entity, (_hostBuffIcons ??= new BuffIcons(Content)).For);
                     live.Auto = BuildLiveAuto(s);
-                    if (s.OpeningChest != null) { live.WorkLabel = s.ChestLabel; live.WorkTotal = s.ChestTotal; live.WorkRemaining = s.ChestSeconds; }
+                    if (WorkOf(s) is { } work) (live.WorkLabel, live.WorkTotal, live.WorkRemaining) = work;
+                    live.Event = RoadEventFor(s) is { } road ? new[] { road.X, road.Z } : null;
+                    live.Mark = MarkOf(s) is { } mark ? new[] { mark.X, mark.Z } : null;
                     live.DungeonJson = dungeonJson;
                     RpcId(peer, MethodName.RpcLiveSelf, JsonSerializer.Serialize(live));
                 }
@@ -151,13 +153,30 @@ public partial class CoopNetworkManager
     /// <summary>Trạng thái sống mới nhất host gửi (client), null trên host.</summary>
     public LiveSelfDto? LastLiveSelf => _lastLiveSelf;
 
+    private static (string Label, double Total, double Remaining)? WorkOf(PlayerSession s)
+        => s.OpeningChest != null ? (s.ChestLabel, s.ChestTotal, s.ChestSeconds)
+            : s.Run is { } run ? ("Chạy tới cột sáng", run.Seconds, run.Remaining)
+            : s.Tribulation is { } trial ? ("Thiên kiếp", Tribulation.Seconds, Tribulation.Seconds - trial.Elapsed)
+            : s.Meditating != null ? ($"Tọa thiền · đã được {s.MeditateGain:N0} chân khí", SpiritVeinRules.TickSeconds, s.MeditateSeconds) : null;
+
+    private static (double X, double Z)? MarkOf(PlayerSession s) => s.Run is { } run ? (run.GoalX, run.GoalZ) : null;
+
+    /// <summary>Sự kiện dọc đường gần người chơi cục bộ.</summary>
+    public (double X, double Z)? LocalRoadEvent => IsHost
+        ? Sessions.GetValueOrDefault(1) is { } s ? RoadEventFor(s) : null
+        : _lastLiveSelf?.Event is { Length: 2 } e ? (e[0], e[1]) : null;
+
+    /// <summary>Nơi người chơi cục bộ cần tới trong việc đang làm.</summary>
+    public (double X, double Z)? LocalMark => IsHost
+        ? Sessions.GetValueOrDefault(1) is { } s ? MarkOf(s) : null
+        : _lastLiveSelf?.Mark is { Length: 2 } m ? (m[0], m[1]) : null;
+
     /// <summary>Việc có thanh tiến độ mà người chơi cục bộ đang làm (thu thập, mở rương); null nếu không làm gì.</summary>
     public (string Label, double Total, double Remaining)? LocalWork
     {
         get
         {
-            if (IsHost)
-                return Sessions.GetValueOrDefault(1) is { OpeningChest: not null } s ? (s.ChestLabel, s.ChestTotal, s.ChestSeconds) : null;
+            if (IsHost) return Sessions.GetValueOrDefault(1) is { } s ? WorkOf(s) : null;
             return _lastLiveSelf is { WorkLabel.Length: > 0 } l ? (l.WorkLabel, l.WorkTotal, l.WorkRemaining) : null;
         }
     }

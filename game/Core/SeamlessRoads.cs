@@ -43,6 +43,10 @@ public static class SeamlessRoads
         return double.Hypot(path[^1].x - gx, path[^1].z - gz) < ReachMeters;
     }
 
+    /// <summary>Chỗ đứng được gần đây nhất mà từ đó đi bộ ra được các vùng khác; null nếu quanh đây không có.</summary>
+    public static (double x, double z)? NearestReachable(PathingMap map, WorldLayout layout, double x, double z)
+        => NetworkOf(map, layout).NearestReachable(x, z);
+
     /// <summary>Tính sẵn mạng đường (vài giây, gọi ở luồng phụ lúc nạp map).</summary>
     public static void Prepare(PathingMap map, WorldLayout layout) => NetworkOf(map, layout);
 
@@ -244,6 +248,18 @@ public static class SeamlessRoads
             if (road.Distance(tile.X, tile.Y) > road.HalfWidth + 3) return found;
             foreach (int n in new[] { AddNode(road.X1, road.Y1), AddNode(road.X2, road.Y2) }) found[n] = Distance(tile, Nodes[n]);
             return found;
+        }
+
+        public (double x, double z)? NearestReachable(double x, double z)
+        {
+            var tile = Tile(x, z);
+            int block = BlockAt(_layout, tile);
+            if (block >= 0)
+                return _gates[block].Values.Select(f => f.NearestReached(x, z)).Where(p => p != null)
+                    .MinBy(p => double.Hypot(p!.Value.x - x, p.Value.z - z));
+            if (!_layout.Roads.Any(r => r.Distance(tile.X, tile.Y) <= r.HalfWidth)) return null;
+            var at = _map.SnapToWalkable(x, z, 8);
+            return _map.IsWalkable(at.x, at.z) ? at : null;
         }
 
         public List<int> Stops((double x, double z) from, (double x, double z) to)

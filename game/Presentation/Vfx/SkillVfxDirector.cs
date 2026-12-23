@@ -106,7 +106,7 @@ public partial class SkillVfxDirector : Node3D
     public event Action<Node3D, SkillCastSpec, double>? ActorForm;
 
     /// <summary>Nhảy Khinh Công của một actor: (actor, độ cao đỉnh gốc m, cự li lướt m, thời gian lướt host s).</summary>
-    public event Action<Node3D, float, float, double>? ActorJump;
+    public event Action<Node3D, float, Vector2, double>? ActorJump;
 
     private void OnChannel(ChannelEventDto c)
     {
@@ -161,8 +161,8 @@ public partial class SkillVfxDirector : Node3D
         if (c.Dashed && c.DashJumpHeight > 0 && c.DashSeconds > 0)
         {
             var jumper = FindActorForEntity(c.CasterId);
-            float distance = (float)Math.Sqrt((c.DashEx - c.Ox) * (c.DashEx - c.Ox) + (c.DashEz - c.Oz) * (c.DashEz - c.Oz));
-            if (jumper != null) ActorJump?.Invoke(jumper, (float)c.DashJumpHeight, distance, c.DashSeconds);        }
+            if (jumper != null) ActorJump?.Invoke(jumper, (float)c.DashJumpHeight, new Vector2((float)c.DashEx, (float)c.DashEz), c.DashSeconds);
+        }
         if (!_skills.TryGetValue(c.SkillId, out var skill)) return;
         var v = skill.Vfx;
         if (v.Archetype == "NoVisual") return;
@@ -390,8 +390,8 @@ public partial class SkillVfxDirector : Node3D
         SpawnedTotal++;
     }
 
-    /// <summary>Dựng một model gốc tại vị trí cho trước để đối chiếu hình ảnh (chế độ kiểm thử).</summary>
-    public Mdx.MdxEffect? DebugSpawn(string model, double x, double z, float hold)
+    /// <summary>Dựng một model gốc tại vị trí cho trước (thiên lôi, và đối chiếu hình ảnh ở chế độ kiểm thử).</summary>
+    public Mdx.MdxEffect? SpawnModel(string model, double x, double z, float hold)
     {
         var fx = _lib.SpawnEffect(model, hold);
         if (fx == null) return null;

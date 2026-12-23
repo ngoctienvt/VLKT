@@ -89,7 +89,7 @@ public sealed class WorldLayout
     /// Thế giới của công tắc "Mở rộng": mười sáu vùng ngoài trời liền nhau, Đào Hoa Đảo ra bằng thuyền; hang động và phó bản vẫn ở map cũ, đi bằng cổng.
     /// Đổi bất cứ con số nào ở đây thì phải đổi Id, vì Id nằm trong bước bắt tay giữa chủ phòng và bạn chơi.
     /// </summary>
-    public static readonly WorldLayout Expanded = new("lm3", 704, 992,
+    public static readonly WorldLayout Expanded = new("lm4", 704, 992,
         new[]
         {
             new WorldBlock("bien_kinh", 8, 4, 128, 128, 374, 656),

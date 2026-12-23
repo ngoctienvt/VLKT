@@ -535,7 +535,8 @@ public partial class WorldManager : Node3D
         if (Terrain == null) return 0f;
         float ground = Terrain.SampleHeightAtWorld(x, z);
         float? deck = WalkableSurfaces.SampleDeck(x, z);
-        return deck.HasValue ? MathF.Max(ground, deck.Value) : ground;
+        if (deck.HasValue) ground = MathF.Max(ground, deck.Value);
+        return Ledges?.Sample(x, z) is { } ledge ? MathF.Max(ground, ledge) : ground;
     }
 
     private (int cx, int cy) Wc3ToChunk(float wx, float wy)

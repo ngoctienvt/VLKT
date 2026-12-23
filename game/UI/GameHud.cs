@@ -42,6 +42,7 @@ public partial class GameHud : CanvasLayer
         };
         _main.Net.OnChatMessage += (who, msg) => NewHud.Chat.Add(ChatChannel.Player, $"[b][color=#9fe8e0]{who}:[/color][/b] {msg}");
         _main.Net.OnUiActionResult += OnActionResult;
+        _main.Net.OnChoiceDialog += dialog => { if (_main.Ui.Windows.Open("choice") is ChoiceWindow w) w.SetDialog(dialog); };
         _main.Net.OnDungeonResult += (name, ok, sec, stages, gold, ck, reason) =>
         {
             if (_main.Ui.Windows.Open("dungeon_result") is DungeonResultWindow w) w.SetResult(name, ok, sec, stages, gold, ck, reason);
@@ -74,6 +75,7 @@ public partial class GameHud : CanvasLayer
         w.Register("activity", () => new ActivityTimerWindow(_main));
         w.Register("guild", () => new GuildWindow(_main));
         w.Register("quests", () => new QuestLogWindow(_main));
+        w.Register("choice", () => new ChoiceWindow(_main));
         w.Register("map", () => new MapWindow(_main));
         w.Register("kinhmach", () => new KinhMachWindow(_main));
         w.Register("progression", () => new ProgressionWindow(_main));
@@ -129,6 +131,12 @@ public partial class GameHud : CanvasLayer
         if (id == "auto_toggle")
         {
             _main.AutoPlay.ToggleOnOff();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (id == "ngu_kiem" && WorldLayout.Active != null)
+        {
+            _main.Net.DoUiAction("ngu_kiem");
             GetViewport().SetInputAsHandled();
             return;
         }

@@ -57,6 +57,7 @@ public static partial class WikiBuilder
             .Entry("", "Lộ trình cho người mới", "", "Nên làm gì từ cấp 1 đến chuyển sinh đầu tiên.", "start/path")
             .Entry("", "Ngũ hành tương khắc", "", "Vì sao cùng một chiêu lại đánh con này đau, con kia không.", "mech/element")
             .Entry("", "Tiềm năng", "", "Cộng điểm vào đâu cho đúng môn phái.", "mech/potential")
+            .Entry("", "Nội dung Mở rộng", "", "Khám phá, sự kiện dọc đường, thiên kiếp, ngự kiếm.", "start/mo-rong")
             .Heading("Trong wiki có gì");
         var about = new (string Cat, string Text)[]
         {
@@ -72,6 +73,7 @@ public static partial class WikiBuilder
         };
         foreach (var (cat, text) in about) home.Entry("", cat, "", text, "cat:" + cat);
         yield return home;
+        yield return ExpansionPage(c);
 
         var keys = new WikiPage("start/keys", Start, "Phím điều khiển") { Subtitle = "Đổi được trong Cài Đặt" };
         keys.Heading("Chuột").List(

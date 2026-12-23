@@ -29,6 +29,10 @@ public sealed class LiveSelfDto
     public string DungeonJson { get; set; } = "";
     public double WorkTotal { get; set; }
     public double WorkRemaining { get; set; }
+    /// <summary>Nơi cần tới của việc đang làm (x, z), để máy khách dựng cột sáng; null nếu không có.</summary>
+    public double[]? Mark { get; set; }
+    /// <summary>Sự kiện dọc đường gần đó (x, z), để vẽ dấu trên bản đồ nhỏ.</summary>
+    public double[]? Event { get; set; }
     /// <summary>Thông tin chỉ host có mà Auto của máy khách cần (thú, bẫy, quái quanh mình). Null = host cũ không gửi.</summary>
     public LiveAutoDto? Auto { get; set; }
 }
@@ -91,7 +95,7 @@ public static class LiveSelfSync
         Hp = e.CurrentHp, Mp = e.CurrentMp, NoKhi = e.NoKhi,
         Level = e.Level, Exp = e.Exp, Silver = e.Inventory?.Silver ?? 0, Gold = e.Inventory?.Gold ?? 0,
         MoveSpeed = e.GetEffectiveStats().EffectiveMoveSpeed,
-        CanMove = e.Buffs.CanMove && !e.IsDisplaced && !e.IsChanneling && !e.IsDancing && e.AnimState != FerryRide.AnimState,
+        CanMove = e.Buffs.CanMove && !e.IsDisplaced && !e.IsChanneling && !e.IsDancing && e.AnimState != FerryRide.AnimState && e.AnimState != SwordFlight.AnimState,
     };
 
     /// <summary>Client: áp trạng thái sống lên thực thể gương (buff chỉ để hiển thị và tính chỉ số trong cửa sổ).</summary>
