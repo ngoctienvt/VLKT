@@ -36,7 +36,7 @@ public static class ActorOverhead
         return chuyenSinh > 0 ? $"{name}  CS{chuyenSinh} Lv.{level}" : $"{name}  Lv.{level}";
     }
 
-    public static void Update(Node3D node, string kind, string key, string name, int level, int chuyenSinh, float hp, float maxHp, bool isBoss, in OverheadContext ctx)
+    public static void Update(Node3D node, string kind, string key, string name, int level, int chuyenSinh, float hp, float maxHp, bool isBoss, in OverheadContext ctx, VLKT.Core.ElementType? element = null)
     {
         bool alive = hp > 0.5f;
         bool selected = key == ctx.SelectedKey, hovered = key == ctx.HoverKey;
@@ -51,6 +51,7 @@ public static class ActorOverhead
         {
             lbl.Text = NameText(kind, name, level, chuyenSinh);
             lbl.Color = NameColor(kind, key, isBoss, level, ctx, elite);
+            lbl.Element = element == VLKT.Core.ElementType.VoHe ? null : element;
             lbl.Highlighted = selected || hovered;
             lbl.Visible = near && alive;
         }

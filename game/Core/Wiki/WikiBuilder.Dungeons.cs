@@ -22,7 +22,8 @@ public static partial class WikiBuilder
         ["quang_minh_dinh"] = "n0ER",
     };
 
-    private static string DungeonReq(DungeonDefinition d) => LevelText(d.ReqLevel, 0) is var lv && d.ReqChuyenSinh > 0 ? $"Chuyển sinh {d.ReqChuyenSinh}" : lv;
+    private static string DungeonReq(DungeonDefinition d) => LevelText(d.ReqLevel, 0) is var lv && d.ReqChuyenSinh > 0
+        ? $"Chuyển sinh {d.ReqChuyenSinh}" : d.LevelAlwaysRequired ? $"{lv}, kể cả khi đã chuyển sinh" : lv;
 
     internal static string StageTitle(DungeonStageDef s) => Readable(s.Name);
 
@@ -39,11 +40,12 @@ public static partial class WikiBuilder
         var all = c.Db.Dungeons.Values.OrderBy(d => d.ReqChuyenSinh).ThenBy(d => d.ReqLevel).ToList();
         var p = new WikiPage("dungeon", Dungeons, "Cách đi phụ bản") { Subtitle = "Luật chung và danh sách" };
         p.List(
-            $"Mở Bản Đồ{c.Key("map")}, chọn phụ bản rồi bấm Thường hoặc Địa Ngục. Nhiều phụ bản cũng vào được từ NPC.",
-            "Người đã chuyển sinh thì chỉ xét cấp chuyển sinh, không xét cấp nhân vật.",
-            "Độ khó và đồ rơi theo người có chuyển sinh thấp nhất trong đội còn đủ điều kiện vào.",
-            "Địa Ngục cần chuyển sinh cao hơn, quái mạnh hơn, cho gấp rưỡi kinh nghiệm hạ quái và có thêm ải ẩn.",
-            "Hết giờ thì phụ bản kết thúc.");
+            $"Mở Bản Đồ{c.Key("map")}, chọn phụ bản để vào. Nhiều phụ bản cũng vào được từ NPC.",
+            "Người đã chuyển sinh thì chỉ xét cấp chuyển sinh, không xét cấp nhân vật (trừ nơi ghi rõ).",
+            "Độ khó theo người có chuyển sinh thấp nhất trong đội còn đủ điều kiện vào.",
+            "Phụ bản có thêm ải mở theo chuyển sinh của đội. Thưởng trả ngay sau mỗi ải và tăng theo chuyển sinh.",
+            "Hết giờ thì phụ bản kết thúc, thưởng của các ải đã qua vẫn giữ.",
+            "Mỗi người có phần đồ rơi riêng, không giành nhau. Đội càng đông, quái và boss càng nhiều sinh lực và đánh đau hơn.");
         p.Heading("Danh sách");
         foreach (var d in all) p.Entry("", DungeonName(d), DungeonReq(d), DungeonSummary(d), DungeonId(d.Id));
         yield return p;
@@ -53,8 +55,27 @@ public static partial class WikiBuilder
     private static string DungeonSummary(DungeonDefinition d)
     {
         int bosses = d.Stages.SelectMany(StageBosses).Distinct().Count();
-        return $"{d.Stages.Count} ải" + (bosses > 0 ? $", {bosses} boss" : "") + $", {Time(d.TimeLimitSeconds)}.";
+        return $"{d.Stages.Count} ải" + (bosses > 0 ? $", {bosses} boss" : "") + $", {DungeonTime(d)}.";
     }
+
+    /// <summary>Khu mở không có đồng hồ; Yêu Tháp đếm giờ riêng cho từng tầng.</summary>
+    private static string DungeonTime(DungeonDefinition d)
+        => d.OpenZone ? "không giới hạn giờ"
+            : d.Stages.Count > 0 && d.Stages.All(s => s.StageTimeLimitSeconds > 0) ? $"{Time(d.Stages[0].StageTimeLimitSeconds)} mỗi ải"
+            : Time(d.TimeLimitSeconds);
+
+    /// <summary>Tổng thưởng khi vượt hết các ải, từ chuyển sinh thấp nhất vào được tới chuyển sinh 12.</summary>
+    private static (string, string)[] StageRewardRows(DungeonDefinition d)
+    {
+        long Total(string key, int cs) => new DungeonInstance(d, cs, cs).ActiveStages.Sum(s => s.Rewards?.GetValueOrDefault(key)?.At(cs) ?? 0);
+        return d.Stages.SelectMany(s => s.Rewards?.Keys ?? Enumerable.Empty<string>()).Distinct()
+            .Select(key => (key, low: Total(key, d.ReqChuyenSinh), high: Total(key, 12)))
+            .Where(r => r.high > 0)
+            .Select(r => (FirstUpper(DungeonStageRewards.Label(r.key)), r.low == r.high ? N(r.high) : $"{N(r.low)} đến {N(r.high)}, tăng theo chuyển sinh"))
+            .ToArray();
+    }
+
+    private static string FirstUpper(string t) => t.Length == 0 ? t : char.ToUpper(t[0]) + t[1..];
 
     private static WikiPage DungeonPage(WikiContext c, DungeonDefinition d)
     {
@@ -66,16 +87,12 @@ public static partial class WikiBuilder
         string where = npc.Length > 0 ? c.Where(npc, 1) : "";
         p.Facts(
             ("Điều kiện", DungeonReq(d)),
-            ("Địa Ngục", d.HellReqChuyenSinh <= 12 ? $"Chuyển sinh {d.HellReqChuyenSinh}" : ""),
-            ("Thời gian", Time(d.TimeLimitSeconds)),
+            ("Thời gian", FirstUpper(DungeonTime(d))),
             ("Vào từ", $"Cửa sổ Bản Đồ{c.Key("map")}" + (npc.Length > 0 ? $" hoặc NPC {c.UnitName(npc)}" + (where.Length > 0 ? $" ({where})" : "") : "")),
             ("Ghi chú", d.Id == "mat_that_su_mon" ? "Mở ở Chưởng Môn khi đang có nhiệm vụ Sư Môn, tốn 1 Lệnh Bài Sư Môn." : ""));
-        p.Heading("Thưởng hoàn thành").Facts(
-            ("Vàng", d.RewardGold > 0 ? N(d.RewardGold) : ""),
-            ("Chân khí", d.RewardChanKhi > 0 ? N(d.RewardChanKhi) : ""),
-            ("Kinh nghiệm", d.RewardExp > 0 ? N(d.RewardExp) : ""),
-            ("Điểm", d.RewardPointAmount > 0 ? $"{N(d.RewardPointAmount)} {PointName(d.RewardPointKey)}" : ""),
-            ("Hoạt bát", HoatBatGuide.DungeonTotal(d, 12) is > 0 and var most ? $"{HoatBatGuide.DungeonTotal(d, d.ReqChuyenSinh)} đến {most} khi vượt hết các ải, tăng theo chuyển sinh" : ""));
+        p.Heading("Thưởng khi vượt hết các ải").Facts(StageRewardRows(d)
+            .Append(("Hiệp nghĩa", d.Stages.Any(s => s.HiepNghiaRolls is { Count: > 0 }) ? "Có cơ may nhận thêm 100 mỗi lần tung" : ""))
+            .Append(("Hoạt bát", HoatBatGuide.DungeonTotal(d, 12) is > 0 and var most ? $"{HoatBatGuide.DungeonTotal(d, d.ReqChuyenSinh)} đến {most} khi vượt hết các ải, tăng theo chuyển sinh" : "")).ToArray());
 
         p.Heading("Từng ải");
         foreach (var run in MergeStages(d.Stages))
@@ -83,8 +100,7 @@ public static partial class WikiBuilder
             var s = run[0];
             string title = run.Count == 1 ? StageTitle(s) : $"Ải {s.StageIndex} đến {run[^1].StageIndex}: {AfterColon(StageTitle(s))}";
             var meta = new List<string>();
-            if (s.HellOnly) meta.Add("chỉ có ở Địa Ngục");
-            if (s.MinChuyenSinh > d.ReqChuyenSinh) meta.Add($"từ chuyển sinh {s.MinChuyenSinh}");
+            if (System.Math.Max(s.MinChuyenSinh, s.MemberMinChuyenSinh) is var need && need > d.ReqChuyenSinh) meta.Add($"từ chuyển sinh {need}");
             p.Entry("", title, string.Join(", ", meta), Readable(s.ObjectiveText) + (s.ObjectiveText.EndsWith('!') || s.ObjectiveText.EndsWith('.') ? "" : "."));
         }
         var bosses = d.Stages.SelectMany(StageBosses).Distinct().Where(b => c.UnitName(b).Length > 0).ToList();
@@ -95,8 +111,6 @@ public static partial class WikiBuilder
         foreach (string t in d.Stages.Select(s => s.ChestDropTableId).Where(t => t.Length > 0).Distinct()) c.AddDrops(p, t, "Bảo rương");
         return p;
     }
-
-    private static string PointName(string key) => key == "tu_quang" ? "Tích lũy Tử Quang" : NpcShopLogic.PointDisplayName(key);
 
     /// <summary>"ải 1 đến 10", "ải 3, 6, 9": các ải dùng bảng rơi này.</summary>
     private static string StageRange(DungeonDefinition d, string table)
@@ -112,7 +126,7 @@ public static partial class WikiBuilder
     {
         var runs = new List<List<DungeonStageDef>>();
         foreach (var s in stages)
-            if (runs.Count > 0 && runs[^1][0] is var f && f.ObjectiveText == s.ObjectiveText && f.HellOnly == s.HellOnly && f.MinChuyenSinh == s.MinChuyenSinh
+            if (runs.Count > 0 && runs[^1][0] is var f && f.ObjectiveText == s.ObjectiveText && f.MinChuyenSinh == s.MinChuyenSinh && f.MemberMinChuyenSinh == s.MemberMinChuyenSinh
                 && AfterColon(f.Name) == AfterColon(s.Name)) runs[^1].Add(s);
             else runs.Add(new() { s });
         return runs;

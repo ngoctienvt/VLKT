@@ -115,8 +115,6 @@ public partial class MainController : Node3D
     private Dictionary<string, string> _sectModelPaths = new();
     private Dictionary<string, UnitModelMeta> _unitModels = new();
     private string _selectedEntityId = "";
-    /// <summary>Lúc mục tiêu đang chọn chết (LocalSeconds); -1 = còn sống hoặc chưa chọn.</summary>
-    private double _selectedDeadSince = -1;
     /// <summary>Thông tin thực thể từ snapshot mạng, cho HUD đọc.</summary>
     public ActorInfoStore ActorInfos { get; } = new();
     public VLKT.AutoPlay.AutoPlayDriver AutoPlay { get; private set; } = null!;
@@ -244,7 +242,7 @@ public partial class MainController : Node3D
         AutoPlay.Initialize(this);
         Net.OnStateSnapshotReceived += HandleSnapshot;
         Net.OnLocalCastPredicted += HandleLocalCastPredicted;
-        Net.OnCombatVfxEvent += SpawnCombatVfx;
+        Net.OnCombatVfxEvent += ShowCombatNumber;
         Net.OnDungeonTelegraph += SpawnDungeonTelegraph;
         _vfxDirector = new VLKT.Presentation.Vfx.SkillVfxDirector { Name = "SkillVfxDirector" };
         AddChild(_vfxDirector);
@@ -252,9 +250,18 @@ public partial class MainController : Node3D
             _floatText.Spawn(pos + Vector3.Up, VLKT.Presentation.FloatKind.HpPercent, pct);
         _vfxDirector.Setup(Content.Skills, World.RawDataDir, (x, z) => World.SampleActorHeight(x, z),
             ActorNodeForEntity,
-            () => $"player_{Multiplayer.GetUniqueId()}", Wc3Cam.Camera);
+            () => $"player_{Multiplayer.GetUniqueId()}");
         Net.OnCombatNetEvent += _vfxDirector.OnCombatEvent;
-        _buffFeedback = new BuffFeedback { Name = "BuffFeedback" };
+        _vfxDirector.PetStruck += (petId, victims) =>
+        {
+            _buffFeedback.Pulse(petId);
+            foreach (var v in victims)
+            {
+                _buffFeedback.Pulse(v, CombatWorld.DanHonMarkBuffId);
+                _buffFeedback.HoldBursts(v);
+            }
+        };
+        _buffFeedback = new BuffFeedback { Name = "BuffFeedback", SourceOf = PetOwnerHand };
         AddChild(_buffFeedback);
         _buffFeedback.Setup(Content, model => _vfxDirector.Library.Spawn(model, Colors.White), _vfxDirector.HasBuffArt,
             id => _vfxDirector.Library is { UseOverrides: true, Overrides: { } set } && set.Buffs.TryGetValue(id, out var art) ? art : null);
@@ -395,6 +402,42 @@ public partial class MainController : Node3D
             Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-exp-" + Guid.NewGuid().ToString("N"));
             var session = PrepareHost("exp_probe", "Solo", "thieu_lam", "tuc_gia", false, solo: true);
             GetTree().Quit(session != null && Net.RunKillExperienceSmoke(session) ? 0 : 1);
+            return;
+        }
+        if (cmdArgs.Contains("dungeon-smoke"))
+        {
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-dungeon-" + Guid.NewGuid().ToString("N"));
+            var session = PrepareHost("dungeon_probe", "Solo", "thieu_lam", "tuc_gia", false, solo: true);
+            GetTree().Quit(session != null && Net.RunDungeonFlowSmoke(session) ? 0 : 1);
+            return;
+        }
+        if (cmdArgs.Contains("boss-corpse-smoke"))
+        {
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-corpse-" + Guid.NewGuid().ToString("N"));
+            var session = PrepareHost("corpse_probe", "Solo", "ngu_doc", "ta_hiep", false, solo: true);
+            if (session == null) { GetTree().Quit(1); return; }
+            Net.RunBossCorpseSmoke(session).ContinueWith(t => Callable.From(() =>
+            {
+                if (t.IsFaulted) GD.PrintErr(t.Exception);
+                GetTree().Quit(t.IsCompletedSuccessfully && t.Result ? 0 : 1);
+            }).CallDeferred());
+            return;
+        }
+        if (cmdArgs.Contains("ritual-smoke"))
+        {
+            Net.SaveRootDir = Path.Combine(Path.GetTempPath(), "vlkt-ritual-" + Guid.NewGuid().ToString("N"));
+            var session = PrepareHost("ritual_probe", "Solo", "thieu_lam", "tuc_gia", false, solo: true);
+            if (session == null) { GetTree().Quit(1); return; }
+            Net.RunDungeonRitualSmoke(session).ContinueWith(t => Callable.From(() =>
+            {
+                if (t.IsFaulted) GD.PrintErr(t.Exception);
+                GetTree().Quit(t.IsCompletedSuccessfully && t.Result ? 0 : 1);
+            }).CallDeferred());
+            return;
+        }
+        if (cmdArgs.Contains("loot-smoke"))
+        {
+            Net.RunLootSmoke(cmdArgs.Contains("server"));
             return;
         }
 #endif
@@ -572,6 +615,7 @@ public partial class MainController : Node3D
         int casts = 0, hits = 0; string reject = "";
         Net.OnCombatNetEvent += (k, _) => { if (k == "cast") casts++; else if (k == "hit") hits++; };
         Net.OnSystemMessage += m => { if (m.Contains("Sai phiên bản")) reject = m; };
+        if (args.Contains("watch")) WatchPetVisuals(args);
         if (Net.JoinRoom("127.0.0.1") != Error.Ok) { GD.Print("[JOIN_SMOKE] connect-failed"); GetTree().Quit(2); return; }
         GetTree().CreateTimer(0.8).Timeout += () =>
             Net.SendJoinHandshake("join_smoke", "Khach", "con_lon", Content.Sects["con_lon"].Branches[0].Id, true, bad ? "0.0.1-old/p0" : null);
@@ -618,8 +662,8 @@ public partial class MainController : Node3D
             bool done = cmdArgs.Contains("stress") ? Net.StressDone : Net.LastCastAll is { Done: true };
             if (!done && ticks < 2400) return;
             var r = Net.LastCastAll;
-            GD.Print($"[CASTALL_VFX] castEvents={_vfxDirector.CastEventsSeen} skillsWithCast={_vfxDirector.CastSkillIds.Count} spawned={_vfxDirector.SpawnedTotal} modelsLoaded={_vfxDirector.Library.LoadedCount} modelsMissing={_vfxDirector.Library.MissingCount}");
-            if (fpsN > 0) GD.Print($"[CASTALL_FPS] min={fpsMin:F0} avg={fpsSum / fpsN:F0} samples={fpsN} lights<={VLKT.Presentation.Vfx.SkillVfxDirector.MaxActiveLights}");
+            GD.Print($"[CASTALL_VFX] castEvents={_vfxDirector.CastEventsSeen} skillsWithCast={_vfxDirector.CastSkillIds.Count} spawned={_vfxDirector.SpawnedTotal} modelsLoaded={_vfxDirector.Library.LoadedCount} modelsMissing={_vfxDirector.Library.MissingCount} missing={string.Join(',', _vfxDirector.Library.MissingNames)}");
+            if (fpsN > 0) GD.Print($"[CASTALL_FPS] min={fpsMin:F0} avg={fpsSum / fpsN:F0} samples={fpsN}");
             GD.Print($"[CASTALL_DONE] passed={r?.Passed ?? 0} total={r?.Total ?? 0} failures={(r?.Failures.Count ?? -1)} timedOut={!done}");
             timer.Stop();
             // Common skills occur on multiple branches; verify both the IDs and the number of casts.
@@ -1063,9 +1107,6 @@ public partial class MainController : Node3D
         }
     }
 
-    /// <summary>Xác quái / thi thể nằm trên đất: không chọn, không đánh, không cản click đi lại hay nhặt đồ.</summary>
-    private bool IsCorpse(string key) => key.StartsWith("M_") && ActorInfos.Get(key) is { Hp: <= 0 };
-
     private string FindNearestActorKey(Vector3 clickPos, float maxDist, bool includePlayer)
     {
         string bestKey = "";
@@ -1073,7 +1114,7 @@ public partial class MainController : Node3D
         foreach (var (k, node) in _actorNodes)
         {
             if (!includePlayer && k == _localPeerKey) continue;
-            if (IsCorpse(k)) continue;
+            if (k.StartsWith("M_") && ActorInfos.Get(k) is { Hp: <= 0 }) continue; // xác không che đồ rơi và quái đứng cạnh
             float d = new Vector2(node.GlobalPosition.X - clickPos.X, node.GlobalPosition.Z - clickPos.Z).Length();
             if (d < bestDist) { bestDist = d; bestKey = k; }
         }
@@ -1137,8 +1178,10 @@ public partial class MainController : Node3D
             if (kind == "M" && f.Length > 13) int.TryParse(f[13], out actionSeq);
             else if (kind == "P" && f.Length > 12) int.TryParse(f[12], out actionSeq);
             else if (kind == "C" && f.Length > 10) int.TryParse(f[10], out actionSeq);
+            ElementType? element = kind == "M" && f.Length > 14 && int.TryParse(f[14], out int el) && Enum.IsDefined((ElementType)el) ? (ElementType)el : null;
             float y = ActorHeight(animState, x, z);
-            if (kind != "L") ActorInfos.Update(new ActorInfo(key, kind, name, level, hp, maxHp, isBoss, chuyenSinh, x, z, unitTypeId));
+            if (kind != "L") ActorInfos.Update(new ActorInfo(key, kind, name, level, hp, maxHp, isBoss, chuyenSinh, x, z, unitTypeId, element ?? ElementType.VoHe));
+            if (kind == "M" && hp <= 0 && key == _selectedEntityId) ClearSelection();
 
             Vector3 targetPos = new(x, y, z);
             if (key == _localPeerKey)
@@ -1180,7 +1223,8 @@ public partial class MainController : Node3D
                 _actorNodes[key] = node;
                 if (kind != "L")
                 {
-                    _actorAnimators[key] = new ActorAnimator(node);
+                    var animator = _actorAnimators[key] = new ActorAnimator(node);
+                    if (kind == "M") DressCorpse(f, animator);
                     _actorStates[key] = new ActorSyncState
                     {
                         TargetPos = targetPos,
@@ -1202,6 +1246,7 @@ public partial class MainController : Node3D
             }
 
             if (kind == "P") ApplyPlayerLook(key, node, look);
+            if (kind is "C" or "M") UpdateUndead(node, kind, key, unitTypeId, f, hp, maxHp);
             if (!newlyCreated && kind != "L" && _actorStates.TryGetValue(key, out var st))
             {
                 Vector2 snapDelta = new(targetPos.X - st.TargetPos.X, targetPos.Z - st.TargetPos.Z);
@@ -1238,17 +1283,13 @@ public partial class MainController : Node3D
             if (kind != "L")
             {
                 var ctx = new VLKT.Presentation.OverheadContext(_localPeerKey, _selectedEntityId, HoverKey, _localLevel, _localPos);
-                VLKT.Presentation.ActorOverhead.Update(node, kind, key, name, level, chuyenSinh, hp, maxHp, isBoss, ctx);
+                VLKT.Presentation.ActorOverhead.Update(node, kind, key, name, level, chuyenSinh, hp, maxHp, isBoss, ctx, element);
                 if (key == _localPeerKey) UpdateLocalOverheadExtras(node);
             }
         }
 
         ActorInfos.RemoveMissing(seen);
-        // Xác boss nằm lại lâu: bỏ chọn khi hoạt ảnh chết xong, như quái thường biến mất.
-        if (!IsCorpse(_selectedEntityId)) _selectedDeadSince = -1;
-        else if (_selectedDeadSince < 0) _selectedDeadSince = LocalSeconds;
-        bool selectedGone = _selectedDeadSince >= 0 && LocalSeconds - _selectedDeadSince >= CuongThiRules.DeathAnimSeconds;
-        if (_selectedEntityId.Length > 0 && (selectedGone || !seen.Contains(_selectedEntityId))) ClearSelection();
+        if (_selectedEntityId.Length > 0 && !seen.Contains(_selectedEntityId)) ClearSelection();
         foreach (var k in _actorNodes.Keys.Where(k => !seen.Contains(k)).ToList())
         {
             _actorNodes[k].QueueFree();
@@ -1274,7 +1315,8 @@ public partial class MainController : Node3D
     {
         if (id.StartsWith("player_") && _actorNodes.TryGetValue("P_" + id.Substring(7), out var n)) return n;
         if (_actorNodes.TryGetValue(id, out var m)) return m;
-        return _actorNodes.TryGetValue("M_" + id, out var mob) ? mob : null;
+        if (_actorNodes.TryGetValue("M_" + id, out var mob)) return mob;
+        return _actorNodes.GetValueOrDefault("C_" + id);
     }
 
     private readonly Dictionary<string, CombatEntity> _buffEntities = new(StringComparer.Ordinal);
@@ -1294,18 +1336,18 @@ public partial class MainController : Node3D
         foreach (var (key, node) in _actorNodes)
         {
             if (!GodotObject.IsInstanceValid(node) || !node.Visible) continue;
-            bool isMob = key.StartsWith("M_"), isPlayer = key.StartsWith("P_");
-            if (!isMob && !isPlayer) continue;
+            bool isMob = key.StartsWith("M_"), isPlayer = key.StartsWith("P_"), isPet = key.StartsWith("C_");
+            if (!isMob && !isPlayer && !isPet) continue;
             if (new Vector2(node.GlobalPosition.X - _localPos.X, node.GlobalPosition.Z - _localPos.Z).LengthSquared() > 40f * 40f) continue;
             if (isMob && ActorInfos.Get(key) is { Hp: <= 0 }) continue;
-            string entityId = isMob ? key[2..] : "player_" + key[2..];
+            string entityId = isPlayer ? "player_" + key[2..] : key[2..];
             bool isLocal = key == _localPeerKey;
             IEnumerable<SeenBuff> buffs;
             if (isLocal && localEnt != null) buffs = localEnt.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining, "", b.Charges));
             else if (byId != null && byId.TryGetValue(entityId, out var ent)) buffs = ent.Buffs.ActiveBuffs.Select(b => new SeenBuff(b.Def, b.Remaining, "", b.Charges));
             else buffs = _buffFeedback.EventBuffsOf(entityId);
             bool names = key == _selectedEntityId || isMob && ActorInfos.Get(key) is { IsBoss: true };
-            _buffFeedback.Observe(entityId, node, buffs, isLocal, names, debuffsOnly: isMob);
+            _buffFeedback.Observe(entityId, node, buffs, isLocal, names, debuffsOnly: isMob || isPet);
         }
         _buffFeedback.EndPass();
     }
@@ -1591,7 +1633,12 @@ public partial class MainController : Node3D
                 modelScale = (float)ActorVisualSize.Height(ActorVisualSize.NpcMaxHeight) / rawH;
             else if (kind == "C")
             {
-                modelScale = rawH > 0.1f ? Mathf.Clamp((float)ActorVisualSize.Height(ActorVisualSize.CompanionHeight) / rawH, 0.15f, 5.0f) : 0.65f;
+                modelScale = UndeadLook.Scale(unitTypeId, rawH)
+                    ?? (rawH > 0.1f ? Mathf.Clamp((float)ActorVisualSize.Height(ActorVisualSize.CompanionHeight) / rawH, 0.15f, 5.0f) : 0.65f);
+            }
+            else if (key.StartsWith("M_corpse_") && UndeadLook.Scale(unitTypeId, rawH) is { } corpseScale)
+            {
+                modelScale = corpseScale; // xác to đúng bằng con thú lúc còn đứng
             }
             else if (rawH > 0.1f)
             {
@@ -1623,7 +1670,8 @@ public partial class MainController : Node3D
                 if (isBoss)
                 {
                     // Boss: chiều cao cố định theo chuyển sinh, để mọi boss cùng cấp to xấp xỉ nhau và luôn hơn hẳn quái thường
-                    modelScale = Mathf.Clamp((float)ActorVisualSize.BossHeight(chuyenSinh) / rawH, 0.08f, 8.0f);
+                    double bossH = IsSealBoss(unitTypeId) ? ActorVisualSize.SealBossHeight(chuyenSinh, rawH, modelScale) : ActorVisualSize.BossHeight(chuyenSinh);
+                    modelScale = Mathf.Clamp((float)bossH / rawH, 0.08f, 8.0f);
                 }
                 else
                 {
@@ -1639,6 +1687,7 @@ public partial class MainController : Node3D
             if (isElite) modelScale *= (float)ActorVisualSize.EliteScale; // quái Tinh Anh: to hơn bản thường
             visualHeight = rawH > 0.1f ? rawH * modelScale : 1.75f;
             if (!isBoss) ringRadius *= (float)ActorVisualSize.GlobalScale; // vòng chọn to theo model (boss đã tính trong BossRingRadius)
+            if (kind == "C") ringRadius = MathF.Max(ringRadius, visualHeight * 0.2f); // thú to thì vòng chân to theo
             realModel.Scale = new Vector3(modelScale, modelScale, modelScale);
             if (rawH > 0.1f && rawMinY * modelScale < -0.22f)
             {
@@ -1646,6 +1695,7 @@ public partial class MainController : Node3D
             }
             modelRoot.AddChild(realModel);
             if (isElite) EliteLook.ApplyRim(realModel);
+            if (kind == "C" || key.StartsWith("M_corpse_")) UndeadLook.Dress(root, realModel, unitTypeId, corpse: kind == "M", visualHeight);
             // Bản gốc vẽ vũ khí bằng model rời gắn vào tay hero; gắn sau khi đo chiều cao để không lệch tỷ lệ.
             if (kind == "P") RegisterLookView(key, sectId, modelRoot, realModel, glbRel);
         }
@@ -1686,7 +1736,7 @@ public partial class MainController : Node3D
         };
 
         // 3D Floating HP Bar (with dark backing) & Nameplate positioned accurately above model head
-        float headHeight = Mathf.Clamp(visualHeight + 0.32f, 1.55f, 5.6f);
+        float headHeight = Mathf.Clamp(visualHeight + 0.32f, 1.55f, 9f);
         // Thanh máu trên đầu vẽ 2D theo pixel (OverheadBarLayer): quái đỏ, phe mình xanh lục, boss to hơn có khung vàng
         var hpBar = OverheadHpBar.Create(isBoss,
             kind == "M" ? (isBoss ? HealthBarPainter.BossRed : HealthBarPainter.EnemyRed) : HealthBarPainter.FriendGreen,
@@ -1846,128 +1896,15 @@ public partial class MainController : Node3D
         Audio.PlayAttack3D(x, z, "bash");
     }
 
-    private void SpawnCombatVfx(string skillId, float x, float z, float dmg, bool isCrit)
+    /// <summary>
+    /// Mỗi đòn trúng: tiếng va chạm và số sát thương, không vẽ hiệu ứng. Hình của chiêu, đòn tay, thú và quái đều do SkillVfxDirector dựng;
+    /// đòn chưa có hình riêng (phản đòn, nội tại) chỉ hiện số.
+    /// </summary>
+    private void ShowCombatNumber(string skillId, float x, float z, float dmg, bool isCrit)
     {
         if (skillId == "attack") Audio.PlayAttack3D(x, z, "metal");
         else if (skillId == "mob_attack") Audio.PlayAttack3D(x, z, "bash");
-
-        float y = (World.SampleActorHeight(x, z)) + 0.6f;
-
-        // Chiêu có archetype VFX riêng do SkillVfxDirector dựng; ở đây chỉ hiện số sát thương.
-        if (Content.Skills.TryGetValue(skillId, out var directed) && !string.IsNullOrEmpty(directed.Vfx.Archetype))
-        {
-            SpawnDamageText(x, y, z, dmg, isCrit);
-            return;
-        }
-        // Vết đánh và đạn của quái do MobAttackVfx vẽ theo loại quái.
-        if (skillId == "mob_attack")
-        {
-            SpawnDamageText(x, y, z, dmg, isCrit, taken: true);
-            return;
-        }
-
-        Color vfxColor = isCrit ? new Color(1.0f, 0.45f, 0.12f) : new Color(1.0f, 0.82f, 0.25f);
-
-        var vfxRoot = new Node3D();
-        AddChild(vfxRoot);
-        vfxRoot.GlobalPosition = new Vector3(x, y, z);
-
-        // 0. Spawn REAL extracted VLKT .glb skill effect model with additive glow blending!
-        if (Content.Skills.TryGetValue(skillId, out var skDef) && !string.IsNullOrEmpty(skDef.VfxModelPath))
-        {
-            string fullVfxGlb = Path.Combine(World.RawDataDir, skDef.VfxModelPath);
-            var realVfx = VfxSidecarLoader.LoadModelWithVfx(fullVfxGlb, isVfxEffect: true, vfxTint: vfxColor);
-            if (realVfx != null)
-            {
-                realVfx.Scale = new Vector3(1.8f, 1.8f, 1.8f);
-                vfxRoot.AddChild(realVfx);
-                var ap = FindAnimationPlayer(realVfx);
-                if (ap != null && ap.GetAnimationList().Length > 0)
-                    ap.Play(ap.GetAnimationList()[0]);
-            }
-        }
-
-        // 1. GPUParticles3D martial-arts Qi burst (additive glowing sparks)
-        bool isBasicHit = skillId == "attack";
-        var pMat = new ParticleProcessMaterial
-        {
-            EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Sphere,
-            EmissionSphereRadius = isBasicHit ? 0.3f : 1.1f,
-            Direction = new Vector3(0, 1, 0),
-            Spread = 85f,
-            InitialVelocityMin = isBasicHit ? 2.0f : 4.5f,
-            InitialVelocityMax = isBasicHit ? 4.5f : 9.0f,
-            Gravity = new Vector3(0, -4.0f, 0),
-            ScaleMin = 0.18f,
-            ScaleMax = isBasicHit ? 0.35f : 0.65f,
-            Color = vfxColor
-        };
-        var quad = new QuadMesh { Size = new Vector2(0.55f, 0.55f) };
-        quad.Material = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles,
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-            BlendMode = BaseMaterial3D.BlendModeEnum.Add,
-            AlbedoTexture = VfxSidecarLoader.GetSoftGlowTexture(),
-            AlbedoColor = vfxColor,
-            EmissionEnabled = true,
-            Emission = vfxColor,
-            EmissionEnergyMultiplier = 3.0f
-        };
-        var burst = new GpuParticles3D
-        {
-            Amount = isBasicHit ? 24 : 96,
-            Lifetime = isBasicHit ? 0.35f : 0.65f,
-            OneShot = true,
-            Explosiveness = 0.9f,
-            ProcessMaterial = pMat,
-            DrawPass1 = quad,
-            Emitting = true
-        };
-        vfxRoot.AddChild(burst);
-
-        // 2. Dynamic Light Flash illuminating ground & buildings
-        var flash = new OmniLight3D
-        {
-            LightColor = vfxColor,
-            LightEnergy = isBasicHit ? 2.0f : 5.0f,
-            OmniRange = isBasicHit ? 4.5f : 10.0f
-        };
-        vfxRoot.AddChild(flash);
-
-        // 3. Expanding & Fading Martial-Arts Shockwave Ring for skills
-        if (skillId != "attack")
-        {
-            var ringMat = new StandardMaterial3D
-            {
-                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-                BlendMode = BaseMaterial3D.BlendModeEnum.Add,
-                AlbedoColor = new Color(vfxColor.R, vfxColor.G, vfxColor.B, 0.75f),
-                EmissionEnabled = true,
-                Emission = vfxColor,
-                EmissionEnergyMultiplier = 2.6f
-            };
-            var ring = new MeshInstance3D
-            {
-                Mesh = new TorusMesh { InnerRadius = 0.65f, OuterRadius = 0.82f },
-                Position = new Vector3(0, -0.35f, 0),
-                Scale = new Vector3(0.4f, 0.4f, 0.4f),
-                MaterialOverride = ringMat
-            };
-            vfxRoot.AddChild(ring);
-
-            var tw = CreateTween();
-            tw.SetParallel(true);
-            tw.TweenProperty(ring, "scale", new Vector3(3.8f, 1.0f, 3.8f), 0.45f).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-            tw.TweenProperty(ringMat, "albedo_color:a", 0.0f, 0.45f);
-            tw.TweenProperty(flash, "light_energy", 0.0f, 0.45f);
-        }
-
-        SpawnDamageText(x, y, z, dmg, isCrit);
-
-        GetTree().CreateTimer(0.8).Timeout += () => { if (IsInstanceValid(vfxRoot)) vfxRoot.QueueFree(); };
+        SpawnDamageText(x, World.SampleActorHeight(x, z) + 0.6f, z, dmg, isCrit, taken: skillId == "mob_attack");
     }
 
     private void SpawnDamageText(float x, float y, float z, float dmg, bool isCrit, bool taken = false)

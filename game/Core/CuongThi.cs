@@ -46,6 +46,8 @@ public sealed class Corpse
     public double X { get; init; }
     public double Z { get; init; }
     public double Remaining { get; set; }
+    /// <summary>Hướng xác nằm: theo con thú lúc chết, hoặc theo người đặt Thi Phù.</summary>
+    public double FacingDeg { get; init; }
     /// <summary>Xác của chính Cương Thi đã chết (có IG6y): Phong Ma Tà Chú cho Thi Phù cùng bậc với tỉ lệ 10 × rl.</summary>
     public bool FromPet { get; init; }
 }
@@ -135,16 +137,15 @@ public static class CuongThiRules
 {
     /// <summary>Thời gian thi thể nằm lại (mặc định WC3: thịt 2s + xương 88s).</summary>
     public const double CorpseSeconds = 90;
-    /// <summary>Quái thường: đủ cho hoạt ảnh chết rồi biến mất.</summary>
-    public const double DeathAnimSeconds = 1.6;
-    public const double HpUnit = 10000;
 
-    /// <summary>
-    /// Thời gian xác quái nằm lại sau khi chết. Boss phong ấn được (SealTiers) giữ xác như map gốc để Phong Ma Tà Chú
-    /// (gồng 1.5s) kịp lấy Thi Phù; hồi sinh sớm hơn thì xác mất theo.
-    /// </summary>
-    public static double MobCorpseSeconds(string rawUnitId)
-        => CuongThiData.SealTiers.Any(s => s.Unit == rawUnitId) ? CorpseSeconds : DeathAnimSeconds;
+    /// <summary>Xác quái thường chỉ đủ diễn hoạt cảnh ngã (map gốc dọn xác bằng zzm82).</summary>
+    public const double MobCorpseSeconds = 1.6;
+
+    /// <summary>Số giây xác quái nằm lại sau khi chết: boss có Tạo Thi Phù (T6aG) được zzm82 chừa ra nên đủ CorpseSeconds.</summary>
+    public static double CorpseSecondsAfterDeath(string rawUnitId)
+        => CuongThiData.SealTiers.Any(t => t.Unit == rawUnitId) ? CorpseSeconds : MobCorpseSeconds;
+
+    public const double HpUnit = 10000;
 
     public static double TaLinh(CombatEntity e)
     {

@@ -19,6 +19,8 @@ public sealed class CombatEntity
     public bool IsStaticDummy { get; set; }
     /// <summary>Model riêng của quái sự kiện (nội dung "Mở rộng"); null = theo loại quái.</summary>
     public string? LookModel { get; set; }
+    /// <summary>Số người chơi đang tính vào độ khó của quái này; đổi qua <see cref="CoopBalance.SetPartySize"/>.</summary>
+    public int PartySize { get; internal set; } = 1;
     public bool IsInternalAttack { get; set; }
     public int Team { get; set; } // 0 = players/allies, 1 = hostile
 
@@ -112,8 +114,10 @@ public sealed class CombatEntity
     public int ActionSeq { get; set; }
     public double ActionLockTimer { get; set; }
     public double DeathCorpseTimer { get; set; }
-    /// <summary>Bất tử (công cụ test /god): không nhận sát thương từ quái.</summary>
+    /// <summary>Bất tử (SetUnitInvulnerable của map gốc, công cụ test /god): không nhận sát thương.</summary>
     public bool Invulnerable { get; set; }
+    /// <summary>PauseUnit của map gốc: quái đứng yên tại chỗ, không đuổi, không đánh, không ra chiêu, không bị đẩy.</summary>
+    public bool Paused { get; set; }
     /// <summary>Thú triệu hồi biến mất khi chủ chết (SummonPetDef.DiesWithOwner).</summary>
     public bool DiesWithOwner { get; set; }
     /// <summary>Mật tịch của chủ lúc triệu hồi (SummonPetDef): hệ số sát thương đòn, độc theo đòn và thời điểm độc sẵn sàng lại.</summary>
@@ -169,6 +173,7 @@ public sealed class CombatEntity
             stats = CombatStats.Compute(BaseStats, Potentials, allMods, rules, startPot);
         }
         stats.IsStaticDummy = IsStaticDummy;
+        if (PartySize > 1) CoopBalance.Apply(this, stats);
         foreach (var b in Buffs.ActiveBuffs)
             if (b.Def.OverrideElement is { } ovEl) stats.Element = ovEl;
         return stats;

@@ -312,7 +312,7 @@ public partial class AutoPlayDriver : Node
                 string mobId = info.Key.StartsWith("M_") ? info.Key[2..] : info.Key;
                 IReadOnlyList<AutoBuffSnapshot>? buffs = null;
                 string targetOfMob = "";
-                ElementType el = ElementType.VoHe;
+                ElementType el = info.Element;
                 if (_main.Net.IsHost && _main.Net.Combat != null && _main.Net.Combat.FindEntity(mobId) is { } mobEnt)
                 {
                     buffs = mobEnt.Buffs.ActiveBuffs

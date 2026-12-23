@@ -283,7 +283,7 @@ public partial class Minimap : Control
     }
 
     private static bool IsMinimapBoss(ActorInfo actor)
-        => actor.IsBoss && actor.Hp > 0
+        => actor.IsBoss && actor.Hp > 0 // xác boss còn nằm lại để Phong Ma Tà Chú, không phải boss đang sống
            // Chỉ boss xuất hiện theo lịch / sự kiện mới có dấu trên minimap.
            && (actor.Key.StartsWith("M_wb_", StringComparison.Ordinal)
                || actor.Key.StartsWith("M_caothu_", StringComparison.Ordinal)

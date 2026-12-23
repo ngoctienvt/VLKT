@@ -361,19 +361,68 @@ public class CuongThiTests
     }
 
     [Fact]
-    public void SealableBossCorpse_StaysUntilJustBeforeRespawn_OthersVanish()
+    public void DeadSealableBoss_LeavesCorpseFor90s_OtherMobsFor1_6s()
     {
-        foreach (var (unit, _, _, _) in CuongThiData.SealTiers)
-        {
-            Assert.Equal(90, CuongThiRules.MobCorpseSeconds(unit));
-            Assert.True(CuongThiRules.MobCorpseSeconds(unit) < MobRespawnRules.Seconds(unit, true, false));
-        }
-        Assert.Equal(CuongThiRules.DeathAnimSeconds, CuongThiRules.MobCorpseSeconds("n001"));
+        Assert.Equal(18, CuongThiData.SealTiers.Length);
+        Assert.All(CuongThiData.SealTiers, t => Assert.Equal(90, CuongThiRules.CorpseSecondsAfterDeath(t.Unit)));
+        Assert.Equal(1.6, CuongThiRules.CorpseSecondsAfterDeath("n00Z"));
+        Assert.Equal(1.6, CuongThiRules.CorpseSecondsAfterDeath("n002")); // Cương Thi có xác riêng (Corpses), không qua đường này
+    }
 
-        var boss = CombatTestKit.Dummy("b", 2, 0); boss.CurrentHp = 0;
-        boss.DeathCorpseTimer = CuongThiRules.MobCorpseSeconds("n03X");
-        boss.Tick(60);
-        Assert.Equal(30, boss.DeathCorpseTimer, 6);
+    [Theory]
+    [InlineData(87, true)]    // gồng 1,5s xong ở giây 88,5: xác còn
+    [InlineData(89.5, false)] // gồng xong ở giây 91: xác đã tan
+    public void PhongMaTaChu_SealsBossOnlyWhileCorpseLasts_OncePerCorpse(double castAt, bool sealedOk)
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_14"] = 10;
+        var granted = new List<int>();
+        w.GrantThiPhu = (_, t) => granted.Add(t);
+        var boss = CombatTestKit.Dummy("b", 2, 0); boss.UnitTypeId = "n03X"; boss.CurrentHp = 0;
+        boss.DeathCorpseTimer = CuongThiRules.CorpseSecondsAfterDeath("n03X");
+        all.Add(boss); w.Register(boss);
+        boss.Tick(castAt);
+        for (int i = 0; i < 2; i++)
+        {
+            hero.SkillCooldowns.Clear();
+            Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_14"], null, 2, 0, out _, out var err), err);
+            for (int k = 0; k < 16; k++) { boss.Tick(0.1); CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 0.1); }
+        }
+        Assert.Equal(sealedOk ? new[] { 3 } : Array.Empty<int>(), granted);
+        Assert.Equal(0, boss.DeathCorpseTimer);                  // phong ấn xong hoặc hết giờ: xác biến mất
+    }
+
+    [Theory]
+    [InlineData(0, 2, 0, 3)]      // chưa có Mật Tịch Cao Cấp: xác Cương Thi vô ích dù nằm đúng điểm nhắm, vẫn lấy boss
+    [InlineData(10, 2, 0, 1)]     // cả hai lấy được: xác Cương Thi gần điểm nhắm hơn
+    [InlineData(10, 3, 0, 3)]     // cả hai lấy được: xác boss gần điểm nhắm hơn
+    public void PhongMaTaChu_PetCorpseNextToBoss_DoesNotBlockTheBoss(int rl, double aimX, double aimZ, int expectedTier)
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_14"] = 2;
+        hero.MatTichCaoCapLevel = rl;
+        var granted = new List<int>();
+        w.GrantThiPhu = (_, t) => granted.Add(t);
+        w.Corpses.Add(new Corpse { Id = "c", OwnerId = hero.Id, UnitId = "n002", X = 2, Z = 0, Remaining = 90, FromPet = true });
+        var boss = CombatTestKit.Dummy("b", 3, 0); boss.UnitTypeId = "n03X"; boss.CurrentHp = 0; boss.DeathCorpseTimer = 90;
+        all.Add(boss); w.Register(boss);
+        Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_14"], null, aimX, aimZ, out _, out var err), err);
+        CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 1.6);
+        Assert.Equal(new[] { expectedTier }, granted);
+    }
+
+    [Fact]
+    public void PhongMaTaChu_LevelTooLow_KeepsBossCorpse()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500);
+        hero.SkillLevels["ngu_doc_14"] = 1;                      // Hoàng Hổ Vương cần cấp 2
+        w.GrantThiPhu = (_, _) => Assert.Fail("không được trao Thi Phù");
+        var boss = CombatTestKit.Dummy("b", 2, 0); boss.UnitTypeId = "n03X"; boss.CurrentHp = 0; boss.DeathCorpseTimer = 90;
+        all.Add(boss); w.Register(boss);
+        Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_14"], null, 2, 0, out _, out var err), err);
+        CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 1.6);
+        Assert.False(boss.CorpseSealed);
+        Assert.True(boss.DeathCorpseTimer > 80);
     }
 
     [Fact]
@@ -383,8 +432,7 @@ public class CuongThiTests
         hero.SkillLevels["ngu_doc_14"] = 1;
         var granted = new List<int>();
         w.GrantThiPhu = (_, t) => granted.Add(t);
-        var boss = CombatTestKit.Dummy("b", 2, 0); boss.UnitTypeId = "n03X"; boss.CurrentHp = 0; all.Add(boss); w.Register(boss);
-        boss.DeathCorpseTimer = CuongThiRules.MobCorpseSeconds(boss.UnitTypeId);
+        var boss = CombatTestKit.Dummy("b", 2, 0); boss.UnitTypeId = "n03X"; boss.CurrentHp = 0; boss.DeathCorpseTimer = CuongThiRules.CorpseSeconds; all.Add(boss); w.Register(boss);
         // Hoàng Hổ Vương cần cấp 2.
         Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_14"], null, 2, 0, out _, out var err), err);
         CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 1.6);
@@ -410,7 +458,7 @@ public class CuongThiTests
         Assert.Empty(w.Corpses);
 
         w.HasBagSpace = _ => false;
-        boss.CorpseSealed = false; hero.SkillCooldowns.Clear();
+        boss.CorpseSealed = false; boss.DeathCorpseTimer = CuongThiRules.CorpseSeconds; hero.SkillCooldowns.Clear();
         Assert.True(w.TryCast(hero, Db.Skills["ngu_doc_14"], null, 2, 0, out _, out err), err);
         CombatTestKit.Run(w, hero, Array.Empty<CombatEntity>(), 1.6);
         Assert.Contains("Hành trang không đủ chỗ trống.", notes);

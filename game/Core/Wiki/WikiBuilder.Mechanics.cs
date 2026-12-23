@@ -159,7 +159,7 @@ public static partial class WikiBuilder
             $"Sau {Time(DeathRules.RespawnCountdownSeconds)} bạn tự về thành, đầy sinh lực và nội lực.",
             c.Db.Items.GetValueOrDefault(DeathRules.ReviveItemId) is { } item ? $"Có {item.Name} trong túi thì đứng dậy ngay tại chỗ." : "",
             $"Đồng đội có chiêu hồi sinh có thể gọi bạn dậy, lời mời giữ {Time(DeathRules.ReviveOfferDuration)}.",
-            "Trong phụ bản, cả đội cùng ngã thì có thể thất bại, nên giữ ít nhất một người đứng xa boss.");
+            "Ở Cửu Tầng Yêu Tháp, cả đội cùng ngã thì đồng hồ chỉ còn 30 giây, nên giữ ít nhất một người đứng xa boss.");
         return p;
     }
 
@@ -167,8 +167,8 @@ public static partial class WikiBuilder
     {
         var p = new WikiPage("mech/currency", Mechanics, "Tiền và các loại điểm") { Subtitle = "Lấy ở đâu, dùng làm gì" };
         p.Facts(
-            ("Bạc", "Rơi từ quái, thưởng nhiệm vụ. Mua thuốc, đạo cụ. Thiếu bạc thì tự lấy từ vàng, 1 vàng bằng 1.000 bạc."),
-            ("Vàng", "Thưởng phụ bản, chuyển sinh, Phúc Lợi. Dùng cường hóa và chế tạo."),
+            ("Bạc", "Rơi từ quái, thưởng phụ bản và nhiệm vụ. Mua thuốc, đạo cụ. Thiếu bạc thì tự lấy từ vàng, 1 vàng bằng 1.000 bạc."),
+            ("Vàng", "Chuyển sinh, Phúc Lợi. Dùng cường hóa và chế tạo."),
             ("Chân khí", "Thưởng phụ bản và hoạt động. Nạp vào Đan Điền để lên cảnh giới Kinh Mạch."),
             ("Danh vọng", "Nhiệm vụ, boss. Là điều kiện nhận đồng hành và một số cửa hàng."),
             ("Hoạt bát", "Chơi gì cũng được điểm, đủ mốc mở rương."),

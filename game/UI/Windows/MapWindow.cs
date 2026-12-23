@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -84,22 +85,16 @@ public partial class MapWindow : GameWindow
         row.AddThemeConstantOverride("separation", 6);
         var info = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         info.AddChild(ScreenKit.Text(d.Name, VlktTheme.FontBody, UiColors.Accent, false));
-        bool metNormal = s.Progression.ChuyenSinh >= d.ReqChuyenSinh && (s.Progression.ChuyenSinh > 0 || s.Entity.Level >= d.ReqLevel);
+        bool metNormal = s.Progression.ChuyenSinh >= d.ReqChuyenSinh && ((s.Progression.ChuyenSinh > 0 && !d.LevelAlwaysRequired) || s.Entity.Level >= d.ReqLevel);
         bool ok = s.IsDebugTestMode || metNormal;
-        int stages = d.Stages.Count(st => !st.HellOnly);
+        int stages = d.Stages.Count(st => st.MinChuyenSinh <= Math.Max(s.Progression.ChuyenSinh, d.ReqChuyenSinh));
         string testNote = s.IsDebugTestMode && !metNormal ? " · Test: mở khóa" : "";
         info.AddChild(ScreenKit.Text($"Yêu cầu {UiTextFormatter.LevelReq(d.ReqLevel, d.ReqChuyenSinh)} · {stages} ải · {UiTextFormatter.Duration(d.TimeLimitSeconds)}{testNote}", VlktTheme.FontSmall, ok ? UiColors.TextDim : UiColors.Error, false));
         row.AddChild(info);
         string did = d.Id;
-        var n = new Button { Text = "Thường", Disabled = !ok, FocusMode = Control.FocusModeEnum.None };
-        n.Pressed += () => { _main.Net.DoUiAction("dungeon", did, "normal"); Manager?.Close(WindowId); };
-        bool hellOk = s.IsDebugTestMode || s.Progression.ChuyenSinh >= d.HellReqChuyenSinh;
-        var h = new Button { Text = "Địa Ngục", Disabled = !hellOk, FocusMode = Control.FocusModeEnum.None };
-        h.Pressed += () => { _main.Net.DoUiAction("dungeon", did, "hell"); Manager?.Close(WindowId); };
-        TooltipService.Attach(h, s.IsDebugTestMode
-            ? $"Chế độ khó (yêu cầu gốc: Chuyển Sinh {d.HellReqChuyenSinh}; đang mở khóa ở chế độ Test)."
-            : $"Chế độ khó, cần Chuyển Sinh {d.HellReqChuyenSinh}.");
-        row.AddChild(n); row.AddChild(h);
+        var enter = new Button { Text = "Vào", Disabled = !ok, FocusMode = Control.FocusModeEnum.None };
+        enter.Pressed += () => { _main.Net.DoUiAction("dungeon", did); Manager?.Close(WindowId); };
+        row.AddChild(enter);
         card.AddChild(row);
         return card;
     }
