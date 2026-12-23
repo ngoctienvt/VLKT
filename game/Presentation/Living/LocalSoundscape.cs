@@ -16,8 +16,9 @@ internal sealed class LocalSoundscape
     private float _nextWater, _song=1.2f, _bell=2, _metal=4;
     private Vector3 _lastWaterCheck=Vector3.Inf;
     private float _shore;
-    private static readonly Vector2[] Markets = { new(-312,329),new(-336,359),new(101,-73),new(180,400),new(327,-73),new(245,228) };
-    private static readonly Vector2[] Temples = { new(-71,323),new(-327,69),new(13,212),new(203,-151),new(246,238) };
+    private static readonly Vector2[] Markets = Placed(new(-312,329),new(-336,359),new(101,-73),new(180,400),new(327,-73),new(245,228));
+    private static readonly Vector2[] Temples = Placed(new(-71,323),new(-327,69),new(13,212),new(203,-151),new(246,238));
+    private static Vector2[] Placed(params Vector2[] raw) => System.Array.ConvertAll(raw,p=>SeamlessWorldSwitch.Map(p.X,p.Y));
 
     internal LocalSoundscape(Node3D owner,WorldManager world)
     {

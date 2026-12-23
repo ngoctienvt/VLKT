@@ -787,6 +787,7 @@ public partial class CoopNetworkManager
         if (!IsHost || peerId == 1 || !Sessions.TryGetValue(peerId, out var s)) return;
         var e = s.Entity;
         var save = Capture(s);
+        (save.PosX, save.PosZ) = (e.X, e.Z);   // bản sao để hiển thị ở client dùng vị trí thật, không phải vị trí ghi bản lưu
         var dto = new PlayerStateDto
         {
             SaveJson = JsonSerializer.Serialize(save), ZoneId = s.ZoneId, IsDebugTestMode = s.IsDebugTestMode,

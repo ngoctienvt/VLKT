@@ -24,9 +24,10 @@ public partial class CoopNetworkManager
         var wave = ResourceChests.Wave(_rng).ToArray();
         foreach (var spot in wave)
         {
+            var (cx, cz) = WorldLayout.Map(spot.X, spot.Z);
             var chest = new GroundLoot {
                 LootId = Guid.NewGuid().ToString("N"), IsResourceChest = true, ZoneId = "world",
-                DisplayName = "Rương Tài Nguyên", X = spot.X, Z = spot.Z,
+                DisplayName = "Rương Tài Nguyên", X = cx, Z = cz,
                 DespawnTimer = ResourceChests.Lifetime
             };
             GroundLoots.Add(chest.LootId,chest);

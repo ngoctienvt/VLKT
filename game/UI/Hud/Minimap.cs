@@ -14,8 +14,12 @@ namespace VLKT.UI;
 /// </summary>
 public partial class Minimap : Control
 {
-    public const float WorldHalfExtent = 480f;       // bản đồ Godot trải từ -480 đến +480 theo X và Z
-    private static readonly float[] Radii = { 60f, 110f, 200f, 320f, WorldHalfExtent };
+    private const float SourceHalfExtent = 480f;       // map gốc trải từ -480 đến +480 theo X và Z
+    /// <summary>Phần thế giới mà ảnh bản đồ phủ (X, Z). Bố cục liền mạch có thêm đất phía bắc (Z âm).</summary>
+    private readonly Rect2 _world = WorldLayout.Active is { } l
+        ? new Rect2(-SourceHalfExtent, SourceHalfExtent - l.TilesY * 2f, l.TilesX * 2f, l.TilesY * 2f)
+        : new Rect2(-SourceHalfExtent, -SourceHalfExtent, SourceHalfExtent * 2, SourceHalfExtent * 2);
+    private readonly float[] _radii;
     private const float DragThreshold = 4f;
     private const float LargeScale = 2f;
 
@@ -28,8 +32,12 @@ public partial class Minimap : Control
     /// <summary>Điểm cần tới của nhiệm vụ cốt truyện đang làm: vẽ ngôi sao vàng, ra ngoài khung thì ghim ở mép.</summary>
     public Func<System.Collections.Generic.IReadOnlyList<Vector2>>? QuestTargets;
 
+    /// <summary>Địa hình đang nạp, để tô phần đất nối của bố cục liền mạch.</summary>
+    public Func<VLKT.World.TerrainData?>? Terrain;
+
     private Texture2D? _map;
-    private int _zoom = Radii.Length - 1;
+    private bool _mapComposed;
+    private int _zoom;
     private Vector2 _center;
     private Vector2 _playerPos;
     private bool _follow = true;
@@ -43,6 +51,8 @@ public partial class Minimap : Control
     public Minimap(float size = 200)
     {
         _baseSize = size;
+        _radii = new[] { 60f, 110f, 200f, 320f, Mathf.Max(_world.Size.X, _world.Size.Y) / 2 };
+        _zoom = _radii.Length - 1;
         CustomMinimumSize = new Vector2(size, size);
         MouseFilter = MouseFilterEnum.Stop;
         ClipContents = true;
@@ -73,8 +83,9 @@ public partial class Minimap : Control
     /// <summary>Giữ khung nhìn trong bản đồ; ở mức toàn bản đồ thì luôn ở giữa.</summary>
     private Vector2 ClampCenter(Vector2 c)
     {
-        float lim = Mathf.Max(0f, WorldHalfExtent - Radii[_zoom]);
-        return new Vector2(Mathf.Clamp(c.X, -lim, lim), Mathf.Clamp(c.Y, -lim, lim));
+        Vector2 mid = _world.GetCenter();
+        float limX = Mathf.Max(0f, _world.Size.X / 2 - _radii[_zoom]), limZ = Mathf.Max(0f, _world.Size.Y / 2 - _radii[_zoom]);
+        return new Vector2(Mathf.Clamp(c.X, mid.X - limX, mid.X + limX), Mathf.Clamp(c.Y, mid.Y - limZ, mid.Y + limZ));
     }
 
     private void AddZoomButton(string text, Vector2 pos, Action act)
@@ -87,7 +98,7 @@ public partial class Minimap : Control
 
     private void SetZoom(int z, Vector2? anchorLocal = null)
     {
-        int nz = Math.Clamp(z, 0, Radii.Length - 1);
+        int nz = Math.Clamp(z, 0, _radii.Length - 1);
         if (nz == _zoom) return;
         // Cuộn chuột: giữ điểm dưới con trỏ đứng yên (chỉ khi đang xem tự do).
         Vector2? anchorWorld = anchorLocal is { } al && !_follow ? ToWorld(al) : null;
@@ -95,7 +106,7 @@ public partial class Minimap : Control
         if (_follow) _center = ClampCenter(_playerPos);
         else if (anchorWorld is { } aw && anchorLocal is { } al2)
         {
-            float r = Radii[_zoom];
+            float r = _radii[_zoom];
             _center = ClampCenter(aw - new Vector2((al2.X - Size.X / 2) / Size.X * 2 * r, (al2.Y - Size.Y / 2) / Size.Y * 2 * r));
         }
         else _center = ClampCenter(_center);
@@ -104,6 +115,11 @@ public partial class Minimap : Control
 
     public void Tick()
     {
+        if (!_mapComposed && WorldLayout.Active is { } layout && _map != null && Terrain?.Invoke() is { } land)
+        {
+            _mapComposed = true;
+            _map = SeamlessMinimapImage.Compose(_map, layout, land);
+        }
         var me = Actors?.Invoke().Get(LocalKey?.Invoke() ?? "");
         if (me != null)
         {
@@ -117,13 +133,13 @@ public partial class Minimap : Control
 
     private Vector2 ToLocal(float wx, float wz)
     {
-        float r = Radii[_zoom];
+        float r = _radii[_zoom];
         return new Vector2((wx - _center.X) / (2 * r) * Size.X + Size.X / 2, (wz - _center.Y) / (2 * r) * Size.Y + Size.Y / 2);
     }
 
     private Vector2 ToWorld(Vector2 local)
     {
-        float r = Radii[_zoom];
+        float r = _radii[_zoom];
         return new Vector2((local.X - Size.X / 2) / Size.X * 2 * r + _center.X, (local.Y - Size.Y / 2) / Size.Y * 2 * r + _center.Y);
     }
 
@@ -132,9 +148,9 @@ public partial class Minimap : Control
         DrawRect(new Rect2(Vector2.Zero, Size), new Color(0.03f, 0.07f, 0.08f));
         if (_map != null)
         {
-            // Ảnh bản đồ phủ [-480, 480]; cắt và kéo giãn theo tầm nhìn hiện tại
-            var tl = ToLocal(-WorldHalfExtent, -WorldHalfExtent);
-            var br = ToLocal(WorldHalfExtent, WorldHalfExtent);
+            // Cắt và kéo giãn ảnh bản đồ theo tầm nhìn hiện tại
+            var tl = ToLocal(_world.Position.X, _world.Position.Y);
+            var br = ToLocal(_world.End.X, _world.End.Y);
             DrawTextureRect(_map, new Rect2(tl, br - tl), false);
         }
         DrawAreaLabel();
@@ -305,7 +321,7 @@ public partial class Minimap : Control
             if (_dragging)
             {
                 // Kéo bản đồ: khung nhìn đi ngược hướng chuột, thôi bám nhân vật.
-                float r = Radii[_zoom];
+                float r = _radii[_zoom];
                 _follow = false;
                 _center = ClampCenter(_center - new Vector2(mm.Relative.X / Size.X * 2 * r, mm.Relative.Y / Size.Y * 2 * r));
                 QueueRedraw();

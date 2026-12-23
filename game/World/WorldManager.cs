@@ -171,6 +171,7 @@ public partial class WorldManager : Node3D
 
     public override void _Ready()
     {
+        ApplyWorldLayout();
         _chunksRoot = new Node3D { Name = "TerrainChunks" };
         _doodadsRoot = new Node3D { Name = "Doodads" };
         _spawnsRoot = new Node3D { Name = "StaticSpawns" };
@@ -451,6 +452,7 @@ public partial class WorldManager : Node3D
         bool wantSemi = Array.IndexOf(OS.GetCmdlineUserArgs(), "wc3-terrain") < 0;
         _doodadMaterials = new DoodadSurfaceMaterials(
             wantSemi ? ModelTextureUpgrades.TryLoad(Path.Combine(RawDataDir, "textures", "models-semi")) : null);
+        MoveAssetsToLayout();
         IndexWorldAssetsByChunk();
         BuildWalkableSurfaces();
     }
@@ -595,7 +597,8 @@ public partial class WorldManager : Node3D
         }
 
         EnsureCoreNpcsPlaced();
-        if (LoadFullMap || zoneId == "toan_map")
+        // Bố cục liền mạch có thêm đất phía bắc và rộng hơn 15 × 15 chunk: luôn nạp dần quanh người chơi.
+        if (VLKT.Core.WorldLayout.Active == null && (LoadFullMap || zoneId == "toan_map"))
         {
             StreamChunkRect(0, 0, 14, 14);
         }
@@ -614,7 +617,7 @@ public partial class WorldManager : Node3D
     /// </summary>
     public void UpdateStreamingAround(float godotX, float godotZ)
     {
-        if (Terrain == null || LoadFullMap) return;
+        if (Terrain == null || (LoadFullMap && VLKT.Core.WorldLayout.Active == null)) return;
         float wx = godotX / TerrainData.Wc3ToGodotScale;
         float wy = -godotZ / TerrainData.Wc3ToGodotScale;
         var center = Wc3ToChunk(wx, wy);
@@ -690,6 +693,7 @@ public partial class WorldManager : Node3D
         for (int i = 0; i < coreNpcs.Length; i++)
         {
             var (id, name, nx, nz, glb) = coreNpcs[i];
+            (nx, nz) = MapPoint(nx, nz);
             float ny = Terrain.SampleHeightAtWorld(nx, nz);
             Vector3 pos = new(nx, ny, nz);
             var npcNode = CreateSpawnVisual($"NPC_{id}", name, glb, isFriendlyNpc: true, pos);
@@ -1063,6 +1067,7 @@ public partial class WorldManager : Node3D
             for (int i = 0; i < coreNpcs.Length; i++)
             {
                 var (id, name, nx, nz, glb) = coreNpcs[i];
+                (nx, nz) = MapPoint(nx, nz);
                 float ny = Terrain.SampleHeightAtWorld(nx, nz);
                 Vector3 pos = new(nx, ny, nz);
                 var npcNode = CreateSpawnVisual($"NPC_{id}", name, glb, isFriendlyNpc: true, pos);

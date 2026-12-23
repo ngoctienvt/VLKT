@@ -44,10 +44,12 @@ internal sealed class CityLanterns
         };
         foreach (var (x,z,dir) in anchors)
         {
-            var y = z > 341 && z < 347 && x > -283 && x < -273 ? land.SampleActorHeight(x,343.8f) : land.SampleActorHeight(x,z);
+            var at = SeamlessWorldSwitch.Map(x,z);
+            bool onBridge = z > 341 && z < 347 && x > -283 && x < -273;
+            var y = land.SampleActorHeight(at.X, onBridge ? SeamlessWorldSwitch.Map(x,343.8f).Y : at.Y);
             // Mép bậc gỗ Ngũ Độc nằm cao hơn đáy sông, ngoài vùng cầu đi được.
             if (z == 135.91f) y = -1.39f;
-            var stand = new Node3D { Position = new Vector3(x,y,z), Visible = false };
+            var stand = new Node3D { Position = new Vector3(at.X,y,at.Y), Visible = false };
             group.AddChild(stand);
             Part(stand, Rod(.068f,3.62f),_wood,0,1.81f);
             Part(stand, Rod(.14f,.35f),_bronze,0,.175f);

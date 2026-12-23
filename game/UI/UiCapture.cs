@@ -57,6 +57,8 @@ public partial class UiCapture : Node
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1706-thieu-lam-atmosphere", "captures"))
             : mode == "terrain"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2013-semi-realistic-terrain", "captures"))
+            : mode == "seamless"
+            ? Path.GetFullPath(Path.Combine(root, "..", "plans", "reports", "the-gioi-lien-mach"))
             : mode == "weapons"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2128-hero-weapons", "captures"))
             : mode == "hpbars"
@@ -492,6 +494,11 @@ public partial class UiCapture : Node
         if (_mode == "lighting")
         {
             LightingMaterialsCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "seamless")
+        {
+            SeamlessWorldCaptureSteps.Append(_steps, _main);
             return;
         }
         if (_mode == "terrain")
