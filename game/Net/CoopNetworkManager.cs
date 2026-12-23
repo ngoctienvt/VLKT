@@ -1755,7 +1755,7 @@ public partial class CoopNetworkManager : Node
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
         if (!Content.Skills.TryGetValue(skillId, out var sk)) return "Không tìm thấy kỹ năng.";
-        if (s.Entity.TryLearnSkill(sk, out string reason))
+        if (s.Entity.TryLearnSkill(sk, out string reason, s.Progression.TranPhaiBookLevel))
             return $"Đã nâng {sk.Name} lên cấp {s.Entity.SkillLevels[skillId]}!";
         // Thông báo lý do dùng tên kỹ năng thay cho mã nội bộ
         if (!string.IsNullOrEmpty(sk.PrereqSkillId) && Content.Skills.TryGetValue(sk.PrereqSkillId, out var pre))

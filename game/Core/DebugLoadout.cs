@@ -61,6 +61,7 @@ public static class DebugLoadout
         progression.KimXaTier = 6;
         progression.ChanKhi = 1_500_000;
         progression.SuMonPoints = 5000;
+        progression.TranPhaiBookLevel = 10;
 
         // 2. Entity identity, level, potentials, and base combat stats
         entity.SectId = sect.Id;

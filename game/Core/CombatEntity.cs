@@ -255,7 +255,8 @@ public sealed class CombatEntity
     public int SkillPointCostFor(SkillDefinition skill) =>
         SkillPointRules.CostFrom(skill, SkillLevels.GetValueOrDefault(skill.Id, 0));
 
-    public bool CanLearnSkill(SkillDefinition skill, out string reason)
+    /// <param name="tranPhaiBook">Cấp Trấn Phái Bảo Điển của nhân vật; chiêu Trấn Phái chỉ lên được tới cấp này.</param>
+    public bool CanLearnSkill(SkillDefinition skill, out string reason, int tranPhaiBook = 0)
     {
         if (skill.IsMatTich)
         {
@@ -268,6 +269,12 @@ public sealed class CombatEntity
         if (ChuyenSinh < needCs)
         {
             reason = skill.IsTranPhai ? "Kỹ năng Trấn Phái yêu cầu Chuyển Sinh 4." : $"Cần Chuyển Sinh {needCs}.";
+            return false;
+        }
+        // znP: chiêu Trấn Phái cấp n cần bảo điển cấp n.
+        if (skill.IsTranPhai && tranPhaiBook <= cur)
+        {
+            reason = $"Cần Trấn Phái Bảo Điển cấp {cur + 1} (hiện có cấp {tranPhaiBook}), kích hoạt và nâng cấp ở Chưởng Môn.";
             return false;
         }
         if (skill.RequiredLevelBase > 0)
@@ -291,9 +298,9 @@ public sealed class CombatEntity
         return true;
     }
 
-    public bool TryLearnSkill(SkillDefinition skill, out string reason)
+    public bool TryLearnSkill(SkillDefinition skill, out string reason, int tranPhaiBook = 0)
     {
-        if (!CanLearnSkill(skill, out reason)) return false;
+        if (!CanLearnSkill(skill, out reason, tranPhaiBook)) return false;
         int cost = SkillPointCostFor(skill);
         SkillPoints -= cost;
         SkillLevels[skill.Id] = SkillLevels.GetValueOrDefault(skill.Id, 0) + 1;

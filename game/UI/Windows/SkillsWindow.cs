@@ -76,7 +76,7 @@ public partial class SkillsWindow : GameWindow
             _canvas.SetWatermark(SectArt.Portrait(e.SectId));
             _canvas.Rebuild(skills, _main.Content, id => _main.Net.DoUiAction("skill", id));
         }
-        _canvas.Update(e, _main.Content);
+        _canvas.Update(e, _main.Content, s.Progression.TranPhaiBookLevel);
     }
 }
 
@@ -123,7 +123,7 @@ public partial class SkillTreeCanvas : Control
         var tp = columns.FirstOrDefault(c => c.Key == 3);
         if (tp != null)
         {
-            var head = ScreenKit.Text("✦ Trấn Phái (yêu cầu Chuyển Sinh 4)", VlktTheme.FontSmall, UiColors.Warn, true, HorizontalAlignment.Left);
+            var head = ScreenKit.Text("✦ Trấn Phái (yêu cầu Chuyển Sinh 4 và Trấn Phái Bảo Điển)", VlktTheme.FontSmall, UiColors.Warn, true, HorizontalAlignment.Left);
             head.Position = new Vector2(12, tranPhaiY); head.Size = new Vector2(Mathf.Max(x, 300), HeaderH);
             AddChild(head);
             int i = 0;
@@ -173,15 +173,14 @@ public partial class SkillTreeCanvas : Control
         if (!string.IsNullOrEmpty(k.PrereqSkillId) && byId.TryGetValue(k.PrereqSkillId, out var pre)) _links.Add((pre, k));
     }
 
-    public void Update(CombatEntity e, ContentDatabase content)
+    public void Update(CombatEntity e, ContentDatabase content, int tranPhaiBook)
     {
         _entity = e;
         foreach (var (id, slot) in _slots)
         {
             var k = content.Skills[id];
             int lv = e.SkillLevels.GetValueOrDefault(id, 0);
-            bool can = e.SkillPoints >= e.SkillPointCostFor(k) && e.CanLearnSkill(k, out _);
-            e.CanLearnSkill(k, out string reason);
+            bool can = e.CanLearnSkill(k, out string reason, tranPhaiBook);
             var icon = UiAssets.Load(k.IconPath);
             var frame = lv >= k.MaxLevel ? UiColors.GoldBright : can ? UiColors.Good : lv > 0 ? UiColors.JadeLight : UiColors.JadeDark;
             slot.SetContent(icon, k.Name[..1], frame, 0, 0, lv == 0);

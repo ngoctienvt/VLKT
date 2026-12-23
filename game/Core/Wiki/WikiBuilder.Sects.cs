@@ -94,6 +94,7 @@ public static partial class WikiBuilder
         var l = new List<string>();
         if (k.RequiredLevelBase > 0) l.Add($"cấp {k.RequiredLevelBase}" + (k.RequiredChuyenSinh > 0 ? $" chuyển sinh {k.RequiredChuyenSinh}" : ""));
         if (k.PrereqSkillId is { } pre && c.Db.Skills.TryGetValue(pre, out var p)) l.Add($"{p.Name} cấp {k.PrereqLevel}");
+        if (k.IsTranPhai) l.Add("Trấn Phái Bảo Điển cùng cấp (kích hoạt ở Chưởng Môn)");
         return l.Count > 0 ? "Cần " + string.Join(", ", l) : "";
     }
 

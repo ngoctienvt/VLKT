@@ -110,7 +110,8 @@ public class CoreTests
         Assert.True(hero.TryLearnSkill(sk2, out _));
 
         hero.ChuyenSinh = 4;
-        Assert.True(hero.TryLearnSkill(tp, out _));
+        Assert.False(hero.TryLearnSkill(tp, out _));
+        Assert.True(hero.TryLearnSkill(tp, out _, 1));
     }
 
     [Fact]

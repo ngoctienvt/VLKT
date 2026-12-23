@@ -19,7 +19,7 @@ public class SkillPointResetTests
     public void Reset_ReturnsTheRealCostOfEverySlot()
     {
         var hero = Hero(100, 4, SkillPointRules.Budget(100, 4));
-        void Learn(int slot, int times) { for (int i = 0; i < times; i++) Assert.True(hero.TryLearnSkill(Skill(slot), out string why), why); }
+        void Learn(int slot, int times) { for (int i = 0; i < times; i++) Assert.True(hero.TryLearnSkill(Skill(slot), out string why, tranPhaiBook: 2), why); }
         Learn(1, 9); Learn(2, 10); Learn(3, 3); Learn(7, 3); Learn(11, 4); Learn(13, 2);
         // 9×1 + 10×2 + 3×2 + 3×2 + 4×5 + 2×8 (ô 1 có sẵn cấp 1)
         Assert.Equal(344 - 77, hero.SkillPoints);
@@ -40,6 +40,21 @@ public class SkillPointResetTests
         Assert.Equal(104, hero.SkillPoints);
         Assert.Equal(0, SkillPointRules.RestoreMissing(hero, Db.Value.Skills, Free));
         Assert.Equal(0, SkillPointRules.RestoreMissing(Hero(1, 0, 5), Db.Value.Skills, Free));
+    }
+
+    [Fact]
+    public void TranPhaiSkill_NeverPassesTheBookLevel()
+    {
+        var hero = Hero(100, 4, 100);
+        Assert.False(hero.TryLearnSkill(Skill(13), out string why));
+        Assert.Contains("Bảo Điển cấp 1", why);
+        Assert.True(hero.TryLearnSkill(Skill(13), out why, 1), why);
+        Assert.False(hero.TryLearnSkill(Skill(13), out why, 1));
+        Assert.Contains("Bảo Điển cấp 2", why);
+        Assert.Equal((92, 1), (hero.SkillPoints, hero.SkillLevels["cai_bang_ty_13"]));   // 8 điểm một cấp
+        hero.SkillLevels["cai_bang_ty_13"] = 5;                                          // học từ trước khi có điều kiện sách: giữ nguyên
+        Assert.False(hero.CanLearnSkill(Skill(13), out _, 5));
+        Assert.True(hero.CanLearnSkill(Skill(13), out why, 6), why);
     }
 
     [Fact]
