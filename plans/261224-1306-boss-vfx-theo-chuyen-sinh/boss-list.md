@@ -1,6 +1,6 @@
 # Danh sách boss theo chuyển sinh gốc
 
-[Kế hoạch](plan.md) · 24/12/2026. Mỗi ô ghi số bước gốc trước override. Dấu — là thiếu slot. Số 0 là có kỹ năng nhưng chưa có bước VFX. CS0 và CS1 đã gắn hiệu ứng, xem tiến độ trong kế hoạch.
+[Kế hoạch](plan.md) · 24/12/2026. Mỗi ô ghi số bước gốc trước override. Dấu — là thiếu slot. Số 0 là có kỹ năng nhưng chưa có bước VFX. CS0–12 đã gắn hiệu ứng, xem tiến độ trong kế hoạch.
 
 |CS|Cấp|ID|Boss|instant|line|point|attack|
 |---:|---:|---|---|---:|---:|---:|---:|

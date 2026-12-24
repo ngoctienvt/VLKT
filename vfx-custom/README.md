@@ -41,6 +41,10 @@ Xem buff trong phòng thử: `debuffs=id,id` (lên mục tiêu), `buffs=id,id` (
 
 ## Không có hình dự phòng
 
+Đòn thường boss dùng preset thuộc `PetStrikePreset` và `tint` RGB sáu chữ số cho tia lửa khi trúng. Mỗi boss có cặp preset và màu riêng. `pet_venom` là hiệu ứng bám thân cho buff độc. Dùng `pet_spit` hoặc `pet_sting` cho đòn trúng. Bật `VLKT_FXDEBUG=1` để xem log `[BOSS_HIT]`.
+
+Kiểm tra đồng bộ bằng bản Debug với `Godot --headless --path game res://VfxLab.tscn -- boss-sync`. Phòng thử dùng hai peer ENet trên 127.0.0.1 cổng UDP 27861. Kiểm tra kết quả `[BOSS_SYNC]`, năm dòng `[SKILL_SYNC]` và mã thoát 0. Phép thử không cần tài khoản hay tệp lưu.
+
 Chiêu, bẫy, đạn hay thú thiếu hình thì game không vẽ gì, chỉ hiện số sát thương và ghi `[VFX] thiếu hình: <mã>` vào nhật ký (castall-smoke in danh sách ở dòng `[CASTALL_VFX]`). `VfxCoverageTests` báo đỏ kèm tên khi một chiêu chủ động, thú hoặc boss chưa có hình riêng; bị động thì không cần hình.
 
 Hình bù cho chiêu lẻ: `hero_spirit`, `phantom_spirit`, `blossom_wind` (9,375 m), `ink_vanish`, `ink_shadow`, `ink_cleave` (3,125 m), `ink_hit`, `golden_palm`, `dragon_claw`.
