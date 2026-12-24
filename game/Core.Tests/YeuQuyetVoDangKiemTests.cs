@@ -112,12 +112,12 @@ public class YeuQuyetVoDangKiemTests
         hero.FreeCasting = false;
         hero.SkillLevels["vo_dang_13"] = 1;
         double cost = Db.Skills["vo_dang_13"].ManaAtLevel(1);
-        hero.CurrentMp = cost + 66 * 300;
+        hero.CurrentMp = cost + 70 * 300;
         var waves = new HashSet<int>();
         w.OnStrike += r => { if (r.EffectIndex == 1) waves.Add(r.Wave); };
         Assert.True(w.TryCast(hero, Db.Skills["vo_dang_13"], null, 5, 0, out _, out var err), err);
-        Assert.Equal(21 + 1e-6, w.ChannelOf(hero)!.Hold, 6);
-        CombatTestKit.Run(w, hero, all.Skip(1), 21.3);
+        Assert.Equal(70 * 10 * .03125, w.ChannelOf(hero)!.Hold, 6);
+        CombatTestKit.Run(w, hero, all.Skip(1), 23);
         Assert.Equal(66, waves.Count);
         Assert.Equal(0, hero.CurrentMp, 6);
         Assert.False(w.IsChanneling(hero));

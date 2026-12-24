@@ -526,7 +526,7 @@
         "dao",
         "kim"
       ],
-      "range": 14.0625,
+      "range": 14.84375,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Kim",
@@ -550,7 +550,7 @@
             ],
             "anglesRelative": true,
             "speed": 15,
-            "distance": 14.0625,
+            "distance": 14.84375,
             "stopRadius": 1.5625,
             "endModel": "TLTG_BuddhistRoar.mdl",
             "endModels": [
@@ -573,7 +573,7 @@
           "element": "Kim",
           "statScale": 0,
           "lineWidth": 3.125,
-          "length": 14.0625,
+          "length": 14.84375,
           "missileStartOffset": 0.78125,
           "travelSpeed": 15,
           "stopOnFirstHit": true,
@@ -604,8 +604,11 @@
           ],
           "sources": {
             "missile": "jass:zm1/sGu1 start +50wc3, zz1d=$384=900wc3=14.0625m, iLbf=30wc3/flaj=15m/s, dừng khi gặp địch trong $64=100wc3 rồi nổ zmo",
-            "proc": "jass:zm1 ysdc=L+7 cap80 → *2.0"
-          }
+            "proc": "jass:zm1 ysdc=L+7 cap80 → *2.0",
+            "flight": "jass:zm1/sGu1 xuất phát 50wc3, 30wc3/flaj, 30 bước, đĩa r100"
+          },
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {

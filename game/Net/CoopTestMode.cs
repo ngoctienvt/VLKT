@@ -275,7 +275,9 @@ public partial class CoopNetworkManager
             Combat.OnStrike += OnStrike;
             Combat.OnSummon += OnSummoned;
             run.Total++;
-            if (!Combat.TryCast(s.Entity, skill, target, target.X, target.Z, out var res, out var err) || res == null)
+            // Chiêu chỉ nhận đồng đội (Linh Cổ): bài thử một người thì thi triển lên chính mình.
+            var aim = skill.Cast?.Targeting == SkillTargeting.Ally ? s.Entity : target;
+            if (!Combat.TryCast(s.Entity, skill, aim, aim.X, aim.Z, out var res, out var err) || res == null)
             {
                 run.Failures.Add($"{skill.Id} {skill.Name}: không thi triển được ({err})");
                 Combat.OnStrike -= OnStrike; Combat.OnSummon -= OnSummoned; return;

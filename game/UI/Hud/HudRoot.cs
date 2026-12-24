@@ -17,15 +17,18 @@ public partial class HudRoot : Control
     /// <summary>Bề rộng chung của cột trên-phải: giờ, Chiến Tích, nhiệm vụ.</summary>
     public const int RightColumnWidth = 248;
     private const int MinimapWidth = 208;
+    private const float BossInfoLeft = 268, BossInfoTop = 136;
 
     public PlayerFrame Player { get; } = new();
     public PartyFrames Party { get; } = new();
     public TargetFrame Target { get; } = new();
+    public BossInfoPanel BossInfo { get; } = new();
     public MinimapPanel MapPanel { get; } = new(MinimapWidth);
     public Minimap Map => MapPanel.Map;
     public ZoneInfoPanel Zone { get; } = new();
     public BossDpsBoard BossDps { get; } = new();
     public QuestTracker Quests { get; } = new();
+    public AutoStatusPanel AutoStatus { get; } = new();
     public ChatBox Chat { get; } = new();
     public CastBar Cast { get; } = new();
     public ActionBar Actions { get; } = new();
@@ -98,7 +101,7 @@ public partial class HudRoot : Control
 
         var trBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ShrinkBegin };
         trBox.AddThemeConstantOverride("separation", 6);
-        foreach (Control c in new Control[] { Zone, BossDps, Quests }) { c.SizeFlagsHorizontal = SizeFlags.ShrinkEnd; trBox.AddChild(c); }
+        foreach (Control c in new Control[] { Zone, BossDps, Quests, AutoStatus }) { c.SizeFlagsHorizontal = SizeFlags.ShrinkEnd; trBox.AddChild(c); }
         topRow.AddChild(trBox);
         hudStack.AddChild(topRow);
 
@@ -137,6 +140,9 @@ public partial class HudRoot : Control
 
         bottomDock.AddChild(bottomRow);
         hudStack.AddChild(bottomDock);
+        // Cẩm nang boss đứng cạnh cột trái, dưới khung mục tiêu, để giữa màn trống cho trận đánh
+        BossInfo.Position = new Vector2(BossInfoLeft, BossInfoTop);
+        hudStack.AddChild(BossInfo);
         // Hàng đáy tràn khỏi cạnh phải khi tổng bề rộng tối thiểu vượt chiều rộng logic của cửa sổ:
         // báo bề rộng thực tế cho UiSettings để thang giao diện co lại vừa màn hình.
         bottomRow.MinimumSizeChanged += () => SyncRequiredHudWidth(bottomRow);
@@ -160,11 +166,20 @@ public partial class HudRoot : Control
         Actions.OpenAutoWindow = () => _main.Ui.Windows.Toggle("autoplay");
         Actions.LayoutChanged = () => Actions.Layout.Save(_hotbarPath);
         Quests.SuMonTravel = to => _main.Net.DoUiAction("su_mon_go", to);
+        Quests.AutoRunning = () => _main.AutoPlay.ActiveTask == VLKT.Core.AutoPlay.AutoTaskKind.SuMon;
+        Quests.ToggleAuto = () =>
+        {
+            if (_main.AutoPlay.ActiveTask == VLKT.Core.AutoPlay.AutoTaskKind.SuMon) _main.AutoPlay.StopTask();
+            else _main.AutoPlay.StartTask(VLKT.Core.AutoPlay.AutoTaskKind.SuMon);
+        };
+        Party.ToggleFollow = (id, name) => _main.AutoPlay.ToggleFollow(id, name);
+        Party.IsFollowing = id => _main.AutoPlay.IsFollowing(id);
         Quests.OnClicked = () => OnMenu?.Invoke("quests");
         HoatBat.Open = () => OnMenu?.Invoke("hoatbat");
         Zone.Rows = () => _main.Net.ChienTich;
         Zone.Power = s => _main.Net.PowerOf(s).Total;
         BossDps.OpenDetails = playerId => { if (_main.Ui.Windows.Open("boss_dps") is BossDpsWindow w) w.ShowPlayer(playerId); };
+        BossInfo.OpenWiki = unit => { if (_main.Ui.Windows.Open("wiki") is WikiWindow w) w.Go(VLKT.Core.Wiki.WikiBuilder.BossId(unit)); };
         _main.Net.OnBossMetersChanged += RefreshBossDps;
         TreeExiting += () => _main.Net.OnBossMetersChanged -= RefreshBossDps;
         Quests.PlayerPos = () => _main.ActorInfos.Get(_main.LocalPeerKey) is { } me ? new Vector2(me.X, me.Z) : null;
@@ -222,11 +237,13 @@ public partial class HudRoot : Control
         Player.SetStamina(_main.LocalStamina);
         Party.Refresh(actors, local);
         Target.Refresh(actors, _main.SelectedEntityId);
+        BossInfo.Refresh(actors, _main.SelectedEntityId, _main.Content);
         MapPanel.SetArea(UiTextFormatter.Zone(s.ZoneId));
         Zone.Refresh(s, _main.Net.LocalDungeonState);
         BossDps.RefreshDungeon(_main.Net.LocalDungeonState, s.ZoneId);
         if (Quests.Guide == null && _main.World.WorldSpawns != null) Quests.Guide = new StoryQuestGuide(_main.Content, _main.World.WorldSpawns);
         Quests.Refresh(s, _main.Content);
+        AutoStatus.Refresh(_main.AutoPlay);
         Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId, _main.AutoPlay.State.Sequence.BossActive);
         Resources.Refresh(s);
         Exp.Refresh(s);
@@ -244,7 +261,9 @@ public partial class HudRoot : Control
 
     public void SetTarget(string key)
     {
-        if (_session != null) Target.Refresh(_main.ActorInfos, key);
+        if (_session == null) return;
+        Target.Refresh(_main.ActorInfos, key);
+        BossInfo.Refresh(_main.ActorInfos, key, _main.Content);
     }
 
     public override void _Process(double delta)

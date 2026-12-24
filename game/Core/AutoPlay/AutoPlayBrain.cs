@@ -14,14 +14,22 @@ public static class AutoPlayBrain
     /// <summary>Chờ niệm chiêu tối đa bao lâu trước khi Auto ra lệnh khác (kênh dài nhất đã port ~15 s).</summary>
     public const double MaxChannelWaitSeconds = 20.0;
 
-    public static AutoIntent Decide(
+    public static AutoIntent Decide(AutoPlaySnapshot snap, AutoPlayConfig config, AutoBranchPreset? preset, AutoPlayState state)
+    {
+        var intent = DecideStep(snap, config, preset, state);
+        return config.Tier == AutoPlayTier.Afk ? AutoDangerRules.Guard(intent, snap, state) : intent;
+    }
+
+    private static AutoIntent DecideStep(
         AutoPlaySnapshot snap,
         AutoPlayConfig config,
         AutoBranchPreset? preset,
         AutoPlayState state)
     {
-        if (config.Tier == AutoPlayTier.Off || !snap.Self.IsAlive)
-            return AutoIntent.None();
+        if (config.Tier == AutoPlayTier.Off) return AutoIntent.None();
+        var task = AutoTaskRules.Active(config) == AutoTaskKind.Stay ? null : state.Task;
+        if (!snap.Self.IsAlive) return task?.WhenDead(snap) ?? AutoIntent.None();
+        task?.Prepare(snap, config, state);
 
         // Xác định mục tiêu hiện tại:
         // Mức 2 (Chiến đấu): CHỈ lấy mục tiêu người chơi đang chọn. Không tự chọn, không di chuyển.
@@ -41,13 +49,22 @@ public static class AutoPlayBrain
         var survival = AutoSurvivalRules.Decide(snap, config);
         if (survival != null)
         {
-            bool inManualGrace = (snap.NowSeconds - snap.LastManualInputSeconds) < ManualGraceSeconds;
+            bool inManualGrace = (snap.NowSeconds - snap.LastManualInputSeconds) < AutoTaskRules.ManualGrace(config);
+            if (survival.Kind == AutoIntentKind.UsePotion) state.Pull.NotePotion();
             if (survival.Kind == AutoIntentKind.UsePotion || !inManualGrace)
                 return survival;
         }
 
         if (config.Tier == AutoPlayTier.Survival)
             return AutoIntent.None();
+
+        // Đứng trong vùng sắp nổ: ra ngoài trước đã (đang niệm mà còn khoẻ thì niệm nốt)
+        if (config.Tier == AutoPlayTier.Afk && snap.NowSeconds - snap.LastManualInputSeconds >= AutoTaskRules.ManualGrace(config)
+            && AutoDangerRules.Decide(snap, state) is { } dodge)
+        {
+            state.Pull.Cancel();
+            return dodge;
+        }
 
         // Đang niệm chiêu (Cổ thuật 1,5 s, múa, vận công...): mọi lệnh đánh/đi/chiêu khác đều cắt ngang nó,
         // chiêu mất trắng mà vẫn tốn nội lực. Chờ niệm xong; thuốc ở bước sinh tồn trên vẫn được dùng.
@@ -61,14 +78,21 @@ public static class AutoPlayBrain
         }
 
         // Trong 0,3s sau khi người chơi bấm tay: không gửi lệnh chiêu/di chuyển
-        if ((snap.NowSeconds - snap.LastManualInputSeconds) < ManualGraceSeconds)
+        if ((snap.NowSeconds - snap.LastManualInputSeconds) < AutoTaskRules.ManualGrace(config))
             return AutoIntent.None("Nhường thao tác tay");
 
         // 1a. Mức 3: kiểm tra rút về neo và dừng nếu hết thuốc + máu nguy hiểm
-        if (config.Tier == AutoPlayTier.Afk)
+        if (AutoTaskRules.Active(config) == AutoTaskKind.Stay && config.Tier == AutoPlayTier.Afk)
         {
             var retreat = AutoMovementRules.CheckRetreatAndStop(snap, config, state);
             if (retreat != null) return retreat;
+        }
+
+        // Việc đang làm: đi đường, nói chuyện, nghỉ... null nghĩa là tới lúc đánh
+        if (task?.Decide(snap, config, state) is { } taskIntent)
+        {
+            if (state.Pull.Stage != AutoPullStage.None) state.Pull.Cancel();
+            return taskIntent;
         }
 
         string warnKey = "", warnMsg = "";
@@ -128,6 +152,7 @@ public static class AutoPlayBrain
         {
             if (config.Tier == AutoPlayTier.Afk)
             {
+                if (task?.Idle(snap, config, state) is { } idle) return idle;
                 var lootIntent = AutoMovementRules.TryPickupLoot(snap, config, state);
                 if (lootIntent != null) return lootIntent;
 
@@ -137,8 +162,12 @@ public static class AutoPlayBrain
             return AutoIntent.None("Chưa có mục tiêu", warnKey, warnMsg);
         }
 
-        // 6. Mức 3: di chuyển vào tầm đánh nếu mục tiêu còn xa
-        if (config.Tier == AutoPlayTier.Afk)
+        // 5b. Gom quái cho chiêu diện rộng: trong lúc gom không đánh lẻ, không tiếp cận từng con
+        var pullIntent = AutoPullRules.Decide(snap, config, preset, state, target);
+        if (pullIntent != null) return pullIntent;
+
+        // 6. Mức 3: di chuyển vào tầm đánh nếu mục tiêu còn xa (trừ khi đứng đây đã đánh lan được cả đám)
+        if (config.Tier == AutoPlayTier.Afk && (custom || !AutoRotationRules.HasReadyAoe(snap, config, preset, target)))
         {
             var moveIntent = AutoMovementRules.DecideMoveToTarget(snap, config, preset, state, target,
                 custom ? sequence.NextRange(snap.Self) : double.PositiveInfinity);

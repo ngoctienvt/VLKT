@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using VLKT.Core;
 using Xunit;
 
@@ -46,6 +47,54 @@ public class VfxCoverageTests
     {
         var list = missing.ToList();
         Assert.True(list.Count == 0, $"{list.Count} {what}: {string.Join(", ", list)}");
+    }
+
+    [Fact]
+    public void Early_boss_art_resolves_on_actual_steps_and_keeps_warning_models()
+    {
+        var art = VfxOverrideSet.Load(Path.Combine(TestPaths.RepoRoot, "vfx-custom"));
+        // ApplyTo rewrites model references. Keep the shared combat catalog untouched.
+        var kits = JsonSerializer.Deserialize<List<MobSkillKitDef>>(
+            File.ReadAllText(Path.Combine(TestPaths.ContentDir, "mob-skills.json")),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true,
+                Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } })!.ToDictionary(k => k.UnitId);
+        var bosses = Content.Sandbox!.Units.Values.Where(u => u.IsBoss && u.ChuyenSinh <= 1).ToArray();
+        Assert.NotEmpty(bosses);
+        art.ApplyTo(kits.Values.SelectMany(k => k.All()));
+        foreach (var boss in bosses)
+        {
+            var kit = kits.GetValueOrDefault(boss.UnitId);
+            if (kit == null || kit.Attack?.Vfx.Archetype == "NoVisual")
+                Assert.StartsWith("pet_", art.Events[boss.UnitId + ":attack"].Preset);
+            if (kit == null) continue;
+            foreach (var skill in kit.All())
+            {
+                if (skill.Vfx.Archetype == "NoVisual") continue;
+                if (skill.Effects.FirstOrDefault()?.DashStep > 0 && skill.Vfx.CastModel != "")
+                {
+                    Assert.Contains(skill.Id + ":landing", art.Events.Keys);
+                    continue;
+                }
+                var steps = skill.Vfx.Steps.Where(s => s.Model.StartsWith("@" + skill.Id + "#")).ToArray();
+                Assert.True(steps.Length > 0, skill.Id);
+                foreach (var step in steps)
+                {
+                    var effect = art.Resolve(step.Model, true, out string original);
+                    Assert.NotNull(effect);
+                    Assert.Equal("preset", effect.Kind);
+                    Assert.DoesNotContain(original, new[] { "BossCastPoint.mdl", "BossCastLine.mdl" });
+                    if (step.Kind is "wave" or "pulse" or "launch")
+                        Assert.InRange(step.EffectIndex, 0, skill.Effects.Count - 1);
+                }
+            }
+        }
+        var sample = kits["n05S"].Line!;
+        var launch = Assert.Single(sample.Vfx.Steps, s => s.Kind == "launch");
+        Assert.Equal("crescent_tide", art.Resolve(launch.Model, true, out _)!.Preset);
+        Assert.Null(art.Resolve(launch.Model, false, out string fallback));
+        Assert.Equal("NMD_tuyykhuc.mdl", fallback);
+        Assert.Equal(3.125, sample.Effects[0].LineWidth);
+        Assert.Equal(new double[] { 0, -45, 45 }, sample.Effects[0].BranchAnglesDeg);
     }
 
     [Fact]

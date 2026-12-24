@@ -83,7 +83,8 @@ public sealed class MobSkillTests
         Run(w, hero, d, 0.7 + 14 * 0.2 + 2.0);
         var missiles = strikes.GroupBy(s => s.StrikeIndex).ToList();
         Assert.Equal(15, missiles.Count);
-        Assert.All(missiles, g => Assert.Equal(12.5, double.Hypot(g.First().X - front.X, g.First().Z - front.Z), 6));
+        // Bản ghi đầu là đầu đạn sau bước bay thứ nhất: 800 − 20wc3 cách tâm.
+        Assert.All(missiles, g => Assert.Equal(12.5 - 0.3125, double.Hypot(g.First().X - front.X, g.First().Z - front.Z), 6));
         Assert.All(missiles, g => Assert.Equal(1, g.SelectMany(s => s.Hits).Count(h => h.VictimId == "front")));
     }
 
@@ -96,10 +97,10 @@ public sealed class MobSkillTests
         w.OnStrike += s => { foreach (var h in s.Hits) hits.Add((w.Time, h.VictimId)); };
         Assert.True(w.TryCast(hero, skill, d.First(x => x.Id == "front"), 0, 0, out _, out _));
         Run(w, hero, d, 3.0, 0.01);
-        // front_far ở 12 m: tâm đạn tới 12 − 1,5625 m sau 0,5 s chờ + 10,4375 / 10 m/s ≈ 1,54 s.
+        // front_far ở 768wc3: oDg91 bay 20wc3/nhịp, bước 34 mới vào r100, tức (16 + 34) × 0,03125 = 1,5625 s.
         var far = hits.Where(h => h.id == "front_far").ToList();
-        // Ba đạn (lệch 0, ±1,5625 m) cùng chạm: mỗi đạn có nhóm trúng riêng như z2L.
-        Assert.Equal(3, far.Count);
+        // Đạn lệch ±100wc3 chỉ chạm khi tâm ngang hẳn mục tiêu; bước gần nhất là 760wc3 nên trượt.
+        Assert.Single(far);
         Assert.All(far, h => Assert.InRange(h.t, 1.50, 1.60));
         Assert.InRange(hits.First(h => h.id == "front").t, 0.70, 0.80);
     }

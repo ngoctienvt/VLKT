@@ -1,0 +1,47 @@
+{
+  "functionName": "zgA",
+  "template": "area",
+  "jass": "zgA → vj8h3: 5 giây boss tăng 10000 né tránh, 10000 chính xác và 75% kháng độc",
+  "targeting": "self",
+  "effect": {
+    "shape": "SelfCircle",
+    "kind": "ApplyBuff",
+    "targetTeam": "Self",
+    "radius": 0.1,
+    "feMult": 0,
+    "buff": {
+      "id": "boss_zgA_anh_buu",
+      "name": "Ảnh bộ: né tránh, chính xác, kháng độc",
+      "isDebuff": false,
+      "duration": 5,
+      "modifiers": [
+        {
+          "source": "boss_zgA_anh_buu",
+          "stat": "NeTranh",
+          "value": 10000
+        },
+        {
+          "source": "boss_zgA_anh_buu",
+          "stat": "ChinhXac",
+          "value": 10000
+        },
+        {
+          "source": "boss_zgA_anh_buu",
+          "stat": "KhangDocPct",
+          "value": 0.75
+        }
+      ]
+    }
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "VDB_thieuameffect.mdl",
+      "anchor": "caster",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "buff": "jass:zgA z8m(ED,10000) z8m(E6,10000) z8m(oQ,.75), R2I(5/flaj)"
+  }
+}

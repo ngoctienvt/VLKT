@@ -110,6 +110,8 @@ public sealed class VfxStep
     public double StopRadius { get; set; }
     public double Scale { get; set; } = 1.0;
     public string EndModel { get; set; } = "";
+    /// <summary>Giữ EndModel chừng này giây (vùng còn tác dụng); 0 = diễn một lần.</summary>
+    public double EndHold { get; set; }
     /// <summary>sweep: các model đặt thêm tại điểm dừng cùng EndModel (map gốc zmo: TLTG_effect2 + effect1 + BuddhistRoar).</summary>
     public List<string> EndModels { get; set; } = new();
     public List<double> BranchAngles { get; set; } = new();
@@ -171,6 +173,11 @@ public sealed class ProcDef
     public double BonusHealPctMaxHp { get; set; }
     public double StunSeconds { get; set; }
     public int ExtraWaves { get; set; }
+    /// <summary>Các đòn đánh tiếp trên nạn nhân (WavesRepeatOnVictim) mang hệ Quang; đòn đầu giữ hệ cũ (zEO: SwU = T7).</summary>
+    public bool VictimRepeatsQuang { get; set; }
+    /// <summary>Đòn chạm đầu tiên × hệ số này khi nạn nhân cách tâm đạn ≤ NearHitRadius (m) (iM80c: mH = 2 trong 300wc3).</summary>
+    public double NearHitMult { get; set; } = 1.0;
+    public double NearHitRadius { get; set; }
     /// <summary>Đợt đạn phóng (ProcPerWave + LaunchFacingJitterDeg) phát động thì thay bằng các đạn lệch các góc này so với hướng nhân vật (Tùy Ý Khúc ±10/30/50).</summary>
     public List<double> FanAnglesDeg { get; set; } = new();
     public double ExtraDuration { get; set; }

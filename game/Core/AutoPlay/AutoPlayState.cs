@@ -12,6 +12,14 @@ public sealed class AutoPlayState
     /// <summary>Lúc Auto bắt đầu thấy nhân vật đang niệm chiêu (-1 = không niệm).</summary>
     public double ChannelSinceSeconds { get; set; } = -1;
     public AutoSequence Sequence { get; } = new();
+    /// <summary>Bộ lọc mục tiêu của việc đang làm.</summary>
+    public AutoTargetFilter Filter { get; set; } = AutoTargetFilter.None;
+    /// <summary>Việc đang làm; null = treo máy tại chỗ.</summary>
+    public IAutoTask? Task { get; set; }
+    /// <summary>Lượt gom quái đang chạy và số con mỗi lượt đã tự chỉnh.</summary>
+    public AutoPullState Pull { get; } = new();
+    /// <summary>Các vùng đang báo trước sẽ gây sát thương.</summary>
+    public List<DangerZone> Dangers { get; } = new();
     public bool HasAnchor { get; private set; }
     public double AnchorX { get; private set; }
     public double AnchorZ { get; private set; }
@@ -53,6 +61,10 @@ public sealed class AutoPlayState
     public void ResetSession()
     {
         Sequence.Reset();
+        Filter = AutoTargetFilter.None;
+        Pull.Reset();
+        Task = null;
+        Dangers.Clear();
         ChannelSinceSeconds = -1;
         ClearAnchor();
         LastCombatTargetId = "";

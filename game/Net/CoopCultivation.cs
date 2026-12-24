@@ -123,7 +123,7 @@ public partial class CoopNetworkManager
                 (float)Tribulation.WarnSeconds, "#66c8ff"),
             bolt =>
             {
-                BroadcastDungeonTelegraph(BoltShape, (float)bolt.X, (float)bolt.Z, 1, 1, 1);
+                BroadcastDungeonTelegraph(BoltShape, (float)bolt.X, (float)bolt.Z, 1, 1, 1, danger: false);
                 foreach (var o in people)
                 {
                     // Đang lướt Khinh Công thì né được như mọi đòn khác

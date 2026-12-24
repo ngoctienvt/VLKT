@@ -38,7 +38,7 @@ public sealed class BossRemainingHandlersTests
         Assert.Equal(DamageKind.Physical, e.DamageKind);
         Assert.Equal(1200d / 64, e.Length, 8);
         Assert.Equal(30d / 64 / (1d / 32), e.TravelSpeed, 8);
-        Assert.Equal(100d / 64, e.LineWidth, 8);
+        Assert.Equal(2 * 100d / 64, e.LineWidth, 8); // bán kính quét 100wc3
         Assert.Equal(-900d / 64, e.RandomOriginAlongMin, 8);
         Assert.Equal(700d / 64, e.RandomOriginAlongMax, 8);
         Assert.Equal(200d / 64, e.RandomOriginAlongStep, 8);

@@ -21,7 +21,10 @@ public class BossMovingZoneBatchTests
         Assert.True(effect.SampleMissileDisc);
         Assert.Equal(SkillShape.Line, effect.Shape);
         Assert.True(effect.TravelSpeed > 0);
-        Assert.Equal(.5, Assert.Single(effect.HitBuffs).Duration, 8);
+        Assert.Empty(effect.HitBuffs); // zzy là đẩy lùi, không phải Choáng
+        Assert.Equal((200d / 64, .5), (effect.KnockbackDistance, effect.KnockbackSeconds));
+        var extra = Assert.Single(effect.OnHit); // zFp: thêm 3 đòn, mỗi đòn cách 4 nhịp flaj
+        Assert.Equal((3, .125, .125), (extra.Waves, extra.WaveInterval, extra.Delay));
 
         var (world, boss, targets) = CombatTestKit.Setup(skill);
         var victim = targets[0];
@@ -41,7 +44,7 @@ public class BossMovingZoneBatchTests
         Assert.Single(first.Hits);
         Assert.Equal(130d / 64, first.X, 8);
         for (int i = 0; i < 30; i++) world.Tick(1d / 32);
-        Assert.Equal(1, strikes.Sum(s => s.Hits.Count));
+        Assert.Equal(1 + 3, strikes.Sum(s => s.Hits.Count)); // một lần trúng đạn và 3 đòn zFp
         Assert.Equal(0, world.PendingCount);
     }
 }

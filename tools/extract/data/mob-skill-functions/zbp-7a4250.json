@@ -1,0 +1,24 @@
+{
+  "functionName": "zBP",
+  "template": "sect",
+  "sectSkill": "minh_giao_05",
+  "targeting": "unit",
+  "jass": "zBP → pX908 (Thiên Kiếp Phần bản boss): 10 nhịp FE ngoại hệ Hỏa mỗi 1s lên mục tiêu",
+  "effect": {
+    "waves": 10,
+    "ignoreDodge": false,
+    "procs": []
+  },
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "LargeBuildingFire1.mdl",
+      "at": 1,
+      "every": 1,
+      "repeat": 10
+    }
+  ],
+  "sources": {
+    "damage": "jass:pX908 VrK fW FE f4, F9=10, mỗi 32 flaj"
+  }
+}

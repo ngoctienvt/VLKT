@@ -1,0 +1,40 @@
+{
+  "functionName": "zoH",
+  "template": "sect",
+  "sectSkill": "duong_gia_11",
+  "skipChannel": true,
+  "targeting": "self",
+  "jass": "zoH → nb2tk (Dương Gia Ngự Mã Thương bản boss): sau 13 flaj nổ r500wc3 quanh chỗ boss thi triển: FE ngoại, Làm chậm 100%/4s; Địa Động Sơn Dao 7%: ×1.7, đẩy lùi 200wc3/0.5s",
+  "effect": {
+    "delay": 0.40625,
+    "element": null,
+    "fireOnInterrupt": false,
+    "hitBuffs": [
+      {
+        "id": "slow_boss_zoH",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 4,
+        "modifiers": [
+          {
+            "source": "slow_boss_zoH",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zoH",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      }
+    ],
+    "onHit": []
+  },
+  "sources": {
+    "timer": "jass:nb2tk Dpa=13 flaj, boss không giữ lệnh avatar nên nổ ngay nhịp đầu",
+    "damage": "jass:nb2tk VrK fW FE z8c, zzT DpW=100/4s, zzy 200/.5 khi phát động"
+  }
+}

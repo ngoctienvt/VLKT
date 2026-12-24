@@ -11,14 +11,7 @@
       "fn": "z2E",
       "feCoef": 16,
       "targeting": "point",
-      "feSource": "jass:z0K n0BS: 3 calls z2E, FE ×16",
-      "effect": {
-        "branchAnglesDeg": [
-          0,
-          -15,
-          15
-        ]
-      }
+      "feSource": "jass:z0K n0BS: 3 calls z2E, FE ×16"
     },
     "point": {
       "fn": "z2z",

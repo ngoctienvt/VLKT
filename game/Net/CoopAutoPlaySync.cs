@@ -44,10 +44,15 @@ public partial class CoopNetworkManager
                 Target = m.ai.CurrentTargetId ?? "",
                 Element = m.entity.GetEffectiveStats().Element,
                 Buffs = ToAutoBuffs(m.entity),
+                Hx = System.Math.Round(m.entity.HomeX, 1), Hz = System.Math.Round(m.entity.HomeZ, 1),
+                Back = m.ai.State == MobAiState.ReturnHome,
             };
         foreach (var other in Sessions.Values)
             if (other.Entity != e && (other.Entity.X - e.X) * (other.Entity.X - e.X) + (other.Entity.Z - e.Z) * (other.Entity.Z - e.Z) <= r2)
                 dto.AllyBuffs[other.Entity.Id] = ToAutoBuffs(other.Entity);
+        dto.Dungeon = InDungeon(s);
+        foreach (var other in Sessions.Values)
+            if (other != s) dto.Mates[other.Entity.Id] = MateOf(other);
         return dto;
     }
 

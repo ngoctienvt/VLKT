@@ -1,0 +1,22 @@
+{
+  "functionName": "zOI",
+  "template": "sect",
+  "sectSkill": "vo_dang_07",
+  "targeting": "unit",
+  "jass": "zOI → lhdg (Triền Mộng Kiếm Ý bản boss): 8 nhịp FE nội hệ Mộc mỗi 1s lên mục tiêu, −30% tốc chạy; Thiên Mộng Triền Hồn 7%: 10 nhịp",
+  "effect": {
+    "levelFromSkillId": "",
+    "procs": [
+      {
+        "name": "Thiên Mộng Triền Hồn",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "extraWaves": 2
+      }
+    ]
+  },
+  "sources": {
+    "damage": "jass:lhdg VrK WV FE fv, eT=8 nhịp (phát động 10), mỗi 32 flaj"
+  }
+}

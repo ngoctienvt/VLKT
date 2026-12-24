@@ -58,8 +58,8 @@ public sealed class SkillCastResult
     public double OriginZ { get; init; }
     public double DirX { get; init; }
     public double DirZ { get; init; }
-    public double TargetX { get; init; }
-    public double TargetZ { get; init; }
+    public double TargetX { get; set; }
+    public double TargetZ { get; set; }
     public string TargetId { get; init; } = "";
     public double DashEndX { get; set; }
     public double DashEndZ { get; set; }

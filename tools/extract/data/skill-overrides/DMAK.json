@@ -687,7 +687,7 @@
       "tags": [
         "am_khi"
       ],
-      "range": 12.5,
+      "range": 16.40625,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Moc",
@@ -696,20 +696,28 @@
         "attach": "weapon",
         "steps": [
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "DMB_baovu4.mdl",
             "from": "caster",
-            "angles": [
-              -10,
-              0,
-              10
-            ],
-            "anglesRelative": true,
-            "at": 0,
-            "every": 0.1,
-            "repeat": 4,
-            "speed": 20,
-            "distance": 12.5
+            "effectIndex": 0,
+            "speed": 12.5,
+            "distance": 16.40625
+          },
+          {
+            "kind": "launch",
+            "model": "DMB_baovu4.mdl",
+            "from": "caster",
+            "effectIndex": 1,
+            "speed": 12.5,
+            "distance": 16.40625
+          },
+          {
+            "kind": "launch",
+            "model": "DMB_baovu4.mdl",
+            "from": "caster",
+            "effectIndex": 2,
+            "speed": 12.5,
+            "distance": 16.40625
           }
         ]
       },
@@ -721,10 +729,10 @@
           "statScale": 1.4,
           "statScalePerLevel": 0.6,
           "lineWidth": 3.125,
-          "length": 12.5,
+          "length": 16.40625,
           "waves": 8,
           "waveInterval": 0.09375,
-          "travelSpeed": 20,
+          "travelSpeed": 12.5,
           "skillTag": "am_khi",
           "knockbackDistance": 2.34375,
           "knockbackSeconds": 0.3,
@@ -741,12 +749,20 @@
             }
           ],
           "sources": {
-            "damage": "jass:tdzym/xvfu thức 1: 8 mũi z8U(1.4+0.6L) (L1=200%), r=$64=100wc3"
+            "damage": "jass:tdzym/xvfu thức 1: 8 mũi z8U(1.4+0.6L) (L1=200%), r=$64=100wc3",
+            "flight": "jass:znk/xvfu xuất phát 50wc3, ga4ta=25wc3/flaj, R2I(1000/25)=40 bước, đĩa r100"
           },
           "procPerWave": true,
           "coatingChancePct": 10,
           "armorCompensationFactor": 0.75,
-          "delay": 0.09375
+          "delay": 0.09375,
+          "missileStartOffset": 0.78125,
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "launchFromCastOrigin": true,
+          "launchFacingJitterDeg": 8,
+          "launchFacingJitterStepDeg": 4
         },
         {
           "kind": "Projectile",
@@ -755,14 +771,15 @@
           "statScale": 2.8,
           "statScalePerLevel": 1.2,
           "lineWidth": 3.125,
-          "length": 12.5,
+          "length": 16.40625,
           "waves": 3,
           "waveInterval": 0.09375,
           "delay": 0.9375,
-          "travelSpeed": 20,
+          "travelSpeed": 12.5,
           "skillTag": "am_khi",
           "sources": {
-            "damage": "jass:tdzym/xvfu thức 2: 3 mũi z8U(2.8+1.2L) (L1=400%)"
+            "damage": "jass:tdzym/xvfu thức 2: 3 mũi z8U(2.8+1.2L) (L1=400%)",
+            "flight": "jass:znk/xvfu xuất phát 50wc3, ga4ta=25wc3/flaj, R2I(1000/25)=40 bước, đĩa r100"
           },
           "knockbackDistance": 2.34375,
           "knockbackSeconds": 0.3,
@@ -781,6 +798,11 @@
           "procPerWave": true,
           "coatingChancePct": 10,
           "armorCompensationFactor": 0.75,
+          "missileStartOffset": 0.78125,
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "launchFromCastOrigin": true,
           "launchFacingJitterDeg": 4,
           "launchFacingJitterStepDeg": 2
         },
@@ -791,12 +813,13 @@
           "statScale": 8.4,
           "statScalePerLevel": 3.6,
           "lineWidth": 3.125,
-          "length": 12.5,
+          "length": 16.40625,
           "delay": 1.3125,
-          "travelSpeed": 20,
+          "travelSpeed": 12.5,
           "skillTag": "am_khi",
           "sources": {
-            "damage": "jass:tdzym/xvfu thức 3: 1 mũi z8U(4.2+1.8L) (L1=600%)"
+            "damage": "jass:tdzym/xvfu thức 3: 1 mũi z8U(4.2+1.8L) (L1=600%)",
+            "flight": "jass:znk/xvfu xuất phát 50wc3, ga4ta=25wc3/flaj, R2I(1000/25)=40 bước, đĩa r100"
           },
           "knockbackDistance": 2.34375,
           "knockbackSeconds": 0.3,
@@ -815,8 +838,11 @@
           "procPerWave": true,
           "coatingChancePct": 10,
           "armorCompensationFactor": 0.75,
-          "launchFacingJitterDeg": 8,
-          "launchFacingJitterStepDeg": 4
+          "missileStartOffset": 0.78125,
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "launchFromCastOrigin": true
         }
       ],
       "cast": {
@@ -834,7 +860,7 @@
       },
       "sources": {
         "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl",
-        "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv, 3-5 uP (mZ×2°), 1 uM×2 (mZ×4°); proc ×1.75 (×3.5/2); girz bI-10",
+        "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv (D_z+mZ×4°), 3-5 uP (D_z+mZ×2°), 1 uM×2 (đúng D_z), mZ=-2..2; proc ×1.75 (×3.5/2); girz bI-10",
         "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6",
         "sectGearXF": "jass:80817 znY XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
         "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30]).",
@@ -1323,7 +1349,7 @@
             "anglesRelative": true,
             "at": 0,
             "speed": 5,
-            "distance": 23.4375,
+            "distance": 24.21875,
             "scale": 1.5
           },
           {
@@ -1340,7 +1366,7 @@
             "anglesRelative": true,
             "at": 0,
             "speed": 5,
-            "distance": 23.4375,
+            "distance": 24.21875,
             "scale": 1.5
           }
         ]
@@ -1361,7 +1387,7 @@
             -36
           ],
           "travelSpeed": 5,
-          "length": 23.4375,
+          "length": 24.21875,
           "lineWidth": 6.25,
           "sampleMissileDisc": true,
           "skillTag": "am_khi",
@@ -1386,8 +1412,11 @@
           "dotPlusDocSat": true,
           "sources": {
             "damage": "jass:apfk/zEJ/rOgx 5 đạo 0,±18,±36; 1500wc3 @10wc3/flaj; r$C8; z8U(7+3L)(+3%/WG2) zz3 aS",
-            "dot": "jass:zE4/gUtir 8×1s (20+4L)×Int+Ot zz3; -20% MP anh hùng; +15% MP/HP người thi triển"
-          }
+            "dot": "jass:zE4/gUtir 8×1s (20+4L)×Int+Ot zz3; -20% MP anh hùng; +15% MP/HP người thi triển",
+            "flight": "jass:zEJ/rOgx xuất phát 50wc3, 10wc3/flaj, 150 bước, đĩa r200"
+          },
+          "missileStartOffset": 0.78125,
+          "delay": 0.03125
         }
       ],
       "cast": {

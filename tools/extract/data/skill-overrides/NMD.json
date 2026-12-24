@@ -47,7 +47,7 @@
       "tags": [
         "cam"
       ],
-      "range": 10.9375,
+      "range": 14.84375,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Thuy",
@@ -63,8 +63,8 @@
             "kind": "launch",
             "model": "NMD_tuyykhuc.mdl",
             "from": "caster",
-            "speed": 15,
-            "distance": 10.9375
+            "speed": 12.5,
+            "distance": 14.84375
           }
         ]
       },
@@ -76,10 +76,10 @@
           "statScale": 2.8,
           "statScalePerLevel": 1.2,
           "lineWidth": 3.75,
-          "length": 10.9375,
+          "length": 14.84375,
           "waves": 14,
           "waveInterval": 0.7,
-          "travelSpeed": 15,
+          "travelSpeed": 12.5,
           "procs": [
             {
               "name": "Cao Sơn Lưu Thủy",
@@ -99,7 +99,8 @@
           "sources": {
             "damage": "jass:pxuc0 z8y(2.8+1.2L) (L1=400%), vAexr r=$78=120wc3 (rộng 3.75m), mỗi 0.7s trong 10s",
             "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=0.7×(1−DtG−.1Xg), số đợt R2I(SN6/F9)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zO5/vAexr xuất phát 50wc3, 25wc3/flaj, 36 bước, đĩa r120"
           },
           "durationWavesSeconds": 10,
           "durationBonusSkillId": "nga_my_tg_07",
@@ -108,7 +109,9 @@
           "procPerWave": true,
           "launchFacingJitterDeg": 45,
           "launchFacingJitterStepDeg": 15,
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "missileStartOffset": 0.78125
         }
       ],
       "cast": {
@@ -789,7 +792,7 @@
       "tags": [
         "cam"
       ],
-      "range": 12.5,
+      "range": 18.75,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Thuy",
@@ -806,7 +809,7 @@
             ],
             "anglesRelative": true,
             "speed": 15,
-            "distance": 12.5
+            "distance": 18.75
           }
         ]
       },
@@ -818,7 +821,7 @@
           "statScale": 7,
           "statScalePerLevel": 3,
           "lineWidth": 5.625,
-          "length": 12.5,
+          "length": 18.75,
           "travelSpeed": 15,
           "knockbackDistance": 3.125,
           "knockbackSeconds": 0.5,
@@ -851,9 +854,12 @@
           ],
           "sources": {
             "damage": "jass:dDish/fp198 z8y(7+3L) (L1=1000%) + zzy($C8=200wc3,0.5s); proc *2.0 + zzQ(100%,2s)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zm0/fp198 30wc3/flaj, R2I(1200/30)=40 bước, đĩa r180"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {

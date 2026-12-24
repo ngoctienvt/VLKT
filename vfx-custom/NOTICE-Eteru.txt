@@ -1,0 +1,11 @@
+Eteru-ThreeJS-VFX
+Author: SunneV
+Three.js visual effects editor and rendering modules
+
+The original Eteru-ThreeJS-VFX software is licensed under the Apache License,
+Version 2.0. See LICENSE-Eteru.txt for the complete text.
+
+VLKT modifications: adapted the crescent geometry, particle wake and shading
+to Godot 4 C# and spatial shaders, with host-driven flight and native batches.
+Elemental impacts use the existing Godot adaptations of waterSplash,
+infernoPlume, contact sparks and waves. No Three.js runtime is bundled here.

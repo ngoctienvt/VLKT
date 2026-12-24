@@ -114,7 +114,8 @@
             "damage": "jass:znm/as0x 3 đợt z8y(1.4+0.6L) (L1=200%), r=80wc3 (rộng 2.5m); proc *2.0",
             "flight": "jass:znm/pn09 1+2 waves every 8 flaj; znd/as0x pUn9=900, mmdn=30, radius=80"
           },
-          "sampleMissileDisc": true
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {
@@ -224,7 +225,7 @@
         "hoa",
         "vdk_chan_vu"
       ],
-      "range": 12.5,
+      "range": 15.46875,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Hoa",
@@ -245,8 +246,8 @@
               0
             ],
             "anglesRelative": true,
-            "speed": 18,
-            "distance": 12.5
+            "speed": 15,
+            "distance": 15.46875
           }
         ]
       },
@@ -259,8 +260,8 @@
           "statScale": 10.5,
           "statScalePerLevel": 4.5,
           "lineWidth": 3.125,
-          "length": 12.5,
-          "travelSpeed": 18,
+          "length": 15.46875,
+          "travelSpeed": 15,
           "procs": [
             {
               "name": "Trường Hồng Quán Nhật",
@@ -278,8 +279,11 @@
             }
           ],
           "sources": {
-            "damage": "jass:ms1br/cWu6v gồng 3/(1+Bu)s z8y(10.5+4.5L) (L1=1500%), r=$64=100wc3, hệ Hỏa"
-          }
+            "damage": "jass:ms1br/cWu6v gồng 3/(1+Bu)s z8y(10.5+4.5L) (L1=1500%), r=$64=100wc3, hệ Hỏa",
+            "flight": "jass:zOF/cWu6v 30wc3/flaj, R2I(1000/30)=33 bước, đĩa r100"
+          },
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {
@@ -1147,7 +1151,7 @@
         "kim",
         "vdk_chan_vu"
       ],
-      "range": 12.5,
+      "range": 15.15625,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Kim",
@@ -1170,8 +1174,8 @@
               15
             ],
             "anglesRelative": true,
-            "speed": 18,
-            "distance": 12.5
+            "speed": 10,
+            "distance": 14.0625
           }
         ]
       },
@@ -1184,8 +1188,8 @@
           "statScale": 7,
           "statScalePerLevel": 3,
           "lineWidth": 3.75,
-          "length": 12.5,
-          "travelSpeed": 18,
+          "length": 15.15625,
+          "travelSpeed": 10,
           "branchAnglesDeg": [
             -15,
             0,
@@ -1206,8 +1210,12 @@
             }
           ],
           "sources": {
-            "damage": "jass:dLl7s/zBE/jE7u gồng 2/(1+Bu)s, 3 đạo z8y(7+3L) (L1=1000%), r=$78=120wc3 (rộng 3.75m), hệ Kim; proc *2.0 + zzy($C8=200wc3,0.5s)"
-          }
+            "damage": "jass:dLl7s/zBE/jE7u gồng 2/(1+Bu)s, 3 đạo z8y(7+3L) (L1=1000%), r=$78=120wc3 (rộng 3.75m), hệ Kim; proc *2.0 + zzy($C8=200wc3,0.5s)",
+            "flight": "jass:zBE/jE7u xuất phát 70wc3, qbqtk=20wc3/flaj, R2I(900/20)=45 bước, đĩa r120"
+          },
+          "missileStartOffset": 1.09375,
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {
@@ -1329,11 +1337,11 @@
               0
             ],
             "anglesRelative": true,
-            "at": 0.3,
-            "every": 0.3,
-            "repeat": 20,
-            "speed": 18,
-            "distance": 12.5
+            "at": 1.5625,
+            "every": 0.3125,
+            "repeat": 66,
+            "speed": 25,
+            "distance": 18.75
           },
           {
             "kind": "attach",
@@ -1374,15 +1382,15 @@
           "statScalePerLevel": 2.4,
           "lineWidth": 11.875,
           "length": 18.75,
-          "waves": 66,
+          "waves": 70,
           "waveInterval": 0.3,
-          "delay": 1.5,
+          "delay": 1.5625,
           "travelSpeed": 25,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
             "damage": "jass:cK07/pD2q mỗi 0.3s z8y(5.6+2.4L) (L1=800%), bỏ qua né, ×1.5 quái thường",
-            "rebuild": "jass:pD2q ViG=70 nhịp .3s, zn1 khi ViG≤66; ovq36 r=$17C, vewz4=$4B0/nK2w=50; mỗi nhịp 300 nội lực (thiếu thì stop)"
+            "rebuild": "jass:pD2q ViW=.3 trừ dần flaj → mỗi nhịp 10 flaj (.3125s), 70 nhịp đều trừ 300 nội lực (thiếu thì stop), zn1 khi ViG≤66 (từ nhịp 5); ovq36 r=$17C, vewz4=$4B0/nK2w=50, quét sau 1 flaj; thanh VaE 21.2s"
           },
           "sampleMissileDisc": true,
           "randomElements": [
@@ -1391,12 +1399,14 @@
             "Thuy",
             "Hoa",
             "Tho"
-          ]
+          ],
+          "liveFacingVolley": true,
+          "lockCastDirection": true
         }
       ],
       "cast": {
         "targeting": "facing",
-        "channelSeconds": 21,
+        "channelSeconds": 21.875,
         "anim": "Spell Two",
         "barLabel": "Vô Thượng Thái Cực",
         "holdFromPulses": true,
@@ -1405,11 +1415,14 @@
         "buffEndsWithChannel": true,
         "animSteps": [
           {
-            "at": 1.2,
+            "at": 1.25,
             "anim": "Spell Six",
-            "every": 1.2
+            "every": 1.25
           }
-        ]
+        ],
+        "pulseTimerStep": 0.03125,
+        "silentPulses": 4,
+        "barSeconds": 21.2
       },
       "sources": {
         "vfx": "jass:cK07/pD2q VDK_vothuongkiemcast.mdl + VDK_vothuongthaicuckiem.mdl; cK07 Vip=VDK_chanvuthattiet gắn origin suốt chiêu (huỷ ở pD2q)",

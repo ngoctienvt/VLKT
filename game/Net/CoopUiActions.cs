@@ -245,6 +245,12 @@ public partial class CoopNetworkManager
             case "su_mon_go":
                 bool going = TrySuMonTravel(s, a == "master", out msg);
                 return new UiActionResult(going, going ? "su_mon_go.ok" : "su_mon_go.fail", msg);
+            case Core.AutoPlay.FollowAutoTask.GoAction:
+                bool coming = TryPartyTravel(s, a, out msg);
+                return new UiActionResult(coming, kind + (coming ? ".ok" : ".fail"), msg);
+            case Core.AutoPlay.FollowAutoTask.SetAction:
+                bool follows = TrySetFollowing(s, a, out msg);
+                return new UiActionResult(follows, kind + (follows ? ".ok" : ".fail"), msg);
             case "guild_quest": msg = ActionGuildQuest(s); break;
             case "save":
                 if (s.IsDebugTestMode) return new UiActionResult(false, "save.test", "Test Nhanh không lưu tiến trình.");

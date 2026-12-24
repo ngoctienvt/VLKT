@@ -11,6 +11,16 @@
       "fn": "zOj",
       "feCoef": 16,
       "feSource": "jass:z0X n0CD: fw*OV*nI0o8*16 → zOj(lA,FE,FE,f9,fx,cY,GetUnitFacing(lA))"
+    },
+    "line": {
+      "fn": "zmv",
+      "feCoef": 20,
+      "feSource": "jass:z0K n0CD: FE = BaseDamage*OV*nI0o8*20 → zmv(lA,null,FE,FE,f9,fx,cY,cS)"
+    },
+    "point": {
+      "fn": "zn6",
+      "feCoef": 24,
+      "feSource": "jass:z0C n0CD: FE = BaseDamage*OV*nI0o8*24 → zn6(lA,cY,FE,f9,fx,ilqu) ×3"
     }
   }
 }

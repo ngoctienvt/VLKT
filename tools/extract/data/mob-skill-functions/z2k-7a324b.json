@@ -1,0 +1,25 @@
+{
+  "functionName": "z2K",
+  "template": "area",
+  "jass": "z2K: kéo mục tiêu tới sát boss trong 0.5s và −50% sinh lực hiện có; không gây sát thương",
+  "targeting": "unit",
+  "effect": {
+    "shape": "Single",
+    "feMult": 0,
+    "ignoreDodge": true,
+    "targetHpLossPct": 0.5,
+    "pullStopDistance": 0,
+    "knockbackSeconds": 0.5
+  },
+  "vfx": [
+    {
+      "kind": "hit",
+      "model": "EFF_bloodex.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "all": "jass:z2K zzy(BL, khoảng cách, .5, về phía boss), LIFE×.5"
+  }
+}

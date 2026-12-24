@@ -31,7 +31,8 @@
         ],
         "controlRatePct": 50
       }
-    ]
+    ],
+    "sampleMissileDisc": true
   },
   "vfx": [
     {

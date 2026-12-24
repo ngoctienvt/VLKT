@@ -51,6 +51,26 @@ public sealed class LiveAutoDto
     public Dictionary<string, LiveAutoMobDto> Mobs { get; set; } = new();
     /// <summary>Buff trên đồng đội (khoá = mã thực thể "player_..."), để phái hỗ trợ không buff lại người đã có.</summary>
     public Dictionary<string, List<LiveAutoBuffDto>> AllyBuffs { get; set; } = new();
+    /// <summary>Đồng đội trong phòng (khoá = mã thực thể).</summary>
+    public Dictionary<string, LiveAutoMateDto> Mates { get; set; } = new();
+    public bool Dungeon { get; set; }
+}
+
+/// <summary>Đồng đội trong phòng, gửi ở mọi khoảng cách để Auto theo sau được cả khi người dẫn đã ra khỏi tầm nhìn.</summary>
+public sealed class LiveAutoMateDto
+{
+    public string Name { get; set; } = "";
+    public double X { get; set; }
+    public double Z { get; set; }
+    public double HpPct { get; set; }
+    public bool Alive { get; set; }
+    /// <summary>Quái đang đánh, rỗng nếu không đánh.</summary>
+    public string Target { get; set; } = "";
+    /// <summary>Đang đi thuyền / ngự kiếm; rỗng = đang đứng trên đất.</summary>
+    public string Busy { get; set; } = "";
+    public bool Dungeon { get; set; }
+    /// <summary>Nơi sắp được đưa tới khi đang niệm xe (x, z); null = không đi đâu.</summary>
+    public double[]? Dest { get; set; }
 }
 
 public sealed class LiveAutoBuffDto
@@ -66,6 +86,11 @@ public sealed class LiveAutoMobDto
     public string Target { get; set; } = "";
     public ElementType Element { get; set; }
     public List<LiveAutoBuffDto> Buffs { get; set; } = new();
+    /// <summary>Chỗ đứng gốc (x, z), làm tròn 0,1 m. Tầm phát hiện, tầm đánh, tốc chạy client tự tra theo loại quái.</summary>
+    public double Hx { get; set; }
+    public double Hz { get; set; }
+    /// <summary>Đang bỏ về chỗ cũ.</summary>
+    public bool Back { get; set; }
 }
 
 public sealed class LiveBuffDto

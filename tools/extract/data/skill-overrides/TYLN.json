@@ -656,7 +656,7 @@
             ],
             "anglesRelative": true,
             "at": 0,
-            "speed": 18,
+            "speed": 15,
             "distance": 14.0625
           },
           {
@@ -674,7 +674,7 @@
           "statScalePerLevel": 3.9,
           "lineWidth": 6.25,
           "length": 14.0625,
-          "travelSpeed": 18,
+          "travelSpeed": 15,
           "procs": [
             {
               "name": "Tật Phong Tiêu Âm",
@@ -688,7 +688,8 @@
           "sources": {
             "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5; DXr=VWH, Thiểm Điện Điêu (ft) ×1.3",
             "matTich": "jass:zm8 uO ×(1+qo%); W9 ysdc+qd không trần",
-            "vwz": "jass:vGk6 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
+            "vwz": "jass:vGk6 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)",
+            "flight": "jass:zm8/vGk6 fS2x=30wc3/flaj, R2I(900/30)=30 bước, đĩa r200"
           },
           "firstTargetDamageMult": 1.5,
           "elementFromLinhDieu": true,
@@ -697,7 +698,9 @@
           "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
           "bonusVsTargetBuffMult": 1.1,
           "bonusVsTargetBuffMultPerLevel": 0.02,
-          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14",
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {

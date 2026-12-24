@@ -30,6 +30,20 @@ public sealed record AutoEntityInfo(
     IReadOnlyList<AutoBuffSnapshot>? Buffs = null,
     ElementType Element = ElementType.VoHe)
 {
+    public string UnitTypeId { get; init; } = "";
+    /// <summary>Chỗ đứng gốc; null = chưa biết (host cũ hoặc ngoài tầm đồng bộ).</summary>
+    public double? HomeX { get; init; }
+    public double? HomeZ { get; init; }
+    /// <summary>Tầm phát hiện và tầm kéo tính từ chỗ đứng gốc (m).</summary>
+    public double AcquireRange { get; init; } = 10.0;
+    public double LeashRange { get; init; } = 22.0;
+    /// <summary>Khoảng cách tâm tới tâm mà quái dừng lại để đánh.</summary>
+    public double AttackReach { get; init; } = 2.5;
+    /// <summary>Tốc chạy (m/s); 0 = coi như đứng yên.</summary>
+    public double MoveSpeed { get; init; }
+    /// <summary>Đang bỏ về chỗ cũ: đánh lúc này phí công vì về tới nơi nó hồi đầy máu.</summary>
+    public bool ReturningHome { get; init; }
+
     public double HpPct => MaxHp > 0 ? Hp / MaxHp * 100.0 : 0.0;
 
     public bool HasBuff(string buffId)
@@ -83,6 +97,8 @@ public sealed class AutoSelfState
     public int JianghuEquipped { get; init; }
     public int JianghuEquippedLevel { get; init; }
     public double ActionLockRemaining { get; init; }
+    /// <summary>Tốc chạy hiệu lực (m/s).</summary>
+    public double MoveSpeed { get; init; } = 5.0;
 
     public IReadOnlyDictionary<string, int> SkillLevels { get; init; } = new Dictionary<string, int>();
     public IReadOnlyDictionary<string, double> SkillCooldowns { get; init; } = new Dictionary<string, double>();
@@ -166,7 +182,8 @@ public sealed class AutoPlaySnapshot
         IReadOnlyDictionary<string, int>? activeTrapCounts = null,
         int? staminaOverride = null,
         bool? isChannelingOverride = null,
-        IReadOnlyDictionary<string, (double From, double Until)>? comboWindowsOverride = null)
+        IReadOnlyDictionary<string, (double From, double Until)>? comboWindowsOverride = null,
+        double? moveSpeedOverride = null)
     {
         var stats = entity.GetEffectiveStats();
         var sect = content.Sects.GetValueOrDefault(entity.SectId);
@@ -234,6 +251,7 @@ public sealed class AutoPlaySnapshot
             JianghuEquipped = jhEq,
             JianghuEquippedLevel = jhLv,
             ActionLockRemaining = entity.ActionLockTimer,
+            MoveSpeed = moveSpeedOverride ?? stats.EffectiveMoveSpeed / 64.0,
             SkillLevels = new Dictionary<string, int>(entity.SkillLevels),
             SkillCooldowns = new Dictionary<string, double>(entity.SkillCooldowns),
             ActiveBuffs = buffs,

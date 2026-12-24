@@ -1,0 +1,62 @@
+{
+  "functionName": "zLB",
+  "template": "area",
+  "jass": "zLB → vM008: boss bất tử, đứng yên và mờ dần 3s; hết 3s hiện ra tại một anh hùng trong 1500wc3: −65% sinh lực hiện có, nội lực về 0, Phong bế 100%/3s; không gây sát thương",
+  "targeting": "self",
+  "effects": [
+    {
+      "shape": "SelfCircle",
+      "kind": "ApplyBuff",
+      "targetTeam": "Self",
+      "radius": 0.1,
+      "feMult": 0,
+      "buff": {
+        "id": "boss_zLB_an_than",
+        "name": "Ẩn thân: bất tử",
+        "isDebuff": false,
+        "duration": 3,
+        "modifiers": [],
+        "suspendsBearer": true
+      }
+    },
+    {
+      "shape": "SelfCircle",
+      "feMult": 0,
+      "delay": 3,
+      "radius": 23.4375,
+      "firstPlayerOnly": true,
+      "casterTeleportsToVictim": true,
+      "ignoreDodge": true,
+      "targetHpLossPct": 0.65,
+      "targetManaLossPct": 1,
+      "hitBuffs": [
+        {
+          "id": "seal_boss_zLB",
+          "name": "Phong bế",
+          "isDebuff": true,
+          "control": "Seal",
+          "controlRatePct": 100,
+          "duration": 3
+        }
+      ]
+    }
+  ],
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_darknova.mdl",
+      "anchor": "caster",
+      "at": 0
+    },
+    {
+      "kind": "hit",
+      "model": "EFF_darknova.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "hide": "jass:zLB SetUnitInvulnerable + PauseUnit, 6×.5s",
+    "strike": "jass:vM008 GroupEnum 1500, UNIT_TYPE_HERO đầu tiên: SetUnitX/Y(boss), LIFE×.35, MANA=0, zzj 100/3"
+  }
+}

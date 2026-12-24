@@ -241,13 +241,16 @@
           "statScale": 2.8,
           "statScalePerLevel": 1.2,
           "lineWidth": 2.5,
-          "length": 14.0625,
+          "length": 14.6875,
           "missileStartOffset": 0.625,
           "travelSpeed": 10,
           "sources": {
             "damage": "jass:zdj DsF=z8y(2.8+1.2L ô 3), VrK(WV=true, z8c)",
-            "missile": "jass:zdj/hv86 bắt đầu +40wc3, pPd4f=$384=900wc3, mWd4=20wc3/flaj=10m/s, bán kính 80wc3 (rộng 2.5m), mỗi mục tiêu trúng 1 lần"
-          }
+            "missile": "jass:zdj/hv86 bắt đầu +40wc3, pPd4f=$384=900wc3, mWd4=20wc3/flaj=10m/s, bán kính 80wc3 (rộng 2.5m), mỗi mục tiêu trúng 1 lần",
+            "flight": "jass:zdj/hv86 xuất phát 40wc3, 20wc3/flaj, 45 bước, đĩa r80"
+          },
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "matTich": [
@@ -278,7 +281,7 @@
             ],
             "anglesRelative": true,
             "speed": 10,
-            "distance": 14.0625,
+            "distance": 14.6875,
             "heightOffset": 1.5625
           },
           {
@@ -1138,7 +1141,7 @@
             "anglesRelative": true,
             "at": 0.3125,
             "speed": 6,
-            "distance": 12.5
+            "distance": 12.375
           }
         ]
       },
@@ -1150,7 +1153,7 @@
           "statScale": 7,
           "statScalePerLevel": 3,
           "radius": 3.90625,
-          "delay": 0.0625,
+          "delay": 0.09375,
           "procs": [
             {
               "name": "Hóa Thực Thành Hư",
@@ -1176,8 +1179,8 @@
           "statScale": 3.5,
           "statScalePerLevel": 1.5,
           "lineWidth": 5,
-          "length": 12.5,
-          "delay": 0.3125,
+          "length": 12.375,
+          "delay": 0.34375,
           "travelSpeed": 6,
           "spreadEven": true,
           "spreadOffsetDeg": 0,
@@ -1194,9 +1197,11 @@
           "sources": {
             "damage": "jass:uKu10 z8y(3.5+1.5L) (L1=500%, L10=1850%), cwxkr sE==0 (10*flaj=0.3125s) bắn 5 quang cầu (0, 72, 144, 216, 286°)",
             "missile": "jass:zon/rHb0w krjl=$320=800wc3=12.5m, zFllr=12wc3/flaj=6m/s, bán kính $A0=160wc3 (rộng 5m)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:cwxkr bắn ở nhịp 10; zon/rHb0w 12wc3/flaj, R2I(800/12)=66 bước, đĩa r160"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true
         }
       ],
       "cast": {

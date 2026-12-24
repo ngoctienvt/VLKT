@@ -1,0 +1,65 @@
+{
+  "functionName": "zl8",
+  "template": "area",
+  "jass": "zl8 (Càn Khôn Đại Na Di): mọi địch trong 1000wc3 bị dời ngay tới vòng cách boss 250wc3: Phong bế 100%/3s, Làm chậm 100%/5s, Thọ thương 100%/5s, −40% sinh lực hiện có, nội lực về 0; không gây sát thương",
+  "targeting": "self",
+  "effect": {
+    "shape": "SelfCircle",
+    "feMult": 0,
+    "radius": 15.625,
+    "ignoreDodge": true,
+    "targetHpLossPct": 0.4,
+    "targetManaLossPct": 1,
+    "pullStopDistance": 3.90625,
+    "knockbackSeconds": 0,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zl8",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 3
+      },
+      {
+        "id": "slow_boss_zl8",
+        "name": "Làm chậm",
+        "isDebuff": true,
+        "control": "Slow",
+        "controlRatePct": 100,
+        "duration": 5,
+        "modifiers": [
+          {
+            "source": "slow_boss_zl8",
+            "stat": "TocChayPct",
+            "value": -0.9
+          },
+          {
+            "source": "slow_boss_zl8",
+            "stat": "TocDanhPct",
+            "value": -0.75
+          }
+        ]
+      },
+      {
+        "id": "wounded_boss_zl8",
+        "name": "Thọ thương",
+        "isDebuff": true,
+        "control": "Wounded",
+        "controlRatePct": 100,
+        "duration": 5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "MGD_CanKhonDaiNaDi.mdl",
+      "anchor": "caster",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "all": "jass:zl8 GroupEnum 1000, SetUnitX/Y tới 250wc3, zzj 100/3, zzT 100/5, zzh 100/5, LIFE×.6, MANA=0"
+  }
+}

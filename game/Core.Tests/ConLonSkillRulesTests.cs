@@ -78,9 +78,9 @@ public sealed class ConLonSkillRulesTests
         Assert.True(w.TryCast(hero, skill, null, 10, 0, out var res, out _));
         Assert.Equal(8, res!.ScheduledStrikes);
         Assert.Empty(strikes);
-        Run(w, hero, d, 0.4); // 4 / 12.5 = 0.32 s bay tới "front"
+        Run(w, hero, d, 0.4); // bước 25wc3: đĩa dò r = 1.5625 chạm "front" (cách 4 m) ở bước thứ 7, tâm đi được 2.734375 m
         Assert.Equal(8, strikes.Count);
-        Assert.All(strikes, s => Assert.Equal(4, s.X, 6));
+        Assert.All(strikes, s => Assert.Equal(7 * 0.390625, s.X, 6));
         var hit = strikes.SelectMany(s => s.Hits).Select(h => h.VictimId).ToHashSet();
         Assert.Contains("front_far", hit);
         Assert.DoesNotContain("back", hit);

@@ -132,6 +132,20 @@ public sealed class AutoPlayConfig : AutoSkillSet
     public bool AutoPickupLoot { get; set; } = true;
     public bool UseMobilityInAfk { get; set; } = true;
 
+    /// <summary>Việc làm khi treo máy. Bản lưu cũ không có trường này = đánh tại chỗ.</summary>
+    public AutoTaskKind Task { get; set; } = AutoTaskKind.Stay;
+
+    /// <summary>Cách chọn trong ba nhiệm vụ Sư Môn.</summary>
+    public SuMonChoice SuMonChoice { get; set; } = SuMonChoice.Auto;
+
+    /// <summary>Gom quái trước khi ra chiêu diện rộng, tắt sẵn vì nhân vật yếu dễ chết (chỉ có tác dụng với nhánh có chiêu như vậy).</summary>
+    public bool AutoPullAoe { get; set; }
+    public int PullMaxMobs { get; set; } = AutoPullSizer.Max;
+    /// <summary>Kiểu đánh khi theo đồng đội.</summary>
+    public FollowFightMode FollowMode { get; set; } = FollowFightMode.AssistLeader;
+    /// <summary>Cho phép gom cả khi đang theo đồng đội.</summary>
+    public bool FollowPull { get; set; }
+
     // Giai đoạn 6: Hỗ trợ đồng đội
     public bool EnablePartySupport { get; set; } = true;
     public double AllyHealThresholdPct { get; set; } = 60.0;
@@ -144,6 +158,10 @@ public sealed class AutoPlayConfig : AutoSkillSet
         HpPotionThresholdPct = Math.Clamp(HpPotionThresholdPct, 5.0, 99.0);
         MpPotionThresholdPct = Math.Clamp(MpPotionThresholdPct, 5.0, 99.0);
         EmergencyHpThresholdPct = Math.Clamp(EmergencyHpThresholdPct, 5.0, 90.0);
+        if (!Enum.IsDefined(Task)) Task = AutoTaskKind.Stay;
+        if (!Enum.IsDefined(SuMonChoice)) SuMonChoice = SuMonChoice.Auto;
+        if (!Enum.IsDefined(FollowMode)) FollowMode = FollowFightMode.AssistLeader;
+        PullMaxMobs = Math.Clamp(PullMaxMobs, AutoPullSizer.Min, AutoPullSizer.Max);
         AnchorRadiusMeters = Math.Clamp(AnchorRadiusMeters, 5.0, 80.0);
         MaxLevelDiffAbove = Math.Clamp(MaxLevelDiffAbove, 1, 100);
         AllyHealThresholdPct = Math.Clamp(AllyHealThresholdPct, 10.0, 95.0);

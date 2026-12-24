@@ -927,16 +927,10 @@
             "at": 0
           },
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "CBQ_gianglong.mdl",
             "from": "caster",
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "at": 0.15,
-            "every": 0.15,
-            "repeat": 17,
+            "effectIndex": 2,
             "speed": 15,
             "distance": 23.4375
           },
@@ -948,7 +942,7 @@
               0
             ],
             "anglesRelative": true,
-            "at": 3,
+            "at": 3.125,
             "speed": 15,
             "distance": 23.4375
           },
@@ -973,7 +967,7 @@
           "buff": {
             "id": "giang_long_mien_nhiem",
             "name": "Giáng Long Thập Bát Chưởng",
-            "duration": 3,
+            "duration": 3.125,
             "modifiers": [
               {
                 "source": "giang_long_mien_nhiem",
@@ -1019,14 +1013,22 @@
           "lineWidth": 9.375,
           "length": 23.4375,
           "waves": 17,
-          "waveInterval": 0.15,
+          "waveInterval": 0.15625,
           "travelSpeed": 15,
           "sources": {
-            "damage": "jass:fjjt/nfk4z/zEM/zvtn 17 đạo r=300wc3, vjns=1500wc3 (23.44m), z8U(2.8+1.2L) (L1=400%), VrA(0.5) bỏ qua 50% ngoại phòng, aS=true, zz3 Hỏa (+50% non-boss)"
+            "damage": "jass:fjjt/nfk4z/zEM/zvtn 17 đạo r=300wc3, vjns=1500wc3 (23.44m), z8U(2.8+1.2L) (L1=400%), VrA(0.5) bỏ qua 50% ngoại phòng, aS=true, zz3 Hỏa (+50% non-boss)",
+            "flight": "jass:nfk4z/zEM/zvtn 30wc3/flaj, 50 bước; bộ đếm .15 dài 5 flaj; hướng lệch GetRandomInt(-3,3)×7°"
           },
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
-          "ignoreDefensePct": 0.5
+          "ignoreDefensePct": 0.5,
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "launchFromCastOrigin": true,
+          "launchFacingJitterDeg": 21,
+          "launchFacingJitterStepDeg": 7,
+          "delay": 0.15625
         },
         {
           "kind": "Projectile",
@@ -1037,24 +1039,26 @@
           "statScalePerLevel": 3.6,
           "lineWidth": 12.5,
           "length": 23.4375,
-          "delay": 3,
+          "delay": 3.15625,
           "travelSpeed": 15,
           "sources": {
-            "damage": "jass:nfk4z/zEM đạo thứ 18: r=400wc3, x3 (zEM có thêm *2 khi Fj==1; mô tả ghi x3)"
+            "damage": "jass:nfk4z/zEM đạo thứ 18: r=400wc3, x3 (zEM có thêm *2 khi Fj==1; mô tả ghi x3)",
+            "flight": "jass:nfk4z SNP=1 ở nhịp thứ 20 (100 flaj), đúng hướng thi triển"
           },
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
-          "ignoreDefensePct": 0.5
+          "ignoreDefensePct": 0.5,
+          "sampleMissileDisc": true
         }
       ],
       "cast": {
         "targeting": "facing",
         "anim": "Spell Two",
-        "channelSeconds": 3,
+        "channelSeconds": 3.125,
         "barLabel": "Giáng Long Thập Bát",
         "animSteps": [
           {
-            "at": 2.7,
+            "at": 2.8125,
             "anim": "Spell Three"
           }
         ]

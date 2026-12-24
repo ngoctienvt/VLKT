@@ -1,0 +1,109 @@
+{
+  "functionName": "zmv",
+  "template": "sect",
+  "sectSkill": "ngu_doc_cs_04",
+  "skipChannel": true,
+  "targeting": "point",
+  "jass": "zmv → xgul (Phong Cổ bản boss, không đuổi): đạn từ +50wc3, 8wc3/flaj, 80 nhịp, r120wc3, mỗi đạn trúng mỗi địch một lần: FE nội, zmr 4 nhịp độc FE mỗi 1s",
+  "effect": {
+    "branchAnglesDeg": [
+      0
+    ],
+    "length": 10.78125,
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "delay": 1,
+        "waves": 4,
+        "waveInterval": 1,
+        "feMult": 1,
+        "ignoreDodge": true,
+        "cleansablePoison": true
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "NDCS_sau7.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "speed": 4,
+      "distance": 10
+    }
+  ],
+  "perUnit": {
+    "n04J.line": {
+      "effect": {
+        "branchAnglesDeg": [
+          0,
+          15,
+          -15,
+          30,
+          -30
+        ],
+        "length": 10.78125
+      },
+      "vfx": [
+        {
+          "kind": "sweep",
+          "model": "NDCS_sau7.mdl",
+          "from": "caster",
+          "angles": [
+            0,
+            15,
+            -15,
+            30,
+            -30
+          ],
+          "anglesRelative": true,
+          "speed": 4,
+          "distance": 10
+        }
+      ]
+    },
+    "n0E2.line": {
+      "effect": {
+        "branchAnglesDeg": [
+          0,
+          15,
+          -15,
+          30,
+          -30,
+          45,
+          -45
+        ],
+        "length": 10.78125
+      },
+      "vfx": [
+        {
+          "kind": "sweep",
+          "model": "NDCS_sau7.mdl",
+          "from": "caster",
+          "angles": [
+            0,
+            15,
+            -15,
+            30,
+            -30,
+            45,
+            -45
+          ],
+          "anglesRelative": true,
+          "speed": 4,
+          "distance": 10
+        }
+      ]
+    }
+  },
+  "sources": {
+    "travel": "jass:zmv R2I(640/8)=80 nhịp, BL=null nên bay thẳng",
+    "damage": "jass:xgul VrK WV FE r120; zmr/hy8s 4× VrK WV FE ur mỗi 32 flaj"
+  }
+}

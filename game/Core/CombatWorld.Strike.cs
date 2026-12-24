@@ -41,6 +41,7 @@ public sealed partial class CombatWorld
             if (p.Caster.CurrentMp < song.PulseManaCost) { InterruptChannel(p.Caster, outOfMana: true); return false; }
             p.Caster.CurrentMp -= song.PulseManaCost;
         }
+        if (p.Wave < song.SilentPulses) return false;
         p.PulseCharged = true;
         if (song.PulseAnim.Length > 0)
         {
@@ -318,12 +319,20 @@ public sealed partial class CombatWorld
             victims = AdvanceMissile(p, eff, victims);
             if (!first && victims.Count == 0) return null;
         }
+        if (eff.EntryZoneSeconds > 0)
+        {
+            victims = EnterZone(p, eff, victims);
+            if (victims.Count == 0) return null;
+        }
+        if (p.VictimRepeats > 0) ScheduleVictimRepeats(p, eff, victims);
         // zgC clears the group as soon as the first eligible hero is found.
         if (eff.FirstPlayerOnly) victims = victims.Where(v => v.IsPlayer).Take(1).ToList();
         if (eff.MaxTargets > 0 && victims.Count > eff.MaxTargets)
             victims = victims.OrderBy(_ => Rng.Next()).Take(eff.MaxTargets).ToList();
         if (eff.OnlyVsElement is { } onlyEl) victims = victims.Where(v => v.GetEffectiveStats().Element == onlyEl).ToList();
         ApplyWaveChildren(p, eff, victims);
+        if (eff.CasterTeleportsToVictim && p.Caster.IsAlive && victims.FirstOrDefault(v => v.IsAlive) is { } prey)
+            (p.Caster.X, p.Caster.Z) = (prey.X, prey.Z);
 
         double scale = eff.ScaleAt(p.Level);
         double flat = eff.FlatBase + eff.FlatPerLevel * (p.Level - 1);
@@ -425,6 +434,7 @@ public sealed partial class CombatWorld
                 double vMult = mult + tagMult * eff.DamagePerPreviousTarget * previousTargets;
                 if (eff.FirstTargetDamageMult > 0 && previousTargets == 0) vMult *= eff.FirstTargetDamageMult;
                 previousTargets++;
+                if (p.NearHitRadius > 0 && double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) <= p.NearHitRadius + 1e-9) vMult *= p.NearHitMult;
                 if (!v.IsBoss && !v.IsPlayer) vMult *= eff.NonBossDamageMult;
                 if (p.SourcePet != null) vMult *= DanHonMult(p.Caster, v);
                 if (eff.BonusVsElement is { } bve && def.Element == bve) vMult *= eff.BonusVsElementMult;

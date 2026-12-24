@@ -1,0 +1,46 @@
+{
+  "functionName": "zn6",
+  "template": "sect",
+  "sectSkill": "ngu_doc_07",
+  "targeting": "point",
+  "jass": "zn6 ×3 → iSys (Vạn Độc Đoạt Mệnh Đao bản boss): 3 đao −15/0/+15° từ +50wc3, 35wc3/flaj, 700wc3, r100wc3, mỗi đao mỗi địch một lần: FE ngoại",
+  "effect": {
+    "waves": 1,
+    "waveInterval": 0,
+    "delay": 0.03125,
+    "branchAnglesDeg": [
+      0,
+      -15,
+      15
+    ],
+    "missileStartOffset": 0.78125,
+    "length": 11.71875,
+    "travelSpeed": 17.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "procs": [],
+    "procPerWave": false
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "NDTH_vandocdao2.mdl",
+      "from": "caster",
+      "angles": [
+        0,
+        -15,
+        15
+      ],
+      "anglesRelative": true,
+      "speed": 17.5,
+      "distance": 10.9375
+    },
+    {
+      "kind": "hit",
+      "model": "DMB_targeteffect4.mdl"
+    }
+  ],
+  "sources": {
+    "damage": "jass:iSys VrK fW FE fZ; phụ hiệu Âm Phong tính theo Nội công anh hùng nên boss bằng 0"
+  }
+}

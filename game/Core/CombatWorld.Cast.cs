@@ -67,6 +67,17 @@ public sealed partial class CombatWorld
         double dirX, dirZ;
         if (d > 1e-6) { dirX = dx / d; dirZ = dz / d; }
         else { double r = caster.FacingDeg * Math.PI / 180.0; dirX = Math.Cos(r); dirZ = -Math.Sin(r); d = 0; }
+        bool rearShot = RearShotRules.IsRearShot(skill);
+        double facingBefore = 0;
+        if (rearShot)
+        {
+            // Có mục tiêu: quay lưng về nó để tên bay tới. Không có: điểm ngắm là hướng mặt, tên bay ngược lại.
+            if (target == null) { dirX = -dirX; dirZ = -dirZ; }
+            target = null;
+            facingBefore = Math.Atan2(dirZ, -dirX) * 180 / Math.PI;
+            d = Math.Max(d, 1);
+            tx = ox + dirX * d; tz = oz + dirZ * d;
+        }
         // Giới hạn điểm đích trong tầm thi triển (kỹ năng chọn điểm); dash tự giới hạn theo DashDistance
         bool hasDash = skill.Effects.Any(e => e.Kind == SkillEffectKind.Dash);
         double clamp = spec != null ? (spec.Targeting == SkillTargeting.Point ? spec.PointRange : 0)
@@ -91,6 +102,7 @@ public sealed partial class CombatWorld
             caster.ComboWindows[skill.Id] = (Time + skill.ComboOpenDelay, Time + skill.ComboOpenDelay + skill.ComboOpenSeconds);
         ReactiveBuffRules.OnCast(caster, skill.Id);
         if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
+        if (rearShot) ScheduleTurnBack(caster, facingBefore, spec!.RearTurnSeconds);
         if (spec != null && spec.Anim != "")
         {
             var st = caster.GetEffectiveStats();
@@ -235,7 +247,8 @@ public sealed partial class CombatWorld
         }
         if (eff.CaoCap is { } ccDmg && caster.MatTichCaoCapLevel > 0 && ccDmg.DamageMultBase > 0)
             dmgMult *= ccDmg.DamageMultBase + ccDmg.DamageMultPerRl * caster.MatTichCaoCapLevel;
-        double procMult = 1.0;
+        double procMult = 1.0, nearMult = 1.0, nearRadius = 0;
+        bool repeatsQuang = false;
         if (!eff.ProcPerWave)
         {
             foreach (var proc in RollProcs(caster, eff, lv, res))
@@ -244,6 +257,8 @@ public sealed partial class CombatWorld
                 procMult *= proc.DamageMultFor(caster);
                 stun += proc.StunSeconds;
                 extraWaves += proc.ExtraWaves;
+                repeatsQuang |= proc.VictimRepeatsQuang;
+                if (proc.NearHitRadius > 0) (nearMult, nearRadius) = (proc.NearHitMult, proc.NearHitRadius);
                 extraBuffDur += proc.ExtraDuration;
                 if (proc.NoKhiGain != 0) caster.AddNoKhi(proc.NoKhiGain);
                 if (proc.KnockbackGuaranteed) kbGuaranteed = true;
@@ -303,6 +318,18 @@ public sealed partial class CombatWorld
         double delay = eff.Delay, interval = eff.WaveInterval;
         if (skill.Cast is { PulseTimerStep: > 0 } pulse && pulse.PulseEffectIndex == idx)
             delay = interval = pulse.PulsePeriod(interval);
+        if (eff.ProbeRange > 0 && eff.Shape == SkillShape.TargetCircle)
+        {
+            // il1z0: mũi tên bay dò tới kẻ địch đầu tiên (hoặc hết tầm) rồi vùng mới mở tại đầu mũi tên.
+            double sx = res.OriginX + res.DirX * eff.MissileStartOffset, sz = res.OriginZ + res.DirZ * eff.MissileStartOffset;
+            double travel = ProbeTravel(caster, eff, sx, sz, res.DirX, res.DirZ);
+            (res.TargetX, res.TargetZ) = (sx + res.DirX * travel, sz + res.DirZ * travel);
+            if (eff.ProbeSpeed > 0) delay += travel / eff.ProbeSpeed;
+        }
+        // Một đạn duy nhất; các đợt còn lại đánh tiếp lên từng nạn nhân sau khi đạn chạm.
+        int victimRepeats = eff.WavesRepeatOnVictim ? waves - 1 : 0;
+        if (eff.WavesRepeatOnVictim) waves = 1;
+        double lockedHeading = eff.LiveFacingVolley && eff.LockCastDirection ? Math.Atan2(-res.DirZ, res.DirX) * 180 / Math.PI : 0;
         PendingStrike? previousLaunch = null;
         for (int w = 0; w < waves; w++)
         {
@@ -388,7 +415,7 @@ public sealed partial class CombatWorld
                 ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(cx, cz));
             var p = new PendingStrike
             {
-                CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, Level = lv,
+                CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, VictimRepeats = victimRepeats, VictimRepeatsQuang = repeatsQuang, NearHitMult = nearMult, NearHitRadius = nearRadius, WaveAngleDeg = lockedHeading, Level = lv,
                 DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + delay + w * interval, Caster = caster, Skill = skill,
                 OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
                 CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,

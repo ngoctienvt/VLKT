@@ -1,0 +1,51 @@
+{
+  "functionName": "zO9",
+  "template": "sect",
+  "sectSkill": "duong_mon_11",
+  "skipChannel": true,
+  "targeting": "self",
+  "jass": "zO9 → uzbg/zOG (Tỏa Mệnh Châm bản boss): đặt bẫy tại chỗ boss, tồn 120s; địch vào r90wc3 thì nổ r300wc3: Tê liệt 100%/5s, zOq 3 nhịp độc FE mỗi 1s",
+  "effect": {
+    "feMult": 0,
+    "trap": {
+      "lifetime": 120,
+      "triggerRadius": 1.40625,
+      "maxActive": 99,
+      "forwardOffset": 0
+    },
+    "buff": null,
+    "dotScaleBase": 0,
+    "dotScalePerLevel": 0,
+    "dotPlusDocSat": false,
+    "ignoreDodge": true,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zO9",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 5
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "delay": 1,
+        "waves": 3,
+        "waveInterval": 1,
+        "feMult": 1,
+        "ignoreDodge": true,
+        "cleansablePoison": true
+      }
+    ]
+  },
+  "vfx": [],
+  "sources": {
+    "trap": "jass:zO9 DH6=600 × .2s, uzbg quét r90 mỗi .2s",
+    "burst": "jass:zOG r300 zz5 100/5, zOq 3× VrK WV FE ur mỗi 1s"
+  }
+}

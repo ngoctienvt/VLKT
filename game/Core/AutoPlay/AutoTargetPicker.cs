@@ -32,22 +32,37 @@ public static class AutoTargetPicker
             var mob = snap.NearbyEnemies[i];
             if (!mob.IsAlive) continue;
             if (state.IsBlacklisted(mob.Id, snap.NowSeconds)) continue;
-            if (config.AvoidElites && (mob.IsBoss || mob.IsElite)) continue;
+            var filter = state.Filter;
+            bool onMe = mob.TargetEntityId == self.Id;
+            if (filter.IsTask && !filter.Allows(mob, self.Id)) continue;
+            if (config.AvoidElites && (mob.IsBoss || mob.IsElite) && !filter.IsObjective(mob)) continue;
+            if (filter.IsTask && mob.ReturningHome) continue;
 
-            // Bỏ qua quái đang đánh người chơi khác trong co-op
-            if (!string.IsNullOrEmpty(mob.TargetEntityId) && mob.TargetEntityId != self.Id)
+            // Bỏ qua quái đang đánh người chơi khác trong co-op. Khi theo đồng đội thì ngược lại: đó là con cần đánh.
+            // Boss / Tinh Anh nhiệm vụ cũng đánh chung được vì cả nhóm đều được tính.
+            if (!string.IsNullOrEmpty(mob.TargetEntityId) && !onMe && filter.Leader == null
+                && !(filter.IsObjective(mob) && (mob.IsBoss || mob.IsElite)))
                 continue;
 
             // Không bao giờ chọn quái nằm ngoài bán kính điểm neo
             double adx = mob.X - anchorX, adz = mob.Z - anchorZ;
-            if (adx * adx + adz * adz > maxR2 + 1e-6) continue;
+            // (việc đang làm có thể bị quái ngoài vùng đuổi theo: vẫn đánh trả)
+            // (theo đồng đội thì bộ lọc đã giới hạn theo người dẫn)
+            if (adx * adx + adz * adz > maxR2 + 1e-6 && filter.Leader == null && !(filter.IsTask && onMe)) continue;
 
             double distToSelf = double.Hypot(mob.X - self.X, mob.Z - self.Z);
             double score = -distToSelf * 2.0;
 
             // Quái đang đánh mình luôn được ưu tiên tuyệt đối
-            if (mob.TargetEntityId == self.Id)
+            if (onMe)
                 score += 10000.0;
+            if (filter.Leader is { } lead)
+            {
+                if (mob.TargetEntityId == lead.Id) score += 5000.0;
+                if (mob.Id == lead.TargetId) score += 2000.0;
+            }
+            else if (filter.PreferElites && filter.IsObjective(mob) && mob.IsElite)
+                score += 20000.0;
 
             // Cộng điểm cụm quái cho phái đánh lan
             if (isAoeBranch)

@@ -9,6 +9,8 @@ public sealed class MobAiController
 {
     public MobAiState State { get; private set; } = MobAiState.Idle;
     public double AggroRange { get; set; } = 10.0;
+    /// <summary>Tầm kéo của quái đặt trên bản đồ theo tầm phát hiện.</summary>
+    public static double LeashFor(double acquireRange) => Math.Max(18.0, acquireRange * 2.0);
     public double LeashRange { get; set; } = 22.0;
     /// <summary>Tầm vũ khí (mét, rangeN1/64), tính từ mép va chạm; tầm theo tâm = AttackRange + bán kính hai bên.</summary>
     public double AttackRange { get; set; } = 1.8;

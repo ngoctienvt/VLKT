@@ -287,6 +287,7 @@ public partial class AutoPlayWindow : GameWindow
     private void RebuildSettingsTab(List<SkillDefinition> skills, AutoPlayConfig cfg, AutoBranchPreset? preset)
     {
         ClearChildren(_settingsTab);
+        _pullOption = null;
 
         _settingsTab.AddChild(Hint("Sinh tồn tự hồi phục. Chiến đấu dùng chiêu lên quái bạn chọn. Treo máy tự tìm và đánh quái quanh vị trí ban đầu."));
         _settingsTab.AddChild(ScreenKit.Text("— Sinh tồn (thuốc & cứu nguy) —", VlktTheme.FontSmall, UiColors.GoldBright, true));
@@ -295,6 +296,26 @@ public partial class AutoPlayWindow : GameWindow
         AddSpinRow(_settingsTab, "Uống thuốc nội lực khi dưới (%):", cfg.MpPotionThresholdPct, 5, 95, 5,
             v => { cfg.MpPotionThresholdPct = v; _main.AutoPlay.SaveConfig(); });
         _settingsTab.AddChild(ScreenKit.Text("— Treo máy —", VlktTheme.FontSmall, UiColors.GoldBright, true));
+        var modeRow = new HBoxContainer();
+        modeRow.AddChild(new Label { Text = "Khi treo máy thì:", SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        _mode = new AutoModePicker { FocusMode = FocusModeEnum.All, CustomMinimumSize = new Vector2(230, 0) };
+        _mode.Refresh(_main.AutoPlay);
+        modeRow.AddChild(_mode);
+        _settingsTab.AddChild(modeRow);
+        AddOptionRow(_settingsTab, "Chọn nhiệm vụ Sư Môn:", new[] { "Tự động", "Ưu tiên boss", "Chỉ quét quái" }, (int)cfg.SuMonChoice,
+            i => { cfg.SuMonChoice = (SuMonChoice)i; _main.AutoPlay.SaveConfig(); });
+        AddOptionRow(_settingsTab, "Khi theo đồng đội thì:", new[] { "Đánh mục tiêu của người dẫn", "Đánh tự do quanh người dẫn", "Chỉ theo và hỗ trợ" }, (int)cfg.FollowMode,
+            i => { cfg.FollowMode = (FollowFightMode)i; _main.AutoPlay.SaveConfig(); });
+        _settingsTab.AddChild(Hint("Muốn theo ai thì chọn tên người đó ở ô trên, hoặc bấm nút Theo trên khung đồng đội."));
+        if (skills.Any(AoeHitPredictor.HasArea))
+        {
+            _pullOption = AddOptionRow(_settingsTab, "Gom quái cho chiêu diện rộng:", new[] { "Bật", "Tắt (nhân vật còn yếu)" }, cfg.AutoPullAoe ? 0 : 1,
+                i => { cfg.AutoPullAoe = i == 0; if (i != 0) _main.AutoPlay.State.Pull.Cancel(); _main.AutoPlay.SaveConfig(); });
+            AddSpinRow(_settingsTab, "Gom tối đa mỗi lượt (con):", cfg.PullMaxMobs, AutoPullSizer.Min, AutoPullSizer.Max, 1,
+                v => { cfg.PullMaxMobs = (int)v; _main.AutoPlay.SaveConfig(); });
+            AddCheckRow(_settingsTab, "Gom quái cả khi theo đồng đội", cfg.FollowPull,
+                on => { cfg.FollowPull = on; _main.AutoPlay.SaveConfig(); });
+        }
         AddSpinRow(_settingsTab, "Phạm vi quanh điểm bật Auto (m)", cfg.AnchorRadiusMeters, 5, 80, 1,
             v => { cfg.AnchorRadiusMeters = v; _main.AutoPlay.SaveConfig(); });
         AddCheckRow(_settingsTab, "Né Tinh Anh / Thủ Lĩnh", cfg.AvoidElites,
@@ -335,6 +356,9 @@ public partial class AutoPlayWindow : GameWindow
             on => { cfg.EnableLangBaAuto = on; _main.AutoPlay.SaveConfig(); });
     }
 
+    private AutoModePicker? _mode;
+    private OptionButton? _pullOption;
+
     private void RefreshLive()
     {
         var s = _main.Net.LocalSession;
@@ -343,6 +367,9 @@ public partial class AutoPlayWindow : GameWindow
         var cfg = s.AutoPlay;
         var preset = _main.Content.GetAutoPreset(e.SectId, e.Branch);
 
+        // Hai ô này còn đổi được từ bảng trạng thái ngoài màn hình.
+        _mode?.Refresh(_main.AutoPlay);
+        if (_pullOption != null && !_pullOption.GetPopup().Visible) _pullOption.Selected = cfg.AutoPullAoe ? 0 : 1;
         for (int i = 0; i < 4; i++)
         {
             bool active = (int)cfg.Tier == i;
@@ -355,6 +382,7 @@ public partial class AutoPlayWindow : GameWindow
             AutoPlayTier.Off => $"Chọn chế độ để bắt đầu. {Keybinds.Label("auto_toggle")} bật/tắt nhanh. Thiết lập được tự lưu.",
             AutoPlayTier.Survival => "Sinh tồn · Tự uống thuốc và dùng chiêu cứu nguy.",
             AutoPlayTier.Combat => $"Chiến đấu · {setName} · Bạn chọn mục tiêu và di chuyển.",
+            _ when _main.AutoPlay.State.Task is { } task => $"{(cfg.Task == AutoTaskKind.SuMon ? "Sư Môn" : "Theo đồng đội")} · {task.Status}",
             _ => $"Treo máy · {setName} · Tự tìm quái trong vòng {cfg.AnchorRadiusMeters:0} m."
         };
         if (_tabs.CurrentTab == 0) return;
@@ -415,7 +443,7 @@ public partial class AutoPlayWindow : GameWindow
 
         // Tab Sát thương (DPS)
         ClearChildren(_dpsBox);
-        double nowSec = Time.GetTicksMsec() / 1000.0;
+        double nowSec = _main.AutoPlay.NowSeconds;
         double dps10 = _main.AutoPlay.DpsMeter.Dps10s(nowSec);
         double dps60 = _main.AutoPlay.DpsMeter.Dps60s(nowSec);
         var dpsHead = new HBoxContainer();
@@ -492,6 +520,19 @@ public partial class AutoPlayWindow : GameWindow
         spin.ValueChanged += v => onChanged(v);
         row.AddChild(spin);
         parent.AddChild(row);
+    }
+
+    private static OptionButton AddOptionRow(VBoxContainer parent, string label, string[] items, int selected, Action<int> onSelected)
+    {
+        var row = new HBoxContainer();
+        row.AddChild(new Label { Text = label, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+        var opt = new OptionButton { FocusMode = FocusModeEnum.All };
+        foreach (var item in items) opt.AddItem(item);
+        opt.Selected = selected;
+        opt.ItemSelected += i => onSelected((int)i);
+        row.AddChild(opt);
+        parent.AddChild(row);
+        return opt;
     }
 
     private static void AddCheckRow(VBoxContainer parent, string label, bool val, Action<bool> onToggled)

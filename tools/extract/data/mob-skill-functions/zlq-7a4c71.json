@@ -1,44 +1,73 @@
 {
   "functionName": "zLq",
   "template": "area",
-  "jass": "zLq → zLA ×3 → dZf8: 3 hướng -25/0/+25°, mỗi 0.2s, 8 nhịp, tốc độ 150wc3/flaj, r150wc3",
-  "effect": {
-    "kind": "Projectile",
-    "damageKind": "Physical",
-    "shape": "Line",
-    "length": 2.34375,
-    "travelSpeed": 4.6875,
-    "lineWidth": 4.6875,
-    "waves": 8,
-    "waveInterval": 0.2,
-    "delay": 0.2,
-    "branchAnglesDeg": [
-      -25,
-      0,
-      25
-    ],
-    "branchWaves": true,
-    "waveAdvance": 2.34375
+  "jass": "zLq → zLA ×3 → dZf8: 3 hướng −25/0/+25°, mỗi 0.2s tiến 150wc3 rồi nổ r150wc3 tại đó, 8 bước (1200/150), trúng lại được: FE ngoại, Tê liệt 100%/2s",
+  "sources": {
+    "damage": "jass:dZf8 VrK fW FE r150, zz5 100%/2s, không nhóm",
+    "geometry": "jass:zLA R2I(1200/150)=8, V5a .2",
+    "vfx": "jass:dZf8 D2r=FrostNovaTarget.mdl mỗi bước"
   },
-  "vfx": [
+  "effects": [
     {
-      "kind": "sweep",
-      "model": "VDK_batquai2.mdl",
-      "from": "caster",
-      "angles": [
-        -25,
-        0,
-        25
-      ],
-      "anglesRelative": true,
-      "at": 0.2,
-      "every": 0.2,
-      "repeat": 8,
-      "speed": 4.6875,
-      "distance": 2.34375
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "radius": 2.34375,
+      "waves": 8,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": 0,
+      "waveAdvance": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "root_boss_zLq",
+          "name": "Tê liệt",
+          "isDebuff": true,
+          "control": "Root",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "radius": 2.34375,
+      "waves": 8,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": -25,
+      "waveAdvance": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "root_boss_zLq",
+          "name": "Tê liệt",
+          "isDebuff": true,
+          "control": "Root",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
+    },
+    {
+      "shape": "TargetCircle",
+      "damageKind": "Physical",
+      "radius": 2.34375,
+      "waves": 8,
+      "delay": 0.2,
+      "waveInterval": 0.2,
+      "waveAngleDeg": 25,
+      "waveAdvance": 2.34375,
+      "hitBuffs": [
+        {
+          "id": "root_boss_zLq",
+          "name": "Tê liệt",
+          "isDebuff": true,
+          "control": "Root",
+          "controlRatePct": 100,
+          "duration": 2
+        }
+      ]
     }
   ],
-  "sources": {
-    "damage": "jass:zLA fW r150wc3; dZf8 r150wc3, repeat target hits, zz5 2s"
-  }
+  "advanceModel": "FrostNovaTarget.mdl"
 }

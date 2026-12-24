@@ -16,6 +16,11 @@
       "fn": "zFO",
       "feCoef": 5,
       "feSource": "jass:tUknf n0FC: fw*OV*nI0o8*5 → zFO(lA,FE,BL)"
+    },
+    "point": {
+      "fn": "z2K",
+      "feCoef": 0,
+      "feSource": "jass:z0C n0FC: z2K(lA,BL), không dùng FE"
     }
   }
 }

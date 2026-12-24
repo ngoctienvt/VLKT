@@ -967,7 +967,7 @@
       "tags": [
         "kim"
       ],
-      "range": 10.9375,
+      "range": 6.25,
       "noKhiCost": 2,
       "vfx": {
         "archetype": "LinearProjectile",
@@ -984,8 +984,8 @@
               0
             ],
             "anglesRelative": true,
-            "speed": 15,
-            "distance": 10.9375
+            "speed": 10,
+            "distance": 6.25
           }
         ]
       },
@@ -997,8 +997,8 @@
           "statScale": 12.6,
           "statScalePerLevel": 5.4,
           "lineWidth": 6.25,
-          "length": 10.9375,
-          "travelSpeed": 15,
+          "length": 6.25,
+          "travelSpeed": 10,
           "hitBuffs": [
             {
               "id": "kd_tlvt_dai_tu_di",
@@ -1022,11 +1022,14 @@
             "damage": "jass:znr $4EC+$21C*L (12.6+5.4L, L1=1800%; lưu ý oc2vw trong map có lỗi gõ 1.26+5.4L), zcu2g r=$C8=200wc3 (rộng 6.25m), VrK(...,WV,Sqd,fZ)",
             "proc": "jass:zcN ysdc=L+7 cap80 → *1.35",
             "armor": "jass:zcu2g OS=giáp mục tiêu, lx=min(2.5, 1+Sqo×OS×.01/(OS×.01+1)), Sqo=2 (zcN) → VrK(...,Sqd×lx)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zcN/zcu2g SqF=20 bước × 20wc3, đĩa r200"
           },
           "armorBonusDamageCap": 2.5,
           "armorBonusDamageRatioMult": 2,
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {
@@ -1274,7 +1277,8 @@
             "at": 0.09375,
             "every": 0.09375,
             "repeat": 19,
-            "endModel": "TLVT_tranphaitarget.mdl"
+            "endModel": "TLVT_tranphaitarget.mdl",
+            "effectIndex": 1
           },
           {
             "kind": "sweep",
@@ -1289,7 +1293,8 @@
             "heightOffset": 1.875,
             "at": 0.09375,
             "every": 0.09375,
-            "repeat": 19
+            "repeat": 19,
+            "effectIndex": 1
           },
           {
             "kind": "sweep",
@@ -1304,7 +1309,9 @@
             "scale": 4.5,
             "heightOffset": 0.78125,
             "at": 2.15625,
-            "endModel": "TLVT_tranphaitarget.mdl"
+            "endModel": "TLVT_tranphaitarget.mdl",
+            "effectIndex": 2,
+            "forwardOffset": 1.5625
           },
           {
             "kind": "sweep",
@@ -1318,7 +1325,9 @@
             "distance": 23.4375,
             "scale": 2,
             "heightOffset": 2.8125,
-            "at": 2.15625
+            "at": 2.15625,
+            "effectIndex": 2,
+            "forwardOffset": 1.5625
           },
           {
             "kind": "hit",
@@ -1356,19 +1365,33 @@
           "element": "Kim",
           "statScale": 3.5,
           "statScalePerLevel": 1.5,
-          "delay": 0.09375,
+          "delay": 0.125,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
-            "damage": "jass:iNreb/zmK 19 chưởng (SYL 0..18, mỗi 3 tick = .09375s) z8y(3.5+1.5L); chưởng bay theo hướng thi triển icwrl=30wc3/tick=15m/s, mrhl=$5DC=1500wc3=23.4375m, bắt đầu cách người 100wc3, r=$C8=200wc3 (mỗi chưởng trúng mỗi địch 1 lần), hệ Kim, bỏ qua né, ×1.5 quái thường"
+            "damage": "jass:iNreb/zmK 19 chưởng (SYL 0..18, mỗi 3 tick = .09375s) z8y(3.5+1.5L); chưởng bay theo hướng thi triển icwrl=30wc3/tick=15m/s, mrhl=$5DC=1500wc3=23.4375m, bắt đầu cách người 100wc3, r=$C8=200wc3 (mỗi chưởng trúng mỗi địch 1 lần), hệ Kim, bỏ qua né, ×1.5 quái thường",
+            "flight": "jass:iNreb/zmK/rCj8h xuất phát 100wc3 ở góc lệch GetRandomInt(-3,3)×10°, 30wc3/flaj, 50 bước, đĩa r200"
           },
           "shape": "Line",
           "lineWidth": 6.25,
           "length": 23.4375,
           "travelSpeed": 15,
-          "missileStartOffset": 1.5625,
           "waves": 19,
-          "waveInterval": 0.09375
+          "waveInterval": 0.09375,
+          "sampleMissileDisc": true,
+          "randomOriginFromCaster": true,
+          "randomOriginAlongMin": 1.5625,
+          "randomOriginAlongMax": 1.5625,
+          "randomOriginAlongStep": 1,
+          "randomOriginAnglesDeg": [
+            -30,
+            -20,
+            -10,
+            0,
+            10,
+            20,
+            30
+          ]
         },
         {
           "kind": "Projectile",
@@ -1376,17 +1399,19 @@
           "element": "Kim",
           "statScale": 10.5,
           "statScalePerLevel": 4.5,
-          "delay": 2.15625,
+          "delay": 2.1875,
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
-            "damage": "jass:iNreb/zmX SYL==22 (2.0625s) Vạn Phật Triều Tôn z8y(10.5+4.5L) bay như chưởng (jG1f), r=$12C=300wc3=4.6875m, hệ Kim, bỏ qua né, ×1.5 quái thường"
+            "damage": "jass:iNreb/zmX SYL==22 (2.0625s) Vạn Phật Triều Tôn z8y(10.5+4.5L) bay như chưởng (jG1f), r=$12C=300wc3=4.6875m, hệ Kim, bỏ qua né, ×1.5 quái thường",
+            "flight": "jass:zmX/jG1f xuất phát 100wc3, 30wc3/flaj, 50 bước, đĩa r300"
           },
           "shape": "Line",
           "lineWidth": 9.375,
-          "length": 23.4375,
+          "length": 25,
           "travelSpeed": 15,
-          "missileStartOffset": 1.5625
+          "missileStartOffset": 1.5625,
+          "sampleMissileDisc": true
         }
       ],
       "cast": {

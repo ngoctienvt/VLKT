@@ -150,6 +150,7 @@ public sealed class VfxDataTests
                        s.Effects[st.EffectIndex] is { LaunchFacingJitterDeg: > 0, TravelSpeed: > 0,
                            Waves: > 0, ProcPerWave: true } missile && missile.Procs.Any(p => p.FanAnglesDeg.Count > 1)) &&
                      s.Effects[st.EffectIndex] is not { LiveFacingVolley: true, SampleMissileDisc: true, Waves: > 0 } &&
+                     !(s.Effects[st.EffectIndex] is { SampleMissileDisc: true, ProcPerWave: true } fan && fan.Procs.Any(p => p.FanAnglesDeg.Count > 1)) &&
                      s.Effects[st.EffectIndex] is not { LiveFacingVolley: true, BurstRadius: > 0, Waves: > 0 } &&
                      (s.Effects[st.EffectIndex].RandomBranchAngleRangesDeg.Count < 4 ||
                       s.Effects[st.EffectIndex].BranchOriginDistance <= 0 ||

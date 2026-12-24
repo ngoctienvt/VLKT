@@ -1,7 +1,7 @@
 {
   "functionName": "zFf",
   "template": "area",
-  "jass": "zFf → iM80c: moving 30wc3/tick from caster +100, 900wc3, radius 200wc3, each target once",
+  "jass": "zFf → iM80c: đạn 30wc3/flaj từ +100wc3, 900wc3, r200wc3, mỗi mục tiêu một lần: FE nội, đẩy lùi 200wc3/0.5s theo hướng đạn, zFp thêm 3 đòn FE nội cách 0.125s",
   "effect": {
     "kind": "Projectile",
     "damageKind": "Internal",
@@ -12,23 +12,28 @@
     "travelSpeed": 15,
     "delay": 0.03125,
     "sampleMissileDisc": true,
-    "hitBuffs": [
-      {
-        "id": "stun_boss_zFf",
-        "name": "Choáng",
-        "isDebuff": true,
-        "control": "Stun",
-        "controlRatePct": 100,
-        "duration": 0.5
-      }
-    ],
     "procs": [
       {
         "name": "Tụ Lãm Càn Khôn",
         "chanceBase": 7,
-        "chancePerLevel": 1,
+        "chancePerLevel": 0,
         "chanceCap": 80,
         "damageMultiplier": 1.5
+      }
+    ],
+    "knockbackDistance": 3.125,
+    "knockbackSeconds": 0.5,
+    "knockbackDirection": "cast",
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Internal",
+        "delay": 0.125,
+        "waves": 3,
+        "waveInterval": 0.125,
+        "feMult": 1
       }
     ]
   },
@@ -48,7 +53,7 @@
     }
   ],
   "sources": {
-    "damage": "jass:iM80c VrK WV FE, zzy(200,.5), mỗi mục tiêu một lần; proc *1.5 khi trong 300wc3",
+    "damage": "jass:iM80c VrK WV FE, zzy(200,.5), mỗi mục tiêu một lần; zFp/oRzg Fj=3 đòn mỗi 4 flaj",
     "geometry": "jass:zFf offset 100wc3, iM80c +30wc3/tick, 900wc3, radius 200wc3, tick .03125"
   }
 }

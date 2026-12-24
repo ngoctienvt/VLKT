@@ -11,6 +11,11 @@
       "fn": "z2U",
       "feCoef": 16,
       "feSource": "jass:z0C n06K: FE = BaseDamage*OV*nI0o8*16 → z2U(lA,FE,c7,cZ)"
+    },
+    "line": {
+      "fn": "zO9",
+      "feCoef": 20,
+      "feSource": "jass:z0K n06K: FE = BaseDamage*OV*nI0o8*20 → zO9(lA,cY,GetPlayerId(cY)+1,FE,f9,fx)"
     }
   }
 }

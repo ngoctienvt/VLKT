@@ -141,7 +141,7 @@ public static partial class WikiBuilder
                 ("Ngoại phòng", src.Stages.Count > 0 ? "" : N((long)unit.NgoaiPhong)),
                 ("Nội phòng", src.Stages.Count > 0 ? "" : N((long)unit.NoiPhong)));
         if (src.Stages.Count > 0) p.Text("Trong phụ bản, chỉ số boss tăng theo cấp chuyển sinh của đội.");
-        AddMoves(p, id);
+        AddMoves(p, c, id);
         bool ownReward = AddOwnReward(p, c, id, src);
         foreach (int cs in Enumerable.Range(0, 12))
             if (DungeonRewards.Manual(id, cs, 12) is { } book && DungeonRewards.Manual(id, cs + 1, 12) == null)
@@ -190,65 +190,16 @@ public static partial class WikiBuilder
         s.ExtraBosses?.FirstOrDefault(b => b.UnitId == boss) is { DropTableId.Length: > 0 } extra ? new[] { extra.DropTableId }
         : s.BossUnitId == boss ? new[] { s.DropTableId, s.ChestDropTableId } : new[] { s.DropTableId };
 
-    private static void AddMoves(WikiPage p, string unitId)
+    private static void AddMoves(WikiPage p, WikiContext c, string unitId)
     {
-        if (MobSkillCatalog.For(unitId) is not { } kit) return;
-        var moves = new List<(string Name, string Meta, string Text)>();
-        void Add(SkillDefinition? s, string name, string aim)
-        {
-            if (s == null) return;
-            string text = MoveText(s.Effects);
-            if (text.Length > 0) moves.Add((name, s.Cooldown > 0 ? $"Hồi {Num(s.Cooldown)} giây" : "", aim + text));
-        }
-        Add(kit.Instant, "Chiêu quanh mình", "");
-        Add(kit.Line, "Chiêu theo hướng", "Tung về phía mục tiêu. ");
-        Add(kit.Point, "Chiêu nhắm vị trí", "Nhắm vào chỗ mục tiêu đang đứng, di chuyển ngay để tránh. ");
-        Add(kit.Attack, "Đòn đánh thường", "Mỗi lần vung đòn có thêm: ");
-        if (moves.Count == 0) return;
-        p.Heading("Chiêu thức");
-        foreach (var m in moves) p.Entry("", m.Name, m.Meta, m.Text);
+        if (c.Db.Sandbox?.Units.GetValueOrDefault(unitId) is not { } unit || BossGuide.For(c.Db, unitId, unit.ChuyenSinh, unit.Element) is not { } guide) return;
+        if (guide.Moves.Count > 0) p.Heading("Chiêu thức");
+        foreach (var m in guide.Moves)
+            p.Entry("", $"{m.Title} ({m.Slot.ToLowerInvariant()})", m.Cooldown > 0 ? $"Hồi {Num(m.Cooldown)} giây" : "",
+                string.Join(" ", new[] { m.What, m.Dangers.Count > 0 ? $"Trúng thì: {string.Join(", ", m.Dangers).ToLowerInvariant()}." : "", "Cách né: " + m.Avoid }.Where(t => t.Length > 0)));
+        if (guide.Mechanics.Count > 0) p.Heading("Cơ chế riêng").List(guide.Mechanics.Select(NoteText));
+        p.Heading("Giai đoạn").List(guide.Phases.Select(NoteText));
     }
 
-    /// <summary>Mô tả chiêu boss từ chính các hiệu ứng (mô tả gốc trong JASS là chữ rác nên không dùng).</summary>
-    internal static string MoveText(IEnumerable<SkillEffectDef> effects)
-    {
-        var parts = new List<string>();
-        foreach (var e in Flatten(effects))
-        {
-            var bits = new List<string>();
-            bool hits = e.Kind is SkillEffectKind.Damage or SkillEffectKind.AoE or SkillEffectKind.Projectile || e.Kind == SkillEffectKind.Dash && e.DashDamages;
-            if (e.Kind == SkillEffectKind.Dash) bits.Add("lao tới" + (e.DashDamages ? " và gây sát thương" : ""));
-            else if (hits) bits.Add(DamageText(e));
-            if (e.HealPctMaxHp > 0) bits.Add($"hồi {Num(e.HealPctMaxHp * 100)}% sinh lực");
-            if (e.TargetHpLossPct > 0) bits.Add($"rút {Num(e.TargetHpLossPct * 100)}% sinh lực hiện có");
-            if (e.PostDamageHpLossPct > 0) bits.Add($"rút thêm {Num(e.PostDamageHpLossPct * 100)}% sinh lực còn lại");
-            if (e.TargetManaLossPct > 0) bits.Add($"rút {Num(e.TargetManaLossPct * 100)}% nội lực hiện có");
-            if (e.KnockbackDistance > 0) bits.Add("đẩy lùi");
-            if (e.KnockbackDistance < 0 || e.PullStopDistance != null) bits.Add("kéo lại gần");
-            foreach (var b in e.HitBuffs)
-                foreach (var (kind, _) in ControlText)
-                    if ((b.Control & kind) != 0)
-                        bits.Add($"gây {ControlName(kind).ToLowerInvariant()}" + (b.Duration > 0 ? $" {Num(b.Duration)} giây" : "") + (b.ControlRatePct is > 0 and < 100 ? $" (tỉ lệ gốc {Num(b.ControlRatePct)}%)" : ""));
-            if (bits.Count > 0) parts.Add(Cap(string.Join(", ", bits.Distinct())) + ".");
-        }
-        return string.Join(' ', parts.Distinct());
-    }
-
-    private static IEnumerable<SkillEffectDef> Flatten(IEnumerable<SkillEffectDef> effects)
-        => effects.SelectMany(e => new[] { e }.Concat(Flatten(e.OnHit)).Concat(Flatten(e.OnWave)).Concat(Flatten(e.OnEnd)));
-
-    private static string DamageText(SkillEffectDef e)
-    {
-        string kind = e.DamageKind switch { DamageKind.Physical => "ngoại công", DamageKind.Internal => "nội công", _ => "độc" };
-        string element = e.Quang ? " hệ Quang" : e.Element is { } el && e.DamageKind != DamageKind.Poison ? $" {(el == ElementType.VoHe ? "vô hệ" : $"hệ {UiTextFormatter.Element(el)}")}" : "";
-        string area = e.Shape switch
-        {
-            SkillShape.SelfCircle => $" trong {Num(System.Math.Round(e.Radius, 1))} m quanh boss",
-            SkillShape.TargetCircle => $" trong vòng {Num(System.Math.Round(e.Radius, 1))} m",
-            SkillShape.Cone => $" hình quạt dài {Num(System.Math.Round(e.Length, 1))} m phía trước",
-            SkillShape.Line => $" theo đường thẳng dài {Num(System.Math.Round(e.Length, 1))} m",
-            _ => " lên một mục tiêu",
-        };
-        return $"gây sát thương {kind}{element}{area}" + (e.Waves > 1 ? $", {e.Waves} đợt" : "");
-    }
+    private static string NoteText(BossNote n) => $"{n.When}: {n.What} {n.Do}".TrimEnd();
 }

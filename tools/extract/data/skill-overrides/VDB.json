@@ -188,7 +188,7 @@
         "but",
         "vdb_but_phap"
       ],
-      "range": 12.5,
+      "range": 16.25,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Tho",
@@ -198,15 +198,12 @@
         "attach": "ground",
         "steps": [
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "VDB_thieuduongwave.mdl",
             "from": "caster",
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "speed": 18,
-            "distance": 12.5
+            "effectIndex": 0,
+            "speed": 15,
+            "distance": 16.25
           }
         ]
       },
@@ -218,8 +215,8 @@
           "statScale": 5.6,
           "statScalePerLevel": 2.4,
           "lineWidth": 3.125,
-          "length": 12.5,
-          "travelSpeed": 18,
+          "length": 16.25,
+          "travelSpeed": 15,
           "procs": [
             {
               "name": "Càn Tụ Tam Dương",
@@ -235,10 +232,13 @@
           ],
           "sources": {
             "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zBT/uur29 xuất phát 50wc3, 30wc3/flaj, R2I(1000/30)=33 bước, đĩa r100"
           },
           "procPerWave": true,
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "missileStartOffset": 0.78125
         }
       ],
       "cast": {

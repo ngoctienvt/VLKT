@@ -125,8 +125,8 @@ public sealed class AutoSequence
             if (gate == CastGateResult.Ready)
             {
                 _pending = sk.Id;
-                return AutoIntent.CastSkill(sk.Id, onSelf ? self.Id : target.Id, onSelf ? self.X : target.X,
-                    onSelf ? self.Z : target.Z, $"Combo {(_index + 1)}/{_steps.Count} · {sk.Name}");
+                string why = $"Combo {(_index + 1)}/{_steps.Count} · {sk.Name}";
+                return onSelf ? AutoIntent.CastSkill(sk.Id, self.Id, self.X, self.Z, why) : AoeHitPredictor.Cast(sk, snap, target, why);
             }
             if (key.Length > 0 || InChain) return AutoIntent.None($"Chờ {sk.Name}", key, warning);
         }

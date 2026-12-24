@@ -341,7 +341,7 @@
         "dao",
         "doc"
       ],
-      "range": 10.9375,
+      "range": 11.71875,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Moc",
@@ -357,10 +357,10 @@
               0
             ],
             "anglesRelative": true,
-            "at": 0.2,
-            "every": 0.2,
+            "at": 0.21875,
+            "every": 0.21875,
             "repeat": 5,
-            "speed": 18,
+            "speed": 17.5,
             "distance": 10.9375
           },
           {
@@ -371,8 +371,8 @@
               0
             ],
             "anglesRelative": true,
-            "at": 1.4,
-            "speed": 18,
+            "at": 1.53125,
+            "speed": 17.5,
             "distance": 10.9375
           },
           {
@@ -389,10 +389,10 @@
           "statScale": 1.4,
           "statScalePerLevel": 0.6,
           "lineWidth": 3.125,
-          "length": 10.9375,
+          "length": 11.71875,
           "waves": 5,
-          "waveInterval": 0.2,
-          "travelSpeed": 18,
+          "waveInterval": 0.21875,
+          "travelSpeed": 17.5,
           "procs": [
             {
               "name": "Âm Phong Bát Diện",
@@ -416,10 +416,15 @@
             "damage": "jass:sMhgg/kMndv/zn6/iSys thức 1: 5 đợt 0.2s, tI5m=700wc3 (10.94m), r=100wc3, z8U(1.4+0.6L) (L1=200%)",
             "proc": "jass:zn6 mỗi phi đao lăn ysdc=L+7+KP+qd (tối đa 80): Tr=50×GetHeroInt+Ot (×(1+XF)); iSys trúng thì zOs(...,Tr,3): độc mỗi 1s, 3 lần",
             "matTich": "jass:zn6 ysdc+qd; sMhgg ×(1+qo%)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zn6/iSys xuất phát 50wc3, hFjs=35wc3/flaj, R2I(700/35)=20 bước, đĩa r100",
+            "timing": "jass:kMndv Vz1=.2 → 7 flaj mỗi nhịp; iSys quét lần đầu sau zn6 một flaj"
           },
           "procPerWave": true,
-          "element": "VoHe"
+          "element": "VoHe",
+          "missileStartOffset": 0.78125,
+          "sampleMissileDisc": true,
+          "delay": 0.25
         },
         {
           "kind": "Projectile",
@@ -428,32 +433,36 @@
           "statScale": 2.8,
           "statScalePerLevel": 1.2,
           "lineWidth": 3.125,
-          "length": 10.9375,
-          "delay": 1.4,
-          "travelSpeed": 18,
+          "length": 11.71875,
+          "delay": 1.5625,
+          "travelSpeed": 17.5,
           "sources": {
             "damage": "jass:sMhgg/kMndv thức 2 (VzO==1): z8U(2.8+1.2L) (L1=400%)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zn6/iSys xuất phát 50wc3, hFjs=35wc3/flaj, R2I(700/35)=20 bước, đĩa r100",
+            "timing": "jass:kMndv Vz1=.2 → 7 flaj mỗi nhịp; iSys quét lần đầu sau zn6 một flaj"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "missileStartOffset": 0.78125,
+          "sampleMissileDisc": true
         }
       ],
       "cast": {
         "targeting": "facing",
         "anim": "Attack - 1",
-        "channelSeconds": 1.4,
+        "channelSeconds": 1.53125,
         "cancelStrikesOnInterrupt": true,
         "animSpeed": 3,
         "animSteps": [
           {
-            "at": 0.2,
+            "at": 0.21875,
             "anim": "Attack - 1",
             "speed": 3,
-            "every": 0.2,
+            "every": 0.21875,
             "count": 5
           },
           {
-            "at": 1.2,
+            "at": 1.3125,
             "anim": "Spell Five",
             "speed": 2
           }

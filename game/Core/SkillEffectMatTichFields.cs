@@ -54,6 +54,27 @@ public sealed partial class SkillEffectDef
     /// <summary>Chỉ gỡ debuff độc (TickDamage hệ Poison), như UnitRemoveAbility(uW) của Lục Khí Hóa Ngọc Công.</summary>
     public bool CleansePoisonOnly { get; set; }
 
+    /// <summary>Đạn chỉ bay một lần; Waves − 1 đòn còn lại đánh tiếp lên từng nạn nhân mỗi WaveInterval sau khi đạn chạm
+    /// (Cà Sa Phục Ma: iM80c gọi zFp cho mỗi mục tiêu).</summary>
+    public bool WavesRepeatOnVictim { get; set; }
+
+    /// <summary>&gt; 0: vùng tồn tại chừng này giây, quét mỗi MissileInterval và chỉ đánh mỗi kẻ địch một lần lúc vừa vào;
+    /// đi cùng WavesRepeatOnVictim để cháy tiếp trên người dù đã rời vùng (Chính Khí Tiễn: jhlwc gọi zEO).</summary>
+    public double EntryZoneSeconds { get; set; }
+
+    /// <summary>Bản sao cho đòn đánh tiếp: đơn mục tiêu, không bay, không đẩy lui.</summary>
+    public SkillEffectDef CloneAsVictimRepeat()
+    {
+        var c = (SkillEffectDef)MemberwiseClone();
+        (c.Kind, c.Shape, c.Waves, c.Delay, c.TravelSpeed, c.MissileStartOffset, c.KnockbackDistance) =
+            (SkillEffectKind.Damage, SkillShape.Single, 1, 0, 0, 0, 0);
+        c.SampleMissileDisc = false;
+        c.WavesRepeatOnVictim = false;
+        c.WavesFromCasterBuff = null;
+        c.EntryZoneSeconds = 0;
+        return c;
+    }
+
     /// <summary>Bản sao nông với Delay mới (đòn phát ngay khi gồng bị ngắt).</summary>
     public SkillEffectDef CloneWithDelay(double delay)
     {

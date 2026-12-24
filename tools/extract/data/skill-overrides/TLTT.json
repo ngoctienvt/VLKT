@@ -507,7 +507,7 @@
       "tags": [
         "kim"
       ],
-      "range": 10.9375,
+      "range": 15.625,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Kim",
@@ -524,7 +524,7 @@
             ],
             "anglesRelative": true,
             "speed": 15,
-            "distance": 10.9375
+            "distance": 15.625
           }
         ]
       },
@@ -535,10 +535,10 @@
           "shape": "Line",
           "statScale": 4.2,
           "statScalePerLevel": 1.8,
-          "lineWidth": 4.6875,
-          "length": 10.9375,
+          "lineWidth": 6.25,
+          "length": 15.625,
           "waves": 4,
-          "waveInterval": 0.15,
+          "waveInterval": 0.125,
           "knockbackDistance": 3.125,
           "knockbackSeconds": 0.5,
           "knockbackDirection": "cast",
@@ -548,19 +548,27 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "damageMultiplier": 1.5
+              "damageMultiplier": 1.5,
+              "nearHitMult": 2,
+              "nearHitRadius": 4.6875
             }
           ],
           "sources": {
             "damage": "jass:bR0y z8y(4.2+1.8L) (L1=600%, L10=2220%), iM80c/oRzg 4 đợt + zzy($C8=200wc3=3.125m, 0.5s)",
-            "proc": "jass:zFf ysdc=L+7 cap80 → *1.5 (gần 300wc3 *2.0)"
+            "proc": "jass:zFf ysdc=L+7 cap80 → *1.5; iM80c đòn chạm ×2 nếu VQv(địch, đầu đạn) ≤ 300wc3, zFp không nhân",
+            "flight": "jass:zFf/iM80c một đạn xuất phát 100wc3, 30wc3/flaj, 30 bước, đĩa r200; mỗi mục tiêu chịu thêm Fj=3 đòn zFp cách 4 flaj, chỉ đòn đầu đẩy lui"
           },
           "wavesFromCasterBuff": {
             "buffId": "tltt_minh_chu_phoi_hop",
             "base": 5,
             "stacksDiv": 4,
             "cap": 10
-          }
+          },
+          "travelSpeed": 15,
+          "sampleMissileDisc": true,
+          "wavesRepeatOnVictim": true,
+          "missileStartOffset": 1.5625,
+          "delay": 0.03125
         }
       ],
       "cast": {

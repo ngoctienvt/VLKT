@@ -1,7 +1,7 @@
 {
   "functionName": "zL4",
   "template": "area",
-  "jass": "zL4 → qvdhd/zLM/limp: 50 đợt cách 0.08s, mỗi đợt 2 đạn từ góc tuyệt đối 10..170 và 190..350, xuất phát r1000 rồi bay ngược về tâm, r100, mỗi mục tiêu một lần, fW, Slow 100%/1s",
+  "jass": "zL4 → qvdhd/zLM/limp: 50 đợt cách 0.08s, mỗi đợt 2 đạn từ góc tuyệt đối bội số 10° trong 10..170 và 190..350, xuất phát r1000 rồi bay 1200wc3 ngược qua tâm, r100, mỗi mục tiêu một lần, fW, Slow 100%/1s",
   "effect": {
     "kind": "Projectile",
     "shape": "Line",
@@ -17,9 +17,9 @@
     ],
     "branchOriginDistance": 15.625,
     "branchDirectionReversed": true,
-    "length": 15.625,
+    "length": 18.75,
     "travelSpeed": 15,
-    "lineWidth": 1.5625,
+    "lineWidth": 3.125,
     "sampleMissileDisc": true,
     "hitBuffs": [
       {
@@ -42,14 +42,15 @@
           }
         ]
       }
-    ]
+    ],
+    "randomBranchAngleStepDeg": 10
   },
   "vfx": [
     {
       "kind": "launch",
       "model": "VDK_vodangkp.mdl",
       "from": "caster",
-      "distance": 15.625,
+      "distance": 18.75,
       "heightOffset": 1.5625,
       "speed": 15,
       "scale": 0.5

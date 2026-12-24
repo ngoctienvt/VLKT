@@ -32,7 +32,7 @@
         "id": "paralysis_zi8",
         "name": "Tê liệt",
         "isDebuff": true,
-        "control": "Stun",
+        "control": "Root",
         "controlRatePct": 100,
         "duration": 1
       }

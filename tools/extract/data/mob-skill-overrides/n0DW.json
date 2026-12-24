@@ -11,12 +11,54 @@
     "instant": {
       "fn": "zm8",
       "feCoef": 20,
-      "targeting": "point",
+      "targeting": "self",
       "range": 14.0625,
-      "spreadEven": true,
-      "waves": 12,
-      "spreadOffsetDeg": 0,
-      "feSource": "jass:z0X n0DW: 12 lần zm8 theo ilqu, mỗi lần 30wc3/flaj"
+      "feSource": "jass:z0X n0DW: 12 lần zm8 theo ilqu, mỗi lần 30wc3/flaj",
+      "effect": {
+        "branchAnglesDeg": [
+          0,
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300,
+          330
+        ]
+      },
+      "vfx": [
+        {
+          "kind": "sweep",
+          "model": "TYLN_effect6.mdl",
+          "from": "caster",
+          "angles": [
+            0,
+            30,
+            60,
+            90,
+            120,
+            150,
+            180,
+            210,
+            240,
+            270,
+            300,
+            330
+          ],
+          "anglesRelative": true,
+          "at": 0,
+          "speed": 15,
+          "distance": 14.0625
+        },
+        {
+          "kind": "hit",
+          "model": "TYLN_effect7.mdl"
+        }
+      ]
     },
     "attack": {
       "fn": "zHa",

@@ -1,0 +1,38 @@
+{
+  "functionName": "zEv",
+  "template": "sect",
+  "sectSkill": "minh_giao_11",
+  "targeting": "point",
+  "jass": "zEv (Dương Viêm Bạo bản boss): nổ r280wc3 tại điểm trước mặt 200wc3: FE ngoại hệ Hỏa, Hỗn loạn 100%/3s; Liệt Hỏa Ngưng Bích 7% ×1.7",
+  "effect": {
+    "centerForward": 3.125,
+    "bonusInternalScale": 0,
+    "procs": [
+      {
+        "name": "Liệt Hỏa Ngưng Bích",
+        "chanceBase": 7,
+        "chancePerLevel": 0,
+        "chanceCap": 80,
+        "damageMultiplier": 1.7
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "MGD_duongviembao.mdl",
+      "anchor": "target",
+      "at": 0
+    },
+    {
+      "kind": "point",
+      "model": "MGD_duongviemeffect.mdl",
+      "anchor": "target",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "damage": "jass:zEv r280 VrK fW FE f4, zzs 100/3",
+    "center": "jass:z0K n0F2 điểm boss + 200wc3 theo cS"
+  }
+}

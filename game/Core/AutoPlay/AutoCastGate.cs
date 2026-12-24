@@ -38,7 +38,8 @@ public static class AutoCastGate
         AutoEntityInfo? target,
         bool checkRange,
         out string warningKey,
-        out string warningMessage)
+        out string warningMessage,
+        double cooldownAllowance = 1e-9)
     {
         warningKey = "";
         warningMessage = "";
@@ -55,7 +56,7 @@ public static class AutoCastGate
         if (self.IsChanneling || self.ActionLockRemaining > 0.05)
             return CastGateResult.BusyChannelingOrLocked;
 
-        if (self.SkillCooldowns.GetValueOrDefault(sk.Id, 0) > 1e-9)
+        if (self.SkillCooldowns.GetValueOrDefault(sk.Id, 0) > cooldownAllowance)
             return CastGateResult.OnCooldown;
 
         if (sk.StaminaCost > 0 && self.Stamina < sk.StaminaCost)

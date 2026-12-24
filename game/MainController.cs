@@ -401,7 +401,7 @@ public partial class MainController : Node3D
 
         if (OS.GetCmdlineUserArgs().Contains("baseline")) UiCapture.LegacyLook = true;
         var startArgs = OS.GetCmdlineUserArgs();
-        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("wuji-test") || startArgs.Contains("mob-attack-smoke") || startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("jump-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
+        UseFrontEnd = !UiCapture.LegacyLook && !(startArgs.Contains("wuji-test") || startArgs.Contains("auto-sumon-smoke") || startArgs.Contains("auto-follow-smoke") || startArgs.Contains("mob-attack-smoke") || startArgs.Contains("smoke") || (startArgs.Contains("ui-capture") && !startArgs.Contains("frontend")) || startArgs.Contains("castall-smoke") || startArgs.Contains("fx-test") || startArgs.Contains("jump-test") || startArgs.Contains("join-smoke") || startArgs.Contains("host-dedicated"));
         Hud = new GameHud { Name = "GameHud" };
         AddChild(Hud);
         Hud.Initialize(this);
@@ -474,6 +474,16 @@ public partial class MainController : Node3D
             }).CallDeferred());
             return;
         }
+        if (cmdArgs.Contains("auto-follow-smoke"))
+        {
+            RunAutoFollowSmoke(cmdArgs);
+            return;
+        }
+        if (cmdArgs.Contains("auto-sumon-smoke"))
+        {
+            RunAutoSuMonSmoke(cmdArgs);
+            return;
+        }
         if (cmdArgs.Contains("loot-smoke"))
         {
             Net.RunLootSmoke(cmdArgs.Contains("server"));
@@ -544,6 +554,7 @@ public partial class MainController : Node3D
                 : cmdArgs.Contains("lighting") ? "lighting"
                 : cmdArgs.Contains("npcs") ? "npcs"
                 : cmdArgs.Contains("rebirth") ? "rebirth"
+                : cmdArgs.Contains("boss-info") ? "boss-info"
                 : cmdArgs.Contains("dungeon-clock") ? "dungeon-clock"
                 : cmdArgs.Contains("boss-dps") ? "boss-dps"
                 : cmdArgs.Contains("weapons") ? "weapons"
@@ -997,6 +1008,7 @@ public partial class MainController : Node3D
                 string nearActor = LocalFlying ? "" : FindNearestActorKey(hitPos.Value, 2.2f, includePlayer: false);
                 if (!onNpc && string.IsNullOrEmpty(nearActor) && _holdMoveThrottle.ShouldSend(hitPos.Value.X, hitPos.Value.Z))
                 {
+                    AutoPlay.NotifyManualInput();
                     // Giữ chuột: tối đa 10 lệnh/giây và chỉ khi đích đổi ≥ 0.5m (trước đây gửi mỗi khung hình, host tìm đường A* mỗi lệnh).
                     Net.SendMoveOrder(hitPos.Value.X, hitPos.Value.Z);
                 }
@@ -1017,6 +1029,7 @@ public partial class MainController : Node3D
             if (mb.ButtonIndex == MouseButton.Right)
             {
                 _rightPressStartedInWorld = true;
+                AutoPlay.NotifyManualInput();
                 _attackMoveArmed = false;
 
                 if (LocalFlying)
@@ -1259,7 +1272,12 @@ public partial class MainController : Node3D
             Vector3 targetPos = new(x, y, z);
             if (key == _localPeerKey)
             {
-                if (!Net.IsHost) Net.LocalMove.Reconcile(x, z);
+                if (!Net.IsHost)
+                {
+                    Net.LocalMove.Reconcile(x, z);
+                    // Bản sao nhân vật chỉ được dựng lại khi hồ sơ đổi: không cập nhật ở đây thì Auto tính tầm đánh theo vị trí cũ.
+                    if (Net.LocalSession is { } mirror) (mirror.Entity.X, mirror.Entity.Z) = (x, z);
+                }
                 _localLevel = level;
                 _localPos = targetPos;
                 if (kind == "P" && f.Length > 14 && float.TryParse(f[14], NumberStyles.Float, CultureInfo.InvariantCulture, out float stam))
@@ -1875,7 +1893,7 @@ public partial class MainController : Node3D
     }
 
     /// <summary>Hiển thị vùng cảnh báo đỏ/vàng nhấp nháy trên mặt đất cho cơ chế phụ bản (nổ nửa sân Tử Quang Các Ải 4, phạm vi Cơ Quan Ải 5, tách Boss Ải 3...).</summary>
-    private void SpawnDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex)
+    private void SpawnDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex, bool danger)
     {
         if (shape == CoopNetworkManager.BoltShape) { SpawnBolt(cx, cz); return; }
         float y = (World.SampleActorHeight(cx, cz)) + 0.16f;

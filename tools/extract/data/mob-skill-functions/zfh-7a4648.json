@@ -1,0 +1,60 @@
+{
+  "functionName": "zFH",
+  "template": "sect",
+  "sectSkill": "con_lon_10",
+  "skipChannel": true,
+  "targeting": "self",
+  "jass": "zFH ×11 → mNw8 (đạn Bạo Lôi Phù): 11 đạn từ chỗ boss ở hướng mặt +30..+330° (chừa thẳng trước mặt), 30wc3/flaj, 900wc3, r180wc3, mỗi đạn trúng mỗi địch một lần: FE nội Quang",
+  "effect": {
+    "waves": 1,
+    "spreadEven": false,
+    "spreadOffsetDeg": 0,
+    "delay": 0.03125,
+    "branchAnglesDeg": [
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "lineWidth": 5.625,
+    "length": 14.0625,
+    "travelSpeed": 15,
+    "sampleMissileDisc": true,
+    "procs": []
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "CLTS_monsoonbolt.mdl",
+      "from": "caster",
+      "angles": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "anglesRelative": true,
+      "speed": 15,
+      "distance": 14.0625,
+      "timeScale": 5
+    }
+  ],
+  "sources": {
+    "geometry": "jass:z0X n0CE gọi zFH 11 lần ilqu+30..330",
+    "damage": "jass:mNw8 VrK WV FE T7, r180, GroupAddUnit"
+  }
+}

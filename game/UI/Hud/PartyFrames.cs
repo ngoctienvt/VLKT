@@ -10,6 +10,9 @@ public partial class PartyFrames : VBoxContainer
     public const float FarDistance = 70f;
     private const int MaxMembers = 3;
     private string _signature = "";
+    /// <summary>Bật / tắt theo sau một đồng đội (mã thực thể, tên) và cho biết đang theo ai.</summary>
+    public System.Action<string, string>? ToggleFollow;
+    public System.Func<string, bool>? IsFollowing;
 
     public override void _Ready()
     {
@@ -26,7 +29,7 @@ public partial class PartyFrames : VBoxContainer
         {
             _signature = sig;
             foreach (var c in GetChildren()) { RemoveChild(c); c.QueueFree(); }
-            foreach (var m in members) AddChild(MakeRow(m.Key));
+            foreach (var m in members) AddChild(MakeRow(m.Key, m.Name));
         }
         for (int i = 0; i < members.Count && i < GetChildCount(); i++)
         {
@@ -39,11 +42,17 @@ public partial class PartyFrames : VBoxContainer
             row.Modulate = down ? new Color(0.55f, 0.55f, 0.58f, 0.85f) : Colors.White;
             ((ColorRect)row.FindChild("Far", true, false)!).Visible = far;
             ((HudBar)row.FindChild("Hp", true, false)!).Set(m.Hp, m.MaxHp);
+            bool following = IsFollowing?.Invoke(EntityId(m.Key)) == true;
+            var follow = (Button)row.FindChild("Follow", true, false)!;
+            follow.Text = following ? "Thôi theo" : "Theo";
+            follow.Modulate = following ? UiColors.GoldBright : Colors.White;
             TooltipService.Attach(row, down ? $"{m.Name} đang trọng thương" : far ? $"{m.Name} đang ở xa" : m.Name);
         }
     }
 
-    private static PanelContainer MakeRow(string key)
+    private static string EntityId(string actorKey) => "player_" + actorKey[2..];
+
+    private PanelContainer MakeRow(string key, string displayName)
     {
         var p = new PanelContainer { Name = key, ThemeTypeVariation = "HudPanel", CustomMinimumSize = new Vector2(250, 0), MouseFilter = Control.MouseFilterEnum.Stop };
         var v = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -52,7 +61,12 @@ public partial class PartyFrames : VBoxContainer
         var far = new ColorRect { Name = "Far", Color = UiColors.Warn, CustomMinimumSize = new Vector2(8, 8), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter, Visible = false, MouseFilter = Control.MouseFilterEnum.Ignore };
         var name = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.Text, true);
         name.Name = "Name";
-        top.AddChild(far); top.AddChild(name);
+        name.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        var follow = ScreenKit.Small("Theo", () => ToggleFollow?.Invoke(EntityId(key), displayName), 72);
+        follow.Name = "Follow";
+        follow.FocusMode = Control.FocusModeEnum.None;
+        TooltipService.Attach(follow, "Auto chạy theo và đánh cùng người này. Bấm lần nữa để thôi.");
+        top.AddChild(far); top.AddChild(name); top.AddChild(follow);
         var hp = new HudBar(14) { Name = "Hp", Fill = HealthBarPainter.PlayerHp, FontSize = VlktTheme.FontTiny + 1 };
         v.AddChild(top); v.AddChild(hp);
         p.AddChild(v);

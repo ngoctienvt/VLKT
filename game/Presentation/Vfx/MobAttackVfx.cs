@@ -188,10 +188,15 @@ public partial class MobAttackVfx : Node3D
         if (_warmFrame++ % WarmFramesPerKind != 0) return;
         NativePreset preset = kind < bolts ? new MobBoltPreset((MobBolt)kind) { Travelled = 1 }
             : kind < bolts + hits ? new MobHitPreset((MobHit)(kind - bolts)) : HeroHitPreset.For((HeroStrike)(kind - bolts - hits));
-        var fx = MdxEffect.Custom(preset.Root, 0, 0.1f, preset.Tick, preset);
+        var fx = MdxEffect.Custom(preset.Root, 0, 0.1f, t =>
+        {
+            preset.Tick(t);
+            // ProcessCustom and KeepUpright restore unit scale during Tick.
+            // Shrink only these shader warm-up instances, after both updates.
+            preset.Root.Scale = Vector3.One * 0.001f;
+        }, preset);
         AddChild(fx);
         fx.GlobalPosition = cam.GlobalPosition - cam.GlobalBasis.Z * 3;
-        fx.Scale = Vector3.One * 0.001f;
     }
 
     private int _warmFrame;

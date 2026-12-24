@@ -199,7 +199,7 @@ public class ChannelBarLifecycleTests
         int seq = hero.ActionSeq;
         CombatTestKit.Run(w, hero, all.Skip(1), 0.2);
         Assert.True(hero.ActionSeq > seq); // phát lại "attack" mỗi .2 s
-        CombatTestKit.Run(w, hero, all.Skip(1), 0.8); // 1.25 s
+        CombatTestKit.Run(w, hero, all.Skip(1), 0.9); // kMndv nhịp 6 = 42 × 0,03125 = 1,3125 s
         Assert.Equal("Clip:Spell Five*2", hero.AnimState);
     }
 

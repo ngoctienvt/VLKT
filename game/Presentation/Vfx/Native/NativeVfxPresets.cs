@@ -15,6 +15,9 @@ public static partial class NativeVfxPresets
 
     public static readonly string[] Names =
     {
+        "crescent_tide", "crescent_gold", "crescent_dusk", "crescent_flame", "sword_cluster", "flame_cluster",
+        "eruption_metal", "eruption_water", "eruption_earth", "eruption_fire", "eruption_wood", "eruption_thunder",
+        "missile_venom", "missile_shadow", "missile_fire", "missile_wind", "missile_frost", "missile_arrow", "missile_boulder",
         "lightning_strike", "lightning_strike_cloud", "lightning_strike_heavy", "thunder_nova", "thunder_nova_cloud", "lightning_burst",
         "charge_orb", "lightning_orb_missile", "storm_aura", "wind_aura",
         "formation_metal", "formation_water", "formation_wood", "formation_fire", "formation_earth",
@@ -33,6 +36,25 @@ public static partial class NativeVfxPresets
 
     public static NativePreset? Create(string name) => name switch
     {
+        "crescent_tide" => new CrescentWavePreset(NativePalette.Water),
+        "crescent_gold" => new CrescentWavePreset(NativePalette.Metal),
+        "crescent_dusk" => new CrescentWavePreset(NativePalette.Cosmos),
+        "sword_cluster" => new ElementBurstPreset(NativePalette.Metal, clustered: true),
+        "flame_cluster" => new ElementBurstPreset(NativePalette.Fire, clustered: true),
+        "crescent_flame" => new CrescentWavePreset(NativePalette.Fire),
+        "eruption_metal" => new ElementBurstPreset(NativePalette.Metal),
+        "eruption_water" => new ElementBurstPreset(NativePalette.Water),
+        "eruption_earth" => new ElementBurstPreset(NativePalette.Earth),
+        "eruption_fire" => new ElementBurstPreset(NativePalette.Fire),
+        "eruption_wood" => new ElementBurstPreset(NativePalette.Wood),
+        "eruption_thunder" => new ElementBurstPreset(NativePalette.Thunder),
+        "missile_venom" => new MobBoltPreset(MobBolt.Venom) { FollowFlight = true },
+        "missile_shadow" => new MobBoltPreset(MobBolt.Shadow) { FollowFlight = true },
+        "missile_fire" => new MobBoltPreset(MobBolt.Fire) { FollowFlight = true },
+        "missile_wind" => new MobBoltPreset(MobBolt.Wind) { FollowFlight = true },
+        "missile_frost" => new MobBoltPreset(MobBolt.Frost) { FollowFlight = true },
+        "missile_arrow" => new MobBoltPreset(MobBolt.Arrow) { FollowFlight = true },
+        "missile_boulder" => new MobBoltPreset(MobBolt.Boulder) { FollowFlight = true },
         // Một tia trời, sóng 1.8 (vừa vùng nổ Thiên Lôi Phù r 1.875).
         "lightning_strike" => new LightningImpactPreset(new(1, 1f, 0, 0, 1.8f, false, 0, 0, 0, -1, 1.1f, 0.05f, 6f, 1.1f, 28, 0)),
         // Như lightning_strike nhưng tia giáng từ đáy mây thấp (6.5 m), cho chiêu có mây giông phía trên (thunder_nova_cloud).
@@ -181,6 +203,8 @@ public static partial class NativeVfxPresets
     {
         var preset = Create(e.Preset);
         if (preset == null) { GD.PushWarning($"[VFX] không có preset '{e.Preset}'"); return null; }
+        if (OS.GetEnvironment("VLKT_FXDEBUG") != "")
+            GD.Print($"[VFX_PRESET] {e.Preset} scale={e.Scale:F3} hold={holdSeconds:F3}");
         preset.Hold = holdSeconds;
         var root = new Node3D { Name = "preset_" + e.Preset };
         var inner = new Node3D { Scale = Vector3.One * (float)Math.Max(0.01, e.Scale), Position = new Vector3(0, (float)e.OffsetY, 0) };

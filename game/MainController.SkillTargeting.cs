@@ -24,6 +24,14 @@ public partial class MainController
         point = heroPos; mobId = "";
         var spec = skill.Cast;
         if (spec == null) return false;
+        if (RearShotRules.IsRearShot(skill))
+        {
+            // Không ngắm theo chuột: tên bay ra sau lưng theo hướng nhân vật đang quay mặt.
+            double yaw = _actorStates.TryGetValue(_localPeerKey, out var st) ? Mathf.RadToDeg(st.TargetYaw) : 0;
+            var (ax, az) = RearShotRules.Ahead(heroPos.X, heroPos.Z, yaw);
+            point = new Vector3((float)ax, heroPos.Y, (float)az);
+            return true;
+        }
         var mouse = MouseGround();
         switch (spec.Targeting)
         {

@@ -1,17 +1,39 @@
 {
   "functionName": "zgI",
   "template": "area",
-  "jass": "zgI → zIyrm: khởi đầu 80wc3, tốc 10wc3/flaj, tồn 100 nhịp, r160wc3, mỗi mục tiêu một lần, phong bế 3s",
+  "jass": "zgI → zIyrm: khởi đầu 80wc3, tốc 10wc3/flaj, 100 nhịp, r160wc3, mỗi mục tiêu một lần: FE ngoại, Phong bế 100%/3s, zgM 4 nhịp FE ngoại mỗi 1s",
   "effect": {
     "kind": "Projectile",
     "damageKind": "Physical",
     "shape": "Line",
-    "length": 15.625,
+    "length": 16.875,
     "travelSpeed": 5,
     "lineWidth": 5,
     "missileStartOffset": 1.25,
     "sampleMissileDisc": true,
-    "stopOnFirstHit": false
+    "stopOnFirstHit": false,
+    "hitBuffs": [
+      {
+        "id": "seal_boss_zgI",
+        "name": "Phong bế",
+        "isDebuff": true,
+        "control": "Seal",
+        "controlRatePct": 100,
+        "duration": 3
+      }
+    ],
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Physical",
+        "delay": 1,
+        "waves": 4,
+        "waveInterval": 1,
+        "feMult": 1
+      }
+    ]
   },
   "vfx": [
     {

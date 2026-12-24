@@ -11,6 +11,8 @@ const UNIT_STATE = { LIFE: 0, MAX_LIFE: 1, MANA: 2, MAX_MANA: 3 };
  * @param {object} cfg { heroStats: {str, agi, int}, life, mana, baseDamage, rng: 'max'|'min'|'seeded' }
  *   rng 'max' (default) makes every `GetRandom*(lo,hi) <= chance` roll fail, so procs and
  *   crits stay off and the trace shows base numbers. 'seeded' keeps the sandbox's PRNG.
+ *   A function `() => [0,1)` supplies the randomness itself (repeatable statistics over many casts).
+ *   `casterUnitTypes` lists the UNIT_TYPE_* names the caster has (VLKT marks bosses with UNIT_TYPE_TAUREN).
  * @returns {{ natives: object, world: object }}
  */
 export function createCastWorld(api, cfg = {}) {
@@ -97,6 +99,7 @@ export function createCastWorld(api, cfg = {}) {
       if (n === 'UNIT_TYPE_DEAD') return !alive(u);
       if (n === 'UNIT_TYPE_HERO') return Boolean(u?.hero);
       if (n === 'UNIT_TYPE_GROUND') return true;
+      if (u && u === world.caster && cfg.casterUnitTypes?.includes(n)) return true;
       return false;
     },
     IsUnitEnemy: (u, p) => isEnemyOf(u, p),
@@ -114,8 +117,8 @@ export function createCastWorld(api, cfg = {}) {
     SetHeroInt: (u, v) => { if (u?.stats) u.stats.int = v; },
     BlzGetUnitBaseDamage: u => u?.baseDamage ?? 0,
     BlzSetUnitBaseDamage: (u, v) => { if (u) u.baseDamage = Number(v); },
-    GetRandomReal: (lo, hi) => pick(Number(lo), Number(hi), base.GetRandomReal),
-    GetRandomInt: (lo, hi) => pick(lo | 0, hi | 0, base.GetRandomInt),
+    GetRandomReal: (lo, hi) => pick(Number(lo), Number(hi), typeof rng === 'function' ? (a, b) => a + rng() * (b - a) : base.GetRandomReal),
+    GetRandomInt: (lo, hi) => pick(lo | 0, hi | 0, typeof rng === 'function' ? (a, b) => a + Math.floor(rng() * (b - a + 1)) : base.GetRandomInt),
     GetHeroLevel: u => u?.level ?? 1,
     GetUnitLevel: u => u?.level ?? 1,
     GetUnitMoveSpeed: u => u?.moveSpeed ?? 300,

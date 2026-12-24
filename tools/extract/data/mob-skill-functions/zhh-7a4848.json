@@ -1,0 +1,25 @@
+{
+  "functionName": "zHH",
+  "template": "area",
+  "jass": "zHH: hồi ngay 3% sinh lực tối đa cho boss, không sát thương",
+  "targeting": "self",
+  "effect": {
+    "kind": "Heal",
+    "shape": "SelfCircle",
+    "targetTeam": "Self",
+    "radius": 0.1,
+    "feMult": 0,
+    "healPctMaxHp": 0.03
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "NMK_buffcast6.mdl",
+      "anchor": "caster",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "heal": "jass:zHH SetUnitState(lA,LIFE, LIFE+.03*MAX_LIFE)"
+  }
+}

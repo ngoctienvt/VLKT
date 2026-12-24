@@ -222,6 +222,9 @@ public static class AutoRotationRules
                 return null;
 
             int enemiesIn6m = CountEnemiesNear(snap.NearbyEnemies, target.X, target.Z, BurstClusterRadius);
+            // Chiêu bộc phát gây sát thương thì xét số con nó thật sự trúng, không phải số con quanh mục tiêu.
+            foreach (var sk in burstSkills)
+                if (AoeHitPredictor.HasArea(sk)) enemiesIn6m = Math.Max(enemiesIn6m, AoeHitPredictor.Predict(sk, self, snap.NearbyEnemies, target).Hits);
             bool triggerMet = isEliteOrBoss || enemiesIn6m >= config.BurstAoeThreshold || anyBurstActive;
             if (!triggerMet) return null;
 
@@ -250,6 +253,7 @@ public static class AutoRotationRules
                 if (mode == ReserveSkillMode.BossOnly && !isEliteOrBoss) continue;
                 string bid = AutoSkillClassifier.PrimaryBuffId(sk);
                 if (!string.IsNullOrEmpty(bid) && self.HasBuff(bid)) continue;
+                if (WastedAroundSelf(sk, snap, target)) continue;
 
                 bool needRange = sk.Cast?.Targeting != SkillTargeting.Self;
                 if (AutoCastGate.Check(sk, snap, config, target, checkRange: needRange, out var wk, out var wm) == CastGateResult.Ready)
@@ -259,7 +263,7 @@ public static class AutoRotationRules
                         : isEliteOrBoss
                             ? $"Bộc phát lên tinh anh/boss ({sk.Name})"
                             : $"Bộc phát cụm {enemiesIn6m} quái ({sk.Name})";
-                    return AutoIntent.CastSkill(sk.Id, target.Id, target.X, target.Z, why);
+                    return AoeHitPredictor.Cast(sk, snap, target, why);
                 }
                 if (wk.Length > 0 && warningKey.Length == 0) { warningKey = wk; warningMsg = wm; }
             }
@@ -318,7 +322,6 @@ public static class AutoRotationRules
                     singleCandidates.Add(sk);
                     break;
                 case AutoSkillRole.AutoAttack:
-                    autoAttackSkill ??= sk;
                     singleCandidates.Add(sk);
                     break;
             }
@@ -339,26 +342,20 @@ public static class AutoRotationRules
 
         aoeCandidates.Sort(CompareSkills);
         singleCandidates.Sort(CompareSkills);
+        // Mỗi lúc chỉ bật được một chiêu đánh thường: học nhiều chiêu loại này thì dùng chiêu ưu tiên nhất, không đổi qua lại.
+        autoAttackSkill = singleCandidates.Find(sk => !config.IsSkillDisabled(sk.Id)
+            && AutoSkillClassifier.Classify(sk, self.SkillLevels.GetValueOrDefault(sk.Id, 1), preset) == AutoSkillRole.AutoAttack);
 
         // Thử đánh lan trước nếu cụm quái >= ngưỡng (bỏ qua chiêu "rải" để rải đúng quái chưa dính debuff)
         foreach (var sk in aoeCandidates)
         {
             if (preset != null && preset.Spread.Contains(sk.Id)) continue;
-            double rad = AutoSkillClassifier.AoERadius(sk);
-            var (count, cx, cz) = ClusterCentroid(snap.NearbyEnemies, target, rad);
+            int count = AoeHits(sk, snap, target, out bool freeAim);
             if (count < config.AoeSkillThreshold) continue;
 
-            if (AutoCastGate.Check(sk, snap, config, target, checkRange: true, out var wk, out var wm) == CastGateResult.Ready)
-            {
-                // Đảm bảo tâm cụm vẫn nằm trong tầm chiêu
-                double range = AutoSkillClassifier.EffectiveRange(sk, self);
-                if (double.IsFinite(range) && double.Hypot(cx - self.X, cz - self.Z) > range)
-                {
-                    cx = target.X;
-                    cz = target.Z;
-                }
-                return AutoIntent.CastSkill(sk.Id, target.Id, cx, cz, $"Đánh lan {sk.Name} ({count} quái)");
-            }
+            // Ngắm chệch khỏi mục tiêu thì điểm ngắm đã được chọn trong tầm; ngắm mục tiêu thì mục tiêu phải trong tầm.
+            if (AutoCastGate.Check(sk, snap, config, target, checkRange: !freeAim, out var wk, out var wm) == CastGateResult.Ready)
+                return AoeHitPredictor.Cast(sk, snap, target, $"Đánh lan {sk.Name} ({count} quái)");
             if (wk.Length > 0 && warningKey.Length == 0) { warningKey = wk; warningMsg = wm; }
         }
 
@@ -368,9 +365,9 @@ public static class AutoRotationRules
 
         foreach (var sk in orderedAll)
         {
-            if (AutoSkillClassifier.Classify(sk, self.SkillLevels.GetValueOrDefault(sk.Id, 1), preset) == AutoSkillRole.AutoAttack
-                && !config.IsSkillDisabled(sk.Id)
-                && self.AutoCastSkillId != sk.Id)
+            bool autoAttack = AutoSkillClassifier.Classify(sk, self.SkillLevels.GetValueOrDefault(sk.Id, 1), preset) == AutoSkillRole.AutoAttack;
+            if (autoAttack && sk != autoAttackSkill) continue;
+            if (autoAttack && self.AutoCastSkillId != sk.Id)
             {
                 // Bật tự động đánh thường cho chiêu Cold Arrows
                 return AutoIntent.ToggleAutoAttack(sk.Id, $"Bật đánh thường {sk.Name}");
@@ -378,13 +375,15 @@ public static class AutoRotationRules
 
             // Hỗ trợ rải debuff không cộng dồn (giai đoạn 3)
             var castTarget = PickSpreadTargetIfNeeded(sk, snap, preset, target);
+            if (WastedAroundSelf(sk, snap, target)) continue;
 
             if (AutoCastGate.Check(sk, snap, config, castTarget, checkRange: true, out var wk, out var wm) == CastGateResult.Ready)
             {
                 string why = castTarget.Id != target.Id
                     ? $"Rải {sk.Name} lên {castTarget.Name}"
                     : $"Xoay vòng {sk.Name}";
-                return AutoIntent.CastSkill(sk.Id, castTarget.Id, castTarget.X, castTarget.Z, why);
+                return castTarget.Id == target.Id ? AoeHitPredictor.Cast(sk, snap, target, why)
+                    : AutoIntent.CastSkill(sk.Id, castTarget.Id, castTarget.X, castTarget.Z, why);
             }
             if (wk.Length > 0 && warningKey.Length == 0) { warningKey = wk; warningMsg = wm; }
         }
@@ -419,6 +418,37 @@ public static class AutoRotationRules
         return primaryTarget;
     }
 
+    /// <summary>Số con chiêu này trúng. Chiêu không có vùng rõ ràng (đặt điểm, tường...) thì đếm quanh mục tiêu như trước.</summary>
+    private static int AoeHits(SkillDefinition sk, AutoPlaySnapshot snap, AutoEntityInfo target, out bool freeAim)
+    {
+        freeAim = false;
+        if (!AoeHitPredictor.HasArea(sk))
+            return CountEnemiesNear(snap.NearbyEnemies, target.X, target.Z, AutoSkillClassifier.AoERadius(sk));
+        var p = AoeHitPredictor.Predict(sk, snap.Self, snap.NearbyEnemies, target);
+        freeAim = p.FreeAim;
+        return p.Hits;
+    }
+
+    /// <summary>Chiêu nổ quanh thân mà không con nào trong vùng: ra lúc này là phí.</summary>
+    private static bool WastedAroundSelf(SkillDefinition sk, AutoPlaySnapshot snap, AutoEntityInfo target) =>
+        sk.Cast?.Targeting == SkillTargeting.Self && AoeHitPredictor.HasArea(sk)
+        && AoeHitPredictor.Predict(sk, snap.Self, snap.NearbyEnemies, target).Hits == 0;
+
+    /// <summary>Đứng ngay đây đã có chiêu đánh lan sẵn sàng trúng đủ ngưỡng: khỏi chạy lại gần mục tiêu trước.</summary>
+    public static bool HasReadyAoe(AutoPlaySnapshot snap, AutoPlayConfig config, AutoBranchPreset? preset, AutoEntityInfo target)
+    {
+        foreach (var sk in snap.BranchSkills)
+        {
+            int lv = snap.Self.SkillLevels.GetValueOrDefault(sk.Id, 0);
+            if (lv <= 0 || preset?.Spread.Contains(sk.Id) == true || !AoeHitPredictor.HasArea(sk)) continue;
+            if (AutoSkillClassifier.Classify(sk, lv, preset) != AutoSkillRole.AoE) continue;
+            int n = AoeHits(sk, snap, target, out bool freeAim);
+            if (n >= config.AoeSkillThreshold
+                && AutoCastGate.Check(sk, snap, config, target, checkRange: !freeAim, out _, out _) == CastGateResult.Ready) return true;
+        }
+        return false;
+    }
+
     public static int CountEnemiesNear(IReadOnlyList<AutoEntityInfo> enemies, double x, double z, double radius)
     {
         int count = 0;
@@ -431,29 +461,5 @@ public static class AutoRotationRules
             if (dx * dx + dz * dz <= r2 + 1e-6) count++;
         }
         return count;
-    }
-
-    public static (int Count, double Cx, double Cz) ClusterCentroid(
-        IReadOnlyList<AutoEntityInfo> enemies,
-        AutoEntityInfo anchor,
-        double radius)
-    {
-        int count = 0;
-        double sx = 0, sz = 0;
-        double r2 = radius * radius;
-        for (int i = 0; i < enemies.Count; i++)
-        {
-            var e = enemies[i];
-            if (!e.IsAlive) continue;
-            double dx = e.X - anchor.X, dz = e.Z - anchor.Z;
-            if (dx * dx + dz * dz <= r2 + 1e-6)
-            {
-                count++;
-                sx += e.X;
-                sz += e.Z;
-            }
-        }
-        if (count == 0) return (1, anchor.X, anchor.Z);
-        return (count, sx / count, sz / count);
     }
 }

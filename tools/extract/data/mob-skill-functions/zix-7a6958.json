@@ -1,24 +1,32 @@
 {
   "functionName": "ziX",
   "template": "area",
-  "jass": "ziX → sznp → zi1/fGcj: 24 giọt, điểm gốc bên trái 500wc3, ngẫu nhiên 0..1000wc3, mỗi 0.1s, r100wc3",
+  "jass": "ziX → sznp → zi1/fGcj: 24 đạn cách 0.1s, xuất phát ngẫu nhiên trên hàng ngang ±500wc3 (bước 100) qua chỗ boss lúc thi triển, bay 900wc3 theo hướng mặt, 15wc3/flaj, r100, mỗi mục tiêu một lần mỗi đạn, FE ngoại, Thọ thương 100%/2s",
   "effect": {
     "kind": "Projectile",
     "damageKind": "Physical",
-    "shape": "TargetCircle",
-    "radius": 1.5625,
+    "shape": "Line",
     "waves": 24,
-    "waveInterval": 0.1,
     "delay": 0.1,
-    "scatterSquareHalf": 7.8125,
-    "scatterOriginOffset": 7.8125,
-    "ignoreDodge": true,
+    "waveInterval": 0.1,
+    "length": 14.0625,
+    "travelSpeed": 7.5,
+    "lineWidth": 3.125,
+    "sampleMissileDisc": true,
+    "randomOriginFromCaster": true,
+    "randomOriginBaseAlong": 0,
+    "randomOriginAlongMin": -7.8125,
+    "randomOriginAlongMax": 7.8125,
+    "randomOriginAlongStep": 1.5625,
+    "randomOriginAnglesDeg": [
+      90
+    ],
     "hitBuffs": [
       {
-        "id": "paralysis_zix",
-        "name": "Tê liệt",
+        "id": "wounded_boss_ziX",
+        "name": "Thọ thương",
         "isDebuff": true,
-        "control": "Stun",
+        "control": "Wounded",
         "controlRatePct": 100,
         "duration": 2
       }
@@ -26,18 +34,22 @@
   },
   "vfx": [
     {
-      "kind": "scatter",
-      "model": "VDK_batquai2.mdl",
-      "anchor": "target",
-      "repeat": 24,
-      "every": 0.1,
-      "at": 0.1,
-      "square": true,
-      "radius": 7.8125
+      "kind": "sweep",
+      "model": "EFF_fire1.mdl",
+      "from": "host-launch",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "heightOffset": 0.78125,
+      "distance": 14.0625,
+      "speed": 7.5
     }
   ],
   "sources": {
-    "damage": "jass:zi1/fGcj fW r100wc3, 24 nhịp, zz5 2s",
-    "origin": "ziX facing+90, 500wc3, random 0..1000wc3"
+    "damage": "jass:fGcj VrK fW FE, zzh 100%/2s, GroupAddUnit theo từng đạn",
+    "origin": "jass:ziX hướng mặt +90° 500wc3; sznp GetRandomInt(0,10)×100wc3 theo hướng −90°",
+    "travel": "jass:zi1 R2I(900/15)=60 nhịp, V5a flaj",
+    "vfx": "jass:zi1 D_s=EFF_fire1.mdl"
   }
 }

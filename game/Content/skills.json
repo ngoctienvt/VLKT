@@ -3236,16 +3236,10 @@
           "at": 0
         },
         {
-          "kind": "sweep",
+          "kind": "launch",
           "model": "CBQ_gianglong.mdl",
           "from": "caster",
-          "angles": [
-            0
-          ],
-          "anglesRelative": true,
-          "at": 0.15,
-          "every": 0.15,
-          "repeat": 17,
+          "effectIndex": 2,
           "speed": 15,
           "distance": 23.4375
         },
@@ -3257,7 +3251,7 @@
             0
           ],
           "anglesRelative": true,
-          "at": 3,
+          "at": 3.125,
           "speed": 15,
           "distance": 23.4375
         },
@@ -3278,11 +3272,11 @@
     "cast": {
       "targeting": "facing",
       "anim": "Spell Two",
-      "channelSeconds": 3,
+      "channelSeconds": 3.125,
       "barLabel": "Giáng Long Thập Bát",
       "animSteps": [
         {
-          "at": 2.7,
+          "at": 2.8125,
           "anim": "Spell Three"
         }
       ]
@@ -3330,7 +3324,7 @@
         "buff": {
           "id": "giang_long_mien_nhiem",
           "name": "Giáng Long Thập Bát Chưởng",
-          "duration": 3,
+          "duration": 3.125,
           "modifiers": [
             {
               "source": "giang_long_mien_nhiem",
@@ -3376,14 +3370,22 @@
         "lineWidth": 9.375,
         "length": 23.4375,
         "waves": 17,
-        "waveInterval": 0.15,
+        "waveInterval": 0.15625,
         "travelSpeed": 15,
         "sources": {
-          "damage": "jass:fjjt/nfk4z/zEM/zvtn 17 đạo r=300wc3, vjns=1500wc3 (23.44m), z8U(2.8+1.2L) (L1=400%), VrA(0.5) bỏ qua 50% ngoại phòng, aS=true, zz3 Hỏa (+50% non-boss)"
+          "damage": "jass:fjjt/nfk4z/zEM/zvtn 17 đạo r=300wc3, vjns=1500wc3 (23.44m), z8U(2.8+1.2L) (L1=400%), VrA(0.5) bỏ qua 50% ngoại phòng, aS=true, zz3 Hỏa (+50% non-boss)",
+          "flight": "jass:nfk4z/zEM/zvtn 30wc3/flaj, 50 bước; bộ đếm .15 dài 5 flaj; hướng lệch GetRandomInt(-3,3)×7°"
         },
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
-        "ignoreDefensePct": 0.5
+        "ignoreDefensePct": 0.5,
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "launchFromCastOrigin": true,
+        "launchFacingJitterDeg": 21,
+        "launchFacingJitterStepDeg": 7,
+        "delay": 0.15625
       },
       {
         "kind": "Projectile",
@@ -3394,14 +3396,16 @@
         "statScalePerLevel": 3.6,
         "lineWidth": 12.5,
         "length": 23.4375,
-        "delay": 3,
+        "delay": 3.15625,
         "travelSpeed": 15,
         "sources": {
-          "damage": "jass:nfk4z/zEM đạo thứ 18: r=400wc3, x3 (zEM có thêm *2 khi Fj==1; mô tả ghi x3)"
+          "damage": "jass:nfk4z/zEM đạo thứ 18: r=400wc3, x3 (zEM có thêm *2 khi Fj==1; mô tả ghi x3)",
+          "flight": "jass:nfk4z SNP=1 ở nhịp thứ 20 (100 flaj), đúng hướng thi triển"
         },
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
-        "ignoreDefensePct": 0.5
+        "ignoreDefensePct": 0.5,
+        "sampleMissileDisc": true
       }
     ],
     "audio": {
@@ -4735,15 +4739,17 @@
           "waves": "jass:rj14n SBr=8 (Nộ Lôi: 12), zFH góc A5*(360/SBr)+30",
           "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang",
           "missile": "jass:zFH/mNw8 30wc3/nhịp 0.03125s (15 m/s), pD9r 900wc3, bán kính 180wc3, mỗi đạn trúng mỗi địch 1 lần",
-          "matTich": "jass:uws6 uO ysdc+qo, không trần 80"
+          "matTich": "jass:uws6 uO ysdc+qo, không trần 80",
+          "flight": "jass:zFH/mNw8 30wc3/flaj, 30 bước, đĩa r180"
         },
-        "delay": 0,
+        "delay": 0.03125,
         "quang": true,
         "lineWidth": 5.625,
         "length": 14.0625,
         "spreadEven": true,
         "spreadOffsetDeg": 30,
-        "travelSpeed": 15
+        "travelSpeed": 15,
+        "sampleMissileDisc": true
       }
     ],
     "audio": {
@@ -4894,9 +4900,10 @@
           "waves": "jass:bUj74 → 8 znD ±10/30/50/70°",
           "probe": "jass:bUj74 900wc3, dừng ở địch trong 100wc3",
           "matTich": "jass:lnoq Vzw ×(1+qo%)",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:znD/ir9v tia tách bay 25wc3/flaj, 36 bước, đĩa r160"
         },
-        "delay": 0,
+        "delay": 0.03125,
         "branchAnglesDeg": [
           10,
           30,
@@ -4910,7 +4917,9 @@
         "probeRange": 14.0625,
         "probeRadius": 1.5625,
         "probeSpeed": 12.5,
-        "element": "VoHe"
+        "element": "VoHe",
+        "travelSpeed": 12.5,
+        "sampleMissileDisc": true
       }
     ],
     "audio": {
@@ -5518,7 +5527,7 @@
     "cooldown": 0,
     "manaCost": 15,
     "manaCostPerLevel": 3,
-    "range": 12.5,
+    "range": 14.53125,
     "description": "Chủ động tấn công - Dương môn cung pháp sơ cấp, liên tiếp bắn tên tấn công kẻ địch từ xa\n- Tiêu hao 1 mũi tên\n- Liên tiếp bắn 3 mũi tên, công kích ngoại công 150%\n\nTiễn Tẩu Liên Hoàn: 8% phát động\n- Tăng số lượng tên bắn ra liên tiếp thành 7",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Dương môn cung pháp sơ cấp, liên tiếp bắn tên tấn công kẻ địch từ xa\n- Tiêu hao 1 mũi tên\n- Liên tiếp bắn 3 mũi tên, công kích ngoại công {0}%\n\nTiễn Tẩu Liên Hoàn: {1}% phát động\n- Tăng số lượng tên bắn ra liên tiếp thành 7",
@@ -5538,18 +5547,20 @@
       "attach": "weapon",
       "steps": [
         {
-          "kind": "sweep",
+          "kind": "launch",
           "model": "DGC_arrow2.mdl",
           "from": "caster",
-          "angles": [
-            0
-          ],
-          "anglesRelative": true,
-          "at": 0,
-          "every": 0.12,
-          "repeat": 3,
-          "speed": 20,
-          "distance": 12.5
+          "effectIndex": 0,
+          "speed": 15,
+          "distance": 14.53125
+        },
+        {
+          "kind": "launch",
+          "model": "DGC_arrow2.mdl",
+          "from": "caster",
+          "effectIndex": 1,
+          "speed": 15,
+          "distance": 14.53125
         }
       ]
     },
@@ -5677,7 +5688,7 @@
         "statScale": 0,
         "statScalePerLevel": 0,
         "lineWidth": 2.5,
-        "length": 14.0625,
+        "length": 14.53125,
         "travelSpeed": 15,
         "stopOnFirstHit": true,
         "onHitOnDodge": true,
@@ -5697,9 +5708,15 @@
         "sources": {
           "damage": "jass:zEb z8U(1.05+0.45L), mũi đầu ở 0",
           "movement": "jass:zE0 30wc3/flaj=15m/s, tU4o=900wc3, r=80",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zE0/dyh9w xuất phát 30wc3, 30wc3/flaj, 30 bước, đĩa r80; xwe7 mũi sau lệch GetRandomInt(-3,3)×2°"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "launchFromCastOrigin": true,
+        "missileStartOffset": 0.46875
       },
       {
         "kind": "Projectile",
@@ -5708,7 +5725,7 @@
         "statScale": 0,
         "statScalePerLevel": 0,
         "lineWidth": 2.5,
-        "length": 14.0625,
+        "length": 14.53125,
         "travelSpeed": 15,
         "stopOnFirstHit": true,
         "onHitOnDodge": true,
@@ -5739,9 +5756,17 @@
         ],
         "sources": {
           "timing": "jass:xwe7 DTZ .16 rồi .12 (6 và 4 nhịp flaj), DTY=2, phát động 6",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zE0/dyh9w xuất phát 30wc3, 30wc3/flaj, 30 bước, đĩa r80; xwe7 mũi sau lệch GetRandomInt(-3,3)×2°"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "launchFromCastOrigin": true,
+        "launchFacingJitterDeg": 6,
+        "launchFacingJitterStepDeg": 2,
+        "missileStartOffset": 0.46875
       }
     ],
     "audio": {
@@ -5777,7 +5802,7 @@
     "cooldown": 5,
     "manaCost": 35,
     "manaCostPerLevel": 5,
-    "range": 12.5,
+    "range": 15.625,
     "description": "Chủ động tấn công - Dương môn cung pháp sơ cấp, bất ngờ quay đầu bắn tên, uy lực rất mạnh\n- Tiêu hao 1 mũi tên\n- Công kích ngoại công 600%\n- Đánh lui kẻ địch 100%\n- Giãn cách 5 giây\n- Trong 0.5 giây sau khi thi triển Hồi Long Tiễn tiếp tục thi triển Toái Kim Tiễn sẽ tăng x2 sát thương gây ra và rút ngắn thời gian thi triển\n\nLong Hồi Đầu: 8% phát động\n- Mỗi nửa giây gây sát thương ngoại công bằng 100% sát thương chiêu thức, duy trì 5 giây",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Dương môn cung pháp sơ cấp, bất ngờ quay đầu bắn tên, uy lực rất mạnh\n- Tiêu hao 1 mũi tên\n- Công kích ngoại công {0}%\n- Đánh lui kẻ địch 100%\n- Giãn cách 5 giây\n- Trong 0.5 giây sau khi thi triển Hồi Long Tiễn tiếp tục thi triển Toái Kim Tiễn sẽ tăng x2 sát thương gây ra và rút ngắn thời gian thi triển\n\nLong Hồi Đầu: {1}% phát động\n- Mỗi nửa giây gây sát thương ngoại công bằng 100% sát thương chiêu thức, duy trì 5 giây",
@@ -5797,15 +5822,12 @@
       "attach": "weapon",
       "steps": [
         {
-          "kind": "sweep",
+          "kind": "launch",
           "model": "DGC_hoilongtien.mdl",
           "from": "caster",
-          "angles": [
-            0
-          ],
-          "anglesRelative": true,
-          "speed": 18,
-          "distance": 12.5
+          "effectIndex": 0,
+          "speed": 15,
+          "distance": 15.625
         }
       ]
     },
@@ -5816,7 +5838,8 @@
       "requiresMount": true,
       "blockedByCasterBuffs": [
         "buff_dgc_ky_mon_thuan"
-      ]
+      ],
+      "rearTurnSeconds": 0.34375
     },
     "tags": [
       "cung"
@@ -5844,7 +5867,7 @@
         "statScale": 0,
         "statScalePerLevel": 0,
         "lineWidth": 3.125,
-        "length": 14.0625,
+        "length": 15.625,
         "travelSpeed": 15,
         "stopOnFirstHit": true,
         "onHitOnDodge": true,
@@ -5882,9 +5905,15 @@
         ],
         "sources": {
           "movement": "jass:aVfqk xz77o=30wc3/flaj=15m/s, fScy=900wc3, r=$64",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zEq/uZ03i bắn ở nhịp 11; zEA/aVfqk xuất phát 100wc3, 30wc3/flaj, 30 bước, đĩa r100; zEA(Sws+180) bắn ra sau lưng, nhịp 11 SetUnitFacing(Sws)"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "missileStartOffset": 1.5625,
+        "delay": 0.34375
       },
       {
         "kind": "ApplyBuff",
@@ -6179,7 +6208,7 @@
     "cooldown": 8,
     "manaCost": 35,
     "manaCostPerLevel": 5,
-    "range": 12.5,
+    "range": 15.625,
     "description": "Chủ động tấn công - Dương môn cung pháp trung cấp, chuyên đối phó với kẻ địch tà môn\n- Tiêu hao 1 mũi tên\n- Mỗi giây gây sát thương lên kẻ địch, công kích ngoại công 300%\n- Duy trì 8 giây\n- Giãn cách 8 giây\n\nKhu Yêu Tản Ma: 8% phát động\n- Sát thương gây ra mang thuộc tính Quang\n- Thời gian duy trì tăng 2 giây",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Dương môn cung pháp trung cấp, chuyên đối phó với kẻ địch tà môn\n- Tiêu hao 1 mũi tên\n- Mỗi giây gây sát thương lên kẻ địch, công kích ngoại công {0}%\n- Duy trì 8 giây\n- Giãn cách 8 giây\n\nKhu Yêu Tản Ma: {1}% phát động\n- Sát thương gây ra mang thuộc tính Quang\n- Thời gian duy trì tăng 2 giây",
@@ -6206,15 +6235,16 @@
             0
           ],
           "anglesRelative": true,
-          "speed": 18,
-          "distance": 12.5,
-          "endModel": "DGC_chinhkhitien.mdl"
+          "speed": 15,
+          "distance": 14.0625,
+          "endModel": "DGC_chinhkhitien.mdl",
+          "stopRadius": 0.5,
+          "endHold": 8
         }
       ]
     },
     "cast": {
-      "targeting": "point",
-      "pointRange": 12.5,
+      "targeting": "facing",
       "anim": "Spell One",
       "animSpeed": 3,
       "requiresMount": true,
@@ -6257,8 +6287,8 @@
         "shape": "TargetCircle",
         "statScale": 2.1,
         "statScalePerLevel": 0.9,
-        "radius": 2.5,
-        "waves": 8,
+        "radius": 4.6875,
+        "waves": 9,
         "waveInterval": 1,
         "procs": [
           {
@@ -6266,12 +6296,26 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "extraWaves": 2
+            "extraWaves": 2,
+            "victimRepeatsQuang": true
           }
         ],
         "sources": {
-          "damage": "jass:zEo/zEn 8 nhịp mỗi 1s z8U(2.1+0.9L) (L1=300%); proc Khu Yêu Tản Ma +2s (2 nhịp)"
-        }
+          "damage": "jass:zEo z8U(2.1+0.9L) (L1=300%); jhlwc VrK một lần khi địch vào vùng, rồi zEO/kDh20 8 đòn mỗi 32 flaj bám theo người",
+          "flight": "jass:zEo/il1z0 xuất phát 100wc3, 30wc3/flaj, 30 bước, dừng ở địch đầu tiên trong 80wc3; jhlwc vùng r300",
+          "zone": "jass:zEn Swb=R2I(8/flaj)=256 nhịp quét, mỗi địch một lần (Swr)",
+          "proc": "jass:zEO lx → 10 đòn hệ T7 (Quang); đòn đầu vẫn fZ, vùng vẫn 8 giây",
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+        },
+        "missileStartOffset": 1.5625,
+        "length": 15.625,
+        "probeRange": 14.0625,
+        "probeRadius": 1.25,
+        "probeSpeed": 15,
+        "delay": 0.03125,
+        "entryZoneSeconds": 8,
+        "wavesRepeatOnVictim": true,
+        "element": "VoHe"
       }
     ],
     "audio": {
@@ -6308,7 +6352,7 @@
     "cooldown": 0.5,
     "manaCost": 40,
     "manaCostPerLevel": 8,
-    "range": 14.0625,
+    "range": 15.46875,
     "description": "Chủ động tấn công - Dương môn cung pháp trung cấp, toàn lực phát ra một mũi tên với uy lực cực đại\n- Tiêu hao 1 mũi tên\n- Lực tấn công 1600% công kích ngoại công\n- Đồng thời đẩy lui kẻ địch\n- Giãn cách 0.5 giây\n\nBách Bộ Xuyên Dương: 8% phát động\n- Mũi tên xuyên qua nhiều kẻ địch\n- Lực tấn công tăng 100%\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Dương môn cung pháp trung cấp, toàn lực phát ra một mũi tên với uy lực cực đại\n- Tiêu hao 1 mũi tên\n- Lực tấn công {0}% công kích ngoại công\n- Đồng thời đẩy lui kẻ địch\n- Giãn cách 0.5 giây\n\nBách Bộ Xuyên Dương: {1}% phát động\n- Mũi tên xuyên qua nhiều kẻ địch\n- Lực tấn công tăng 100%\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
@@ -6335,8 +6379,8 @@
             0
           ],
           "anglesRelative": true,
-          "speed": 22,
-          "distance": 14.0625
+          "speed": 15,
+          "distance": 15.46875
         }
       ]
     },
@@ -6460,7 +6504,7 @@
         "statScale": 0,
         "statScalePerLevel": 0,
         "lineWidth": 3.125,
-        "length": 15.625,
+        "length": 15.46875,
         "travelSpeed": 15,
         "stopOnFirstHit": true,
         "onHitOnDodge": true,
@@ -6518,9 +6562,12 @@
         "sources": {
           "damage": "jass:zOC z8U(11.2+4.8L)",
           "movement": "jass:wwrqv eOcb=30wc3/flaj=15m/s, sSq53=1000wc3, DzO=100",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zOK/wwrqv 30wc3/flaj, R2I(1000/30)=33 bước"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       },
       {
         "kind": "Projectile",
@@ -6529,7 +6576,7 @@
         "statScale": 11.2,
         "statScalePerLevel": 4.8,
         "lineWidth": 4.6875,
-        "length": 15.625,
+        "length": 15.46875,
         "travelSpeed": 15,
         "knockbackDistance": 4.6875,
         "knockbackSeconds": 0.5,
@@ -6571,9 +6618,12 @@
         "bonusVsTargetBuffMult": 1.5,
         "sources": {
           "proc": "jass:zOK ysdc=L+7+KP cap80 → ×2, DzO=$96 xuyên thấu, OV=1.5 với Dz1",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zOK/wwrqv 30wc3/flaj, R2I(1000/30)=33 bước"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -6770,7 +6820,7 @@
     "cooldown": 20,
     "manaCost": 50,
     "manaCostPerLevel": 10,
-    "range": 10.9375,
+    "range": 14.0625,
     "description": "Chủ động tấn công - Dương môn cung pháp cao cấp, vận khí tạo thành một bức tường chắn\n- Tiêu hao 6 mũi tên\n- Tập trung chân khí để hóa giải sát thương, triệt tiêu 99% sát thương nhận vào\n- Trạng thái phòng ngự, mỗi giây phát ra 9 lượt tên, công kích ngoại công 500%\n- Chính xác tăng 100%\n- Tốc độ di chuyển giảm 90%\n- Duy trì trong 5 giây\n- Giãn cách 20 giây",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Dương môn cung pháp cao cấp, vận khí tạo thành một bức tường chắn\n- Tiêu hao 6 mũi tên\n- Tập trung chân khí để hóa giải sát thương, triệt tiêu 99% sát thương nhận vào\n- Trạng thái phòng ngự, mỗi giây phát ra 9 lượt tên, công kích ngoại công {0}%\n- Chính xác tăng 100%\n- Tốc độ di chuyển giảm 90%\n- Duy trì trong 5 giây\n- Giãn cách 20 giây",
@@ -6809,6 +6859,15 @@
           "at": 0.03125,
           "every": 1,
           "repeat": 5
+        },
+        {
+          "kind": "launch",
+          "model": "DGC_arrow4.mdl",
+          "from": "caster",
+          "effectIndex": 1,
+          "speed": 12.5,
+          "distance": 14.0625,
+          "scale": 0.7
         }
       ]
     },
@@ -6895,18 +6954,37 @@
         }
       },
       {
-        "kind": "AoE",
+        "kind": "Projectile",
         "damageKind": "Physical",
-        "shape": "SelfCircle",
+        "shape": "Line",
         "statScale": 3.5,
         "statScalePerLevel": 1.5,
-        "radius": 10.9375,
-        "waves": 10,
-        "waveInterval": 0.5,
-        "followCaster": true,
+        "waves": 5,
+        "waveInterval": 1,
         "sources": {
-          "damage": "jass:dJ6l z8U(3.5+1.5L) (L1=500%) trong 5s"
-        }
+          "damage": "jass:dJ6l z8U(3.5+1.5L) (L1=500%) mỗi tên",
+          "flight": "jass:pGt3 mỗi 32 flaj 9 tên theo hướng mặt; zE9/nBtw xuất phát 100wc3, 25wc3/flaj, 32 bước, đĩa r100",
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+        },
+        "travelSpeed": 12.5,
+        "length": 14.0625,
+        "sampleMissileDisc": true,
+        "branchAnglesDeg": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          -10,
+          -20,
+          -30,
+          -40
+        ],
+        "liveFacingVolley": true,
+        "lineWidth": 3.125,
+        "missileStartOffset": 1.5625,
+        "delay": 0.03125,
+        "element": "VoHe"
       }
     ],
     "audio": {
@@ -6945,7 +7023,7 @@
     "cooldown": 14,
     "manaCost": 40,
     "manaCostPerLevel": 8,
-    "range": 12.5,
+    "range": 15.0625,
     "description": "Chủ động tấn công - Dương môn cung pháp cao cấp, bắn ra hàng loạt mũi tên gây sát thương trước bản thân\n- Tiêu hao 12 mũi tên\n- Lực tấn công mỗi tiễn 300% công kích ngoại công\n- Tổng cộng bắn 26 tiễn\n- Giãn cách 14 giây\n- Miễn nhiễm trạng thái choáng, tê liệt, phong bế, đẩy lùi khi thi triển kỹ năng\n\nLưu Quang Tứ Tán: 8% phát động\n- Lực tấn công mỗi tiễn tăng 70%\n- Gây thọ thương kẻ địch 2 giây",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Dương môn cung pháp cao cấp, bắn ra hàng loạt mũi tên gây sát thương trước bản thân\n- Tiêu hao 12 mũi tên\n- Lực tấn công mỗi tiễn {0}% công kích ngoại công\n- Tổng cộng bắn 26 tiễn\n- Giãn cách 14 giây\n- Miễn nhiễm trạng thái choáng, tê liệt, phong bế, đẩy lùi khi thi triển kỹ năng\n\nLưu Quang Tứ Tán: {1}% phát động\n- Lực tấn công mỗi tiễn tăng 70%\n- Gây thọ thương kẻ địch 2 giây",
@@ -6974,17 +7052,16 @@
           "kind": "sweep",
           "model": "DGC_arrow2.mdl",
           "from": "caster",
+          "effectIndex": 0,
           "angles": [
-            -15,
-            0,
-            15
+            0
           ],
           "anglesRelative": true,
-          "at": 0,
-          "every": 0.12,
-          "repeat": 6,
-          "speed": 20,
-          "distance": 12.5
+          "at": 0.4375,
+          "every": 0.0625,
+          "repeatFromCast": true,
+          "speed": 24,
+          "distance": 13.5
         }
       ]
     },
@@ -7051,10 +7128,10 @@
         "statScale": 2.1,
         "statScalePerLevel": 0.9,
         "lineWidth": 4.6875,
-        "length": 14.0625,
+        "length": 13.5,
         "waves": 26,
         "waveInterval": 0.0625,
-        "travelSpeed": 15,
+        "travelSpeed": 24,
         "procs": [
           {
             "name": "Lưu Quang Tứ Tán",
@@ -7076,9 +7153,10 @@
           "damage": "jass:zdh/uOil z8U(2.1+0.9L) (L1=300%), r=$96=150wc3 (rộng 4.6875m); proc Lưu Quang Tứ Tán *1.7 + zzh(100%,2s)",
           "timing": "jass:qSgi .0625s, SMe=32, SMs=26 → 26 mũi từ .4375s",
           "movement": "jass:zdy/uOil 30wc3/flaj, aIpll=900wc3, xuất phát 100wc3 lệch mZ×10°",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zdy/uOil xuất phát 100wc3 ở góc lệch GetRandomInt(-6,6)×10°, 48wc3/flaj, R2I(900/48)=18 bước, đĩa r150"
         },
-        "delay": 0.4375,
+        "delay": 0.46875,
         "randomOriginFromCaster": true,
         "randomOriginAlongMin": 1.5625,
         "randomOriginAlongMax": 1.5625,
@@ -7100,7 +7178,8 @@
         ],
         "bonusVsTargetBuff": "debuff_dgc_trien_van",
         "bonusVsTargetBuffMult": 1.5,
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true
       }
     ],
     "audio": {
@@ -7218,7 +7297,7 @@
     "cooldown": 90,
     "manaCost": 450,
     "manaCostPerLevel": 50,
-    "range": 14.0625,
+    "range": 23.4375,
     "description": "Chủ động tấn công - Cung pháp trấn phái Dương Môn, trời ban thần lực tụ hỏa hóa tên Kim Dực Phượng Hoàng, khó mà thoát được\n- Hỏa phụng gây sát thương kẻ địch trên đường thẳng\n- Thức thứ 1, chạm vào mục tiêu gây 2000% công kích ngoại công\n- Thức thứ 2, khiến mục tiêu bị thiêu đốt mỗi giây gây sát thương 1000% công kích ngoại công, duy trì 10 giây\n- Sát thương gây ra mang ngũ hành Hỏa (Bỏ qua né tránh kẻ địch)\n- Giãn cách 90 giây\n\n(Tăng 50% sát thương với kẻ địch không phải Thủ Lĩnh)",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Cung pháp trấn phái Dương Môn, trời ban thần lực tụ hỏa hóa tên Kim Dực Phượng Hoàng, khó mà thoát được\n- Hỏa phụng gây sát thương kẻ địch trên đường thẳng\n- Thức thứ 1, chạm vào mục tiêu gây {0}% công kích ngoại công\n- Thức thứ 2, khiến mục tiêu bị thiêu đốt mỗi giây gây sát thương {1}% công kích ngoại công, duy trì 10 giây\n- Sát thương gây ra mang ngũ hành Hỏa (Bỏ qua né tránh kẻ địch)\n- Giãn cách 90 giây\n\n(Tăng 50% sát thương với kẻ địch không phải Thủ Lĩnh)",
@@ -7238,15 +7317,12 @@
       "attach": "ground",
       "steps": [
         {
-          "kind": "sweep",
+          "kind": "launch",
           "model": "DGC_phuonghoang5.mdl",
           "from": "caster",
-          "angles": [
-            0
-          ],
-          "anglesRelative": true,
-          "speed": 15,
-          "distance": 14.0625
+          "effectIndex": 0,
+          "speed": 25,
+          "distance": 23.4375
         }
       ]
     },
@@ -7328,8 +7404,13 @@
         ],
         "sources": {
           "damage": "jass:iCip/zFX thức 1: z8U(14+6L) (L1=2000%), hệ Hỏa, bỏ qua né, ×1.5 quái thường",
-          "movement": "jass:bEw0 cOq6=50wc3/flaj=25m/s, vMp7=1500wc3, Snu=$15E=350wc3"
-        }
+          "movement": "jass:bEw0 cOq6=50wc3/flaj=25m/s, vMp7=1500wc3, Snu=$15E=350wc3",
+          "flight": "jass:spvl5 4×16 flaj = 2 giây rồi zFX từ vị trí hiện tại, hướng chốt lúc thi triển; bEw0 50wc3/flaj, 30 bước"
+        },
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "delay": 2
       }
     ],
     "audio": {
@@ -10565,7 +10646,7 @@
     "cooldown": 5,
     "manaCost": 40,
     "manaCostPerLevel": 8,
-    "range": 12.5,
+    "range": 16.40625,
     "description": "Chủ động tấn công - Đường Môn ám khí thuật cao cấp, chớp nhoáng phóng ra nhiều ám khí\n- Tiêu hao 5 ám khí\n- Phóng nhanh nhiều ám khí, trúng kẻ địch gây sát thương\n- Thức thứ 1, phóng 8 mũi châm gây sát thương 200% công kích ngoại công\n- Thức thứ 2, phóng 3 mũi châm gây sát thương 400% công kích ngoại công\n- Thức thứ 3, phóng 1 mũi châm gây sát thương 1200% công kích ngoại công\n- Giãn cách 5 giây\n\nVũ Đả Lê Hoa: 8% phát động\n- Lực tấn công tăng 75%\n- Đẩy lùi kẻ địch",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Đường Môn ám khí thuật cao cấp, chớp nhoáng phóng ra nhiều ám khí\n- Tiêu hao 5 ám khí\n- Phóng nhanh nhiều ám khí, trúng kẻ địch gây sát thương\n- Thức thứ 1, phóng 8 mũi châm gây sát thương {0}% công kích ngoại công\n- Thức thứ 2, phóng 3 mũi châm gây sát thương {1}% công kích ngoại công\n- Thức thứ 3, phóng 1 mũi châm gây sát thương {2}% công kích ngoại công\n- Giãn cách 5 giây\n\nVũ Đả Lê Hoa: {3}% phát động\n- Lực tấn công tăng 75%\n- Đẩy lùi kẻ địch",
@@ -10587,20 +10668,28 @@
       "attach": "weapon",
       "steps": [
         {
-          "kind": "sweep",
+          "kind": "launch",
           "model": "DMB_baovu4.mdl",
           "from": "caster",
-          "angles": [
-            -10,
-            0,
-            10
-          ],
-          "anglesRelative": true,
-          "at": 0,
-          "every": 0.1,
-          "repeat": 4,
-          "speed": 20,
-          "distance": 12.5
+          "effectIndex": 0,
+          "speed": 12.5,
+          "distance": 16.40625
+        },
+        {
+          "kind": "launch",
+          "model": "DMB_baovu4.mdl",
+          "from": "caster",
+          "effectIndex": 1,
+          "speed": 12.5,
+          "distance": 16.40625
+        },
+        {
+          "kind": "launch",
+          "model": "DMB_baovu4.mdl",
+          "from": "caster",
+          "effectIndex": 2,
+          "speed": 12.5,
+          "distance": 16.40625
         }
       ]
     },
@@ -10752,10 +10841,10 @@
         "statScale": 1.4,
         "statScalePerLevel": 0.6,
         "lineWidth": 3.125,
-        "length": 12.5,
+        "length": 16.40625,
         "waves": 8,
         "waveInterval": 0.09375,
-        "travelSpeed": 20,
+        "travelSpeed": 12.5,
         "skillTag": "am_khi",
         "knockbackDistance": 2.34375,
         "knockbackSeconds": 0.3,
@@ -10772,12 +10861,20 @@
           }
         ],
         "sources": {
-          "damage": "jass:tdzym/xvfu thức 1: 8 mũi z8U(1.4+0.6L) (L1=200%), r=$64=100wc3"
+          "damage": "jass:tdzym/xvfu thức 1: 8 mũi z8U(1.4+0.6L) (L1=200%), r=$64=100wc3",
+          "flight": "jass:znk/xvfu xuất phát 50wc3, ga4ta=25wc3/flaj, R2I(1000/25)=40 bước, đĩa r100"
         },
         "procPerWave": true,
         "coatingChancePct": 10,
         "armorCompensationFactor": 0.75,
-        "delay": 0.09375
+        "delay": 0.09375,
+        "missileStartOffset": 0.78125,
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "launchFromCastOrigin": true,
+        "launchFacingJitterDeg": 8,
+        "launchFacingJitterStepDeg": 4
       },
       {
         "kind": "Projectile",
@@ -10786,14 +10883,15 @@
         "statScale": 2.8,
         "statScalePerLevel": 1.2,
         "lineWidth": 3.125,
-        "length": 12.5,
+        "length": 16.40625,
         "waves": 3,
         "waveInterval": 0.09375,
         "delay": 0.9375,
-        "travelSpeed": 20,
+        "travelSpeed": 12.5,
         "skillTag": "am_khi",
         "sources": {
-          "damage": "jass:tdzym/xvfu thức 2: 3 mũi z8U(2.8+1.2L) (L1=400%)"
+          "damage": "jass:tdzym/xvfu thức 2: 3 mũi z8U(2.8+1.2L) (L1=400%)",
+          "flight": "jass:znk/xvfu xuất phát 50wc3, ga4ta=25wc3/flaj, R2I(1000/25)=40 bước, đĩa r100"
         },
         "knockbackDistance": 2.34375,
         "knockbackSeconds": 0.3,
@@ -10812,6 +10910,11 @@
         "procPerWave": true,
         "coatingChancePct": 10,
         "armorCompensationFactor": 0.75,
+        "missileStartOffset": 0.78125,
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "launchFromCastOrigin": true,
         "launchFacingJitterDeg": 4,
         "launchFacingJitterStepDeg": 2
       },
@@ -10822,12 +10925,13 @@
         "statScale": 8.4,
         "statScalePerLevel": 3.6,
         "lineWidth": 3.125,
-        "length": 12.5,
+        "length": 16.40625,
         "delay": 1.3125,
-        "travelSpeed": 20,
+        "travelSpeed": 12.5,
         "skillTag": "am_khi",
         "sources": {
-          "damage": "jass:tdzym/xvfu thức 3: 1 mũi z8U(4.2+1.8L) (L1=600%)"
+          "damage": "jass:tdzym/xvfu thức 3: 1 mũi z8U(4.2+1.8L) (L1=600%)",
+          "flight": "jass:znk/xvfu xuất phát 50wc3, ga4ta=25wc3/flaj, R2I(1000/25)=40 bước, đĩa r100"
         },
         "knockbackDistance": 2.34375,
         "knockbackSeconds": 0.3,
@@ -10846,8 +10950,11 @@
         "procPerWave": true,
         "coatingChancePct": 10,
         "armorCompensationFactor": 0.75,
-        "launchFacingJitterDeg": 8,
-        "launchFacingJitterStepDeg": 4
+        "missileStartOffset": 0.78125,
+        "sampleMissileDisc": true,
+        "liveFacingVolley": true,
+        "lockCastDirection": true,
+        "launchFromCastOrigin": true
       }
     ],
     "audio": {
@@ -10860,7 +10967,7 @@
       "requirements": "jass:SKILL_RQ",
       "manaCooldown": "jass:level-up fn",
       "vfx": "jass:znk/xvfu DMB_baovu4.mdl + DMB_targeteffect3.mdl",
-      "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv, 3-5 uP (mZ×2°), 1 uM×2 (mZ×4°); proc ×1.75 (×3.5/2); girz bI-10",
+      "timing": "jass:jQzce D_L=.08 → 3 flaj; D_8 14..1: 7-14 uv (D_z+mZ×4°), 3-5 uP (D_z+mZ×2°), 1 uM×2 (đúng D_z), mZ=-2..2; proc ×1.75 (×3.5/2); girz bI-10",
       "matTich": "jass:znY W9 ×(1+qd%); jQzce ysdc+qd ô 10; xvfu uO Di9=qo → VrA(.75,3) / OV=5 W9 ô 6",
       "sectGearXF": "jass:80817 znY XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
       "kinhMachNx30": "jass:znY L80817 uv/uP/uM ×(1+.1Nx[30]).",
@@ -11380,7 +11487,7 @@
           "anglesRelative": true,
           "at": 0,
           "speed": 5,
-          "distance": 23.4375,
+          "distance": 24.21875,
           "scale": 1.5
         },
         {
@@ -11397,7 +11504,7 @@
           "anglesRelative": true,
           "at": 0,
           "speed": 5,
-          "distance": 23.4375,
+          "distance": 24.21875,
           "scale": 1.5
         }
       ]
@@ -11470,7 +11577,7 @@
           -36
         ],
         "travelSpeed": 5,
-        "length": 23.4375,
+        "length": 24.21875,
         "lineWidth": 6.25,
         "sampleMissileDisc": true,
         "skillTag": "am_khi",
@@ -11495,8 +11602,11 @@
         "dotPlusDocSat": true,
         "sources": {
           "damage": "jass:apfk/zEJ/rOgx 5 đạo 0,±18,±36; 1500wc3 @10wc3/flaj; r$C8; z8U(7+3L)(+3%/WG2) zz3 aS",
-          "dot": "jass:zE4/gUtir 8×1s (20+4L)×Int+Ot zz3; -20% MP anh hùng; +15% MP/HP người thi triển"
-        }
+          "dot": "jass:zE4/gUtir 8×1s (20+4L)×Int+Ot zz3; -20% MP anh hùng; +15% MP/HP người thi triển",
+          "flight": "jass:zEJ/rOgx xuất phát 50wc3, 10wc3/flaj, 150 bước, đĩa r200"
+        },
+        "missileStartOffset": 0.78125,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -12044,7 +12154,7 @@
           ],
           "anglesRelative": true,
           "speed": 10,
-          "distance": 14.0625,
+          "distance": 14.6875,
           "heightOffset": 1.5625
         },
         {
@@ -12084,13 +12194,16 @@
         "statScale": 2.8,
         "statScalePerLevel": 1.2,
         "lineWidth": 2.5,
-        "length": 14.0625,
+        "length": 14.6875,
         "missileStartOffset": 0.625,
         "travelSpeed": 10,
         "sources": {
           "damage": "jass:zdj DsF=z8y(2.8+1.2L ô 3), VrK(WV=true, z8c)",
-          "missile": "jass:zdj/hv86 bắt đầu +40wc3, pPd4f=$384=900wc3, mWd4=20wc3/flaj=10m/s, bán kính 80wc3 (rộng 2.5m), mỗi mục tiêu trúng 1 lần"
-        }
+          "missile": "jass:zdj/hv86 bắt đầu +40wc3, pPd4f=$384=900wc3, mWd4=20wc3/flaj=10m/s, bán kính 80wc3 (rộng 2.5m), mỗi mục tiêu trúng 1 lần",
+          "flight": "jass:zdj/hv86 xuất phát 40wc3, 20wc3/flaj, 45 bước, đĩa r80"
+        },
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -13261,7 +13374,7 @@
           "anglesRelative": true,
           "at": 0.3125,
           "speed": 6,
-          "distance": 12.5
+          "distance": 12.375
         }
       ]
     },
@@ -13319,7 +13432,7 @@
         "statScale": 7,
         "statScalePerLevel": 3,
         "radius": 3.90625,
-        "delay": 0.0625,
+        "delay": 0.09375,
         "procs": [
           {
             "name": "Hóa Thực Thành Hư",
@@ -13345,8 +13458,8 @@
         "statScale": 3.5,
         "statScalePerLevel": 1.5,
         "lineWidth": 5,
-        "length": 12.5,
-        "delay": 0.3125,
+        "length": 12.375,
+        "delay": 0.34375,
         "travelSpeed": 6,
         "spreadEven": true,
         "spreadOffsetDeg": 0,
@@ -13363,9 +13476,11 @@
         "sources": {
           "damage": "jass:uKu10 z8y(3.5+1.5L) (L1=500%, L10=1850%), cwxkr sE==0 (10*flaj=0.3125s) bắn 5 quang cầu (0, 72, 144, 216, 286°)",
           "missile": "jass:zon/rHb0w krjl=$320=800wc3=12.5m, zFllr=12wc3/flaj=6m/s, bán kính $A0=160wc3 (rộng 5m)",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:cwxkr bắn ở nhịp 10; zon/rHb0w 12wc3/flaj, R2I(800/12)=66 bước, đĩa r160"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true
       }
     ],
     "audio": {
@@ -14585,7 +14700,7 @@
     "noKhiCost": 2,
     "manaCost": 50,
     "manaCostPerLevel": 10,
-    "range": 14.0625,
+    "range": 14.78125,
     "description": "Chủ động tấn công - Đao pháp trung cấp Minh Giáo, tấn công tất cả kẻ thù trước mặt theo đường thẳng\n- Nộ khí tiêu hao 2 ô\n- Đao chém xuống đất bắn ra dung nham, lực tấn công 1200% công kích ngoại công\n- Giãn cách 3 giây\n\nThiên Đao Trảm Nham: 8% phát động\n- Lực tấn công tăng 75% \n- Gây choáng mục tiêu 2 giây",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Đao pháp trung cấp Minh Giáo, tấn công tất cả kẻ thù trước mặt theo đường thẳng\n- Nộ khí tiêu hao 2 ô\n- Đao chém xuống đất bắn ra dung nham, lực tấn công {0}% công kích ngoại công\n- Giãn cách 3 giây\n\nThiên Đao Trảm Nham: {1}% phát động\n- Lực tấn công tăng 75% \n- Gây choáng mục tiêu 2 giây",
@@ -14613,7 +14728,7 @@
           ],
           "anglesRelative": true,
           "speed": 16,
-          "distance": 14.0625
+          "distance": 14.78125
         },
         {
           "kind": "sweep",
@@ -14624,7 +14739,7 @@
           ],
           "anglesRelative": true,
           "speed": 16,
-          "distance": 14.0625
+          "distance": 14.78125
         }
       ]
     },
@@ -14664,7 +14779,7 @@
         "statScale": 8.4,
         "statScalePerLevel": 3.6,
         "lineWidth": 4.6875,
-        "length": 14.0625,
+        "length": 14.78125,
         "missileStartOffset": 0.78125,
         "travelSpeed": 16,
         "procs": [
@@ -14683,9 +14798,12 @@
           "missile": "jass:zFS/sEbzf start +50wc3, qatx3=$384=900wc3, xHit=32wc3/flaj=16m/s, bán kính $96=150wc3 (rộng 4.6875m)",
           "proc": "jass:zFS ysdc=L+7 cap80 → *1.75 + zzQ(100%,2s)",
           "matTich": "jass:zFS Sm9×(1+qo%), ysdc+qd",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zFS/sEbzf xuất phát 50wc3, 32wc3/flaj, R2I(900/32)=28 bước, đĩa r150"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -18308,7 +18426,7 @@
     "cooldown": 2,
     "manaCost": 40,
     "manaCostPerLevel": 8,
-    "range": 10.9375,
+    "range": 11.71875,
     "description": "Chủ động tấn công - Ngũ Độc đao pháp trung cấp, song đao bay lượn, ra đòn hiểm độc\n- Thức thứ 1, tấn công 5 lần, lực tấn công 200% công kích ngoại công\n- Thức thứ 2, tấn công 1 lần, lực tấn công 400% công kích ngoại công\n- Giãn cách 2 giây\n\nÂm Phong Bát Diện: 8% phát động\n- Mỗi giây gây độc sát nội công x 50, kéo dài 3 giây",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Ngũ Độc đao pháp trung cấp, song đao bay lượn, ra đòn hiểm độc\n- Thức thứ 1, tấn công 5 lần, lực tấn công {0}% công kích ngoại công\n- Thức thứ 2, tấn công 1 lần, lực tấn công {1}% công kích ngoại công\n- Giãn cách 2 giây\n\nÂm Phong Bát Diện: {2}% phát động\n- Mỗi giây gây độc sát nội công x 50, kéo dài 3 giây",
@@ -18336,10 +18454,10 @@
             0
           ],
           "anglesRelative": true,
-          "at": 0.2,
-          "every": 0.2,
+          "at": 0.21875,
+          "every": 0.21875,
           "repeat": 5,
-          "speed": 18,
+          "speed": 17.5,
           "distance": 10.9375
         },
         {
@@ -18350,8 +18468,8 @@
             0
           ],
           "anglesRelative": true,
-          "at": 1.4,
-          "speed": 18,
+          "at": 1.53125,
+          "speed": 17.5,
           "distance": 10.9375
         },
         {
@@ -18363,19 +18481,19 @@
     "cast": {
       "targeting": "facing",
       "anim": "Attack - 1",
-      "channelSeconds": 1.4,
+      "channelSeconds": 1.53125,
       "cancelStrikesOnInterrupt": true,
       "animSpeed": 3,
       "animSteps": [
         {
-          "at": 0.2,
+          "at": 0.21875,
           "anim": "Attack - 1",
           "speed": 3,
-          "every": 0.2,
+          "every": 0.21875,
           "count": 5
         },
         {
-          "at": 1.2,
+          "at": 1.3125,
           "anim": "Spell Five",
           "speed": 2
         }
@@ -18437,10 +18555,10 @@
         "statScale": 1.4,
         "statScalePerLevel": 0.6,
         "lineWidth": 3.125,
-        "length": 10.9375,
+        "length": 11.71875,
         "waves": 5,
-        "waveInterval": 0.2,
-        "travelSpeed": 18,
+        "waveInterval": 0.21875,
+        "travelSpeed": 17.5,
         "procs": [
           {
             "name": "Âm Phong Bát Diện",
@@ -18464,10 +18582,15 @@
           "damage": "jass:sMhgg/kMndv/zn6/iSys thức 1: 5 đợt 0.2s, tI5m=700wc3 (10.94m), r=100wc3, z8U(1.4+0.6L) (L1=200%)",
           "proc": "jass:zn6 mỗi phi đao lăn ysdc=L+7+KP+qd (tối đa 80): Tr=50×GetHeroInt+Ot (×(1+XF)); iSys trúng thì zOs(...,Tr,3): độc mỗi 1s, 3 lần",
           "matTich": "jass:zn6 ysdc+qd; sMhgg ×(1+qo%)",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zn6/iSys xuất phát 50wc3, hFjs=35wc3/flaj, R2I(700/35)=20 bước, đĩa r100",
+          "timing": "jass:kMndv Vz1=.2 → 7 flaj mỗi nhịp; iSys quét lần đầu sau zn6 một flaj"
         },
         "procPerWave": true,
-        "element": "VoHe"
+        "element": "VoHe",
+        "missileStartOffset": 0.78125,
+        "sampleMissileDisc": true,
+        "delay": 0.25
       },
       {
         "kind": "Projectile",
@@ -18476,14 +18599,18 @@
         "statScale": 2.8,
         "statScalePerLevel": 1.2,
         "lineWidth": 3.125,
-        "length": 10.9375,
-        "delay": 1.4,
-        "travelSpeed": 18,
+        "length": 11.71875,
+        "delay": 1.5625,
+        "travelSpeed": 17.5,
         "sources": {
           "damage": "jass:sMhgg/kMndv thức 2 (VzO==1): z8U(2.8+1.2L) (L1=400%)",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zn6/iSys xuất phát 50wc3, hFjs=35wc3/flaj, R2I(700/35)=20 bước, đĩa r100",
+          "timing": "jass:kMndv Vz1=.2 → 7 flaj mỗi nhịp; iSys quét lần đầu sau zn6 một flaj"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "missileStartOffset": 0.78125,
+        "sampleMissileDisc": true
       }
     ],
     "audio": {
@@ -19540,7 +19667,7 @@
     "cooldown": 2,
     "manaCost": 30,
     "manaCostPerLevel": 10,
-    "range": 10.9375,
+    "range": 14.84375,
     "description": "Chủ động tấn công - Nga my cầm pháp sơ cấp, dùng cầm âm tấn công đối phương\n- Mỗi 0.7 giây phòng ra một cầm khí gây sát thương 400% công kích nội công\n- Mỗi khi phòng ra cầm khí tiêu hao 10 nội lực\n- Cầm khúc duy trì 10 giây\n- Giãn cách 2 giây\n\nCao Sơn Lưu Thủy: 8% phát động\n- Cùng lúc phóng ra 6 cầm khí\n\n(Kỹ năng ảnh hưởng thời gian xuất chiêu cầm khí và cầm khúc)",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Nga my cầm pháp sơ cấp, dùng cầm âm tấn công đối phương\n- Mỗi 0.7 giây phòng ra một cầm khí gây sát thương {0}% công kích nội công\n- Mỗi khi phòng ra cầm khí tiêu hao 10 nội lực\n- Cầm khúc duy trì 10 giây\n- Giãn cách 2 giây\n\nCao Sơn Lưu Thủy: {1}% phát động\n- Cùng lúc phóng ra 6 cầm khí\n\n(Kỹ năng ảnh hưởng thời gian xuất chiêu cầm khí và cầm khúc)",
@@ -19567,8 +19694,8 @@
           "kind": "launch",
           "model": "NMD_tuyykhuc.mdl",
           "from": "caster",
-          "speed": 15,
-          "distance": 10.9375
+          "speed": 12.5,
+          "distance": 14.84375
         }
       ]
     },
@@ -19672,10 +19799,10 @@
         "statScale": 2.8,
         "statScalePerLevel": 1.2,
         "lineWidth": 3.75,
-        "length": 10.9375,
+        "length": 14.84375,
         "waves": 14,
         "waveInterval": 0.7,
-        "travelSpeed": 15,
+        "travelSpeed": 12.5,
         "procs": [
           {
             "name": "Cao Sơn Lưu Thủy",
@@ -19695,7 +19822,8 @@
         "sources": {
           "damage": "jass:pxuc0 z8y(2.8+1.2L) (L1=400%), vAexr r=$78=120wc3 (rộng 3.75m), mỗi 0.7s trong 10s",
           "waves": "jass:onCast SN6=10+.5×cấp ô 7 (Dư Âm Nhiễu Lương Công), F9=0.7×(1−DtG−.1Xg), số đợt R2I(SN6/F9)",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zO5/vAexr xuất phát 50wc3, 25wc3/flaj, 36 bước, đĩa r120"
         },
         "durationWavesSeconds": 10,
         "durationBonusSkillId": "nga_my_tg_07",
@@ -19704,7 +19832,9 @@
         "procPerWave": true,
         "launchFacingJitterDeg": 45,
         "launchFacingJitterStepDeg": 15,
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "missileStartOffset": 0.78125
       }
     ],
     "audio": {
@@ -20627,7 +20757,7 @@
     "cooldown": 10,
     "manaCost": 120,
     "manaCostPerLevel": 40,
-    "range": 12.5,
+    "range": 18.75,
     "description": "Chủ động tấn công - Nga my võ công thượng thừa, dùng cầm tấn công, uy lực kinh người\n- Ném cầm gây sát thương trên đường thẳng \n- Sát thương 1000% công kích nội công\n- Mỗi giây khiến kẻ địch chịu 200% công kích nội công, kéo dài 5 giây\n- Đẩy lùi kẻ địch\n- Giãn cách 10 giây\n\nHạc Vũ Cầm Lam: 8% phát động\n- Lực tấn công tăng 100%\n- Khiến kẻ địch bị choáng 2 giây",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Nga my võ công thượng thừa, dùng cầm tấn công, uy lực kinh người\n- Ném cầm gây sát thương trên đường thẳng \n- Sát thương {0}% công kích nội công\n- Mỗi giây khiến kẻ địch chịu {1}% công kích nội công, kéo dài 5 giây\n- Đẩy lùi kẻ địch\n- Giãn cách 10 giây\n\nHạc Vũ Cầm Lam: {2}% phát động\n- Lực tấn công tăng 100%\n- Khiến kẻ địch bị choáng 2 giây",
@@ -20656,7 +20786,7 @@
           ],
           "anglesRelative": true,
           "speed": 15,
-          "distance": 12.5
+          "distance": 18.75
         }
       ]
     },
@@ -20692,7 +20822,7 @@
         "statScale": 7,
         "statScalePerLevel": 3,
         "lineWidth": 5.625,
-        "length": 12.5,
+        "length": 18.75,
         "travelSpeed": 15,
         "knockbackDistance": 3.125,
         "knockbackSeconds": 0.5,
@@ -20725,9 +20855,12 @@
         ],
         "sources": {
           "damage": "jass:dDish/fp198 z8y(7+3L) (L1=1000%) + zzy($C8=200wc3,0.5s); proc *2.0 + zzQ(100%,2s)",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zm0/fp198 30wc3/flaj, R2I(1200/30)=40 bước, đĩa r180"
         },
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -24270,7 +24403,7 @@
     "cooldown": 3,
     "manaCost": 40,
     "manaCostPerLevel": 8,
-    "range": 14.0625,
+    "range": 14.84375,
     "description": "Chủ động tấn công - Thiếu lâm đao pháp trung cấp, hiệu quả khi đối kháng hệ mộc\n- Tấn công địch tầm xa phía trước bản thân\n- Lực tấn công khi chạm kẻ địch 1200% công kích ngoại công\n- Sát thương mang ngũ hành Kim\n- Giãn cách 3 giây\n\nNghiệp Hỏa Phần Ma: 8% phát động\n- Lực tấn công tăng 100%",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Thiếu lâm đao pháp trung cấp, hiệu quả khi đối kháng hệ mộc\n- Tấn công địch tầm xa phía trước bản thân\n- Lực tấn công khi chạm kẻ địch {0}% công kích ngoại công\n- Sát thương mang ngũ hành Kim\n- Giãn cách 3 giây\n\nNghiệp Hỏa Phần Ma: {1}% phát động\n- Lực tấn công tăng 100%",
@@ -24305,7 +24438,7 @@
           ],
           "anglesRelative": true,
           "speed": 15,
-          "distance": 14.0625,
+          "distance": 14.84375,
           "stopRadius": 1.5625,
           "endModel": "TLTG_BuddhistRoar.mdl",
           "endModels": [
@@ -24338,7 +24471,7 @@
         "element": "Kim",
         "statScale": 0,
         "lineWidth": 3.125,
-        "length": 14.0625,
+        "length": 14.84375,
         "missileStartOffset": 0.78125,
         "travelSpeed": 15,
         "stopOnFirstHit": true,
@@ -24369,8 +24502,11 @@
         ],
         "sources": {
           "missile": "jass:zm1/sGu1 start +50wc3, zz1d=$384=900wc3=14.0625m, iLbf=30wc3/flaj=15m/s, dừng khi gặp địch trong $64=100wc3 rồi nổ zmo",
-          "proc": "jass:zm1 ysdc=L+7 cap80 → *2.0"
-        }
+          "proc": "jass:zm1 ysdc=L+7 cap80 → *2.0",
+          "flight": "jass:zm1/sGu1 xuất phát 50wc3, 30wc3/flaj, 30 bước, đĩa r100"
+        },
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -26222,7 +26358,7 @@
     "cooldown": 4,
     "manaCost": 60,
     "manaCostPerLevel": 20,
-    "range": 10.9375,
+    "range": 15.625,
     "description": "Chủ động tấn công - Thiếu Lâm thiền công trung cấp, nội khí bộc phát đánh thẳng vào đối phương\n- Gây sát thương trên đường thẳng 4 lần, công kích nội công 600%\n- Đồng thời đẩy lui đối phương\n- Giãn cách 4 giây\n\nTụ Lãm Càn Khôn: 8% phát động\n- Lực tấn công tăng 50%\n- Với kẻ địch xung quanh trong phạm vi 300 lực tấn công tăng 100%",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Thiếu Lâm thiền công trung cấp, nội khí bộc phát đánh thẳng vào đối phương\n- Gây sát thương trên đường thẳng 4 lần, công kích nội công {0}%\n- Đồng thời đẩy lui đối phương\n- Giãn cách 4 giây\n\nTụ Lãm Càn Khôn: {1}% phát động\n- Lực tấn công tăng 50%\n- Với kẻ địch xung quanh trong phạm vi 300 lực tấn công tăng 100%",
@@ -26250,7 +26386,7 @@
           ],
           "anglesRelative": true,
           "speed": 15,
-          "distance": 10.9375
+          "distance": 15.625
         }
       ]
     },
@@ -26297,10 +26433,10 @@
         "shape": "Line",
         "statScale": 4.2,
         "statScalePerLevel": 1.8,
-        "lineWidth": 4.6875,
-        "length": 10.9375,
+        "lineWidth": 6.25,
+        "length": 15.625,
         "waves": 4,
-        "waveInterval": 0.15,
+        "waveInterval": 0.125,
         "knockbackDistance": 3.125,
         "knockbackSeconds": 0.5,
         "knockbackDirection": "cast",
@@ -26310,19 +26446,27 @@
             "chanceBase": 7,
             "chancePerLevel": 1,
             "chanceCap": 80,
-            "damageMultiplier": 1.5
+            "damageMultiplier": 1.5,
+            "nearHitMult": 2,
+            "nearHitRadius": 4.6875
           }
         ],
         "sources": {
           "damage": "jass:bR0y z8y(4.2+1.8L) (L1=600%, L10=2220%), iM80c/oRzg 4 đợt + zzy($C8=200wc3=3.125m, 0.5s)",
-          "proc": "jass:zFf ysdc=L+7 cap80 → *1.5 (gần 300wc3 *2.0)"
+          "proc": "jass:zFf ysdc=L+7 cap80 → *1.5; iM80c đòn chạm ×2 nếu VQv(địch, đầu đạn) ≤ 300wc3, zFp không nhân",
+          "flight": "jass:zFf/iM80c một đạn xuất phát 100wc3, 30wc3/flaj, 30 bước, đĩa r200; mỗi mục tiêu chịu thêm Fj=3 đòn zFp cách 4 flaj, chỉ đòn đầu đẩy lui"
         },
         "wavesFromCasterBuff": {
           "buffId": "tltt_minh_chu_phoi_hop",
           "base": 5,
           "stacksDiv": 4,
           "cap": 10
-        }
+        },
+        "travelSpeed": 15,
+        "sampleMissileDisc": true,
+        "wavesRepeatOnVictim": true,
+        "missileStartOffset": 1.5625,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -28624,7 +28768,7 @@
     "noKhiCost": 2,
     "manaCost": 120,
     "manaCostPerLevel": 40,
-    "range": 10.9375,
+    "range": 6.25,
     "description": "Chủ động tấn công - Thiếu Lâm quyền thuật cao cấp, dùng nội khí gây tổn thương, phá hiệu quả phòng ngự của kẻ địch\nPhải phát động Vi Đà Quyền trước\n- Tiêu hao 2 ô tụ khí\n- Chưởng phong gây sát thương trên đường thẳng phía trước bản thân, công kích nội công 1800%\n- Mỗi 1% phòng ngự ngoại công của kẻ địch khiến uy lực chưởng phong tăng thêm 2% (tối đa 150%)\n- Tỉ lệ 12% đánh ngã kẻ địch 1 giây\n- Giãn cách 0.5 giây\n\nTu Di Giới Tử: 13% phát động\n- Lực tấn công kỹ năng tăng 35%",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Thiếu Lâm quyền thuật cao cấp, dùng nội khí gây tổn thương, phá hiệu quả phòng ngự của kẻ địch\nPhải phát động Vi Đà Quyền trước\n- Tiêu hao 2 ô tụ khí\n- Chưởng phong gây sát thương trên đường thẳng phía trước bản thân, công kích nội công {0}%\n- Mỗi 1% phòng ngự ngoại công của kẻ địch khiến uy lực chưởng phong tăng thêm 2% (tối đa 150%)\n- Tỉ lệ 12% đánh ngã kẻ địch 1 giây\n- Giãn cách 0.5 giây\n\nTu Di Giới Tử: {1}% phát động\n- Lực tấn công kỹ năng tăng 35%",
@@ -28651,8 +28795,8 @@
             0
           ],
           "anglesRelative": true,
-          "speed": 15,
-          "distance": 10.9375
+          "speed": 10,
+          "distance": 6.25
         }
       ]
     },
@@ -28707,8 +28851,8 @@
         "statScale": 12.6,
         "statScalePerLevel": 5.4,
         "lineWidth": 6.25,
-        "length": 10.9375,
-        "travelSpeed": 15,
+        "length": 6.25,
+        "travelSpeed": 10,
         "hitBuffs": [
           {
             "id": "kd_tlvt_dai_tu_di",
@@ -28732,11 +28876,14 @@
           "damage": "jass:znr $4EC+$21C*L (12.6+5.4L, L1=1800%; lưu ý oc2vw trong map có lỗi gõ 1.26+5.4L), zcu2g r=$C8=200wc3 (rộng 6.25m), VrK(...,WV,Sqd,fZ)",
           "proc": "jass:zcN ysdc=L+7 cap80 → *1.35",
           "armor": "jass:zcu2g OS=giáp mục tiêu, lx=min(2.5, 1+Sqo×OS×.01/(OS×.01+1)), Sqo=2 (zcN) → VrK(...,Sqd×lx)",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zcN/zcu2g SqF=20 bước × 20wc3, đĩa r200"
         },
         "armorBonusDamageCap": 2.5,
         "armorBonusDamageRatioMult": 2,
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -29004,7 +29151,8 @@
           "at": 0.09375,
           "every": 0.09375,
           "repeat": 19,
-          "endModel": "TLVT_tranphaitarget.mdl"
+          "endModel": "TLVT_tranphaitarget.mdl",
+          "effectIndex": 1
         },
         {
           "kind": "sweep",
@@ -29019,7 +29167,8 @@
           "heightOffset": 1.875,
           "at": 0.09375,
           "every": 0.09375,
-          "repeat": 19
+          "repeat": 19,
+          "effectIndex": 1
         },
         {
           "kind": "sweep",
@@ -29034,7 +29183,9 @@
           "scale": 4.5,
           "heightOffset": 0.78125,
           "at": 2.15625,
-          "endModel": "TLVT_tranphaitarget.mdl"
+          "endModel": "TLVT_tranphaitarget.mdl",
+          "effectIndex": 2,
+          "forwardOffset": 1.5625
         },
         {
           "kind": "sweep",
@@ -29048,7 +29199,9 @@
           "distance": 23.4375,
           "scale": 2,
           "heightOffset": 2.8125,
-          "at": 2.15625
+          "at": 2.15625,
+          "effectIndex": 2,
+          "forwardOffset": 1.5625
         },
         {
           "kind": "hit",
@@ -29139,19 +29292,33 @@
         "element": "Kim",
         "statScale": 3.5,
         "statScalePerLevel": 1.5,
-        "delay": 0.09375,
+        "delay": 0.125,
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
         "sources": {
-          "damage": "jass:iNreb/zmK 19 chưởng (SYL 0..18, mỗi 3 tick = .09375s) z8y(3.5+1.5L); chưởng bay theo hướng thi triển icwrl=30wc3/tick=15m/s, mrhl=$5DC=1500wc3=23.4375m, bắt đầu cách người 100wc3, r=$C8=200wc3 (mỗi chưởng trúng mỗi địch 1 lần), hệ Kim, bỏ qua né, ×1.5 quái thường"
+          "damage": "jass:iNreb/zmK 19 chưởng (SYL 0..18, mỗi 3 tick = .09375s) z8y(3.5+1.5L); chưởng bay theo hướng thi triển icwrl=30wc3/tick=15m/s, mrhl=$5DC=1500wc3=23.4375m, bắt đầu cách người 100wc3, r=$C8=200wc3 (mỗi chưởng trúng mỗi địch 1 lần), hệ Kim, bỏ qua né, ×1.5 quái thường",
+          "flight": "jass:iNreb/zmK/rCj8h xuất phát 100wc3 ở góc lệch GetRandomInt(-3,3)×10°, 30wc3/flaj, 50 bước, đĩa r200"
         },
         "shape": "Line",
         "lineWidth": 6.25,
         "length": 23.4375,
         "travelSpeed": 15,
-        "missileStartOffset": 1.5625,
         "waves": 19,
-        "waveInterval": 0.09375
+        "waveInterval": 0.09375,
+        "sampleMissileDisc": true,
+        "randomOriginFromCaster": true,
+        "randomOriginAlongMin": 1.5625,
+        "randomOriginAlongMax": 1.5625,
+        "randomOriginAlongStep": 1,
+        "randomOriginAnglesDeg": [
+          -30,
+          -20,
+          -10,
+          0,
+          10,
+          20,
+          30
+        ]
       },
       {
         "kind": "Projectile",
@@ -29159,17 +29326,19 @@
         "element": "Kim",
         "statScale": 10.5,
         "statScalePerLevel": 4.5,
-        "delay": 2.15625,
+        "delay": 2.1875,
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
         "sources": {
-          "damage": "jass:iNreb/zmX SYL==22 (2.0625s) Vạn Phật Triều Tôn z8y(10.5+4.5L) bay như chưởng (jG1f), r=$12C=300wc3=4.6875m, hệ Kim, bỏ qua né, ×1.5 quái thường"
+          "damage": "jass:iNreb/zmX SYL==22 (2.0625s) Vạn Phật Triều Tôn z8y(10.5+4.5L) bay như chưởng (jG1f), r=$12C=300wc3=4.6875m, hệ Kim, bỏ qua né, ×1.5 quái thường",
+          "flight": "jass:zmX/jG1f xuất phát 100wc3, 30wc3/flaj, 50 bước, đĩa r300"
         },
         "shape": "Line",
         "lineWidth": 9.375,
-        "length": 23.4375,
+        "length": 25,
         "travelSpeed": 15,
-        "missileStartOffset": 1.5625
+        "missileStartOffset": 1.5625,
+        "sampleMissileDisc": true
       }
     ],
     "audio": {
@@ -30408,7 +30577,7 @@
           ],
           "anglesRelative": true,
           "at": 0,
-          "speed": 18,
+          "speed": 15,
           "distance": 14.0625
         },
         {
@@ -30464,7 +30633,7 @@
         "statScalePerLevel": 3.9,
         "lineWidth": 6.25,
         "length": 14.0625,
-        "travelSpeed": 18,
+        "travelSpeed": 15,
         "procs": [
           {
             "name": "Tật Phong Tiêu Âm",
@@ -30478,7 +30647,8 @@
         "sources": {
           "damage": "jass:zmV/xKo3z/zm8/vGk6 channel 1.0s (haste), jAns=900wc3 (14.06m), r=200wc3, z8y(9.1+3.9L) (L1=1300%); proc *1.5 + Stun 2s; vGk6 DXZ: first unit hit by the missile ×1.5; DXr=VWH, Thiểm Điện Điêu (ft) ×1.3",
           "matTich": "jass:zm8 uO ×(1+qo%); W9 ysdc+qd không trần",
-          "vwz": "jass:vGk6 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
+          "vwz": "jass:vGk6 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)",
+          "flight": "jass:zm8/vGk6 fS2x=30wc3/flaj, R2I(900/30)=30 bước, đĩa r200"
         },
         "firstTargetDamageMult": 1.5,
         "elementFromLinhDieu": true,
@@ -30487,7 +30657,9 @@
         "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
         "bonusVsTargetBuffMult": 1.1,
         "bonusVsTargetBuffMultPerLevel": 0.02,
-        "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
+        "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14",
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -33534,7 +33706,7 @@
     "cooldown": 0.5,
     "manaCost": 35,
     "manaCostPerLevel": 5,
-    "range": 12.5,
+    "range": 16.25,
     "description": "Chủ động tấn công - Võ Đang bút pháp trung cấp, dùng bút phong tấn công từ xa\n- Lực tấn công 800% công kích ngoại công\n- Giãn cách 0.5 giây\n\nCàn Tụ Tam Dương: 8% phát động\n- Bắn ra 3 đường bút phong\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Võ Đang bút pháp trung cấp, dùng bút phong tấn công từ xa\n- Lực tấn công {0}% công kích ngoại công\n- Giãn cách 0.5 giây\n\nCàn Tụ Tam Dương: {1}% phát động\n- Bắn ra 3 đường bút phong\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
@@ -33555,15 +33727,12 @@
       "attach": "ground",
       "steps": [
         {
-          "kind": "sweep",
+          "kind": "launch",
           "model": "VDB_thieuduongwave.mdl",
           "from": "caster",
-          "angles": [
-            0
-          ],
-          "anglesRelative": true,
-          "speed": 18,
-          "distance": 12.5
+          "effectIndex": 0,
+          "speed": 15,
+          "distance": 16.25
         }
       ]
     },
@@ -33619,8 +33788,8 @@
         "statScale": 5.6,
         "statScalePerLevel": 2.4,
         "lineWidth": 3.125,
-        "length": 12.5,
-        "travelSpeed": 18,
+        "length": 16.25,
+        "travelSpeed": 15,
         "procs": [
           {
             "name": "Càn Tụ Tam Dương",
@@ -33636,10 +33805,13 @@
         ],
         "sources": {
           "damage": "jass:tP75c/zBT/uur29 gồng 0.7/(1+Bu)s z8U(5.6+2.4L) (L1=800%), r=$64=100wc3; proc 3 đường",
-          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+          "flight": "jass:zBT/uur29 xuất phát 50wc3, 30wc3/flaj, R2I(1000/30)=33 bước, đĩa r100"
         },
         "procPerWave": true,
-        "element": "VoHe"
+        "element": "VoHe",
+        "sampleMissileDisc": true,
+        "missileStartOffset": 0.78125
       }
     ],
     "audio": {
@@ -35376,7 +35548,8 @@
           "damage": "jass:znm/as0x 3 đợt z8y(1.4+0.6L) (L1=200%), r=80wc3 (rộng 2.5m); proc *2.0",
           "flight": "jass:znm/pn09 1+2 waves every 8 flaj; znd/as0x pUn9=900, mmdn=30, radius=80"
         },
-        "sampleMissileDisc": true
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -35533,7 +35706,7 @@
     "cooldown": 2,
     "manaCost": 60,
     "manaCostPerLevel": 20,
-    "range": 12.5,
+    "range": 15.46875,
     "description": "Chủ động tấn công - Võ Đang kiếm pháp trung cấp, kiếm khí mạnh mẽ đốt cháy kẻ địch\n- Kiếm khí hóa thành ngọn lửa thiêu đốt kẻ địch\n- Lực tấn công 1500% công kích nội công\n- Ngũ hành Hỏa\n- Giãn cách 2 giây\n\nTrường Hồng Quán Nhật: 8% phát động\n- Mỗi giây thiêu đốt kẻ địch bằng 80% sát thương, duy trì 5 giây\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Võ Đang kiếm pháp trung cấp, kiếm khí mạnh mẽ đốt cháy kẻ địch\n- Kiếm khí hóa thành ngọn lửa thiêu đốt kẻ địch\n- Lực tấn công {0}% công kích nội công\n- Ngũ hành Hỏa\n- Giãn cách 2 giây\n\nTrường Hồng Quán Nhật: {1}% phát động\n- Mỗi giây thiêu đốt kẻ địch bằng 80% sát thương, duy trì 5 giây\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
@@ -35565,8 +35738,8 @@
             0
           ],
           "anglesRelative": true,
-          "speed": 18,
-          "distance": 12.5
+          "speed": 15,
+          "distance": 15.46875
         }
       ]
     },
@@ -35628,8 +35801,8 @@
         "statScale": 10.5,
         "statScalePerLevel": 4.5,
         "lineWidth": 3.125,
-        "length": 12.5,
-        "travelSpeed": 18,
+        "length": 15.46875,
+        "travelSpeed": 15,
         "procs": [
           {
             "name": "Trường Hồng Quán Nhật",
@@ -35647,8 +35820,11 @@
           }
         ],
         "sources": {
-          "damage": "jass:ms1br/cWu6v gồng 3/(1+Bu)s z8y(10.5+4.5L) (L1=1500%), r=$64=100wc3, hệ Hỏa"
-        }
+          "damage": "jass:ms1br/cWu6v gồng 3/(1+Bu)s z8y(10.5+4.5L) (L1=1500%), r=$64=100wc3, hệ Hỏa",
+          "flight": "jass:zOF/cWu6v 30wc3/flaj, R2I(1000/30)=33 bước, đĩa r100"
+        },
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -36734,7 +36910,7 @@
     "cooldown": 2,
     "manaCost": 150,
     "manaCostPerLevel": 50,
-    "range": 12.5,
+    "range": 15.15625,
     "description": "Chủ động tấn công - Võ Đang kiếm pháp thượng thừa hệ kim, phóng ra 3 đường kiếm khí tấn công kẻ địch\n- Tam đạo kiếm khí tấn công đối phương\n- Lực tấn công 1000% công kích nội công\n- Ngũ hành Kim\n- Giãn cách 2 giây\n\nNhất Kiếm Hóa Tam Thanh: 8% phát động\n- Lực tấn công tăng 100%\n- Đẩy lùi kẻ địch\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
     "descriptionLevels": {
       "text": "Chủ động tấn công - Võ Đang kiếm pháp thượng thừa hệ kim, phóng ra 3 đường kiếm khí tấn công kẻ địch\n- Tam đạo kiếm khí tấn công đối phương\n- Lực tấn công {0}% công kích nội công\n- Ngũ hành Kim\n- Giãn cách 2 giây\n\nNhất Kiếm Hóa Tam Thanh: {1}% phát động\n- Lực tấn công tăng 100%\n- Đẩy lùi kẻ địch\n\n(Kỹ năng ảnh hưởng tốc độ xuất chiêu)",
@@ -36768,8 +36944,8 @@
             15
           ],
           "anglesRelative": true,
-          "speed": 18,
-          "distance": 12.5
+          "speed": 10,
+          "distance": 14.0625
         }
       ]
     },
@@ -36844,8 +37020,8 @@
         "statScale": 7,
         "statScalePerLevel": 3,
         "lineWidth": 3.75,
-        "length": 12.5,
-        "travelSpeed": 18,
+        "length": 15.15625,
+        "travelSpeed": 10,
         "branchAnglesDeg": [
           -15,
           0,
@@ -36866,8 +37042,12 @@
           }
         ],
         "sources": {
-          "damage": "jass:dLl7s/zBE/jE7u gồng 2/(1+Bu)s, 3 đạo z8y(7+3L) (L1=1000%), r=$78=120wc3 (rộng 3.75m), hệ Kim; proc *2.0 + zzy($C8=200wc3,0.5s)"
-        }
+          "damage": "jass:dLl7s/zBE/jE7u gồng 2/(1+Bu)s, 3 đạo z8y(7+3L) (L1=1000%), r=$78=120wc3 (rộng 3.75m), hệ Kim; proc *2.0 + zzy($C8=200wc3,0.5s)",
+          "flight": "jass:zBE/jE7u xuất phát 70wc3, qbqtk=20wc3/flaj, R2I(900/20)=45 bước, đĩa r120"
+        },
+        "missileStartOffset": 1.09375,
+        "sampleMissileDisc": true,
+        "delay": 0.03125
       }
     ],
     "audio": {
@@ -37010,11 +37190,11 @@
             0
           ],
           "anglesRelative": true,
-          "at": 0.3,
-          "every": 0.3,
-          "repeat": 20,
-          "speed": 18,
-          "distance": 12.5
+          "at": 1.5625,
+          "every": 0.3125,
+          "repeat": 66,
+          "speed": 25,
+          "distance": 18.75
         },
         {
           "kind": "attach",
@@ -37026,7 +37206,7 @@
     },
     "cast": {
       "targeting": "facing",
-      "channelSeconds": 21,
+      "channelSeconds": 21.875,
       "anim": "Spell Two",
       "barLabel": "Vô Thượng Thái Cực",
       "holdFromPulses": true,
@@ -37035,11 +37215,14 @@
       "buffEndsWithChannel": true,
       "animSteps": [
         {
-          "at": 1.2,
+          "at": 1.25,
           "anim": "Spell Six",
-          "every": 1.2
+          "every": 1.25
         }
-      ]
+      ],
+      "pulseTimerStep": 0.03125,
+      "silentPulses": 4,
+      "barSeconds": 21.2
     },
     "tags": [
       "kiem",
@@ -37097,15 +37280,15 @@
         "statScalePerLevel": 2.4,
         "lineWidth": 11.875,
         "length": 18.75,
-        "waves": 66,
+        "waves": 70,
         "waveInterval": 0.3,
-        "delay": 1.5,
+        "delay": 1.5625,
         "travelSpeed": 25,
         "ignoreDodge": true,
         "nonBossDamageMult": 1.5,
         "sources": {
           "damage": "jass:cK07/pD2q mỗi 0.3s z8y(5.6+2.4L) (L1=800%), bỏ qua né, ×1.5 quái thường",
-          "rebuild": "jass:pD2q ViG=70 nhịp .3s, zn1 khi ViG≤66; ovq36 r=$17C, vewz4=$4B0/nK2w=50; mỗi nhịp 300 nội lực (thiếu thì stop)"
+          "rebuild": "jass:pD2q ViW=.3 trừ dần flaj → mỗi nhịp 10 flaj (.3125s), 70 nhịp đều trừ 300 nội lực (thiếu thì stop), zn1 khi ViG≤66 (từ nhịp 5); ovq36 r=$17C, vewz4=$4B0/nK2w=50, quét sau 1 flaj; thanh VaE 21.2s"
         },
         "sampleMissileDisc": true,
         "randomElements": [
@@ -37114,7 +37297,9 @@
           "Thuy",
           "Hoa",
           "Tho"
-        ]
+        ],
+        "liveFacingVolley": true,
+        "lockCastDirection": true
       }
     ],
     "audio": {

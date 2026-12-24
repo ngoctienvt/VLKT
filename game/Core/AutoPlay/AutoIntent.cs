@@ -9,7 +9,11 @@ public enum AutoIntentKind
     Move = 4,
     AttackTarget = 5,
     PickupLoot = 6,
-    ToggleAutoAttack = 7
+    ToggleAutoAttack = 7,
+    /// <summary>Bấm một nút giao diện: đi Sư Môn, nói chuyện, nhận, trả, hủy, về thành.</summary>
+    UiAction = 8,
+    /// <summary>Tắt Auto và báo lý do.</summary>
+    Stop = 9
 }
 
 public sealed record AutoIntent(
@@ -26,6 +30,16 @@ public sealed record AutoIntent(
 {
     public static AutoIntent None(string reason = "", string warningKey = "", string warningMessage = "") =>
         new(AutoIntentKind.None, Reason: reason, WarningKey: warningKey, WarningMessage: warningMessage);
+
+    /// <summary>Tên thao tác, tham số chữ và số của <see cref="AutoIntentKind.UiAction"/>.</summary>
+    public string UiKind { get; init; } = "";
+    public string UiArg { get; init; } = "";
+    public int UiNumber { get; init; }
+
+    public static AutoIntent UiAction(string kind, string arg, int number, string reason) =>
+        new(AutoIntentKind.UiAction, Reason: reason) { UiKind = kind, UiArg = arg, UiNumber = number };
+
+    public static AutoIntent Stop(string message) => new(AutoIntentKind.Stop, Reason: message);
 
     public static AutoIntent UsePotion(string instanceId, string itemId, string reason) =>
         new(AutoIntentKind.UsePotion, ItemInstanceId: instanceId, ItemId: itemId, Reason: reason);

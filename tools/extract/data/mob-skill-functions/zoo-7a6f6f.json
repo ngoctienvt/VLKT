@@ -8,7 +8,10 @@
     {
       "delay": 0.09375
     },
-    {}
+    {
+      "sampleMissileDisc": true,
+      "length": 12.375
+    }
   ],
   "sources": {
     "reuse": "jass:zoo là handler MGTB ô 11; dùng lại minh_giao_tb_11",

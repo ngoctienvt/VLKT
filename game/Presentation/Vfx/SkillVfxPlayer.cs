@@ -459,7 +459,9 @@ public sealed class SkillVfxPlayer
             }
             return;
         }
-        if (missile?.RepeatOriginRadius > 0 && c.Geometry?.MissileOrigins is { } origins && index < origins.Count)
+        bool scatteredOrigin = missile?.RepeatOriginRadius > 0 ||
+            st.From == "caster" && skill.Effects.ElementAtOrDefault(st.EffectIndex)?.RandomOriginFromCaster == true;
+        if (scatteredOrigin && c.Geometry?.MissileOrigins is { } origins && index < origins.Count)
         {
             var pt = origins[index];
             from = c.Ground?.Invoke(pt.X, pt.Z) ?? new Vector3((float)pt.X, from.Y, (float)pt.Z);
@@ -491,7 +493,8 @@ public sealed class SkillVfxPlayer
                 bool steerable = skill.Vfx.Steps.Any(h => h.Kind == "homing" && h.EffectIndex == st.EffectIndex);
                 Launch(st, from + WorldDir(deg) * (float)offset + side * (float)off, deg, c, st.Scale, st.BranchAngles, distance,
                     onLaunch: steerable ? stop => (_sweepStops.TryGetValue(sweepKey, out var l) ? l : _sweepStops[sweepKey] = new()).Add(stop) : null,
-                    onSpawn: fx => TrackWaves(skill, castId, st.EffectIndex, fx));
+                    onSpawn: fx => TrackWaves(skill, castId, st.EffectIndex, fx),
+                    onEnd: fx => TrackZone(castId, st.EffectIndex, fx));
                 if (steerable) After((float)(distance / Math.Max(.1, st.Speed) + .2), () => _sweepStops.Remove(sweepKey));
             }
         }
@@ -505,7 +508,7 @@ public sealed class SkillVfxPlayer
     }
 
     /// <summary>Một đạn lao thẳng; dừng khi hết quãng đường hoặc chạm điểm đích (StopRadius), rồi đặt EndModel và rẽ nhánh.</summary>
-    private void Launch(VfxStep st, Vector3 from, float deg, VfxCastContext c, double scale, List<double> branch, double? distance = null, Action<Action>? onLaunch = null, Action<MdxEffect>? onSpawn = null)
+    private void Launch(VfxStep st, Vector3 from, float deg, VfxCastContext c, double scale, List<double> branch, double? distance = null, Action<Action>? onLaunch = null, Action<MdxEffect>? onSpawn = null, Action<MdxEffect>? onEnd = null)
     {
         from.Y += (float)st.HeightOffset;
         var fx = Spawn(st.Model, from, -1);
@@ -533,7 +536,11 @@ public sealed class SkillVfxPlayer
         tw.TweenCallback(Callable.From(() =>
         {
             fx.Destroy();
-            if (!string.IsNullOrEmpty(st.EndModel)) Place(st.EndModel, end, 1);
+            if (!string.IsNullOrEmpty(st.EndModel))
+            {
+                var zone = Place(st.EndModel, end, 1, hold: (float)st.EndHold);
+                if (zone != null && st.EndHold > 0) onEnd?.Invoke(zone);
+            }
             foreach (var extra in st.EndModels) Place(extra, end, 1);
             var branchOrigin = end;
             if (st.BranchHeightOffset is double height)

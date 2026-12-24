@@ -25,7 +25,8 @@
         "control": "Root",
         "controlRatePct": 15
       }
-    ]
+    ],
+    "sampleMissileDisc": true
   },
   "vfx": [
     {

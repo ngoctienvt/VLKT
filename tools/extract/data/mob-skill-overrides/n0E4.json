@@ -16,6 +16,11 @@
       "fn": "zlF",
       "feCoef": 20,
       "feSource": "jass:z0C n0E4: FE = BaseDamage*OV*nI0o8*20 → zlF(lA,FE,BL)"
+    },
+    "line": {
+      "fn": "znY",
+      "feCoef": 24,
+      "feSource": "jass:z0K n0E4: FE = BaseDamage*OV*nI0o8*24 → znY(lA,cY,FE,FE,FE,cS)"
     }
   }
 }

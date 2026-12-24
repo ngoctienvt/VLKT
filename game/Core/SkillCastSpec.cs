@@ -40,6 +40,8 @@ public sealed class AnimStepDef
 public sealed class SkillCastSpec
 {
     public bool RequiresMount { get; set; }
+    /// <summary>&gt; 0: quay đầu bắn ra sau lưng, sau chừng này giây thì quay mặt lại hướng cũ (<see cref="RearShotRules"/>).</summary>
+    public double RearTurnSeconds { get; set; }
     /// <summary>Không thi triển được khi người thi triển đang mang một trong các buff này (vd. Dương Gia Cung trong Kỳ Môn Thuẫn KDRh).</summary>
     public List<string> BlockedByCasterBuffs { get; set; } = new();
     /// <summary>Ngắt gồng thì huỷ mọi đòn chưa tới của lần thi triển (map gốc: vòng lặp kiểm tra GetUnitCurrentOrder rồi dừng).</summary>
@@ -51,6 +53,8 @@ public sealed class SkillCastSpec
     public List<AnimStepDef> AnimSteps { get; set; } = new();
     /// <summary>Mỗi nhịp trừ chừng này nội lực; không đủ thì map gốc ra lệnh "stop" và khúc bị ngắt ngay nhịp đó.</summary>
     public double PulseManaCost { get; set; }
+    /// <summary>Số nhịp đầu chỉ trừ nội lực, chưa ra đòn (pD2q: ViG 70..67 chưa gọi zn1).</summary>
+    public int SilentPulses { get; set; }
     /// <summary>Thời gian gồng = Delay + (số nhịp − 1) × WaveInterval của Effects[PulseEffectIndex] (đổi theo cấp ô kéo dài khúc).</summary>
     public bool HoldFromPulses { get; set; }
     /// <summary>Đang gồng chiêu này thì bấm lại chính nó không có tác dụng; chiêu khác vẫn ngắt để đổi.

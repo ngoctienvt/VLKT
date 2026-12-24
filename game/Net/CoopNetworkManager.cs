@@ -97,6 +97,10 @@ public sealed class PlayerSession
     /// <summary>Đường đi A* của đồng hành tới chỗ đứng cạnh chủ.</summary>
     public FollowMover CompanionFollow { get; } = new();
     public string AutoAttackTargetMobId { get; set; } = "";
+    /// <summary>Quái vừa bị ra chiêu gần nhất, để người theo sau biết đang đánh con nào.</summary>
+    internal (string MobId, double At) LastCast = ("", double.NegativeInfinity);
+    /// <summary>Mã nhân vật đang được Auto của người này theo sau; rỗng = không theo ai.</summary>
+    internal string FollowingId = "";
     /// <summary>Đích của lệnh tấn công-di chuyển (A-click đất), null = không có lệnh. Xem CoopAttackMove.</summary>
     public (double x, double z)? AttackMoveDest { get; set; }
     /// <summary>Kỹ năng đang bật tự động dùng khi đánh thường ("" = đánh thường trơn), xem HeroBasicAttackRules.</summary>
@@ -541,7 +545,7 @@ public partial class CoopNetworkManager : Node
             var ai = new MobAiController
             {
                 AggroRange = cat.AcquireRange,
-                LeashRange = Math.Max(18.0, cat.AcquireRange * 2.0),
+                LeashRange = MobAiController.LeashFor(cat.AcquireRange),
                 // Tầm vũ khí gốc (rangeN1/64); AI cộng bán kính va chạm hai bên như WC3 đo mép-tới-mép.
                 AttackRange = cat.AttackRange,
                 Skills = MobSkillCatalog.For(unitId) is { } kit ? new MobSkillBrain(kit) : null
@@ -1354,7 +1358,12 @@ public partial class CoopNetworkManager : Node
             // Diễn động tác ngay trên máy mình (host vẫn quyết định; sai thì MainController huỷ khi hết hạn chờ).
             if (_mirrorSession is { } ms && Content.Skills.TryGetValue(skillId, out var predicted)
                 && CastAnimationPrediction.PredictAnimState(predicted, ms.Entity, !string.IsNullOrEmpty(targetId)) is { } anim)
-                OnLocalCastPredicted?.Invoke(anim, tx, tz);
+            {
+                // Bắn ra sau lưng mà không có mục tiêu: người quay ngược với điểm ngắm.
+                var (fx, fz) = RearShotRules.IsRearShot(predicted) && string.IsNullOrEmpty(targetId)
+                    ? RearShotRules.Opposite(ms.Entity.X, ms.Entity.Z, tx, tz) : (tx, tz);
+                OnLocalCastPredicted?.Invoke(anim, (float)fx, (float)fz);
+            }
         }
     }
 
@@ -1379,6 +1388,7 @@ public partial class CoopNetworkManager : Node
         string err = "";
         if (Combat != null && Combat.TryCast(s.Entity, skill, target, tx, tz, out var castRes, out err) && castRes != null)
         {
+            if (target != null && targetId!.StartsWith("player_") == false) s.LastCast = (target.Id, Combat.Time);
             s.AttackSwing.Cancel(); // lệnh ra chiêu cắt đòn đánh thường đang vung, như WC3
             // Client: gửi snapshot ngay khung sau để động tác ra chiêu hiện sớm (thay vì chờ tới 50ms của chu kỳ 20 Hz).
             if (peerId != 1) _snapshotAccum = 1.0 / SnapshotRateHz;
@@ -2132,18 +2142,18 @@ public partial class CoopNetworkManager : Node
             Rpc(MethodName.RpcCombatVfx, skillId, x, z, dmg, isCrit);
     }
 
-    /// <summary>Cảnh báo vùng nguy hiểm trên mặt đất trong phụ bản: shape ("rect"|"circle"), tâm (cx,cz), kích thước (sizeX,sizeZ hoặc bán kính), thời lượng (giây), mã màu hex.</summary>
-    public event Action<string, float, float, float, float, float, string>? OnDungeonTelegraph;
+    /// <summary>Cảnh báo vùng nguy hiểm trên mặt đất trong phụ bản: shape ("rect"|"circle"), tâm (cx,cz), kích thước (sizeX,sizeZ hoặc bán kính), thời lượng (giây), mã màu hex, và có gây sát thương không (false = chỉ đánh dấu chỗ cần đứng hoặc cần chú ý).</summary>
+    public event Action<string, float, float, float, float, float, string, bool>? OnDungeonTelegraph;
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    private void RpcDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex)
-        => OnDungeonTelegraph?.Invoke(shape, cx, cz, sizeX, sizeZ, duration, colorHex);
+    private void RpcDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex, bool danger)
+        => OnDungeonTelegraph?.Invoke(shape, cx, cz, sizeX, sizeZ, duration, colorHex, danger);
 
-    private void BroadcastDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex = "#ff2222")
+    private void BroadcastDungeonTelegraph(string shape, float cx, float cz, float sizeX, float sizeZ, float duration, string colorHex = "#ff2222", bool danger = true)
     {
-        OnDungeonTelegraph?.Invoke(shape, cx, cz, sizeX, sizeZ, duration, colorHex);
+        OnDungeonTelegraph?.Invoke(shape, cx, cz, sizeX, sizeZ, duration, colorHex, danger);
         if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
-            Rpc(MethodName.RpcDungeonTelegraph, shape, cx, cz, sizeX, sizeZ, duration, colorHex);
+            Rpc(MethodName.RpcDungeonTelegraph, shape, cx, cz, sizeX, sizeZ, duration, colorHex, danger);
     }
 
     /// <summary>Kết quả phụ bản (thắng/hết giờ): tên, thành công?, giây đã dùng, số ải, vàng và chân khí mỗi người nhận.</summary>

@@ -58,10 +58,15 @@ public partial class CoopNetworkManager
         string name = toMaster ? Content.NpcCatalog.FindNpc(unit, null)?.Name ?? "Chưởng Môn" : JassUnitName(unit);
         if (targets.Count == 0) { message = $"{name} hiện không có trên bản đồ."; return false; }
 
+        return TryQuickTravel(s, targets, name, toMaster ? "Sư môn" : name, toMaster ? 2 : SuMonTravel.StopShort, out message);
+    }
+
+    /// <summary>Đưa tới gần đích: chạy bộ nếu tiện, không thì Xa Phu miễn phí sau 3 giây.</summary>
+    private bool TryQuickTravel(PlayerSession s, IReadOnlyCollection<(double X, double Z)> targets, string name, string stopName, double stopShort, out string message)
+    {
         if (Pathing == null) { message = "Bản đồ chưa sẵn sàng."; return false; }
-        bool inDungeon = ActiveDungeon != null && s.ZoneId == ActiveDungeonZoneId;
-        if (SuMonTravel.Find(Pathing, (s.Entity.X, s.Entity.Z), targets, SuMonTravel.StopsWith(_mapPortals), !inDungeon,
-                toMaster ? 2 : SuMonTravel.StopShort) is var (route, runTo))
+        if (SuMonTravel.Find(Pathing, (s.Entity.X, s.Entity.Z), targets, SuMonTravel.StopsWith(_mapPortals), !InDungeon(s),
+                stopShort) is var (route, runTo))
         {
             if (route.Stop is not { } stop)
             {
@@ -73,7 +78,7 @@ public partial class CoopNetworkManager
                 message = $"Đang chạy tới {name}.";
                 return true;
             }
-            BeginReturn(s, new TownScroll(toMaster ? "Sư môn" : name, stop.X, stop.Z), SuMonTravel.CastSeconds);
+            BeginReturn(s, new TownScroll(stopName, stop.X, stop.Z), SuMonTravel.CastSeconds);
             s.ReturnRunTo = runTo;
             message = $"Xa Phu đưa bạn tới {name} sau {SuMonTravel.CastSeconds:0} giây.";
             return true;

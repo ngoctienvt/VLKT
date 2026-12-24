@@ -68,7 +68,7 @@
       "tags": [
         "cung"
       ],
-      "range": 12.5,
+      "range": 14.53125,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Hoa",
@@ -77,18 +77,20 @@
         "attach": "weapon",
         "steps": [
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "DGC_arrow2.mdl",
             "from": "caster",
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "at": 0,
-            "every": 0.12,
-            "repeat": 3,
-            "speed": 20,
-            "distance": 12.5
+            "effectIndex": 0,
+            "speed": 15,
+            "distance": 14.53125
+          },
+          {
+            "kind": "launch",
+            "model": "DGC_arrow2.mdl",
+            "from": "caster",
+            "effectIndex": 1,
+            "speed": 15,
+            "distance": 14.53125
           }
         ]
       },
@@ -100,7 +102,7 @@
           "statScale": 0,
           "statScalePerLevel": 0,
           "lineWidth": 2.5,
-          "length": 14.0625,
+          "length": 14.53125,
           "travelSpeed": 15,
           "stopOnFirstHit": true,
           "onHitOnDodge": true,
@@ -120,9 +122,15 @@
           "sources": {
             "damage": "jass:zEb z8U(1.05+0.45L), mũi đầu ở 0",
             "movement": "jass:zE0 30wc3/flaj=15m/s, tU4o=900wc3, r=80",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zE0/dyh9w xuất phát 30wc3, 30wc3/flaj, 30 bước, đĩa r80; xwe7 mũi sau lệch GetRandomInt(-3,3)×2°"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "launchFromCastOrigin": true,
+          "missileStartOffset": 0.46875
         },
         {
           "kind": "Projectile",
@@ -131,7 +139,7 @@
           "statScale": 0,
           "statScalePerLevel": 0,
           "lineWidth": 2.5,
-          "length": 14.0625,
+          "length": 14.53125,
           "travelSpeed": 15,
           "stopOnFirstHit": true,
           "onHitOnDodge": true,
@@ -162,9 +170,17 @@
           ],
           "sources": {
             "timing": "jass:xwe7 DTZ .16 rồi .12 (6 và 4 nhịp flaj), DTY=2, phát động 6",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zE0/dyh9w xuất phát 30wc3, 30wc3/flaj, 30 bước, đĩa r80; xwe7 mũi sau lệch GetRandomInt(-3,3)×2°"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "launchFromCastOrigin": true,
+          "launchFacingJitterDeg": 6,
+          "launchFacingJitterStepDeg": 2,
+          "missileStartOffset": 0.46875
         }
       ],
       "cast": {
@@ -286,7 +302,7 @@
       "tags": [
         "cung"
       ],
-      "range": 12.5,
+      "range": 15.625,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Hoa",
@@ -295,15 +311,12 @@
         "attach": "weapon",
         "steps": [
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "DGC_hoilongtien.mdl",
             "from": "caster",
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "speed": 18,
-            "distance": 12.5
+            "effectIndex": 0,
+            "speed": 15,
+            "distance": 15.625
           }
         ]
       },
@@ -315,7 +328,7 @@
           "statScale": 0,
           "statScalePerLevel": 0,
           "lineWidth": 3.125,
-          "length": 14.0625,
+          "length": 15.625,
           "travelSpeed": 15,
           "stopOnFirstHit": true,
           "onHitOnDodge": true,
@@ -353,9 +366,15 @@
           ],
           "sources": {
             "movement": "jass:aVfqk xz77o=30wc3/flaj=15m/s, fScy=900wc3, r=$64",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zEq/uZ03i bắn ở nhịp 11; zEA/aVfqk xuất phát 100wc3, 30wc3/flaj, 30 bước, đĩa r100; zEA(Sws+180) bắn ra sau lưng, nhịp 11 SetUnitFacing(Sws)"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "missileStartOffset": 1.5625,
+          "delay": 0.34375
         },
         {
           "kind": "ApplyBuff",
@@ -380,7 +399,8 @@
         "requiresMount": true,
         "blockedByCasterBuffs": [
           "buff_dgc_ky_mon_thuan"
-        ]
+        ],
+        "rearTurnSeconds": 0.34375
       },
       "sources": {
         "vfx": "jass:zEA S0F=DGC_hoilongtien.mdl",
@@ -567,7 +587,7 @@
       "tags": [
         "cung"
       ],
-      "range": 12.5,
+      "range": 15.625,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Hoa",
@@ -583,9 +603,11 @@
               0
             ],
             "anglesRelative": true,
-            "speed": 18,
-            "distance": 12.5,
-            "endModel": "DGC_chinhkhitien.mdl"
+            "speed": 15,
+            "distance": 14.0625,
+            "endModel": "DGC_chinhkhitien.mdl",
+            "stopRadius": 0.5,
+            "endHold": 8
           }
         ]
       },
@@ -596,8 +618,8 @@
           "shape": "TargetCircle",
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
-          "radius": 2.5,
-          "waves": 8,
+          "radius": 4.6875,
+          "waves": 9,
           "waveInterval": 1,
           "procs": [
             {
@@ -605,17 +627,30 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "extraWaves": 2
+              "extraWaves": 2,
+              "victimRepeatsQuang": true
             }
           ],
           "sources": {
-            "damage": "jass:zEo/zEn 8 nhịp mỗi 1s z8U(2.1+0.9L) (L1=300%); proc Khu Yêu Tản Ma +2s (2 nhịp)"
-          }
+            "damage": "jass:zEo z8U(2.1+0.9L) (L1=300%); jhlwc VrK một lần khi địch vào vùng, rồi zEO/kDh20 8 đòn mỗi 32 flaj bám theo người",
+            "flight": "jass:zEo/il1z0 xuất phát 100wc3, 30wc3/flaj, 30 bước, dừng ở địch đầu tiên trong 80wc3; jhlwc vùng r300",
+            "zone": "jass:zEn Swb=R2I(8/flaj)=256 nhịp quét, mỗi địch một lần (Swr)",
+            "proc": "jass:zEO lx → 10 đòn hệ T7 (Quang); đòn đầu vẫn fZ, vùng vẫn 8 giây",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "missileStartOffset": 1.5625,
+          "length": 15.625,
+          "probeRange": 14.0625,
+          "probeRadius": 1.25,
+          "probeSpeed": 15,
+          "delay": 0.03125,
+          "entryZoneSeconds": 8,
+          "wavesRepeatOnVictim": true,
+          "element": "VoHe"
         }
       ],
       "cast": {
-        "targeting": "point",
-        "pointRange": 12.5,
+        "targeting": "facing",
         "anim": "Spell One",
         "animSpeed": 3,
         "requiresMount": true,
@@ -655,7 +690,7 @@
       "tags": [
         "cung"
       ],
-      "range": 14.0625,
+      "range": 15.46875,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Hoa",
@@ -671,8 +706,8 @@
               0
             ],
             "anglesRelative": true,
-            "speed": 22,
-            "distance": 14.0625
+            "speed": 15,
+            "distance": 15.46875
           }
         ]
       },
@@ -684,7 +719,7 @@
           "statScale": 0,
           "statScalePerLevel": 0,
           "lineWidth": 3.125,
-          "length": 15.625,
+          "length": 15.46875,
           "travelSpeed": 15,
           "stopOnFirstHit": true,
           "onHitOnDodge": true,
@@ -742,9 +777,12 @@
           "sources": {
             "damage": "jass:zOC z8U(11.2+4.8L)",
             "movement": "jass:wwrqv eOcb=30wc3/flaj=15m/s, sSq53=1000wc3, DzO=100",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zOK/wwrqv 30wc3/flaj, R2I(1000/30)=33 bước"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         },
         {
           "kind": "Projectile",
@@ -753,7 +791,7 @@
           "statScale": 11.2,
           "statScalePerLevel": 4.8,
           "lineWidth": 4.6875,
-          "length": 15.625,
+          "length": 15.46875,
           "travelSpeed": 15,
           "knockbackDistance": 4.6875,
           "knockbackSeconds": 0.5,
@@ -795,9 +833,12 @@
           "bonusVsTargetBuffMult": 1.5,
           "sources": {
             "proc": "jass:zOK ysdc=L+7+KP cap80 → ×2, DzO=$96 xuyên thấu, OV=1.5 với Dz1",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zOK/wwrqv 30wc3/flaj, R2I(1000/30)=33 bước"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {
@@ -1035,7 +1076,7 @@
       "tags": [
         "cung"
       ],
-      "range": 10.9375,
+      "range": 14.0625,
       "vfx": {
         "archetype": "MultiWaveAoE",
         "element": "Hoa",
@@ -1064,6 +1105,15 @@
             "at": 0.03125,
             "every": 1,
             "repeat": 5
+          },
+          {
+            "kind": "launch",
+            "model": "DGC_arrow4.mdl",
+            "from": "caster",
+            "effectIndex": 1,
+            "speed": 12.5,
+            "distance": 14.0625,
+            "scale": 0.7
           }
         ]
       },
@@ -1106,18 +1156,37 @@
           }
         },
         {
-          "kind": "AoE",
+          "kind": "Projectile",
           "damageKind": "Physical",
-          "shape": "SelfCircle",
+          "shape": "Line",
           "statScale": 3.5,
           "statScalePerLevel": 1.5,
-          "radius": 10.9375,
-          "waves": 10,
-          "waveInterval": 0.5,
-          "followCaster": true,
+          "waves": 5,
+          "waveInterval": 1,
           "sources": {
-            "damage": "jass:dJ6l z8U(3.5+1.5L) (L1=500%) trong 5s"
-          }
+            "damage": "jass:dJ6l z8U(3.5+1.5L) (L1=500%) mỗi tên",
+            "flight": "jass:pGt3 mỗi 32 flaj 9 tên theo hướng mặt; zE9/nBtw xuất phát 100wc3, 25wc3/flaj, 32 bước, đĩa r100",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+          },
+          "travelSpeed": 12.5,
+          "length": 14.0625,
+          "sampleMissileDisc": true,
+          "branchAnglesDeg": [
+            0,
+            10,
+            20,
+            30,
+            40,
+            -10,
+            -20,
+            -30,
+            -40
+          ],
+          "liveFacingVolley": true,
+          "lineWidth": 3.125,
+          "missileStartOffset": 1.5625,
+          "delay": 0.03125,
+          "element": "VoHe"
         }
       ],
       "cast": {
@@ -1170,7 +1239,7 @@
       "tags": [
         "cung"
       ],
-      "range": 12.5,
+      "range": 15.0625,
       "vfx": {
         "archetype": "LinearProjectile",
         "element": "Hoa",
@@ -1188,17 +1257,16 @@
             "kind": "sweep",
             "model": "DGC_arrow2.mdl",
             "from": "caster",
+            "effectIndex": 0,
             "angles": [
-              -15,
-              0,
-              15
+              0
             ],
             "anglesRelative": true,
-            "at": 0,
-            "every": 0.12,
-            "repeat": 6,
-            "speed": 20,
-            "distance": 12.5
+            "at": 0.4375,
+            "every": 0.0625,
+            "repeatFromCast": true,
+            "speed": 24,
+            "distance": 13.5
           }
         ]
       },
@@ -1210,10 +1278,10 @@
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
           "lineWidth": 4.6875,
-          "length": 14.0625,
+          "length": 13.5,
           "waves": 26,
           "waveInterval": 0.0625,
-          "travelSpeed": 15,
+          "travelSpeed": 24,
           "procs": [
             {
               "name": "Lưu Quang Tứ Tán",
@@ -1235,9 +1303,10 @@
             "damage": "jass:zdh/uOil z8U(2.1+0.9L) (L1=300%), r=$96=150wc3 (rộng 4.6875m); proc Lưu Quang Tứ Tán *1.7 + zzh(100%,2s)",
             "timing": "jass:qSgi .0625s, SMe=32, SMs=26 → 26 mũi từ .4375s",
             "movement": "jass:zdy/uOil 30wc3/flaj, aIpll=900wc3, xuất phát 100wc3 lệch mZ×10°",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zdy/uOil xuất phát 100wc3 ở góc lệch GetRandomInt(-6,6)×10°, 48wc3/flaj, R2I(900/48)=18 bước, đĩa r150"
           },
-          "delay": 0.4375,
+          "delay": 0.46875,
           "randomOriginFromCaster": true,
           "randomOriginAlongMin": 1.5625,
           "randomOriginAlongMax": 1.5625,
@@ -1259,7 +1328,8 @@
           ],
           "bonusVsTargetBuff": "debuff_dgc_trien_van",
           "bonusVsTargetBuffMult": 1.5,
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true
         }
       ],
       "cast": {
@@ -1357,7 +1427,7 @@
         "hoa",
         "tranphai"
       ],
-      "range": 14.0625,
+      "range": 23.4375,
       "vfx": {
         "archetype": "TranPhaiUltimate",
         "element": "Hoa",
@@ -1366,15 +1436,12 @@
         "attach": "ground",
         "steps": [
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "DGC_phuonghoang5.mdl",
             "from": "caster",
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "speed": 15,
-            "distance": 14.0625
+            "effectIndex": 0,
+            "speed": 25,
+            "distance": 23.4375
           }
         ]
       },
@@ -1414,8 +1481,13 @@
           ],
           "sources": {
             "damage": "jass:iCip/zFX thức 1: z8U(14+6L) (L1=2000%), hệ Hỏa, bỏ qua né, ×1.5 quái thường",
-            "movement": "jass:bEw0 cOq6=50wc3/flaj=25m/s, vMp7=1500wc3, Snu=$15E=350wc3"
-          }
+            "movement": "jass:bEw0 cOq6=50wc3/flaj=25m/s, vMp7=1500wc3, Snu=$15E=350wc3",
+            "flight": "jass:spvl5 4×16 flaj = 2 giây rồi zFX từ vị trí hiện tại, hướng chốt lúc thi triển; bEw0 50wc3/flaj, 30 bước"
+          },
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "delay": 2
         }
       ],
       "cast": {

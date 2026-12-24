@@ -45,7 +45,8 @@ public partial class AutoPlayDriver : Node
     public AutoDpsMeter DpsMeter { get; } = new();
     public event Action? ConfigChanged;
 
-    private static double NowSeconds => Time.GetTicksMsec() / 1000.0;
+    /// <summary>Đồng hồ cộng dồn theo khung hình, cùng nhịp với mô phỏng trận đánh.</summary>
+    public double NowSeconds { get; private set; }
 
     public AutoPlayConfig Config => _main?.Net?.LocalSession?.AutoPlay ?? _fallbackConfig;
     private readonly AutoPlayConfig _fallbackConfig = new();
@@ -54,10 +55,12 @@ public partial class AutoPlayDriver : Node
     {
         _main = main;
         _main.Net.OnUiActionResult += OnUiActionResult;
+        _main.Net.OnUiActionResult += OnTaskActionResult;
+        HookDangers();
         _main.Net.OnCombatNetEvent += OnCombatNetEvent;
         _main.Net.OnDeathStateChanged += (dead, _, _, _) =>
         {
-            if (dead && Config.Tier != AutoPlayTier.Off)
+            if (dead && Config.Tier != AutoPlayTier.Off && !KeepsThroughDeath)
             {
                 SetTier(AutoPlayTier.Off, silent: true);
                 ToastService.Show("Đã tắt Auto do nhân vật trọng thương.", ToastKind.Warn);
@@ -84,6 +87,13 @@ public partial class AutoPlayDriver : Node
             LoadLocalClientConfig(session);
 
         session.AutoPlay.Normalize();
+        SuMon.Reset();
+        Stats.Stop();
+        Paused = false;
+        LeaderId = "";
+        // Người dẫn đường chỉ có trong phiên cũ: vào lại thì không còn ai để theo.
+        if (session.AutoPlay.Task == AutoTaskKind.Follow)
+            (session.AutoPlay.Task, session.AutoPlay.Tier) = (AutoTaskKind.Stay, AutoPlayTier.Off);
         if (session.AutoPlay.Tier != AutoPlayTier.Off)
             _lastActiveTier = session.AutoPlay.Tier;
         if (session.AutoPlay.Tier == AutoPlayTier.Afk)
@@ -122,6 +132,13 @@ public partial class AutoPlayDriver : Node
         if (s == null) return;
         if (tier != AutoPlayTier.Off) _lastActiveTier = tier;
         State.Sequence.Reset();
+        State.Pull.Cancel();
+        SuMon.ResetRun();
+        if (tier != AutoPlayTier.Afk)
+        {
+            FinishStats();
+            EndFollow(s);
+        }
         s.AutoPlay.Tier = tier;
         if (tier == AutoPlayTier.Afk)
         {
@@ -193,6 +210,7 @@ public partial class AutoPlayDriver : Node
 
     public override void _Process(double delta)
     {
+        NowSeconds += delta;
         if (_main == null || _main.Hud.IsLobbyVisible) return;
         var s = _main.Net.LocalSession;
         if (s == null) return;
@@ -201,7 +219,7 @@ public partial class AutoPlayDriver : Node
         if (_lastZoneId.Length > 0 && s.ZoneId != _lastZoneId)
         {
             _lastZoneId = s.ZoneId;
-            if (s.AutoPlay.Tier != AutoPlayTier.Off)
+            if (s.AutoPlay.Tier != AutoPlayTier.Off && !AutoTaskRules.KeepsRunningOnZoneChange(s.AutoPlay, State.Task?.ExpectsZoneChange == true))
             {
                 SetTier(AutoPlayTier.Off, silent: true);
                 ToastService.Show("Đã tắt Auto do chuyển khu vực.", ToastKind.Info, 2.5);
@@ -211,16 +229,19 @@ public partial class AutoPlayDriver : Node
         _lastZoneId = s.ZoneId;
 
         if (s.AutoPlay.Tier == AutoPlayTier.Off) return;
+        if (Paused) return;
 
         // Tắt auto khi mở cửa sổ NPC / giao dịch
         if (_main.Ui.Windows.IsOpen("npc"))
         {
+            // Đang có việc thì chỉ tạm nhường, đóng cửa sổ lại làm tiếp.
+            if (ActiveTask != AutoTaskKind.Stay) { NotifyManualInput(); return; }
             SetTier(AutoPlayTier.Off, silent: true);
             ToastService.Show("Đã tắt Auto khi trò chuyện NPC.", ToastKind.Info, 2.2);
             return;
         }
 
-        if (!s.Entity.IsAlive || s.Death.IsDead)
+        if ((!s.Entity.IsAlive || s.Death.IsDead) && !KeepsThroughDeath)
         {
             SetTier(AutoPlayTier.Off, silent: true);
             return;
@@ -239,9 +260,23 @@ public partial class AutoPlayDriver : Node
             State.Log.UpdateLastResult("hết giờ chờ");
         }
 
+#if DEBUG
+        ulong tickStart = Time.GetTicksUsec();
+#endif
+        TrackStats(s);
+        PrepareTask(s);
         var snap = BuildSnapshot(s, now);
+#if DEBUG
+        double snapMs = (Time.GetTicksUsec() - tickStart) / 1000.0;
+#endif
         var preset = _main.Content.GetAutoPreset(s.Entity.SectId, s.Entity.Branch);
         var intent = AutoPlayBrain.Decide(snap, s.AutoPlay, preset, State);
+
+#if DEBUG
+        double tickMs = (Time.GetTicksUsec() - tickStart) / 1000.0;
+        TickCost.Add((tickMs, snap.NearbyEnemies.Count));
+        if (tickMs > 10) GD.Print($"[AUTOSLOW] {tickMs:F1} ms (dựng ảnh {snapMs:F1}) {intent.Kind} {intent.Reason} gom={State.Pull.Stage}");
+#endif
 
         // Cảnh báo hết thuốc một lần
         CheckOutOfPotionWarnings(snap, s.AutoPlay);
@@ -256,6 +291,7 @@ public partial class AutoPlayDriver : Node
             return;
         }
 
+        if (intent.Kind == AutoIntentKind.Stop) { StopWithReason(intent.Reason); return; }
         if (intent.Kind == AutoIntentKind.None) return;
 
         ExecuteIntent(intent, s, now);
@@ -274,143 +310,6 @@ public partial class AutoPlayDriver : Node
             ToastService.Show("Auto: hết thuốc hồi nội lực!", ToastKind.Warn, 3.5);
     }
 
-    private AutoPlaySnapshot BuildSnapshot(PlayerSession s, double now)
-    {
-        var e = s.Entity;
-        AutoPotionChannelState potions;
-        if (_main.Net.IsHost)
-        {
-            potions = new AutoPotionChannelState(
-                e.Potions.HpCooldownRemaining,
-                e.Potions.HpPendingTotal,
-                e.Potions.MpCooldownRemaining,
-                e.Potions.MpPendingTotal);
-        }
-        else
-        {
-            double hpRem = Math.Max(0, _clientHpPotEnd - now);
-            double mpRem = Math.Max(0, _clientMpPotEnd - now);
-            double hpPend = hpRem > 5.0 ? _clientHpPotAmount * Math.Clamp(hpRem - 5.0, 0, 10) : 0;
-            double mpPend = mpRem > 5.0 ? _clientMpPotAmount * Math.Clamp(mpRem - 5.0, 0, 10) : 0;
-            potions = new AutoPotionChannelState(hpRem, hpPend, mpRem, mpPend);
-        }
-
-        var enemies = new List<AutoEntityInfo>();
-        var allies = new List<AutoEntityInfo>();
-        var loots = new List<AutoLootInfo>();
-        AutoEntityInfo? selected = null;
-        string selKey = _main.SelectedEntityId;
-        string localKey = _main.LocalPeerKey;
-        // Máy khách: thú, bẫy, quái đang đánh ai, buff/ngũ hành quái chỉ host biết → lấy từ trạng thái sống host gửi.
-        var clientAuto = _main.Net.IsHost ? null : _main.Net.LastLiveSelf?.Auto;
-
-        foreach (var kv in _main.ActorInfos.All)
-        {
-            var info = kv.Value;
-            if (info.Kind == "M")
-            {
-                string mobId = info.Key.StartsWith("M_") ? info.Key[2..] : info.Key;
-                IReadOnlyList<AutoBuffSnapshot>? buffs = null;
-                string targetOfMob = "";
-                ElementType el = info.Element;
-                if (_main.Net.IsHost && _main.Net.Combat != null && _main.Net.Combat.FindEntity(mobId) is { } mobEnt)
-                {
-                    buffs = mobEnt.Buffs.ActiveBuffs
-                        .Select(b => new AutoBuffSnapshot(b.Def.Id, b.Remaining, b.Def.IsDebuff, b.Def.Control))
-                        .ToList();
-                    el = mobEnt.GetEffectiveStats().Element;
-                    if (_main.Net.Mobs.TryGetValue(mobId, out var mobEntry))
-                        targetOfMob = mobEntry.ai.CurrentTargetId;
-                }
-                else if (clientAuto != null && clientAuto.Mobs.TryGetValue(mobId, out var liveMob))
-                {
-                    buffs = ToAutoBuffs(liveMob.Buffs);
-                    el = liveMob.Element;
-                    targetOfMob = liveMob.Target;
-                }
-                bool isElite = info.IsBoss || info.Name.Contains("Tinh Anh", StringComparison.OrdinalIgnoreCase);
-                var ae = new AutoEntityInfo(
-                    mobId, info.Name, info.Level, info.ChuyenSinh,
-                    info.Hp, info.MaxHp, info.IsBoss, isElite,
-                    info.Hp > 0, info.X, info.Z, targetOfMob, buffs, el);
-                enemies.Add(ae);
-                if (info.Key == selKey) selected = ae;
-            }
-            else if (info.Kind == "P" && info.Key != localKey)
-            {
-                string peerEntityId = info.Key.StartsWith("P_") ? "player_" + info.Key[2..] : info.Key;
-                IReadOnlyList<AutoBuffSnapshot>? buffs = null;
-                if (_main.Net.IsHost && _main.Net.Combat != null && _main.Net.Combat.FindEntity(peerEntityId) is { } allyEnt)
-                {
-                    buffs = allyEnt.Buffs.ActiveBuffs
-                        .Select(b => new AutoBuffSnapshot(b.Def.Id, b.Remaining, b.Def.IsDebuff, b.Def.Control))
-                        .ToList();
-                }
-                else if (clientAuto != null && clientAuto.AllyBuffs.TryGetValue(peerEntityId, out var allyLive))
-                    buffs = ToAutoBuffs(allyLive);
-                allies.Add(new AutoEntityInfo(
-                    peerEntityId, info.Name, info.Level, info.ChuyenSinh,
-                    info.Hp, info.MaxHp, false, false,
-                    info.Hp > 0, info.X, info.Z, "", buffs));
-            }
-            else if (info.Kind == "L")
-            {
-                // Điểm thu thập kỹ năng sống không bao giờ mất: Auto mà nhặt thì sẽ đứng thu thập mãi.
-                if (GatherNodes.SkillForItem(info.UnitTypeId) != null) continue;
-                string lootId = info.Key.StartsWith("L_") ? info.Key[2..] : info.Key;
-                if (ThrownItems.IsThrown(lootId)) continue;   // đồ thả cho nhau: chỉ nhặt tay
-                loots.Add(new AutoLootInfo(lootId, info.UnitTypeId, info.X, info.Z));
-            }
-        }
-
-        // Tìm các thú triệu hồi đang sống, buff trên thú và số bẫy đang đặt của bản thân
-        var pets = new HashSet<string>();
-        var petBuffs = new List<AutoBuffSnapshot>();
-        IReadOnlyDictionary<string, int> trapCounts;
-        if (_main.Net.IsHost && _main.Net.Combat != null)
-        {
-            foreach (var ent in _main.Net.Combat.AllEntities())
-            {
-                if (!ent.IsAlive || !ent.IsSummon || ent.OwnerId != e.Id) continue;
-                if (!string.IsNullOrEmpty(ent.PetKind)) pets.Add(ent.PetKind);
-                foreach (var b in ent.Buffs.ActiveBuffs)
-                    petBuffs.Add(new AutoBuffSnapshot(b.Def.Id, b.Remaining, b.Def.IsDebuff, b.Def.Control));
-            }
-            var hostTraps = new Dictionary<string, int>();
-            foreach (var tr in _main.Net.Combat.Traps)
-                if (tr.Owner == e)
-                    hostTraps[tr.Skill.Id] = hostTraps.GetValueOrDefault(tr.Skill.Id) + 1;
-            trapCounts = hostTraps;
-        }
-        else if (clientAuto != null)
-        {
-            foreach (var kind in clientAuto.PetKinds) pets.Add(kind);
-            petBuffs.AddRange(ToAutoBuffs(clientAuto.PetBuffs));
-            trapCounts = new Dictionary<string, int>(clientAuto.TrapCounts);
-        }
-        else
-        {
-            trapCounts = new Dictionary<string, int>(_clientTrapCounts);
-        }
-
-        double combatTime = _main.Net.IsHost && _main.Net.Combat != null ? _main.Net.Combat.Time : now;
-        bool isSafeZone = _main.World.CurrentZone.IsSafeZone;
-
-        return AutoPlaySnapshot.From(
-            e, s.Inventory, s.Progression, _main.Content,
-            now, combatTime, s.ZoneId, isSafeZone, potions,
-            selected, enemies, allies, loots, _lastManualInputSeconds,
-            s.AutoCastSkillId, pets, _main.Net.Pathing,
-            activePetBuffs: petBuffs,
-            activeTrapCounts: trapCounts,
-            staminaOverride: _main.Net.IsHost ? null : (int)_main.LocalStamina,
-            isChannelingOverride: _main.Net.IsHost ? null : (now < _clientChannelEnd),
-            comboWindowsOverride: _main.Net.IsHost ? null : new Dictionary<string, (double, double)>(_clientComboWindows));
-    }
-
-    private static List<AutoBuffSnapshot> ToAutoBuffs(List<LiveAutoBuffDto> src) =>
-        src.Select(b => new AutoBuffSnapshot(b.Id, b.Remaining, b.IsDebuff, b.Control)).ToList();
-
     private void ExecuteIntent(AutoIntent intent, PlayerSession s, double now)
     {
         string actionName = intent.Kind switch
@@ -421,6 +320,7 @@ public partial class AutoPlayDriver : Node
             AutoIntentKind.Move => $"Di chuyển ({intent.TargetX:F0},{intent.TargetZ:F0})",
             AutoIntentKind.AttackTarget => $"Đánh {intent.TargetId}",
             AutoIntentKind.PickupLoot => $"Nhặt {intent.TargetId}",
+            AutoIntentKind.UiAction => intent.UiKind,
             AutoIntentKind.ToggleAutoAttack => $"Bật đánh thường {intent.SkillId}",
             _ => intent.Kind.ToString()
         };
@@ -457,6 +357,10 @@ public partial class AutoPlayDriver : Node
             case AutoIntentKind.PickupLoot:
                 SetPending("loot", now);
                 _main.Net.SendPickupLoot(intent.TargetId);
+                break;
+
+            case AutoIntentKind.UiAction:
+                SendUiAction(intent);
                 break;
 
             case AutoIntentKind.ToggleAutoAttack:
@@ -515,7 +419,13 @@ public partial class AutoPlayDriver : Node
         string selfId = s.Entity.Id;
         double now = NowSeconds;
 
-        if (kind == CombatNetEvents.Cast)
+        if (kind == CombatNetEvents.Hit)
+        {
+            // Đòn trúng rất nhiều: chỉ đọc gói khi đúng là cảnh báo mặt đất.
+            if (s.AutoPlay.Tier == AutoPlayTier.Afk && json.Contains("\"GroundWarning\":true", StringComparison.Ordinal)
+                && CombatNetEvents.Deserialize<HitEventDto>(json) is { } hit) NoteGroundWarning(hit);
+        }
+        else if (kind == CombatNetEvents.Cast)
         {
             var dto = CombatNetEvents.Deserialize<CastEventDto>(json);
             if (dto != null && dto.CasterId == selfId)

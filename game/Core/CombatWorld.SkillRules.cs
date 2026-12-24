@@ -89,7 +89,8 @@ public sealed partial class CombatWorld
                 {
                     double min = eff.RandomBranchAngleRangesDeg[pair * 2];
                     double max = eff.RandomBranchAngleRangesDeg[pair * 2 + 1];
-                    double deg = min + Rng.NextDouble() * (max - min);
+                    double step = eff.RandomBranchAngleStepDeg;
+                    double deg = step > 0 ? min + Rng.Next((int)Math.Round((max - min) / step) + 1) * step : min + Rng.NextDouble() * (max - min);
                     double a = deg * Math.PI / 180.0;
                     double outwardX = Math.Cos(a), outwardZ = -Math.Sin(a);
                     double dirX = eff.BranchDirectionReversed ? -outwardX : outwardX;
@@ -321,6 +322,40 @@ public sealed partial class CombatWorld
         return hits;
     }
 
+    /// <summary>zFp/oRzg: mỗi nạn nhân của đạn chịu thêm VictimRepeats đòn cách nhau WaveInterval, đi theo nạn nhân, không đẩy lui.</summary>
+    private void ScheduleVictimRepeats(PendingStrike p, SkillEffectDef eff, List<CombatEntity> victims)
+    {
+        if (victims.Count == 0) return;
+        var repeat = eff.CloneAsVictimRepeat();
+        repeat.Quang |= p.VictimRepeatsQuang;
+        foreach (var v in victims)
+            for (int k = 1; k <= p.VictimRepeats; k++)
+                _pending.Add(new PendingStrike
+                {
+                    CastId = p.CastId, StrikeIndex = NextStrikeIndex(p.CastId), EffectIndex = p.EffectIndex, Wave = k, Level = p.Level,
+                    DueAt = Time + k * eff.WaveInterval, Caster = p.Caster, Skill = p.Skill, Effect = repeat, Target = v,
+                    OriginX = v.X, OriginZ = v.Z, CenterX = v.X, CenterZ = v.Z, DirX = p.DirX, DirZ = p.DirZ,
+                    DashStartX = v.X, DashStartZ = v.Z, DamageMult = p.DamageMult, TotalWaves = 1, PulseCharged = true,
+                    ReturnX = p.ReturnX, ReturnZ = p.ReturnZ,
+                    // oRzg / kDh20 không xét người thi triển còn sống hay không.
+                    ScatterLocked = true
+                });
+    }
+
+    /// <summary>jhlwc: quét vùng mỗi nhịp tới hết hạn, trả về những kẻ địch lần đầu có mặt trong vùng.</summary>
+    private List<CombatEntity> EnterZone(PendingStrike p, SkillEffectDef eff, List<CombatEntity> inside)
+    {
+        if (double.IsNaN(p.EntryZoneUntil)) p.EntryZoneUntil = p.DueAt + eff.EntryZoneSeconds - eff.MissileInterval;
+        var seen = p.TravelHits ??= new HashSet<string>();
+        var entered = inside.Where(v => seen.Add(v.Id)).ToList();
+        if (p.DueAt + eff.MissileInterval <= p.EntryZoneUntil + 1e-9)
+        {
+            p.DueAt += eff.MissileInterval;
+            _pending.Add(p);
+        }
+        return entered;
+    }
+
     private void AddStrike(PendingStrike p, SkillCastResult res, List<PendingStrike> immediate)
     {
         if (double.IsNaN(p.ReturnX)) (p.ReturnX, p.ReturnZ) = (p.Caster.X, p.Caster.Z);
@@ -328,19 +363,19 @@ public sealed partial class CombatWorld
         else { _pending.Add(p); res.ScheduledStrikes++; }
     }
 
-    /// <summary>Quãng bay của đạo phù dò đường: tới hình chiếu của kẻ địch gần nhất trên đường bay, tối đa ProbeRange.</summary>
+    /// <summary>Quãng bay của đạo phù dò đường: bay từng bước ProbeSpeed × nhịp, nổ tại bước đầu tiên có địch trong
+    /// ProbeRadius quanh đầu đạn (bUj74 quét GroupEnumUnitsInRange sau mỗi bước), tối đa ProbeRange.</summary>
     private double ProbeTravel(CombatEntity caster, SkillEffectDef eff, double ox, double oz, double dirX, double dirZ)
     {
-        double best = eff.ProbeRange;
-        foreach (var e in AllEntities())
+        double step = eff.ProbeSpeed * eff.MissileInterval;
+        if (eff.ProbeRange <= 0 || step <= 0) return Math.Max(0, eff.ProbeRange);
+        var enemies = AllEntities().Where(e => e.IsAlive && SkillHitShapeResolver.TeamMatches(caster, e, TargetTeam.Enemy)).ToList();
+        for (double travel = step; travel < eff.ProbeRange; travel += step)
         {
-            if (!e.IsAlive || !SkillHitShapeResolver.TeamMatches(caster, e, TargetTeam.Enemy)) continue;
-            double dx = e.X - ox, dz = e.Z - oz;
-            double along = dx * dirX + dz * dirZ, side = Math.Abs(dx * -dirZ + dz * dirX);
-            if (along < 0 || along > eff.ProbeRange || side > eff.ProbeRadius) continue;
-            best = Math.Min(best, along);
+            double x = ox + dirX * travel, z = oz + dirZ * travel;
+            if (enemies.Any(e => double.Hypot(e.X - x, e.Z - z) <= eff.ProbeRadius + 1e-9)) return travel;
         }
-        return best;
+        return eff.ProbeRange;
     }
 
     /// <summary>Phụ hiệu của buff tự thân: cộng thêm OwnStatPct × chỉ số hiện có hoặc cộng thẳng FlatStatValue.</summary>

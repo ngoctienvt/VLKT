@@ -69,6 +69,8 @@ function resolveCallArg(arg, world, ctx) {
   if (typeof arg === 'number') return arg;
   const s = String(arg).trim();
   if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return Number(s);
+  if (s === 'null') return null;
+  if (s === 'true' || s === 'false') return s === 'true';
   if (s === 'caster') return world.caster;
   const m = /^target(\d+)(?:\.(x|y))?$/.exec(s);
   if (m) {

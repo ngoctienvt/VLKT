@@ -354,7 +354,7 @@ public sealed class MobBossAreaSkillTests
         Assert.Empty(eff.Procs);
         Assert.Equal(100, eff.KnockbackChancePct);
         Assert.Equal(0.051 * 16, eff.ScaleAt(1), 8);
-        Assert.Equal(20, eff.TravelSpeed, 8);
+        Assert.Equal(20.0 / 64 * 32, eff.TravelSpeed, 8); // 20wc3 mỗi nhịp 1/32 giây
         Assert.Equal(70.0 / 64, eff.MissileStartOffset, 8);
         var (world, boss, targets) = CombatTestKit.Setup(skill);
         var far = targets[0]; far.X = 12; far.Z = 0;
@@ -376,12 +376,15 @@ public sealed class MobBossAreaSkillTests
         foreach (string id in ids.Split(' '))
         {
             var skill = Kit(id).Line!;
-            var eff = Assert.Single(skill.Effects);
-            Assert.Equal(3, eff.BranchAnglesDeg.Count);
-            Assert.True(eff.BranchWaves);
-            Assert.Equal(8, eff.Waves);
-            Assert.Equal(.2, eff.WaveInterval, 8);
-            Assert.Equal(0.051 * coefficient, eff.ScaleAt(1), 8);
+            Assert.Equal(new[] { -25.0, 0, 25 }, skill.Effects.Select(e => e.WaveAngleDeg).Order());
+            Assert.All(skill.Effects, eff =>
+            {
+                Assert.Equal((SkillShape.TargetCircle, 8), (eff.Shape, eff.Waves));
+                Assert.Equal(.2, eff.WaveInterval, 8);
+                Assert.Equal(150.0 / 64, eff.WaveAdvance, 8);
+                Assert.Equal(150.0 / 64, eff.Radius, 8);
+                Assert.Equal(0.051 * coefficient, eff.ScaleAt(1), 8);
+            });
             var (world, boss, targets) = CombatTestKit.Setup(skill);
             targets[0].BaseStats.BoQuaNeTranhPct = 100;
             var strikes = new List<StrikeRecord>(); world.OnStrike += strikes.Add;
@@ -405,7 +408,8 @@ public sealed class MobBossAreaSkillTests
         var strikes = new List<StrikeRecord>(); world.OnStrike += strikes.Add;
         Assert.True(world.TryMobCast(boss, skill, targets[0]));
         world.Tick(3);
-        Assert.Equal(24, strikes.Count);
+        // Đạn bay có thể báo thêm nhịp khi trúng dọc đường, nên đếm số viên khác nhau
+        Assert.Equal(24, strikes.Select(x => x.Wave).Distinct().Count());
         Assert.All(strikes, x => Assert.Equal(0, x.EffectIndex));
     }
 
@@ -883,7 +887,7 @@ public sealed class MobBossAreaSkillTests
     {
         var skill = Kit("n073").Line!;
         var effect = Assert.Single(skill.Effects);
-        Assert.Equal(15.625, effect.Length, 8);
+        Assert.Equal((80 + 100 * 10) / 64.0, effect.Length, 8); // xuất phát 80wc3 rồi bay 100 nhịp × 10wc3
         Assert.Equal(5.0, effect.TravelSpeed, 8);
         Assert.Equal(320.0 / 64, effect.LineWidth, 8);
         Assert.Equal(80.0 / 64, effect.MissileStartOffset, 8);
@@ -902,8 +906,8 @@ public sealed class MobBossAreaSkillTests
         Assert.Equal(10, effect.Waves);
         Assert.Equal(.3, effect.WaveInterval, 8);
         Assert.Equal(150.0 / 64, effect.WaveAdvance, 8);
-        Assert.Equal(150.0 / 64 / .3, effect.TravelSpeed, 8);
-        Assert.Equal(400.0 / 64, effect.LineWidth, 8);
+        Assert.Equal(SkillShape.TargetCircle, effect.Shape); // nổ tại từng bước, không phải đạn bay
+        Assert.Equal(200.0 / 64, effect.Radius, 8);
         var seal = Assert.Single(effect.HitBuffs);
         Assert.Equal((ControlStatus.Seal, 100.0, 2.0), (seal.Control, seal.ControlRatePct, seal.Duration));
         var dot = Assert.Single(effect.OnHit);

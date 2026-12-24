@@ -532,7 +532,7 @@
       "tags": [
         "hoa"
       ],
-      "range": 14.0625,
+      "range": 14.78125,
       "noKhiCost": 2,
       "vfx": {
         "archetype": "LinearProjectile",
@@ -550,7 +550,7 @@
             ],
             "anglesRelative": true,
             "speed": 16,
-            "distance": 14.0625
+            "distance": 14.78125
           },
           {
             "kind": "sweep",
@@ -561,7 +561,7 @@
             ],
             "anglesRelative": true,
             "speed": 16,
-            "distance": 14.0625
+            "distance": 14.78125
           }
         ]
       },
@@ -573,7 +573,7 @@
           "statScale": 8.4,
           "statScalePerLevel": 3.6,
           "lineWidth": 4.6875,
-          "length": 14.0625,
+          "length": 14.78125,
           "missileStartOffset": 0.78125,
           "travelSpeed": 16,
           "procs": [
@@ -592,9 +592,12 @@
             "missile": "jass:zFS/sEbzf start +50wc3, qatx3=$384=900wc3, xHit=32wc3/flaj=16m/s, bán kính $96=150wc3 (rộng 4.6875m)",
             "proc": "jass:zFS ysdc=L+7 cap80 → *1.75 + zzQ(100%,2s)",
             "matTich": "jass:zFS Sm9×(1+qo%), ysdc+qd",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zFS/sEbzf xuất phát 50wc3, 32wc3/flaj, R2I(900/32)=28 bước, đĩa r150"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "delay": 0.03125
         }
       ],
       "cast": {

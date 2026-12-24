@@ -1,0 +1,18 @@
+{
+  "functionName": "znS",
+  "template": "sect",
+  "sectSkill": "con_lon_11",
+  "skipChannel": true,
+  "targeting": "point",
+  "jass": "znS → bUj74 → znD ×8 (Vạn Lôi Toái Tinh Phù bản boss): đạn dò 25wc3/flaj, 900wc3, chạm địch r100wc3 hoặc hết tầm thì tách 8 tia ±10/30/50/70°, mỗi tia 900wc3, r160wc3, mỗi địch một lần: FE nội",
+  "effect": {
+    "procs": [],
+    "travelSpeed": 12.5,
+    "sampleMissileDisc": true,
+    "delay": 0.03125
+  },
+  "sources": {
+    "geometry": "jass:bUj74 → 8 znD, ir9v 36 nhịp × 25wc3, r160",
+    "damage": "jass:ir9v VrK WV FE fZ (Vô hệ)"
+  }
+}

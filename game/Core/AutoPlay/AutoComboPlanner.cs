@@ -25,7 +25,7 @@ public static class AutoComboPlanner
         for (int i = 0; i < snap.BranchSkills.Count; i++)
             byId[snap.BranchSkills[i].Id] = snap.BranchSkills[i];
 
-        int enemiesNearTarget = AutoRotationRules.CountEnemiesNear(snap.NearbyEnemies, target.X, target.Z, 5.0);
+        int enemiesNearTarget = ComboHits(snap, preset, byId, target);
 
         // 1. Đang có cửa sổ chuỗi đang mở -> bước kế tiếp ưu tiên cao nhất (chỉ sau cứu nguy)
         var openWindowIds = GetOpenComboWindowIds(self, snap.CombatTimeSeconds);
@@ -35,7 +35,7 @@ public static class AutoComboPlanner
             foreach (var next in nextCandidates)
             {
                 if (AutoCastGate.Check(next, snap, config, target, checkRange: true, out _, out _) == CastGateResult.Ready)
-                    return AutoIntent.CastSkill(next.Id, target.Id, target.X, target.Z, $"Chuỗi chiêu: {next.Name}");
+                    return AoeHitPredictor.Cast(next, snap, target, $"Chuỗi chiêu: {next.Name}");
             }
 
             // Nếu cửa sổ sắp hết mà không đủ nộ cho bước kế -> ghi nhật ký và bỏ chuỗi
@@ -62,10 +62,21 @@ public static class AutoComboPlanner
 
             var opener = path[0];
             if (AutoCastGate.Check(opener, snap, config, target, checkRange: true, out _, out _) == CastGateResult.Ready)
-                return AutoIntent.CastSkill(opener.Id, target.Id, target.X, target.Z, $"Mở chuỗi ({path.Count} bước): {opener.Name}");
+                return AoeHitPredictor.Cast(opener, snap, target, $"Mở chuỗi ({path.Count} bước): {opener.Name}");
         }
 
         return null;
+    }
+
+    /// <summary>Số con các chiêu trong chuỗi đánh lan trúng được, để chọn đường chuỗi đơn hay lan.</summary>
+    private static int ComboHits(AutoPlaySnapshot snap, AutoBranchPreset? preset, Dictionary<string, SkillDefinition> byId, AutoEntityInfo target)
+    {
+        var skills = new HashSet<SkillDefinition>();
+        foreach (var c in preset?.Combos ?? new())
+            if ((c.When ?? "").StartsWith("aoe", StringComparison.OrdinalIgnoreCase))
+                foreach (var id in c.Path)
+                    if (byId.TryGetValue(id, out var sk) && snap.Self.SkillLevels.GetValueOrDefault(id) > 0) skills.Add(sk);
+        return AoeHitPredictor.BestHits(skills, snap, target, 5.0);
     }
 
     /// <summary>
@@ -86,7 +97,7 @@ public static class AutoComboPlanner
         for (int i = 0; i < snap.BranchSkills.Count; i++)
             byId[snap.BranchSkills[i].Id] = snap.BranchSkills[i];
 
-        int enemiesNearTarget = AutoRotationRules.CountEnemiesNear(snap.NearbyEnemies, target.X, target.Z, 5.0);
+        int enemiesNearTarget = ComboHits(snap, preset, byId, target);
         var paths = ResolveComboPaths(snap.BranchSkills, preset, byId, enemiesNearTarget);
         foreach (var path in paths)
         {

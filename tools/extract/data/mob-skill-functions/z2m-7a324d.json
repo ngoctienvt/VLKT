@@ -1,0 +1,42 @@
+{
+  "functionName": "z2M",
+  "template": "area",
+  "jass": "z2M → kIre: 5 giây boss tăng 2000 phòng thủ ngoại và nội",
+  "targeting": "self",
+  "effect": {
+    "shape": "SelfCircle",
+    "kind": "ApplyBuff",
+    "targetTeam": "Self",
+    "radius": 0.1,
+    "feMult": 0,
+    "buff": {
+      "id": "boss_z2M_ho_the",
+      "name": "Hộ thể: +2000 phòng thủ",
+      "isDebuff": false,
+      "duration": 5,
+      "modifiers": [
+        {
+          "source": "boss_z2M_ho_the",
+          "stat": "NgoaiPhong",
+          "value": 2000
+        },
+        {
+          "source": "boss_z2M_ho_the",
+          "stat": "NoiPhong",
+          "value": 2000
+        }
+      ]
+    }
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "TLTT_nguchuyenchi.mdl",
+      "anchor": "caster",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "buff": "jass:z2M z8A(2000) z8C(2000), R2I(5/flaj)"
+  }
+}

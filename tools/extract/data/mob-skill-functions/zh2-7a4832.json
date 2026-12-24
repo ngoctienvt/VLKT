@@ -1,0 +1,46 @@
+{
+  "functionName": "zH2",
+  "template": "area",
+  "jass": "zH2 → iy8so: vùng r500wc3 tại điểm đích, 5 nhịp mỗi 1s: Tê liệt 100%/0.5s, −20% sinh lực và nội lực hiện có; không gây sát thương",
+  "targeting": "point",
+  "effect": {
+    "shape": "TargetCircle",
+    "feMult": 0,
+    "radius": 7.8125,
+    "waves": 5,
+    "delay": 1,
+    "waveInterval": 1,
+    "ignoreDodge": true,
+    "targetHpLossPct": 0.2,
+    "targetManaLossPct": 0.2,
+    "hitBuffs": [
+      {
+        "id": "root_boss_zH2",
+        "name": "Tê liệt",
+        "isDebuff": true,
+        "control": "Root",
+        "controlRatePct": 100,
+        "duration": 0.5
+      }
+    ]
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "NDTH_buffthilietmacong.mdl",
+      "anchor": "target",
+      "at": 0,
+      "hold": 5,
+      "scale": 1.5
+    },
+    {
+      "kind": "hit",
+      "model": "HydraliskImpact.mdl",
+      "count": 1,
+      "at": 0
+    }
+  ],
+  "sources": {
+    "all": "jass:iy8so r500, zz5 100/.5, LIFE×.8, MANA×.8, 5 nhịp"
+  }
+}

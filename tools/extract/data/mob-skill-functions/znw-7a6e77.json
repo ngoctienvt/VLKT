@@ -1,0 +1,50 @@
+{
+  "functionName": "znw",
+  "template": "sect",
+  "sectSkill": "duong_gia_ck_14",
+  "targeting": "point",
+  "jass": "znw → aV0ci/znx (Xuyên Vân Lạc Hồng Tiễn bản boss): sau 0.5s nổ r300wc3 tại điểm đích: FE ngoại, Choáng 100%/3s, znx 10 nhịp độc uP mỗi 1s; Lâm Uyên Trụy Hồng 7%: −20% tốc chạy 10s",
+  "effect": {
+    "radius": 4.6875,
+    "buff": null,
+    "dotScaleBase": 0,
+    "dotScalePerLevel": 0,
+    "caoCap": null,
+    "onHitOnDodge": true,
+    "onHit": [
+      {
+        "kind": "Damage",
+        "shape": "Single",
+        "damageKind": "Poison",
+        "delay": 1,
+        "waves": 10,
+        "waveInterval": 1,
+        "feMult": 0.2,
+        "ignoreDodge": true,
+        "cleansablePoison": true
+      }
+    ]
+  },
+  "perUnit": {
+    "n0BX.point": {
+      "effect": {
+        "onHit": [
+          {
+            "kind": "Damage",
+            "shape": "Single",
+            "damageKind": "Poison",
+            "delay": 1,
+            "waves": 10,
+            "waveInterval": 1,
+            "feMult": 0.5,
+            "ignoreDodge": true,
+            "cleansablePoison": true
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "damage": "jass:aV0ci 16 flaj r300 VrK fW FE, zzQ 100/3; aS89x 10× VrK fW uP ur; uP = FE/5 (n05W, n0DI), FE/2 (n0BX)"
+  }
+}

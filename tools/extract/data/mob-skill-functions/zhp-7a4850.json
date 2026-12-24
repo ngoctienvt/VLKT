@@ -1,0 +1,42 @@
+{
+  "functionName": "zHP",
+  "template": "area",
+  "jass": "zHP → bTqxy: 3 giây boss tăng 500% sát thương ngoại và nội (Bc, Bw +5)",
+  "targeting": "self",
+  "effect": {
+    "shape": "SelfCircle",
+    "kind": "ApplyBuff",
+    "targetTeam": "Self",
+    "radius": 0.1,
+    "feMult": 0,
+    "buff": {
+      "id": "boss_zHP_cuong_chien",
+      "name": "Cuồng chiến: sát thương ×6",
+      "isDebuff": false,
+      "duration": 3,
+      "modifiers": [
+        {
+          "source": "boss_zHP_cuong_chien",
+          "stat": "TangStNgoaiPct",
+          "value": 5
+        },
+        {
+          "source": "boss_zHP_cuong_chien",
+          "stat": "TangStNoiPct",
+          "value": 5
+        }
+      ]
+    }
+  },
+  "vfx": [
+    {
+      "kind": "point",
+      "model": "EFF_buffchienthan.mdl",
+      "anchor": "caster",
+      "at": 0
+    }
+  ],
+  "sources": {
+    "buff": "jass:zHP z8m(Bc,5) z8m(Bw,5), R2I(3/flaj)"
+  }
+}

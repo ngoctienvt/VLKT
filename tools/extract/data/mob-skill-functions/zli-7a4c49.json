@@ -11,7 +11,7 @@
     "waveInterval": 0.1,
     "length": 18.75,
     "travelSpeed": 15,
-    "lineWidth": 1.5625,
+    "lineWidth": 3.125,
     "sampleMissileDisc": true,
     "randomOriginFromCaster": true,
     "randomOriginBaseAlong": -4.6875,

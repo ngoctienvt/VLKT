@@ -23,6 +23,8 @@ public static class UiSettings
     public static bool TutorialDone { get; set; }
     /// <summary>Bảng DPS boss phụ bản trên HUD đang thu gọn (chỉ còn dòng tiêu đề).</summary>
     public static bool BossDpsCollapsed { get; set; }
+    /// <summary>Cẩm nang boss (hiện khi chọn boss) đang thu gọn chỉ còn tiêu đề và giai đoạn.</summary>
+    public static bool BossInfoCollapsed { get; set; }
     public static int MaxFps { get; set; }          // 0 = không giới hạn
     public static VLKT.Core.GraphicsQuality Quality { get; set; } = VLKT.Core.GraphicsQuality.High;
 
@@ -67,6 +69,7 @@ public static class UiSettings
         ShowTutorial = (bool)cfg.GetValue("ui", "show_tutorial", true);
         TutorialDone = (bool)cfg.GetValue("ui", "tutorial_done", false);
         BossDpsCollapsed = (bool)cfg.GetValue("ui", "boss_dps_collapsed", false);
+        BossInfoCollapsed = (bool)cfg.GetValue("ui", "boss_info_collapsed", false);
     }
 
     public static void Save()
@@ -84,6 +87,7 @@ public static class UiSettings
         cfg.SetValue("ui", "show_tutorial", ShowTutorial);
         cfg.SetValue("ui", "tutorial_done", TutorialDone);
         cfg.SetValue("ui", "boss_dps_collapsed", BossDpsCollapsed);
+        cfg.SetValue("ui", "boss_info_collapsed", BossInfoCollapsed);
         cfg.SetValue("ui", "inventory_tab", InventoryTab);
         cfg.SetValue("ui", "inventory_collapsed", InventoryCollapsed);
         cfg.Save(Path);

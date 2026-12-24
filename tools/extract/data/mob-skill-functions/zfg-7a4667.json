@@ -1,0 +1,16 @@
+{
+  "functionName": "zFg",
+  "template": "sect",
+  "sectSkill": "minh_giao_10",
+  "targeting": "point",
+  "jass": "zFg (Bạo Sát Kình bản boss): nổ r250wc3 tại điểm đích: FE ngoại, nạn nhân chịu thêm 18% sát thương ngoại trong 5s; Toái Ngọc Băng Thiên 7%: thêm 12%",
+  "effects": [
+    {},
+    {
+      "feMult": 0
+    }
+  ],
+  "sources": {
+    "damage": "jass:zFg r250 VrK fW FE fZ; zFi Og +.18 (phát động +.12), 5s"
+  }
+}

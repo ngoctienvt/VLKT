@@ -51,6 +51,11 @@ public sealed partial class SkillEffectDef
     public double WaveOriginLiveAtSeconds { get; set; } = -1;
     /// <summary>Hàm boss: SetUnitState (trừ % sinh lực / nội lực) đứng riêng ngoài VrK nên vẫn áp khi đòn bị né.</summary>
     public bool LossIgnoresDodge { get; set; }
+    /// <summary>&gt; 0: góc của RandomBranchAngleRangesDeg là bội số của bước này trong khoảng, hai đầu mút đều lấy được
+    /// (zL4 qvdhd: GetRandomInt(1,17)*10); 0 = góc liên tục.</summary>
+    public double RandomBranchAngleStepDeg { get; set; }
+    /// <summary>Người thi triển hiện ra tại nạn nhân đầu tiên của đòn (zLB vM008: SetUnitX/Y(boss, GetUnitX/Y(lu))).</summary>
+    public bool CasterTeleportsToVictim { get; set; }
     /// <summary>&gt; 0: đạn xuất phát từ chỗ người thi triển đứng chừng này giây trước lúc bay (z2L tạo đạn tại vị trí boss
     /// rồi chờ 16 flaj mới bay), không phải chỗ lúc bay.</summary>
     public double LaunchOriginLeadSeconds { get; set; }

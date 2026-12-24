@@ -66,7 +66,9 @@ public static class AutoMovementRules
 
         double ax = state.HasAnchor ? state.AnchorX : self.X;
         double az = state.HasAnchor ? state.AnchorZ : self.Z;
-        double maxR2 = config.AnchorRadiusMeters * config.AnchorRadiusMeters;
+        // Theo đồng đội: chỉ nhặt đồ trong tầm vẫn đứng cạnh người dẫn được.
+        double maxR = state.Filter.Leader != null ? FollowAutoTask.StopWithin : config.AnchorRadiusMeters;
+        double maxR2 = maxR * maxR;
 
         AutoLootInfo? nearest = null;
         double bestDist = double.PositiveInfinity;
@@ -148,7 +150,7 @@ public static class AutoMovementRules
         AutoPlayConfig config,
         AutoPlayState state)
     {
-        if (config.Tier != AutoPlayTier.Afk || !state.HasAnchor || !snap.Self.CanMove)
+        if (config.Tier != AutoPlayTier.Afk || !state.HasAnchor || !snap.Self.CanMove || state.Filter.Leader != null)
             return null;
 
         double dist = double.Hypot(state.AnchorX - snap.Self.X, state.AnchorZ - snap.Self.Z);
@@ -231,7 +233,7 @@ public static class AutoMovementRules
         return null;
     }
 
-    private static AutoIntent? BuildMoveStep(AutoPlaySnapshot snap, AutoPlayState state,
+    internal static AutoIntent? BuildMoveStep(AutoPlaySnapshot snap, AutoPlayState state,
         string key, double gx, double gz, double range, string reason, AutoEntityInfo? target = null)
     {
         if (state.IsBlacklisted(key, snap.NowSeconds)) return null;

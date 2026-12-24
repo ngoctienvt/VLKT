@@ -140,6 +140,9 @@ test('cast trace: 3 ticks of 50 x level damage, one per second', async () => {
   assert.equal(called.damage.target1.firstAt, 0);
   const badArg = await traceSpellCast({ transpiledPath: file, seconds: 1, renames, call: { fn: 'Wd', args: ['caster', 'target9', '1'] } });
   assert.match(badArg.errors[0].error, /no target9/);
+  // JASS literals pass through as values, not as names of globals.
+  const literals = await traceSpellCast({ transpiledPath: file, seconds: 1, renames, call: { fn: 'Wd', args: ['caster', 'null', 'true'] } });
+  assert.ok(literals.errors.every(e => !/no JASS global/.test(e.error)), JSON.stringify(literals.errors));
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -151,6 +154,10 @@ test('cast world: rng modes and base damage', () => {
   assert.equal(max.natives.BlzGetUnitBaseDamage(max.natives.CreateUnit()), 1000);
   assert.equal(createCastWorld(api, { rng: 'min' }).natives.GetRandomReal(0, 100), 0);
   assert.equal(createCastWorld(api, { rng: 'seeded' }).natives.GetRandomReal(0, 100), 0.5);
+  // A function supplies the randomness itself.
+  const own = createCastWorld(api, { rng: () => 0.25 }).natives;
+  assert.equal(own.GetRandomReal(-100, 100), -50);
+  assert.equal(own.GetRandomInt(1, 8), 3);
   // Open flat field: item pathing probes land where placed and every point is walkable.
   const item = { x: 0, y: 0 };
   max.natives.SetItemPosition(item, 350, -20);

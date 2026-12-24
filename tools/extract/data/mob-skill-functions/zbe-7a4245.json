@@ -5,8 +5,8 @@
   "skipChannel": true,
   "jass": "zBE → jE7u: 70wc3 origin, 20wc3/flaj, 900wc3, r120wc3, mỗi mục tiêu một lần, zzy 200wc3 .5s",
   "effect": {
-    "length": 14.0625,
-    "travelSpeed": 20,
+    "length": 15.15625,
+    "travelSpeed": 10,
     "lineWidth": 3.75,
     "shape": "Line",
     "sampleMissileDisc": true,
@@ -49,7 +49,7 @@
       "model": "VDK_tamthanhkiem.mdl",
       "from": "caster",
       "anglesRelative": true,
-      "speed": 20,
+      "speed": 10,
       "distance": 14.0625
     },
     {

@@ -16,6 +16,11 @@
       "fn": "zgC",
       "feCoef": 24,
       "feSource": "jass:z0X n0E5 fw*OV*nI0o8*24 -> zgC"
+    },
+    "line": {
+      "fn": "zgA",
+      "feCoef": 0,
+      "feSource": "jass:z0K n0E5: zgA(lA), không dùng FE"
     }
   }
 }

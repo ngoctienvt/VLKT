@@ -8,6 +8,13 @@ public sealed class PendingStrike
 {
     public int CastId, StrikeIndex, EffectIndex, Wave, Level;
     public double WaveAngleDeg;
+    /// <summary>Số đòn đánh tiếp lên từng nạn nhân sau khi đạn chạm (WavesRepeatOnVictim).</summary>
+    public int VictimRepeats;
+    public bool VictimRepeatsQuang;
+    /// <summary>Phụ hiệu nhân đòn chạm khi nạn nhân ở gần tâm đạn (ProcDef.NearHitMult).</summary>
+    public double NearHitMult = 1.0, NearHitRadius;
+    /// <summary>Thời điểm quét cuối của vùng EntryZoneSeconds; NaN = chưa mở.</summary>
+    public double EntryZoneUntil = double.NaN;
     public int MissileSeed;
     public double DueAt;
     public bool ScatterLocked;
@@ -182,6 +189,7 @@ public sealed partial class CombatWorld
         }
 
         TickRelocations();
+        TickTurnBacks();
 
         // Catch up projectile samples when a frame spans multiple missile ticks.
         while (true)
@@ -189,7 +197,7 @@ public sealed partial class CombatWorld
             PendingStrike? next = null;
             foreach (var p in _pending)
                 if (p.DueAt <= Time + schedulingTolerance && (next == null || p.DueAt < next.DueAt) &&
-                    (p.Flight != null || p.RepeatLocked && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).HomingSpeed > 0 ||
+                    (p.Flight != null || !double.IsNaN(p.EntryZoneUntil) || p.RepeatLocked && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).HomingSpeed > 0 ||
                         p.TravelFrom > 0 && (p.Effect ?? p.Skill.Effects[p.EffectIndex]).BurstOnContactOnly ||
                         p.ScatterLocked && p.TravelFrom > 0 &&
                         ((p.Effect ?? p.Skill.Effects[p.EffectIndex]).LaunchFacingJitterDeg > 0 ||

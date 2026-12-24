@@ -13,6 +13,8 @@ public sealed partial class CombatWorld
     {
         public CombatEntity Entity = null!;
         public double Vx, Vz, Remaining, Interval, Accumulated;
+        /// <summary>Lúc bắt đầu dời: nhịp đang chạy không được tính (zzk chạy lần đầu một flaj sau khi trúng).</summary>
+        public double StartedAt;
         /// <summary>Bay qua chỗ không đi được (điểm đạp) và đáp đúng điểm này; không bị đẩy lùi giữa chừng.</summary>
         public (double X, double Z)? Landing;
         public double LastX, LastZ;
@@ -27,7 +29,7 @@ public sealed partial class CombatWorld
         _displacements.RemoveAll(d => ReferenceEquals(d.Entity, e));
         e.IsDisplaced = seconds > 0;
         if (seconds <= 0) { MoveClamped(e, e.X + dx, e.Z + dz); return; }
-        _displacements.Add(new Displacement { Entity = e, Vx = dx / seconds, Vz = dz / seconds, Remaining = seconds, Interval = interval });
+        _displacements.Add(new Displacement { Entity = e, Vx = dx / seconds, Vz = dz / seconds, Remaining = seconds, Interval = interval, StartedAt = Time });
     }
 
     /// <summary>Bay thẳng tới (x, z) trong seconds giây, qua cả sông và vách.</summary>
@@ -37,7 +39,7 @@ public sealed partial class CombatWorld
         e.IsDisplaced = true;
         _displacements.Add(new Displacement
         {
-            Entity = e, Vx = (x - e.X) / seconds, Vz = (z - e.Z) / seconds, Remaining = seconds, Landing = (x, z), LastX = e.X, LastZ = e.Z
+            Entity = e, Vx = (x - e.X) / seconds, Vz = (z - e.Z) / seconds, Remaining = seconds, Landing = (x, z), LastX = e.X, LastZ = e.Z, StartedAt = Time
         });
     }
 
@@ -64,7 +66,7 @@ public sealed partial class CombatWorld
                 _displacements.RemoveAt(i);
                 continue;
             }
-            d.Accumulated += dt;
+            d.Accumulated += Math.Min(dt, Math.Max(0, Time - d.StartedAt));
             double elapsed = d.Interval > 0 ? Math.Floor((d.Accumulated + 1e-10) / d.Interval) * d.Interval : d.Accumulated;
             if (elapsed <= 0) continue;
             d.Accumulated -= elapsed;
@@ -135,7 +137,9 @@ public sealed partial class CombatWorld
         if (eff.KnockbackDirection == "cast") { dx = p.DirX; dz = p.DirZ; }
         else
         {
-            dx = v.X - p.CenterX; dz = v.Z - p.CenterZ;
+            // Kéo một mục tiêu (z2K): tâm đòn chính là nạn nhân nên hướng phải lấy từ người thi triển.
+            bool fromCaster = eff.Shape == SkillShape.Single && eff.PullStopDistance != null;
+            dx = v.X - (fromCaster ? p.OriginX : p.CenterX); dz = v.Z - (fromCaster ? p.OriginZ : p.CenterZ);
             double len = double.Hypot(dx, dz);
             // On the centre the map's angle is Atan2(0, 0) = 0: the unit moves |distance| toward WC3 angle 0
             // (+X) whether it is pushed (angle centre→victim) or pulled (angle victim→centre, positive distance).

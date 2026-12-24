@@ -7,13 +7,31 @@
   "jass": "zm8 → vGk6: 900wc3, 30wc3/flaj, r200wc3, mỗi mục tiêu một lần, mục tiêu đầu tiên ×1.5, proc Tật Phong Tiêu Âm",
   "effect": {
     "length": 14.0625,
-    "travelSpeed": 30,
-    "lineWidth": 3.125,
+    "travelSpeed": 15,
+    "lineWidth": 6.25,
     "shape": "Line",
     "sampleMissileDisc": true,
     "firstTargetDamageMult": 1.5
   },
   "sources": {
     "damage": "jass:vGk6 WV r200, first target ×1.5; FE 9.1+3.9L overridden by DhY"
-  }
+  },
+  "vfx": [
+    {
+      "kind": "sweep",
+      "model": "TYLN_effect6.mdl",
+      "from": "caster",
+      "angles": [
+        0
+      ],
+      "anglesRelative": true,
+      "at": 0,
+      "speed": 15,
+      "distance": 14.0625
+    },
+    {
+      "kind": "hit",
+      "model": "TYLN_effect7.mdl"
+    }
+  ]
 }

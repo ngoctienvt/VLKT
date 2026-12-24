@@ -351,7 +351,7 @@ public partial class CoopNetworkManager
         _dgMechanicTimer -= 3.0;
         var boss = Mobs.Where(kv => kv.Key.StartsWith("dg_boss_") && kv.Value.entity.IsAlive).Select(kv => kv.Value.entity).FirstOrDefault();
         if (boss != null)
-            BroadcastDungeonTelegraph("circle", (float)boss.X, (float)boss.Z, (float)(350.0 / 64.0), (float)(350.0 / 64.0), 2.8f, "#ffaa00");
+            BroadcastDungeonTelegraph("circle", (float)boss.X, (float)boss.Z, (float)(350.0 / 64.0), (float)(350.0 / 64.0), 2.8f, "#ffaa00", danger: false);
     }
 
     // Nhất Phẩm Đường Ải 4 (JASS L97673): Thác Bạc Hoằng (n0DH) bật Thiên Môn Thuẫn phản đòn 100% sát thương trong 5 phút đầu
@@ -375,7 +375,7 @@ public partial class CoopNetworkManager
         _dgMechanicTimer -= 4.0;
         var boss = Mobs.Where(kv => kv.Key.StartsWith("dg_boss_") && kv.Value.entity.IsAlive).Select(kv => kv.Value.entity).FirstOrDefault();
         if (boss != null)
-            BroadcastDungeonTelegraph("circle", (float)boss.X, (float)boss.Z, 4.0f, 4.0f, 3.6f, "#ffdd22");
+            BroadcastDungeonTelegraph("circle", (float)boss.X, (float)boss.Z, 4.0f, 4.0f, 3.6f, "#ffdd22", danger: false);
     }
 
     // Tử Quang Các Ải 6 (L100749-100787): mỗi 10s so sánh %HP Hỏa Vũ & Lưu Quang
@@ -534,9 +534,9 @@ public partial class CoopNetworkManager
         if (_dgMechanicTimer >= 4.0)
         {
             _dgMechanicTimer -= 4.0;
-            BroadcastDungeonTelegraph("circle", 254.25f, -260.5f, 3.2f, 3.2f, 4.0f, "#33dd77");
+            BroadcastDungeonTelegraph("circle", 254.25f, -260.5f, 3.2f, 3.2f, 4.0f, "#33dd77", danger: false);
             foreach (var p in TkMazePortals)
-                BroadcastDungeonTelegraph("circle", (float)p.x, (float)p.z, 1.8f, 1.8f, 4.0f, "#33ccff");
+                BroadcastDungeonTelegraph("circle", (float)p.x, (float)p.z, 1.8f, 1.8f, 4.0f, "#33ccff", danger: false);
         }
 
         foreach (var ps in Sessions.Values.Where(p => p.ZoneId == ActiveDungeonZoneId && p.Entity.IsAlive))
@@ -601,7 +601,7 @@ public partial class CoopNetworkManager
         if (_dgEscortTelegraphTimer <= 0)
         {
             _dgEscortTelegraphTimer = 4.0;
-            BroadcastDungeonTelegraph("circle", 56.0f, -458.5f, 3.5f, 3.5f, 4.0f, "#33dd77");
+            BroadcastDungeonTelegraph("circle", 56.0f, -458.5f, 3.5f, 3.5f, 4.0f, "#33dd77", danger: false);
         }
 
         // Chờ 5s đầu cho tổ đội chuẩn bị trước khi khởi hành
@@ -711,9 +711,9 @@ public partial class CoopNetworkManager
                 ActiveDungeon!.MarkStageClearedPendingAdvance();
                 var (sgx, sgz) = ResolveWalkablePos(254.25, -260.5);
                 BroadcastDungeonStageNpc(true, (float)sgx, (float)sgz, "Sứ Giả Tàng Kiếm [Qua Ải 7]");
-                BroadcastDungeonTelegraph("circle", (float)sgx, (float)sgz, 3.2f, 3.2f, 4.0f, "#33dd77");
+                BroadcastDungeonTelegraph("circle", (float)sgx, (float)sgz, 3.2f, 3.2f, 4.0f, "#33dd77", danger: false);
                 foreach (var p in TkMazePortals)
-                    BroadcastDungeonTelegraph("circle", (float)p.x, (float)p.z, 1.8f, 1.8f, 4.0f, "#33ccff");
+                    BroadcastDungeonTelegraph("circle", (float)p.x, (float)p.z, 1.8f, 1.8f, 4.0f, "#33ccff", danger: false);
                 BroadcastChatAll("[Tàng Kiếm]", "Tổ đội tiến vào Tử Trúc Lâm! Hãy đi qua các vòng dịch chuyển mê cung tìm Sứ Giả Tàng Kiếm để sang Kiếm Chủng.");
                 break;
 

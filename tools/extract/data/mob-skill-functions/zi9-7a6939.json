@@ -29,24 +29,12 @@
     "turnPerStepDeg": 45,
     "hitBuffs": [
       {
-        "id": "slow_boss_zi9",
-        "name": "Làm chậm",
+        "id": "wounded_boss_zi9",
+        "name": "Thọ thương",
         "isDebuff": true,
-        "control": "Slow",
+        "control": "Wounded",
         "controlRatePct": 100,
-        "duration": 2.5,
-        "modifiers": [
-          {
-            "source": "slow_boss_zi9",
-            "stat": "TocChayPct",
-            "value": -0.9
-          },
-          {
-            "source": "slow_boss_zi9",
-            "stat": "TocDanhPct",
-            "value": -0.75
-          }
-        ]
+        "duration": 2.5
       }
     ]
   },

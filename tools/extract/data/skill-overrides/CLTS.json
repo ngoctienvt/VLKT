@@ -671,15 +671,17 @@
             "waves": "jass:rj14n SBr=8 (Nộ Lôi: 12), zFH góc A5*(360/SBr)+30",
             "element": "jass:VrK(...,T7) DAMAGE_TYPE_MIND = Quang",
             "missile": "jass:zFH/mNw8 30wc3/nhịp 0.03125s (15 m/s), pD9r 900wc3, bán kính 180wc3, mỗi đạn trúng mỗi địch 1 lần",
-            "matTich": "jass:uws6 uO ysdc+qo, không trần 80"
+            "matTich": "jass:uws6 uO ysdc+qo, không trần 80",
+            "flight": "jass:zFH/mNw8 30wc3/flaj, 30 bước, đĩa r180"
           },
-          "delay": 0,
+          "delay": 0.03125,
           "quang": true,
           "lineWidth": 5.625,
           "length": 14.0625,
           "spreadEven": true,
           "spreadOffsetDeg": 30,
-          "travelSpeed": 15
+          "travelSpeed": 15,
+          "sampleMissileDisc": true
         }
       ],
       "sources": {
@@ -783,9 +785,10 @@
             "waves": "jass:bUj74 → 8 znD ±10/30/50/70°",
             "probe": "jass:bUj74 900wc3, dừng ở địch trong 100wc3",
             "matTich": "jass:lnoq Vzw ×(1+qo%)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:znD/ir9v tia tách bay 25wc3/flaj, 36 bước, đĩa r160"
           },
-          "delay": 0,
+          "delay": 0.03125,
           "branchAnglesDeg": [
             10,
             30,
@@ -799,7 +802,9 @@
           "probeRange": 14.0625,
           "probeRadius": 1.5625,
           "probeSpeed": 12.5,
-          "element": "VoHe"
+          "element": "VoHe",
+          "travelSpeed": 12.5,
+          "sampleMissileDisc": true
         }
       ],
       "sources": {

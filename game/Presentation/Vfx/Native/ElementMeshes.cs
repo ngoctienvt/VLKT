@@ -205,14 +205,27 @@ public static class ElementMeshes
         return b.Build();
     }
 
-    private static ArrayMesh BuildCrescent()
+    private static ArrayMesh? _waveEdge;
+    public static ArrayMesh WaveEdge => _waveEdge ??= BuildCrescent(wave: true);
+
+    private static ArrayMesh BuildCrescent(bool wave = false)
     {
-        const int segments = 32;
+        int segments = wave ? 36 : 32;
         var b = new Builder();
         void V(int i, bool front)
         {
             float s = i / (float)segments, a = (s - 0.5f) * 2.7f, horn = MathF.Pow(MathF.Max(0, MathF.Sin(s * MathF.PI)), 0.6f);
             float r = front ? 1 : 1 - 0.42f * horn;
+            if (wave)
+            {
+                // Eteru crescentWave.js, Apache-2.0. Normalized radius, +X leading edge.
+                a = (s - 0.5f) * MathF.PI * 0.95f;
+                float h = MathF.Sin(s * MathF.PI);
+                r = front ? 1 : 1 - 0.3f * 1.45f * horn;
+                float x = (MathF.Cos(a) * r - 1) * 0.65f - (front ? 0 : 0.195f * h);
+                b.Vertex(new Vector3(x, MathF.Cos(a) * r * 0.45f, MathF.Sin(a) * r), Vector3.Up, front ? 1 : 0, s);
+                return;
+            }
             // Mép sau trũng xuống nên lưỡi có bề dày, nhìn ngang không thành một đường chỉ.
             b.Vertex(new Vector3(MathF.Cos(a) * r - 1, front ? 0 : -0.16f * horn, MathF.Sin(a) * r), Vector3.Up, front ? 1 : 0, s);
         }

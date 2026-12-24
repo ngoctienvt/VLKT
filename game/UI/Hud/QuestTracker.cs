@@ -22,7 +22,10 @@ public partial class QuestTracker : PanelContainer
     private string _last = "";
     /// <summary>Nút đi nhanh của nhiệm vụ Sư Môn: "target" = bãi quái, "master" = Chưởng Môn.</summary>
     public Action<string>? SuMonTravel;
-    private Button _toTarget = null!, _toMaster = null!;
+    private Button _toTarget = null!, _toMaster = null!, _auto = null!;
+    /// <summary>Bật / tắt tự làm Sư Môn và cho biết đang bật hay không.</summary>
+    public Action? ToggleAuto;
+    public Func<bool>? AutoRunning;
 
     public override void _Ready()
     {
@@ -38,9 +41,11 @@ public partial class QuestTracker : PanelContainer
         _toTarget = ScreenKit.Small("Tới bãi quái", () => SuMonTravel?.Invoke("target"), 110);
         _toMaster = ScreenKit.Small("Về sư môn", () => SuMonTravel?.Invoke("master"), 110);
         // Không giữ tiêu điểm bàn phím: phím kỹ năng / Space phải tới nhân vật.
-        foreach (var b in new[] { _toTarget, _toMaster }) { b.FocusMode = FocusModeEnum.None; row.AddChild(b); }
+        _auto = ScreenKit.Small("Tự làm", () => ToggleAuto?.Invoke(), 90);
+        foreach (var b in new[] { _toTarget, _toMaster, _auto }) { b.FocusMode = FocusModeEnum.None; row.AddChild(b); }
         TooltipService.Attach(_toTarget, "Xa Phu đưa tới gần mục tiêu Sư Môn rồi tự chạy tới (niệm 3 giây)");
         TooltipService.Attach(_toMaster, "Xa Phu đưa về Chưởng Môn (niệm 3 giây)");
+        TooltipService.Attach(_auto, "Auto tự nhận, đánh, trả nhiệm vụ Sư Môn liên tục. Bấm lần nữa để dừng.");
         box.AddChild(row);
         AddChild(box);
         GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) OnClicked?.Invoke(); };
@@ -64,6 +69,10 @@ public partial class QuestTracker : PanelContainer
             suMonWay = $" [color=#{UiColors.Hex(UiColors.Link)}]({StoryQuestGuide.Bearing(here, spot)})[/color]";
         }
         _toTarget.Visible = suMonHunting;
+        bool running = AutoRunning?.Invoke() == true;
+        _auto.Visible = !string.IsNullOrEmpty(s.Entity.SectId);
+        _auto.Text = running ? "Dừng Auto" : "Tự làm";
+        _auto.Modulate = running ? UiColors.GoldBright : Colors.White;
         _toMaster.Visible = !string.IsNullOrEmpty(s.Entity.SectId) && !suMonHunting;
         foreach (var (title, detail) in extra)
         {

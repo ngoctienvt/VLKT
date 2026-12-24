@@ -98,6 +98,9 @@ public sealed class BuffDefinition
     public bool Stealth { get; set; }
     /// <summary>Thủ Lĩnh mang buff này không dùng được chiêu Boss Instant/Line/Point (MGTB Phong Binh Lệnh zmu ẩn 3 chiêu).</summary>
     public bool LocksBossSkills { get; set; }
+    /// <summary>Người mang ẩn thân bất động: không nhận sát thương, không đi, không đánh, không thi triển
+    /// (zLB: SetUnitInvulnerable(true) + PauseUnit(true)).</summary>
+    public bool SuspendsBearer { get; set; }
     /// <summary>Người mang mất ngần này máu mỗi lần thi triển kỹ năng, không xuống dưới 1 (MGTB Minh Kính Không Huyền tSfhj).</summary>
     public double CastHpLoss { get; set; }
     /// <summary>Gắn qua HitBuffs của kỹ năng: thời lượng cộng thêm DurationPerLevel × cấp kỹ năng.</summary>
@@ -219,7 +222,7 @@ public sealed class BuffDefinition
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain, EndsWhenNoKhiZero = EndsWhenNoKhiZero, TickNeedsLivingSource = TickNeedsLivingSource,
-        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, TickPaidStat = TickPaidStat, TickPaidStatGain = TickPaidStatGain, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
+        ImmuneControls = ImmuneControls, CleanseControls = CleanseControls, CleanseChancePct = CleanseChancePct, TickMpCost = TickMpCost, TickPaidStat = TickPaidStat, TickPaidStatGain = TickPaidStatGain, Stealth = Stealth, StealthFadeSeconds = StealthFadeSeconds, LocksBossSkills = LocksBossSkills, SuspendsBearer = SuspendsBearer, CastHpLoss = CastHpLoss, DurationPerLevel = DurationPerLevel, ControlRatePctPerLevel = ControlRatePctPerLevel, ModifierPerLevel = ModifierPerLevel,
         AttackedReflectGanCotScale = AttackedReflectGanCotScale, AttackedReflectRange = AttackedReflectRange, DamageHalveChancePct = DamageHalveChancePct, OverrideElement = OverrideElement,
         DrainPetPct = DrainPetPct, DrainPetKind = DrainPetKind, DrainPetRestoresMp = DrainPetRestoresMp, AttackedHealChancePct = AttackedHealChancePct, AttackedHealPctMaxHp = AttackedHealPctMaxHp, TickRandomControls = new List<RandomControlDef>(TickRandomControls), TickRandomControlSlots = TickRandomControlSlots, TickRandomControlRatePct = TickRandomControlRatePct, AuraPoisonFlat = AuraPoisonFlat, AuraRadius = AuraRadius, AuraMaxTargets = AuraMaxTargets, PetAttackBonusPct = PetAttackBonusPct,
         AttackerControlKind = AttackerControlKind, AttackerControlRatePct = AttackerControlRatePct, ControlCharges = ControlCharges, DealtDamageReflectFlat = DealtDamageReflectFlat,
@@ -308,9 +311,10 @@ public sealed class BuffManager
         return mask;
     }
 
-    public bool CanMove => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Root | ControlStatus.Knockdown | ControlStatus.Knockback)) == 0;
-    public bool CanAttack => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Knockdown)) == 0;
-    public bool CanCast => (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Seal | ControlStatus.Knockdown)) == 0;
+    public bool IsSuspended => ActiveBuffs.Any(b => b.Def.SuspendsBearer);
+    public bool CanMove => !IsSuspended && (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Root | ControlStatus.Knockdown | ControlStatus.Knockback)) == 0;
+    public bool CanAttack => !IsSuspended && (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Knockdown)) == 0;
+    public bool CanCast => !IsSuspended && (GetActiveControl() & (ControlStatus.Stun | ControlStatus.Seal | ControlStatus.Knockdown)) == 0;
     // Hỗn loạn (zze) không cấm đánh/ra chiêu: chỉ ép lệnh "move" ngẫu nhiên mỗi 0,3s (xem ConfuseWander).
     public bool IsConfused => (GetActiveControl() & ControlStatus.Confuse) != 0;
     public bool IsWounded => (GetActiveControl() & ControlStatus.Wounded) != 0;

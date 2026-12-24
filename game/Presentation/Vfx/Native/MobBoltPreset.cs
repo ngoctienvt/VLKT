@@ -27,6 +27,9 @@ public sealed class MobBoltPreset : MobAttackPreset
     /// <summary>Quãng đường đã bay (mét) và tốc độ, do nơi điều khiển đường bay đặt mỗi khung.</summary>
     public float Travelled { get; set; }
     public float Speed { get; set; } = 14;
+    // Skill projectiles are tweened by SkillVfxPlayer, outside MobAttackVfx.
+    internal bool FollowFlight { get; init; }
+    private Vector3? _origin;
 
     public MobBoltPreset(MobBolt kind)
     {
@@ -84,6 +87,12 @@ public sealed class MobBoltPreset : MobAttackPreset
 
     protected override void Draw(float t)
     {
+        if (FollowFlight && Root.IsInsideTree())
+        {
+            _origin ??= Root.GlobalPosition;
+            Travelled = Root.GlobalPosition.DistanceTo(_origin.Value) / Math.Max(0.01f, Root.GlobalBasis.Scale.X);
+            if (t > 0.01f) Speed = Travelled / t;
+        }
         float born = Smooth(t / 0.08f);
         var rng = new VfxStream(Seed, 11);
         switch (_kind)

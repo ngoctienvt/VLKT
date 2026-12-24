@@ -69,6 +69,8 @@ public partial class UiCapture : Node
             ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "npcs"))
             : mode == "rebirth"
             ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "rebirth"))
+            : mode == "boss-info"
+            ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "boss-info"))
             : mode == "dungeon-clock"
             ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "dungeon-clock"))
             : mode == "hpbars"
@@ -491,6 +493,11 @@ public partial class UiCapture : Node
         if (_mode == "rebirth")
         {
             RebirthCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "boss-info")
+        {
+            BossInfoCaptureSteps.Append(_steps, _main);
             return;
         }
         if (_mode == "dungeon-clock")

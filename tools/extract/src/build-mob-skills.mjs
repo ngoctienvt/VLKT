@@ -38,7 +38,8 @@ const SLOTS = {
 function missileEffect(spec) {
   return {
     kind: 'Projectile', shape: 'Line', lineWidth: MISSILE.radius * 2, length: MISSILE.distance,
-    delay: MISSILE.waitSeconds, travelSpeed: MISSILE.speed,
+    // oDg91 quét GroupEnumUnitsInRange r100 quanh đạn ở từng nhịp, gồm cả người đứng sát sau điểm xuất phát.
+    delay: MISSILE.waitSeconds, travelSpeed: MISSILE.speed, sampleMissileDisc: true,
     // z2L: đạn tạo tại vị trí boss lúc gọi, chờ 16 flaj mới bay.
     launchOriginLeadSeconds: MISSILE.waitSeconds,
     buff: { id: 'seal_boss_missile', name: 'Phong bế', isDebuff: true, duration: MISSILE.sealSeconds, control: 'Seal' },
