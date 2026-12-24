@@ -149,7 +149,7 @@ public partial class MobAttackVfx : Node3D
 
     /// <summary>Tầm hình quanh người trúng của đòn boss, đòn chí mạng to hơn (mét).</summary>
     private const float SignatureReach = 1.7f, SignatureCritReach = 2.2f;
-    private readonly Dictionary<string, int> _turns = new(StringComparer.Ordinal);
+    public int SignatureHits { get; private set; }
 
     /// <summary>Hình đòn riêng theo loại quái, khoá "&lt;mã đơn vị&gt;:attack" trong mục events của overrides.json.</summary>
     public Func<string, VfxOverrideEntry?> SignatureOf { get; set; } = _ => null;
@@ -164,14 +164,21 @@ public partial class MobAttackVfx : Node3D
         var feet = victim?.GlobalPosition ?? ground;
         var from = mob?.GlobalPosition ?? feet + Vector3.Left;
         var facing = (feet - from) with { Y = 0 };
-        if (_turns.Count > 128) _turns.Clear();
-        int turn = _turns[hit.MobId] = _turns.GetValueOrDefault(hit.MobId) + 1;
-        strike.FocusOn(hit.Crit ? SignatureCritReach : SignatureReach);
-        strike.Blow = new PetBlow(from, mob == null ? 3f : HeightOf(mob, hit.UnitId), facing.LengthSquared() > 1e-4f ? facing.Normalized() : Vector3.Right, turn, 0,
+        if (hit.SourceX is double sx && hit.SourceZ is double sz)
+        {
+            facing = new Vector3((float)(hit.X - sx), 0, (float)(hit.Z - sz));
+            // Keep the beam anchored to the interpolated victim with the host's contact vector.
+            from = (feet - facing) with { Y = _ground((float)sx, (float)sz) };
+        }
+        strike.FocusOn(hit.Crit ? SignatureCritReach : SignatureReach, hit, art.Tint);
+        strike.Blow = new PetBlow(from, mob == null ? 3f : HeightOf(mob, hit.UnitId), facing.LengthSquared() > 1e-4f ? facing.Normalized() : Vector3.Right, hit.ActionSeq, 0,
             new[] { new PetVictim(feet, victim == null ? 1.15f : ChestOf(victim, hit.VictimId)) });
         AddChild(fx);
         fx.GlobalPosition = feet;
         if (victim != null) _hits.Add((fx, victim, Vector3.Zero));
+        SignatureHits++;
+        if (OS.GetEnvironment("VLKT_FXDEBUG") == "1")
+            GD.Print($"[BOSS_HIT] {unit} {art.Preset} turn={hit.ActionSeq} seed={strike.StrikeSeed} pos={feet} dir={strike.Blow.Facing} crit={hit.Crit}");
         Impacts++;
         return true;
     }

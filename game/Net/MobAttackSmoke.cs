@@ -5,6 +5,8 @@ namespace VLKT.Net;
 
 public partial class CoopNetworkManager
 {
+    internal void BroadcastForVfxLab(string kind, string payload) => BroadcastCombatEvent(kind, payload);
+
     /// <summary>mob-attack-smoke: đặt một quái thật (chỉ số, AI, đường phát sự kiện của host) cạnh người chơi, bỏ mọi quái khác.</summary>
     internal CombatEntity PlaceMobForSmoke(PlayerSession s, string unitId, double distance)
     {

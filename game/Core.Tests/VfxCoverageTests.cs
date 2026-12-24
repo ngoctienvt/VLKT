@@ -16,12 +16,6 @@ public class VfxCoverageTests
     private static readonly ContentDatabase Content = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
     private static readonly VfxOverrideSet Art = VfxOverrideSet.Load(Path.Combine(TestPaths.RepoRoot, "vfx-custom"));
 
-    /// <summary>18 boss có hình đòn đánh thường riêng.</summary>
-    private static readonly string[] Bosses =
-    {
-        "n082", "n083", "n03X", "n084", "n085", "n086", "n087", "n089", "n03A", "n08B", "n054", "n08D", "n08F", "n0C4", "n0B4", "n0B5", "n0C5", "n0C6",
-    };
-
     private static IEnumerable<SkillDefinition> ActiveSkills => Content.Skills.Values
         .Where(s => s.Vfx.Archetype is not ("" or "NoVisual") && !s.Id.EndsWith("_c"));
 
@@ -50,7 +44,19 @@ public class VfxCoverageTests
     }
 
     [Fact]
-    public void Early_boss_art_resolves_on_actual_steps_and_keeps_warning_models()
+    public void Mob_hit_keeps_the_host_action_and_direction_across_serialization()
+    {
+        var mob = new CombatEntity { Id = "boss", UnitTypeId = "n04D", X = -3, Z = 4, ActionSeq = 11 };
+        var target = new CombatEntity { Id = "victim", X = 2, Z = -1 };
+        var hit = MobHitDto.From(mob, target, true);
+        var received = CombatNetEvents.Deserialize<MobHitDto>(CombatNetEvents.Serialize(hit));
+        Assert.Equal(new MobHitDto("boss", "n04D", "victim", 2, -1, true, 11, -3, 4), received);
+        var legacy = CombatNetEvents.Serialize(new { MobId = mob.Id, UnitId = mob.UnitTypeId, VictimId = target.Id, target.X, target.Z, Crit = false });
+        Assert.Null(CombatNetEvents.Deserialize<MobHitDto>(legacy)!.SourceX);
+    }
+
+    [Fact]
+    public void All_boss_art_resolves_on_actual_steps_and_keeps_warning_models()
     {
         var art = VfxOverrideSet.Load(Path.Combine(TestPaths.RepoRoot, "vfx-custom"));
         // ApplyTo rewrites model references. Keep the shared combat catalog untouched.
@@ -58,14 +64,19 @@ public class VfxCoverageTests
             File.ReadAllText(Path.Combine(TestPaths.ContentDir, "mob-skills.json")),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true,
                 Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } })!.ToDictionary(k => k.UnitId);
-        var bosses = Content.Sandbox!.Units.Values.Where(u => u.IsBoss && u.ChuyenSinh <= 1).ToArray();
+        var bosses = Content.Sandbox!.Units.Values.Where(u => u.IsBoss).ToArray();
         Assert.NotEmpty(bosses);
+        Assert.Equal(bosses.Length, bosses.Select(b => art.Events[b.UnitId + ":attack"])
+            .Select(entry => (entry.Preset, entry.Tint)).Distinct().Count());
         art.ApplyTo(kits.Values.SelectMany(k => k.All()));
         foreach (var boss in bosses)
         {
             var kit = kits.GetValueOrDefault(boss.UnitId);
-            if (kit == null || kit.Attack?.Vfx.Archetype == "NoVisual")
-                Assert.StartsWith("pet_", art.Events[boss.UnitId + ":attack"].Preset);
+            var attack = art.Events[boss.UnitId + ":attack"];
+            Assert.Equal("preset", attack.Kind);
+            Assert.StartsWith("pet_", attack.Preset);
+            Assert.NotEqual("pet_venom", attack.Preset); // Body aura, not a strike.
+            Assert.Matches("^[0-9a-fA-F]{6}$", attack.Tint);
             if (kit == null) continue;
             foreach (var skill in kit.All())
             {
@@ -75,6 +86,16 @@ public class VfxCoverageTests
                     Assert.Contains(skill.Id + ":landing", art.Events.Keys);
                     continue;
                 }
+                if (skill.Effects.Any(e => e.ScatterImpactDelay > 0))
+                {
+                    var strike = art.Events[skill.Id + ":impact"];
+                    Assert.Equal(skill.Effects[0].Radius, strike.Scale * 3.125);
+                    // Only caster-relative scatter dispatches a separate OnGroundWarning.
+                    if (skill.Effects[0].FollowCaster)
+                        Assert.Contains(skill.Vfx.Steps, step => step.MatchesWave(0, 0));
+                    else
+                        Assert.Contains(skill.Vfx.Steps, step => step.Kind == "scatter");
+                }
                 var steps = skill.Vfx.Steps.Where(s => s.Model.StartsWith("@" + skill.Id + "#")).ToArray();
                 Assert.True(steps.Length > 0, skill.Id);
                 foreach (var step in steps)
@@ -82,8 +103,11 @@ public class VfxCoverageTests
                     var effect = art.Resolve(step.Model, true, out string original);
                     Assert.NotNull(effect);
                     Assert.Equal("preset", effect.Kind);
+                    // Native fields use a world-space radius and must not be scaled again.
+                    if (effect.Preset.EndsWith("_field") || effect.Preset.StartsWith("formation_"))
+                        Assert.Equal(1d, effect.Scale);
                     Assert.DoesNotContain(original, new[] { "BossCastPoint.mdl", "BossCastLine.mdl" });
-                    if (step.Kind is "wave" or "pulse" or "launch")
+                    if (step.Kind is "wave" or "pulse" or "launch" or "homing" or "advance")
                         Assert.InRange(step.EffectIndex, 0, skill.Effects.Count - 1);
                 }
             }
@@ -95,6 +119,44 @@ public class VfxCoverageTests
         Assert.Equal("NMD_tuyykhuc.mdl", fallback);
         Assert.Equal(3.125, sample.Effects[0].LineWidth);
         Assert.Equal(new double[] { 0, -45, 45 }, sample.Effects[0].BranchAnglesDeg);
+    }
+
+    [Theory]
+    [InlineData("n08B", "fire_orbit")]
+    [InlineData("n0DZ", "fire_orbit")]
+    [InlineData("n07Q", "wind_orbit")]
+    [InlineData("n0F3", "wind_orbit")]
+    public void Orbits_preserve_the_two_authored_tracks_and_damage_radii(string unit, string preset)
+    {
+        var skill = Content.Skills[$"boss_{unit}_instant"];
+        var rings = skill.Vfx.Steps.Where(s => s.Kind == "ring").ToArray();
+        Assert.Equal(new[] { 6.25, 12.5 }, rings.Select(s => s.Radius));
+        for (int i = 0; i < rings.Length; i++)
+        {
+            var ring = rings[i];
+            Assert.Equal(preset, Art.Steps[VfxOverrideSet.StepKey(skill.Id, skill.Vfx.Steps.IndexOf(ring))].Preset);
+            Assert.Equal(2, ring.Count);
+            Assert.Equal(256, ring.Repeat);
+            Assert.Equal(8, ring.Every * ring.Repeat);
+            Assert.Equal(5, ring.RotationStepDeg);
+            var pulse = Art.Adds[skill.Id + "#+pulse" + i];
+            Assert.Equal(i, pulse.EffectIndex);
+            Assert.Equal(skill.Effects[i].Radius, pulse.Scale * 3.125);
+        }
+    }
+
+    [Theory]
+    [InlineData("n03A", "falling_stone", "shale_break", 0.3)]
+    [InlineData("n08A", "falling_ice", "ice_fault", 0.5)]
+    [InlineData("n0DM", "eruption_water", "river_jaws", 0.3)]
+    public void Delayed_scatter_has_separate_warning_and_strike_art(string unit, string warning, string impact, double delay)
+    {
+        string id = $"boss_{unit}_instant";
+        var effect = Content.Skills[id].Effects[0];
+        Assert.Equal(delay, effect.ScatterImpactDelay);
+        Assert.Equal(warning, Art.Steps[id + "#1"].Preset);
+        Assert.Equal(impact, Art.Events[id + ":impact"].Preset);
+        Assert.Equal(effect.Radius, Art.Events[id + ":impact"].Scale * 3.125);
     }
 
     [Fact]
@@ -109,8 +171,8 @@ public class VfxCoverageTests
         AssertNone(ActiveSkills.Where(s => DealsDamage(s) && !ShowsHits(s)).Select(s => $"{s.Id} {s.Name}"), "chiêu gây sát thương không có hình chỗ trúng");
 
     [Fact]
-    public void Every_pet_and_boss_has_its_own_basic_attack_visual() =>
-        AssertNone(CuongThiAttacks.ByUnit.Keys.Concat(Bosses).Where(u => !Art.Events.ContainsKey(u + ":attack")), "thú / boss chưa có hình đòn đánh");
+    public void Every_pet_has_its_own_basic_attack_visual() =>
+        AssertNone(CuongThiAttacks.ByUnit.Keys.Where(u => !Art.Events.ContainsKey(u + ":attack")), "thú chưa có hình đòn đánh");
 
     [Fact]
     public void Every_summoning_skill_shows_the_arrival() =>

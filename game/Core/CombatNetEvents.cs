@@ -54,7 +54,12 @@ public sealed record ProcTextEventDto(string CasterId, string Text, double X, do
 /// <summary>Quái bắn đạn đánh thường; hình bay đuổi mục tiêu với tốc độ trong mob-attacks.json.</summary>
 public sealed record MobShotDto(string MobId, string UnitId, string TargetId);
 /// <summary>Đòn đánh thường của quái trúng mục tiêu (không gửi khi bị né), để vẽ vết đánh / đạn vỡ.</summary>
-public sealed record MobHitDto(string MobId, string UnitId, string VictimId, double X, double Z, bool Crit);
+public sealed record MobHitDto(string MobId, string UnitId, string VictimId, double X, double Z, bool Crit,
+    int ActionSeq = 0, double? SourceX = null, double? SourceZ = null)
+{
+    public static MobHitDto From(CombatEntity mob, CombatEntity victim, bool crit) =>
+        new(mob.Id, mob.UnitTypeId, victim.Id, victim.X, victim.Z, crit, mob.ActionSeq, mob.X, mob.Z);
+}
 
 /// <summary>Đòn đánh thường của nhân vật hay đồng hành trúng mục tiêu (không gửi khi bị né), để vẽ vết trúng theo vũ khí.</summary>
 public sealed record HeroHitDto(string AttackerId, string VictimId, HeroStrike Strike, double X, double Z, bool Crit);

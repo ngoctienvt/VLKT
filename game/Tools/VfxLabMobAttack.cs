@@ -63,7 +63,7 @@ public partial class VfxLab
                     clock += dt;
                     world.Tick(dt); mob.Tick(dt); hero.Tick(dt);
                     ai.Update(mob, new[] { hero }, dt, world.Rng,
-                        onHit: (v, r) => { landed = clock; director.OnCombatEvent(CombatNetEvents.MobHit, CombatNetEvents.Serialize(new MobHitDto(mob.Id, id, v.Id, v.X, v.Z, r.IsCrit))); },
+                        onHit: (v, r) => { if (r.IsDodged) return; landed = clock; director.OnCombatEvent(CombatNetEvents.MobHit, CombatNetEvents.Serialize(MobHitDto.From(mob, v, r.IsCrit))); },
                         onMissile: v => { launched = clock; director.OnCombatEvent(CombatNetEvents.MobShot, CombatNetEvents.Serialize(new MobShotDto(mob.Id, id, v.Id))); },
                         onEffects: (v, def) => world.ApplyMobAttackEffects(mob, v, def));
                     animator.Update(dt, mob.AnimState, mob.ActionSeq, false);
@@ -75,7 +75,7 @@ public partial class VfxLab
             await Step(() => fly > 0 ? launched >= 0 && clock >= launched + fly * 0.62 : clock >= 0.24, 3); Snap("1");
             await Step(() => landed >= 0 && clock >= landed + 0.1, 3); Snap("2");
             await Step(() => clock >= landed + 0.27, 1); Snap("3");
-            GD.Print($"[LAB_MOB] {id} {unit.Name} launch={launched:F2} land={landed:F2} material={MobAttackVfx.MaterialOf(ai.BasicAttack)} shots={director.MobAttacks.Shots} hits={director.MobAttacks.Impacts} buffs={string.Join('/', hero.Buffs.ActiveBuffs.Select(b => b.Def.Id))}");
+            GD.Print($"[LAB_MOB] {id} {unit.Name} launch={launched:F2} land={landed:F2} material={MobAttackVfx.MaterialOf(ai.BasicAttack)} shots={director.MobAttacks.Shots} hits={director.MobAttacks.Impacts} signatures={director.MobAttacks.SignatureHits} buffs={string.Join('/', hero.Buffs.ActiveBuffs.Select(b => b.Def.Id))}");
             await Step(() => false, shot == "" ? 1.6 : 0.5);
         }
         if (shot != "") GetTree().Quit();

@@ -306,6 +306,24 @@ public sealed class SkillVfxPlayer
     {
         // Tâm pulse chỉ xác định lúc host phát HitEventDto.
         foreach (var st in cast.Skill.Vfx.Steps.Where(s => !s.OnChannelPulse && !s.DuringChannel && s.Kind is not ("pulse" or "wave" or "launch" or "homing" or "linger")))
+        {
+            // A continuous orbit can sample the whole ring without a timer and node per ember.
+            if (st is { Kind: "ring", Every: > 0, Count: > 0, Repeat: > 1, CentreModel: "", RepeatFromCast: false }
+                && _lib.Overrides?.Resolve(st.Model, _lib.UseOverrides, out _) is { Kind: "preset", Preset: Native.FireOrbitPreset.Key or Native.FireOrbitPreset.WindKey } orbitArt)
+            {
+                After((float)st.At, () =>
+                {
+                    if (cast.Cancelled) return;
+                    var orbit = new Native.FireOrbitPreset(st, orbitArt.Preset == Native.FireOrbitPreset.WindKey);
+                    var fx = MdxEffect.Custom(orbit.Root, 0, orbit.Life, orbit.Tick, orbit);
+                    _host.AddChild(fx);
+                    fx.GlobalPosition = Anchor(st, cast.Ctx);
+                    TrackZone(cast.Id, st.EffectIndex, fx);
+                    if (OS.GetEnvironment("VLKT_FXDEBUG") != "")
+                        GD.Print($"[VFX_ORBIT] {cast.Skill.Id} r={st.Radius} count={st.Count} samples={st.Repeat}");
+                });
+                continue;
+            }
             for (int k = 0; k < (st.RepeatFromCast ? cast.Ctx.Geometry?.ProjectileWaves ?? 1 : Math.Max(1, st.Repeat)); k++)
             {
                 var step = st; int idx = k;
@@ -317,6 +335,7 @@ public sealed class SkillVfxPlayer
                 }
                 After((float)(st.At + k * st.Every), () => { if (!cast.Cancelled) Run(step, idx, cast); });
             }
+        }
     }
 
     private void Run(VfxStep st, int index, Cast cast)

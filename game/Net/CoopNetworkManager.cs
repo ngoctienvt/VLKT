@@ -875,7 +875,7 @@ public partial class CoopNetworkManager : Node
                     EmitCombatVfx("mob_attack", (float)victim.X, (float)victim.Z, (float)dmgRes.FinalDamage, dmgRes.IsCrit);
                     if (!dmgRes.IsDodged)
                         BroadcastCombatEvent(CombatNetEvents.MobHit, CombatNetEvents.Serialize(
-                            new MobHitDto(mob.Id, mob.UnitTypeId, victim.Id, victim.X, victim.Z, dmgRes.IsCrit)));
+                            MobHitDto.From(mob, victim, dmgRes.IsCrit)));
                 },
                 pathing: Pathing,
                 onAttacked: (attacker, victim) => Combat?.ReactToBasicAttack(attacker, victim),

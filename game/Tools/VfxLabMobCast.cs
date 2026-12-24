@@ -20,11 +20,11 @@ public partial class VfxLab
         var kit = parts.Length == 2 ? MobSkillCatalog.For(parts[0]) : null;
         var skill = kit == null ? null : parts[1] switch
         {
-            "instant" => kit.Instant, "line" => kit.Line, "point" => kit.Point, _ => null
+            "instant" => kit.Instant, "line" => kit.Line, "point" => kit.Point, "attack" => kit.Attack, _ => null
         };
         if (skill == null)
         {
-            GD.PushError($"Unknown mob-cast={key}; expected unitId.instant, .line or .point");
+            GD.PushError($"Unknown mob-cast={key}; expected unitId.instant, .line, .point or .attack");
             return;
         }
         var actor = _bosses.FirstOrDefault(b => b.Label.StartsWith(parts[0] + " ", StringComparison.Ordinal));
@@ -99,7 +99,9 @@ public partial class VfxLab
         UpdateCam();
         GetTree().CreateTimer(.6).Timeout += () =>
         {
-            if (!world.TryMobCast(boss, skill, target))
+            bool started = parts[1] == "attack" ? world.TryMobAttackProc(boss, skill, target)
+                : world.TryMobCast(boss, skill, target);
+            if (!started)
             {
                 GD.PushError($"Cannot start mob-cast={key}");
                 return;

@@ -67,6 +67,9 @@ public partial class VfxLab : Node3D
         if (_fx != null && double.TryParse(args.FirstOrDefault(a => a.StartsWith("destroy-after="))?.Substring(14),
             System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double seconds)
             && double.IsFinite(seconds) && seconds >= 0) _fx.DestroyAfter(seconds);
+#if DEBUG
+        if (args.Contains("boss-sync")) { CheckBossSync(raw); return; }
+#endif
         string? mobCast = args.FirstOrDefault(a => a.StartsWith("mob-cast="))?[9..];
         if (!string.IsNullOrEmpty(mobCast)) PreviewMobCast(mobCast, raw);
         if (Arg("pets") != null) { SetupVideo(args); PreviewPets(raw); return; }

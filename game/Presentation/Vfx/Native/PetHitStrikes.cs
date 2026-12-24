@@ -204,30 +204,34 @@ public sealed class PetSpitPreset : PetStrikePreset
 
     protected override void DrawBlow(float t)
     {
-        var ahead = Radial(Heading, 0, 1);
-        var mouth = PetAt + Vector3.Up * (0.72f * Blow.PetHeight) + ahead * 0.4f;
         var to = new Vector3(0, Ground(0, 0) + 0.45f, 0);
-        var chord = to - mouth;
-        float half = 0.62f, dist = Math.Max(0.6f, chord.Length()), radius = dist / 2 / MathF.Sin(half);
-        var toward = chord.Normalized();
-        var lift = toward.Cross(Vector3.Up).Normalized().Cross(toward).Normalized();
-        var centre = (mouth + to) / 2 - lift * (radius * MathF.Cos(half));
-        var side = toward.Cross(lift);
-        float swept = Sat(t / Fly), dry = Smooth((t - Fly * 1.1f) / 0.22f);
-        for (int i = 0; i < 3; i++)
-            SlashTrail.Emit(_stream, centre + side * ((i - 1) * 0.12f), lift, toward, half * 2, radius * (1 - 0.03f * i), (0.75f - 0.15f * i) * Bulk, swept, dry, 1, (i * 0.37f + Blow.Turn * 0.19f) % 1);
         var rng = new VfxStream(Seed, 1);
-        for (int i = 0; i < 26; i++)
+        // A boss projectile has already arrived via MobShot. Only summons draw their own stream.
+        if (!Focused)
         {
-            // Giọt to đi đầu, đuôi nhỏ dần, bám sát luồng.
-            float u = t / Fly - 0.04f * i, seed = rng.Next(), jitter = rng.Next() - 0.5f, size = (0.3f - 0.008f * i) * Bulk;
-            if (u is <= 0 or >= 1) continue;
-            float a = half * (2 * u - 1);
-            var p = centre + (lift * MathF.Cos(a) + toward * MathF.Sin(a)) * radius + side * (0.24f * jitter);
-            var f = (toward * MathF.Cos(a) - lift * MathF.Sin(a)).Normalized();
-            _drops.Emit(new Transform3D(new Basis(side * size, f * size * 1.8f, side.Cross(f) * size), p), new Color(seed, 0.1f, 1, 0));
+            var ahead = Radial(Heading, 0, 1);
+            var mouth = PetAt + Vector3.Up * (0.72f * Blow.PetHeight) + ahead * 0.4f;
+            var chord = to - mouth;
+            float half = 0.62f, dist = Math.Max(0.6f, chord.Length()), radius = dist / 2 / MathF.Sin(half);
+            var toward = chord.Normalized();
+            var lift = toward.Cross(Vector3.Up).Normalized().Cross(toward).Normalized();
+            var centre = (mouth + to) / 2 - lift * (radius * MathF.Cos(half));
+            var side = toward.Cross(lift);
+            float swept = Sat(t / Fly), dry = Smooth((t - Fly * 1.1f) / 0.22f);
+            for (int i = 0; i < 3; i++)
+                SlashTrail.Emit(_stream, centre + side * ((i - 1) * 0.12f), lift, toward, half * 2, radius * (1 - 0.03f * i), (0.75f - 0.15f * i) * Bulk, swept, dry, 1, (i * 0.37f + Blow.Turn * 0.19f) % 1);
+            for (int i = 0; i < 26; i++)
+            {
+                // Giọt to đi đầu, đuôi nhỏ dần, bám sát luồng.
+                float u = t / Fly - 0.04f * i, seed = rng.Next(), jitter = rng.Next() - 0.5f, size = (0.3f - 0.008f * i) * Bulk;
+                if (u is <= 0 or >= 1) continue;
+                float a = half * (2 * u - 1);
+                var p = centre + (lift * MathF.Cos(a) + toward * MathF.Sin(a)) * radius + side * (0.24f * jitter);
+                var f = (toward * MathF.Cos(a) - lift * MathF.Sin(a)).Normalized();
+                _drops.Emit(new Transform3D(new Basis(side * size, f * size * 1.8f, side.Cross(f) * size), p), new Color(seed, 0.1f, 1, 0));
+            }
         }
-        float hit = t - Fly;
+        float hit = Focused ? t : t - Fly;
         if (hit <= 0) return;
         for (int i = 0; i < 10; i++)
         {

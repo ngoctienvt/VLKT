@@ -228,6 +228,10 @@ public partial class SkillVfxDirector : Node3D
         if (!h.GroundWarning && !h.FollowUp)
             _player?.StrikeZone(h.CastId, h.EffectIndex, h.Hits.Select(v => Ground(v.Vx, v.Vz)).ToList());
         var pos = Ground(h.X, h.Z);
+        // Wave steps show the warning. Wait for the actual host strike to
+        // show the impact, even if everybody moved clear of it.
+        if (!h.GroundWarning && !h.FollowUp && skill.Effects.ElementAtOrDefault(h.EffectIndex)?.ScatterImpactDelay > 0)
+            PlayEvent(h.SkillId + ":impact", pos, h.CasterId);
         if (!h.GroundWarning && !h.FollowUp && skill.Effects.ElementAtOrDefault(h.EffectIndex)?.DashStep > 0
             && PlayEvent(h.SkillId + ":landing", pos, h.CasterId)) return;
         if (SkillVfxPlayer.Handles(skill) && (skill.Effects.FirstOrDefault()?.DashStep is not > 0 || string.IsNullOrEmpty(skill.Vfx.CastModel)))

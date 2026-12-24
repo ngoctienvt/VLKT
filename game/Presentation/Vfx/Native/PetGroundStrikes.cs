@@ -75,7 +75,7 @@ public sealed class PetQuakePreset : PetStrikePreset
         }
         foreach (var v in Victims)
         {
-            float age = t - Front * new Vector2(v.Feet.X - PetAt.X, v.Feet.Z - PetAt.Z).Length() / Radius;
+            float age = Focused ? t : t - Front * new Vector2(v.Feet.X - PetAt.X, v.Feet.Z - PetAt.Z).Length() / Radius;
             if (age <= 0) continue;
             float k = Sat(age / 0.4f);
             for (int i = 0; i < 4; i++) _dust.Emit(v.Feet + Radial(i * 1.6f, 0.25f + 0.7f * k, 0.25f + 0.25f * k), 0.5f + 0.5f * k, 0.5f + 0.5f * k, new Color(i * 0.23f, 0.55f * (1 - k), k, 0));

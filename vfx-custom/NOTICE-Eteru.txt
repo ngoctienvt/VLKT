@@ -9,3 +9,10 @@ VLKT modifications: adapted the crescent geometry, particle wake and shading
 to Godot 4 C# and spatial shaders, with host-driven flight and native batches.
 Elemental impacts use the existing Godot adaptations of waterSplash,
 infernoPlume, contact sparks and waves. No Three.js runtime is bundled here.
+CS2 effects adapt groundCrack, fractureDebris, iceRibbons, barrage,
+twinVortex and meteorPoint for Godot meshes, shaders and combat events.
+CS3-12 adapt prismatic/solarLensing.js (horizon, Doppler bands, disc)
+and duel/twinVortex.js to Godot spatial shaders and host-timed rings.
+They also reuse the crescentWave, barrage, ground and element ports.
+Boss basic hits reuse the combat/surfaces.js instanced sparks port
+with a directional contact fan and a shared per-attack seed.

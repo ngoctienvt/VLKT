@@ -52,9 +52,9 @@ public sealed class LightningImpactPreset : NativePreset
         if (spec.WaveRadius > 0) _wave = AddWave(_p, false);
         if (spec.Nova || spec.SkyBolts > 1) _ring = AddWave(_p, true);
         _flare = AddFlare(_p, 1f);
-        _light = AddLight(_p.Light, spec.LightRange);
+        _light = spec.LightRange > 0 ? AddLight(_p.Light, spec.LightRange) : null;
         if (_light != null) _light.Position = new Vector3(0, 0.6f, 0);
-        _scorch = StrikeAccents.AddScorch(Root, spec.ScorchRadius, _p.Edge);
+        _scorch = spec.ScorchRadius > 0 ? StrikeAccents.AddScorch(Root, spec.ScorchRadius, _p.Edge) : null;
         if (spec.CloudRadius > 0) _cloud = new StormCloud(Root, spec.SkyHeight, spec.CloudRadius, Seed, _p);
         _skyFrom = new Vector3[spec.SkyBolts];
         _skyTo = new Vector3[spec.SkyBolts];

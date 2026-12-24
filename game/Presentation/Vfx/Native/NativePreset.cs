@@ -14,7 +14,7 @@ public abstract class NativePreset
 {
     public Node3D Root { get; } = new() { Name = "NativeVfx" };
     protected readonly VfxQualityBudget Budget = NativeVfxJuice.Budget;
-    protected readonly uint Seed = GD.Randi();
+    protected uint Seed { get; private protected set; } = GD.Randi();
 
     /// <summary>Thời gian sống tự nhiên (giây) khi không bị giữ.</summary>
     public abstract float Life { get; }

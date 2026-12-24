@@ -37,7 +37,40 @@ public abstract class PetStrikePreset : GuPreset
     protected static float WaveRadius(string unit) =>
         CuongThiAttacks.ByUnit.TryGetValue(unit, out var v) && v.Length > 0 ? (float)(v[0].RadiusWc3 / 64.0) : 0;
 
-    public void FocusOn(float reach) { Radius = reach; Focused = true; }
+    private SparkBatch? _accent;
+    private Color _tint;
+    internal uint StrikeSeed => Seed;
+
+    public void FocusOn(float reach, MobHitDto hit, string tint)
+    {
+        Radius = reach;
+        Focused = true;
+        // Same burst after a late join, even if earlier hits were outside the camera.
+        uint seed = (uint)hit.ActionSeq;
+        foreach (char c in hit.UnitId) seed = unchecked(seed * 31 + c);
+        Seed = seed;
+        if (!Color.HtmlIsValid(tint)) return;
+        _tint = new Color(tint);
+        _accent = Dust(14);
+    }
+
+    // Eteru combat/surfaces.js sparks, using the existing instanced batch.
+    // Alternate a short fan across the contact normal, then let the fragments drop.
+    private void DrawContact(float t)
+    {
+        if (_accent == null || t >= 0.32f || Victims.Count == 0) return;
+        var v = Victims[0];
+        var rng = new VfxStream(Seed, 37);
+        float gain = Pulse(t, 0.035f, 0.32f);
+        float spread = 0.65f + rng.Next() * 0.85f;
+        for (int i = 0; i < Budget.Count(14); i++)
+        {
+            float angle = Heading + Side * (rng.Next() - 0.5f) * 2 * spread;
+            var velocity = Radial(angle, 0, Radius * (2 + rng.Next() * 2)) + Vector3.Up * (rng.Next() * 6 - 1);
+            var pos = v.Feet + Vector3.Up * (v.Chest - 7 * t * t) + velocity * t;
+            _accent.Emit(pos, velocity - Vector3.Up * (14 * t), 0.022f, 0.08f + rng.Next() * 0.15f, _tint, 2.3f * gain);
+        }
+    }
 
     /// <summary>Đòn chạy thẳng: từ chân thú đi hết tầm; đòn một người thì chỉ quanh người đó.</summary>
     protected Vector3 LineFrom(float length, out float run)
@@ -68,6 +101,7 @@ public abstract class PetStrikePreset : GuPreset
             Begin();
         }
         DrawBlow(t);
+        DrawContact(t);
     }
 
     /// <summary>Lô vệt chém bám quỹ đạo vũ khí (xem <see cref="SlashTrail"/>).</summary>
