@@ -32,7 +32,7 @@ public class ResourceChestTests
         for(int i=0;i<100;i++) Assert.True(ResourceChests.TryReward(p,rng,out _));
         Assert.Equal(100,p.MilitarySupplies.Values.Sum());
         Assert.Equal(100,p.HoatBat);
-        Assert.InRange(p.CongTrang,16000,30000);
+        Assert.InRange(p.CongTrang,32000,60000);
         Assert.InRange(p.CraftResources.Values.Sum(),100,200);
         Assert.Equal(5,p.GatherLevels.Count);
         int herbs=p.MilitarySupplies[3], before=p.CraftResources.GetValueOrDefault("KjFc:1");

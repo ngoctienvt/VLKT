@@ -66,7 +66,7 @@ public partial class CoopNetworkManager
                     if (WorkOf(s) is { } work) (live.WorkLabel, live.WorkTotal, live.WorkRemaining) = work;
                     live.Event = RoadEventFor(s) is { } road ? new[] { road.X, road.Z } : null;
                     live.Mark = MarkOf(s) is { } mark ? new[] { mark.X, mark.Z } : null;
-                    live.DungeonJson = dungeonJson;
+                    live.DungeonJson = IsDungeonMember(s) ? dungeonJson : "";
                     RpcId(peer, MethodName.RpcLiveSelf, JsonSerializer.Serialize(live));
                 }
         }

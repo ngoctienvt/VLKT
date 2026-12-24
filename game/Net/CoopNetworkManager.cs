@@ -407,6 +407,7 @@ public partial class CoopNetworkManager : Node
         RoomPort = 0;
         _rooms.Dispose();
         Sessions.Clear();
+        _dungeonInvite = null;
         GroundLoots.Clear();
         _nextChests = ResourceChests.Period;
         _activityMatchId = Guid.NewGuid();
@@ -803,6 +804,8 @@ public partial class CoopNetworkManager : Node
             if (GroundLoots[lid].DespawnTimer <= 0) GroundLoots.Remove(lid);
         }
 
+        TickDungeonInvite(delta);
+
         // 4. Active Dungeon Timer & Stage Mechanics
         if (ActiveDungeon != null && !ActiveDungeon.IsCompleted && !ActiveDungeon.IsFailed)
         {
@@ -1001,6 +1004,7 @@ public partial class CoopNetworkManager : Node
             _lastPushedSignature.Remove(id);
             _snapEncoders.Remove(id);
             HandlePeerDisconnectDuringStageVote(id);
+            HandlePeerDisconnectDuringDungeonInvite(id);
             OnSystemMessage?.Invoke($"{s.Entity.Name} đã thoát.");
         }
     }
@@ -1512,7 +1516,7 @@ public partial class CoopNetworkManager : Node
                         double angle = isDungeonEntity ? k * Math.Tau / roll.Items.Count : k * 1.5;
                         double radius = isDungeonEntity ? Math.Clamp(roll.Items.Count * 0.45, 1.1, 4) : 1.1;
                         var (x, z) = ResolveWalkablePos(mob.X + Math.Cos(angle) * radius, mob.Z + Math.Sin(angle) * radius);
-                        DropForEach(group, killer.ZoneId, itemId, qty, x, z, isDungeonEntity ? ActiveDungeon : null);
+                        DropForEach(group, killer, mob, itemId, qty, x, z, isDungeonEntity ? ActiveDungeon : null);
                         k++;
                     }
                     if (isDungeonEntity && mob.IsBoss)
@@ -1522,7 +1526,7 @@ public partial class CoopNetworkManager : Node
             }
         }
         if (!mob.IsStaticDummy) DropCreepKillItems(killer, recipients, mob, mob.UnitTypeId);
-        if (currencyAwarded)
+        if (currencyAwarded || IsRoomWideBoss(mob)) // đồ vào thẳng túi người ở xa cũng phải gửi về máy họ
         {
             PushAllPlayerStates();
             OnPlayerStateChanged?.Invoke();
@@ -1890,7 +1894,7 @@ public partial class CoopNetworkManager : Node
         double baseX = stage.PlayerSpawnX ?? ActiveDungeon?.Def.EntryX ?? 444.8;
         double baseZ = stage.PlayerSpawnZ ?? ActiveDungeon?.Def.EntryZ ?? -352.8;
         int idx = 0;
-        foreach (var ps in Sessions.Values)
+        foreach (var ps in Sessions.Values.Where(IsDungeonMember))
         {
             double ox = idx == 0 ? 0.0 : Math.Cos(idx * 2.094) * 2.2;
             double oz = idx == 0 ? 0.0 : Math.Sin(idx * 2.094) * 2.2;
@@ -1900,13 +1904,21 @@ public partial class CoopNetworkManager : Node
         }
     }
 
+    /// <summary>Đưa cả phòng vào ngay, không hỏi. Chỉ dành cho kịch bản thử; người chơi đăng ký qua <see cref="RequestDungeon"/>.</summary>
     public string ActionStartDungeon(long peerId, string dungeonId, int startStageIndex = 0)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
         if (!Content.Dungeons.TryGetValue(dungeonId, out var def)) return "Không tìm thấy phụ bản.";
-        if (def.OpenZone) return EnterOpenZone(s, def);
-        int partyCs = DungeonRewards.PartyCs(Sessions.Values.Select(p => p.Entity.ChuyenSinh), def.ReqChuyenSinh);
-        int highestCs = Sessions.Values.Max(p => p.Entity.ChuyenSinh);
+        return def.OpenZone ? EnterOpenZone(s, def) : StartDungeon(s, def, Sessions.Values.ToList(), startStageIndex);
+    }
+
+    private static bool NeedsMatThatToken(PlayerSession s, DungeonDefinition def) => def.Id == "mat_that_su_mon" && !s.IsDebugTestMode;
+
+    /// <summary>Dựng lượt phụ bản cho nhóm <paramref name="goers"/>, chưa đổi gì trong phòng. Trả lý do nếu chưa vào được.</summary>
+    private string? PrepareDungeon(PlayerSession s, DungeonDefinition def, IReadOnlyCollection<PlayerSession> goers, int startStageIndex, out DungeonInstance inst)
+    {
+        int partyCs = DungeonRewards.PartyCs(goers.Select(p => p.Entity.ChuyenSinh), def.ReqChuyenSinh);
+        int highestCs = goers.Max(p => p.Entity.ChuyenSinh);
         if (s.IsDebugTestMode)
         {
             int maxStageCs = def.Stages
@@ -1916,17 +1928,26 @@ public partial class CoopNetworkManager : Node
             partyCs = Math.Max(partyCs, maxStageCs);
             highestCs = Math.Max(highestCs, maxStageCs);
         }
-        else if (def.ResumesProgress && Sessions.Values.FirstOrDefault(p => p.Entity.ChuyenSinh < def.ReqChuyenSinh) is { } low)
+        inst = null!;
+        if (!s.IsDebugTestMode && def.ResumesProgress && goers.FirstOrDefault(p => p.Entity.ChuyenSinh < def.ReqChuyenSinh) is { } low)
             return $"{low.Entity.Name} chưa đạt Chuyển Sinh {def.ReqChuyenSinh}, tổ đội chưa thể khiêu chiến {def.Name}.";
-        partyCs = DungeonRewards.ReducedCs(partyCs, def.ReqChuyenSinh, _dgReduction.GetValueOrDefault(dungeonId));
-        var inst = new DungeonInstance(def, partyCs, highestCs);
+        partyCs = DungeonRewards.ReducedCs(partyCs, def.ReqChuyenSinh, _dgReduction.GetValueOrDefault(def.Id));
+        inst = new DungeonInstance(def, partyCs, highestCs);
         if (!inst.CanEnter(s.Entity, out string reason, bypassRequirements: s.IsDebugTestMode)) return $"Chưa đủ điều kiện vào {def.Name}: {reason}";
         if (s.IsDebugTestMode && startStageIndex > 0 && inst.ActiveStages.Count > 0)
             inst.JumpToStage(Math.Clamp(startStageIndex, 0, inst.ActiveStages.Count - 1));
         else if (def.ResumesProgress)
             inst.JumpToStage(TowerProgress.StartStage(TowerHost(s).Progression.YeuThapCleared, inst.ActiveStages.Count));
-        if (inst.CurrentStage == null) return $"Phụ bản {def.Name} chưa có dữ liệu ải.";
-        if (dungeonId == "mat_that_su_mon" && !s.IsDebugTestMode)
+        return inst.CurrentStage == null ? $"Phụ bản {def.Name} chưa có dữ liệu ải." : null;
+    }
+
+    private string StartDungeon(PlayerSession s, DungeonDefinition def, IReadOnlyCollection<PlayerSession> goers, int startStageIndex)
+    {
+        // Mở lượt mới sẽ xoá lượt cũ, nên không được bỏ lại ai ở trong đó.
+        if (Sessions.Values.FirstOrDefault(p => InDungeon(p) && !goers.Contains(p)) is { } inside)
+            return $"{inside.Entity.Name} còn ở trong {ActiveDungeon!.Def.Name}, chưa thể mở {def.Name}.";
+        if (PrepareDungeon(s, def, goers, startStageIndex, out var inst) is { } refusal) return refusal;
+        if (NeedsMatThatToken(s, def))
         {
             // zXp: cần nhiệm vụ Sư Môn đang làm + tiêu hao 1 Lệnh Bài Sư Môn
             var gate = SuMonRules.EnterMatThat(BuildRepeatableEnv(s));
@@ -1939,11 +1960,13 @@ public partial class CoopNetworkManager : Node
         string targetZoneId = !string.IsNullOrWhiteSpace(def.ZoneId) ? def.ZoneId : "tang_kiem_son_trang";
         ActiveDungeon = inst;
         ActiveDungeonZoneId = targetZoneId;
+        _dungeonMembers.Clear();
+        _dungeonMembers.UnionWith(goers.Select(p => p.PlayerId));
         BeginDungeonLedgers();
         ClearBossMeters();
-        _dgReduction.Remove(dungeonId);
+        _dgReduction.Remove(def.Id);
 
-        var stg = inst.CurrentStage;
+        var stg = inst.CurrentStage!;
         TeleportPartyToDungeonStage(targetZoneId, stg, $"{def.Name} — {stg.Name}");
         SpawnCurrentDungeonStageWave(targetZoneId);
         PushAllPlayerStates();
@@ -1985,7 +2008,7 @@ public partial class CoopNetworkManager : Node
     public string ActionLeaveDungeon(long peerId)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
-        if (ActiveDungeon == null) return "Bạn không ở trong phụ bản nào.";
+        if (ActiveDungeon == null || !IsDungeonMember(s)) return "Bạn không ở trong phụ bản nào.";
         string name = ActiveDungeon.Def.Name;
         string dgZone = ActiveDungeonZoneId;
         ClearStageAdvanceNpcAndVote();
@@ -2179,9 +2202,9 @@ public partial class CoopNetworkManager : Node
         var loots = unclaimed ?? Array.Empty<GroundLoot>();
         string damage = PackDungeonDamage();
         var (drops, target) = UnclaimedDrops(loots, 1);
-        RpcDungeonResult(name, success, seconds, stages, gold, chanKhi, reason, PackDungeonRewards(1, drops), damage, target);
+        if (SeesDungeonResult(1)) RpcDungeonResult(name, success, seconds, stages, gold, chanKhi, reason, PackDungeonRewards(1, drops), damage, target);
         if (Multiplayer.MultiplayerPeer == null) return;
-        foreach (int peer in Multiplayer.GetPeers())
+        foreach (int peer in Multiplayer.GetPeers().Where(p => SeesDungeonResult(p)))
         {
             (drops, target) = UnclaimedDrops(loots, peer);
             RpcId(peer, MethodName.RpcDungeonResult, name, success, seconds, stages, gold, chanKhi, reason, PackDungeonRewards(peer, drops), damage, target);

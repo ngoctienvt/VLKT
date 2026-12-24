@@ -13,6 +13,16 @@ public class CoopBalanceTests
     };
 
     [Theory]
+    [InlineData(true, false, false, LootDelivery.Bag)]     // boss, người ở xa: vào túi
+    [InlineData(true, false, true, LootDelivery.Ground)]
+    [InlineData(true, true, false, LootDelivery.Ground)]
+    [InlineData(false, false, false, LootDelivery.None)]   // quái thường, Tinh Anh: ở xa không có phần
+    [InlineData(false, false, true, LootDelivery.Ground)]
+    [InlineData(false, true, false, LootDelivery.Ground)]
+    public void WorldLootReachesTheWholeRoomOnlyForBosses(bool boss, bool isKiller, bool nearby, LootDelivery expected)
+        => Assert.Equal(expected, CoopBalance.WorldLoot(boss, isKiller, nearby));
+
+    [Theory]
     [InlineData(1, 1.0, 1.0, 1.0)]
     [InlineData(2, 1.6, 1.35, 1.1)]
     [InlineData(3, 2.2, 1.7, 1.2)]

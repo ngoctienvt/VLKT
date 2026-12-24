@@ -153,8 +153,8 @@ public class SandboxImportTests
         Assert.True(Exchange());
         Assert.False(Exchange());
         Assert.Equal(10,p.MilitarySupplies[id-29]);
-        Assert.Equal(1600,p.CongTrang);
-        Assert.Equal(4,p.QuanCong);
+        Assert.Equal(3200,p.CongTrang);
+        Assert.Equal(8,p.QuanCong);
         Assert.Empty(inv.Bag);
     }
     [Fact]

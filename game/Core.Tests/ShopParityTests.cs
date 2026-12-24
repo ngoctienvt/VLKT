@@ -114,13 +114,13 @@ public sealed class ShopParityTests
         switch (slot)
         {
             case 76: Assert.Equal(5000, Bac(env.Inv)); break;
-            case 77: Assert.Equal(6000, env.Prog.ChanKhi); break;
+            case 77: Assert.Equal(12000, env.Prog.ChanKhi); break;
             case 78: Assert.Equal(3, Count(env.Inv, EquipmentEnhanceLogic.StoneThienThachId)); break;
             case 79: Assert.True(env.Hero.Exp > exp || env.Hero.Level > level); break;
             case 80: Assert.Equal(1, env.Prog.CraftResources.Values.Sum()); break;
             case 81: Assert.Equal(1, Enumerable.Range(162, 3).Sum(i => Count(env.Inv, env.ResolveItem(i)!))); break;
             case 107: Assert.Equal(1, Count(env.Inv, env.ResolveItem(194)!)); break;
-            case 82: Assert.Equal(2000, env.Prog.CongTrang); break;
+            case 82: Assert.Equal(4000, env.Prog.CongTrang); break;
         }
     }
 
@@ -131,7 +131,7 @@ public sealed class ShopParityTests
         Assert.False(NpcServiceExchange.ClaimGift(env, 67, false, 0).Ok);
         env.Hero.Level = 50;
         Assert.True(NpcServiceExchange.ClaimGift(env, 67, false, 0).Ok);
-        Assert.Equal((30_000, 1, 200), (Bac(env.Inv), Count(env.Inv, env.ResolveItem(136)!), env.Prog.HiepNghia));
+        Assert.Equal((30_000, 1, 400), (Bac(env.Inv), Count(env.Inv, env.ResolveItem(136)!), env.Prog.HiepNghia));
         Assert.False(NpcServiceExchange.ClaimGift(env, 67, false, 0).Ok);
         env.Prog.ChuyenSinh = 5;
         env.Prog.TotalHoatBat = 10_000;
@@ -140,7 +140,7 @@ public sealed class ShopParityTests
         Assert.False(NpcServiceExchange.ClaimGift(env, 69, false, 0).Ok);
         env.Prog.TotalHoatBat = 20_000;
         Assert.True(NpcServiceExchange.ClaimGift(env, 69, false, 0).Ok);
-        Assert.Equal((930_000, 1_200_000, 160_000), (Bac(env.Inv), env.Prog.ChanKhi, env.Prog.GetPoint("ngan_quy")));
+        Assert.Equal((930_000, 2_400_000, 160_000), (Bac(env.Inv), env.Prog.ChanKhi, env.Prog.GetPoint("ngan_quy")));
     }
 
     [Fact]

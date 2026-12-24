@@ -6,12 +6,23 @@
 
 Host phát tên nhân vật chủ phòng (hoặc “Phòng độc lập”), số người và cổng mỗi giây trên adapter Radmin. Danh sách loại phòng sau 5 giây không nhận tin. Khi không thấy phòng, kiểm tra firewall UDP 47777 và cổng game 7777–7781. Có thể nhập IPv4 hoặc IP:cổng, trên máy chủ có thể dùng 127.0.0.1. Dùng cùng bản game và dữ liệu.
 
+## Đăng ký phụ bản
+
+Khi một người đăng ký, những người khác trong phòng nhận hộp thoại hỏi và có 30 giây để trả lời (`game/Core/DungeonInvite.cs`).
+
+- Mọi người trả lời xong thì vào ngay, hết 30 giây cũng vào. Chỉ người đăng ký và người đã đồng ý được đưa vào; từ chối hoặc im lặng thì ở lại.
+- Người đăng ký có thể huỷ trong lúc chờ. Người đăng ký rời phòng hoặc trọng thương thì lượt đăng ký bị huỷ.
+- Độ khó tính theo người thật sự vào. Yêu Tháp không mời người chưa đủ chuyển sinh.
+- Phòng chỉ có một lượt phụ bản cùng lúc. Khi còn đồng đội ở trong, người ở ngoài không mở được phụ bản khác, và người vào phòng sau phải chờ lượt kế tiếp.
+- Chơi một mình thì vào ngay. Khu mở (Quỷ Môn Hồi Lang) không cần hỏi.
+
 ## Đồ rơi và độ khó khi chơi nhiều người
 
 Đây là luật riêng của bản remake, map gốc không có. Chơi một mình thì mọi con số giữ nguyên theo map gốc. Các hệ số nằm trong `game/Core/CoopBalance.cs`.
 
 - **Đồ rơi riêng từng người.** Trong phụ bản và với boss ngoài bản đồ (kể cả boss thế giới, Bộ Phi Yên, Cao Thủ Môn Phái), mỗi người có một lượt tung riêng theo cùng tỉ lệ nên có thể ra món khác nhau. Boss ngoài bản đồ xét May Mắn của từng người, còn bậc chuyển sinh lấy theo người hạ. Quái thường và Tinh Anh ngoài bản đồ thì tung một lần, mỗi người tham gia nhận một bản của đúng các món đó. Mỗi người chỉ thấy và nhặt được bản của mình. Số lượng tính như đi một mình.
 - **Ai được chia.** Trong phụ bản là mọi người đang ở trong đó. Ngoài bản đồ là người hạ quái và người đứng cách quái tối đa 35 m, kể cả người vừa gục.
+- **Boss ngoài bản đồ chia cho cả phòng.** Mọi người đang trong phòng đều có phần (đồ, bạc, vàng), dù ở xa, không đánh hay đang ở trong phụ bản. Người hạ và người trong 35 m nhặt dưới đất; người còn lại nhận thẳng vào túi và có dòng báo trong khung chat. Độ khó của boss vẫn chỉ tính người trong 35 m. Quái thường, Tinh Anh và thủ lĩnh Quỷ Môn Hồi Lang (phụ bản dạng khu mở) giữ luật 35 m.
 - **Thưởng ải và rương** cũng tung riêng cho từng người. Món mỗi lượt chỉ rơi một lần (Thái Hư) được tính riêng cho từng người. Bí kíp phụ bản vẫn xét chuyển sinh của từng người. Sách của cao thủ môn phái và phù Tuyệt Thế vẫn xét theo từng người.
 - **Bạc, vàng rơi ra.** Phụ bản và boss: mỗi người nhận đủ, số bạc tung riêng từng người. Quái thường ngoài bản đồ không rơi bạc (theo map gốc), chỉ cho kinh nghiệm và nguyên liệu. Tinh Anh của công tắc Mở rộng cho thêm bạc, mỗi người nhận đủ.
 - **Độ khó.** Quái thường ngoài bản đồ không đổi. Các loại khác mạnh lên theo số người:

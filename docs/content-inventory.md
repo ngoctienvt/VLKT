@@ -16,7 +16,7 @@ Trạng thái: `đặc tả` → `code` → `đối chiếu` → `xong`.
 | 7 | Ngũ Độc | Mộc | Tà Hiệp (Độc/Nội), Cổ Sư (Triệu hồi/Độc) | [monphai__ngudoc.txt](../reference/wiki/monphai__ngudoc.txt) | `mon_phai` | `code` |
 | 8 | Côn Lôn | Thổ | Thiên Sư (Lôi/Nội), Kiếm Tôn (Ngoại) | [monphai__conlon.txt](../reference/wiki/monphai__conlon.txt) | `mon_phai` | `code` |
 | 9 | Thuý Yên | Thủy | Vũ Tiên (Quạt/Nội), Linh Nữ (Sáo/Triệu hồi) | [monphai__thuyyen.txt](../reference/wiki/monphai__thuyyen.txt) | `mon_phai` | `code` |
-| 10 | Minh Giáo | Hỏa | Thánh Chiến (Ngoại), Trận Binh (Nội), Huyết Nhân (Độc/Hỏa) | [monphai__minhgiao.txt](../reference/wiki/monphai__minhgiao.txt) | `mon_phai` | `code` |
+| 10 | Minh Giáo | Hỏa | Thánh Chiến (Ngoại), Trận Binh (Nội), Huyết Nhân (Ngoại, dùng chung bộ Thánh Chiến) | [monphai__minhgiao.txt](../reference/wiki/monphai__minhgiao.txt) | `mon_phai` | `code` |
 
 ## 2. Mười Lăm Phụ Bản (Theo bậc chuyển sinh)
 | # | Phụ bản | Bậc mở | Wiki | Cụm script | Trạng thái |
@@ -63,7 +63,7 @@ Build môn phái và dòng trang bị trong wiki F5 (tiện ích, không có ở
 | 15 | Chế Độ Auto (Sinh tồn / Chiến đấu / Treo máy, 21 nhánh, DPS & Nhật ký; tự làm Sư Môn, theo đồng đội, gom quái, né vùng có cảnh báo; chiêu không có cảnh báo trong dữ liệu thì không né được) | Bậc 0 | — | `code` ([hướng dẫn](che-do-auto.md)) |
 
 ## 4. Mười Hoạt Động
-1. Nhiệm vụ Tân Thủ & Sư Môn (`hoatdong__nhiemvu.txt`) — Bậc 0. Khác bản gốc: mọi nguồn điểm sư môn và lượt tích lũy ×2 (`SuMonRules.EarnRate`), chân khí, danh vọng, công trạng, quân công, hiệp nghĩa, tích lũy Tàng Kiếm / Tử Quang và điểm sự kiện ×2 (`PointRate`, chỉ khi kiếm được, không khi đổi điểm); mốc, giá đổi, số quái và quà mốc giữ nguyên. Yêu cầu có và nâng yếu quyết giảm một nửa (`yeu-quyet-costs.mjs`, `YeuQuyetRules.UpgradeCost`)
+1. Nhiệm vụ Tân Thủ & Sư Môn (`hoatdong__nhiemvu.txt`) — Bậc 0. Khác bản gốc: mọi nguồn điểm cống hiến sư môn ×4 (`SuMonRules.EarnRate`), lượt tích lũy nhiệm vụ sư môn ×2 (`SuMonRules.QuestRate`), chân khí, danh vọng, công trạng, quân công, hiệp nghĩa, tích lũy Tàng Kiếm / Tử Quang và điểm sự kiện ×4 (`PointRate`, chỉ khi kiếm được, không khi đổi điểm); mốc, giá đổi, số quái và quà mốc giữ nguyên. Yêu cầu có và nâng yếu quyết giảm một nửa (`yeu-quyet-costs.mjs`, `YeuQuyetRules.UpgradeCost`)
 2. Boss Thế Giới cấp 30–80 (`hoatdong__bossthegioi.txt`) — Bậc 0
 3. Hiệp Khách Hành F7 (`hoatdong__hiepkhachhanh.txt`) — Bậc 0
 4. Cao Thủ Môn Phái (`hoatdong__caothumonphai.txt`) — CS1+

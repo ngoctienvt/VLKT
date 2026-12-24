@@ -37,6 +37,10 @@ public static partial class WikiBuilder
         return new WikiBook(Categories, pages);
     }
 
+    /// <summary>Chỉ những trang mà <see cref="GearBook"/> tra nơi kiếm vật phẩm, cho nơi cần tra nguồn mà không mở wiki.</summary>
+    public static GearBook BuildSources(WikiContext c)
+        => new(c, GrowthPages(c).Concat(BossPages(c)).Concat(DungeonPages(c)).Concat(ActivityPages(c)).ToList());
+
     private static string N(long v) => WikiContext.N(v);
     private static string Pct(double fraction) => WikiContext.Pct(fraction);
     private static string Num(double v) => WikiContext.Num(v);

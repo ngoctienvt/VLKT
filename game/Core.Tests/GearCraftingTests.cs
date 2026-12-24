@@ -15,6 +15,7 @@ public class GearCraftingTests
         {
             var inv=new Inventory();
             Assert.True(inv.AddItem(def.Id,1,false));
+            Wearers.JoinFor(owner,Db.Items[def.Id]);
             Assert.True(inv.TryEquip(inv.Bag[0].InstanceId,owner,Db.Items,out var error),error);
             var actual=inv.CollectEquipmentModifiers(Db.Items);
             Assert.Equal(def.BaseModifiers.Select(x=>(x.Stat,x.Value)),actual.Select(x=>(x.Stat,x.Value)));

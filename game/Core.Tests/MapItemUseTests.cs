@@ -69,8 +69,8 @@ public class MapItemUseTests
             }
             switch (id)
             {
-                case 135: Assert.Equal(44000, env.Prog.ChanKhi); break;
-                case 142 or 192: Assert.Equal(200, env.Prog.HiepNghia); break;
+                case 135: Assert.Equal(88000, env.Prog.ChanKhi); break;
+                case 142 or 192: Assert.Equal(400, env.Prog.HiepNghia); break;
                 case >= 143 and <= 145: Assert.Equal(5000 << (id - 143), env.Prog.GuildFund); break;
                 case >= 146 and <= 150:
                     var dan = Assert.Single(env.Hero.Buffs.ActiveBuffs).Def;
@@ -174,7 +174,7 @@ public class MapItemUseTests
         }
         Assert.Equal(78,env.CountItem(316));
         Assert.Equal(7,env.CountItem(453));
-        Assert.Equal(2*23*RepeatableQuestConst.FZ,env.Prog.ChanKhi);
+        Assert.Equal(4*23*RepeatableQuestConst.FZ,env.Prog.ChanKhi);
     }
 
     [Fact]
@@ -224,7 +224,7 @@ public class MapItemUseTests
     public void EventDescriptionsFollowTheRecipeAndUseIds()
     {
         var env = Env();
-        string[] markers = ["Bút Mực","Lưu Bút","Sổ Tay Trống","100.000–200.000","10 Diều Giấy","6 điểm","10 điểm"];
+        string[] markers = ["Bút Mực","Lưu Bút","Sổ Tay Trống","100.000–200.000","10 Diều Giấy","12 điểm","20 điểm"];
         for (int i=0;i<markers.Length;i++)
             Assert.Contains(markers[i],Db.Items[env.ResolveItem(451+i)!].Description);
     }
@@ -264,13 +264,13 @@ public class MapItemUseTests
             env.Inv.Silver = 0;
             for(int i=0;i<100;i++)
             {
-                if (rng.NextDouble()*100 <= (flag ? 15 : 10)) merit += 200;
+                if (rng.NextDouble()*100 <= (flag ? 15 : 10)) merit += 400;
                 if (rng.Next(101)<=15) books++;
                 TombBossSchedule.Award(env,flag);
             }
             Assert.Equal(books,env.CountItem(451));
             Assert.Equal(merit,env.Prog.HiepNghia);
-            Assert.Equal(40000,env.Prog.DanhVong);
+            Assert.Equal(80000,env.Prog.DanhVong);
             Assert.Equal(600,env.Inv.Gold);
             Assert.Equal(800,env.Prog.HoatBat);
             env.Prog.HiepNghia = 179999;

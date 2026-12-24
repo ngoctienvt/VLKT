@@ -433,8 +433,8 @@ public static partial class SuMonRules
 
         int sfv = st.SuMonBoss != "" ? 2 : 1;
         if (env.Rng.NextDouble() * 100 <= 10 && env.GiveItem(182)) env.Say("Bạn nhận được 1 Bộ Nấu Bếp!");
-        st.SuMonPoints += EarnRate;
-        if (env.Rng.NextDouble() * 100 <= 15 * sfv || st.SuMonPoints / EarnRate % 5 == 0)   // mỗi 5 nhiệm vụ
+        st.SuMonPoints += QuestRate;
+        if (env.Rng.NextDouble() * 100 <= 15 * sfv || st.SuMonPoints / QuestRate % 5 == 0)   // mỗi 5 nhiệm vụ
         {
             if (env.GiveItem(201)) env.Say("Bạn nhận được Lệnh Bài Sư Môn!");
         }
@@ -514,12 +514,17 @@ public static partial class SuMonRules
         return env.Done();
     }
 
+    /// <summary>Lý do chưa vào được Mật Thất Sư Môn, null nếu đủ điều kiện. Không tiêu hao gì.</summary>
+    public static string? MatThatRefusal(RepeatableQuestEnv env) =>
+        !env.State.SuMonActive ? "Cần nhận nhiệm vụ sư môn trước khi vào phụ bản!"
+        : env.CountItem(201) < 1 ? "Cần mang theo Lệnh Bài Sư Môn!" : null;
+
     /// <summary>zXp: vào Mật Thất Sư Môn — cần nhiệm vụ đang làm và tiêu hao 1 Lệnh Bài Sư Môn.</summary>
     public static RepeatableResult EnterMatThat(RepeatableQuestEnv env)
     {
         var st = env.State;
-        if (!st.SuMonActive) { env.Say("Cần nhận nhiệm vụ sư môn trước khi vào phụ bản!"); return env.Done(false); }
-        if (!env.TakeItem(201)) { env.Say("Cần mang theo Lệnh Bài Sư Môn!"); return env.Done(false); }
+        if (MatThatRefusal(env) is { } refusal) { env.Say(refusal); return env.Done(false); }
+        env.TakeItem(201);
         st.SuMonInMatThat = true;
         env.Say("Đã vào Mật Thất Sư Môn, bạn có 10 phút để đánh bại Cơ Quan Mộc Nhân!");
         return env.Done();
@@ -534,7 +539,7 @@ public static partial class SuMonRules
         st.SuMonInMatThat = false;
         int sfv = st.SuMonBoss != "" ? 2 : 1;
         int tier = st.SuMonTier;
-        st.SuMonPoints += EarnRate;
+        st.SuMonPoints += QuestRate;
         int ov = 1;
         if (env.Rng.NextDouble() * 100 <= 20 && env.TakeItem(200))
         {

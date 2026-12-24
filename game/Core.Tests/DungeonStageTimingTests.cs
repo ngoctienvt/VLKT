@@ -37,13 +37,13 @@ public class DungeonStageTimingTests
     {
         var hit = Env(0.04);
         DungeonStageRewards.Grant(hit, Stage("sat_thu_duong", 6), 3, 0, DateTimeOffset.UnixEpoch);
-        Assert.Equal(400, hit.Prog.HiepNghia);   // 5% và 10% đều trúng
+        Assert.Equal(800, hit.Prog.HiepNghia);   // 5% và 10% đều trúng
         var half = Env(0.07);
         DungeonStageRewards.Grant(half, Stage("sat_thu_duong", 6), 3, 0, DateTimeOffset.UnixEpoch);
-        Assert.Equal(200, half.Prog.HiepNghia);  // chỉ trúng lần 10%
+        Assert.Equal(400, half.Prog.HiepNghia);  // chỉ trúng lần 10%
         var bonus = Env(0.07);
         DungeonStageRewards.Grant(bonus, Stage("sat_thu_duong", 6), 3, 5, DateTimeOffset.UnixEpoch);
-        Assert.Equal(400, bonus.Prog.HiepNghia); // Lệnh Kỳ +5%
+        Assert.Equal(800, bonus.Prog.HiepNghia); // Lệnh Kỳ +5%
     }
 
     [Fact]

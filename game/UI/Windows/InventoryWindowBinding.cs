@@ -35,7 +35,7 @@ public partial class InventoryWindow
         var def = _main.Content.Items.GetValueOrDefault(inst.ItemId);
         var icon = def == null || string.IsNullOrEmpty(def.IconPath) ? null : UiAssets.Load(def.IconPath);
         var rarity = def?.Rarity ?? ItemRarity.Common;
-        bool blocked = def != null && (s.Entity.Level < def.RequiredLevelFor(s.Entity) || s.Entity.ChuyenSinh < def.ReqChuyenSinh);
+        bool blocked = def != null && (s.Entity.Level < def.RequiredLevelFor(s.Entity) || s.Entity.ChuyenSinh < def.ReqChuyenSinh || !GearWearRules.Allows(def, s.Entity));
         string name = string.IsNullOrEmpty(def?.Name) ? inst.ItemId : def.Name;
         bool match = (int)rarity >= _rarity.Selected && (!_usable.ButtonPressed || !blocked) && ItemSearch.Matches(name, _query);
         slot.SetContent(icon, name.Length > 0 ? name[..1] : "?", UiColors.ForRarity(rarity), inst.Quantity, inst.EnhanceLevel, !match);

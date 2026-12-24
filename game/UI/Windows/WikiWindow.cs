@@ -121,13 +121,16 @@ public partial class WikiWindow : GameWindow
         ShowPage(_page);
     }
 
-    private WikiBook BuildBook()
+    private WikiBook BuildBook() => WikiBuilder.Build(ContextFor(_main));
+
+    /// <summary>Dữ liệu để dựng trang wiki, kèm chỗ đứng của NPC / quái và phím tắt hiện hành.</summary>
+    public static WikiContext ContextFor(MainController main)
     {
-        var world = _main.World?.WorldSpawns;
+        var world = main.World?.WorldSpawns;
         var spawns = world == null ? Enumerable.Empty<WikiSpawn>()
             : world.Npcs.Concat(world.WorldCreeps).Concat(world.WorldBosses).Select(s => new WikiSpawn(s.UnitId, s.X / 64.0, -s.Y / 64.0));
         var keys = Keybinds.Defaults.Where(d => !d.action.StartsWith("test_", StringComparison.Ordinal)).Select(d => (d.label, Keybinds.Label(d.action))).ToList();
-        return WikiBuilder.Build(new WikiContext(_main.Content, spawns, Keybinds.Label, keys));
+        return new WikiContext(main.Content, spawns, Keybinds.Label, keys);
     }
 
     // ---------------- Cột trái ----------------

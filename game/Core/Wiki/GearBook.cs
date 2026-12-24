@@ -4,8 +4,8 @@ using System.Linq;
 
 namespace VLKT.Core.Wiki;
 
-/// <summary>Một nơi kiếm được vật phẩm: trang wiki của boss, phụ bản, hoạt động hay NPC.</summary>
-public sealed record GearSource(string PageId, string PageTitle, string Meta);
+/// <summary>Một nơi kiếm được vật phẩm: trang wiki của boss, phụ bản, hoạt động hay NPC. Place = chỗ boss xuất hiện hoặc NPC đứng, rỗng khi không rõ.</summary>
+public sealed record GearSource(string PageId, string PageTitle, string Meta, string Place = "");
 
 /// <summary>
 /// Dùng chung cho trang Trang bị và Build: đổi mã món thành thẻ, dựng từng bậc của chuỗi tiến hoá và tra ngược nơi rơi nguyên liệu
@@ -41,14 +41,40 @@ public sealed class GearBook
     private void AddSource(string item, WikiPage p, string meta)
     {
         if (!_sources.TryGetValue(item, out var l)) _sources[item] = l = new();
-        if (l.All(s => s.PageId != p.Id)) l.Add(new(p.Id, p.Title, meta));
+        if (l.All(s => s.PageId != p.Id)) l.Add(new(p.Id, p.Title, meta, PlaceOf(p)));
+    }
+
+    /// <summary>Câu đầu của mục "Xuất hiện" trên trang boss là nơi đứng; boss phụ bản chỉ giữ tên phụ bản và số ải.</summary>
+    private static string PlaceOf(WikiPage p)
+        => p.Category == WikiBuilder.Bosses && p.Blocks.FirstOrDefault(b => b.Kind == WikiBlockKind.List)?.Items.FirstOrDefault() is { } at
+            ? at.Split(". ")[0].Split(": ")[0].TrimEnd('.') : "";
+
+    /// <summary>Thiên thạch cho người kết liễu boss thế giới; nêu ba boss cho nhiều nhất.</summary>
+    private void AddBossStones(string item, int slot)
+    {
+        var best = _c.Db.WorldBosses.KillRewards.SelectMany(r => r.Value.Stones.Where(s => s.Slot == slot).Select(s => (Name: _c.UnitName(r.Key), s.Max)))
+            .Where(b => b.Name.Length > 0).OrderByDescending(b => b.Max).Take(3).Select(b => b.Name).ToList();
+        if (best.Count == 0) return;
+        if (!_sources.TryGetValue(item, out var l)) _sources[item] = l = new();
+        l.Add(new("boss/schedule", "Boss thế giới", $"cho người kết liễu, nhiều nhất ở {string.Join(", ", best)}"));
     }
 
     /// <summary>Nguồn mà các trang chỉ nhắc trong câu chữ: ghép đá, gói Phúc Lợi, vòng Bát Quái ở Thái Hư, lệnh của boss triệu hồi (MapSummon.AwardOwner).</summary>
     private void AddFixed(IEnumerable<WikiPage> pages)
     {
         void Add(string item, string pageId, string meta) { if (pages.FirstOrDefault(p => p.Id == pageId) is { } p) AddSource(item, p, meta); }
-        const string stone = "Thiên Thạch Tinh Thạch";
+        const string shard = "Mảnh Thiên Thạch", meteor = "Thiên Thạch", stone = "Thiên Thạch Tinh Thạch";
+        AddBossStones(shard, 1);
+        Add(shard, "act/hoatbat", "thưởng mốc 100 và 200");
+        Add(shard, "grow/lichduyet", "gói Phúc Lợi");
+        Add(shard, "grow/kytran", "đổi huân chương");
+        Add(meteor, "dungeon/quy_mon_hoi_lang", "qua ải 2 đến 6");
+        AddBossStones(meteor, 2);
+        Add(meteor, "grow/enhance", "ghép từ 5 Mảnh Thiên Thạch");
+        Add(meteor, "dungeon/nhat_pham_duong", "bảo rương");
+        Add(meteor, "act/hoatbat", "thưởng mốc 300, 400 và 600");
+        Add(meteor, "grow/lichduyet", "gói Phúc Lợi");
+        Add(meteor, "grow/kytran", "đổi huân chương");
         Add(stone, "grow/enhance", "ghép từ Thiên Thạch");
         Add(stone, "grow/lichduyet", "gói Phúc Lợi");
         Add(stone, "grow/kytran", "đổi huân chương");
@@ -67,7 +93,7 @@ public sealed class GearBook
                 if (cat.GetShopSlot(id) is not { OutputItemId.Length: > 0 } slot || c.Db.Items.GetValueOrDefault(slot.OutputItemId) is not { Slot: EquipSlot.None } item) continue;
                 if (!_sources.TryGetValue(item.Name, out var l)) _sources[item.Name] = l = new();
                 string npc = NpcName(n.UnitId);
-                if (l.All(s => s.PageTitle != npc)) l.Add(new("", npc, "bán hoặc đổi"));
+                if (l.All(s => s.PageTitle != npc)) l.Add(new("", npc, "bán hoặc đổi", _c.Where(n.UnitId, 1)));
             }
     }
 

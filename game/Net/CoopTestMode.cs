@@ -90,7 +90,7 @@ public partial class CoopNetworkManager
                 {
                     if (int.TryParse(parts[i], out int stgNum) && stgNum > 0) dgStageIdx = stgNum - 1;
                 }
-                TestSay(peerId, ActionStartDungeon(peerId, dgId, startStageIndex: dgStageIdx));
+                TestSay(peerId, RequestDungeon(peerId, dgId, startStageIndex: dgStageIdx));
                 return true;
             case "/dgclear":
                 if (!s.IsDebugTestMode) { TestSay(peerId, "Cần chế độ test (Test Nhanh) trước."); return true; }

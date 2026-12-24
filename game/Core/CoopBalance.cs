@@ -2,6 +2,9 @@ using System;
 
 namespace VLKT.Core;
 
+/// <summary>Cách một người nhận phần đồ rơi của mình.</summary>
+public enum LootDelivery { None, Ground, Bag }
+
 /// <summary>
 /// Cân bằng khi chơi nhiều người (luật riêng của bản remake, map gốc không có).
 /// Đồ rơi: mỗi người tham gia nhận một bản của cùng kết quả tung, nên cả đội có món cần tìm cùng lúc.
@@ -11,6 +14,13 @@ public static class CoopBalance
 {
     /// <summary>Khoảng cách (m) quanh quái ngoài bản đồ để được tính là tham gia (chia thưởng và tăng độ khó).</summary>
     public const double ParticipationRange = 35.0;
+
+    /// <summary>
+    /// Phần đồ của một người khi quái ngoài bản đồ bị hạ. Người hạ và người đứng gần nhặt dưới đất.
+    /// Boss chia cho cả phòng: người ở xa, ở khu khác nhận thẳng vào túi vì không kịp chạy tới trước khi đồ biến mất.
+    /// </summary>
+    public static LootDelivery WorldLoot(bool roomWideBoss, bool isKiller, bool nearby) =>
+        isKiller || nearby ? LootDelivery.Ground : roomWideBoss ? LootDelivery.Bag : LootDelivery.None;
 
     /// <summary>Mỗi người thêm: boss / Tinh Anh +60% máu, quái phụ bản thường +35% máu.</summary>
     public const double BossHpPerExtraPlayer = 0.60;

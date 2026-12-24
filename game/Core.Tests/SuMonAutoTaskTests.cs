@@ -303,7 +303,7 @@ public class SuMonAutoTaskTests
                 }
         }
         Assert.Equal(20, _task.Completed);
-        Assert.Equal(20 * SuMonRules.EarnRate, q.SuMonPoints);
+        Assert.Equal(20 * SuMonRules.QuestRate, q.SuMonPoints);
         Assert.True(q.SuMonMilestone >= 3);
         Assert.Equal(0, _task.CancelCount);
     }

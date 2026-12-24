@@ -76,7 +76,7 @@ public partial class CoopNetworkManager
         get
         {
             if (!IsHost) return _mirrorDungeon;
-            return ActiveDungeon == null ? null : BuildDungeonDto(ActiveDungeon);
+            return LocalSession is { } me ? DungeonDtoFor(me) : null;
         }
     }
 
@@ -175,7 +175,7 @@ public partial class CoopNetworkManager
             case "sort": s.Inventory.SortBag(Content.Items); return new UiActionResult(true, "sort.ok", "Đã sắp xếp túi.");
             case "socket" or "unsocket" or "gem_transfer" or "gem_combine": msg = ActionGem(s, kind, a, b); break;
             case "dungeon":
-                msg = ActionStartDungeon(peerId, a, startStageIndex: Math.Max(0, n));
+                msg = RequestDungeon(peerId, a, startStageIndex: Math.Max(0, n));
                 break;
             case "dungeon_jump_stage":
                 msg = ActionJumpDungeonStage(peerId, Math.Max(0, n));
@@ -500,7 +500,7 @@ public partial class CoopNetworkManager
             case "dungeon_enter":
             {
                 string dgId = string.IsNullOrEmpty(slot.TargetId) ? "tang_kiem" : slot.TargetId;
-                return ActionStartDungeon(peerId, dgId);
+                return RequestDungeon(peerId, dgId);
             }
             case "dungeon_reduce":
             {
@@ -759,7 +759,7 @@ public partial class CoopNetworkManager
         var dto = new PlayerStateDto
         {
             SaveJson = JsonSerializer.Serialize(save), ZoneId = s.ZoneId, IsDebugTestMode = s.IsDebugTestMode,
-            HasCompanion = s.Companion != null, BaseStats = e.BaseStats, Dungeon = ActiveDungeon == null ? null : BuildDungeonDto(ActiveDungeon),
+            HasCompanion = s.Companion != null, BaseStats = e.BaseStats, Dungeon = DungeonDtoFor(s),
         };
         // Nén + kênh riêng: gói nhân vật lớn (vài chục KB) không chặn hàng đợi tin cậy của lệnh ra chiêu / hiệu ứng.
         RpcId(peerId, MethodName.RpcPlayerState, NetCodec.Pack(JsonSerializer.Serialize(dto)));

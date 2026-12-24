@@ -125,7 +125,7 @@ public class NpcServiceRewardsTests
 
     [Theory]
     [InlineData(2, 5000, 0)]
-    [InlineData(3, 0, 2000)]
+    [InlineData(3, 0, 4000)]
     public void Quan_cong_bai_pays_one_of_three_rewards(int roll, long bac, int congTrang)
     {
         var env = Env(new FixedNext(roll));
@@ -135,7 +135,7 @@ public class NpcServiceRewardsTests
         Assert.Equal(1, Count(env.Inv, "it161"));
         Assert.Equal(bac, Bac(env.Inv));
         Assert.Equal(congTrang, env.Prog.CongTrang);
-        Assert.Equal(2, env.Prog.QuanCong);
+        Assert.Equal(4, env.Prog.QuanCong);
     }
 
     [Fact]
@@ -197,11 +197,11 @@ public class NpcServiceRewardsTests
         NpcServiceRewards.RecordYeuThapFloor(env.Prog, 9);
         NpcServiceRewards.RecordYeuThapFloor(env.Prog, 1);
         Assert.True(NpcServiceRewards.ClaimYeuThap(env, _ => false).Ok);
-        Assert.Equal((6_000L, 100, 24_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
+        Assert.Equal((6_000L, 200, 48_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
         Assert.Equal(1, Count(env.Inv, "it396"));
         Assert.Equal(1, Count(env.Inv, "it442"));
         Assert.True(NpcServiceRewards.ClaimYeuThap(env, id => id == "it450").Ok);
-        Assert.Equal((36_000L, 1000, 112_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
+        Assert.Equal((36_000L, 2000, 224_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
         Assert.Equal(1, Count(env.Inv, "it398"));
         Assert.Equal(0, Count(env.Inv, "it450"));   // đã dùng Thánh Kinh tầng 9
         Assert.False(NpcServiceRewards.ClaimYeuThap(env, _ => false).Ok);

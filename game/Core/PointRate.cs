@@ -11,7 +11,7 @@ namespace VLKT.Core;
 /// </summary>
 public static partial class PointRate
 {
-    public const int Multiplier = 2;
+    public const int Multiplier = 4;
 
     /// <summary>Số thật sự nhận được từ một mức thưởng gốc.</summary>
     public static long Of(long baseAmount) => baseAmount > long.MaxValue / Multiplier ? long.MaxValue : baseAmount * Multiplier;

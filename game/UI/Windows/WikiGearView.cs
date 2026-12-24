@@ -34,7 +34,8 @@ internal sealed class WikiGearState
     public bool InBag(WikiPiece p) => _bag.ContainsKey(p.Code);
 
     public bool Usable(WikiPiece p) => _session == null || (_session.Progression.ChuyenSinh >= p.ChuyenSinh
-        && (_content.Items.GetValueOrDefault(p.ItemId)?.RequiredLevelFor(_session.Entity) ?? 0) <= _session.Entity.Level);
+        && (_content.Items.GetValueOrDefault(p.ItemId)?.RequiredLevelFor(_session.Entity) ?? 0) <= _session.Entity.Level
+        && (!_content.Items.TryGetValue(p.ItemId, out var def) || GearWearRules.Allows(def, _session.Entity)));
 
     public int Enhance(WikiPiece p) => (_worn.GetValueOrDefault(p.Code) ?? _bag.GetValueOrDefault(p.Code))?.EnhanceLevel ?? 0;
 

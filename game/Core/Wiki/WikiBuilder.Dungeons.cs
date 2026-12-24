@@ -41,6 +41,7 @@ public static partial class WikiBuilder
         var p = new WikiPage("dungeon", Dungeons, "Cách đi phụ bản") { Subtitle = "Luật chung và danh sách" };
         p.List(
             $"Mở Bản Đồ{c.Key("map")}, chọn phụ bản để vào. Nhiều phụ bản cũng vào được từ NPC.",
+            $"Chơi nhiều người: khi một người đăng ký, những người khác có {DungeonInvite.WaitSeconds:0} giây để bấm Đồng ý. Ai từ chối hoặc không trả lời thì ở lại, người đã đồng ý vào chung.",
             "Người đã chuyển sinh thì chỉ xét cấp chuyển sinh, không xét cấp nhân vật (trừ nơi ghi rõ).",
             "Độ khó theo người có chuyển sinh thấp nhất trong đội còn đủ điều kiện vào.",
             "Phụ bản có thêm ải mở theo chuyển sinh của đội. Thưởng trả ngay sau mỗi ải và tăng theo chuyển sinh.",

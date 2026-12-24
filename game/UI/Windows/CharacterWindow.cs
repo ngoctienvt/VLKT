@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using VLKT.Core;
+using VLKT.Core.Wiki;
 using VLKT.Net;
 
 namespace VLKT.UI;
@@ -36,6 +37,7 @@ public partial class CharacterWindow : GameWindow
     private SectModelPreview _preview = null!;
     private string _previewSect = "";
     private EquipSlot _selected = EquipSlot.None;
+    private KimXaUpgradeGuide? _kimXaGuide;
 
     public CharacterWindow(MainController main)
     {
@@ -92,6 +94,7 @@ public partial class CharacterWindow : GameWindow
         foreach (var es in slots)
         {
             var slot = new ItemSlot(54) { SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter };
+            if (KimXaSlots.PartFor(es) >= 0) slot.TooltipWidth = 380;   // chữ nơi kiếm nguyên liệu dài
             _equip[es] = slot;
             v.AddChild(Labeled(slot, UiTextFormatter.Slot(es)));
         }
@@ -134,18 +137,18 @@ public partial class CharacterWindow : GameWindow
                 {
                     slot.SetContent(UiAssets.Load(trained.Icon), UiTextFormatter.Slot(es)[..1], es == _selected ? UiColors.Accent : trained.Frame, 0, trained.Enhance);
                     slot.RightClicked = null; slot.DragData = null;
-                    slot.TooltipProvider = () => trained.Tooltip;
+                    slot.TooltipProvider = () => trained.Tooltip + KimXaNextText(es, s);
                     continue;
                 }
                 slot.SetEmpty(es == _selected ? UiColors.Accent : null);
                 slot.RightClicked = null; slot.DragData = null;
-                slot.TooltipProvider = () => $"[b]{UiTextFormatter.Slot(es)}[/b]\n[color=#9fb5b0]{(KimXaRule.PartOf(es) >= 0 ? "Chưa có. Chế tạo ở Mạc Tam tại Đại Lý, làm xong là mặc luôn." : "Trống. Chuột phải vật phẩm trong Hành Trang để mặc.")}[/color]";
+                slot.TooltipProvider = () => $"[b]{UiTextFormatter.Slot(es)}[/b]\n[color=#9fb5b0]{(KimXaRule.PartOf(es) >= 0 ? "Chưa có. Chế tạo ở Mạc Tam tại Đại Lý, làm xong là mặc luôn." : "Trống. Chuột phải vật phẩm trong Hành Trang để mặc.")}[/color]" + KimXaNextText(es, s);
                 continue;
             }
             var def = _main.Content.Items.GetValueOrDefault(inst.ItemId);
             var icon = def == null || string.IsNullOrEmpty(def.IconPath) ? null : UiAssets.Load(def.IconPath);
             slot.SetContent(icon, (def?.Name ?? "?")[..1], es == _selected ? UiColors.Accent : UiColors.ForRarity(def?.Rarity ?? ItemRarity.Common), 0, inst.EnhanceLevel);
-            slot.TooltipProvider = () => ItemTooltip.Build(inst, s, _main.Content) + (trained == null ? "" : "\n\n" + trained.Tooltip) + "\n[color=#9fb5b0]Chuột phải: tháo[/color]";
+            slot.TooltipProvider = () => ItemTooltip.Build(inst, s, _main.Content) + (trained == null ? "" : "\n\n" + trained.Tooltip + KimXaNextText(es, s)) + "\n[color=#9fb5b0]Chuột phải: tháo[/color]";
             slot.RightClicked = () => _main.Net.DoUiAction("unequip", es.ToString());
         }
         bool has = _selected != EquipSlot.None && s.Inventory.Equipped.ContainsKey(_selected);
@@ -192,6 +195,18 @@ public partial class CharacterWindow : GameWindow
         string set = p.KimXaTier > 0 ? $"\n[color=#7fff00]Bộ Kim Xà cấp {p.KimXaTier}/9[/color]" : "\n[color=#9fb5b0]Cần đủ ba món cùng hệ để kích hoạt bộ.[/color]";
         return $"[b]{name}[/b]\nHệ {piece.Label} · Cấp {piece.Tier}/9 · +{piece.Enhance}/15{StatLines(KimXaSlots.PieceModifiers(p, es))}{set}" +
             "\n[color=#9fb5b0]Nâng cấp, cường hoá, đổi hệ tại Mạc Tam ở Đại Lý.[/color]";
+    }
+
+    /// <summary>Nguyên liệu lên cấp Kim Xà kế tiếp và nơi kiếm. Tính lúc rê chuột để số đang có luôn khớp với túi.</summary>
+    private string KimXaNextText(EquipSlot es, PlayerSession s)
+    {
+        if (KimXaSlots.PartFor(es) < 0) return "";
+        _kimXaGuide ??= new KimXaUpgradeGuide(WikiWindow.ContextFor(_main));
+        if (_kimXaGuide.Next(s.Progression, s.Inventory, es) is not { } next) return "\n\n[color=#ffd24a]Đã đạt cấp cao nhất.[/color]";
+        string dim = UiColors.Hex(UiColors.TextDim);
+        string gold = UiColors.Hex(s.Inventory.Gold >= next.Gold ? UiColors.Good : UiColors.Error);
+        return $"\n\n[color=#ffd24a]Lên cấp {next.Tier} cần:[/color]\n[color=#{gold}]• {UiTextFormatter.Number(next.Gold)} vàng[/color]" + string.Concat(next.Materials.Select(m =>
+            $"\n[color=#{UiColors.Hex(m.Have >= m.Need ? UiColors.Good : UiColors.Error)}]• {m.Name} ({m.Have}/{m.Need})[/color]\n[color=#{dim}]{m.Sources}[/color]"));
     }
 
     /// <summary>Chuyển Sinh Ấn: map gốc bày ấn của hướng đã chọn cạnh trang bị.</summary>

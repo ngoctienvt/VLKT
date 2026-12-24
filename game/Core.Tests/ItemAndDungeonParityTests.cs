@@ -20,6 +20,7 @@ public class ItemAndDungeonParityTests
             {
                 var inv = new Inventory();
                 inv.AddItem(item.Id);
+                Wearers.JoinFor(hero, item);
                 Assert.True(inv.TryEquip(inv.Bag.Single().InstanceId, hero, Db.Items, out string error), item.Id + error);
                 var mods = inv.CollectEquipmentModifiers(Db.Items, Db.Sets, hero);
                 Assert.All(mods, m => Assert.True(double.IsFinite(m.Value), item.Id));
@@ -133,6 +134,7 @@ public class ItemAndDungeonParityTests
             var inv = new Inventory();
             inv.AddItem(item.Id, 1, false);
             var inst = inv.Bag.Single();
+            Wearers.JoinFor(owner, item);
             Assert.True(inv.TryEquip(inst.InstanceId, owner, Db.Items, out var error), item.Id + error);
             Assert.NotEmpty(item.BaseModifiers);
             foreach (int plus in new[] { 0, 7, 15 })

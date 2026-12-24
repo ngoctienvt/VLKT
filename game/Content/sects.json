@@ -446,7 +446,7 @@
       {
         "id": "tinh_y",
         "name": "Cái Bang Tịnh Y",
-        "weaponType": "Thủ Sáo",
+        "weaponType": "Triền Thủ",
         "primaryDamageKind": "Internal",
         "skillIds": [
           "cai_bang_ty_01",
@@ -815,7 +815,7 @@
       {
         "id": "huyet_nhan",
         "name": "Minh Giáo Huyết Nhân",
-        "weaponType": "Trảo",
+        "weaponType": "Đao",
         "primaryDamageKind": "Poison",
         "skillIds": [
           "minh_giao_01",

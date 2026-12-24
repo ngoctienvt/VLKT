@@ -185,6 +185,10 @@ public sealed class JassGearFile
     public sealed record Range(int First, int Last, int Grade, int Requirement);
     public Range[] Ranges { get; set; } = [];
 
+    /// <summary>Điều kiện môn phái của zpa: loại vũ khí (1..14) và nhánh B2 (1..19), 0 = không đòi.</summary>
+    public sealed record WearRule(int First, int Last, int WeaponType, int Branch);
+    public WearRule[] WearRules { get; set; } = [];
+
     public EquipmentSetDef[] Sets { get; set; } = [];
     public Dictionary<int, string> SetMembers { get; set; } = new();
     public Dictionary<int, int> ShopGear { get; set; } = new();
@@ -216,6 +220,19 @@ public sealed class JassGearFile
                 def.ReqLevel = row.Requirement <= 100 ? row.Requirement : 1;
                 def.ReqChuyenSinh = Math.Max(0, row.Requirement - 100);
                 def.SellPriceSilver = rank.SellPrice;
+            }
+        }
+
+        // Before the variants below are cloned, so shop and dungeon copies keep the same rule.
+        foreach (var rule in WearRules)
+        {
+            if (rule.First < 1 || rule.Last < rule.First || rule.Last > 9999 || rule.WeaponType is < 0 or > 14 || rule.Branch is < 0 or > 19)
+                throw new InvalidDataException($"Invalid zpa wear rule {rule}");
+            for (int code = rule.First; code <= rule.Last; code++)
+            {
+                if (!items.TryGetValue($"map_equip_{code}", out var def)) continue;
+                def.WeaponType = (WeaponType)rule.WeaponType;
+                def.ReqBranch = rule.Branch;
             }
         }
 

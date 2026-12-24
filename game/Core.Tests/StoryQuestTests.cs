@@ -89,7 +89,7 @@ public class StoryQuestTests
         Assert.Equal(1, env.Prog.Story.Step[1]);
         Assert.Equal(1, env.Prog.Story.Step[3]);
         Assert.Equal(11 * 1300 + 20_000 + 2 * 1430, Bac(env.Inv));
-        Assert.Equal(13 * 200, env.Prog.DanhVong);
+        Assert.Equal(13 * 400, env.Prog.DanhVong);
     }
 
     [Fact]

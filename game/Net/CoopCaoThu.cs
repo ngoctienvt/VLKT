@@ -135,7 +135,7 @@ public partial class CoopNetworkManager
             {
                 string? id = ResolveJassItem(jass);
                 if (id == null) { GD.Print($"[CAOTHU] thiếu vật phẩm JASS {jass}"); continue; }
-                DropForEach(new[] { p }, killer.ZoneId, id, 1, mob.X + Math.Cos(k * 2.1) * 1.5, mob.Z + Math.Sin(k * 2.1) * 1.5);
+                DropForEach(new[] { p }, killer, mob, id, 1, mob.X + Math.Cos(k * 2.1) * 1.5, mob.Z + Math.Sin(k * 2.1) * 1.5);
                 k++;
             }
         }

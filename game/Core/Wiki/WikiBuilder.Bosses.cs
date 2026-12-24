@@ -15,7 +15,7 @@ public static partial class WikiBuilder
     /// <summary>Vật phẩm triệu hồi boss riêng và một điểm nằm trong vùng dùng được (toạ độ WC3, MapSummon.Resolve).</summary>
     private static readonly (int Item, double X, double Y)[] SummonItems =
     {
-        (419, -21000, -21000), (420, 3000, -15000), (421, 6400, 8000), (422, 24000, -8000), (423, -7000, -12000), (425, 20800, 2000),
+        (419, -21000, -21000), (420, 3000, -15000), (421, 6400, 8000), (422, 24000, -8000), (423, -7000, -12000), (425, 20800, 2000), (496, 6000, 18000),
     };
 
     private static MapSummon? SummonFor(string unit, out int item)
@@ -31,7 +31,7 @@ public static partial class WikiBuilder
         BoPhiYenRules.UnitId => $"Đứng trong Dã Trư Lâm và dùng {c.ItemName(BoPhiYenRules.SummonItem)}. Tồn tại {Time(BoPhiYenRules.LifetimeSeconds)}, mỗi lúc chỉ có một con.",
         "n0BH" or "n0BJ" or "n0BI" => $"Khu vực bên ngoài Tần Lăng. Cứ {Time(TombBossSchedule.Period)} có một trong ba boss Tần Lăng xuất hiện, tồn tại {Time(TombBossSchedule.Lifetime)}.",
         _ => SummonFor(unit, out int item) is { } s
-            ? $"Đến gần {c.Place(s.X / 64, -s.Y / 64)} và dùng {c.ItemName(item)}. Tồn tại {Time(MapSummon.Lifetime)}. Chỉ người triệu hồi tự tay hạ mới nhận thưởng." : "",
+            ? $"{(s.Kind == 11 ? "Vào Mật Thất Sư Môn" : $"Đến gần {c.Place(s.X / 64, -s.Y / 64)}")} và dùng {c.ItemName(item)}. Tồn tại {Time(MapSummon.Lifetime)}. {(s.OwnerOnly ? "Chỉ người triệu hồi tự tay hạ mới nhận thưởng." : "Mỗi trận gọi được tối đa 5 lần.")}" : "",
     };
 
     private sealed record BossSource(string Group, string Subtitle, List<string> Where, double Order)
@@ -163,7 +163,7 @@ public static partial class WikiBuilder
                 ("Người triệu hồi", "thêm Thiên Thạch và hiệp nghĩa theo bậc"));
             return true;
         }
-        if (SummonFor(id, out _) != null)
+        if (SummonFor(id, out _) is { OwnerOnly: true })
         {
             p.Heading("Phần thưởng").Text($"Người triệu hồi nhận {c.ItemName(316)}, bạc và chân khí. Boss cấp càng cao thưởng càng nhiều.");
             return true;

@@ -43,7 +43,7 @@ public class EventNpcRulesTests
         var r = EventItemRules.Use(env, EventItemRules.DieuGiay)!;
         Assert.True(r.Ok);
         Assert.Equal(8000, Bac(env.Inv));
-        Assert.Equal(8, env.Prog.EventPoints);
+        Assert.Equal(16, env.Prog.EventPoints);
         Assert.Equal(1, env.State.DieuGiayTotal);
         Assert.Equal(2, Count(env.Inv, EquipmentEnhanceLogic.StoneTinhThachId));
         for (int i = 0; i < 9; i++) Assert.True(EventItemRules.Use(env, EventItemRules.DieuGiay)!.Ok);
@@ -59,7 +59,7 @@ public class EventNpcRulesTests
         rng.Ints.Enqueue(9);                      // Kỷ Yếu mZ 9 → ngân phiếu 5000 lượng
         Assert.True(EventItemRules.Use(env, EventItemRules.KyYeu)!.Ok);
         Assert.Equal(10_000, Bac(env.Inv));
-        Assert.Equal(6, env.Prog.EventPoints);
+        Assert.Equal(12, env.Prog.EventPoints);
         Assert.Equal(5000, env.Prog.GuildFund);
         rng.Ints.Enqueue(35);                     // Lưu Bút mZ 35 → Túi Đá Quý cấp 3
         Assert.True(EventItemRules.Use(env, EventItemRules.LuuBut)!.Ok);
@@ -78,8 +78,8 @@ public class EventNpcRulesTests
         var env = Env(rng, cs: 4);
         rng.Ints.Enqueue(50); rng.Ints.Enqueue(6);
         Assert.True(EventItemRules.Use(env, EventItemRules.DuaHau)!.Ok);
-        Assert.Equal(3000 * 5 * 2, env.Prog.ChanKhi);
-        Assert.Equal(2, env.Prog.EventPoints);
+        Assert.Equal(3000 * 5 * 4, env.Prog.ChanKhi);
+        Assert.Equal(4, env.Prog.EventPoints);
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public class EventNpcRulesTests
         Assert.Equal(40, Count(env.Inv, EquipmentEnhanceLogic.StoneTinhThachId));
         Assert.Equal(50, env.State.MountShards);
         Assert.Equal(100_000, env.Prog.GuildFund);
-        Assert.Equal(80, env.Prog.EventPoints);
+        Assert.Equal(160, env.Prog.EventPoints);
         Assert.False(EventItemRules.ClaimDieuGiay(env).Ok);
     }
 
@@ -105,13 +105,13 @@ public class EventNpcRulesTests
         env.State.LuuButTotal = 100;
         Assert.True(EventItemRules.ClaimKyYeuLuuBut(env, 2).Ok);
         Assert.Equal(500_000, Bac(env.Inv));
-        Assert.Equal(800_000, env.Prog.ChanKhi);
-        Assert.Equal(300_000, env.Prog.TuQuangPoints);
-        Assert.Equal(100_000, env.Prog.TichLuy);
+        Assert.Equal(1_600_000, env.Prog.ChanKhi);
+        Assert.Equal(600_000, env.Prog.TuQuangPoints);
+        Assert.Equal(200_000, env.Prog.TichLuy);
         Assert.Equal(50, Count(env.Inv, EquipmentEnhanceLogic.StoneTinhThachId));
         Assert.Equal(2, Count(env.Inv, "it362"));
         Assert.Equal(20, Count(env.Inv, "it361"));
-        Assert.Equal(400, env.Prog.EventPoints);
+        Assert.Equal(800, env.Prog.EventPoints);
     }
 
     [Fact]

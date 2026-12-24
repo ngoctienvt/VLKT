@@ -29,6 +29,10 @@ public static class ItemTooltip
             string req = (def.Rank != null || def.IsMapMount) && def.ReqChuyenSinh > 0 ? $"Chuyển sinh {def.ReqChuyenSinh}" : UiTextFormatter.LevelReq(requiredLevel, def.ReqChuyenSinh);
             sb.AppendLine($"[color=#{UiColors.Hex(ok ? UiColors.Good : UiColors.Error)}]Yêu cầu: {req}[/color]");
         }
+        if (def.WeaponType != WeaponType.None)
+            sb.AppendLine($"Loại vũ khí: {GearWearRules.Name(def.WeaponType)}");
+        if (!GearWearRules.Allows(def, e))
+            sb.AppendLine($"[color=#{UiColors.Hex(UiColors.Error)}]Môn phái của bạn không dùng được[/color]");
 
         var mods = GearStats.Modifiers(def, inst, content.Items, e).ToList();
         foreach (var m in mods.Take(def.BaseModifiers.Count))

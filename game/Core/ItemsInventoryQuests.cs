@@ -45,6 +45,9 @@ public sealed class ItemDefinition
     public ItemRarity Rarity { get; set; } = ItemRarity.Common;
     public int ReqLevel { get; set; } = 1;
     public int ReqChuyenSinh { get; set; } = 0;
+    /// <summary>Loại vũ khí và nhánh (B2 1..19, 0 = mọi nhánh) mà map gốc đòi khi mặc, xem <see cref="GearWearRules"/>.</summary>
+    public WeaponType WeaponType { get; internal set; }
+    public int ReqBranch { get; internal set; }
     public string? SetId { get; set; }
     public int MaxSockets { get; set; } = 0;
     public int BuyPriceSilver { get; set; }
@@ -244,6 +247,7 @@ public sealed class Inventory
             error = $"Yêu cầu cấp {requiredLevel}, Chuyển Sinh {def.ReqChuyenSinh}.";
             return false;
         }
+        if (!GearWearRules.Allows(def, owner)) { error = GearWearRules.WrongSect; return false; }
 
         // Old saves may stack items that were previously classified as materials.
         if (inst.Quantity <= 0) { error = "Số lượng không hợp lệ."; return false; }

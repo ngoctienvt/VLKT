@@ -87,7 +87,7 @@ public class RepeatableQuestTests
         Assert.Equal(1, st.DaTauPoints);
         Assert.Equal(1, st.DaTauDone);
         Assert.Equal(0, st.DaTauSelector);
-        Assert.Equal(84, env.Prog.DanhVong);                 // (40+2*1)*1*1, nhân đôi
+        Assert.Equal(168, env.Prog.DanhVong);                // (40+2*1)*1*1, nhân 4
         Assert.True(Bac(env.Inv) >= 2756);                   // 2.65*Fh*(1+.04*1); Ngân phiếu chỉ ở mốc 20/30
         Assert.Equal(3, env.Prog.HoatBat);
     }
@@ -145,7 +145,7 @@ public class RepeatableQuestTests
         Assert.True(DaTauRules.Talk(env).Ok);
         Assert.Equal(6000, Bac(env.Inv) - before);
         Assert.Contains(env.Prog.GuildFund, new long[] { 5000, 10000, 20000 });
-        Assert.Equal(400, env.Prog.DanhVong);
+        Assert.Equal(800, env.Prog.DanhVong);
         Assert.Equal(13, env.Prog.HoatBat);        // 3 + 10
     }
 
@@ -157,7 +157,7 @@ public class RepeatableQuestTests
         st.DaTauDone = 21; st.DaTauPoints = 21; st.DaTauSelector = 12;
         env.Inv.AddItem("it12", 1);
         Assert.True(DaTauRules.Talk(env).Ok);
-        Assert.Equal(2 * (int)((40 + 2 * 22) * 1.5), env.Prog.DanhVong);
+        Assert.Equal(4 * (int)((40 + 2 * 22) * 1.5), env.Prog.DanhVong);
     }
 
     [Fact]
@@ -167,12 +167,12 @@ public class RepeatableQuestTests
         var st = env.State;
         Assert.False(DaTauRules.ClaimMilestone(env).Ok);
         st.DaTauPoints = 100;
-        Assert.True(DaTauRules.ClaimMilestone(env).Ok);   // mốc 50: 3*FZ bạc, 3*Fh danh vọng (nhân đôi)
+        Assert.True(DaTauRules.ClaimMilestone(env).Ok);   // mốc 50: 3*FZ bạc, 3*Fh danh vọng (nhân 4)
         Assert.Equal(30_000, Bac(env.Inv));
-        Assert.Equal(6_000, env.Prog.DanhVong);
+        Assert.Equal(12_000, env.Prog.DanhVong);
         Assert.True(DaTauRules.ClaimMilestone(env).Ok);   // mốc 100: 6*FZ, 4*Fh
         Assert.Equal(90_000, Bac(env.Inv));
-        Assert.Equal(14_000, env.Prog.DanhVong);
+        Assert.Equal(28_000, env.Prog.DanhVong);
         Assert.False(DaTauRules.ClaimMilestone(env).Ok);  // mốc 150 chưa đủ
         Assert.Equal(2, st.DaTauMilestone);
     }
@@ -199,7 +199,7 @@ public class RepeatableQuestTests
         env.State.DaTauPoints = 1000; env.State.DaTauMilestone = 13;
         Assert.True(DaTauRules.ClaimMilestone(env).Ok);
         Assert.Equal(420_000, Bac(env.Inv));
-        Assert.Equal(32_000, env.Prog.DanhVong);
+        Assert.Equal(64_000, env.Prog.DanhVong);
     }
 
     // ------------------------------------------------------------------ Sư Môn
@@ -238,8 +238,8 @@ public class RepeatableQuestTests
         Assert.True(SuMonRules.Talk(env).Ok);
         Assert.False(st.SuMonActive);
         Assert.Equal(2, st.SuMonPoints);
-        Assert.Equal(200, env.Prog.SuMonPoints);        // (90+10*tier1) × 2
-        Assert.Equal(100, env.Prog.DanhVong);           // 45+5*1, nhân đôi
+        Assert.Equal(400, env.Prog.SuMonPoints);        // (90+10*tier1) × 4
+        Assert.Equal(200, env.Prog.DanhVong);           // 45+5*1, nhân 4
         Assert.Equal(4, env.Prog.HoatBat);
     }
 
@@ -283,8 +283,8 @@ public class RepeatableQuestTests
         var st = env.State;
         st.SuMonBoss = "n082"; st.SuMonRemaining = 0; st.SuMonTier = 2; st.SuMonAccepted = 1;
         Assert.True(SuMonRules.Talk(env).Ok);
-        Assert.Equal((90 + 20) * 2 * 2, env.Prog.SuMonPoints);
-        Assert.Equal((45 + 10) * 2 * 2, env.Prog.DanhVong);
+        Assert.Equal((90 + 20) * 2 * 4, env.Prog.SuMonPoints);
+        Assert.Equal((45 + 10) * 2 * 4, env.Prog.DanhVong);
     }
 
     [Fact]
@@ -299,9 +299,9 @@ public class RepeatableQuestTests
             st.SuMonMob = 3; st.SuMonRemaining = 0; st.SuMonTier = 1; st.SuMonAccepted = 1;
             SuMonRules.Talk(env);
             int left = env.CountItem(200);
-            if (left == 2) { Assert.Equal(400, env.Prog.SuMonPoints); return; }
+            if (left == 2) { Assert.Equal(800, env.Prog.SuMonPoints); return; }
             Assert.Equal(3, left);
-            Assert.Equal(200, env.Prog.SuMonPoints);
+            Assert.Equal(400, env.Prog.SuMonPoints);
         }
         Assert.Fail("không gặp nhánh Lệnh Thư trong 200 seed");
     }
@@ -321,15 +321,17 @@ public class RepeatableQuestTests
 
         st.SuMonTier = 3;
         env.Inv.AddItem("it201", 2);
+        Assert.Null(SuMonRules.MatThatRefusal(env));
+        Assert.Equal(2, env.CountItem(201));                            // hỏi trước không tiêu hao
         Assert.True(SuMonRules.EnterMatThat(env).Ok);
         Assert.Equal(1, env.CountItem(201));                            // tiêu hao đúng 1
         Assert.True(SuMonRules.CompleteInMatThat(env).Ok);
         Assert.False(st.SuMonActive);
         Assert.Equal(2, st.SuMonPoints);
         // công thức gốc (độ ưu tiên toán tử): 90 + 10*tier*ov*sfv ; 45 + 5*tier*sfv
-        int ov = env.Prog.SuMonPoints == (90 + 30) * 2 ? 1 : 2;
-        Assert.Equal((90 + 30 * ov) * 2, env.Prog.SuMonPoints);
-        Assert.Equal((45 + 15) * 2, env.Prog.DanhVong);
+        int ov = env.Prog.SuMonPoints == (90 + 30) * 4 ? 1 : 2;
+        Assert.Equal((90 + 30 * ov) * 4, env.Prog.SuMonPoints);
+        Assert.Equal((45 + 15) * 4, env.Prog.DanhVong);
         Assert.Equal(5, env.Prog.HoatBat);
         Assert.False(SuMonRules.CompleteInMatThat(env).Ok);             // chỉ một lần
     }
@@ -347,7 +349,7 @@ public class RepeatableQuestTests
         Assert.False(SuMonRules.ClaimMilestone(env).Ok);
         Assert.Equal(6, st.SuMonMilestone);
         Assert.Equal(6 * 500, env.Prog.SuMonPoints);
-        Assert.Equal(6 * 1000, env.Prog.DanhVong);
+        Assert.Equal(6 * 2000, env.Prog.DanhVong);
         Assert.True(st.HasMatTich);                                     // mốc 50 = Mật Tịch
         Assert.Equal((1, 1, 30L), (env.Prog.MatTichTier, env.Prog.MatTichLevel, CombatPowerCalculator.ManualPower(env.Prog)));
         Assert.Contains(1, st.YeuQuyet);                                // mốc 60 = Yếu Quyết số 1
@@ -398,7 +400,7 @@ public class RepeatableQuestTests
         Assert.Equal(10, env.Inv.Bag.Where(i => i.ItemId == EquipmentEnhanceLogic.StoneManhId).Sum(i => i.Quantity));
         // 11 bước × 1300 bạc + 20.000 phần thưởng cuối
         Assert.Equal(11 * 1300 + 20_000, Bac(env.Inv));
-        Assert.Equal(11 * 200, env.Prog.DanhVong);
+        Assert.Equal(11 * 400, env.Prog.DanhVong);
         Assert.False(TanThuRules.Talk(env, "n029").Ok);                  // không lặp
     }
 
@@ -414,7 +416,7 @@ public class RepeatableQuestTests
         Assert.True(TanThuRules.IsDone(env.State));
         Assert.True(env.State.TanThuRewardGiven);
         Assert.Equal(11 * 1300 + 20_000, Bac(env.Inv));
-        Assert.Equal(11 * 200, env.Prog.DanhVong);
+        Assert.Equal(11 * 400, env.Prog.DanhVong);
         Assert.Equal(50, env.CountItem(1));
         Assert.Equal(50, env.CountItem(6));
         foreach (int code in new[] { 1001, 1002, 1003, 1004, 1005 }) Assert.Equal(1, env.CountItem(code));
@@ -556,8 +558,8 @@ public class RepeatableQuestTests
         env.State.SuMonTier=2;
         env.State.SuMonInMatThat=true;
         Assert.True(SuMonRules.CompleteInMatThat(env).Ok);
-        Assert.Equal(468,env.Prog.SuMonPoints);
-        Assert.Equal(232,env.Prog.DanhVong);
+        Assert.Equal(936,env.Prog.SuMonPoints);
+        Assert.Equal(464,env.Prog.DanhVong);
         Assert.Equal(1,env.CountItem(151));
     }
 
@@ -570,7 +572,7 @@ public class RepeatableQuestTests
         env.Inv.AddItem("it12",1);
         Assert.True(DaTauRules.Talk(env).Ok);
         Assert.Equal(14155,Bac(env.Inv));
-        Assert.Equal(134,env.Prog.DanhVong);
+        Assert.Equal(268,env.Prog.DanhVong);
     }
 
     [Fact]
@@ -602,9 +604,9 @@ public class RepeatableQuestTests
         Env(prog: prog).GiveDanhVong(100);
         EventItemRules.GiveSuMon(prog, 50);
         EventItemRules.GiveChanKhi(prog, 1_000);
-        Assert.Equal(900_200, prog.DanhVong);
+        Assert.Equal(900_400, prog.DanhVong);
         Assert.Equal(350_050, prog.SuMonPoints);
-        Assert.Equal(8_002_000, prog.ChanKhi);
+        Assert.Equal(8_004_000, prog.ChanKhi);
     }
 
     [Fact]

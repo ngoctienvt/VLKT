@@ -102,6 +102,8 @@ for (const k of ['craftedGear', 'tierGear', 'assassinWeapons', 'thaiHu', 'rings'
 const out = [];
 // Keep grade and requirement even for gear already supplied by sandbox.
 const ranks = new Map();
+// zpg/zoU: loại vũ khí (mã loại 6xx) và nhánh B2 (tham số 4) mà món đó đòi khi mặc.
+const wear = new Map();
 // Icon gốc của món đã có ở sandbox nhưng sandbox đang mượn icon của bộ khác.
 const icons = {};
 for (const [, text] of J.matchAll(/^call zpa\(([^)]*)\)/gm)) {
@@ -120,6 +122,8 @@ for (const [, text] of J.matchAll(/^call zpa\(([^)]*)\)/gm)) {
     setMembers[code] = 'zpa_' + it.jassSet;
   }
   if (!ranks.has(code)) ranks.set(code, { grade: num(row[5]), requirement: num(row[4]) });
+  const kind = num(row[2]);
+  wear.set(code, { weaponType: Math.floor(kind / 100) === 6 ? kind % 100 : 0, branch: num(row[3]) });
   if (!existing.has(it.id) && !out.some(x => x.id === it.id)) out.push(it);
 }
 out.sort((a, b) => Number(a.id.slice(10)) - Number(b.id.slice(10)));
@@ -129,6 +133,13 @@ for (const [code, rank] of [...ranks].sort(([a], [b]) => a - b)) {
   if (last && last.last + 1 === code && last.grade === rank.grade && last.requirement === rank.requirement)
     last.last = code;
   else ranges.push({ first: code, last: code, ...rank });
+}
+const wearRules = [];
+for (const [code, rule] of [...wear].sort(([a], [b]) => a - b)) {
+  if (!rule.weaponType && !rule.branch) continue;
+  const last = wearRules.at(-1);
+  if (last && last.last + 1 === code && last.weaponType === rule.weaponType && last.branch === rule.branch) last.last = code;
+  else wearRules.push({ first: code, last: code, ...rule });
 }
 // Fixed shop outputs. The two Tử Kim pairs have identical names, different affixes.
 const shopGear = {};
@@ -146,7 +157,7 @@ for (const slot of Object.values(sandbox.npc.shopSlots)) {
   if (matches.length === 1) shopGear[id] = Number(matches[0].id.slice(10));
 }
 if (mismatches.length) throw new Error('Sandbox gear differs from zpa: ' + JSON.stringify(mismatches.slice(0, 3)));
-fs.writeFileSync(path.join(root, 'game/Content/jass-gear.json'), JSON.stringify({ items: out, icons, ranges, shopGear, sets, setMembers }, null, 1) + '\n');
+fs.writeFileSync(path.join(root, 'game/Content/jass-gear.json'), JSON.stringify({ items: out, icons, ranges, wearRules, shopGear, sets, setMembers }, null, 1) + '\n');
 console.log('Checked sandbox gear against zpa, sets:', sets.length, 'members:', Object.keys(setMembers).length);
 console.log('Fixed zpa shop outputs:', Object.keys(shopGear).length);
 console.log(`jass-gear: ${out.length} items, ${out.filter(x => x.iconPath).length} with icons, ${out.filter(x => x.unmodeled).length} with unmodeled affixes`);

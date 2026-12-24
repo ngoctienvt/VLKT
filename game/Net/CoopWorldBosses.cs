@@ -198,7 +198,7 @@ public partial class CoopNetworkManager
         {
             string? id = d.IsGear ? $"map_equip_{d.Index}" : ResolveJassItem(d.Index);
             if (id == null || !Content.Items.ContainsKey(id)) { Godot.GD.Print($"[DROP] thiếu vật phẩm JASS {d.Index}"); continue; }
-            DropForEach(recipients, killer.ZoneId, id, 1,
+            DropForEach(recipients, killer, mob, id, 1,
                 mob.X + Math.Cos(2.4 + k * 1.3) * 1.3, mob.Z + Math.Sin(2.4 + k * 1.3) * 1.3);
             k++;
         }

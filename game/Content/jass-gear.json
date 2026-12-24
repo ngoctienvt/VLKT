@@ -50534,6 +50534,5318 @@
    "requirement": 112
   }
  ],
+ "wearRules": [
+  {
+   "first": 1006,
+   "last": 1006,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1007,
+   "last": 1007,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1008,
+   "last": 1008,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1009,
+   "last": 1009,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1010,
+   "last": 1010,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1011,
+   "last": 1011,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1012,
+   "last": 1012,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1013,
+   "last": 1013,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1014,
+   "last": 1014,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1015,
+   "last": 1015,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1016,
+   "last": 1016,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1017,
+   "last": 1017,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1018,
+   "last": 1018,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1019,
+   "last": 1019,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1106,
+   "last": 1107,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1108,
+   "last": 1108,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1109,
+   "last": 1109,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1110,
+   "last": 1110,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1111,
+   "last": 1111,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1112,
+   "last": 1112,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1113,
+   "last": 1113,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1114,
+   "last": 1114,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1115,
+   "last": 1115,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1116,
+   "last": 1116,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1117,
+   "last": 1117,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1118,
+   "last": 1118,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1119,
+   "last": 1119,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1120,
+   "last": 1120,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1206,
+   "last": 1207,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1208,
+   "last": 1208,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1209,
+   "last": 1209,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1210,
+   "last": 1210,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1211,
+   "last": 1211,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1212,
+   "last": 1212,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1213,
+   "last": 1213,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1214,
+   "last": 1214,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1215,
+   "last": 1215,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1216,
+   "last": 1216,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1217,
+   "last": 1217,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1218,
+   "last": 1218,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1219,
+   "last": 1219,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1220,
+   "last": 1220,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1306,
+   "last": 1307,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1308,
+   "last": 1308,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1309,
+   "last": 1309,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1310,
+   "last": 1310,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1311,
+   "last": 1312,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1313,
+   "last": 1313,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1314,
+   "last": 1314,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1315,
+   "last": 1315,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1316,
+   "last": 1316,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1317,
+   "last": 1317,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1318,
+   "last": 1318,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1319,
+   "last": 1319,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1320,
+   "last": 1320,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1321,
+   "last": 1321,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1406,
+   "last": 1407,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1408,
+   "last": 1408,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1409,
+   "last": 1409,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1410,
+   "last": 1410,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1411,
+   "last": 1412,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1413,
+   "last": 1413,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1414,
+   "last": 1414,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1415,
+   "last": 1415,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1416,
+   "last": 1416,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1417,
+   "last": 1417,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1418,
+   "last": 1418,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1419,
+   "last": 1419,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1420,
+   "last": 1420,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1421,
+   "last": 1421,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1506,
+   "last": 1507,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1508,
+   "last": 1508,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1509,
+   "last": 1509,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1510,
+   "last": 1510,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1511,
+   "last": 1511,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1512,
+   "last": 1512,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1513,
+   "last": 1513,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1514,
+   "last": 1514,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1515,
+   "last": 1515,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1516,
+   "last": 1516,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1517,
+   "last": 1517,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1518,
+   "last": 1518,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1519,
+   "last": 1519,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1520,
+   "last": 1520,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1606,
+   "last": 1607,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1608,
+   "last": 1608,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1609,
+   "last": 1609,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1610,
+   "last": 1610,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1611,
+   "last": 1611,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1612,
+   "last": 1612,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1613,
+   "last": 1613,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1614,
+   "last": 1614,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1615,
+   "last": 1615,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1616,
+   "last": 1616,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1617,
+   "last": 1617,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1618,
+   "last": 1618,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1619,
+   "last": 1619,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1620,
+   "last": 1620,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1706,
+   "last": 1707,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1708,
+   "last": 1708,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1709,
+   "last": 1709,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1710,
+   "last": 1710,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1711,
+   "last": 1711,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1712,
+   "last": 1712,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1713,
+   "last": 1713,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1714,
+   "last": 1714,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1715,
+   "last": 1715,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1716,
+   "last": 1716,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1717,
+   "last": 1717,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1718,
+   "last": 1718,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1719,
+   "last": 1719,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1720,
+   "last": 1720,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1806,
+   "last": 1807,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1808,
+   "last": 1808,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1809,
+   "last": 1809,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1810,
+   "last": 1810,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1811,
+   "last": 1812,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1813,
+   "last": 1813,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1814,
+   "last": 1814,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1815,
+   "last": 1815,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1816,
+   "last": 1816,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1817,
+   "last": 1817,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1818,
+   "last": 1818,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1819,
+   "last": 1819,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1820,
+   "last": 1820,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1821,
+   "last": 1821,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 1906,
+   "last": 1907,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 1908,
+   "last": 1908,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 1909,
+   "last": 1909,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 1910,
+   "last": 1910,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 1911,
+   "last": 1912,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 1913,
+   "last": 1913,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 1914,
+   "last": 1914,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 1915,
+   "last": 1915,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 1916,
+   "last": 1916,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 1917,
+   "last": 1918,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 1919,
+   "last": 1919,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 1920,
+   "last": 1920,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 1921,
+   "last": 1921,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 1922,
+   "last": 1922,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2006,
+   "last": 2006,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2007,
+   "last": 2007,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2008,
+   "last": 2008,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2009,
+   "last": 2009,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2010,
+   "last": 2010,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2011,
+   "last": 2011,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2012,
+   "last": 2012,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2013,
+   "last": 2013,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2014,
+   "last": 2014,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2015,
+   "last": 2015,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2016,
+   "last": 2016,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2017,
+   "last": 2017,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2018,
+   "last": 2018,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2019,
+   "last": 2019,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2106,
+   "last": 2107,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2108,
+   "last": 2108,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2109,
+   "last": 2109,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2110,
+   "last": 2110,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2111,
+   "last": 2111,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2112,
+   "last": 2112,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2113,
+   "last": 2113,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2114,
+   "last": 2114,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2115,
+   "last": 2115,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2116,
+   "last": 2116,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2117,
+   "last": 2117,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2118,
+   "last": 2118,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2119,
+   "last": 2119,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2120,
+   "last": 2120,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2206,
+   "last": 2207,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2208,
+   "last": 2208,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2209,
+   "last": 2209,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2210,
+   "last": 2210,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2211,
+   "last": 2211,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2212,
+   "last": 2212,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2213,
+   "last": 2213,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2214,
+   "last": 2214,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2215,
+   "last": 2215,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2216,
+   "last": 2216,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2217,
+   "last": 2217,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2218,
+   "last": 2218,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2219,
+   "last": 2219,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2220,
+   "last": 2220,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2306,
+   "last": 2307,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2308,
+   "last": 2308,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2309,
+   "last": 2309,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2310,
+   "last": 2310,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2311,
+   "last": 2312,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2313,
+   "last": 2313,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2314,
+   "last": 2314,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2315,
+   "last": 2315,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2316,
+   "last": 2316,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2317,
+   "last": 2317,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2318,
+   "last": 2318,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2319,
+   "last": 2319,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2320,
+   "last": 2320,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2321,
+   "last": 2321,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2406,
+   "last": 2407,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2408,
+   "last": 2408,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2409,
+   "last": 2409,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2410,
+   "last": 2410,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2411,
+   "last": 2412,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2413,
+   "last": 2413,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2414,
+   "last": 2414,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2415,
+   "last": 2415,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2416,
+   "last": 2416,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2417,
+   "last": 2417,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2418,
+   "last": 2418,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2419,
+   "last": 2419,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2420,
+   "last": 2420,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2421,
+   "last": 2421,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2506,
+   "last": 2507,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2508,
+   "last": 2508,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2509,
+   "last": 2509,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2510,
+   "last": 2510,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2511,
+   "last": 2511,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2512,
+   "last": 2512,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2513,
+   "last": 2513,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2514,
+   "last": 2514,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2515,
+   "last": 2515,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2516,
+   "last": 2516,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2517,
+   "last": 2517,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2518,
+   "last": 2518,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2519,
+   "last": 2519,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2520,
+   "last": 2520,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2606,
+   "last": 2607,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2608,
+   "last": 2608,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2609,
+   "last": 2609,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2610,
+   "last": 2610,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2611,
+   "last": 2611,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2612,
+   "last": 2612,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2613,
+   "last": 2613,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2614,
+   "last": 2614,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2615,
+   "last": 2615,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2616,
+   "last": 2616,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2617,
+   "last": 2617,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2618,
+   "last": 2618,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2619,
+   "last": 2619,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2620,
+   "last": 2620,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2706,
+   "last": 2707,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2708,
+   "last": 2708,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2709,
+   "last": 2709,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2710,
+   "last": 2710,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2711,
+   "last": 2711,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2712,
+   "last": 2712,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2713,
+   "last": 2713,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2714,
+   "last": 2714,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2715,
+   "last": 2715,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2716,
+   "last": 2716,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2717,
+   "last": 2717,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2718,
+   "last": 2718,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2719,
+   "last": 2719,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2720,
+   "last": 2720,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2806,
+   "last": 2807,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2808,
+   "last": 2808,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2809,
+   "last": 2809,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2810,
+   "last": 2810,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2811,
+   "last": 2812,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2813,
+   "last": 2813,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2814,
+   "last": 2814,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2815,
+   "last": 2815,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2816,
+   "last": 2816,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2817,
+   "last": 2817,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2818,
+   "last": 2818,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2819,
+   "last": 2819,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2820,
+   "last": 2820,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2821,
+   "last": 2821,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 2906,
+   "last": 2907,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 2908,
+   "last": 2908,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 2909,
+   "last": 2909,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 2910,
+   "last": 2910,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 2911,
+   "last": 2912,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 2913,
+   "last": 2913,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 2914,
+   "last": 2914,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 2915,
+   "last": 2915,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 2916,
+   "last": 2916,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 2917,
+   "last": 2918,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 2919,
+   "last": 2919,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 2920,
+   "last": 2920,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 2921,
+   "last": 2921,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 2922,
+   "last": 2922,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3010,
+   "last": 3012,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3013,
+   "last": 3015,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3016,
+   "last": 3018,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3019,
+   "last": 3021,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3022,
+   "last": 3024,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3025,
+   "last": 3027,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3028,
+   "last": 3030,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3031,
+   "last": 3033,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3034,
+   "last": 3036,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3037,
+   "last": 3039,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3040,
+   "last": 3042,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3043,
+   "last": 3045,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3046,
+   "last": 3048,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3049,
+   "last": 3051,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3110,
+   "last": 3112,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3113,
+   "last": 3115,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3116,
+   "last": 3118,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3119,
+   "last": 3121,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3122,
+   "last": 3124,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3125,
+   "last": 3127,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3128,
+   "last": 3130,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3131,
+   "last": 3133,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3134,
+   "last": 3136,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3137,
+   "last": 3139,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3140,
+   "last": 3142,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3143,
+   "last": 3145,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3146,
+   "last": 3148,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3149,
+   "last": 3151,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3213,
+   "last": 3216,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3217,
+   "last": 3220,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3221,
+   "last": 3224,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3225,
+   "last": 3228,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3229,
+   "last": 3232,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3233,
+   "last": 3236,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3237,
+   "last": 3240,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3241,
+   "last": 3244,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3245,
+   "last": 3248,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3249,
+   "last": 3252,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3253,
+   "last": 3256,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3257,
+   "last": 3260,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3261,
+   "last": 3264,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3265,
+   "last": 3268,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3313,
+   "last": 3316,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3317,
+   "last": 3320,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3321,
+   "last": 3324,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3325,
+   "last": 3328,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3329,
+   "last": 3332,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3333,
+   "last": 3336,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3337,
+   "last": 3340,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3341,
+   "last": 3344,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3345,
+   "last": 3348,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3349,
+   "last": 3352,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3353,
+   "last": 3356,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3357,
+   "last": 3360,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3361,
+   "last": 3364,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3365,
+   "last": 3368,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3416,
+   "last": 3420,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3421,
+   "last": 3425,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3426,
+   "last": 3430,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3431,
+   "last": 3435,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3436,
+   "last": 3440,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3441,
+   "last": 3445,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3446,
+   "last": 3450,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3451,
+   "last": 3455,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3456,
+   "last": 3460,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3461,
+   "last": 3465,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3466,
+   "last": 3470,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3471,
+   "last": 3475,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3476,
+   "last": 3480,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3481,
+   "last": 3485,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3516,
+   "last": 3520,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3521,
+   "last": 3525,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3526,
+   "last": 3530,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3531,
+   "last": 3535,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3536,
+   "last": 3540,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3541,
+   "last": 3545,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3546,
+   "last": 3550,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3551,
+   "last": 3555,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3556,
+   "last": 3560,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3561,
+   "last": 3565,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3566,
+   "last": 3570,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3571,
+   "last": 3575,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3576,
+   "last": 3580,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3581,
+   "last": 3585,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3619,
+   "last": 3624,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3625,
+   "last": 3630,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3631,
+   "last": 3636,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3637,
+   "last": 3642,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3643,
+   "last": 3648,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3649,
+   "last": 3654,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3655,
+   "last": 3660,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3661,
+   "last": 3666,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3667,
+   "last": 3672,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3673,
+   "last": 3678,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3679,
+   "last": 3684,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3685,
+   "last": 3690,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3691,
+   "last": 3696,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3697,
+   "last": 3699,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3719,
+   "last": 3724,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3725,
+   "last": 3730,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3731,
+   "last": 3736,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3737,
+   "last": 3742,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3743,
+   "last": 3748,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3749,
+   "last": 3754,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3755,
+   "last": 3760,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3761,
+   "last": 3766,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3767,
+   "last": 3772,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3773,
+   "last": 3778,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3779,
+   "last": 3784,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3785,
+   "last": 3790,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3791,
+   "last": 3796,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3797,
+   "last": 3799,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 3822,
+   "last": 3828,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 3829,
+   "last": 3835,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 3836,
+   "last": 3842,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 3843,
+   "last": 3849,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 3850,
+   "last": 3856,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 3857,
+   "last": 3863,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 3864,
+   "last": 3870,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 3871,
+   "last": 3877,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 3878,
+   "last": 3884,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 3885,
+   "last": 3891,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 3892,
+   "last": 3898,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 3899,
+   "last": 3905,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 3906,
+   "last": 3912,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 3913,
+   "last": 3919,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 4022,
+   "last": 4028,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 4029,
+   "last": 4035,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 4036,
+   "last": 4042,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 4043,
+   "last": 4049,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 4050,
+   "last": 4056,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 4057,
+   "last": 4063,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 4064,
+   "last": 4070,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 4071,
+   "last": 4077,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 4078,
+   "last": 4084,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 4085,
+   "last": 4091,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 4092,
+   "last": 4098,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 4099,
+   "last": 4105,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 4106,
+   "last": 4112,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 4113,
+   "last": 4119,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 4201,
+   "last": 4203,
+   "weaponType": 0,
+   "branch": 1
+  },
+  {
+   "first": 4204,
+   "last": 4204,
+   "weaponType": 1,
+   "branch": 1
+  },
+  {
+   "first": 4205,
+   "last": 4207,
+   "weaponType": 0,
+   "branch": 2
+  },
+  {
+   "first": 4208,
+   "last": 4208,
+   "weaponType": 2,
+   "branch": 2
+  },
+  {
+   "first": 4209,
+   "last": 4211,
+   "weaponType": 0,
+   "branch": 3
+  },
+  {
+   "first": 4212,
+   "last": 4212,
+   "weaponType": 3,
+   "branch": 3
+  },
+  {
+   "first": 4213,
+   "last": 4215,
+   "weaponType": 0,
+   "branch": 4
+  },
+  {
+   "first": 4216,
+   "last": 4216,
+   "weaponType": 4,
+   "branch": 4
+  },
+  {
+   "first": 4217,
+   "last": 4219,
+   "weaponType": 0,
+   "branch": 5
+  },
+  {
+   "first": 4220,
+   "last": 4220,
+   "weaponType": 5,
+   "branch": 5
+  },
+  {
+   "first": 4221,
+   "last": 4223,
+   "weaponType": 0,
+   "branch": 6
+  },
+  {
+   "first": 4224,
+   "last": 4224,
+   "weaponType": 6,
+   "branch": 6
+  },
+  {
+   "first": 4225,
+   "last": 4227,
+   "weaponType": 0,
+   "branch": 7
+  },
+  {
+   "first": 4228,
+   "last": 4228,
+   "weaponType": 5,
+   "branch": 7
+  },
+  {
+   "first": 4229,
+   "last": 4231,
+   "weaponType": 0,
+   "branch": 8
+  },
+  {
+   "first": 4232,
+   "last": 4232,
+   "weaponType": 7,
+   "branch": 8
+  },
+  {
+   "first": 4233,
+   "last": 4235,
+   "weaponType": 0,
+   "branch": 9
+  },
+  {
+   "first": 4236,
+   "last": 4236,
+   "weaponType": 8,
+   "branch": 9
+  },
+  {
+   "first": 4237,
+   "last": 4239,
+   "weaponType": 0,
+   "branch": 10
+  },
+  {
+   "first": 4240,
+   "last": 4240,
+   "weaponType": 1,
+   "branch": 10
+  },
+  {
+   "first": 4241,
+   "last": 4243,
+   "weaponType": 0,
+   "branch": 11
+  },
+  {
+   "first": 4244,
+   "last": 4244,
+   "weaponType": 9,
+   "branch": 11
+  },
+  {
+   "first": 4245,
+   "last": 4247,
+   "weaponType": 0,
+   "branch": 12
+  },
+  {
+   "first": 4248,
+   "last": 4248,
+   "weaponType": 10,
+   "branch": 12
+  },
+  {
+   "first": 4249,
+   "last": 4251,
+   "weaponType": 0,
+   "branch": 13
+  },
+  {
+   "first": 4252,
+   "last": 4252,
+   "weaponType": 11,
+   "branch": 13
+  },
+  {
+   "first": 4253,
+   "last": 4255,
+   "weaponType": 0,
+   "branch": 14
+  },
+  {
+   "first": 4256,
+   "last": 4256,
+   "weaponType": 12,
+   "branch": 14
+  },
+  {
+   "first": 4257,
+   "last": 4259,
+   "weaponType": 0,
+   "branch": 15
+  },
+  {
+   "first": 4260,
+   "last": 4260,
+   "weaponType": 5,
+   "branch": 15
+  },
+  {
+   "first": 4261,
+   "last": 4263,
+   "weaponType": 0,
+   "branch": 16
+  },
+  {
+   "first": 4264,
+   "last": 4264,
+   "weaponType": 13,
+   "branch": 16
+  },
+  {
+   "first": 4265,
+   "last": 4267,
+   "weaponType": 0,
+   "branch": 17
+  },
+  {
+   "first": 4268,
+   "last": 4268,
+   "weaponType": 14,
+   "branch": 17
+  },
+  {
+   "first": 4269,
+   "last": 4271,
+   "weaponType": 0,
+   "branch": 18
+  },
+  {
+   "first": 4272,
+   "last": 4272,
+   "weaponType": 7,
+   "branch": 18
+  },
+  {
+   "first": 4273,
+   "last": 4275,
+   "weaponType": 0,
+   "branch": 19
+  },
+  {
+   "first": 4276,
+   "last": 4276,
+   "weaponType": 12,
+   "branch": 19
+  },
+  {
+   "first": 4306,
+   "last": 4307,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 4308,
+   "last": 4308,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 4309,
+   "last": 4309,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 4310,
+   "last": 4310,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 4311,
+   "last": 4311,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 4312,
+   "last": 4312,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 4313,
+   "last": 4313,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 4314,
+   "last": 4314,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 4315,
+   "last": 4315,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 4316,
+   "last": 4316,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 4317,
+   "last": 4317,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 4318,
+   "last": 4318,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 4319,
+   "last": 4319,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 4320,
+   "last": 4320,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 4321,
+   "last": 4321,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 4701,
+   "last": 4704,
+   "weaponType": 0,
+   "branch": 1
+  },
+  {
+   "first": 4705,
+   "last": 4705,
+   "weaponType": 1,
+   "branch": 1
+  },
+  {
+   "first": 4706,
+   "last": 4709,
+   "weaponType": 0,
+   "branch": 2
+  },
+  {
+   "first": 4710,
+   "last": 4710,
+   "weaponType": 2,
+   "branch": 2
+  },
+  {
+   "first": 4711,
+   "last": 4714,
+   "weaponType": 0,
+   "branch": 3
+  },
+  {
+   "first": 4715,
+   "last": 4715,
+   "weaponType": 3,
+   "branch": 3
+  },
+  {
+   "first": 4716,
+   "last": 4719,
+   "weaponType": 0,
+   "branch": 4
+  },
+  {
+   "first": 4720,
+   "last": 4720,
+   "weaponType": 4,
+   "branch": 4
+  },
+  {
+   "first": 4721,
+   "last": 4724,
+   "weaponType": 0,
+   "branch": 5
+  },
+  {
+   "first": 4725,
+   "last": 4725,
+   "weaponType": 5,
+   "branch": 5
+  },
+  {
+   "first": 4726,
+   "last": 4729,
+   "weaponType": 0,
+   "branch": 6
+  },
+  {
+   "first": 4730,
+   "last": 4730,
+   "weaponType": 6,
+   "branch": 6
+  },
+  {
+   "first": 4731,
+   "last": 4734,
+   "weaponType": 0,
+   "branch": 7
+  },
+  {
+   "first": 4735,
+   "last": 4735,
+   "weaponType": 5,
+   "branch": 7
+  },
+  {
+   "first": 4736,
+   "last": 4739,
+   "weaponType": 0,
+   "branch": 8
+  },
+  {
+   "first": 4740,
+   "last": 4740,
+   "weaponType": 7,
+   "branch": 8
+  },
+  {
+   "first": 4741,
+   "last": 4744,
+   "weaponType": 0,
+   "branch": 9
+  },
+  {
+   "first": 4745,
+   "last": 4745,
+   "weaponType": 8,
+   "branch": 9
+  },
+  {
+   "first": 4746,
+   "last": 4749,
+   "weaponType": 0,
+   "branch": 10
+  },
+  {
+   "first": 4750,
+   "last": 4750,
+   "weaponType": 1,
+   "branch": 10
+  },
+  {
+   "first": 4751,
+   "last": 4754,
+   "weaponType": 0,
+   "branch": 11
+  },
+  {
+   "first": 4755,
+   "last": 4755,
+   "weaponType": 9,
+   "branch": 11
+  },
+  {
+   "first": 4756,
+   "last": 4759,
+   "weaponType": 0,
+   "branch": 12
+  },
+  {
+   "first": 4760,
+   "last": 4760,
+   "weaponType": 10,
+   "branch": 12
+  },
+  {
+   "first": 4761,
+   "last": 4764,
+   "weaponType": 0,
+   "branch": 13
+  },
+  {
+   "first": 4765,
+   "last": 4765,
+   "weaponType": 11,
+   "branch": 13
+  },
+  {
+   "first": 4766,
+   "last": 4769,
+   "weaponType": 0,
+   "branch": 14
+  },
+  {
+   "first": 4770,
+   "last": 4770,
+   "weaponType": 12,
+   "branch": 14
+  },
+  {
+   "first": 4771,
+   "last": 4774,
+   "weaponType": 0,
+   "branch": 15
+  },
+  {
+   "first": 4775,
+   "last": 4775,
+   "weaponType": 5,
+   "branch": 15
+  },
+  {
+   "first": 4776,
+   "last": 4779,
+   "weaponType": 0,
+   "branch": 16
+  },
+  {
+   "first": 4780,
+   "last": 4780,
+   "weaponType": 13,
+   "branch": 16
+  },
+  {
+   "first": 4781,
+   "last": 4784,
+   "weaponType": 0,
+   "branch": 17
+  },
+  {
+   "first": 4785,
+   "last": 4785,
+   "weaponType": 14,
+   "branch": 17
+  },
+  {
+   "first": 4786,
+   "last": 4789,
+   "weaponType": 0,
+   "branch": 18
+  },
+  {
+   "first": 4790,
+   "last": 4790,
+   "weaponType": 7,
+   "branch": 18
+  },
+  {
+   "first": 4791,
+   "last": 4794,
+   "weaponType": 0,
+   "branch": 19
+  },
+  {
+   "first": 4795,
+   "last": 4795,
+   "weaponType": 12,
+   "branch": 19
+  },
+  {
+   "first": 4901,
+   "last": 4901,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 4902,
+   "last": 4902,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 4903,
+   "last": 4903,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 4904,
+   "last": 4904,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 4905,
+   "last": 4905,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 4906,
+   "last": 4906,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 4907,
+   "last": 4907,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 4908,
+   "last": 4908,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 4909,
+   "last": 4909,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 4910,
+   "last": 4910,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 4911,
+   "last": 4911,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 4912,
+   "last": 4912,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 4913,
+   "last": 4913,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 4914,
+   "last": 4914,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 4915,
+   "last": 4915,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 4916,
+   "last": 4916,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 4917,
+   "last": 4917,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 4918,
+   "last": 4918,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 5413,
+   "last": 5413,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 5414,
+   "last": 5414,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 5415,
+   "last": 5415,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 5416,
+   "last": 5416,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 5417,
+   "last": 5417,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 5418,
+   "last": 5418,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 5419,
+   "last": 5419,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 5420,
+   "last": 5420,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 5421,
+   "last": 5421,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 5422,
+   "last": 5422,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 5423,
+   "last": 5423,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 5424,
+   "last": 5424,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 5425,
+   "last": 5425,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 5426,
+   "last": 5426,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 5427,
+   "last": 5427,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 5428,
+   "last": 5428,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 5429,
+   "last": 5429,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 5430,
+   "last": 5430,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 5431,
+   "last": 5431,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 5501,
+   "last": 5504,
+   "weaponType": 0,
+   "branch": 1
+  },
+  {
+   "first": 5505,
+   "last": 5505,
+   "weaponType": 1,
+   "branch": 1
+  },
+  {
+   "first": 5506,
+   "last": 5509,
+   "weaponType": 0,
+   "branch": 2
+  },
+  {
+   "first": 5510,
+   "last": 5510,
+   "weaponType": 2,
+   "branch": 2
+  },
+  {
+   "first": 5511,
+   "last": 5514,
+   "weaponType": 0,
+   "branch": 3
+  },
+  {
+   "first": 5515,
+   "last": 5515,
+   "weaponType": 3,
+   "branch": 3
+  },
+  {
+   "first": 5516,
+   "last": 5519,
+   "weaponType": 0,
+   "branch": 4
+  },
+  {
+   "first": 5520,
+   "last": 5520,
+   "weaponType": 4,
+   "branch": 4
+  },
+  {
+   "first": 5521,
+   "last": 5524,
+   "weaponType": 0,
+   "branch": 5
+  },
+  {
+   "first": 5525,
+   "last": 5525,
+   "weaponType": 5,
+   "branch": 5
+  },
+  {
+   "first": 5526,
+   "last": 5529,
+   "weaponType": 0,
+   "branch": 6
+  },
+  {
+   "first": 5530,
+   "last": 5530,
+   "weaponType": 6,
+   "branch": 6
+  },
+  {
+   "first": 5531,
+   "last": 5534,
+   "weaponType": 0,
+   "branch": 7
+  },
+  {
+   "first": 5535,
+   "last": 5535,
+   "weaponType": 5,
+   "branch": 7
+  },
+  {
+   "first": 5536,
+   "last": 5539,
+   "weaponType": 0,
+   "branch": 8
+  },
+  {
+   "first": 5540,
+   "last": 5540,
+   "weaponType": 7,
+   "branch": 8
+  },
+  {
+   "first": 5541,
+   "last": 5544,
+   "weaponType": 0,
+   "branch": 9
+  },
+  {
+   "first": 5545,
+   "last": 5545,
+   "weaponType": 8,
+   "branch": 9
+  },
+  {
+   "first": 5546,
+   "last": 5549,
+   "weaponType": 0,
+   "branch": 10
+  },
+  {
+   "first": 5550,
+   "last": 5550,
+   "weaponType": 1,
+   "branch": 10
+  },
+  {
+   "first": 5551,
+   "last": 5554,
+   "weaponType": 0,
+   "branch": 11
+  },
+  {
+   "first": 5555,
+   "last": 5555,
+   "weaponType": 9,
+   "branch": 11
+  },
+  {
+   "first": 5556,
+   "last": 5559,
+   "weaponType": 0,
+   "branch": 12
+  },
+  {
+   "first": 5560,
+   "last": 5560,
+   "weaponType": 10,
+   "branch": 12
+  },
+  {
+   "first": 5561,
+   "last": 5564,
+   "weaponType": 0,
+   "branch": 13
+  },
+  {
+   "first": 5565,
+   "last": 5565,
+   "weaponType": 11,
+   "branch": 13
+  },
+  {
+   "first": 5566,
+   "last": 5569,
+   "weaponType": 0,
+   "branch": 14
+  },
+  {
+   "first": 5570,
+   "last": 5570,
+   "weaponType": 12,
+   "branch": 14
+  },
+  {
+   "first": 5571,
+   "last": 5574,
+   "weaponType": 0,
+   "branch": 15
+  },
+  {
+   "first": 5575,
+   "last": 5575,
+   "weaponType": 5,
+   "branch": 15
+  },
+  {
+   "first": 5576,
+   "last": 5579,
+   "weaponType": 0,
+   "branch": 16
+  },
+  {
+   "first": 5580,
+   "last": 5580,
+   "weaponType": 13,
+   "branch": 16
+  },
+  {
+   "first": 5581,
+   "last": 5584,
+   "weaponType": 0,
+   "branch": 17
+  },
+  {
+   "first": 5585,
+   "last": 5585,
+   "weaponType": 14,
+   "branch": 17
+  },
+  {
+   "first": 5586,
+   "last": 5589,
+   "weaponType": 0,
+   "branch": 18
+  },
+  {
+   "first": 5590,
+   "last": 5590,
+   "weaponType": 7,
+   "branch": 18
+  },
+  {
+   "first": 5591,
+   "last": 5594,
+   "weaponType": 0,
+   "branch": 19
+  },
+  {
+   "first": 5595,
+   "last": 5595,
+   "weaponType": 12,
+   "branch": 19
+  },
+  {
+   "first": 6101,
+   "last": 6101,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6102,
+   "last": 6102,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 6103,
+   "last": 6103,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 6104,
+   "last": 6104,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 6105,
+   "last": 6105,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6106,
+   "last": 6106,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 6107,
+   "last": 6107,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6108,
+   "last": 6108,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6109,
+   "last": 6109,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 6110,
+   "last": 6110,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6111,
+   "last": 6111,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 6112,
+   "last": 6112,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 6113,
+   "last": 6113,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 6114,
+   "last": 6114,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6115,
+   "last": 6115,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 6116,
+   "last": 6116,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 6117,
+   "last": 6117,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6118,
+   "last": 6118,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6201,
+   "last": 6201,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6202,
+   "last": 6202,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 6203,
+   "last": 6203,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 6204,
+   "last": 6204,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 6205,
+   "last": 6205,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6206,
+   "last": 6206,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 6207,
+   "last": 6207,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6208,
+   "last": 6208,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6209,
+   "last": 6209,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 6210,
+   "last": 6210,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6211,
+   "last": 6211,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 6212,
+   "last": 6212,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 6213,
+   "last": 6213,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 6214,
+   "last": 6214,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6215,
+   "last": 6215,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 6216,
+   "last": 6216,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 6217,
+   "last": 6217,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6218,
+   "last": 6218,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6313,
+   "last": 6313,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6314,
+   "last": 6314,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 6315,
+   "last": 6315,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 6316,
+   "last": 6316,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 6317,
+   "last": 6317,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6318,
+   "last": 6318,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 6319,
+   "last": 6319,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6320,
+   "last": 6320,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6321,
+   "last": 6321,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 6322,
+   "last": 6322,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6323,
+   "last": 6323,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 6324,
+   "last": 6324,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 6325,
+   "last": 6325,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 6326,
+   "last": 6326,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6327,
+   "last": 6327,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6328,
+   "last": 6328,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 6329,
+   "last": 6329,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 6330,
+   "last": 6330,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6331,
+   "last": 6331,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6711,
+   "last": 6712,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6713,
+   "last": 6713,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 6714,
+   "last": 6714,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 6715,
+   "last": 6715,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 6716,
+   "last": 6718,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6719,
+   "last": 6719,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 6720,
+   "last": 6720,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6721,
+   "last": 6721,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 6722,
+   "last": 6722,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 6723,
+   "last": 6723,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 6724,
+   "last": 6724,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 6725,
+   "last": 6725,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6726,
+   "last": 6726,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 6727,
+   "last": 6727,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 6728,
+   "last": 6728,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6729,
+   "last": 6729,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6811,
+   "last": 6812,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6813,
+   "last": 6813,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 6814,
+   "last": 6814,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 6815,
+   "last": 6815,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 6816,
+   "last": 6818,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6819,
+   "last": 6819,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 6820,
+   "last": 6820,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6821,
+   "last": 6821,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 6822,
+   "last": 6822,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 6823,
+   "last": 6823,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 6824,
+   "last": 6824,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 6825,
+   "last": 6825,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6826,
+   "last": 6826,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 6827,
+   "last": 6827,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 6828,
+   "last": 6828,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6829,
+   "last": 6829,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6911,
+   "last": 6912,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 6913,
+   "last": 6913,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 6914,
+   "last": 6914,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 6915,
+   "last": 6915,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 6916,
+   "last": 6918,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 6919,
+   "last": 6919,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 6920,
+   "last": 6920,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6921,
+   "last": 6921,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 6922,
+   "last": 6922,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 6923,
+   "last": 6923,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 6924,
+   "last": 6924,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 6925,
+   "last": 6925,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 6926,
+   "last": 6926,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 6927,
+   "last": 6927,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 6928,
+   "last": 6928,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 6929,
+   "last": 6929,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7113,
+   "last": 7113,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 7114,
+   "last": 7114,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 7115,
+   "last": 7115,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 7116,
+   "last": 7116,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 7117,
+   "last": 7117,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7118,
+   "last": 7118,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 7119,
+   "last": 7119,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7120,
+   "last": 7120,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7121,
+   "last": 7121,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 7122,
+   "last": 7122,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 7123,
+   "last": 7123,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 7124,
+   "last": 7124,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 7125,
+   "last": 7125,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 7126,
+   "last": 7126,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7127,
+   "last": 7127,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7128,
+   "last": 7128,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 7129,
+   "last": 7129,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 7130,
+   "last": 7130,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7131,
+   "last": 7131,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7301,
+   "last": 7302,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 7303,
+   "last": 7303,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 7304,
+   "last": 7304,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 7305,
+   "last": 7305,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 7306,
+   "last": 7307,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7308,
+   "last": 7308,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 7309,
+   "last": 7309,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7310,
+   "last": 7310,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 7311,
+   "last": 7311,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 7312,
+   "last": 7312,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 7313,
+   "last": 7313,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 7314,
+   "last": 7314,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7315,
+   "last": 7315,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 7316,
+   "last": 7316,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 7317,
+   "last": 7317,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7401,
+   "last": 7401,
+   "weaponType": 1,
+   "branch": 1
+  },
+  {
+   "first": 7402,
+   "last": 7402,
+   "weaponType": 2,
+   "branch": 2
+  },
+  {
+   "first": 7403,
+   "last": 7403,
+   "weaponType": 3,
+   "branch": 3
+  },
+  {
+   "first": 7404,
+   "last": 7404,
+   "weaponType": 4,
+   "branch": 4
+  },
+  {
+   "first": 7405,
+   "last": 7405,
+   "weaponType": 5,
+   "branch": 5
+  },
+  {
+   "first": 7406,
+   "last": 7406,
+   "weaponType": 6,
+   "branch": 6
+  },
+  {
+   "first": 7407,
+   "last": 7407,
+   "weaponType": 5,
+   "branch": 7
+  },
+  {
+   "first": 7408,
+   "last": 7408,
+   "weaponType": 7,
+   "branch": 8
+  },
+  {
+   "first": 7409,
+   "last": 7409,
+   "weaponType": 8,
+   "branch": 9
+  },
+  {
+   "first": 7410,
+   "last": 7410,
+   "weaponType": 1,
+   "branch": 10
+  },
+  {
+   "first": 7411,
+   "last": 7411,
+   "weaponType": 9,
+   "branch": 11
+  },
+  {
+   "first": 7412,
+   "last": 7412,
+   "weaponType": 10,
+   "branch": 12
+  },
+  {
+   "first": 7413,
+   "last": 7413,
+   "weaponType": 11,
+   "branch": 13
+  },
+  {
+   "first": 7414,
+   "last": 7414,
+   "weaponType": 12,
+   "branch": 14
+  },
+  {
+   "first": 7415,
+   "last": 7415,
+   "weaponType": 5,
+   "branch": 15
+  },
+  {
+   "first": 7416,
+   "last": 7416,
+   "weaponType": 13,
+   "branch": 16
+  },
+  {
+   "first": 7417,
+   "last": 7417,
+   "weaponType": 14,
+   "branch": 17
+  },
+  {
+   "first": 7418,
+   "last": 7418,
+   "weaponType": 7,
+   "branch": 18
+  },
+  {
+   "first": 7419,
+   "last": 7419,
+   "weaponType": 12,
+   "branch": 19
+  },
+  {
+   "first": 7501,
+   "last": 7501,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 7502,
+   "last": 7502,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 7503,
+   "last": 7503,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 7504,
+   "last": 7504,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 7505,
+   "last": 7505,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7506,
+   "last": 7506,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 7507,
+   "last": 7507,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7508,
+   "last": 7508,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7509,
+   "last": 7509,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 7510,
+   "last": 7510,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 7511,
+   "last": 7511,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 7512,
+   "last": 7512,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 7513,
+   "last": 7513,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 7514,
+   "last": 7514,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7515,
+   "last": 7515,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 7516,
+   "last": 7516,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 7517,
+   "last": 7517,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7518,
+   "last": 7518,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7813,
+   "last": 7813,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 7814,
+   "last": 7814,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 7815,
+   "last": 7815,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 7816,
+   "last": 7816,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 7817,
+   "last": 7817,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7818,
+   "last": 7818,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 7819,
+   "last": 7819,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7820,
+   "last": 7820,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7821,
+   "last": 7821,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 7822,
+   "last": 7822,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 7823,
+   "last": 7823,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 7824,
+   "last": 7824,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 7825,
+   "last": 7825,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 7826,
+   "last": 7826,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7827,
+   "last": 7827,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 7828,
+   "last": 7828,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 7829,
+   "last": 7829,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 7830,
+   "last": 7830,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 7831,
+   "last": 7831,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 7901,
+   "last": 7905,
+   "weaponType": 0,
+   "branch": 1
+  },
+  {
+   "first": 7906,
+   "last": 7910,
+   "weaponType": 0,
+   "branch": 2
+  },
+  {
+   "first": 7911,
+   "last": 7915,
+   "weaponType": 0,
+   "branch": 3
+  },
+  {
+   "first": 7916,
+   "last": 7920,
+   "weaponType": 0,
+   "branch": 4
+  },
+  {
+   "first": 7921,
+   "last": 7925,
+   "weaponType": 0,
+   "branch": 5
+  },
+  {
+   "first": 7926,
+   "last": 7930,
+   "weaponType": 0,
+   "branch": 6
+  },
+  {
+   "first": 7931,
+   "last": 7935,
+   "weaponType": 0,
+   "branch": 7
+  },
+  {
+   "first": 7936,
+   "last": 7940,
+   "weaponType": 0,
+   "branch": 8
+  },
+  {
+   "first": 7941,
+   "last": 7945,
+   "weaponType": 0,
+   "branch": 9
+  },
+  {
+   "first": 7946,
+   "last": 7950,
+   "weaponType": 0,
+   "branch": 10
+  },
+  {
+   "first": 7951,
+   "last": 7955,
+   "weaponType": 0,
+   "branch": 11
+  },
+  {
+   "first": 7956,
+   "last": 7960,
+   "weaponType": 0,
+   "branch": 12
+  },
+  {
+   "first": 7961,
+   "last": 7965,
+   "weaponType": 0,
+   "branch": 13
+  },
+  {
+   "first": 7966,
+   "last": 7970,
+   "weaponType": 0,
+   "branch": 14
+  },
+  {
+   "first": 7971,
+   "last": 7975,
+   "weaponType": 0,
+   "branch": 15
+  },
+  {
+   "first": 7976,
+   "last": 7980,
+   "weaponType": 0,
+   "branch": 16
+  },
+  {
+   "first": 7981,
+   "last": 7985,
+   "weaponType": 0,
+   "branch": 17
+  },
+  {
+   "first": 7986,
+   "last": 7990,
+   "weaponType": 0,
+   "branch": 18
+  },
+  {
+   "first": 7991,
+   "last": 7995,
+   "weaponType": 0,
+   "branch": 19
+  },
+  {
+   "first": 8101,
+   "last": 8101,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 8102,
+   "last": 8102,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 8103,
+   "last": 8103,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 8104,
+   "last": 8104,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 8105,
+   "last": 8105,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 8106,
+   "last": 8106,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 8107,
+   "last": 8107,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 8108,
+   "last": 8108,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 8109,
+   "last": 8109,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 8110,
+   "last": 8110,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 8111,
+   "last": 8111,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 8112,
+   "last": 8112,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 8113,
+   "last": 8113,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 8114,
+   "last": 8114,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 8115,
+   "last": 8115,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 8116,
+   "last": 8116,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 8117,
+   "last": 8117,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 8118,
+   "last": 8118,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 8201,
+   "last": 8201,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 8202,
+   "last": 8202,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 8203,
+   "last": 8203,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 8204,
+   "last": 8204,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 8205,
+   "last": 8205,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 8206,
+   "last": 8206,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 8207,
+   "last": 8207,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 8208,
+   "last": 8208,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 8209,
+   "last": 8209,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 8210,
+   "last": 8210,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 8211,
+   "last": 8211,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 8212,
+   "last": 8212,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 8213,
+   "last": 8213,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 8214,
+   "last": 8214,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 8215,
+   "last": 8215,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 8216,
+   "last": 8216,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 8217,
+   "last": 8217,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 8218,
+   "last": 8218,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 8301,
+   "last": 8301,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 8302,
+   "last": 8302,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 8303,
+   "last": 8303,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 8304,
+   "last": 8304,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 8305,
+   "last": 8305,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 8306,
+   "last": 8306,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 8307,
+   "last": 8307,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 8308,
+   "last": 8308,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 8309,
+   "last": 8309,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 8310,
+   "last": 8310,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 8311,
+   "last": 8311,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 8312,
+   "last": 8312,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 8313,
+   "last": 8313,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 8314,
+   "last": 8314,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 8315,
+   "last": 8315,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 8316,
+   "last": 8316,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 8511,
+   "last": 8512,
+   "weaponType": 1,
+   "branch": 0
+  },
+  {
+   "first": 8513,
+   "last": 8513,
+   "weaponType": 2,
+   "branch": 0
+  },
+  {
+   "first": 8514,
+   "last": 8514,
+   "weaponType": 3,
+   "branch": 0
+  },
+  {
+   "first": 8515,
+   "last": 8515,
+   "weaponType": 4,
+   "branch": 0
+  },
+  {
+   "first": 8516,
+   "last": 8518,
+   "weaponType": 5,
+   "branch": 0
+  },
+  {
+   "first": 8519,
+   "last": 8519,
+   "weaponType": 6,
+   "branch": 0
+  },
+  {
+   "first": 8520,
+   "last": 8520,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 8521,
+   "last": 8521,
+   "weaponType": 8,
+   "branch": 0
+  },
+  {
+   "first": 8522,
+   "last": 8522,
+   "weaponType": 9,
+   "branch": 0
+  },
+  {
+   "first": 8523,
+   "last": 8523,
+   "weaponType": 10,
+   "branch": 0
+  },
+  {
+   "first": 8524,
+   "last": 8524,
+   "weaponType": 11,
+   "branch": 0
+  },
+  {
+   "first": 8525,
+   "last": 8525,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 8526,
+   "last": 8526,
+   "weaponType": 13,
+   "branch": 0
+  },
+  {
+   "first": 8527,
+   "last": 8527,
+   "weaponType": 14,
+   "branch": 0
+  },
+  {
+   "first": 8528,
+   "last": 8528,
+   "weaponType": 7,
+   "branch": 0
+  },
+  {
+   "first": 8529,
+   "last": 8529,
+   "weaponType": 12,
+   "branch": 0
+  },
+  {
+   "first": 8601,
+   "last": 8601,
+   "weaponType": 1,
+   "branch": 1
+  },
+  {
+   "first": 8602,
+   "last": 8602,
+   "weaponType": 2,
+   "branch": 2
+  },
+  {
+   "first": 8603,
+   "last": 8603,
+   "weaponType": 3,
+   "branch": 3
+  },
+  {
+   "first": 8604,
+   "last": 8604,
+   "weaponType": 4,
+   "branch": 4
+  },
+  {
+   "first": 8605,
+   "last": 8605,
+   "weaponType": 5,
+   "branch": 5
+  },
+  {
+   "first": 8606,
+   "last": 8606,
+   "weaponType": 6,
+   "branch": 6
+  },
+  {
+   "first": 8607,
+   "last": 8607,
+   "weaponType": 5,
+   "branch": 7
+  },
+  {
+   "first": 8608,
+   "last": 8608,
+   "weaponType": 7,
+   "branch": 8
+  },
+  {
+   "first": 8609,
+   "last": 8609,
+   "weaponType": 8,
+   "branch": 9
+  },
+  {
+   "first": 8610,
+   "last": 8610,
+   "weaponType": 1,
+   "branch": 10
+  },
+  {
+   "first": 8611,
+   "last": 8611,
+   "weaponType": 9,
+   "branch": 11
+  },
+  {
+   "first": 8612,
+   "last": 8612,
+   "weaponType": 10,
+   "branch": 12
+  },
+  {
+   "first": 8613,
+   "last": 8613,
+   "weaponType": 11,
+   "branch": 13
+  },
+  {
+   "first": 8614,
+   "last": 8614,
+   "weaponType": 12,
+   "branch": 14
+  },
+  {
+   "first": 8615,
+   "last": 8615,
+   "weaponType": 5,
+   "branch": 15
+  },
+  {
+   "first": 8616,
+   "last": 8616,
+   "weaponType": 13,
+   "branch": 16
+  },
+  {
+   "first": 8617,
+   "last": 8617,
+   "weaponType": 14,
+   "branch": 17
+  },
+  {
+   "first": 8618,
+   "last": 8618,
+   "weaponType": 7,
+   "branch": 18
+  },
+  {
+   "first": 8619,
+   "last": 8619,
+   "weaponType": 12,
+   "branch": 19
+  }
+ ],
  "shopGear": {
   "126": 4201,
   "127": 4202,

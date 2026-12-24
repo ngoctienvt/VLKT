@@ -40,8 +40,8 @@ public partial class ConfirmDialog : Control
         AddChild(center);
     }
 
-    public static void Ask(string message, Action onYes, string yesText = "Đồng ý", Action? onNo = null, string noText = "Huỷ", bool closeOnYes = true)
-        => Instance?.Open(message, onYes, yesText, onNo, noText, closeOnYes);
+    public static void Ask(string message, Action onYes, string yesText = "Đồng ý", Action? onNo = null, string noText = "Huỷ", bool closeOnYes = true, bool clickOnly = false)
+        => Instance?.Open(message, onYes, yesText, onNo, noText, closeOnYes, clickOnly);
 
     public static void UpdatePrompt(string message, bool? yesDisabled = null, string? yesText = null)
         => Instance?.ApplyUpdate(message, yesDisabled, yesText);
@@ -56,18 +56,21 @@ public partial class ConfirmDialog : Control
     }
 
     private bool _closeOnYes = true;
+    /// <summary>Hộp thoại tự bật lên giữa trận: Enter và phím cách không được tính là đồng ý.</summary>
+    private bool _clickOnly;
 
-    private void Open(string message, Action onYes, string yesText, Action? onNo, string noText, bool closeOnYes)
+    private void Open(string message, Action onYes, string yesText, Action? onNo, string noText, bool closeOnYes, bool clickOnly)
     {
         _msg.Text = message;
         _yes.Text = yesText;
         _yes.Disabled = false;
         _no.Text = noText;
         _closeOnYes = closeOnYes;
+        _clickOnly = clickOnly;
         _onYes = onYes;
         _onNo = onNo;
         Visible = true;
-        _yes.GrabFocus();
+        if (!clickOnly) _yes.GrabFocus();
     }
 
     private void ApplyUpdate(string message, bool? yesDisabled, string? yesText)
@@ -98,6 +101,6 @@ public partial class ConfirmDialog : Control
         if (!Visible || e is not InputEventKey { Pressed: true, Echo: false } k) return;
         var vp = GetViewport();   // lấy trước: hành động xác nhận có thể nạp lại cả cảnh (thoát ra menu chính)
         if (k.Keycode == Key.Escape) { Close(false); vp.SetInputAsHandled(); }
-        else if (k.Keycode is Key.Enter or Key.KpEnter) { Close(true); vp.SetInputAsHandled(); }
+        else if (!_clickOnly && k.Keycode is (Key.Enter or Key.KpEnter)) { Close(true); vp.SetInputAsHandled(); }
     }
 }

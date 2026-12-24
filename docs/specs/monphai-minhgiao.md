@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | Minh Giáo Thánh Chiến | `MGTC` | 19 | Đao | +1 Ngoại công / Sức mạnh (tổng 3/SM) | `hero_minhgiaothanhchien2.glb` |
 | Minh Giáo Trận Binh | `MGTB` | 18 | Bút | +1 Nội kích / Thân pháp | `hero_minhgiaotranbinh4.glb` |
-| Minh Giáo Huyết Nhân | *(chưa có nguồn trong map gốc)* | — | — | Dùng chung bộ `MGTC` theo quyết định người dùng | `hero_minhgiaothanhchien2.glb` |
+| Minh Giáo Huyết Nhân | *(chưa có nguồn trong map gốc)* | 19 (theo Thánh Chiến) | Đao | Dùng chung bộ `MGTC` theo quyết định người dùng | `hero_minhgiaothanhchien2.glb` |
 
 ## 2. Nhánh Thánh Chiến (`MGTC` — `minh_giao_01..13`)
 

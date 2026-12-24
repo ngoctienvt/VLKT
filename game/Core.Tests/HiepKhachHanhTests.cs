@@ -34,13 +34,13 @@ public class HiepKhachHanhTests
         st.Points = 79;
         Assert.False(HiepKhachHanhRules.Claim(env, st, 2, 48).Ok);   // sai thứ tự
         Assert.True(HiepKhachHanhRules.Claim(env, st, 1, 48).Ok);
-        Assert.Equal(80_000, env.Prog.TichLuy);
-        Assert.Equal(80_000, env.Prog.TuQuangPoints);
+        Assert.Equal(160_000, env.Prog.TichLuy);
+        Assert.Equal(160_000, env.Prog.TuQuangPoints);
         Assert.Equal(400_000, env.Inv.Gold * 1000 + env.Inv.Silver);
         Assert.True(HiepKhachHanhRules.Claim(env, st, 2, 48).Ok);
         Assert.Equal(1, env.CountItem(0x1EE));
-        Assert.Equal(600_000, env.Prog.ChanKhi);
-        Assert.Equal(60_000, env.Prog.CongTrang);
+        Assert.Equal(1_200_000, env.Prog.ChanKhi);
+        Assert.Equal(120_000, env.Prog.CongTrang);
         Assert.False(HiepKhachHanhRules.Claim(env, st, 3, 48).Ok);   // 79 < 80
         st.Points = 80;
         Assert.True(HiepKhachHanhRules.Claim(env, st, 3, 48).Ok);

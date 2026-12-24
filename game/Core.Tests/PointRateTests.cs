@@ -7,8 +7,8 @@ public class PointRateTests
     private static readonly Lazy<ContentDatabase> Db = new(() => ContentDatabase.LoadFromDirectory(TestPaths.ContentDir));
 
     [Theory]
-    [InlineData("su_mon", 20)] [InlineData("tang_kiem", 20)] [InlineData("tu_quang", 20)] [InlineData("cong_trang", 20)]
-    [InlineData("quan_cong", 20)] [InlineData("hiep_nghia", 20)] [InlineData("su_kien", 20)]
+    [InlineData("su_mon", 40)] [InlineData("tang_kiem", 40)] [InlineData("tu_quang", 40)] [InlineData("cong_trang", 40)]
+    [InlineData("quan_cong", 40)] [InlineData("hiep_nghia", 40)] [InlineData("su_kien", 40)]
     [InlineData("moc_nhan", 10)] [InlineData("hoat_bat", 10)] [InlineData("ngan_quy", 10)] [InlineData("ngu_sac", 10)]
     public void Earned_points_use_the_rate_of_their_kind(string key, int received)
     {
@@ -32,11 +32,11 @@ public class PointRateTests
     }
 
     [Theory]
-    [InlineData("5 vàng hoặc 1000 công trạng", "5 vàng hoặc 2000 công trạng")]
-    [InlineData("500-1000 tích lũy tử quang các, 3000 chân khí", "1000-2000 tích lũy tử quang các, 6000 chân khí")]
-    [InlineData("60.000 chân khí và 1.000 danh vọng", "120.000 chân khí và 2.000 danh vọng")]
-    [InlineData("tăng thêm chân khí: 10000 + 4000 x cấp chuyển sinh", "tăng thêm chân khí: 20000 + 8000 x cấp chuyển sinh")]
-    [InlineData("đổi lấy 100 điểm cống hiến bang hội", "đổi lấy 200 điểm cống hiến bang hội")]
+    [InlineData("5 vàng hoặc 1000 công trạng", "5 vàng hoặc 4000 công trạng")]
+    [InlineData("500-1000 tích lũy tử quang các, 3000 chân khí", "2000-4000 tích lũy tử quang các, 12000 chân khí")]
+    [InlineData("60.000 chân khí và 1.000 danh vọng", "240.000 chân khí và 4.000 danh vọng")]
+    [InlineData("tăng thêm chân khí: 10000 + 4000 x cấp chuyển sinh", "tăng thêm chân khí: 40000 + 16000 x cấp chuyển sinh")]
+    [InlineData("đổi lấy 100 điểm cống hiến bang hội", "đổi lấy 400 điểm cống hiến bang hội")]
     [InlineData("Khí Hải thêm 20.000 chân khí", "Khí Hải thêm 20.000 chân khí")]
     [InlineData("nhận được 10 Hiệp Nghĩa Chi Chứng", "nhận được 10 Hiệp Nghĩa Chi Chứng")]
     [InlineData("danh vọng đạt 10000", "danh vọng đạt 10000")]
@@ -46,9 +46,9 @@ public class PointRateTests
     public void Loaded_rewards_are_scaled_once_and_prices_stay()
     {
         var slots = Db.Value.NpcCatalog.ShopSlots;
-        Assert.Contains("- 4000 chân khí\n- 200 danh vọng\n- 2000 công trạng", slots["115"].TooltipBbcode);
-        Assert.Contains("1600 điểm công trạng", slots["30"].TooltipBbcode);
-        Assert.Contains("400000 chân khí", slots["68"].TooltipBbcode);
+        Assert.Contains("- 8000 chân khí\n- 400 danh vọng\n- 4000 công trạng", slots["115"].TooltipBbcode);
+        Assert.Contains("3200 điểm công trạng", slots["30"].TooltipBbcode);
+        Assert.Contains("800000 chân khí", slots["68"].TooltipBbcode);
         Assert.Contains("- 100 điểm sự kiện", slots["540"].TooltipBbcode);
         Assert.Contains("40000 tích lũy Tàng Kiếm", slots["349"].TooltipBbcode);
         Assert.Contains("9000 điểm tích lũy Tàng Kiếm", slots["588"].TooltipBbcode);

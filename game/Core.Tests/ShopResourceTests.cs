@@ -485,7 +485,7 @@ public class ShopResourceTests
         InventoryCapacityTests.Fill(inv);
         Assert.True(Buy(115));
         Assert.Equal(1010,inv.Gold);
-        Assert.Equal(4000,state.ChanKhi);
+        Assert.Equal(8000,state.ChanKhi);
         Assert.False(Buy(115));
         foreach(int id in new[]{116,117,118}) Assert.True(Buy(id));
         Assert.False(Buy(119));
@@ -520,8 +520,8 @@ public class ShopResourceTests
         Assert.True(Buy(122));
         Assert.False(Buy(122));
         Assert.Equal(3100,inv.Gold);
-        Assert.Equal(2520000,state.ChanKhi);
-        Assert.Equal(42000,state.DanhVong);
+        Assert.Equal(5040000,state.ChanKhi);
+        Assert.Equal(84000,state.DanhVong);
         Assert.Equal(360000,state.GuildFund);
         Assert.Contains(inv.Bag,x=>x.ItemId=="map_item_494" && x.Quantity==1);
     }

@@ -35,10 +35,10 @@ public partial class CoopNetworkManager
             _dungeonDamage.Record(who.PlayerId, who.Entity.Name, report.HpLost, report.Tag, Combat!.Time);
     }
 
-    /// <summary>Tổng kết cả lượt của từng người trong phòng, kể cả người chưa gây sát thương.</summary>
+    /// <summary>Tổng kết cả lượt của từng người trong đội, kể cả người chưa gây sát thương.</summary>
     private string PackDungeonDamage()
     {
-        foreach (var s in Sessions.Values) _dungeonDamage.Join(s.PlayerId, s.Entity.Name);
+        foreach (var s in Sessions.Values.Where(IsDungeonMember)) _dungeonDamage.Join(s.PlayerId, s.Entity.Name);
         return BossMeterDto.Serialize(new[] { _dungeonDamage.Snapshot() });
     }
 

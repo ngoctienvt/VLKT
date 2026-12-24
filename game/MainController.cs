@@ -331,6 +331,7 @@ public partial class MainController : Node3D
             string? model = EventNpcModels.Of(n.RawUnitId) ?? u?.GlbRel;
             return (n.Id, n.RawUnitId, n.Name, n.X, n.Z, model, u?.ModelScale > 0 ? (float)u.ModelScale : 1f, n.Scale);
         }).ToList());
+        InstallDungeonInvite();
         int activeLocalStageVoteId = -1;
         string activeLocalStageVoteTitle = "";
         bool localPlayerAgreedVote = false;
@@ -482,6 +483,11 @@ public partial class MainController : Node3D
         if (cmdArgs.Contains("auto-sumon-smoke"))
         {
             RunAutoSuMonSmoke(cmdArgs);
+            return;
+        }
+        if (cmdArgs.Contains("dungeon-invite-smoke"))
+        {
+            Net.RunDungeonInviteSmoke(cmdArgs);
             return;
         }
         if (cmdArgs.Contains("loot-smoke"))

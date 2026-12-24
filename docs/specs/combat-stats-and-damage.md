@@ -282,4 +282,6 @@ Cứ 1.300 lực chiến lên một bậc xưng hiệu, từ 80.600 là bậc 63
 
 `zoJ` hiển thị cấp trang bị bằng `c2` khi KK ≤ 100. Khi KK > 100, cấp hiển thị là `c8 + KK - 90`, còn chỉ số và giá bán vẫn dùng `c2` ở trên. Giá bán là `1000 * c8 + 80 * c2` nhân 1 cho phòng cụ, 1,5 cho vũ khí hoặc 2 cho trang sức (Fh = 1000 theo `tools/script-analysis/verify-quest-init.mjs`).
 
+Điều kiện môn phái khi mặc (`zpg`, `zoU`): món có tham số nhánh của `zpa` khác 0 chỉ nhánh `B2` đó mặc được; vũ khí phải đúng loại của nhánh (`CE`), riêng Thiếu Lâm Tục Gia dùng được đơn đao và côn. Dữ liệu ở `wearRules` trong `jass-gear.json`, luật ở `GearWearRules`.
+
 Chạy `node tools/extract/src/extract-gear-icons.mjs` (trích icon gốc còn thiếu vào `data/raw`) rồi `node tools/extract/src/extract-jass-gear.mjs` từ thư mục gốc để dựng lại `jass-gear.json` sau khi thay đổi nguồn trang bị hoặc cửa hàng. Khi nạp, game liên kết mã rơi phụ bản dạng `eq_<hex>_...` và đầu ra cửa hàng cố định với trang bị `zpa`. Mã trong bản lưu được giữ nguyên. Dùng tham số Godot `-- ui-capture gear-tooltip` để kiểm tra hành trang và xem trước nâng cấp. `node tools/extract/src/audit-item-icons.mjs` báo lỗi nếu còn vật phẩm, ô cửa hàng hoặc kỹ năng thiếu icon.

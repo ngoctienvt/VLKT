@@ -195,14 +195,14 @@ public class ExplorationTests
         Assert.True(ExplorationRules.Claim(env, Spot("hang"), (_, _) => "", out _));
         Assert.Equal(1, env.Prog.Exploration.Pages);
         Assert.True(ExplorationRules.Claim(env, Spot("cao_nhan"), (_, _) => "", out _));
-        Assert.Equal(600, env.Prog.DanhVong);
+        Assert.Equal(1200, env.Prog.DanhVong);
         var region = Map.Regions[0];
         Assert.False(ExplorationRules.VistaOpen(env.Prog, region));
         Assert.True(ExplorationRules.Claim(env, region.Spots.Single(s => s.Kind == "vong_canh"), (_, _) => "", out _));
         Assert.True(ExplorationRules.VistaOpen(env.Prog, region));
         foreach (string kind in new[] { "ruong", "hang", "cao_nhan", "vong_canh" })
             Assert.False(ExplorationRules.Claim(env, Spot(kind), (_, _) => "", out _));
-        Assert.Equal((1000L, 3, 1, 600), (Bac() - before, env.Prog.CraftResources.Values.Sum(), env.Prog.Exploration.Pages, env.Prog.DanhVong));
+        Assert.Equal((1000L, 3, 1, 1200), (Bac() - before, env.Prog.CraftResources.Values.Sum(), env.Prog.Exploration.Pages, env.Prog.DanhVong));
         Assert.Equal(1, env.Inv.CountOf(DeathRules.ReviveItemId));
         Assert.Equal(4, env.Prog.Exploration.Found.Count);
     }

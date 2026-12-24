@@ -12,7 +12,7 @@ public static class HeroStrikes
     {
         "Đao" or "Song Đao" or "Kiếm" => HeroStrike.Slash,
         "Thương" => HeroStrike.Thrust,
-        "Đao / Côn" or "Côn" or "Thiền Trượng" or "Triền Thủ" or "Thủ Sáo" => HeroStrike.Blunt,
+        "Đao / Côn" or "Côn" or "Thiền Trượng" or "Triền Thủ" => HeroStrike.Blunt,
         "Trảo" => HeroStrike.Claw,
         "Cung" or "Ám Khí" => HeroStrike.Pierce,
         "Bút" => HeroStrike.Ink,

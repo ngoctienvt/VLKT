@@ -49,7 +49,7 @@ public class GuildQuestTests
         Assert.Equal(1, env.CountItem(GuildQuestRules.SinhThanCang));
         Assert.Equal(1, env.CountItem(GuildQuestRules.KinhMachKimNhan));
         Assert.Equal(3 + 5, env.Prog.GuildTokens);
-        Assert.Equal(16_000 + 3 * 600 + 2000, env.Prog.HiepNghia);
+        Assert.Equal(16_000 + 3 * 1200 + 4000, env.Prog.HiepNghia);
         // 3 × (7 + 3·CF)·Fh + 5·FZ
         Assert.Equal(3 * 13_000 + 50_000, env.Inv.Gold * 1000 + env.Inv.Silver - bac0);
         Assert.Equal(1, env.CountItem(0x1C3));

@@ -36,30 +36,45 @@ public partial class CoopNetworkManager
         double.Hypot(p.Entity.X - mob.X, p.Entity.Z - mob.Z) <= CoopBalance.ParticipationRange;
 
     /// <summary>
-    /// Người được chia đồ: người hạ, cộng cả đội trong phụ bản hoặc người đứng gần quái ngoài bản đồ.
+    /// Người được chia đồ: trong phụ bản là người hạ và cả đội ở trong đó; ngoài bản đồ theo <see cref="CoopBalance.WorldLoot"/>.
     /// Người vừa gục vẫn có phần.
     /// </summary>
-    private List<PlayerSession> LootRecipients(PlayerSession killer, CombatEntity mob)
+    private List<PlayerSession> LootRecipients(PlayerSession killer, CombatEntity mob) =>
+        Sessions.Values.Where(p => DeliveryFor(p, killer, mob) != LootDelivery.None).ToList();
+
+    private LootDelivery DeliveryFor(PlayerSession p, PlayerSession killer, CombatEntity mob)
     {
-        bool dungeon = IsDungeonMobId(mob.Id);
-        return Sessions.Values.Where(p => p.PeerId == killer.PeerId || (dungeon
-            ? p.ZoneId == ActiveDungeonZoneId
-            : ZoneSpace.Same(p.ZoneId, killer.ZoneId) && InParticipationRange(p, mob))).ToList();
+        bool isKiller = p.PeerId == killer.PeerId;
+        if (IsDungeonMobId(mob.Id))
+            return isKiller || p.ZoneId == ActiveDungeonZoneId ? LootDelivery.Ground : LootDelivery.None;
+        return CoopBalance.WorldLoot(IsRoomWideBoss(mob), isKiller, ZoneSpace.Same(p.ZoneId, killer.ZoneId) && InParticipationRange(p, mob));
     }
 
-    /// <summary>Đặt cho mỗi người một bản riêng của món đồ tại cùng chỗ; ai chỉ thấy và nhặt bản của người đó.</summary>
-    private void DropForEach(IEnumerable<PlayerSession> recipients, string zoneId, string itemId, int quantity,
+    /// <summary>Boss ngoài bản đồ chia đồ cho cả phòng. Thủ lĩnh Quỷ Môn Hồi Lang thuộc một phụ bản dạng khu mở nên không tính.</summary>
+    private static bool IsRoomWideBoss(CombatEntity mob) => mob.IsBoss && QuyMonZone.StageOf(mob.UnitTypeId) == 0;
+
+    /// <summary>
+    /// Cho mỗi người một bản riêng của món đồ: người ở gần thấy bản của mình dưới đất tại cùng chỗ,
+    /// người ở xa nhận thẳng vào túi (<see cref="CoopBalance.WorldLoot"/>).
+    /// </summary>
+    private void DropForEach(IEnumerable<PlayerSession> recipients, PlayerSession killer, CombatEntity mob, string itemId, int quantity,
         double x, double z, DungeonInstance? dungeon = null)
     {
         var def = Content.Items.GetValueOrDefault(itemId);
         foreach (var p in recipients)
         {
+            if (DeliveryFor(p, killer, mob) == LootDelivery.Bag)
+            {
+                DungeonRewards.Give(p.Inventory, itemId, quantity);
+                SayReward(p.PeerId, $"Đồng đội hạ {mob.Name}, nhận vào túi: {def?.Name ?? itemId}{(quantity > 1 ? $" ×{quantity}" : "")}.");
+                continue;
+            }
             var loot = new GroundLoot
             {
                 OwnerPeerId = p.PeerId,
                 DungeonInstanceId = dungeon?.InstanceId,
                 DungeonStage = dungeon?.CurrentStageIndex ?? -1,
-                ZoneId = zoneId, ItemId = itemId, Quantity = quantity,
+                ZoneId = killer.ZoneId, ItemId = itemId, Quantity = quantity,
                 DisplayName = def?.Name ?? itemId,
                 Rarity = def?.Rarity ?? ItemRarity.Green,
                 X = x, Z = z

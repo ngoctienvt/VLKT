@@ -76,6 +76,8 @@ public partial class CoopNetworkManager
             for (int i = 0; i < 20; i++) ApplyWorldBossReward(players[0], bossProbe, BoPhiYenRules.Reward(5, _rng), () => BoPhiYenRules.Reward(5, _rng));
             ExpectDifferentLoot("Bo Phi Yen", players);
             GroundLoots.Clear();
+            ExpectFarPlayerGetsBossLootInBag(players[0], players[1]);
+            GroundLoots.Clear();
             // Quái thường vẫn tung một lần cho cả nhóm.
             var creepProbe = new CombatEntity { Id = "loot_probe_creep", UnitTypeId = "n05W", DropTableId = "drop_tk_boss_5", X = at.X, Z = at.Z };
             for (int i = 0; i < 20; i++) HandleMobKilled(players[0], creepProbe);
@@ -104,6 +106,30 @@ public partial class CoopNetworkManager
 
     private readonly System.Collections.Generic.Dictionary<long, System.Collections.Generic.HashSet<string>> _lootSmokeItems = new();
     private bool _lootSmokeFailed;
+
+    /// <summary>Boss ngoài bản đồ: người ở xa hoặc ở khu khác nhận đồ vào túi; quái thường thì không.</summary>
+    private void ExpectFarPlayerGetsBossLootInBag(PlayerSession killer, PlayerSession far)
+    {
+        var (x, zone) = (far.Entity.X, far.ZoneId);
+        int Bag() => far.Inventory.Bag.Sum(i => i.Quantity);
+        int KillTen(bool boss)
+        {
+            GroundLoots.Clear();
+            int before = Bag();
+            var probe = new CombatEntity { Id = "loot_probe_far", UnitTypeId = "n05W", Name = "Boss Thử", IsBoss = boss,
+                DropTableId = "drop_tk_boss_5", X = killer.Entity.X, Z = killer.Entity.Z };
+            for (int i = 0; i < 10; i++) HandleMobKilled(killer, probe);
+            Expect("far player has nothing on the ground, killer does", GroundLoots.Values.All(l => l.OwnerPeerId != far.PeerId)
+                && GroundLoots.Values.Any(l => l.OwnerPeerId == killer.PeerId));
+            return Bag() - before;
+        }
+        far.Entity.X = killer.Entity.X + CoopBalance.ParticipationRange + 50;
+        Expect("far player gets boss loot in the bag", KillTen(true) > 0);
+        Expect("far player gets nothing from a normal mob", KillTen(false) == 0);
+        (far.Entity.X, far.ZoneId) = (killer.Entity.X, "loot_probe_zone");
+        Expect("player in another zone gets boss loot in the bag", KillTen(true) > 0);
+        (far.Entity.X, far.ZoneId) = (x, zone);
+    }
 
     /// <summary>Người này thả, người kia nhặt: đồ cường hoá giữ nguyên, thuốc không bị tự hút lại.</summary>
     private void ExpectThrownItemChangesHands(PlayerSession giver, PlayerSession taker)
