@@ -116,6 +116,14 @@ public partial class VfxLab
     {
         Show(s);
         EditSkill(s);
+        bool customAura = false;
+        if (_lib.UseOverrides && _caster != null)
+            foreach (var effect in s.Effects)
+                if (effect.Buff is { } buff && _ovr.Buffs.ContainsKey(buff.Id))
+                {
+                    WearBuffs(buff.Id, _caster, _targetActor);
+                    customAura = true;
+                }
         _player ??= new VLKT.Presentation.Vfx.SkillVfxPlayer(_stage, _lib);
         if (VLKT.Presentation.Vfx.SkillVfxPlayer.Handles(s))
         {
@@ -126,7 +134,7 @@ public partial class VfxLab
         var v = s.Vfx; var e = s.Effects.FirstOrDefault(x => x.Radius > 0 || x.Waves > 0);
         Vector3 chest = Chest;
         Spawn(v.CastModel, v.Attach == "ground" ? Vector3.Zero : chest, 0.5f);
-        Spawn(v.BuffModel, Vector3.Zero, 3f);
+        if (!customAura) Spawn(v.BuffModel, Vector3.Zero, 3f);
         int waves = Math.Max(1, e?.Waves ?? 1), hits = Math.Max(1, e?.Hits ?? 1);
         float interval = (float)(e?.WaveInterval ?? 0), scatter = (float)(e?.ScatterRadius ?? 0), delay = (float)(e?.Delay ?? 0);
         if (v.Archetype == "LinearProjectile")

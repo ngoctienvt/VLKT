@@ -53,6 +53,10 @@ public partial class CoopNetworkManager
         // Sự kiện "bị công kích" bắn lúc bắt đầu vung (boss hẹn chiêu, quái rảnh quay sang đánh trả).
         ai.OnAttackedBy(hero, mob);
         Combat?.OnHeroBasicAttackSwing(hero, mob);
+        // Thánh Hỏa Đao Pháp fires on the normal-attack event, before the damage point.
+        // Keep the resource update on the same swing as the original map, rather than waiting for the next snapshot.
+        Combat?.ReactToBasicAttack(hero, mob);
+        if (s.PeerId == 1) OnPlayerStateChanged?.Invoke();
         ApplyJianghuBasicAttack(s, mob);
         if (!mob.IsAlive) return;
         var instant = swing.Advance(hero, delta, reach);

@@ -37,6 +37,14 @@ public abstract class NativePreset
     /// <summary>Nơi hiệu ứng xuất phát (tay người thi triển, toạ độ thế giới) cho đòn bay tới người trúng.</summary>
     public virtual void SetSource(Vector3 world) { }
 
+    /// <summary>Hướng thi triển trong mặt phẳng XZ. Presets đặt tại mục tiêu dùng hướng này để giữ đúng hướng đòn.</summary>
+    public virtual void SetDirection(Vector3 direction)
+    {
+        direction.Y = 0;
+        if (direction.LengthSquared() > 1e-5f)
+            Root.Rotation = new Vector3(0, Mathf.Atan2(-direction.Z, direction.X), 0);
+    }
+
     /// <summary>Buff vừa phát huy tác dụng hoặc nhịp độc vừa gây sát thương; other = vị trí người liên quan (nếu có).</summary>
     public virtual void Proc(Vector3? other) { }
 

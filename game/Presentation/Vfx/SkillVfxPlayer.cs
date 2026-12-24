@@ -378,6 +378,8 @@ public sealed class SkillVfxPlayer
                 var placed = Place(st.Model, Anchor(st, c) + placeDir * (float)(st.ForwardOffset + index * st.StepForward) + Vector3.Up * (float)st.HeightOffset,
                     st.Scale, st.Face ? BaseDeg(c) + (float)st.YawOffsetDeg : st.Model == "BossCastPoint.mdl" ? 270f : null, (float)st.Hold);
                 placed?.Preset?.SetSource(HandOf(c));
+                if (placed?.Preset is { } preset && !st.Face)
+                    preset.SetDirection(c.TargetPos - c.CasterPos);
                 TrackWaves(cast.Skill, cast.Id, st.EffectIndex, placed);
                 break;
             case "advance":

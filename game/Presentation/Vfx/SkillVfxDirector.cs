@@ -334,6 +334,8 @@ public partial class SkillVfxDirector : Node3D
                 }
                 if ((e.Buff?.EnemyAuraBuff is { } ea ? ea.Id == b.BuffId : e.Buff?.Id == b.BuffId) && (s.Vfx.Archetype == "AuraBuff" || !string.IsNullOrEmpty(s.Vfx.BuffModel)))
                 {
+                    // BuffFeedback already owns the lifetime of custom body art.
+                    if (_lib.UseOverrides && _lib.Overrides?.Buffs.ContainsKey(b.BuffId) == true) return;
                     var tint = VfxModelLibrary.TintFor(s.Vfx.Element);
                     var node = string.IsNullOrEmpty(s.Vfx.BuffModel) ? null : _lib.Spawn(s.Vfx.BuffModel, tint);
                     // Map gốc không gắn model buff cho các chiêu này (sources.vfx: "không có model riêng") → không vẽ gì thay thế.

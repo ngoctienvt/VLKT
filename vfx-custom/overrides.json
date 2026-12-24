@@ -15,6 +15,17 @@
     "MGB_nguhanhaura2": { "kind": "preset", "preset": "five_element_aura" }
   },
   "steps": {
+    "minh_giao_03#0": { "kind": "preset", "preset": "ember_cross" },
+    "minh_giao_05#0": { "kind": "preset", "preset": "burning_brand" },
+    "minh_giao_07#0": { "kind": "preset", "preset": "ember_whirl" },
+    "minh_giao_07#1": { "kind": "preset", "preset": "embermotion_spark" },
+    "minh_giao_08#0": { "kind": "preset", "preset": "furnace_fault" },
+    "minh_giao_08#1": { "kind": "preset", "preset": "embermotion_crest" },
+    "minh_giao_09#0": { "kind": "preset", "preset": "furnace_landing" },
+    "minh_giao_10#0": { "kind": "preset", "preset": "furnace_fracture" },
+    "minh_giao_11#0": { "kind": "preset", "preset": "solar_detonation" },
+    "minh_giao_11#1": { "kind": "preset", "preset": "sun_plume" },
+    "minh_giao_13#0": { "kind": "preset", "preset": "can_khon_opening" },
     "boss_n04M_instant#1": { "kind": "preset", "preset": "burning_shot", "scale": 1.3 },
     "boss_n04M_line#1": { "kind": "preset", "preset": "crescent_flame", "scale": 1.35, "offsetY": 0.8 },
     "boss_n04M_attack#0": { "kind": "preset", "preset": "falling_ember", "scale": 1.25 },
@@ -791,6 +802,8 @@
     "ngu_doc_14#0": { "kind": "preset", "preset": "none" }
   },
   "adds": {
+    "minh_giao_09#+rush": { "kind": "preset", "preset": "embermotion_rush", "stepKind": "attach", "anchor": "origin" },
+    "minh_giao_c#+lift": { "kind": "preset", "preset": "embermotion_leap", "stepKind": "attach", "anchor": "origin" },
     "boss_n04M_instant#+contact": { "kind": "preset", "preset": "flame_cluster", "scale": 0.8, "stepKind": "hit", "anchor": "chest", "directOnly": true },
     "boss_n04M_line#+contact": { "kind": "preset", "preset": "flame_cluster", "scale": 0.8, "stepKind": "hit", "anchor": "chest", "directOnly": true },
     "boss_n04M_attack#+pulse0": { "kind": "preset", "preset": "eruption_fire", "scale": 1.25, "stepKind": "wave", "effectIndex": 0 },
@@ -995,6 +1008,11 @@
     "thieu_lam_vt_12#+trao": { "kind": "preset", "preset": "dragon_claw", "stepKind": "hit", "anchor": "chest", "effectIndex": 1 }
   },
   "buffs": {
+    "buff_mg_kim_lo_ho_the": { "kind": "preset", "preset": "solarward_furnace" },
+    "buff_mg_ngung_bich_hoa": { "kind": "preset", "preset": "solarward_jade" },
+    "buff_mg_can_khon_dai_na_di": { "kind": "preset", "preset": "can_khon_reversal" },
+    "buff_mgtc_hoi_phong": { "kind": "preset", "preset": "solarward_sunrise" },
+    "khi_hoa_du_long": { "kind": "preset", "preset": "solarward_dragon" },
     "buff_dgt_anh_hung_khi": { "kind": "preset", "preset": "hero_spirit" },
     "buff_dgc_huyen_than_quyet": { "kind": "preset", "preset": "phantom_spirit" },
     "tyln_phong_hoa_aura": { "kind": "preset", "preset": "blossom_wind" },
