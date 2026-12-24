@@ -22,7 +22,7 @@ public partial class UiCapture
         void OpenPanel()
         {
             var win = (NpcDialogWindow)_main.Ui.Windows.Open("npc")!;
-            win.SetNpc("", "[Chưởng Môn] Huyền Từ Phương Trượng", "n02L");
+            win.SetNpc("[Chưởng Môn] Huyền Từ Phương Trượng", "n02L");
             win.OpenSuMon(_main.Net.LocalSession!);
         }
 

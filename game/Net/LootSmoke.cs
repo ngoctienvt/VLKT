@@ -32,8 +32,9 @@ public partial class CoopNetworkManager
             var players = Sessions.Values.Where(p => p.PlayerId.StartsWith("loot_probe")).ToList();
             if (players.Count < LootSmokePlayers) { After(0.25, WaitForPlayers); return; }
             var boss = Mobs.Values.Where(m => m.zoneId == "world" && m.entity.IsBoss && m.entity.IsAlive
-                    && Content.DropTables.TryGetValue(m.entity.DropTableId, out var t) && t.Entries.Any(e => e.Guaranteed || e.BaseChance > 0))
+                    && !Content.WorldBosses.KillRewards.ContainsKey(m.entity.UnitTypeId))
                 .Select(m => m.entity).First();
+            boss.DropTableId = Content.Sandbox!.Units["n0BH"].DropTableId; // boss phụ Tần Lăng: bảng rơi thật, có vật phẩm ngẫu nhiên
             double soloHp = boss.GetEffectiveStats().MaxHp;
             foreach (var p in players)
             {

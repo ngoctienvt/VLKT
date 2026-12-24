@@ -166,4 +166,24 @@ public class StoryObjectiveTests
         Assert.Equal('?', StoryObjectives.Marker(cat, "n02A", p, 10, 0));    // bước 1: gặp Đường Kỵ
         Assert.Equal('\0', StoryObjectives.Marker(cat, "n029", p, 10, 0));
     }
+
+    [Fact]
+    public void Every_chain_has_an_npc_that_can_start_it()
+    {
+        var missing = Cat.Value.Chains.Keys.Where(c => !Cat.Value.Goals.TryGetValue((c, 0), out var g) || g.Talks.Count == 0);
+        Assert.Empty(missing);
+    }
+
+    [Fact]
+    public void Chain_can_start_only_when_level_and_required_chain_are_met()
+    {
+        var cat = Cat.Value;
+        var p = new ProgressionState();
+        Assert.False(StoryObjectives.CanStart(cat, 1, p, 10, 0));   // chưa xong Tân Thủ
+        p.Repeatable.TanThuStage = 11;
+        Assert.False(StoryObjectives.CanStart(cat, 1, p, 9, 0));
+        Assert.True(StoryObjectives.CanStart(cat, 1, p, 10, 0));
+        p.Story.Step[1] = 1;
+        Assert.False(StoryObjectives.CanStart(cat, 1, p, 10, 0));   // đang làm
+    }
 }

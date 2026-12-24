@@ -271,6 +271,15 @@ Lực chiến = 200 * c8 + 80 * c2 + 100 * KC
 Lực chiến = 300 * c8 + 120 * c2
 ```
 
+**Tổng lực chiến** (`VsF`, code `CombatPowerCalculator`) chỉ cộng các nguồn sau, không tính cấp và chỉ số nhân vật:
+- trang bị theo công thức trên;
+- Mật Tịch: (bậc − 1) × 3.000 + cấp × 30 + 300 mỗi yếu quyết đang khảm;
+- Kim Xà: 600 × bậc + 100 × cường hóa mỗi món;
+- đồng hành đang xuất chiến: 400 × cấp + 300 mỗi kỹ năng;
+- Chuyển Sinh: 2.000 mỗi lần.
+
+Cứ 1.300 lực chiến lên một bậc xưng hiệu, từ 80.600 là bậc 63 (`Kq`). Hình `xunghieutex1..63` hiện trên đầu người chơi.
+
 `zoJ` hiển thị cấp trang bị bằng `c2` khi KK ≤ 100. Khi KK > 100, cấp hiển thị là `c8 + KK - 90`, còn chỉ số và giá bán vẫn dùng `c2` ở trên. Giá bán là `1000 * c8 + 80 * c2` nhân 1 cho phòng cụ, 1,5 cho vũ khí hoặc 2 cho trang sức (Fh = 1000 theo `tools/script-analysis/verify-quest-init.mjs`).
 
 Chạy `node tools/extract/src/extract-gear-icons.mjs` (trích icon gốc còn thiếu vào `data/raw`) rồi `node tools/extract/src/extract-jass-gear.mjs` từ thư mục gốc để dựng lại `jass-gear.json` sau khi thay đổi nguồn trang bị hoặc cửa hàng. Khi nạp, game liên kết mã rơi phụ bản dạng `eq_<hex>_...` và đầu ra cửa hàng cố định với trang bị `zpa`. Mã trong bản lưu được giữ nguyên. Dùng tham số Godot `-- ui-capture gear-tooltip` để kiểm tra hành trang và xem trước nâng cấp. `node tools/extract/src/audit-item-icons.mjs` báo lỗi nếu còn vật phẩm, ô cửa hàng hoặc kỹ năng thiếu icon.

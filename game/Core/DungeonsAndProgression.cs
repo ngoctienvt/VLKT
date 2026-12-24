@@ -154,6 +154,15 @@ public sealed class ProgressionState
         }
     }
 
+    /// <summary>Kiếm được điểm từ một mức thưởng gốc, đã nhân <see cref="PointRate.For"/>. Trả về số đã nhân.</summary>
+    public int EarnPoint(string key, int baseAmount)
+    {
+        if (baseAmount <= 0) return 0;
+        int amount = (int)Math.Min(int.MaxValue, (long)baseAmount * PointRate.For(key));
+        AddPoint(key, amount);
+        return amount;
+    }
+
     public bool TrySpendPoint(string key, int amount)
     {
         if (amount <= 0) return true;
@@ -217,13 +226,10 @@ public sealed class ProgressionState
     public int DisplayTitle { get; set; }
     /// <summary>wL − FD: số lần vượt qua phụ bản.</summary>
     public int DungeonClears { get; set; }
-    /// <summary>Ah: tự động nuôi dưỡng Cây Tứ Linh (thiết lập ô 8 của map gốc).</summary>
-    public bool TuLinhAuto { get; set; }
     public int MatTichTier { get; set; } = 0;
     /// <summary>Cấp tu luyện Mật Tịch môn phái (map gốc qV: 0..100). Mỗi 10 cấp mở 1 tầng kỹ năng ô 14.</summary>
     public int MatTichLevel { get; set; } = 0;
     public int MatTichChanceBonus { get; set; }
-    public int MatTichPower { get; set; }
     public bool UsedAncientGinseng { get; set; }
     public int BatBaoUses { get; set; }
     public CompanionTraining CompanionTraining { get; set; } = new();
@@ -687,7 +693,7 @@ public sealed partial class DungeonDefinition
     public List<DungeonStageDef> Stages { get; set; } = new();
 }
 
-public sealed class DungeonInstance
+public sealed partial class DungeonInstance
 {
     /// <summary>Món OncePerRun đã rơi trong lượt này, nhớ riêng từng người vì mỗi người có lượt tung riêng.</summary>
     internal HashSet<(string Owner, string ItemId)> AwardedDrops { get; } = new();
@@ -790,6 +796,7 @@ public sealed class DungeonInstance
     {
         if (IsCompleted || IsFailed) return;
         ElapsedSeconds += dt;
+        if (WaitingForNextStage) NextStageIn = Math.Max(0, NextStageIn - dt);
         if (WaitingForNextStage && CurrentStage is { StageTimeLimitSeconds: > 0 }) return;
         RemainingSeconds -= dt;
         if (RemainingSeconds <= 0)
@@ -823,6 +830,7 @@ public sealed class DungeonInstance
     {
         if (IsCompleted || IsFailed || !HasNextStage) return false;
         WaitingForNextStage = true;
+        NextStageIn = NextStageInPlace ? NextStagePauseSeconds : 0;
         return true;
     }
 

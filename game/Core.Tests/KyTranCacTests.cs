@@ -30,7 +30,7 @@ public class KyTranCacTests
             Assert.True(KyTranCacRules.Buy(env, item.Id, Now).Ok, item.Name);
         var p = env.Prog;
         Assert.Equal(1010, env.Inv.Gold);
-        Assert.Equal(29000, p.ChanKhi);
+        Assert.Equal(58000, p.ChanKhi);
         int Stone(string id) => env.Inv.Bag.Where(b => b.ItemId == id).Sum(b => b.Quantity);
         Assert.Equal((33, 33, 99), (Stone(EquipmentEnhanceLogic.StoneManhId), Stone(EquipmentEnhanceLogic.StoneThienThachId), Stone(EquipmentEnhanceLogic.StoneTinhThachId)));
         foreach (int id in new[] { 200, 215, 246, 247, 248, 249, 377, 378, 379 }) Assert.Equal(1, env.CountItem(id));

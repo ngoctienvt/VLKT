@@ -27,6 +27,9 @@ public partial class OverheadName : Node3D
     /// <summary>Đang được chọn hoặc rê chuột: vẽ đè lên tên khác khi chồng nhau.</summary>
     public bool Highlighted { get; set; }
 
+    /// <summary>Bậc xưng hiệu 1..63 theo lực chiến, vẽ thành hình phía trên tên; 0 = không có.</summary>
+    public int PowerRank { get; set; }
+
     /// <summary>Hệ ngũ hành vẽ thành icon trước tên; null = không có icon (Vô hệ, người chơi, đồng hành, NPC).</summary>
     public VLKT.Core.ElementType? Element { get; set; }
 

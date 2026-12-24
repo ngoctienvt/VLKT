@@ -13,7 +13,7 @@ Host phát tên nhân vật chủ phòng (hoặc “Phòng độc lập”), s�
 - **Đồ rơi riêng từng người.** Trong phụ bản và với boss ngoài bản đồ (kể cả boss thế giới, Bộ Phi Yên, Cao Thủ Môn Phái), mỗi người có một lượt tung riêng theo cùng tỉ lệ nên có thể ra món khác nhau. Boss ngoài bản đồ xét May Mắn của từng người, còn bậc chuyển sinh lấy theo người hạ. Quái thường và Tinh Anh ngoài bản đồ thì tung một lần, mỗi người tham gia nhận một bản của đúng các món đó. Mỗi người chỉ thấy và nhặt được bản của mình. Số lượng tính như đi một mình.
 - **Ai được chia.** Trong phụ bản là mọi người đang ở trong đó. Ngoài bản đồ là người hạ quái và người đứng cách quái tối đa 35 m, kể cả người vừa gục.
 - **Thưởng ải và rương** cũng tung riêng cho từng người. Món mỗi lượt chỉ rơi một lần (Thái Hư) được tính riêng cho từng người. Bí kíp phụ bản vẫn xét chuyển sinh của từng người. Sách của cao thủ môn phái và phù Tuyệt Thế vẫn xét theo từng người.
-- **Bạc, vàng rơi ra.** Phụ bản, boss và Tinh Anh: mỗi người nhận đủ. Trong phụ bản và với boss, số bạc cũng tung riêng từng người. Quái thường ngoài bản đồ: chia đều cho người ở gần.
+- **Bạc, vàng rơi ra.** Phụ bản và boss: mỗi người nhận đủ, số bạc tung riêng từng người. Quái thường ngoài bản đồ không rơi bạc (theo map gốc), chỉ cho kinh nghiệm và nguyên liệu. Tinh Anh của công tắc Mở rộng cho thêm bạc, mỗi người nhận đủ.
 - **Độ khó.** Quái thường ngoài bản đồ không đổi. Các loại khác mạnh lên theo số người:
 
 | Số người | Máu boss, Tinh Anh | Máu quái phụ bản | Công |

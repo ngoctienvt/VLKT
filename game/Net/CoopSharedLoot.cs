@@ -69,10 +69,9 @@ public partial class CoopNetworkManager
     }
 
     /// <summary>Đồ của ải vừa xong mà người này chưa nhặt, để ghi vào bảng kết quả phụ bản.</summary>
-    private static (string Text, Vector2 Target) UnclaimedDrops(IEnumerable<GroundLoot> loots, long peerId)
+    private static (List<GroundLoot> Mine, Vector2 Target) UnclaimedDrops(IEnumerable<GroundLoot> loots, long peerId)
     {
         var mine = loots.Where(l => l.OwnerPeerId == 0 || l.OwnerPeerId == peerId).ToList();
-        return (string.Join(", ", mine.Select(l => l.Quantity > 1 ? $"{l.DisplayName} ×{l.Quantity}" : l.DisplayName)),
-            mine.Count == 0 ? default : new((float)mine[0].X, (float)mine[0].Z));
+        return (mine, mine.Count == 0 ? default : new((float)mine[0].X, (float)mine[0].Z));
     }
 }

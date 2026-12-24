@@ -148,7 +148,8 @@ public partial class HudRoot : Control
         Map.LocalKey = () => _main.LocalPeerKey;
         Map.Content = () => _main.Content;
         Map.Session = () => _main.Net.LocalSession;
-        Map.Npcs = () => _main.World.InteractiveNpcs.Select(n => (n.npcId, n.name, n.pos)).ToList();
+        Map.Npcs = () => _main.World.MapNpcs;
+        Zone.SolarTermElapsed = () => _main.Net.SolarTermElapsed;
         Map.PanCamera = (x, z) => _main.Wc3Cam.PanTo(x, z);
         Chat.Submit = txt => _main.Net.SendChatOrCommand(txt);
         Actions.CastKey = key => _main.CastHotkeySkill(key);
@@ -162,6 +163,7 @@ public partial class HudRoot : Control
         Quests.OnClicked = () => OnMenu?.Invoke("quests");
         HoatBat.Open = () => OnMenu?.Invoke("hoatbat");
         Zone.Rows = () => _main.Net.ChienTich;
+        Zone.Power = s => _main.Net.PowerOf(s).Total;
         BossDps.OpenDetails = playerId => { if (_main.Ui.Windows.Open("boss_dps") is BossDpsWindow w) w.ShowPlayer(playerId); };
         _main.Net.OnBossMetersChanged += RefreshBossDps;
         TreeExiting += () => _main.Net.OnBossMetersChanged -= RefreshBossDps;
@@ -222,13 +224,13 @@ public partial class HudRoot : Control
         Target.Refresh(actors, _main.SelectedEntityId);
         MapPanel.SetArea(UiTextFormatter.Zone(s.ZoneId));
         Zone.Refresh(s, _main.Net.LocalDungeonState);
-        BossDps.Visible = BossDps.HasData && _main.Net.LocalDungeonState != null;
+        BossDps.RefreshDungeon(_main.Net.LocalDungeonState, s.ZoneId);
         if (Quests.Guide == null && _main.World.WorldSpawns != null) Quests.Guide = new StoryQuestGuide(_main.Content, _main.World.WorldSpawns);
         Quests.Refresh(s, _main.Content);
         Actions.Refresh(s, _main.Content, actors, local, _main.SelectedEntityId, _main.AutoPlay.State.Sequence.BossActive);
         Resources.Refresh(s);
         Exp.Refresh(s);
-        Currency.Refresh(s);
+        Currency.Refresh(s, _main.Net.PowerOf(s));
         HoatBat.Refresh(s, _main.Content);
         if (s.Entity.Level > _lastLevel)
             ToastService.Show($"Lên cấp {s.Entity.Level}!", ToastKind.Good, 3.5);

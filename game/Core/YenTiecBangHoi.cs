@@ -30,6 +30,10 @@ public readonly record struct YenTiecEndReward(int HoatBat, bool Seed, int Guild
 public static class YenTiecRules
 {
     public const int Ticks = 30;
+    /// <summary>Đầu Bếp (n097) và bàn tiệc (n098); model bàn chuyển bằng tools/extract/src/extract-item-models.mjs, cỡ theo bảng unit gốc.</summary>
+    public const string ChefUnit = "n097", ChefModel = "war3mapImported/NPC_thuongnhanbatu.glb",
+        TableUnit = "n098", TableModel = "war3mapImported/Unit_bantiec23.glb";
+    public const float TableScale = .8f;
     public const double TickSeconds = 10;
     public const double Range = 1500;              // $5DC
     public const int FirstToolItem = 182;          // $B6 → túi 1

@@ -7,7 +7,8 @@ using VLKT.Core;
 namespace VLKT.Net;
 
 /// <summary>NPC do host tạo/xoá theo hoạt động (Cao Thủ Môn Phái...). Toạ độ Godot.</summary>
-public readonly record struct EventNpc(string Id, string RawUnitId, string Name, float X, float Z);
+/// <param name="Scale">Cỡ model so với map gốc; 0 = NPC dạng người, theo cỡ của đơn vị.</param>
+public readonly record struct EventNpc(string Id, string RawUnitId, string Name, float X, float Z, float Scale = 0);
 
 /// <summary>Cao Thủ Môn Phái theo JASS (xem <see cref="CaoThuMonPhaiEvent"/>), cùng NPC sự kiện đồng bộ tới client.</summary>
 public partial class CoopNetworkManager
@@ -119,9 +120,9 @@ public partial class CoopNetworkManager
             env.GiveDanhVong(rw.DanhVong);
             EventItemRules.GiveSuMon(p.Progression, rw.SuMon);
             env.GiveExp(rw.Exp);
-            SayReward(p.PeerId, $"Đánh bại Cao Thủ Môn Phái nhận được {rw.DanhVong} danh vọng, {rw.SuMon} điểm sư môn, {ExperienceRate.Of(rw.Exp):N0} kinh nghiệm.");
+            SayReward(p.PeerId, $"Đánh bại Cao Thủ Môn Phái nhận được {PointRate.Of(rw.DanhVong)} danh vọng, {rw.SuMon} điểm sư môn, {ExperienceRate.Of(rw.Exp):N0} kinh nghiệm.");
             if (rw.HiepNghiaRoll)
-                p.Progression.HiepNghia = (int)Math.Min(180L * RepeatableQuestConst.Fh, (long)p.Progression.HiepNghia + 100);
+                p.Progression.EarnPoint("hiep_nghia", 100);
             env.GiveHoatBat(rw.HoatBat);
         }
 
@@ -159,7 +160,8 @@ public partial class CoopNetworkManager
 
     private static string EncodeEventNpcs(IEnumerable<EventNpc> npcs) =>
         string.Join(";", npcs.Select(n => string.Join("|", n.Id, n.RawUnitId, n.Name.Replace("|", " ").Replace(";", " "),
-            n.X.ToString(System.Globalization.CultureInfo.InvariantCulture), n.Z.ToString(System.Globalization.CultureInfo.InvariantCulture))));
+            n.X.ToString(System.Globalization.CultureInfo.InvariantCulture), n.Z.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            n.Scale.ToString(System.Globalization.CultureInfo.InvariantCulture))));
 
     internal static List<EventNpc> DecodeEventNpcs(string s)
     {
@@ -167,9 +169,9 @@ public partial class CoopNetworkManager
         foreach (var row in s.Split(';', StringSplitOptions.RemoveEmptyEntries))
         {
             var f = row.Split('|');
-            if (f.Length != 5) continue;
+            if (f.Length != 6) continue;
             list.Add(new EventNpc(f[0], f[1], f[2], float.Parse(f[3], System.Globalization.CultureInfo.InvariantCulture),
-                float.Parse(f[4], System.Globalization.CultureInfo.InvariantCulture)));
+                float.Parse(f[4], System.Globalization.CultureInfo.InvariantCulture), float.Parse(f[5], System.Globalization.CultureInfo.InvariantCulture)));
         }
         return list;
     }

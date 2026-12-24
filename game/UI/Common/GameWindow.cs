@@ -17,6 +17,9 @@ public abstract partial class GameWindow : Control
     /// <summary>Tiêu đề; đổi sau khi cửa sổ đã dựng (ví dụ tên NPC) sẽ cập nhật ngay.</summary>
     public string WindowTitle { get => _windowTitle; set { _windowTitle = value; if (_title == null) return; _title.Text = value; CallDeferred(nameof(FitToContent)); } }
     public string HelpText { get; set; } = "";
+    /// <summary>Mở ở giữa màn hình và giữ giữa khi nội dung cao thêm, tới khi người chơi tự kéo đi.</summary>
+    public bool Centered { get; protected set; }
+    public Vector2 CenteredPosition => ((GetViewportRect().Size - Size) / 2).Max(Vector2.Zero);
     public MarginContainer Body { get; private set; } = null!;
 
     private Label _title = null!;
@@ -125,6 +128,7 @@ public abstract partial class GameWindow : Control
         CustomMinimumSize = grow;
         Size = new Vector2(Mathf.Max(Size.X, grow.X), Mathf.Max(Size.Y, grow.Y));
         PivotOffset = Size / 2;
+        if (Centered && IsInsideTree()) Position = CenteredPosition;
         KeepBottomOnScreen();
     }
 
@@ -168,6 +172,7 @@ public abstract partial class GameWindow : Control
         else if (e is InputEventMouseMotion && _dragging)
         {
             Position = ClampToScreen(GetGlobalMousePosition() - _dragOffset);
+            Centered = false;
             Manager?.RememberPosition(WindowId, Position);
         }
     }

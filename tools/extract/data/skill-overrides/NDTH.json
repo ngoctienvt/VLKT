@@ -227,6 +227,14 @@
       "commandsPet": "cuong_thi"
     },
     "5": {
+      "descriptionFix": {
+        "replace": [
+          [
+            "dưới 15%",
+            "từ 20% trở xuống"
+          ]
+        ]
+      },
       "tags": [
         "ta_chu",
         "doc"
@@ -706,6 +714,14 @@
       ]
     },
     "10": {
+      "descriptionFix": {
+        "values": {
+          "2": {
+            "base": 315,
+            "perLevel": 135
+          }
+        }
+      },
       "tags": [
         "summon",
         "ta_chu"
@@ -781,6 +797,14 @@
       ]
     },
     "11": {
+      "descriptionFix": {
+        "replace": [
+          [
+            "Giãn cách 30 giây",
+            "Giãn cách 15 giây"
+          ]
+        ]
+      },
       "tags": [
         "buff",
         "doc"

@@ -17,13 +17,11 @@ namespace VLKT.UI;
 /// </summary>
 public partial class NpcDialogWindow : GameWindow
 {
-    private enum ViewMode { Menu, ShopGrid, Sell, Enhance, Quest, SuMon }
+    private enum ViewMode { Menu, ShopGrid, Sell, Enhance, SuMon }
 
     private readonly MainController _main;
-    private string _npcId = "";
     private string? _rawUnitId;
     private string? _displayNameOverride;
-    private NpcDefinition? _npc;
     private NpcUnitBindingDef? _binding;
 
     private ViewMode _mode = ViewMode.Menu;
@@ -45,17 +43,13 @@ public partial class NpcDialogWindow : GameWindow
         SetContentSize(new Vector2(390, 380));
     }
 
-    public void SetNpc(string npcId, string? displayNameOverride = null, string? rawUnitId = null)
+    public void SetNpc(string? displayNameOverride = null, string? rawUnitId = null)
     {
-        _npcId = npcId;
         _rawUnitId = string.IsNullOrWhiteSpace(rawUnitId) ? null : rawUnitId;
         _displayNameOverride = string.IsNullOrWhiteSpace(displayNameOverride) ? null : displayNameOverride;
         _sellSelected.Clear();
         _xaPhuTab = 0;
-        _npc = _main.Content.Npcs.GetValueOrDefault(npcId)
-            ?? _main.Content.Npcs.GetValueOrDefault("npc_giang_ho");
-
-        _binding = _main.Content.NpcCatalog.FindNpc(_rawUnitId, _displayNameOverride ?? _npc?.Name);
+        _binding = _main.Content.NpcCatalog.FindNpc(_rawUnitId, _displayNameOverride);
 
         // Xác định chế độ mở đầu đúng bản gốc: SHOP_TYPE_2 mở thẳng lưới 5x4, SHOP_TYPE_1 mở Menu 1..6 dòng
         if (_binding != null && _binding.ShopType == 2 && _binding.DirectShopSlots.Any(x => x > 0))
@@ -95,7 +89,7 @@ public partial class NpcDialogWindow : GameWindow
 
         foreach (var c in _content.GetChildren()) { _content.RemoveChild(c); c.QueueFree(); }
 
-        string baseName = _displayNameOverride ?? _binding?.Name ?? _npc?.Name ?? "NPC";
+        string baseName = _displayNameOverride ?? _binding?.Name ?? "NPC";
         WindowTitle = string.IsNullOrEmpty(_gridTitle) || _mode == ViewMode.Menu ? baseName : _gridTitle;
 
         switch (_mode)
@@ -111,9 +105,6 @@ public partial class NpcDialogWindow : GameWindow
                 break;
             case ViewMode.Enhance:
                 BuildEnhanceView(s);
-                break;
-            case ViewMode.Quest:
-                BuildQuestView(s);
                 break;
             case ViewMode.SuMon:
                 BuildSuMonView(s);
@@ -139,24 +130,6 @@ public partial class NpcDialogWindow : GameWindow
         if (options.Count == 0 && _rawUnitId == "n08W" && _main.Content.NpcCatalog.GetMenuOption(90) is { } nuoi)
         {
             options.Add((nuoi.Id, nuoi.Title, nuoi.Description));
-            // Thiết lập ô 8 (Ah): mỗi 15s cây tự Nuôi Dưỡng (hồi 60s), tốn 1 Tiên Lộ.
-            options.Add((-90, "Tự Động Nuôi Dưỡng", "Bật/tắt tự động nuôi dưỡng Cây Tứ Linh bằng Tiên Lộ trong hành trang"));
-        }
-
-        // Fallback cho các NPC không có trong bảng VeJ gốc
-        if (options.Count == 0 && _npc != null)
-        {
-            if (_npc.QuestIds.Count > 0) options.Add((1, "Nhiệm Vụ", "Đối thoại và nhận/trả nhiệm vụ với NPC"));
-            if (_npc.ShopItemIds.Count > 0) options.Add((9, "Cửa Hàng", "Mua các vật phẩm do NPC cung cấp"));
-            if (_npc.CanHealFull) options.Add((-100, "Trị Thương", "Hồi đầy Sinh Lực và Nội Lực (Miễn phí)"));
-            if (_npc.CanSaveGame) options.Add((148, "Bảo Lưu Trò Chơi", "Lưu tiến trình nhân vật hiện tại"));
-            if (!string.IsNullOrEmpty(_npc.DungeonId))
-            {
-                string dgName = UiTextFormatter.Dungeon(_main.Content, _npc.DungeonId);
-                options.Add((-200, dgName, $"Khiêu chiến phụ bản {dgName}"));
-            }
-            if (!string.IsNullOrEmpty(_npc.TeleportZoneId) || _npc.TeleportZones.Count > 0)
-                options.Add((-300, "Di Chuyển", "Dịch chuyển tới các thành thị và khu vực luyện công"));
         }
 
         // Tự động co giãn chiều cao theo số lựa chọn (giống FrameUI_NPCMenu1/2/3 bản gốc)
@@ -176,13 +149,9 @@ public partial class NpcDialogWindow : GameWindow
             list.AddChild(btn);
         }
 
-        // Nếu là Chủ Dược Điếm có hồi máu nhanh, thêm 1 dòng tiện ích
-        if (_npc?.CanHealFull == true && !options.Any(o => o.id == -100))
-        {
-            var healBtn = CreateMenuOptionButton("Trị Thương", "Hồi phục đầy đủ Sinh Lực và Nội Lực miễn phí");
-            healBtn.Pressed += () => _main.Net.DoUiAction("heal");
-            list.AddChild(healBtn);
-        }
+        // NPC đứng cảnh của map gốc (Kiếm Đồng, Tượng Thần Bí): không có chức năng nào.
+        if (options.Count == 0)
+            list.AddChild(ScreenKit.Wrapped("Người này không có việc gì cần bàn với bạn.", 360, VlktTheme.FontSmall, UiColors.TextDim));
     }
 
     private const int OptionFontSize = 14;
@@ -266,9 +235,8 @@ public partial class NpcDialogWindow : GameWindow
         // 2. Các option chức năng đặc biệt đúng bản gốc
         switch (optId)
         {
-            case 1: // Nhiệm Vụ
-                _mode = ViewMode.Quest;
-                _gridTitle = $"{WindowTitle} — Nhiệm Vụ";
+            case 1: // Nhiệm Vụ (z_y): chuỗi Tân Thủ và cốt truyện
+                _main.Net.DoUiAction("npc_talk", _binding?.UnitId ?? _rawUnitId ?? "", "ask");
                 ScheduleRefresh();
                 break;
             case 10: // Mở Thủ Khố
@@ -309,29 +277,11 @@ public partial class NpcDialogWindow : GameWindow
                 Manager?.Close(WindowId);
                 break;
             case 43: // Nhận Đồng Hành
-                if (s.Companion == null && s.Progression.CompanionEssences.Count > 0)
-                {
-                    foreach (var child in _content.GetChildren()) { _content.RemoveChild(child); child.QueueFree(); }
-                    SetContentSize(new Vector2(400, 320));
-                    for (int i = 0; i < s.Progression.CompanionEssences.Count; i++)
-                    {
-                        int slot = i;
-                        var core = s.Progression.CompanionEssences[i];
-                        var btn = CreateMenuOptionButton($"Chân Nguyên {i+1} · Tư chất {core.Aptitude}/120", "Chọn để xuất chiến");
-                        btn.Pressed += () => { _main.Net.DoUiAction("companion", "", "", slot); Manager?.Close(WindowId); };
-                        _content.AddChild(btn);
-                    }
-                    break;
-                }
-                if (s.Companion == null) _main.Net.DoUiAction("companion");
+                _main.Net.DoUiAction("companion_egg");
                 Manager?.Close(WindowId);
                 break;
             case 44: // Tiến Cấp Đồng Hành
                 _main.Net.DoUiAction("companion_advance");
-                Manager?.Close(WindowId);
-                break;
-            case 48: // Thu Hồi Đồng Hành
-                if (s.Companion != null) _main.Net.DoUiAction("companion");
                 Manager?.Close(WindowId);
                 break;
             case 46: // Tẩy Điểm Kỹ Năng (Võ Sư)
@@ -398,9 +348,6 @@ public partial class NpcDialogWindow : GameWindow
             case 90: // Nuôi Dưỡng Cây Tứ Linh (cnbo)
                 _main.Net.DoUiAction("tu_linh", "nourish");
                 break;
-            case -90: // Tự động trồng cây Tứ Linh (Ah)
-                _main.Net.DoUiAction("tu_linh", "auto");
-                break;
             case 21: // Đổi Tiên Linh Quả (z1z)
                 _main.Net.DoUiAction("tu_linh", "exchange");
                 break;
@@ -426,20 +373,6 @@ public partial class NpcDialogWindow : GameWindow
                 break;
             case 148: // Lưu Điểm Hồi Sinh
                 _main.Net.DoUiAction("save");
-                break;
-            case -100: // Fallback Trị Thương
-                _main.Net.DoUiAction("heal");
-                break;
-            case -200: // Fallback Dungeon
-                if (!string.IsNullOrEmpty(_npc?.DungeonId))
-                {
-                    _main.Net.DoUiAction("dungeon", _npc.DungeonId);
-                    Manager?.Close(WindowId);
-                }
-                break;
-            case -300: // Fallback Teleport
-                _main.Ui.Windows.Open("map");
-                Manager?.Close(WindowId);
                 break;
             default:
                 _main.Net.DoUiAction("direct_upgrade", "", "", optId);
@@ -510,17 +443,12 @@ public partial class NpcDialogWindow : GameWindow
         foot.AddChild(CurrencyFootItem(UiAssets.SilverIconPath, $"Bạc: {UiTextFormatter.Number(s.Inventory.Silver)}", new Color(0.86f, 0.90f, 0.94f)));
         _content.AddChild(foot);
 
-        // Thanh nút điều hướng nhỏ ở đáy (Quay lại menu nếu mở từ SHOP_TYPE_1, Trị thương nếu là Dược Điếm)
+        // Thanh nút điều hướng nhỏ ở đáy (Quay lại menu nếu mở từ SHOP_TYPE_1)
         var nav = new HBoxContainer();
         nav.AddThemeConstantOverride("separation", 8);
         if (_binding != null && _binding.ShopType == 1 && _binding.MenuOptionIds.Count > 0)
         {
             nav.AddChild(ScreenKit.Small("← Quay lại", () => { _mode = ViewMode.Menu; _gridTitle = ""; ScheduleRefresh(); }, 105));
-        }
-        if (_npc?.CanHealFull == true)
-        {
-            var hBtn = ScreenKit.Small("Trị thương", () => _main.Net.DoUiAction("heal"), 105);
-            nav.AddChild(hBtn);
         }
         if (nav.GetChildCount() > 0) _content.AddChild(nav);
     }
@@ -847,48 +775,4 @@ public partial class NpcDialogWindow : GameWindow
         _content.AddChild(foot);
     }
 
-    // ---- 5. CHẾ ĐỘ NHIỆM VỤ (Option 1) ----
-
-    private void BuildQuestView(PlayerSession s)
-    {
-        SetContentSize(new Vector2(480, 420));
-        var sc = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
-        var list = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        list.AddThemeConstantOverride("separation", 6);
-        sc.AddChild(list);
-        _content.AddChild(sc);
-
-        var qids = _npc?.QuestIds ?? new List<string>();
-        if (qids.Count == 0)
-        {
-            list.AddChild(ScreenKit.Wrapped("Hiện tại ta chưa có nhiệm vụ nào giao cho hiệp khách.", 430, VlktTheme.FontSmall, UiColors.TextDim));
-        }
-        else
-        {
-            foreach (var qid in qids)
-            {
-                if (!_main.Content.Quests.TryGetValue(qid, out var q)) continue;
-                var prog = s.Quests.FirstOrDefault(x => x.QuestId == qid);
-                var card = new PanelContainer { ThemeTypeVariation = "InsetPanel" };
-                var v = new VBoxContainer();
-                v.AddChild(ScreenKit.Wrapped(q.Title, 410, VlktTheme.FontBody, UiColors.Accent, true));
-                var d = ScreenKit.Text(q.Description, VlktTheme.FontSmall, UiColors.Text, false);
-                d.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-                d.CustomMinimumSize = new Vector2(410, 0);
-                v.AddChild(d);
-                v.AddChild(ScreenKit.Wrapped(QuestLogWindow.RewardText(q, _main.Content), 410, VlktTheme.FontSmall, UiColors.Good));
-                bool lvOk = s.Entity.Level >= q.ReqLevel && s.Progression.ChuyenSinh >= q.ReqChuyenSinh;
-                var btn = new Button { FocusMode = Control.FocusModeEnum.None, SizeFlagsHorizontal = Control.SizeFlags.ShrinkEnd };
-                string id = qid;
-                if (prog == null) { btn.Text = "Nhận nhiệm vụ"; btn.Disabled = !lvOk; btn.Pressed += () => { _main.Net.DoUiAction("accept", id); ScheduleRefresh(); }; }
-                else if (prog.Completed && !prog.TurnedIn) { btn.Text = "Trả nhiệm vụ"; btn.Pressed += () => { _main.Net.DoUiAction("turnin", id); ScheduleRefresh(); }; }
-                else { btn.Text = prog.TurnedIn ? "Đã hoàn thành" : "Đang làm"; btn.Disabled = true; }
-                v.AddChild(btn);
-                card.AddChild(v);
-                list.AddChild(card);
-            }
-        }
-
-        _content.AddChild(ScreenKit.Small("← Quay lại", () => { _mode = ViewMode.Menu; _gridTitle = ""; ScheduleRefresh(); }, 105));
-    }
 }

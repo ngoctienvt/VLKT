@@ -22,6 +22,8 @@ public partial class OverheadHpBar : Node3D
     public Color Fill { get; private set; } = Colors.Red;
     public Vector2 PixelSize { get; private set; } = new(64, 7);
     public bool IsBoss { get; private set; }
+    /// <summary>Phía trên tên có hình xưng hiệu: hàng debuff phải lên cao hơn.</summary>
+    public bool RankAbove { get; set; }
     /// <summary>Quái Tinh Anh: khung xanh lam.</summary>
     public bool IsElite { get; private set; }
 

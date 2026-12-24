@@ -29,9 +29,6 @@ public static class GuildQuestRules
         _ => 0,
     };
 
-    private static void GiveHiepNghia(ProgressionState p, int n) =>
-        p.HiepNghia = (int)Math.Min(HiepNghiaCap, (long)p.HiepNghia + n);
-
     private static void GiveTokens(RepeatableQuestEnv env, int n)
     {
         env.Prog.GuildTokens += n;
@@ -43,7 +40,7 @@ public static class GuildQuestRules
         const long DF = 100_000;
         env.GiveExp(DF);
         env.GiveBac((7 + 3L * env.Hero.ChuyenSinh) * RepeatableQuestConst.Fh);
-        GiveHiepNghia(env.Prog, 0x12C);
+        env.Prog.EarnPoint("hiep_nghia", 0x12C);
         GiveTokens(env, 1);
         env.GiveItem(env.Rng.Next(0x191, 0x193), 1);
         if (itemTask) env.GiveItem(0x1C3, 1);
@@ -59,7 +56,7 @@ public static class GuildQuestRules
         env.GiveItem(KinhMachKimNhan, 1);
         env.Say("Hoàn thành 3 nhiệm vụ bang hội nhận được Sinh Thần Cang, Kinh Mạch Kim Nhân và 5 Lệnh Bài Bang Hội!");
         GiveTokens(env, 5);
-        GiveHiepNghia(env.Prog, RepeatableQuestConst.Fh);
+        env.Prog.EarnPoint("hiep_nghia", RepeatableQuestConst.Fh);
         env.GiveExp(100_000);
         env.GiveBac(5L * RepeatableQuestConst.FZ);
         env.GiveItem(0x193, 1);

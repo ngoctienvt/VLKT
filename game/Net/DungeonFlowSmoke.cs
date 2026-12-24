@@ -1,5 +1,6 @@
 #if DEBUG
 using System;
+using System.IO;
 using System.Linq;
 using Godot;
 using VLKT.Core;
@@ -107,7 +108,94 @@ public partial class CoopNetworkManager
         Check("vượt tầng thì lưu tiến độ", hero.Progression.YeuThapCleared == 3);
         ActionLeaveDungeon(hero.PeerId);
         Check("rời phụ bản thì sạch quái", !Mobs.Keys.Any(k => k.StartsWith("dg_")));
+        hero.IsDebugTestMode = true;
+        CheckStageVoteTimer(hero, Check);
+        CheckInPlaceStage(hero, Check);
+        CheckEventModels(hero, Check);
+        CheckTuLinhTree(hero, Check);
         return ok;
+    }
+
+    /// <summary>Đề nghị sang ải mà không ai bấm đồng ý: đủ 10 giây thì tự sang.</summary>
+    private void CheckStageVoteTimer(PlayerSession hero, Action<string, bool> check)
+    {
+        ActionStartDungeon(hero.PeerId, "tang_kiem", 0);
+        ActiveDungeon!.MarkStageClearedPendingAdvance();
+        HandleDungeonStageAdvanceVoteRequest(hero.PeerId);
+        TickStageVote(9.5);
+        check("biểu quyết 9,5 giây: chưa sang ải", ActiveDungeon is { CurrentStageIndex: 0, WaitingForNextStage: true });
+        TickStageVote(0.5);
+        check("biểu quyết đủ 10 giây: tự sang ải 2", ActiveDungeon is { CurrentStageIndex: 1, WaitingForNextStage: false } && _stageVote == null);
+        ActionLeaveDungeon(hero.PeerId);
+    }
+
+    /// <summary>Thái Hư: hạ hết quái thì ải 2 tự bắt đầu sau 10 giây, không có Sứ Giả; rương và nguyên liệu ải trước còn nguyên.</summary>
+    private void CheckInPlaceStage(PlayerSession hero, Action<string, bool> check)
+    {
+        bool npc = false;
+        void OnNpc(bool active, float x, float z, string name) => npc |= active;
+        OnDungeonStageNpcChanged += OnNpc;
+        ActionStartDungeon(hero.PeerId, "thai_hu", 0);
+        var at = (hero.Entity.X, hero.Entity.Z);
+        AdvanceOrCompleteDungeonStage(hero, "");
+        HandleDungeonStageAdvanceVoteRequest(hero.PeerId);
+        check("Thái Hư: xong ải 1 không gọi Sứ Giả, không biểu quyết", !npc && _stageVote == null && BuildDungeonDto(ActiveDungeon!).NextStageIn == 10);
+        ActiveDungeon!.Tick(10);
+        if (ActiveDungeon.ReadyForNextStage) PerformAdvanceToNextDungeonStage();
+        check($"đủ 10 giây ra ải 2 ngay tại chỗ ({CountAliveDungeonMobs("dg_mob_")} quái)", ActiveDungeon is { CurrentStageIndex: 1, WaitingForNextStage: false }
+            && CountAliveDungeonMobs("dg_mob_") > 0 && at == (hero.Entity.X, hero.Entity.Z));
+        ActionLeaveDungeon(hero.PeerId);
+
+        ActionStartDungeon(hero.PeerId, "yen_tiec_long_mon", 0);
+        AdvanceOrCompleteDungeonStage(hero, "");
+        for (int i = 0; i < 20; i++) TickStageGather(0.5);
+        PerformAdvanceToNextDungeonStage();
+        check("Yến Tiệc: sang đợt 2 nguyên liệu đợt 1 còn đủ 10", GroundLoots.Keys.Count(k => k.StartsWith(StageGatherPrefix)) == 10);
+        ActionLeaveDungeon(hero.PeerId);
+        OnDungeonStageNpcChanged -= OnNpc;
+    }
+
+    /// <summary>Đầu Bếp, bàn tiệc và vật thể khám phá có đúng file model gốc.</summary>
+    private void CheckEventModels(PlayerSession hero, Action<string, bool> check)
+    {
+        string[] models = { YenTiecRules.ChefModel, YenTiecRules.TableModel, DiscoveryModel(DiscoveryItemPrefix + DiscoverySpot.Vista)!.Value.Model,
+            DiscoveryModel(DiscoveryItemPrefix + "linh_mach")!.Value.Model };
+        check("đủ model Đầu Bếp, bàn tiệc, bia đá, linh mạch", models.All(m => File.Exists(Path.Combine(ProjectPaths.RawDataDir, "models", m))));
+        for (int i = 1; i <= 3; i++) hero.Progression.ToolBag[i] = 1;
+        MoveSessionTo(hero, "bien_kinh", TownSpawn.x, TownSpawn.z, "");
+        ActionYenTiec(hero, "setup", 0);
+        var feast = _eventNpcs[FeastNpcId(hero.PeerId)];
+        (hero.Entity.X, hero.Entity.Z) = (feast.X, feast.Z);
+        long exp = hero.Progression.HiepNghia;
+        TickYenTiec(YenTiecRules.TickSeconds);
+        check("đứng cạnh bàn tiệc thì nhận thưởng mỗi nhịp", hero.Progression.HiepNghia > exp);
+        EndFeast(hero.PeerId, null, _feasts[hero.PeerId]);
+    }
+
+    /// <summary>Dùng Hạt Giống trong Biện Kinh, tưới một lần: cây đúng model, đúng chỗ và lớn lên.</summary>
+    private void CheckTuLinhTree(PlayerSession hero, Action<string, bool> check)
+    {
+        var env = BuildRepeatableEnv(hero);
+        MoveSessionTo(hero, "bien_kinh", TownSpawn.x, TownSpawn.z, "");
+        env.GiveItem(TuLinhRules.Seed);
+        env.GiveItem(TuLinhRules.TienLo);
+        string seedId = Content.Sandbox!.Links.First(l => l.ItemId == TuLinhRules.Seed).RuntimeId!;
+        string planted = ActionUseOrEquipItem(hero.PeerId, hero.Inventory.Bag.First(i => i.ItemId == seedId).InstanceId);
+        string id = TuLinhNpcId(hero.PeerId);
+        check($"trồng cây ở ({hero.Entity.X:0}, {hero.Entity.Z:0}): {planted}", _eventNpcs.TryGetValue(id, out var tree)
+            && Math.Abs(tree.X - hero.Entity.X) < .01 && Math.Abs(tree.Z - hero.Entity.Z) < .01 && Math.Abs(tree.Scale - .2) < 1e-6);
+        var node = GetTree().Root.FindChildren($"NPC_event_{id}*", "Node3D", true, false).OfType<Node3D>().FirstOrDefault(n => !n.IsQueuedForDeletion());
+        var model = node?.GetChildren().OfType<Node3D>().FirstOrDefault(n => n is not MeshInstance3D);
+        check($"cây dùng model gốc, cỡ {model?.Scale.X:0.00}", File.Exists(Path.Combine(ProjectPaths.RawDataDir, "models", TuLinhRules.TreeModel))
+            && model != null && Math.Abs(model.Scale.X - .2 * ActorVisualSize.GlobalScale) < .001);
+        for (int i = 0; i < 15; i++) TickTuLinh(1);
+        check("có Tiên Lộ thì 15 giây sau cây tự tưới", env.CountItem(TuLinhRules.TienLo) == 0 && _eventNpcs.TryGetValue(id, out tree) && Math.Abs(tree.Scale - .4) < 1e-6);
+        string warned = "";
+        void Heard(UiActionResult r) => warned += r.Message;
+        OnUiActionResult += Heard;
+        for (int i = 0; i < 120; i++) TickTuLinh(1);
+        OnUiActionResult -= Heard;
+        check($"hết Tiên Lộ thì báo đúng một lần: {warned}", warned == TuLinhRules.NoTienLoText);
     }
 }
 #endif

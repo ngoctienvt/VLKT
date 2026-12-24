@@ -24,11 +24,11 @@ public static class MapItemUse
             case 135:
                 if (env.Hero.ChuyenSinh < 1) return (false, "Cần chuyển sinh để dùng Tiên Linh Quả.");
                 int energy = RepeatableQuestConst.FZ + 4 * RepeatableQuestConst.Fh * env.Hero.ChuyenSinh;
-                p.ChanKhi += energy;
-                message = $"+{energy:N0} chân khí.";
+                EventItemRules.GiveChanKhi(p, energy);
+                message = $"+{PointRate.Of(energy):N0} chân khí.";
                 break;
             case 142:
-                p.HiepNghia = Math.Min(180000, p.HiepNghia + 100);
+                p.EarnPoint("hiep_nghia", 100);
                 message = "Đã dùng Lệnh Bài Cống Hiến Bang.";
                 break;
             case >= 143 and <= 145:
@@ -51,7 +51,6 @@ public static class MapItemUse
                 if (rng.NextDouble()*100 <= (id == 151 ? 30 : 80) + p.MatTichChanceBonus)
                 {
                     p.MatTichLevel++;
-                    p.MatTichPower += 30;
                     p.MatTichChanceBonus = 0;
                     message = $"Mật Tịch tăng lên cấp {p.MatTichLevel}.";
                 }
@@ -65,7 +64,7 @@ public static class MapItemUse
                 if (ResourceChests.Study(p, rng, out message)) break;
                 if (p.HiepNghia < 180000)
                 {
-                    p.HiepNghia = Math.Min(180000, p.HiepNghia + 100);
+                    p.EarnPoint("hiep_nghia", 100);
                     message = "Đã nhận cống hiến bang.";
                 }
                 else if (rng.Next(2) == 0)
@@ -77,8 +76,8 @@ public static class MapItemUse
                 else
                 {
                     int bonus = rng.Next(2000, 4001);
-                    p.ChanKhi += bonus;
-                    message = $"+{bonus:N0} chân khí.";
+                    EventItemRules.GiveChanKhi(p, bonus);
+                    message = $"+{PointRate.Of(bonus):N0} chân khí.";
                 }
                 break;
             case >= 194 and <= 199:
@@ -88,7 +87,7 @@ public static class MapItemUse
                 int aptitude = rng.Next(min, (tier switch { 5 => 80, 6 => 120, _ => min + 20 }) + 1);
                 int type = rng.Next(Math.Max(1, 4 * tier - 4), 4 * tier);
                 p.CompanionEssences.Add(new(type, aptitude));
-                message = $"Nhận Chân Nguyên Đồng Hành số {type}, tư chất {aptitude}/120.";
+                message = $"Nhận Chân Nguyên {CompanionSpecies.Get(type)!.Name}, tư chất {aptitude}/120.";
                 break;
             case 208:
                 if (p.UsedAncientGinseng) return (false, "Nhân Sâm Vạn Năm chỉ được dùng một lần.");

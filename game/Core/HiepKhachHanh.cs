@@ -116,13 +116,13 @@ public static class HiepKhachHanhRules
         switch (xc)
         {
             case 1:   // Vsi 4·FZ điểm Tàng Kiếm, Gv +4·FZ điểm Tử Quang
-                env.Prog.AddPoint("tang_kiem", (int)(4 * FZ));
-                env.Prog.AddPoint("tu_quang", (int)(4 * FZ));
+                env.Prog.EarnPoint("tang_kiem", (int)(4 * FZ));
+                env.Prog.EarnPoint("tu_quang", (int)(4 * FZ));
                 break;
             case 2:   // 1 rương, 3·dF chân khí, 3·FZ công trạng
                 env.GiveItem(RuongItem, 1);
                 EventItemRules.GiveChanKhi(env.Prog, 3 * DF);
-                env.Prog.AddPoint("cong_trang", (int)(3 * FZ));
+                env.Prog.EarnPoint("cong_trang", (int)(3 * FZ));
                 break;
             case 3:
                 for (int t = 1; t <= 4; t++) EventNpcRules.AddGem(env.Prog, t, 5, 1);

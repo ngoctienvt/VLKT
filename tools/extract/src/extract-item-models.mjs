@@ -34,6 +34,13 @@ const ITEM_MODEL_DEFS = {
   silk:      { wc3Id: 'I01Y', model: 'war3mapImported\\Unit_tolua.mdl', scale: 0.75 },
   leather:   { wc3Id: 'I01Z', model: 'war3mapImported\\Unit_thuocda.mdl', scale: 0.75 },
   herb:      { wc3Id: 'I07B', model: 'Objects\\InventoryItems\\Shimmerweed\\Shimmerweed.mdl', scale: 0.75 },
+  // Cây Tứ Linh người chơi trồng (n08W), xem TuLinhRules.TreeModel.
+  tulinh:    { wc3Id: 'n08W', model: 'war3mapImported\\Unit_caytulinh.mdl', scale: 1.0 },
+  // Bàn Yến Tiệc Bang Hội (n098), xem YenTiecRules.TableModel.
+  bantiec:   { wc3Id: 'n098', model: 'war3mapImported\\Unit_bantiec23.mdl', scale: 0.8 },
+  // Vật thể khám phá của nội dung "Mở rộng", xem CoopNetworkManager.DiscoveryModel.
+  biada:     { wc3Id: '', model: 'war3mapImported\\DD_biada.mdl', scale: 0.28 },
+  linhmach:  { wc3Id: '', model: 'buildings\\other\\FountainOfLife\\FountainOfHealth.mdl', scale: 0.45 },
   silver:    { wc3Id: 'gold', model: 'Objects\\InventoryItems\\PotofGold\\PotofGold.mdl', scale: 1.15 },
 };
 

@@ -101,7 +101,7 @@ function artParts(id) {
 }
 
 /** Tiền tố icon của từng nhóm và khoảng số thứ tự trong map. */
-const ICONS = { BTNicon_thucuoi: [1, 21], Pet_icon: [24, 41], ngoaitrang: [1, 41], vongsang_: [1, 13], vukhiv: [1, 4], kytrancac_vatpham: [1, 24] };
+const ICONS = { BTNicon_thucuoi: [1, 21], Pet_icon: [1, 41], pet_skill_: [1, 14], ngoaitrang: [1, 41], vongsang_: [1, 13], vukhiv: [1, 4], kytrancac_vatpham: [1, 24] };
 
 function extractIcons() {
   const dir = path.join(RAW_DIR, 'icons/cosmetics');
@@ -115,6 +115,15 @@ function extractIcons() {
       fs.writeFileSync(path.join(dir, `${name}.png`), textureToPngBuffer(res.buffer, '.blp').pngBuffer);
       count++;
     }
+  // Hình xưng hiệu theo lực chiến (Kq 1..63).
+  const rankDir = path.join(RAW_DIR, 'icons/xunghieu');
+  fs.mkdirSync(rankDir, { recursive: true });
+  for (let n = 1; n <= 63; n++) {
+    const res = resolver.read(`war3mapImported\\xunghieutex${n}.blp`);
+    if (!res) { report.missing.push(`xunghieutex${n}.blp`); continue; }
+    fs.writeFileSync(path.join(rankDir, `xunghieutex${n}.png`), textureToPngBuffer(res.buffer, '.blp').pngBuffer);
+    count++;
+  }
   return count;
 }
 

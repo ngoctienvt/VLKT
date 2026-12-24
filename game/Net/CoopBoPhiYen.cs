@@ -14,7 +14,8 @@ public partial class CoopNetworkManager
     private string? TryUseBoPhiYenItem(PlayerSession s, ItemDefinition def)
     {
         if (JassIndexOfItem(def.Id) != BoPhiYenRules.SummonItem) return null;
-        if (!BoPhiYenRules.InSummonArea(s.Entity.X * 64.0, -s.Entity.Z * 64.0))
+        var (ox, oz) = WorldLayout.Unmap(s.Entity.X, s.Entity.Z);   // khu vực lấy từ JASS, theo toạ độ map gốc
+        if (!BoPhiYenRules.InSummonArea(ox * 64.0, -oz * 64.0))
             return "Vật phẩm chỉ có thể sử dụng khi đứng ở Dã Trư Lâm!";
         if (_bpyMobId != null && Mobs.ContainsKey(_bpyMobId)) return "Mỗi thời điểm chỉ có thể triệu hồi 1 Boss!";
         int cs = s.Entity.ChuyenSinh;
@@ -78,8 +79,7 @@ public partial class CoopNetworkManager
             var (tt, hn) = BoPhiYenRules.SummonerReward(_bpyTier);
             var env = BuildRepeatableEnv(summoner);
             if (tt > 0) EventItemRules.GiveStone(env, 2, tt);
-            summoner.Progression.AddPoint("hiep_nghia", hn);
-            SayReward(summoner.PeerId, $"Nhận được {tt} Thiên Thạch, {hn} hiệp nghĩa!");
+            SayReward(summoner.PeerId, $"Nhận được {tt} Thiên Thạch, {summoner.Progression.EarnPoint("hiep_nghia", hn)} hiệp nghĩa!");
         }
         return true;
     }

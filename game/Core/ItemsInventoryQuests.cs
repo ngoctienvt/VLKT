@@ -53,6 +53,8 @@ public sealed class ItemDefinition
     private ItemCategory? _category;
     public ItemCategory Category { get => _category ?? ItemCategoryRules.Infer(this); set => _category = value; }
     public bool IsConsumable { get; set; }
+    /// <summary>Dùng trực tiếp từ hành trang nhưng không phải thuốc/đạo cụ (không tính hoàn tiền khi mua), xem <see cref="UsableItemRules"/>.</summary>
+    public bool IsUsable { get; set; }
     public bool IsGem { get; set; }
     public PotionRule? Potion { get; internal set; }
     public double RestoreHp { get; set; }
@@ -505,65 +507,4 @@ public sealed class DropTable
     }
 }
 
-public sealed class QuestObjectiveDef
-{
-    public string Kind { get; set; } = "kill"; // kill | collect | talk | dungeon
-    public string TargetId { get; set; } = "";
-    public int RequiredCount { get; set; } = 1;
-}
 
-public sealed class QuestDefinition
-{
-    public string Id { get; set; } = "";
-    public string Title { get; set; } = "";
-    public string GiverNpcId { get; set; } = "";
-    public string Description { get; set; } = "";
-    public int ReqLevel { get; set; } = 1;
-    public int ReqChuyenSinh { get; set; } = 0;
-    public List<QuestObjectiveDef> Objectives { get; set; } = new();
-    public long RewardExp { get; set; }
-    public int RewardSilver { get; set; }
-    public int RewardGold { get; set; }
-    public long RewardChanKhi { get; set; }
-    public int RewardKinhMachPoints { get; set; }
-    public int RewardSuMonPoints { get; set; }
-    public List<string> RewardItems { get; set; } = new();
-}
-
-public sealed class QuestProgress
-{
-    public string QuestId { get; set; } = "";
-    public Dictionary<string, int> Counts { get; set; } = new();
-    public bool Completed { get; set; }
-    public bool TurnedIn { get; set; }
-
-    public void RecordEvent(string kind, string targetId, QuestDefinition def, int delta = 1)
-    {
-        if (TurnedIn) return;
-        foreach (var obj in def.Objectives)
-        {
-            if (obj.Kind == kind && obj.TargetId == targetId)
-            {
-                string key = $"{obj.Kind}:{obj.TargetId}";
-                Counts[key] = Math.Min(obj.RequiredCount, Counts.GetValueOrDefault(key, 0) + delta);
-            }
-        }
-        Completed = def.Objectives.All(o => Counts.GetValueOrDefault($"{o.Kind}:{o.TargetId}", 0) >= o.RequiredCount);
-    }
-}
-
-public sealed class NpcDefinition
-{
-    public string Id { get; set; } = "";
-    public string Name { get; set; } = "";
-    public string ZoneId { get; set; } = "bien_kinh";
-    public string Greeting { get; set; } = "";
-    public List<string> ShopItemIds { get; set; } = new();
-    public List<string> QuestIds { get; set; } = new();
-    public string? TeleportZoneId { get; set; }
-    public List<string> TeleportZones { get; set; } = new();
-    public string? DungeonId { get; set; }
-    public string? OpenWindowId { get; set; }
-    public bool CanHealFull { get; set; }
-    public bool CanSaveGame { get; set; }
-}

@@ -24,7 +24,7 @@ public partial class CoopNetworkManager
         var sp = new VLKT.World.SpawnEntry
         {
             UnitId = def.Unit, Name = JassUnitName(def.Unit), X = (float)def.X, Y = (float)def.Y, FacingDeg = (float)def.Facing,
-            Level = Content.Mobs.Values.FirstOrDefault(m => m.RawUnitId == def.Unit)?.Level ?? 1
+            Level = Content.Sandbox?.Units.GetValueOrDefault(def.Unit)?.Level ?? 1
         };
         var boss = BuildMobEntity($"story_{def.Unit}_{_wbSeq++}", sp, isPreplacedBoss: true);
         boss.RespawnSeconds = double.MaxValue;

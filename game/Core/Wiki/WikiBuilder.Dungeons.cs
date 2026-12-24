@@ -67,7 +67,7 @@ public static partial class WikiBuilder
     /// <summary>Tổng thưởng khi vượt hết các ải, từ chuyển sinh thấp nhất vào được tới chuyển sinh 12.</summary>
     private static (string, string)[] StageRewardRows(DungeonDefinition d)
     {
-        long Total(string key, int cs) => (key == "exp" ? ExperienceRate.Multiplier : 1) * new DungeonInstance(d, cs, cs).ActiveStages.Sum(s => s.Rewards?.GetValueOrDefault(key)?.At(cs) ?? 0);
+        long Total(string key, int cs) => (key switch { "exp" => ExperienceRate.Multiplier, "danh_vong" or "chan_khi" => PointRate.Multiplier, _ => PointRate.For(key) }) * new DungeonInstance(d, cs, cs).ActiveStages.Sum(s => s.Rewards?.GetValueOrDefault(key)?.At(cs) ?? 0);
         return d.Stages.SelectMany(s => s.Rewards?.Keys ?? Enumerable.Empty<string>()).Distinct()
             .Select(key => (key, low: Total(key, d.ReqChuyenSinh), high: Total(key, 12)))
             .Where(r => r.high > 0)
@@ -91,7 +91,7 @@ public static partial class WikiBuilder
             ("Vào từ", $"Cửa sổ Bản Đồ{c.Key("map")}" + (npc.Length > 0 ? $" hoặc NPC {c.UnitName(npc)}" + (where.Length > 0 ? $" ({where})" : "") : "")),
             ("Ghi chú", d.Id == "mat_that_su_mon" ? "Mở ở Chưởng Môn khi đang có nhiệm vụ Sư Môn, tốn 1 Lệnh Bài Sư Môn." : ""));
         p.Heading("Thưởng khi vượt hết các ải").Facts(StageRewardRows(d)
-            .Append(("Hiệp nghĩa", d.Stages.Any(s => s.HiepNghiaRolls is { Count: > 0 }) ? "Có cơ may nhận thêm 100 mỗi lần tung" : ""))
+            .Append(("Hiệp nghĩa", d.Stages.Any(s => s.HiepNghiaRolls is { Count: > 0 }) ? $"Có cơ may nhận thêm {PointRate.Of(100)} mỗi lần tung" : ""))
             .Append(("Hoạt bát", HoatBatGuide.DungeonTotal(d, 12) is > 0 and var most ? $"{HoatBatGuide.DungeonTotal(d, d.ReqChuyenSinh)} đến {most} khi vượt hết các ải, tăng theo chuyển sinh" : "")).ToArray());
 
         p.Heading("Từng ải");

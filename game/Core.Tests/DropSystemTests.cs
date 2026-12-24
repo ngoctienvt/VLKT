@@ -159,24 +159,13 @@ public class DropSystemTests
         string root = FindRepoRoot();
         var db = ContentDatabase.LoadFromDirectory(Path.Combine(root, "game", "Content"));
 
-        // 1. Regular train tables must never drop boss-exclusive equipment
-        var bossExclusivePrefixes = new[] { "wpn_tang_kiem", "arm_tang_kiem", "wpn_tuyet_the_cs5", "arm_bach_kim_cs10", "kimxa_" };
-        foreach (var trainId in new[] { "drop_train_lv1", "drop_train_lv30", "drop_train_lv60", "drop_train_cs1", "drop_train_cs4", "drop_dg_mob_b0", "drop_dg_mob_cs1", "drop_dg_mob_cs5" })
-        {
-            Assert.True(db.DropTables.TryGetValue(trainId, out var dt), $"Missing drop table '{trainId}'");
-            Assert.Equal(0, dt.MaxGold);
-            foreach (var e in dt.Entries)
-            {
-                Assert.False(
-                    bossExclusivePrefixes.Any(p => e.ItemId.StartsWith(p, StringComparison.Ordinal)),
-                    $"Non-boss table '{trainId}' should not drop boss item '{e.ItemId}'");
-            }
-        }
+        // 1. Bảng rơi chung theo cấp không có trong map gốc: quái thường chỉ rơi theo CreepKillDrops, boss theo world-bosses.json.
+        Assert.DoesNotContain(db.DropTables.Keys, id => id.StartsWith("drop_train_") || id.StartsWith("drop_dg_mob_") || id.StartsWith("drop_wb_"));
+        Assert.DoesNotContain(db.DropTables.Values.SelectMany(t => t.Entries), e => e.ItemId is "wpn_tan_thu" or "arm_tan_thu" or "wpn_tang_kiem" or "arm_tang_kiem" or "hoi_sinh_dan");
+        Assert.All(db.Sandbox!.Units.Values, u => Assert.True(u.DropTableId.Length == 0 || db.DropTables.ContainsKey(u.DropTableId), u.UnitId));
+        Assert.Equal("", db.Sandbox.Units["n04O"].DropTableId);
 
-        // 2. Content.Mobs & Content.Dungeons reference valid drop tables
-        foreach (var mob in db.Mobs.Values)
-            Assert.True(db.DropTables.ContainsKey(mob.DropTableId), $"Mob '{mob.Id}' references missing drop table '{mob.DropTableId}'");
-
+        // 2. Content.Dungeons reference valid drop tables
         foreach (var dg in db.Dungeons.Values)
         {
             foreach (var stg in dg.Stages)
@@ -202,31 +191,15 @@ public class DropSystemTests
             }
         }
 
-        // 3. Raw mob-catalog.json: static dummies have no drop table; every non-dummy has a valid drop table matching boss/creep role
+        // 3. Raw mob-catalog.json: bảng rơi hoặc rỗng, hoặc là bảng của vật thể phụ bản có thật
         string catalogPath = Path.Combine(root, "data", "raw", "mob-catalog.json");
-        if (File.Exists(catalogPath))
+        if (!File.Exists(catalogPath)) return;
+        using var doc = JsonDocument.Parse(File.ReadAllText(catalogPath));
+        foreach (var prop in doc.RootElement.EnumerateObject())
         {
-            using var doc = JsonDocument.Parse(File.ReadAllText(catalogPath));
-            foreach (var prop in doc.RootElement.EnumerateObject())
-            {
-                var el = prop.Value;
-                bool isDummy = el.GetProperty("isStaticDummy").GetBoolean();
-                bool isBoss = el.GetProperty("isBoss").GetBoolean();
-                string dropId = el.GetProperty("dropTableId").GetString() ?? "";
-
-                if (isDummy)
-                {
-                    Assert.Equal("", dropId);
-                }
-                else
-                {
-                    Assert.True(db.DropTables.ContainsKey(dropId), $"Catalog unit '{prop.Name}' references missing drop table '{dropId}'");
-                    if (!isBoss)
-                        Assert.True(dropId.StartsWith("drop_train_") || dropId.StartsWith("drop_tk_") || dropId.StartsWith("drop_tmt_") || dropId.StartsWith("drop_tvtc_") || dropId.StartsWith("drop_std_") || dropId.StartsWith("drop_tqc_") || dropId.StartsWith("drop_npd_"), $"Catalog creep/prop '{prop.Name}' has unexpected drop table '{dropId}'");
-                    else
-                        Assert.True(dropId.StartsWith("drop_wb_") || dropId == "drop_tang_kiem", $"Catalog boss '{prop.Name}' has unexpected drop table '{dropId}'");
-                }
-            }
+            string dropId = prop.Value.GetProperty("dropTableId").GetString() ?? "";
+            if (prop.Value.GetProperty("isStaticDummy").GetBoolean()) Assert.Equal("", dropId);
+            else Assert.True(dropId.Length == 0 || db.DropTables.ContainsKey(dropId), $"Catalog unit '{prop.Name}' references missing drop table '{dropId}'");
         }
     }
 }

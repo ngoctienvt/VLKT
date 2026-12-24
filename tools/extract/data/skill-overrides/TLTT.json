@@ -496,6 +496,14 @@
       }
     },
     "8": {
+      "descriptionFix": {
+        "replace": [
+          [
+            "Giãn cách 5 giây",
+            "Giãn cách 4 giây"
+          ]
+        ]
+      },
       "tags": [
         "kim"
       ],
@@ -725,7 +733,8 @@
               "isDebuff": true,
               "duration": 2,
               "control": "Stun",
-              "controlRatePct": 40
+              "controlRatePct": 36,
+              "controlRatePctPerLevel": 4
             }
           ],
           "procs": [

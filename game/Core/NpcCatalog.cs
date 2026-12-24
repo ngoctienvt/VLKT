@@ -127,6 +127,18 @@ public sealed class NpcCatalogData
         return null;
     }
 
+    /// <summary>Loại NPC để tô màu trên bản đồ, theo đúng mục menu và cửa hàng của map gốc.</summary>
+    public NpcMapRole RoleOf(string unitId)
+    {
+        if (!NpcsByUnitId.TryGetValue(unitId, out var npc)) return NpcMapRole.Plain;
+        var kinds = npc.MenuOptionIds.SelectMany(o => GetOptionGrid(o, unitId)?.Slots ?? new List<int>())
+            .Concat(npc.DirectShopSlots).Where(id => id > 0)
+            .Select(id => GetShopSlot(id)?.ActionKind ?? "").ToHashSet();
+        return kinds.Any(k => k.StartsWith("dungeon_", StringComparison.Ordinal)) ? NpcMapRole.Dungeon
+            : kinds.Contains("teleport") ? NpcMapRole.Travel
+            : kinds.Count > 0 ? NpcMapRole.Shop : NpcMapRole.Plain;
+    }
+
     public NpcMenuOptionDef? GetMenuOption(int optionId)
         => MenuOptions.GetValueOrDefault(optionId.ToString());
 
@@ -366,17 +378,14 @@ public static class NpcShopLogic
             return reward.TryClaim(prog, inv, content, qty, out message);
         if (slot.Id is >= 395 and <= 398)
         {
-            // z1A charges only after the first rebirth.
-            int cost = prog.ChuyenSinh == 0 ? 0 : 100;
+            // Map gốc (z1A) thu 100 vàng sau lần chuyển sinh đầu; bản này cho đổi hướng miễn phí theo yêu cầu người chơi.
             if (qty != 1) { message = "Chỉ được chọn một hướng chuyển sinh."; return false; }
-            if (inv.Gold < cost) { message = "Cần 100 vàng để đổi hướng chuyển sinh."; return false; }
             prog.CsPath = slot.Id switch
             {
                 395 => ChuyenSinhPath.Long, 396 => ChuyenSinhPath.Phung,
                 397 => ChuyenSinhPath.Ho, _ => ChuyenSinhPath.Quy
             };
-            inv.Gold -= cost;
-            message = $"Đã chọn hướng chuyển sinh: {slot.Title}." + (cost > 0 ? " (-100 vàng)" : "");
+            message = $"Đã chọn hướng chuyển sinh: {slot.Title}.";
             return true;
         }
         if (slot.RebirthTier > 0)
@@ -415,16 +424,14 @@ public static class NpcShopLogic
                 return false;
             }
             if (prog.MilitaryExchanges >= slot.ExchangeLimits.GetValueOrDefault(prog.MilitaryRank) ||
-                prog.CongTrang > int.MaxValue - 800 || prog.QuanCong > int.MaxValue - 2)
+                prog.QuanCong > int.MaxValue - PointRate.Of(2))
             {
                 message = "Đã đạt giới hạn đổi tài nguyên của quân hàm hiện tại.";
                 return false;
             }
             prog.MilitarySupplies[resource] = stock - 10;
             prog.MilitaryExchanges++;
-            prog.AddPoint("cong_trang", 800);
-            prog.AddPoint("quan_cong", 2);
-            message = "Nhận 800 Công trạng và 2 Quân công.";
+            message = $"Nhận {prog.EarnPoint("cong_trang", 800)} Công trạng và {prog.EarnPoint("quan_cong", 2)} Quân công.";
             return true;
         }
         if (prog.SuMonPoints < slot.RequiredSuMonPoints)
@@ -651,3 +658,6 @@ public static class NpcShopLogic
         return true;
     }
 }
+
+/// <summary>Loại NPC trên bản đồ: thường, bán hàng / nâng cấp, đưa đường, mở phụ bản.</summary>
+public enum NpcMapRole { Plain, Shop, Travel, Dungeon }

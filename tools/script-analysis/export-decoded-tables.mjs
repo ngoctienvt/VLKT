@@ -37,8 +37,17 @@ function abilityLevels(rawcode, key) {
   const line = block.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1];
   return line ? splitCsv(line).map(value => value.replace(/^"|"$/g, '')) : [];
 }
-const itemNames = [[], ...abilityLevels('XVAW', 'Tip'), ...abilityLevels('JSrA', 'Tip')];
-const itemTooltips = [[], ...abilityLevels('XVAW', 'Ubertip'), ...abilityLevels('JSrA', 'Ubertip')];
+// XVAW lists fewer tooltips than names (399 of 400). Pad it so JSrA still starts at 401;
+// a level past the end of a list shows the last listed text.
+const FIRST_TABLE_LEVELS = 400;
+const itemTexts = key => {
+  const first = abilityLevels('XVAW', key);
+  while (first.length < FIRST_TABLE_LEVELS) first.push(first.at(-1));
+  if (first.length !== FIRST_TABLE_LEVELS) throw new Error(`XVAW ${key}: ${first.length} levels`);
+  return ['', ...first, ...abilityLevels('JSrA', key)];
+};
+const itemNames = itemTexts('Tip');
+const itemTooltips = itemTexts('Ubertip');
 
 // 1. Decode cU -> boss-mob-stats.json
 const bossMobStats = [];

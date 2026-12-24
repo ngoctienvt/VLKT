@@ -239,8 +239,8 @@ public partial class CoopNetworkManager
             run.ExpectedCastIds.Add(skill.Id);
             if (skill.Cast?.RequiresMount == true && !s.Entity.GetEffectiveStats().IsMounted)
             {
-                var mount = s.Inventory.Bag.FirstOrDefault(item => item.ItemId == "mount_tuyet_anh");
-                string reason = "thiếu Tuyết Ảnh";
+                var mount = s.Inventory.Bag.FirstOrDefault(item => item.ItemId == DebugLoadout.MountItemId);
+                string reason = "thiếu thú cưỡi";
                 if (mount == null || !s.Inventory.TryEquip(mount.InstanceId, s.Entity, Content.Items, out reason))
                 {
                     run.Total++;

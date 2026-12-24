@@ -159,11 +159,16 @@ public partial class WorldManager : Node3D
     /// <summary>Node hiển thị của NPC bản đồ gốc theo chunk (rawUnitId → node), để gắn dấu nhiệm vụ.</summary>
     private readonly Dictionary<(int, int), List<(string rawUnitId, Node3D node)>> _chunkNpcNodes = new();
     private (int cx, int cy) _lastStreamCenter = (-999, -999);
-    private bool _coreNpcsPlaced;
     private readonly CylinderMesh _fallbackTreeMesh = new() { TopRadius = 0.25f, BottomRadius = 0.7f, Height = 2.6f, RadialSegments = 6 };
     private readonly BoxMesh _fallbackPropMesh = new() { Size = new Vector3(1.1f, 1.4f, 1.1f) };
 
     public IReadOnlyList<(string npcId, string name, Vector3 pos, Node3D node)> InteractiveNpcs => _interactiveNpcs;
+
+    private IReadOnlyList<(string unitId, Vector3 pos)>? _mapNpcs;
+    /// <summary>Mọi NPC đứng sẵn của map gốc (mã đơn vị, vị trí đang dùng) để vẽ lên bản đồ nhỏ, kể cả vùng chưa nạp.</summary>
+    public IReadOnlyList<(string unitId, Vector3 pos)> MapNpcs => _worldSpawnsData == null
+        ? Array.Empty<(string, Vector3)>()
+        : _mapNpcs ??= _worldSpawnsData.Npcs.Select(n => (n.UnitId ?? "", new Vector3(n.X / 64f, 0, -n.Y / 64f))).ToList();
 
     public IEnumerable<(string rawUnitId, Node3D node)> ChunkNpcNodes => _chunkNpcNodes.Values.SelectMany(l => l);
 
@@ -617,7 +622,6 @@ public partial class WorldManager : Node3D
             _chunkNpcNodes.Clear();
         }
 
-        EnsureCoreNpcsPlaced();
         // Bố cục liền mạch có thêm đất phía bắc và rộng hơn 15 × 15 chunk: luôn nạp dần quanh người chơi.
         if (VLKT.Core.WorldLayout.Active == null && (LoadFullMap || zoneId == "toan_map"))
         {
@@ -790,31 +794,6 @@ public partial class WorldManager : Node3D
         foreach (var step in BuildChunkNpcs(build)) yield return step;
     }
 
-    private void EnsureCoreNpcsPlaced()
-    {
-        if (_coreNpcsPlaced || Terrain == null) return;
-        _coreNpcsPlaced = true;
-        var coreNpcs = new (string id, string name, float x, float z, string glb)[]
-        {
-            ("npc_su_gia_tan_thu", "Sứ Giả Tân Thủ [Nhiệm Vụ]", -322f, 326f, "war3mapImported/NPC_18.glb"),
-            ("npc_tiem_duoc", "Chủ Tiệm Dược Phẩm [Cửa Hàng]", -310f, 326f, "war3mapImported/NPC_65.glb"),
-            ("npc_su_gia_tang_kiem", "Sứ Giả Tàng Kiếm [Phụ Bản]", -322f, 334f, "war3mapImported/NPC_51.glb"),
-            ("npc_quan_ly_bang", "Quản Lý Bang Hội [Bang / Kim Xà]", -310f, 334f, "war3mapImported/NPC_54.glb"),
-            ("npc_chuyen_sinh", "Bắc Đẩu Lão Nhân [Chuyển Sinh]", -316f, 320f, "war3mapImported/NPC_thanduchannhan.glb")
-        };
-        for (int i = 0; i < coreNpcs.Length; i++)
-        {
-            var (id, name, nx, nz, glb) = coreNpcs[i];
-            (nx, nz) = MapPoint(nx, nz);
-            float ny = Terrain.SampleHeightAtWorld(nx, nz);
-            Vector3 pos = new(nx, ny, nz);
-            var npcNode = CreateSpawnVisual($"NPC_{id}", name, glb, isFriendlyNpc: true, pos);
-            _spawnsRoot.AddChild(npcNode);
-            _interactiveNpcs.Add((id, name, pos, npcNode));
-            LoadedSpawnCount++;
-        }
-    }
-
     private IEnumerable<BuildStep> BuildChunkGround(ChunkBuild build)
     {
         var terrain = Terrain!;
@@ -961,13 +940,12 @@ public partial class WorldManager : Node3D
             var marker = CreateSpawnVisual($"NPC_{sp.UnitId}_{count}", sp.Name, relModel, isFriendlyNpc: true, pos, scale);
             marker.Rotation = new Vector3(0, Mathf.DegToRad(sp.FacingDeg), 0);
             build.Root.AddChild(marker);
-            string mappedNpcId = ResolveInteractiveNpcId(sp.Name);
             if (!_chunkInteractiveNpcs.TryGetValue(key, out var interList))
             {
                 interList = new List<(string, string, Vector3, string)>();
                 _chunkInteractiveNpcs[key] = interList;
             }
-            interList.Add((mappedNpcId, sp.Name, pos, sp.UnitId ?? ""));
+            interList.Add(("npc", sp.Name, pos, sp.UnitId ?? ""));
             if (!_chunkNpcNodes.TryGetValue(key, out var nodeList))
                 _chunkNpcNodes[key] = nodeList = new List<(string, Node3D)>();
             nodeList.Add((sp.UnitId ?? "", marker));
@@ -1208,75 +1186,7 @@ public partial class WorldManager : Node3D
             CollectMeshInstances(c, xform, outList, ctx);
     }
 
-    private void RebuildZoneSpawns(ZoneDefinition zone)
-    {
-        foreach (Node c in _spawnsRoot.GetChildren()) c.QueueFree();
-        _interactiveNpcs.Clear();
-        LoadedSpawnCount = 0;
-        if (Terrain == null) return;
-
-        // 1. Place the 5 core interactive Biện Kinh NPCs right around the Kỳ Lân plaza
-        if (zone.Id == "bien_kinh" || zone.Id == "toan_map")
-        {
-            var coreNpcs = new (string id, string name, float x, float z, string glb)[]
-            {
-                ("npc_su_gia_tan_thu", "Sứ Giả Tân Thủ [Nhiệm Vụ]", -322f, 326f, "war3mapImported/NPC_18.glb"),
-                ("npc_tiem_duoc", "Chủ Tiệm Dược Phẩm [Cửa Hàng]", -310f, 326f, "war3mapImported/NPC_65.glb"),
-                ("npc_su_gia_tang_kiem", "Sứ Giả Tàng Kiếm [Phụ Bản]", -322f, 334f, "war3mapImported/NPC_51.glb"),
-                ("npc_quan_ly_bang", "Quản Lý Bang Hội [Bang / Kim Xà]", -310f, 334f, "war3mapImported/NPC_54.glb"),
-                ("npc_chuyen_sinh", "Bắc Đẩu Lão Nhân [Chuyển Sinh]", -316f, 320f, "war3mapImported/NPC_thanduchannhan.glb")
-            };
-            for (int i = 0; i < coreNpcs.Length; i++)
-            {
-                var (id, name, nx, nz, glb) = coreNpcs[i];
-                (nx, nz) = MapPoint(nx, nz);
-                float ny = Terrain.SampleHeightAtWorld(nx, nz);
-                Vector3 pos = new(nx, ny, nz);
-                var npcNode = CreateSpawnVisual($"NPC_{id}", name, glb, isFriendlyNpc: true, pos);
-                _spawnsRoot.AddChild(npcNode);
-                _interactiveNpcs.Add((id, name, pos, npcNode));
-                LoadedSpawnCount++;
-            }
-        }
-
-        // 2. Place ONLY friendly map NPCs from world-spawns.json (nY3fg + nfni, neutral_passive).
-        // Hostile creeps (dfvn/zqo) and world bosses (iroz) are managed by CoopNetworkManager & rendered in MainController
-        // so there are ZERO duplicate static markers and every hostile mob/boss is combat-active with its real model.
-        IEnumerable<SpawnEntry>? npcSource = _worldSpawnsData?.Npcs;
-        if (npcSource == null && _spawnsData != null)
-            npcSource = System.Linq.Enumerable.Where(_spawnsData.Spawns, s => s.Owner == "neutral_passive");
-        if (npcSource == null) return;
-
-        float minWx = Terrain.Meta.OffsetX + zone.MinChunkX * TerrainChunkBuilder.ChunkCells * Terrain.Meta.TileSize;
-        float maxWx = Terrain.Meta.OffsetX + (zone.MaxChunkX + 1) * TerrainChunkBuilder.ChunkCells * Terrain.Meta.TileSize;
-        float minWy = Terrain.Meta.OffsetY + zone.MinChunkY * TerrainChunkBuilder.ChunkCells * Terrain.Meta.TileSize;
-        float maxWy = Terrain.Meta.OffsetY + (zone.MaxChunkY + 1) * TerrainChunkBuilder.ChunkCells * Terrain.Meta.TileSize;
-
-        foreach (var sp in npcSource)
-        {
-            if (sp.X < minWx || sp.X > maxWx || sp.Y < minWy || sp.Y > maxWy) continue;
-            Vector3 pos = Terrain.Wc3ToGodot(sp.X, sp.Y, 0);
-            pos.Y = Terrain.SampleHeightAtWorld(pos.X, pos.Z);
-
-            string? relModel = sp.GlbRel;
-            if (string.IsNullOrWhiteSpace(relModel) && !string.IsNullOrWhiteSpace(sp.Model))
-            {
-                relModel = sp.Model.Replace('\\', '/').TrimStart('/');
-                if (relModel.EndsWith(".mdx", StringComparison.OrdinalIgnoreCase) || relModel.EndsWith(".mdl", StringComparison.OrdinalIgnoreCase))
-                    relModel = relModel[..^4] + ".glb";
-                else if (!relModel.EndsWith(".glb", StringComparison.OrdinalIgnoreCase))
-                    relModel += ".glb";
-            }
-
-            float scale = sp.ModelScale > 0.05f ? Mathf.Clamp(sp.ModelScale, 0.35f, 3.5f) : 1.0f;
-            var marker = CreateSpawnVisual($"NPC_{sp.UnitId}_{LoadedSpawnCount}", sp.Name, relModel, isFriendlyNpc: true, pos, scale);
-            marker.Rotation = new Vector3(0, Mathf.DegToRad(sp.FacingDeg), 0);
-            _spawnsRoot.AddChild(marker);
-            LoadedSpawnCount++;
-        }
-    }
-
-    private Node3D CreateSpawnVisual(string nodeName, string labelText, string? relGlbPath, bool isFriendlyNpc, Vector3 pos, float modelScale = 1.0f)
+    private Node3D CreateSpawnVisual(string nodeName, string labelText, string? relGlbPath, bool isFriendlyNpc, Vector3 pos, float modelScale = 1.0f, float exactScale = 0f)
     {
         var marker = new Node3D { Name = nodeName, Position = pos };
         Node3D? modelNode = null;
@@ -1291,7 +1201,8 @@ public partial class WorldManager : Node3D
         {
             float rawH = VLKT.Presentation.ModelBounds.MeasureInStandPose(modelNode, this, out _, out _);
             float effectiveScale = modelScale;
-            if (isFriendlyNpc && rawH > 0.1f)
+            if (exactScale > 0f) effectiveScale = exactScale * (float)VLKT.Core.ActorVisualSize.GlobalScale; // vật thể, không kẹp theo cỡ người
+            else if (isFriendlyNpc && rawH > 0.1f)
             {
                 float renderedH = rawH * modelScale;
                 // NPC thân thiện giữ trong khoảng chiều cao người (cùng hệ số phóng chung với nhân vật)
@@ -1353,51 +1264,6 @@ public partial class WorldManager : Node3D
         foreach (Node c in node.GetChildren()) PlayStandAnim(c);
     }
 
-    private static string ResolveInteractiveNpcId(string? npcName)
-    {
-        if (string.IsNullOrWhiteSpace(npcName)) return "npc_giang_ho";
-
-        static bool Has(string s, string kw) => s.Contains(kw, StringComparison.OrdinalIgnoreCase);
-
-        // 1. Shops & Core Services (authentic VLKT v2.396 roles)
-        if (Has(npcName, "Dược Điếm") || Has(npcName, "Tiệm Dược") || Has(npcName, "Đại Phu") || Has(npcName, "Bách Thảo")) return "npc_tiem_duoc";
-        if (Has(npcName, "Trang Phục")) return "npc_tiem_trang_phuc";
-        if (Has(npcName, "Thợ Rèn")) return "npc_tho_ren";
-        if (Has(npcName, "Tạp Hóa") || Has(npcName, "Tửu Lầu") || Has(npcName, "Thương Nhân")) return "npc_tap_hoa";
-        if (Has(npcName, "Mã Phu")) return "npc_ma_phu";
-        if (Has(npcName, "Thủ Khố")) return "npc_thu_kho";
-        if (Has(npcName, "Xa Phu") || Has(npcName, "Thần Hành Thái Bảo")) return "npc_xa_phu";
-        if (Has(npcName, "Võ Sư")) return "npc_vo_su";
-        if (Has(npcName, "Bang Hội")) return "npc_quan_ly_bang";
-        if (Has(npcName, "Bắc Đẩu") || Has(npcName, "Chuyển Sinh")) return "npc_chuyen_sinh";
-
-        // 2. Sect Masters (10 Chưởng Môn -> Mật Thất Sư Môn + Kỹ năng + Trang bị)
-        if (Has(npcName, "Chưởng Môn")) return "npc_chuong_mon";
-
-        // 3. All 15 Dungeon Envoys matching dungeons.json
-        if (Has(npcName, "Tàng Kiếm")) return "npc_su_gia_tang_kiem";
-        if (Has(npcName, "Thần Du Chân Nhân") || Has(npcName, "Vân Du Chân Nhân") || Has(npcName, "Thái Hư")) return "npc_dg_thai_hu";
-        if (Has(npcName, "Tử Quang Các")) return "npc_dg_tu_quang_cac";
-        if (Has(npcName, "Sát Thủ Oa Oa") || Has(npcName, "Sát Thủ Đường")) return "npc_dg_sat_thu_duong";
-        if (Has(npcName, "Tượng Thần Bí") || Has(npcName, "Tần Bất Trí") || Has(npcName, "Huyết Hồn Thạch")) return "npc_dg_tan_lang";
-        if (Has(npcName, "Long Môn") || Has(npcName, "Tiểu Nhị")) return "npc_dg_yen_tiec_long_mon";
-        if (Has(npcName, "Nhạn Môn Quan") || Has(npcName, "Quách Quân Bằng") || Has(npcName, "Phiêu Kỵ") || Has(npcName, "Dương Nghiệp") || Has(npcName, "Dương Tôn Bảo") || Has(npcName, "Mộc Quế Anh") || Has(npcName, "Tổng Binh")) return "npc_dg_thien_mon_tran";
-        if (Has(npcName, "Thạch Cổ") || Has(npcName, "Thư Đồng") || Has(npcName, "Tô Tinh Hà")) return "npc_dg_thu_vien_thach_co";
-        if (Has(npcName, "Huyền Diệt") || Has(npcName, "Cổ Dương Thú")) return "npc_dg_quy_mon_hoi_lang";
-        if (Has(npcName, "Tống Giang") || Has(npcName, "Lương Sơn")) return "npc_dg_luong_son_bac";
-        if (Has(npcName, "Tế Đàn") || Has(npcName, "Đài Kim Kiếm") || Has(npcName, "Đài Mộc Kiếm") || Has(npcName, "Đài Thủy Kiếm") || Has(npcName, "Đài Hỏa Kiếm") || Has(npcName, "Đài Thổ Kiếm")) return "npc_dg_trieu_hoi_boss";
-        if (Has(npcName, "Nam Nhân Thần Bí") || Has(npcName, "Đoàn Tố Thuận") || Has(npcName, "Thác Bạc") || Has(npcName, "Nhất Phẩm Đường")) return "npc_dg_nhat_pham_duong";
-        if (Has(npcName, "Tập Nguyên") || Has(npcName, "Vô Danh Tăng") || Has(npcName, "Quang Minh")) return "npc_dg_quang_minh_dinh";
-        if (Has(npcName, "Thế Ngoại Cao Nhân") || Has(npcName, "Bạch Tiên Sinh") || Has(npcName, "Yêu Tháp")) return "npc_dg_cuu_tang_yeu_thap";
-
-        // 4. Quest givers & Event Envoys
-        if (Has(npcName, "Dã Tẩu") || Has(npcName, "Bảng Cáo Thị") || Has(npcName, "Bách Hiểu Sinh") || Has(npcName, "Khấu Chuẩn") || Has(npcName, "Thái Thú") || Has(npcName, "Bổ Đầu")) return "npc_da_tau";
-        if (Has(npcName, "Đặc Sứ") || Has(npcName, "Tân Thủ") || Has(npcName, "Sứ Giả Sự Kiện")) return "npc_su_gia_tan_thu";
-
-        // 5. All other friendly NPCs remain interactive with their real map name, sell tab & map access
-        return "npc_giang_ho";
-    }
-
     private Node3D? _dungeonStageNpcNode;
 
     /// <summary>Triệu hồi hoặc xóa NPC chuyển ải động trong phụ bản (cho người chơi nhặt đồ xong mới bấm chuyển ải).</summary>
@@ -1422,7 +1288,7 @@ public partial class WorldManager : Node3D
     private readonly List<(string npcId, string name, Vector3 pos, string rawUnitId, Node3D node)> _eventNpcs = new();
 
     /// <summary>NPC do host tạo theo hoạt động (Cao Thủ Môn Phái...): thay toàn bộ danh sách.</summary>
-    public void SetEventNpcs(IEnumerable<(string id, string rawUnitId, string name, float x, float z, string? glbRel, float scale)> npcs)
+    public void SetEventNpcs(IEnumerable<(string id, string rawUnitId, string name, float x, float z, string? glbRel, float scale, float exactScale)> npcs)
     {
         foreach (var e in _eventNpcs)
             if (GodotObject.IsInstanceValid(e.node)) e.node.QueueFree();
@@ -1432,7 +1298,7 @@ public partial class WorldManager : Node3D
         {
             Vector3 pos = new(n.x, Terrain.SampleHeightAtWorld(n.x, n.z), n.z);
             string? model = n.glbRel ?? (_npcModelPool.Count > 0 ? _npcModelPool[0] : null);
-            var node = CreateSpawnVisual($"NPC_event_{n.id}", n.name, model, isFriendlyNpc: true, pos, n.scale);
+            var node = CreateSpawnVisual($"NPC_event_{n.id}", n.name, model, isFriendlyNpc: true, pos, n.scale, n.exactScale);
             _spawnsRoot.AddChild(node);
             _eventNpcs.Add((n.id, n.name, pos, n.rawUnitId, node));
         }

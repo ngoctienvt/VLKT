@@ -18,7 +18,6 @@ public static class DamageSourceLabels
         {
             DamageOrigin.BasicAttack => "Đánh thường",
             DamageOrigin.JianghuTome => "Mật Tịch Giang Hồ",
-            DamageOrigin.Companion => "Hiệp Khách",
             DamageOrigin.Reflect => "Phản đòn",
             DamageOrigin.Mechanic => MechanicName,
             DamageOrigin.Pet => PetSource(content, tag),
@@ -48,7 +47,6 @@ public static class DamageSourceLabels
     {
         DamageOrigin.BasicAttack => "icons/PASBTNCleavingAttack.png",
         DamageOrigin.JianghuTome => $"icons/shop/{tag.SkillId}.png",
-        DamageOrigin.Companion => "icons/PASBTNGnollCommandAura.png",
         DamageOrigin.Reflect => "icons/PASBTNThorns.png",
         DamageOrigin.Mechanic => "icons/BTNGolemThunderclap.png",
         DamageOrigin.Pet when tag.IsDot || tag.SkillId == CombatWorld.PetAuraSkillId => "icons/BTNCorpseExplode.png",
@@ -67,7 +65,6 @@ public static class DamageSourceLabels
         {
             { IsHpLoss: true } => "Trung tính: trừ thẳng % sinh lực, không xét ngũ hành.",
             { Origin: DamageOrigin.Reflect } => "Trung tính: sát thương phản đòn, không xét ngũ hành.",
-            { Origin: DamageOrigin.Companion } => "Trung tính: đòn của Hiệp Khách, không xét ngũ hành.",
             { Origin: DamageOrigin.Mechanic } => "Trung tính: boss mất máu do cơ chế của ải.",
             _ => "Trung tính: độc sát và Quang hệ không xét ngũ hành.",
         },

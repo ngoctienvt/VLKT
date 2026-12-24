@@ -81,8 +81,9 @@ public static partial class WikiBuilder
         a.Text("Danh sách những nơi đi thẳng tới được, và quái hoặc boss đứng quanh đó.");
         foreach (var area in XaPhuAreas.All)
         {
+            var (ax, az) = WorldLayout.Map(area.Point.X, area.Point.Z);
             var near = (c.Db.Sandbox?.Units.Values ?? Enumerable.Empty<MobCatalogEntry>())
-                .Where(u => u.GrantsExperience && !c.Db.NpcCatalog.NpcsByUnitId.ContainsKey(u.UnitId) && c.Spawns(u.UnitId).Any(s => double.Hypot(s.X - area.Point.X, s.Z - area.Point.Z) < 100))
+                .Where(u => u.GrantsExperience && !c.Db.NpcCatalog.NpcsByUnitId.ContainsKey(u.UnitId) && c.Spawns(u.UnitId).Any(s => double.Hypot(s.X - ax, s.Z - az) < 100))
                 .OrderBy(u => u.ChuyenSinh).ThenBy(u => u.Level).Select(u => $"{c.UnitName(u.UnitId)} ({LevelText(u.Level, u.ChuyenSinh).ToLowerInvariant()})").Distinct().Take(8).ToList();
             a.Entry(area.Icon, area.Name, "", near.Count > 0 ? string.Join(", ", near) + "." : "");
         }

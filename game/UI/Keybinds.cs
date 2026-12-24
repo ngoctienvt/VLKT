@@ -22,6 +22,7 @@ public static class Keybinds
         ("lifeskill", "Kỹ Năng Sống", Key.O, Windows), ("quests", "Nhiệm Vụ", Key.J, Windows), ("map", "Bản Đồ và Phụ Bản", Key.M, Windows),
         ("activity", "Thời Gian Hoạt Động", Key.Tab, Windows), ("guild", "Bang Hội", Key.H, Windows),
         ("lichduyet", "Lịch Duyệt và Phúc Lợi", Key.N, Windows), ("settings", "Cài Đặt", Key.P, Windows), ("wiki", "Wiki Tra Cứu", Key.F5, Windows),
+        ("companion", "Đồng Hành", Key.F9, Windows),
         ("boss_dps", "Sát thương lên boss phụ bản (DPS)", Key.F10, Windows),
         ("slot_Q", "Ô kỹ năng 1", Key.Q, Skills), ("slot_W", "Ô kỹ năng 2", Key.W, Skills), ("slot_E", "Ô kỹ năng 3", Key.E, Skills),
         ("slot_R", "Ô kỹ năng 4", Key.R, Skills), ("slot_D", "Ô kỹ năng 5", Key.D, Skills), ("slot_F", "Ô kỹ năng 6", Key.F, Skills),

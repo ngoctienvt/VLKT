@@ -3,23 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using VLKT.Core;
+using VLKT.Net;
 
 namespace VLKT.UI;
 
 /// <summary>
-/// Bảng DPS gọn trên HUD: mỗi người một dòng số và một thanh màu theo ngũ hành. Hiện boss mới nhất đang đánh,
+/// Bảng phó bản gọn trên HUD: giờ còn lại ở trên cùng, dưới là DPS lên boss. Mỗi người một dòng số và một thanh màu theo ngũ hành. Hiện boss mới nhất đang đánh,
 /// hoặc boss vừa đánh xong. Bấm tiêu đề để thu gọn, bấm một người để xem từng kỹ năng.
 /// </summary>
 public partial class BossDpsBoard : PanelContainer
 {
     private const float BoardWidth = 300, NameWidth = 104;
     private readonly VBoxContainer _box = new() { MouseFilter = MouseFilterEnum.Ignore };
+    /// <summary>Giờ phó bản, hiện cả khi chưa đánh boss nào.</summary>
+    private readonly DungeonClockPanel _clock = new();
     private IReadOnlyList<BossMeterDto> _meters = Array.Empty<BossMeterDto>();
     private string _selfId = "";
 
     /// <summary>Mở cửa sổ chi tiết của người có mã này.</summary>
     public Action<string>? OpenDetails;
-    public bool HasData => _meters.Count > 0;
 
     public override void _Ready()
     {
@@ -27,7 +29,18 @@ public partial class BossDpsBoard : PanelContainer
         Visible = false;
         CustomMinimumSize = new Vector2(BoardWidth, 0);
         _box.AddThemeConstantOverride("separation", 3);
-        AddChild(_box);
+        var all = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+        all.AddThemeConstantOverride("separation", 4);
+        all.AddChild(_clock);
+        all.AddChild(_box);
+        AddChild(all);
+    }
+
+    /// <summary>Cập nhật giờ phó bản; bảng chỉ hiện khi đang trong phó bản và có giờ hoặc có số liệu boss.</summary>
+    public void RefreshDungeon(DungeonStateDto? dungeon, string zoneId)
+    {
+        _clock.Refresh(dungeon, zoneId);
+        Visible = dungeon != null && (_clock.Visible || _meters.Count > 0);
     }
 
     public void Refresh(IReadOnlyList<BossMeterDto> meters, string selfId)
@@ -39,7 +52,8 @@ public partial class BossDpsBoard : PanelContainer
     private void Rebuild()
     {
         foreach (var c in _box.GetChildren()) { _box.RemoveChild(c); c.QueueFree(); }
-        if (_meters.Count == 0) { Visible = false; return; }
+        _box.Visible = _meters.Count > 0;
+        if (_meters.Count == 0) { ResetSize(); return; }
         var meter = _meters.LastOrDefault(m => !m.Ended) ?? _meters[^1];
         _box.AddChild(Header(meter));
         if (!UiSettings.BossDpsCollapsed)

@@ -111,13 +111,10 @@ public partial class CoopNetworkManager
     }
 
     private void SpawnDungeonBossEntity(
-        string zoneId, DungeonStageDef stg, string rawBossUnitId, string bossName, double fallbackHp,
+        string zoneId, DungeonStageDef stg, string bossUnitId, string bossName, double fallbackHp,
         string dropTableId, double? spawnX, double? spawnZ, int bossIdx)
     {
         if (ActiveDungeon == null) return;
-        string bossUnitId = rawBossUnitId;
-        if (!MobCatalog.ContainsKey(bossUnitId) && Content.Mobs.TryGetValue(bossUnitId, out var mDef) && !string.IsNullOrEmpty(mDef.RawUnitId))
-            bossUnitId = mDef.RawUnitId;
         MobCatalog.TryGetValue(bossUnitId, out var bossCat);
 
         double rawBx = spawnX ?? stg.BossSpawnX ?? stg.MobCenterX ?? ((stg.PlayerSpawnX ?? ActiveDungeon.Def.EntryX) + 12.0);

@@ -213,6 +213,14 @@
       ]
     },
     "4": {
+      "descriptionFix": {
+        "replace": [
+          [
+            "tăng thêm 30%",
+            "tăng thêm 50%"
+          ]
+        ]
+      },
       "passive": true,
       "tags": [
         "passive"
@@ -879,6 +887,15 @@
       ]
     },
     "13": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 10,
+            "perLevel": 10,
+            "max": 100
+          }
+        }
+      },
       "tags": [
         "buff",
         "tran_phai"

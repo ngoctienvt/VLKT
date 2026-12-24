@@ -112,8 +112,13 @@ public static class EventItemRules
     public static int CountStone(Inventory inv, int slot) =>
         inv.Bag.Where(i => i.ItemId == StoneItemId(slot)).Sum(i => i.Quantity);
 
-    /// <summary>VsL: chân khí, trần 8×qp.</summary>
-    public static void GiveChanKhi(ProgressionState p, long n) => p.ChanKhi = n <= 0 ? p.ChanKhi : p.ChanKhi > long.MaxValue - n ? long.MaxValue : p.ChanKhi + n; // không còn trần 8 triệu
+    /// <summary>VsL: chân khí từ một mức thưởng gốc, đã nhân <see cref="PointRate.Multiplier"/>. Không còn trần 8×qp.</summary>
+    public static void GiveChanKhi(ProgressionState p, long baseAmount)
+    {
+        if (baseAmount <= 0) return;
+        long n = PointRate.Of(baseAmount);
+        p.ChanKhi = p.ChanKhi > long.MaxValue - n ? long.MaxValue : p.ChanKhi + n;
+    }
 
     /// <summary>Vs2: điểm sư môn, trần 35×FZ.</summary>
     public static void GiveSuMon(ProgressionState p, int n) => p.SuMonPoints = (int)Math.Min(int.MaxValue, (long)p.SuMonPoints + Math.Max(0, n)); // không còn trần 35×FZ
@@ -139,8 +144,7 @@ public static class EventItemRules
             case EvOp.NganPhieu: env.Prog.AddPoint("ngan_quy", r.A * 5 * Fh); break;
             case EvOp.Point:
             {
-                int v = env.Rng.Next(r.A, r.B + 1);
-                if (r.Key == "su_mon") GiveSuMon(env.Prog, v * SuMonRules.EarnRate); else env.Prog.AddPoint(r.Key, v);
+                env.Prog.EarnPoint(r.Key, env.Rng.Next(r.A, r.B + 1));
                 break;
             }
             case EvOp.MountShard: env.State.MountShards += r.A; break;
@@ -156,7 +160,7 @@ public static class EventItemRules
         {
             case DuaHau:
             {
-                env.Prog.AddPoint("su_kien", 1);
+                env.Prog.EarnPoint("su_kien", 1);
                 if (env.Rng.NextDouble() * 100 <= 10) env.GiveItem(401);
                 env.GiveExp((long)env.Rng.Next(50, 101) * Fh);
                 var r = Pick(DuaHauTable, env.Rng.Next(1, 7))!.Value;
@@ -174,7 +178,7 @@ public static class EventItemRules
                 st.DieuGiayUsed++;
                 env.GiveExp(DF);
                 env.GiveBac(8 * Fh);
-                env.Prog.AddPoint("su_kien", 4);
+                env.Prog.EarnPoint("su_kien", 4);
                 st.DieuGiayTotal++;
                 env.Say($"Sử dụng Diều Giấy lần {st.DieuGiayUsed} nhận được phần thưởng");
                 env.Say($"Tích lũy Diều Giấy: {st.DieuGiayTotal}");
@@ -193,7 +197,7 @@ public static class EventItemRules
                 st.KyYeuLuuButUsed++;
                 env.GiveExp(ky ? DF : 4L * DF);
                 env.GiveBac((ky ? 10 : 30) * Fh);
-                env.Prog.AddPoint("su_kien", ky ? 3 : 5);
+                env.Prog.EarnPoint("su_kien", ky ? 3 : 5);
                 if (ky) st.KyYeuTotal++; else st.LuuButTotal++;
                 string name = ky ? "Kỷ Yếu" : "Lưu Bút";
                 var r = Pick(ky ? KyYeuTable : LuuButTable, env.Rng.Next(1, ky ? 20 : 36))!.Value;
@@ -215,10 +219,10 @@ public static class EventItemRules
         st.DieuGiayClaimed = true;
         env.GiveBac(200L * Fh);
         GiveStone(env, 3, 40);
-        env.Prog.AddPoint("su_kien", 40);
+        env.Prog.EarnPoint("su_kien", 40);
         st.MountShards += 50;
         env.Prog.AddPoint("ngan_quy", 20 * 5 * Fh);
-        env.Say("Nhận thưởng sử dụng Diều Giấy 200 vàng, 40 Thiên Thạch Tinh Thạch, 5 Ngân Phiếu 2 Vạn Lượng, 50 Mảnh Thú Cưỡi, 40 điểm sự kiện!");
+        env.Say("Nhận thưởng sử dụng Diều Giấy 200 vàng, 40 Thiên Thạch Tinh Thạch, 5 Ngân Phiếu 2 Vạn Lượng, 50 Mảnh Thú Cưỡi, 80 điểm sự kiện!");
         return env.Done();
     }
 
@@ -250,27 +254,27 @@ public static class EventItemRules
             st.KyYeuClaimed = true;
             env.GiveBac(4L * DF);
             GiveChanKhi(env.Prog, 3L * DF);
-            env.Prog.AddPoint("tu_quang", 8 * FZ);
-            env.Prog.AddPoint("tang_kiem", 3 * FZ);
+            env.Prog.EarnPoint("tu_quang", 8 * FZ);
+            env.Prog.EarnPoint("tang_kiem", 3 * FZ);
             GiveStone(env, 3, 40);
-            env.Prog.AddPoint("su_kien", 100);
+            env.Prog.EarnPoint("su_kien", 100);
             env.GiveItem(362);
-            env.Say("Nhận thưởng sử dụng Kỷ Yếu 400 vàng, Bảo Rương Thần Nông, 40 Thiên Thạch Tinh Thạch, 300k Chân Khí, 30000 Điểm Tàng Kiếm, 80000 Điểm Tử Quang Các, Vòng sáng và danh hiệu, 100 điểm sự kiện!");
+            env.Say("Nhận thưởng sử dụng Kỷ Yếu 400 vàng, Bảo Rương Thần Nông, 40 Thiên Thạch Tinh Thạch, 600k Chân Khí, 60000 Điểm Tàng Kiếm, 160000 Điểm Tử Quang Các, Vòng sáng và danh hiệu, 200 điểm sự kiện!");
         }
         else
         {
             st.LuuButClaimed = true;
             env.GiveBac(5L * DF);
             GiveChanKhi(env.Prog, 4L * DF);
-            env.Prog.AddPoint("tu_quang", 15 * FZ);
-            env.Prog.AddPoint("tang_kiem", 5 * FZ);
+            env.Prog.EarnPoint("tu_quang", 15 * FZ);
+            env.Prog.EarnPoint("tang_kiem", 5 * FZ);
             GiveStone(env, 3, 50);
-            env.Prog.AddPoint("su_kien", 200);
+            env.Prog.EarnPoint("su_kien", 200);
             env.GiveItem(362, 2);
             env.GiveItem(359, 20);
             env.GiveItem(360, 20);
             env.GiveItem(361, 20);
-            env.Say("Nhận thưởng sử dụng Lưu Bút 500 vàng, 2 Bảo Rương Thần Nông, 50 Thiên Thạch Tinh Thạch, 400k Chân Khí, 50000 Điểm Tàng Kiếm, 150000 Điểm Tử Quang Các, 20 Bánh Bột Vàng, 20 Minh Nguyệt Dạ, 20 Tây Bắc Vọng, Thú cưỡi, 200 điểm sự kiện!");
+            env.Say("Nhận thưởng sử dụng Lưu Bút 500 vàng, 2 Bảo Rương Thần Nông, 50 Thiên Thạch Tinh Thạch, 800k Chân Khí, 100000 Điểm Tàng Kiếm, 300000 Điểm Tử Quang Các, 20 Bánh Bột Vàng, 20 Minh Nguyệt Dạ, 20 Tây Bắc Vọng, Thú cưỡi, 200 điểm sự kiện!");
         }
         return env.Done();
     }

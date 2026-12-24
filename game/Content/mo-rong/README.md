@@ -6,4 +6,5 @@ Thư mục này chỉ chứa dữ liệu tự thiết kế, không có trong map
 - Mỗi file ghi rõ nguồn là "tự thiết kế" và lý do của các con số, vì không có JASS để đối chiếu.
 - Bố cục 16 vùng ngoài trời liền nhau hiện nằm trong code: `WorldLayout.Expanded` (game/Core/WorldLayout.cs).
 - `kham-pha.json`: 80 điểm khám phá, 59 cặp điểm đạp và 6 linh mạch, ghi theo tọa độ map gốc. Luật ở `Exploration.cs`, `Cultivation.cs`.
+- Hồi Sinh Đan (hồi sinh tại chỗ, map gốc không có) chỉ kiếm được ở đây: rương ẩn cho 1 viên, Tinh Anh sự kiện có 20% cho 1 viên. Luật ở `RevivePillSources.cs`.
 - `ky-ngo.json`: 6 lần gặp người lạ dọc đường. Luật của mọi sự kiện dọc đường ở `RoadEvents.cs`, giờ và thời tiết ở `WorldClock.cs`.

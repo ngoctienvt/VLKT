@@ -114,7 +114,7 @@ public partial class CharacterWindow : GameWindow
         var st = e.GetEffectiveStats();
         _name.Text = e.Name;
         _sub.Text = $"{UiTextFormatter.Sect(_main.Content, e.SectId)} · {UiTextFormatter.Branch(_main.Content, e.SectId, e.Branch)}\nCấp {e.Level} · Chuyển Sinh {s.Progression.ChuyenSinh}";
-        _power.Text = $"Lực chiến {UiTextFormatter.Number(CombatPowerCalculator.Calculate(st, s.Progression))}";
+        _power.Text = $"Lực chiến {_main.Net.PowerOf(s).Total}";
         string sectKey = $"{e.SectId}:{e.Branch}";
         if (_previewSect != sectKey) { _previewSect = sectKey; _preview.ShowSect(sectKey); }
         RefreshEquipment(s);
@@ -172,7 +172,7 @@ public partial class CharacterWindow : GameWindow
         if (es == EquipSlot.Book && p.MatTichTier > 0)
             return new(MatTichIcon(s), UiColors.Jade, 0,
                 $"[b]Mật Tịch {(p.MatTichTier >= 2 ? "Cao Cấp" : "Sơ Cấp")}[/b]\nCấp {p.MatTichLevel}/100{StatLines(p.GetProgressionModifiers(s.Entity.SectId, s.Entity.Branch).Where(m => m.Source == "mattich"))}" +
-                $"\n[color=#9fb5b0]Tu luyện ở bảng Mật Tịch (phím {Keybinds.Label("mattich")}).[/color]", "Tu luyện ở bảng Mật Tịch");
+                $"\n[color=#9fb5b0]Lên cấp bằng Tu Chân Yếu Quyết, xem bảng Mật Tịch (phím {Keybinds.Label("mattich")}).[/color]", "Lên cấp bằng Tu Chân Yếu Quyết");
         if (es == EquipSlot.Mount && NgoaiHinhRules.Mount(p.NgoaiHinh.Mount) is { } mount)
             return new($"icons/items/thucuoi_{mount.Id}.png", UiColors.Jade, 0,
                 $"[b]{mount.Name}[/b]\nTốc chạy +{NgoaiHinhRules.RideSpeed(s.Entity, mount):0}" +

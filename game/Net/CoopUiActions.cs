@@ -25,7 +25,15 @@ public sealed class DungeonStateDto
     public int TotalBosses { get; set; }
     public bool BossSpawned { get; set; }
     public bool WaitingForNextStage { get; set; }
+    public string ZoneId { get; set; } = "";
     public double Remaining { get; set; }
+    /// <summary>Giây tới lúc ải kế tự bắt đầu tại chỗ; âm = phải gặp Sứ Giả Chuyển Ải.</summary>
+    public double NextStageIn { get; set; } = -1;
+    public bool ClockPaused { get; set; }
+    /// <summary>Hết giờ thì phó bản hoàn thành chứ không thua (Mật Thất).</summary>
+    public bool TimeoutCompletes { get; set; }
+    /// <summary>Giây còn lại của boss có hạn tồn tại, hết hạn là thua ải; âm = không có.</summary>
+    public double BossRemaining { get; set; } = -1;
     public bool Completed { get; set; }
     public bool Failed { get; set; }
 }
@@ -72,14 +80,16 @@ public partial class CoopNetworkManager
         }
     }
 
-    private static DungeonStateDto BuildDungeonDto(DungeonInstance d) => new()
+    private DungeonStateDto BuildDungeonDto(DungeonInstance d) => new()
     {
         DungeonId = d.Def.Id,
         Name = d.Def.Name,
         Stage = Math.Min(d.CurrentStageIndex + 1, Math.Max(1, d.ActiveStages.Count)),
         StageCount = d.ActiveStages.Count,
         StageName = d.CurrentStage?.Name ?? (d.IsCompleted ? "Hoàn thành" : ""),
-        ObjectiveText = d.WaitingForNextStage
+        ObjectiveText = d.WaitingForNextStage && d.NextStageInPlace
+            ? $"Đã hoàn thành ải! {d.NextStage?.Name} sẽ tự bắt đầu ngay tại đây."
+            : d.WaitingForNextStage
             ? $"Đã hoàn thành ải! Nhặt vật phẩm & gặp Sứ Giả Chuyển Ải để sang {d.NextStage?.Name ?? "ải tiếp theo"}."
             : (d.CurrentStage?.ObjectiveText ?? ""),
         RemainingMobs = d.RemainingWaveMobs,
@@ -88,7 +98,12 @@ public partial class CoopNetworkManager
         TotalBosses = d.TotalBosses,
         BossSpawned = d.BossSpawned,
         WaitingForNextStage = d.WaitingForNextStage,
+        ZoneId = ActiveDungeonZoneId,
         Remaining = d.RemainingSeconds,
+        NextStageIn = d.WaitingForNextStage && d.NextStageInPlace ? d.NextStageIn : -1,
+        ClockPaused = d.ClockPaused,
+        TimeoutCompletes = d.Def.TimeoutCompletes,
+        BossRemaining = d.WaitingForNextStage ? -1 : BossDeadlineSeconds(),
         Completed = d.IsCompleted,
         Failed = d.IsFailed,
     };
@@ -96,7 +111,7 @@ public partial class CoopNetworkManager
     // ---- Điểm vào duy nhất cho UI ----
 
     /// <summary>
-    /// kind: potential|skill|buy|use|enhance|unequip|sell|sell_many|drop|accept|turnin|dungeon|hoacanh|chuyensinh|acupoint|companion|teleport|save
+    /// kind: potential|skill|buy|use|enhance|unequip|sell|sell_many|drop|dungeon|hoacanh|chuyensinh|acupoint|companion|teleport|save
     /// </summary>
     public UiActionResult DoUiAction(string kind, string a = "", string b = "", int n = 0)
     {
@@ -140,8 +155,6 @@ public partial class CoopNetworkManager
             case "potential": msg = ActionAllocatePotential(peerId, a, Math.Max(1, n)); break;
             case "skill": msg = ActionUpgradeSkill(peerId, a); break;
             case "autocast": msg = ActionToggleAutoCast(s, a); break;
-            case "mattich_claim": msg = ActionMatTichClaim(s); break;
-            case "mattich_train": msg = ActionMatTichTrain(s, Math.Max(1, n)); break;
             case "mattich_breakthrough": msg = ActionMatTichBreakthrough(s); break;
             case "yeuquyet_toggle": msg = ActionYeuQuyetToggle(s, n); break;
             case "yeuquyet_upgrade": msg = ActionYeuQuyetUpgrade(s, n); break;
@@ -161,8 +174,6 @@ public partial class CoopNetworkManager
             case "split": msg = s.Inventory.TrySplitStack(a, n, out var spErr) ? "Đã tách chồng vật phẩm." : spErr; break;
             case "sort": s.Inventory.SortBag(Content.Items); return new UiActionResult(true, "sort.ok", "Đã sắp xếp túi.");
             case "socket" or "unsocket" or "gem_transfer" or "gem_combine": msg = ActionGem(s, kind, a, b); break;
-            case "accept": msg = ActionAcceptQuest(peerId, a); break;
-            case "turnin": msg = ActionTurnInQuest(peerId, a); break;
             case "dungeon":
                 msg = ActionStartDungeon(peerId, a, startStageIndex: Math.Max(0, n));
                 break;
@@ -178,14 +189,16 @@ public partial class CoopNetworkManager
             case "dandien_absorb": msg = ActionAbsorbChanKhi(peerId, a == "bulk"); break;
             case "kinhmach_reset": msg = ActionResetKinhMach(peerId); break;
             case "companion":
-                msg = ActionToggleCompanion(peerId, n);
+                msg = ActionCompanion(peerId, a, n);
+                break;
+            case "companion_egg":
+                msg = string.Join(" ", NpcServiceExchange.ClaimCompanionEgg(BuildRepeatableEnv(s)).Lines);
                 break;
             case "companion_advance":
                 msg = s.Progression.CompanionTraining.Advance(BuildRepeatableEnv(s));
                 RefreshEntityModifiers(s);
                 break;
             case "teleport": msg = ActionTeleport(peerId, a); break;
-            case "heal": msg = ActionHealFull(peerId); break;
             case "craft_gear":
                 if (Content.Sandbox == null || !int.TryParse(a,out int category) || !Content.Sects.TryGetValue(s.Entity.SectId,out var sectDef) ||
                     !sectDef.Branches.Any(x=>x.Id==s.Entity.Branch)) return new(false,"craft_gear.invalid","Công thức hoặc nhánh không hợp lệ.");
@@ -207,7 +220,7 @@ public partial class CoopNetworkManager
             case "reset_potentials": msg = ActionResetPotentials(peerId); break;
             case "dungeon_next_stage": msg = ActionDungeonNpcAdvance(peerId); break;
             case "direct_upgrade": msg = ActionDirectNpcUpgrade(peerId, n); break;
-            case "npc_talk": msg = ActionNpcTalk(peerId, a); break;
+            case "npc_talk": msg = ActionNpcTalk(peerId, a, asked: b == "ask"); break;
             case "tanthu_skip": msg = ActionTanThuSkip(peerId); break;
             case "comau_feed": msg = ActionCoMauFeed(s, a); break;
             case "cao_thu": msg = ActionCaoThu(s, a, b); break;
@@ -274,10 +287,10 @@ public partial class CoopNetworkManager
             inv.Equipped.Count, string.Join(',', inv.Equipped.OrderBy(k => k.Key).Select(k => $"{k.Key}:{k.Value.InstanceId}:{k.Value.EnhanceLevel}")),
             e.Potentials.UnspentPoints, e.SkillPoints, e.SkillLevels.Values.Sum(), e.Level, e.Exp,
             includeVitals ? (int)e.CurrentHp : 0, includeVitals ? (int)e.CurrentMp : 0,
-            s.Quests.Count, s.Quests.Count(q => q.TurnedIn), s.ZoneId, s.Companion != null,
+            s.ZoneId, s.Companion != null,
             p.ChuyenSinh, p.HoaCanhLevel, p.HoaCanhMeridian, p.HoaCanhExp, p.KinhMachPoints, p.Acupoints.Values.Sum(),
             p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
-            p.CompanionTraining.Level, p.CompanionTraining.Active?.Type, p.MatTichTier, p.MatTichLevel, p.TranPhaiBookLevel,
+            p.CompanionTraining.Level, p.CompanionTraining.Active, p.CompanionTraining.Attribute, p.CompanionTraining.Spirit, string.Join(',', p.CompanionTraining.Skills), string.Join(',', p.CompanionEssences), p.MatTichTier, p.MatTichLevel, p.TranPhaiBookLevel,
             string.Join(',', p.YeuQuyetSlots), string.Join(',', p.YeuQuyetCaoCap),
             string.Join(',', p.GemStock.OrderBy(g => g.Key).Select(g => $"{g.Key}:{g.Value}")), p.Repeatable.GemAccum, p.GuildTokens, p.KyThuat, p.TuQuangPoints, p.CraftResources.Values.Sum(v => (long)v),
             p.GuildFund, p.TichLuy, p.CongTrang, p.QuanCong, p.SuMonPoints, p.HiepNghia, p.HiepNghiaChiChung, p.ClaimedRewards.Count, p.TotalHoatBat, p.HeroMedals, p.EventPoints, p.MocNhanPoints, p.HoatBat, p.HoatBatCycles, p.HeroMedalsPending, p.NguSacChiTinh, p.CsPath.ToString(),
@@ -301,7 +314,10 @@ public partial class CoopNetworkManager
     public string ActionChuyenSinh(long peerId, string pathCode)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
-        var rule = Content.NpcCatalog.ShopSlots.Values.FirstOrDefault(x => x.RebirthTier > 0 && x.RebirthTier == s.Progression.ChuyenSinh + 1);
+        // Bấm nhánh khác nhánh đang theo: chọn hoặc đổi hướng như ở Thế Ngoại Cao Nhân, chưa chuyển sinh.
+        var rule = Enum.TryParse(pathCode, out ChuyenSinhPath path) && path != ChuyenSinhPath.None && path != s.Progression.CsPath
+            ? RebirthRequirements.PathSlot(Content, path)
+            : RebirthRequirements.NextSlot(Content, s.Progression);
         if (rule == null) return "Không có tầng chuyển sinh tiếp theo.";
         if (NpcShopLogic.TryPurchaseOrCraft(rule,s.Entity,s.Inventory,s.Progression,Content,1,out string m))
             RefreshEntityModifiers(s);
@@ -419,16 +435,6 @@ public partial class CoopNetworkManager
         return $"Đã mua {item.Name} x{bought} (-{UiTextFormatter.Number(paid)} bạc).";
     }
 
-    public string ActionHealFull(long peerId)
-    {
-        if (!Sessions.TryGetValue(peerId, out var s)) return "Chưa vào game.";
-        var st = s.Entity.GetEffectiveStats();
-        bool need = s.Entity.CurrentHp < st.MaxHp - 0.5 || s.Entity.CurrentMp < st.MaxMp - 0.5;
-        s.Entity.CurrentHp = st.MaxHp;
-        s.Entity.CurrentMp = st.MaxMp;
-        return need ? "Đã hồi đầy Sinh Lực và Nội Lực!" : "Sinh Lực và Nội Lực đã đầy.";
-    }
-
     /// <summary>rRoop: bấm rương Hoạt Bát trên HUD → nhận mốc kế tiếp (z1c với SE8[Fk]).</summary>
     public string ActionClaimHoatBatChest(long peerId)
     {
@@ -537,7 +543,7 @@ public partial class CoopNetworkManager
         var r = NpcServiceExchange.IsRing(slotId) ? NpcServiceExchange.ExchangeRing(env, slotId)
             : slotId == NpcServiceExchange.KyThuatSlot ? NpcServiceExchange.LearnKyThuat(env, s.Entity.BaseStats.IsMounted)
             : NpcServiceExchange.ClaimGift(env, slotId, NpcServiceExchange.AllQuestsDone(s.Progression, Content.Story),
-                CombatPowerCalculator.Calculate(s.Entity.GetEffectiveStats(), s.Progression));
+                PowerOf(s).Total);
         if (r.Ok)
         {
             RefreshEntityModifiers(s);
@@ -574,53 +580,14 @@ public partial class CoopNetworkManager
         return msg;
     }
 
-    /// <summary>Nhận Mật Tịch Sơ Cấp (map gốc z_2: qL=1, qV=1).</summary>
-    private string ActionMatTichClaim(PlayerSession s)
-    {
-        var p = s.Progression;
-        if (p.MatTichTier > 0) return "Bạn đã sở hữu Mật Tịch môn phái rồi!";
-        p.MatTichTier = 1;
-        p.MatTichLevel = 1;
-        RefreshEntityModifiers(s);
-        return "Đã nhận Mật Tịch Sơ Cấp (cấp 1/100)! Tu luyện đạt cấp 10 sẽ mở kỹ năng ô 14.";
-    }
-
-    /// <summary>Tu luyện tăng cấp Mật Tịch (map gốc z_g: qV +1 tối đa 100).</summary>
-    private string ActionMatTichTrain(PlayerSession s, int steps)
-    {
-        var p = s.Progression;
-        if (p.MatTichTier <= 0) return "Cần nhận Mật Tịch Sơ Cấp trước!";
-        if (p.MatTichLevel >= 100) return "Mật Tịch đã đạt cấp độ tối đa (100/100)!";
-        int actual = Math.Min(steps, 100 - p.MatTichLevel);
-        long cost = actual * 5L;
-        if (s.Inventory.Gold < cost) return $"Cần {cost} vàng để tu luyện +{actual} cấp Mật Tịch (hiện có {s.Inventory.Gold:N0} vàng)!";
-        s.Inventory.Gold -= cost;
-        p.MatTichLevel += actual;
-        RefreshEntityModifiers(s);
-        OnAudioEvent?.Invoke("gold");
-        string tierName = p.MatTichTier >= 2 ? $"Cao Cấp (tầng phụ {p.MatTichCaoCapLevel}/10)" : $"Sơ Cấp (ô 14 cấp {p.MatTichSkillLevel}/10)";
-        return $"Tu luyện Mật Tịch {tierName} lên cấp {p.MatTichLevel}/100!";
-    }
-
-    /// <summary>Đột phá Mật Tịch Cao Cấp (map gốc z_i: qL=1 & qV=100, CS3+, 500 vàng, 60000 điểm sư môn → qL=2, qV=1).</summary>
+    /// <summary>Đột phá Mật Tịch Cao Cấp, xem <see cref="MatTichRules.Breakthrough"/>.</summary>
     private string ActionMatTichBreakthrough(PlayerSession s)
     {
-        var p = s.Progression;
-        if (p.MatTichTier >= 2) return "Bạn đã sở hữu Mật Tịch Cao Cấp rồi!";
-        if (p.MatTichTier < 1 || p.MatTichLevel < 100)
-            return $"Yêu cầu Mật Tịch Sơ Cấp đạt cấp 100 (hiện cấp {p.MatTichLevel}/100)!";
-        if (p.ChuyenSinh < 3)
-            return $"Yêu cầu đạt Chuyển Sinh 3 trở lên để đột phá Mật Tịch Cao Cấp (hiện CS {p.ChuyenSinh})!";
-        if (s.Inventory.Gold < 500)
-            return $"Yêu cầu 500 vàng để đột phá Mật Tịch Cao Cấp (hiện có {s.Inventory.Gold:N0} vàng)!";
-        if (p.SuMonPoints < 60000)
-            return $"Yêu cầu 60.000 điểm sư môn (hiện có {p.SuMonPoints:N0})!";
-        s.Inventory.Gold -= 500;
-        p.MatTichTier = 2;
-        p.MatTichLevel = 1;
+        if (ResolveJassItem(MatTichRules.BreakthroughItem) is not { } scroll) return "Thiếu dữ liệu Thiên Tàng Quyển.";
+        if (!MatTichRules.Breakthrough(s.Progression, s.Inventory, scroll, out string message)) return message;
         RefreshEntityModifiers(s);
         OnAudioEvent?.Invoke("gold");
-        return "Đột phá Mật Tịch Cao Cấp thành công! Kỹ năng ô 14 đạt cấp 10 — tiếp tục tu luyện để tăng tầng Cao Cấp (1–10)!";
+        return message;
     }
 
     /// <summary>Chiêu đầu của nhánh, có sẵn cấp 1 từ lúc tạo nhân vật.</summary>
@@ -685,8 +652,6 @@ public partial class CoopNetworkManager
                     RefreshEntityModifiers(s);
                 return bookMessage;
             case 134: return prog.ClaimHeroMedal();
-            case 133: // Nhiệm Vụ Bang Hội
-                return ActionAcceptQuest(peerId, "q_hiep_khach_hanh");
             default:
             {
                 var def = Content.NpcCatalog.GetMenuOption(optionId);
@@ -838,10 +803,10 @@ public partial class CoopNetworkManager
         var session = new PlayerSession
         {
             PeerId = me, PlayerId = save.PlayerId, ZoneId = dto.ZoneId, Entity = entity, Inventory = save.Inventory,
-            Progression = save.Progression, Quests = save.Quests, IsDebugTestMode = dto.IsDebugTestMode,
+            Progression = save.Progression, IsDebugTestMode = dto.IsDebugTestMode,
             AutoCastSkillId = save.AutoCastSkillId ?? "",
         };
-        // Client chỉ cần biết có đồng hành hay không để HUD đổi nhãn nút
+        // Client chỉ cần biết có đồng hành hay không
         if (dto.HasCompanion) session.Companion = new CombatEntity { Id = $"companion_{me}", Name = "Đồng Hành" };
         RefreshEntityModifiers(session);
         entity.CurrentHp = save.CurrentHp;

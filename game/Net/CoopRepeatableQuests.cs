@@ -41,7 +41,7 @@ public partial class CoopNetworkManager
     internal string JassUnitName(string unitId)
     {
         if (Content.Sandbox?.Units.TryGetValue(unitId, out var u) == true && !string.IsNullOrWhiteSpace(u.Name)) return u.Name;
-        return Content.Mobs.Values.FirstOrDefault(m => m.RawUnitId == unitId)?.Name ?? unitId;
+        return unitId;
     }
 
     internal RepeatableQuestEnv BuildRepeatableEnv(PlayerSession s) => new()
@@ -89,11 +89,12 @@ public partial class CoopNetworkManager
     }
 
     /// <summary>Mở hội thoại với NPC: tiến chuỗi Tân Thủ nếu NPC đúng bước hiện tại.</summary>
-    public string ActionNpcTalk(long peerId, string unitId)
+    /// <param name="asked">Người chơi chọn mục "Nhiệm Vụ" trong hội thoại: luôn trả lời, kể cả khi NPC không có việc.</param>
+    public string ActionNpcTalk(long peerId, string unitId, bool asked = false)
     {
         if (!Sessions.TryGetValue(peerId, out var s) || string.IsNullOrWhiteSpace(unitId)) return "";
         var res = StoryTalk(s, unitId);   // z_y: mọi chuỗi cốt truyện, kể cả Tân Thủ (chuỗi 15)
-        if (res == null) return "";
+        if (res == null || (!res.Ok && res.Message.Length == 0)) return asked ? "Hiện tại ta chưa có nhiệm vụ nào giao cho hiệp khách." : "";
         if (res.Ok) { RefreshEntityModifiers(s); OnAudioEvent?.Invoke("quest_new"); }
         return res.Message;
     }

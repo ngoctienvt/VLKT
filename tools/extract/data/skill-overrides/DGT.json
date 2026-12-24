@@ -994,14 +994,15 @@
               "isDebuff": true,
               "duration": 4,
               "control": "Slow",
-              "controlRatePct": 20,
+              "controlRatePct": 17,
               "modifiers": [
                 {
                   "source": "slow_dgt_ngu_ma_thuong",
                   "stat": "TocChayPct",
                   "value": -0.3
                 }
-              ]
+              ],
+              "controlRatePctPerLevel": 3
             },
             {
               "id": "dgt_ngu_ma_suy_phong",

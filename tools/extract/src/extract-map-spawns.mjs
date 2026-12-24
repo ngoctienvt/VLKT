@@ -249,25 +249,8 @@ for (const unitId of catalogUnitIds) {
   const isStaticDummy = STATIC_DUMMY_IDS.has(unitId);
   const isBoss = !!zls && !isStaticDummy;
 
-  // Drop table & EXP tier based on mob role (dummy / creep / dungeon boss / world boss), CS and Level
-  const TANG_KIEM_BOSS_IDS = new Set(['n05S', 'n05T', 'n05U', 'n05V', 'n05W', 'n05X']);
-  let dropTableId = '';
-  if (isStaticDummy) {
-    dropTableId = '';
-  } else if (isBoss) {
-    if (TANG_KIEM_BOSS_IDS.has(unitId)) dropTableId = 'drop_tang_kiem';
-    else if (chuyenSinh >= 10) dropTableId = 'drop_wb_cs10';
-    else if (chuyenSinh >= 5) dropTableId = 'drop_wb_cs5';
-    else if (chuyenSinh >= 1) dropTableId = 'drop_wb_cs1';
-    else if (displayLevel >= 55) dropTableId = 'drop_wb_lv60';
-    else dropTableId = 'drop_wb_lv30';
-  } else {
-    if (chuyenSinh >= 4) dropTableId = 'drop_train_cs4';
-    else if (chuyenSinh >= 1) dropTableId = 'drop_train_cs1';
-    else if (displayLevel >= 55) dropTableId = 'drop_train_lv60';
-    else if (displayLevel >= 25) dropTableId = 'drop_train_lv30';
-    else dropTableId = 'drop_train_lv1';
-  }
+  // Quái và boss ngoài bản đồ không có bảng rơi riêng trong JASS: luật rơi nằm ở CreepKillDrops và world-bosses.json.
+  const dropTableId = '';
   const expReward = isStaticDummy
     ? 0
     : isBoss

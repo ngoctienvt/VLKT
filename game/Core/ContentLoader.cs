@@ -30,22 +30,6 @@ public sealed class SectDefinition
     public List<PotentialRule> PotentialRules { get; set; } = new();
 }
 
-public sealed class MobDefinition
-{
-    public string Id { get; set; } = "";
-    public string Name { get; set; } = "";
-    public string ZoneId { get; set; } = "ngoai_o_bien_kinh";
-    public int Level { get; set; } = 1;
-    public int TierChuyenSinh { get; set; } = 0;
-    public bool IsBoss { get; set; }
-    public ElementType Element { get; set; } = ElementType.VoHe;
-    public double MaxHp { get; set; } = 300;
-    public double Attack { get; set; } = 25;
-    public double Defense { get; set; } = 10;
-    public string DropTableId { get; set; } = "";
-    public string? RawUnitId { get; set; }
-}
-
 public sealed class ContentDatabase
 {
     public Dictionary<string, SectDefinition> Sects { get; } = new();
@@ -53,9 +37,6 @@ public sealed class ContentDatabase
     public Dictionary<string, ItemDefinition> Items { get; } = new();
     public Dictionary<string, EquipmentSetDef> Sets { get; } = new();
     public Dictionary<string, DropTable> DropTables { get; } = new();
-    public Dictionary<string, MobDefinition> Mobs { get; } = new();
-    public Dictionary<string, NpcDefinition> Npcs { get; } = new();
-    public Dictionary<string, QuestDefinition> Quests { get; } = new();
     public Dictionary<string, DungeonDefinition> Dungeons { get; } = new();
     public NpcCatalogData NpcCatalog { get; private set; } = new();
     public SandboxData? Sandbox { get; private set; }
@@ -122,11 +103,7 @@ public sealed class ContentDatabase
             if (!Enum.IsDefined(x.Category)) throw new InvalidDataException($"Invalid category for {x.Id}");
             db.Items[x.Id] = x;
         });
-        LoadList<EquipmentSetDef>("sets.json", x => db.Sets[x.SetId] = x);
         LoadList<DropTable>("drops.json", x => db.DropTables[x.Id] = x);
-        LoadList<MobDefinition>("mobs.json", x => db.Mobs[x.Id] = x);
-        LoadList<NpcDefinition>("npcs.json", x => db.Npcs[x.Id] = x);
-        LoadList<QuestDefinition>("quests.json", x => db.Quests[x.Id] = x);
         LoadList<DungeonDefinition>("dungeons.json", x => db.Dungeons[x.Id] = x);
 
         string wbPath = Path.Combine(contentDir, "world-bosses.json");
@@ -195,6 +172,7 @@ public sealed class ContentDatabase
         GemRules.Apply(db);
         BranchDamageKind.Apply(db);
         ExperienceRate.ApplyToDescriptions(db);
+        PointRate.ApplyToDescriptions(db);
 
         byte[] hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(hashBuilder.ToString()));
         db.ContentHash = Convert.ToHexString(hashBytes)[..16];

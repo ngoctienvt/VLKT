@@ -53,6 +53,7 @@ public class ItemAndDungeonParityTests
                     item.GrantChanKhi > 0 || item.RestoreHp > 0 || item.RestoreMp > 0, item.Id);
                 kind = "consumable";
             }
+            Assert.Equal(item.Slot == EquipSlot.None && UsableItemRules.Handles(index), item.IsUsable);
             rows.Add($"{item.Id},{index},{kind},{item.Slot},{item.Rank?.Grade},{item.SetId},{item.BaseModifiers.Count}");
         }
         Assert.Equal(501, links.Count);
@@ -74,7 +75,7 @@ public class ItemAndDungeonParityTests
         p.MatTichLevel = 99;
         Assert.True(YeuQuyetRules.UseTuChan(p, inv, id, out _));
         Assert.Equal(100, p.MatTichLevel);
-        Assert.Equal(30, CombatPowerCalculator.Calculate(new CombatStats(), p) - CombatPowerCalculator.Calculate(new CombatStats(), 0));
+        Assert.Equal(3000, CombatPowerCalculator.ManualPower(p));
         Assert.False(YeuQuyetRules.UseTuChan(p, inv, id, out _));
         Assert.Equal(1, inv.CountOf(id));
     }

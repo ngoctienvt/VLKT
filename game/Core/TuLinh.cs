@@ -16,9 +16,14 @@ public sealed class TuLinhTree
     public double NoticeTimer { get; set; } = 60;
     /// <summary>Hồi chiêu Nuôi Dưỡng (YndM: 60s).</summary>
     public double NourishCooldown { get; set; }
-    /// <summary>AY: đếm 15s, chế độ tự động ra lệnh "taunt" (YndM) cho cây.</summary>
+    /// <summary>AY: đếm 15s giữa hai lần cây tự tưới.</summary>
     public double AutoTimer { get; set; } = TuLinhRules.AutoIntervalSeconds;
+    /// <summary>Đã báo hết Tiên Lộ; đặt lại khi tưới được.</summary>
+    public bool WarnedNoTienLo { get; set; }
 }
+
+/// <summary>Việc cây cần làm ở một nhịp tự tưới.</summary>
+public enum TuLinhAutoStep { None, Water, WarnNoTienLo }
 
 /// <summary>Kết quả thu hoạch (cnbo khi AU đạt 5).</summary>
 public readonly record struct TuLinhHarvest(long Bac, long Exp, long ChanKhi, int FruitItem, int ExtraItem, int HoatBat);
@@ -32,12 +37,21 @@ public static class TuLinhRules
     public const double LifetimeSeconds = 900; // $384
     /// <summary>YndM Nuôi Dưỡng (ANcl): hồi chiêu 60s.</summary>
     public const double NourishCooldownSeconds = 60;
-    /// <summary>mU91: mỗi 15 nhịp 1s, nếu bật tự động (Ah) thì cây tự thi triển YndM.</summary>
+    /// <summary>mU91: mỗi 15 nhịp 1s cây tự thi triển YndM.</summary>
     public const double AutoIntervalSeconds = 15;
     public const int MaxGrowth = 5;
     public const int Seed = 136, TienLo = 141, TienLinhQua = 135;
     public const int ThanhLongQua = 137, HoaPhuongHoa = 138, BachHoDiep = 139, HuyenVuCan = 140;
     public const int DaiNhanSam = 152, LinhLucHoan = 191, ButMuc = 453;
+
+    /// <summary>Lời nhắc khi cây cần nước mà hành trang không có Tiên Lộ.</summary>
+    public const string NoTienLoText = "Cây Tứ Linh cần tưới nhưng bạn không có Tiên Lộ. Mua ở Chủ Tiệm Tạp Hóa (Biện Kinh), cây sẽ tự tưới.";
+
+    /// <summary>Vật phẩm Tứ Linh dùng trực tiếp trong túi (z1V): hạt giống và bốn loại quả.</summary>
+    public static bool IsUsableItem(int mapItem) => mapItem is Seed or >= ThanhLongQua and <= HuyenVuCan;
+
+    /// <summary>Model gốc của cây (n08W), chuyển bằng tools/extract/src/extract-item-models.mjs.</summary>
+    public const string TreeUnit = "n08W", TreeModel = "war3mapImported/Unit_caytulinh.glb";
 
     /// <summary>Lp, Lf, in (toạ độ WC3): VeO nới mỗi cạnh 32.</summary>
     public static readonly (double minX, double minY, double maxX, double maxY)[] CityRects =
@@ -78,17 +92,24 @@ public static class TuLinhRules
     }
 
     /// <summary>
-    /// mU91 + Ah (tự động trồng cây Tứ Linh, thiết lập ô 8): mỗi 15s ra lệnh YndM; nếu kỹ năng đã hồi thì thi triển
-    /// (vào hồi chiêu 60s) và trả true để người gọi trừ 1 Tiên Lộ rồi Nourish (cnbo: không có Tiên Lộ thì không gì xảy ra).
+    /// Cây tự tưới khi hành trang có Tiên Lộ (mU91 với Ah luôn bật): mỗi 15s, nếu Nuôi Dưỡng đã hồi thì trả Water và vào hồi 60s;
+    /// người gọi trừ 1 Tiên Lộ rồi Nourish. Không có Tiên Lộ thì giữ nguyên hồi chiêu và báo một lần tới khi tưới lại được.
     /// </summary>
-    public static bool AutoTick(TuLinhTree t, bool auto, double dt)
+    public static TuLinhAutoStep AutoTick(TuLinhTree t, bool hasTienLo, double dt)
     {
         t.AutoTimer -= dt;
-        if (t.AutoTimer > 0) return false;
+        if (t.AutoTimer > 0) return TuLinhAutoStep.None;
         t.AutoTimer += AutoIntervalSeconds;
-        if (!auto || t.NourishCooldown > 0) return false;
+        if (t.NourishCooldown > 0) return TuLinhAutoStep.None;
+        if (!hasTienLo)
+        {
+            if (t.WarnedNoTienLo) return TuLinhAutoStep.None;
+            t.WarnedNoTienLo = true;
+            return TuLinhAutoStep.WarnNoTienLo;
+        }
+        t.WarnedNoTienLo = false;
         t.NourishCooldown = NourishCooldownSeconds;
-        return true;
+        return TuLinhAutoStep.Water;
     }
 
     /// <summary>cnbo sau khi đã trừ 1 Tiên Lộ: +1 độ phát triển; đủ 5 thì thu hoạch.</summary>

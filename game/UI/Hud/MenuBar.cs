@@ -28,7 +28,7 @@ public partial class MenuBar : VBoxContainer
         ("lichduyet", "Lịch Duyệt", "icons/shop/BTNvatpham_142.png", "Cấp Lịch Duyệt, nhận Phúc Lợi, đổi Ngoại Hình và mua ở Kỳ Trân Các."),
         ("guild", "Bang Hội", "icons/shop/BTNvatpham_84.png", "Thông tin bang, thành viên và phúc lợi bang."),
         ("ride", "Thú Cưỡi", "icons/cosmetics/BTNicon_thucuoi1.png", "Lên hoặc xuống thú cưỡi. Chọn thú trong Lịch Duyệt, mục Ngoại Hình."),
-        ("companion", "Đồng Hành", "icons/cosmetics/Pet_icon26.png", "Gọi hoặc giải tán người bạn đồng hành."),
+        ("companion", "Đồng Hành", "icons/cosmetics/Pet_icon26.png", "Xuất chiến, thu hồi đồng hành và xem kỹ năng của nó."),
         ("wiki", "Wiki", "ui/items/mattich_2_1.png", "Tra cứu vật phẩm, quái, phụ bản và cách chơi ngay trong game."),
         ("settings", "Cài Đặt", "icons/shop/STIButton_CoQuan.png", "Âm thanh, đồ hoạ, giao diện và đổi phím tắt."),
         ("pause", "Menu", "icons/shop/BTNvatpham_158.png", "Lưu game, về Biện Kinh, xem phím tắt, thoát."),

@@ -21,7 +21,7 @@ public partial class CoopNetworkManager
             _chefNextAt += YenTiecRules.ChefPeriodSeconds;
             _chefExpireAt = _yenTiecClock + YenTiecRules.ChefLifetimeSeconds;
             var (cx, cy) = YenTiecRules.LaCenter;
-            SetEventNpc(new EventNpc("yentiec_chef", "n097", "Đầu Bếp Bang Hội", (float)(cx / 64.0), (float)(-cy / 64.0)));
+            SetEventNpc(new EventNpc("yentiec_chef", YenTiecRules.ChefUnit, "Đầu Bếp Bang Hội", (float)(cx / 64.0), (float)(-cy / 64.0)));
             BroadcastChatAll(ChatFeed.EventSender, "Đầu Bếp Bang Hội xuất hiện tại Nam Biện Kinh !");
         }
         if (_chefExpireAt > 0 && _yenTiecClock >= _chefExpireAt)
@@ -36,14 +36,16 @@ public partial class CoopNetworkManager
             if (f.TickTimer > 0) continue;
             f.TickTimer += YenTiecRules.TickSeconds;
             if (!Sessions.TryGetValue(peer, out var s)) { EndFeast(peer, null, f); continue; }
-            if (double.Hypot(s.Entity.X * 64 - f.X, -s.Entity.Z * 64 - f.Y) <= YenTiecRules.Range)
+            // Bàn tiệc lưu toạ độ map gốc, còn người chơi đứng theo bố cục đang dùng.
+            var (ox, oz) = WorldLayout.Unmap(s.Entity.X, s.Entity.Z);
+            if (double.Hypot(ox * 64 - f.X, -oz * 64 - f.Y) <= YenTiecRules.Range)
             {
                 var r = YenTiecRules.TickReward(f, s.Entity.ChuyenSinh, s.Entity.GetEffectiveStats().ExpBonusPct);
                 s.Progression.AddExp(s.Entity, r.Exp, out _);
                 EventItemRules.GiveChanKhi(s.Progression, (long)r.ChanKhi);
-                s.Progression.HiepNghia = (int)Math.Min(180L * RepeatableQuestConst.Fh, (long)s.Progression.HiepNghia + r.CongHien);
+                s.Progression.EarnPoint("hiep_nghia", r.CongHien);
                 SendSystemMsgToPeer(peer, $"Thời gian yến tiệc bang hội còn lại: {(f.TicksLeft - 1) * 10} giây{(f.Bonus > 0 ? ". Đã sử dụng Thiên Đao Tửu." : ".")}");
-                SendSystemMsgToPeer(peer, $"Từ yến tiệc bang hội nhận được {ExperienceRate.Of(r.Exp):N0} kinh nghiệm, {r.ChanKhi:N0} chân khí, {r.CongHien} cống hiến bang.");
+                SendSystemMsgToPeer(peer, $"Từ yến tiệc bang hội nhận được {ExperienceRate.Of(r.Exp):N0} kinh nghiệm, {PointRate.Of(r.ChanKhi):N0} chân khí, {PointRate.Of(r.CongHien)} cống hiến bang.");
             }
             if (--f.TicksLeft <= 0) EndFeast(peer, s, f);
         }
@@ -93,7 +95,8 @@ public partial class CoopNetworkManager
                 var f = new YenTiecFeast { X = x, Y = y };
                 if (env.TakeItem(YenTiecRules.ThienDaoTuu)) f.Bonus = .3;
                 _feasts[s.PeerId] = f;
-                SetEventNpc(new EventNpc(FeastNpcId(s.PeerId), "n098", $"Yến Tiệc Bang Hội ({s.Entity.Name})", (float)(x / 64.0), (float)(-y / 64.0)));
+                SetEventNpc(new EventNpc(FeastNpcId(s.PeerId), YenTiecRules.TableUnit, $"Yến Tiệc Bang Hội ({s.Entity.Name})",
+                    (float)(x / 64.0), (float)(-y / 64.0), YenTiecRules.TableScale));
                 return "Yến tiệc bang hội đã thiết lập!";
             }
             case "offer":

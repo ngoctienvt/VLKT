@@ -478,10 +478,15 @@
           "stat": "ThanPhap",
           "base": 15,
           "perLevel": 5
+        },
+        {
+          "stat": "DodgeCapBonus",
+          "base": 0,
+          "perLevel": 1
         }
       ],
       "sources": {
-        "passiveMods": "jass:zxh A1==7 z8K(60+10L), z8Z(15+5L), z8m(Dtc,1*L) (trần né chưa có StatKey)"
+        "passiveMods": "jass:zxh A1==7 z8K(60+10L), z8Z(15+5L), z8m(Dtc,1*L)"
       }
     },
     "8": {
@@ -1135,6 +1140,18 @@
       ]
     },
     "13": {
+      "descriptionFix": {
+        "replace": [
+          [
+            "gây 8 lần",
+            "gây 10 lần"
+          ],
+          [
+            "Duy trì 20 giây",
+            "Duy trì 18 giây"
+          ]
+        ]
+      },
       "tags": [
         "tho",
         "tranphai",

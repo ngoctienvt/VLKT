@@ -45,7 +45,7 @@ public partial class InventoryWindow
         slot.TooltipProvider = () =>
         {
             string tip = ItemTooltip.Build(inst, s, _main.Content);
-            if (def?.IsConsumable == true) tip += "\n[color=#9fb5b0]Chuột phải: dùng[/color]";
+            if (def is { IsConsumable: true } or { IsUsable: true }) tip += "\n[color=#9fb5b0]Chuột phải: dùng[/color]";
             else if (def != null && def.Slot != EquipSlot.None) tip += "\n[color=#9fb5b0]Chuột phải: mặc[/color]";
             return tip + "\n[color=#9fb5b0]Kéo ra ngoài: thả xuống đất cho đồng đội nhặt[/color]";
         };

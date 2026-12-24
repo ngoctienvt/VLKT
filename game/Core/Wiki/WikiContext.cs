@@ -51,7 +51,7 @@ public sealed partial class WikiContext
     public string UnitName(string id)
         => Db.NpcCatalog.NpcsByUnitId.TryGetValue(id, out var n) && n.Name.Length > 0 ? n.Name
         : Db.Sandbox?.Units.TryGetValue(id, out var u) == true && !string.IsNullOrWhiteSpace(u.Name) ? u.Name
-        : Db.Mobs.Values.FirstOrDefault(m => m.RawUnitId == id)?.Name ?? "";
+        : "";
 
     /// <summary>Vật phẩm theo chỉ số map gốc; trang bị không có trong bảng liên kết mang mã "map_equip_N" (như ResolveJassItem của host).</summary>
     public ItemDefinition? Item(int jassIndex)

@@ -358,7 +358,7 @@ public partial class SkillVfxDirector : Node3D
 
     private void OnSummon(SummonEventDto s)
     {
-        if (OnPetEvent(s) || s.Phase != "created") return;
+        if (OnWallPiece(s) || OnPetEvent(s) || s.Phase != "created") return;
         _lib.ReportMissing(s.SkillId + " (thú hiện ra)");
     }
 

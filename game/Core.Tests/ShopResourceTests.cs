@@ -485,7 +485,7 @@ public class ShopResourceTests
         InventoryCapacityTests.Fill(inv);
         Assert.True(Buy(115));
         Assert.Equal(1010,inv.Gold);
-        Assert.Equal(2000,state.ChanKhi);
+        Assert.Equal(4000,state.ChanKhi);
         Assert.False(Buy(115));
         foreach(int id in new[]{116,117,118}) Assert.True(Buy(id));
         Assert.False(Buy(119));
@@ -520,8 +520,8 @@ public class ShopResourceTests
         Assert.True(Buy(122));
         Assert.False(Buy(122));
         Assert.Equal(3100,inv.Gold);
-        Assert.Equal(1260000,state.ChanKhi);
-        Assert.Equal(21000,state.DanhVong);
+        Assert.Equal(2520000,state.ChanKhi);
+        Assert.Equal(42000,state.DanhVong);
         Assert.Equal(360000,state.GuildFund);
         Assert.Contains(inv.Bag,x=>x.ItemId=="map_item_494" && x.Quantity==1);
     }
@@ -550,22 +550,21 @@ public class ShopResourceTests
     }
 
     [Fact]
-    public void PathSelectionIsFreeUntilFirstRebirthAndReplacesBonuses()
+    public void PathSelectionIsAlwaysFreeAndReplacesBonuses()
     {
         inv.Gold=0;
         Assert.True(Buy(395));
         Assert.True(Buy(396));
         Assert.True(Buy(397));
         state.ChuyenSinh=2;
-        Assert.False(Buy(398));
         Assert.Equal(ChuyenSinhPath.Ho,state.CsPath);
         var tiger=state.GetProgressionModifiers();
         Assert.Contains(tiger,m=>m.Stat==StatKey.MaxHpPct && m.Value==0.20);
         Assert.Contains(tiger,m=>m.Stat==StatKey.MaxMpPct && m.Value==0.20);
         Assert.Contains(tiger,m=>m.Stat==StatKey.VoCuPct && m.Value==0.14);
-        inv.Gold=100;
+        inv.Gold=70;
         Assert.True(Buy(398));
-        Assert.Equal(0,inv.Gold);
+        Assert.Equal(70,inv.Gold);
         var eagle=state.GetProgressionModifiers();
         Assert.DoesNotContain(eagle,m=>m.Stat==StatKey.VoCuPct);
         Assert.Contains(eagle,m=>m.Stat==StatKey.ControlRateReducePct && m.Value==0.14);

@@ -84,6 +84,7 @@ public partial class GameHud : CanvasLayer
         w.Register("ngoaihinh", () => new NgoaiHinhWindow(_main));
         w.Register("kytrancac", () => new KyTranCacWindow(_main));
         w.Register("linhdieu", () => new LinhDieuWindow(_main));
+        w.Register("companion", () => new CompanionWindow(_main));
         w.Register("lifeskill", () => new LifeSkillWindow(_main));
         w.Register("activity", () => new ActivityTimerWindow(_main));
         w.Register("guild", () => new GuildWindow(_main));
@@ -107,7 +108,6 @@ public partial class GameHud : CanvasLayer
     private void OnMenu(string id)
     {
         if (id == "ride") _main.Net.DoUiAction("ngoai_hinh", "ride");
-        else if (id == "companion") _main.Net.DoUiAction("companion");
         else _main.Ui.Windows.Toggle(id);
     }
 
@@ -123,7 +123,7 @@ public partial class GameHud : CanvasLayer
             _main.Net.RequestDungeonStageAdvanceVote();
             return;
         }
-        if (_main.Ui.Windows.Open("npc") is NpcDialogWindow w) w.SetNpc(npcId, displayNameOverride, rawUnitId);
+        if (_main.Ui.Windows.Open("npc") is NpcDialogWindow w) w.SetNpc(displayNameOverride, rawUnitId);
     }
 
     private void UsePotion(bool hp)
@@ -133,7 +133,7 @@ public partial class GameHud : CanvasLayer
         var rule = PotionSlotRules.Pick(s.Entity, s.Inventory, _main.Content.Items, hp, NewHud.Actions.Layout.PotionId(hp));
         if (rule != null) _main.Net.DoUiAction("use", s.Inventory.Bag.First(i => i.ItemId == rule.Id && i.Quantity > 0).InstanceId);
         else if (PotionSlotRules.Owned(s.Inventory, _main.Content.Items, hp).Count > 0) ToastService.Show("Chưa đủ cấp để dùng loại bình đang có.", ToastKind.Warn);
-        else ToastService.Show("Hết thuốc! Mua thêm ở Chủ Tiệm Dược Phẩm tại Biện Kinh.", ToastKind.Warn);
+        else ToastService.Show("Hết thuốc! Mua thêm ở Chủ Dược Điếm Biện Kinh.", ToastKind.Warn);
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -238,7 +238,6 @@ public partial class GameHud : CanvasLayer
             inv.Equipped.Count, inv.Equipped.Values.Sum(i => i.EnhanceLevel + i.SocketedGems.Count),
             string.Join(',', p.GemStock.OrderBy(g => g.Key).Select(g => $"{g.Key}:{g.Value}")), string.Join(',', inv.Bag.Concat(inv.Equipped.Values).SelectMany(i => i.SocketedGems)),
             p.GuildTokens, p.KyThuat, p.Repeatable.GemAccum, p.CraftResources.Values.Sum(v => (long)v),
-            s.Quests.Count, s.Quests.Sum(q => q.Counts.Values.Sum()), s.Quests.Count(q => q.Completed), s.Quests.Count(q => q.TurnedIn),
             s.Companion != null,
             p.ChuyenSinh, p.HoaCanhLevel, p.HoaCanhMeridian, p.KinhMachPoints, p.Acupoints.Values.Sum(), p.DanDienChanKhi, p.KhiHaiCap, p.DanDienRealm, p.ChanKhi, p.KimXaTier, p.KimXa[0], p.KimXa[1], p.KimXa[2],
             p.Repeatable.SuMonPoints, p.Repeatable.SuMonMob, p.Repeatable.SuMonBoss, p.Repeatable.SuMonRemaining, p.Repeatable.SuMonMilestone,
@@ -246,7 +245,7 @@ public partial class GameHud : CanvasLayer
             p.MatTichTier, p.MatTichLevel, p.SuMonPoints, string.Join(',', p.YeuQuyetSlots),
             string.Join(',', p.Repeatable.YeuQuyet), string.Join(',', p.YeuQuyetCaoCap),
             string.Join(',', inv.Equipped.OrderBy(k => k.Key).Select(k => k.Value.InstanceId)),
-            p.HoaCanhExp, p.CsPath, p.NgoaiHinh.Mount, p.NgoaiHinh.Dismounted, p.CompanionTraining.Level, p.CompanionEssences.Count,
+            p.HoaCanhExp, p.CsPath, p.NgoaiHinh.Mount, p.NgoaiHinh.Dismounted, p.CompanionTraining.Level, p.CompanionTraining.Active, p.CompanionTraining.Attribute, p.CompanionTraining.Spirit, string.Join(',', p.CompanionTraining.Skills), string.Join(',', p.CompanionEssences),
             p.CraftResources.Values.Sum(), p.GatherLevels.Values.Sum(), p.GatherExperience.Values.Sum(),
             p.GuildName, p.GuildLevel, p.GuildFund, p.GuildTokens, p.HiepNghia, p.TichLuy, p.TuQuangPoints, p.CongTrang, p.QuanCong, p.MocNhanPoints,
             p.EventPoints, p.NguSacChiTinh, p.CoMau.Hunger, p.CoMau.LineageSum, p.CoMau.Counts.Sum(), p.LinhDieu.Level, p.LinhDieu.Hunger, p.LinhDieu.Element,
@@ -260,8 +259,7 @@ public partial class GameHud : CanvasLayer
     private void OnActionResult(UiActionResult r)
     {
         if (string.IsNullOrEmpty(r.Message)) return;
-        // Trả nhiệm vụ: khung chat đã có dòng [Thưởng] liệt kê đúng các khoản này.
-        if (!(r.Ok && r.Key.StartsWith("turnin."))) PushLog(r.Ok ? $"[color=#9fe8a0]{r.Message}[/color]" : $"[color=#ff9a8a]{r.Message}[/color]");
+        PushLog(r.Ok ? $"[color=#9fe8a0]{r.Message}[/color]" : $"[color=#ff9a8a]{r.Message}[/color]");
         ToastService.Show(r.Message, r.Ok ? ToastKind.Good : ToastKind.Error);
         if (r.Ok)
         {

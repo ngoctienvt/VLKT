@@ -65,6 +65,12 @@ public partial class UiCapture : Node
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-2128-hero-weapons", "captures"))
             : mode == "boss-dps"
             ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "boss-dps"))
+            : mode == "npcs"
+            ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "npcs"))
+            : mode == "rebirth"
+            ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "rebirth"))
+            : mode == "dungeon-clock"
+            ? Path.GetFullPath(Path.Combine(root, "..", "_tmp", "dungeon-clock"))
             : mode == "hpbars"
             ? Path.GetFullPath(Path.Combine(root, "..", "plans", "261218-1647-hp-bar-polish", "captures"))
             : mode == "tanthu-ui"
@@ -195,9 +201,9 @@ public partial class UiCapture : Node
             _steps.Add(("training", () =>
             {
                 var s = _main.Net.LocalSession!;
-                s.Inventory.Gold = 1000;
-                _main.Net.DoUiAction("mattich_claim");
-                s.Progression.MatTichLevel = 91;
+                Core.MatTichRules.Grant(s.Progression);
+                s.Progression.MatTichLevel = 99;
+                s.Inventory.AddItem(_main.Content.Sandbox!.Links.First(l => l.ItemId == Core.MatTichRules.TuChanItem).RuntimeId, 2);
                 window.Refresh();
             }, 0.5));
             _steps.Add(("advanced", () =>
@@ -205,8 +211,8 @@ public partial class UiCapture : Node
                 var s = _main.Net.LocalSession!;
                 var p = s.Progression;
                 window.FindChildren("*", "Button", true, false).OfType<Button>()
-                    .First(b => b.Text.Contains("+9 cấp") && b.Text.Contains("45 vàng")).EmitSignal(BaseButton.SignalName.Pressed);
-                if (p.MatTichLevel != 100 || s.Inventory.Gold != 955) GetTree().Quit(3);
+                    .First(b => b.Text.Contains("Tu Chân Yếu Quyết") && b.Text.Contains("có 2")).EmitSignal(BaseButton.SignalName.Pressed);
+                if (p.MatTichLevel != 100) GetTree().Quit(3);
                 p.MatTichTier = 2;
                 for (int i = 1; i <= 12; i++)
                 {
@@ -258,11 +264,14 @@ public partial class UiCapture : Node
             }
             _steps.Add(("", () => {
                 _main.Hud.NewHud?.HideTutorial();
-                GD.Print("[LootTest] " + _main.Net.ActionStartDungeon(1, "tang_kiem", startStageIndex: 6));
+                GD.Print("[LootTest] " + _main.Net.ActionStartDungeon(1, "tu_quang_cac", startStageIndex: _main.Content.Dungeons["tu_quang_cac"].Stages.Count - 1));
             }, 1.5));
             _steps.Add(("result", () => {
+                var foe = _main.Net.Mobs.Values.First(m => m.entity.Id.StartsWith("dg_boss_") && m.entity.IsAlive).entity;
+                _main.Net.Combat!.Sink.Apply(_main.Net.LocalSession!.Entity, foe, 5000, "", tag: new Core.DamageTag(Core.DamageOrigin.Skill, "demo", ElementMult: 1.25));
                 _main.Net.HandleLocalChat(1, "/dgclear");
                 var hero = _main.Net.LocalSession!.Entity;
+                GD.Print($"[LootTest] damage={_main.Net.ResultDamage?.TotalDamage}");
                 GD.Print($"[LootTest] hero={hero.X},{hero.Z} complete={_main.Net.ActiveDungeon?.IsCompleted}");
                 foreach (var loot in _main.Net.GroundLoots.Values)
                     GD.Print($"[LootTest] {loot.ItemId} at {loot.X},{loot.Z} zone={loot.ZoneId}");
@@ -271,9 +280,10 @@ public partial class UiCapture : Node
                 var button = _main.Ui.Windows.Open("dungeon_result")!.FindChildren("*", "Button", true, false)
                     .OfType<Button>().Single(x => x.Text == "Đi tới chỗ rơi");
                 button.EmitSignal(Button.SignalName.Pressed);
-            }, 5));
+            }, 14));
             _steps.Add(("", () => {
                 var s = _main.Net.LocalSession!;
+                GD.Print($"[LootTest] walked to {s.Entity.X},{s.Entity.Z}");
                 var drop = _main.Net.GroundLoots.Values.First(l => l.DungeonInstanceId != null);
                 int count = s.Inventory.CountOf(drop.ItemId);
                 _main.Net.SendPickupLoot(drop.LootId);
@@ -473,6 +483,21 @@ public partial class UiCapture : Node
             BossDpsCaptureSteps.Append(_steps, _main);
             return;
         }
+        if (_mode == "npcs")
+        {
+            NpcCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "rebirth")
+        {
+            RebirthCaptureSteps.Append(_steps, _main);
+            return;
+        }
+        if (_mode == "dungeon-clock")
+        {
+            DungeonClockCaptureSteps.Append(_steps, _main);
+            return;
+        }
 #endif
         if (_mode == "hpbars")
         {
@@ -539,7 +564,7 @@ public partial class UiCapture : Node
                 _steps.Add((n, () => Key(key), 0.6));
                 _steps.Add(("", () => Key(Godot.Key.Escape), 0.3));
             }
-            _steps.Add(("08-npc", () => _main.Hud.OpenNpcDialog("npc_tiem_duoc"), 0.6));
+            _steps.Add(("08-npc", () => _main.Hud.OpenNpcDialog("npc", null, "n0EN"), 0.6));
         }
         else
         {
@@ -603,11 +628,10 @@ public static class CaptureSteps
         steps.Add(("", () => main.Hud.NewHud?.ShowTutorial(), 0.6));
         steps.Add(("17-tutorial", () => { }, 0.3));
         steps.Add(("", () => { UiSettings.TutorialDone = true; main.Hud.NewHud?.HideTutorial(); }, 0.1));
-        steps.Add(("", () => { var q = main.Content.Quests.Keys.First(); main.Net.DoUiAction("accept", q); }, 0.6));
         steps.Add(("11-quests-J", () => press(Key.J), 1.0));
         steps.Add(("", () => press(Key.Escape), 0.3));
-        steps.Add(("07-npc-shop", () => main.Hud.OpenNpcDialog("npc_tiem_duoc"), 1.0));
+        steps.Add(("07-npc-shop", () => main.Hud.OpenNpcDialog("npc", null, "n0EN"), 1.0));
         steps.Add(("", () => press(Key.Escape), 0.3));
-        steps.Add(("08-npc-quest", () => main.Hud.OpenNpcDialog(main.Content.Npcs.Values.First(n => n.QuestIds.Count > 0).Id), 1.0));
+        steps.Add(("08-npc-quest", () => main.Hud.OpenNpcDialog("npc", null, "n022"), 1.0));
     }
 }

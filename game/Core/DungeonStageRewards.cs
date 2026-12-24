@@ -36,14 +36,12 @@ public static class DungeonStageRewards
             if (amount <= 0) continue;
             switch (key)
             {
-                case "danh_vong": env.GiveDanhVong((int)amount); break;
+                case "danh_vong": env.GiveDanhVong((int)amount); amount = PointRate.Of(amount); break;
                 case "exp": env.GiveExp(amount); amount = ExperienceRate.Of(amount); break;
                 case "bac": env.GiveBac(amount); break;
-                case "chan_khi": env.Prog.ChanKhi += amount; break;
+                case "chan_khi": EventItemRules.GiveChanKhi(env.Prog, amount); amount = PointRate.Of(amount); break;
                 default:
-                    amount = GuildShop.DungeonPoints(env.Prog, key, (int)amount, now);
-                    if (key == "su_mon") amount *= SuMonRules.EarnRate;
-                    env.Prog.AddPoint(key, (int)amount);
+                    amount = env.Prog.EarnPoint(key, GuildShop.DungeonPoints(env.Prog, key, (int)amount, now));
                     break;
             }
             parts.Add($"{amount:N0} {Label(key)}");
@@ -51,8 +49,7 @@ public static class DungeonStageRewards
         int hiepNghia = (stage.HiepNghiaRolls ?? new()).Count(pct => env.Rng.NextDouble() * 100 <= pct + hiepNghiaBonusPct) * HiepNghiaPerRoll;
         if (hiepNghia > 0)
         {
-            env.Prog.AddPoint("hiep_nghia", hiepNghia);
-            parts.Add($"{hiepNghia} hiệp nghĩa");
+            parts.Add($"{env.Prog.EarnPoint("hiep_nghia", hiepNghia)} hiệp nghĩa");
         }
         return string.Join(", ", parts);
     }

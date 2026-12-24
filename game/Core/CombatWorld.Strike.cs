@@ -121,6 +121,8 @@ public sealed partial class CombatWorld
         c.ControlRatePct += hb.ControlRatePctPerLevel * level;
         if (hb.ModifierPerLevel != 0)
             c.Modifiers = c.Modifiers.Select(m => m with { Value = m.Value + Math.Sign(m.Value) * hb.ModifierPerLevel * level }).ToList();
+        if (c.Modifiers.Exists(m => m.PerLevel != 0))
+            c.Modifiers = c.Modifiers.Select(m => m with { Value = m.Value + m.PerLevel * level, PerLevel = 0 }).ToList();
         c.VictimStatPctMods = c.VictimStatPctMods.Select(m => new VictimStatPctDef
             { Stat = m.Stat, Pct = m.Pct + m.PctPerLevel * level, Add = m.Add }).ToList();
         return c;

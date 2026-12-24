@@ -51,18 +51,6 @@ public partial class QuestTracker : PanelContainer
     {
         var sb = new StringBuilder();
         int shown = 0;
-        foreach (var q in s.Quests.Where(q => !q.TurnedIn))
-        {
-            if (!content.Quests.TryGetValue(q.QuestId, out var def)) continue;
-            if (shown++ >= 3) break;
-            sb.Append(shown > 1 ? "\n" : "").Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{def.Title}[/color][/b]");
-            if (q.Completed) { sb.Append($"\n  [color=#{UiColors.Hex(UiColors.Good)}]Hoàn thành — về trả nhiệm vụ[/color]"); continue; }
-            foreach (var o in def.Objectives)
-            {
-                int have = Math.Min(q.Counts.GetValueOrDefault(o.TargetId, 0), o.RequiredCount);
-                sb.Append($"\n  {ObjectiveText(o, content)}: {have}/{o.RequiredCount}");
-            }
-        }
         var extra = RepeatableQuestTracker.Lines(s.Progression.Repeatable, id =>
             Guide?.UnitName(id) ?? content.Sandbox?.Units.GetValueOrDefault(id)?.Name ?? id);
         var targets = new List<Vector2>();
@@ -107,13 +95,4 @@ public partial class QuestTracker : PanelContainer
         string text = shown == 0 ? "[color=#9fb5b0]Chưa nhận nhiệm vụ nào.\nNói chuyện với NPC có dấu ! để nhận.[/color]" : sb.ToString();
         if (text != _last) { _last = text; _text.Text = text; }
     }
-
-    private static string ObjectiveText(QuestObjectiveDef o, ContentDatabase c) => o.Kind switch
-    {
-        "kill" => "Hạ " + (c.Mobs.TryGetValue(o.TargetId, out var m) ? m.Name : "quái"),
-        "collect" => "Thu thập " + (c.Items.TryGetValue(o.TargetId, out var it) ? it.Name : "vật phẩm"),
-        "talk" => "Gặp NPC",
-        "dungeon" => "Hoàn thành " + UiTextFormatter.Dungeon(c, o.TargetId),
-        _ => "Mục tiêu",
-    };
 }

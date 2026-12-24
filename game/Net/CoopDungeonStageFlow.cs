@@ -20,12 +20,16 @@ public partial class CoopNetworkManager
     /// <summary>Tiến độ Yêu Tháp là của cả phòng, lưu trong hồ sơ chủ phòng.</summary>
     private PlayerSession TowerHost(PlayerSession fallback) => Sessions.GetValueOrDefault(1) ?? fallback;
 
-    private void SpawnCurrentDungeonStageWave(string zoneId)
+    /// <param name="keepGather">Ải nối tiếp tại chỗ: nguyên liệu thưởng của ải trước vẫn nằm lại cho người chơi hái.</param>
+    private void SpawnCurrentDungeonStageWave(string zoneId, bool keepGather = false)
     {
         if (ActiveDungeon?.CurrentStage is not { } stg) return;
         ResetDungeonStageRuntime();
-        _stageGather.Stop();
-        ClearStageGather();
+        if (!keepGather)
+        {
+            _stageGather.Stop();
+            ClearStageGather();
+        }
         SendOutUnqualifiedMembers(stg);
         SpawnFixtures(zoneId);
 
@@ -45,7 +49,7 @@ public partial class CoopNetworkManager
     {
         double mobCx = stg.MobCenterX ?? ((stg.PlayerSpawnX ?? ActiveDungeon!.Def.EntryX) + 12.0);
         double mobCz = stg.MobCenterZ ?? stg.PlayerSpawnZ ?? ActiveDungeon!.Def.EntryZ;
-        string mobDrop = ResolveDungeonMobDropTableId(ActiveDungeon!.Def, stg);
+        string mobDrop = stg.MobDropTableId;
         string idPrefix = stg.EffectiveMobsRequired ? "dg_mob_" : "dg_add_";
 
         // Thái Hư chọn ngẫu nhiên 1 trong 8 loại cho cả ải; các ải khác sinh đều theo danh sách.
@@ -139,6 +143,11 @@ public partial class CoopNetworkManager
         return true;
     }
 
+    /// <summary>Boss sắp biến mất sớm nhất còn bao nhiêu giây; -1 = không boss nào có hạn.</summary>
+    private double BossDeadlineSeconds() => _dgTimedMobs
+        .Where(t => t.mobId.StartsWith("dg_boss_") && Mobs.TryGetValue(t.mobId, out var m) && m.entity.IsAlive)
+        .Select(t => Math.Max(0, t.expireAt - _dgStageElapsed)).DefaultIfEmpty(-1).Min();
+
     private int AliveDungeonUnits(string unitId) =>
         Mobs.Values.Count(m => m.entity.IsAlive && m.entity.UnitTypeId == unitId && m.zoneId == ActiveDungeonZoneId);
 
@@ -147,7 +156,7 @@ public partial class CoopNetworkManager
     {
         var (x, z, spread) = PickIn(trickle.Points[_rng.Next(trickle.Points.Count)]);
         string id = SpawnSingleDungeonMob(ActiveDungeonZoneId, stg, trickle.UnitId, x, z, spread,
-            ResolveDungeonMobDropTableId(ActiveDungeon!.Def, stg), stg.EffectiveMobsRequired && stg.EffectiveMobKillTarget > 0 ? "dg_mob_" : "dg_add_");
+            stg.MobDropTableId, stg.EffectiveMobsRequired && stg.EffectiveMobKillTarget > 0 ? "dg_mob_" : "dg_add_");
         if (!Mobs.TryGetValue(id, out var mob)) return;
         (mob.entity.HomeX, mob.entity.HomeZ) = ResolveStagePos(stg, trickle.TargetX, trickle.TargetZ);
         mob.ai.AttackMovesHome = true;

@@ -34,7 +34,7 @@ public partial class ChienTichBoard : PanelContainer
         AddChild(v);
     }
 
-    public void Refresh(IReadOnlyList<ChienTichRow> rows, PlayerSession self)
+    public void Refresh(IReadOnlyList<ChienTichRow> rows, PlayerSession self, long selfPower)
     {
         var p = self.Progression;
         var selfCells = new[]
@@ -51,14 +51,14 @@ public partial class ChienTichBoard : PanelContainer
         foreach (var h in Headers)
             _grid.AddChild(Cell(h, h is "LC" or "TG" ? UiColors.Error : UiColors.GoldBright));
         if (rows.Count == 0)
-            rows = new[] { ChienTichRow.Build(self.Entity, p, 0) };
+            rows = new[] { ChienTichRow.Build(self.Entity, p, selfPower, 0) };
         foreach (var r in rows)
         {
             bool me = r.Name == self.Entity.Name;
             var c = me ? UiColors.Good : UiColors.Text;
             _grid.AddChild(Cell(r.Name, c));
             _grid.AddChild(Cell(r.ChuyenSinh > 0 ? $"{r.Level} ({r.ChuyenSinh})" : r.Level.ToString(), c));
-            _grid.AddChild(Cell(UiTextFormatter.Number(r.Power), c));
+            _grid.AddChild(Cell(r.Power.ToString(), c));
             _grid.AddChild(Cell(r.PlayTimeText, c));
             _grid.AddChild(Cell($"{r.HoatBat:N0}/{r.TotalHoatBat:N0}", c));
         }

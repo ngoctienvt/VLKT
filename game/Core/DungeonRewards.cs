@@ -80,8 +80,8 @@ public static class DungeonRewards
                 inventory.Gold += 40;
                 return "+40 Vàng";
             default:
-                player.ChanKhi += 40000;
-                return "+40.000 Chân Khí";
+                EventItemRules.GiveChanKhi(player, 40000);
+                return $"+{UiTextFormatter.Number(PointRate.Of(40000))} Chân Khí";
         }
     }
 }

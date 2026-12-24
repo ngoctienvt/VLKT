@@ -181,7 +181,7 @@ public partial class CoopNetworkManager
             var env = BuildRepeatableEnv(s);
             env.GiveBac(silver);
             env.GiveDanhVong(danhVong);
-            SendSystemMsgToPeer(s.PeerId, $"{text} Nhận {silver:N0} bạc và {danhVong} danh vọng.");
+            SendSystemMsgToPeer(s.PeerId, $"{text} Nhận {silver:N0} bạc và {PointRate.Of(danhVong)} danh vọng.");
         }
         OnAudioEvent?.Invoke("quest_complete");
         PushAllPlayerStates();
@@ -395,7 +395,7 @@ public partial class CoopNetworkManager
     {
         var parts = new List<string>();
         if (o.Silver > 0) parts.Add($"+{o.Silver} bạc");
-        if (o.DanhVong > 0) parts.Add($"+{o.DanhVong} danh vọng");
+        if (o.DanhVong > 0) parts.Add($"+{PointRate.Of(o.DanhVong)} danh vọng");
         if (o.Materials > 0) parts.Add($"+{o.Materials} nguyên liệu");
         if (o.Heal) parts.Add("hồi đầy máu và nội lực");
         if (o.LoseHpPct > 0) parts.Add($"mất {o.LoseHpPct}% máu");

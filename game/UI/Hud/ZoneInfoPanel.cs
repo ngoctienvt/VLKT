@@ -8,28 +8,22 @@ namespace VLKT.UI;
 
 /// <summary>
 /// Góc trên-phải chuẩn VLKT 2.396:
-/// Thanh Tiết Khí + đồng hồ phiên chơi (viền vàng), thanh Chiến Tích và tiến độ Phụ Bản khi đang đi ải.
+/// Thanh Tiết Khí đếm ngược tới lần Hạ Vũ Tiên Tử xuất hiện (viền vàng), thanh Chiến Tích và tiến độ Phụ Bản khi đang đi ải.
 /// </summary>
 public partial class ZoneInfoPanel : VBoxContainer
 {
-    private static readonly string[] SolarTerms =
-    {
-        "Lập Xuân", "Vũ Thủy", "Kinh Trập", "Xuân Phân", "Thanh Minh", "Cốc Vũ",
-        "Lập Hạ", "Tiểu Mãn", "Mang Chủng", "Hạ Chí", "Tiểu Thử", "Đại Thử",
-        "Lập Thu", "Xử Thử", "Bạch Lộ", "Thu Phân", "Hàn Lộ", "Sương Giáng",
-        "Lập Đông", "Tiểu Tuyết", "Đại Tuyết", "Đông Chí", "Tiểu Hàn", "Đại Hàn"
-    };
-
-    private readonly Label _term = ScreenKit.Text("Mang Chủng 1", VlktTheme.FontSmall, UiColors.GoldBright, true);
-    private readonly Label _clock = ScreenKit.Text("00:00:00", VlktTheme.FontSmall, UiColors.Text, true, HorizontalAlignment.Right);
+    private readonly Label _term = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.GoldBright, true);
+    private readonly Label _clock = ScreenKit.Text("--:--", VlktTheme.FontSmall, UiColors.Text, true, HorizontalAlignment.Right);
     private readonly Label _rank = ScreenKit.Text("Chiến Tích (Tân Thủ)", VlktTheme.FontSmall, UiColors.Good, true, HorizontalAlignment.Center);
     private readonly PanelContainer _dungeonCard = new() { ThemeTypeVariation = "HudPanel", Visible = false, MouseFilter = MouseFilterEnum.Ignore };
     private readonly Label _dungeon = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.Warn, false, HorizontalAlignment.Center);
     private readonly ChienTichBoard _board = new() { Visible = false };
     private PlayerSession? _session;
-    private double _elapsed;
     /// <summary>Các dòng bảng Chiến Tích do host gửi (CoopNetworkManager.ChienTich).</summary>
     public Func<IReadOnlyList<ChienTichRow>>? Rows;
+    public Func<PlayerSession, long>? Power;
+    /// <summary>Số giây lịch Hạ Vũ Tiên Tử đã chạy theo host; null khi chưa nhận được.</summary>
+    public Func<double?>? SolarTermElapsed;
 
     public override void _Ready()
     {
@@ -37,7 +31,7 @@ public partial class ZoneInfoPanel : VBoxContainer
         AddThemeConstantOverride("separation", 4);
 
         // Thẻ Tiết Khí & Đồng hồ viền vàng kim
-        var timePill = new PanelContainer { ThemeTypeVariation = "GoldPillPanel", CustomMinimumSize = new Vector2(HudRoot.RightColumnWidth, 0), MouseFilter = MouseFilterEnum.Ignore };
+        var timePill = new PanelContainer { ThemeTypeVariation = "GoldPillPanel", CustomMinimumSize = new Vector2(HudRoot.RightColumnWidth, 0), MouseFilter = MouseFilterEnum.Stop };
         var tRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         tRow.AddThemeConstantOverride("separation", 8);
         _term.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -45,6 +39,8 @@ public partial class ZoneInfoPanel : VBoxContainer
         tRow.AddChild(_clock);
         timePill.AddChild(tRow);
         AddChild(timePill);
+        TooltipService.Attach(timePill, () => "[b]Tiết khí[/b]\nĐếm ngược tới lần Hạ Vũ Tiên Tử xuất hiện ở một bản đồ môn phái ngẫu nhiên. Tới gặp để nhận quà Tiết Hạ, mỗi đợt một lần."
+            + (SolarTermElapsed?.Invoke() is { } t && SolarTermClock.At(t).FairyPresent ? "\n[color=#7fff00]Hạ Vũ Tiên Tử đang có mặt.[/color]" : ""));
 
         // Thẻ Chiến Tích (tên khu vực nằm trên khung minimap)
         var rankPill = new PanelContainer { ThemeTypeVariation = "GoldPillPanel", CustomMinimumSize = new Vector2(HudRoot.RightColumnWidth, 0), MouseFilter = MouseFilterEnum.Stop,
@@ -56,7 +52,7 @@ public partial class ZoneInfoPanel : VBoxContainer
         {
             if (e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) return;
             _board.Visible = !_board.Visible;
-            if (_board.Visible && _session != null) _board.Refresh(Rows?.Invoke() ?? Array.Empty<ChienTichRow>(), _session);
+            if (_board.Visible && _session != null) _board.Refresh(Rows?.Invoke() ?? Array.Empty<ChienTichRow>(), _session, Power?.Invoke(_session) ?? 0);
             AcceptEvent();
         };
         TooltipService.Attach(rankPill, "[b]Chiến Tích[/b]\nBấm để mở/thu bảng Chiến Tích: cấp, lực chiến, thời gian chơi, hoạt bát của từng người.");
@@ -72,13 +68,10 @@ public partial class ZoneInfoPanel : VBoxContainer
     public override void _Process(double delta)
     {
         if (!IsVisibleInTree()) return;
-        _elapsed += delta;
-        int totalSec = (int)_elapsed;
-        int h = totalSec / 3600, m = (totalSec % 3600) / 60, sec = totalSec % 60;
-        _clock.Text = $"{h:D2}:{m:D2}:{sec:D2}";
-        int termIdx = (8 + (totalSec / 180)) % SolarTerms.Length;
-        int day = ((totalSec / 45) % 4) + 1;
-        _term.Text = $"{SolarTerms[termIdx]} {day}";
+        if (SolarTermElapsed?.Invoke() is not { } elapsed) { (_term.Text, _clock.Text) = ("Tiết khí", "--:--"); return; }
+        var state = SolarTermClock.At(elapsed);
+        _term.Text = state.Title;
+        _clock.Text = DungeonClock.Format(state.Remaining);
     }
 
     public void Refresh(PlayerSession s, DungeonStateDto? d)
@@ -90,7 +83,7 @@ public partial class ZoneInfoPanel : VBoxContainer
             : "Tân Thủ";
         _rank.Text = $"Chiến Tích ({rankName})";
         _session = s;
-        if (_board.Visible) _board.Refresh(Rows?.Invoke() ?? Array.Empty<ChienTichRow>(), s);
+        if (_board.Visible) _board.Refresh(Rows?.Invoke() ?? Array.Empty<ChienTichRow>(), s, Power?.Invoke(s) ?? 0);
 
         if (d == null || d.Completed || d.Failed)
         {
@@ -99,10 +92,9 @@ public partial class ZoneInfoPanel : VBoxContainer
             return;
         }
         _dungeonCard.Visible = true;
-        int m = (int)(d.Remaining / 60), sec = (int)(d.Remaining % 60);
         string counter;
         if (d.WaitingForNextStage)
-            counter = "Đã dọn xong ải • Chờ chuyển ải";
+            counter = d.NextStageIn >= 0 ? $"Đã dọn xong ải • Ải kế sau {Math.Ceiling(d.NextStageIn):0} giây" : "Đã dọn xong ải • Chờ chuyển ải";
         else if (d.TotalMobs > 0 && d.RemainingMobs > 0 && d.BossSpawned && d.RemainingBosses > 0)
             counter = $"Quái: {d.RemainingMobs}/{d.TotalMobs} • Boss: {d.RemainingBosses}/{d.TotalBosses}";
         else if (d.BossSpawned && d.TotalBosses > 0)
@@ -114,6 +106,6 @@ public partial class ZoneInfoPanel : VBoxContainer
         else
             counter = $"Mục tiêu còn lại: {d.RemainingMobs}/{d.TotalMobs}";
         string objLine = !string.IsNullOrWhiteSpace(d.ObjectiveText) ? $"\n{d.ObjectiveText}" : "";
-        _dungeon.Text = $"{d.Name}\nẢi {d.Stage}/{d.StageCount}: {d.StageName}\n{counter} • {m:D2}:{sec:D2}{objLine}";
+        _dungeon.Text = $"{d.Name}\nẢi {d.Stage}/{d.StageCount}: {d.StageName}\n{counter}{objLine}";
     }
 }

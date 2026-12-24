@@ -18,6 +18,14 @@
   "potentialRulesSource": "jass:zw5 nw[1] (- Mỗi điểm tăng 3 công kích ngoại = 2 từ z8t + 1 thuộc tính chính Agi của anh hùng MGTC), khớp mô tả ô 1",
   "slots": {
     "1": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 160,
+            "perLevel": 40
+          }
+        }
+      },
       "passive": true,
       "tags": [
         "passive"
@@ -57,6 +65,14 @@
       }
     },
     "3": {
+      "descriptionFix": {
+        "values": {
+          "0": {
+            "base": 280,
+            "perLevel": 120
+          }
+        }
+      },
       "tags": [
         "hoa"
       ],

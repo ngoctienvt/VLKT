@@ -366,7 +366,6 @@
         "buff"
       ],
       "range": 5,
-      "cooldown": 10,
       "vfx": {
         "archetype": "SelfBuff",
         "element": "Thuy",
@@ -483,7 +482,8 @@
                 {
                   "source": "thu_nguyet_phu",
                   "stat": "TakeExtraNgoaiPct",
-                  "value": 0.1
+                  "value": 0.08,
+                  "perLevel": 0.02
                 },
                 {
                   "source": "thu_nguyet_phu",
@@ -1266,7 +1266,7 @@
         "dash",
         "buff"
       ],
-      "range": 11.72,
+      "range": 11.71875,
       "vfx": {
         "archetype": "SelfBuff",
         "element": "Thuy",
@@ -1285,11 +1285,12 @@
         {
           "kind": "Dash",
           "shape": "Line",
-          "dashDistance": 11.72,
+          "dashDistance": 3.90625,
           "dashSpeed": 25,
           "sources": {
             "dash": "jass:egrs/zcr/ox6q cự li tối đa 250+50L wc3 (3.9..11.72m), tốc xpxd=50/flaj (25m/s)"
-          }
+          },
+          "dashDistancePerLevel": 0.78125
         },
         {
           "kind": "ApplyBuff",

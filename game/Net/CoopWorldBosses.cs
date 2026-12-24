@@ -87,7 +87,7 @@ public partial class CoopNetworkManager
             var sp = new VLKT.World.SpawnEntry
             {
                 UnitId = ev.UnitId, Name = ev.Name, X = (float)ev.X, Y = (float)ev.Y, FacingDeg = 270,
-                Level = Content.Mobs.TryGetValue(ev.UnitId, out var def) ? def.Level : 1
+                Level = Content.Sandbox?.Units.GetValueOrDefault(ev.UnitId)?.Level ?? 1
             };
             var boss = BuildMobEntity($"wb_{ev.UnitId}_{_wbSeq++}", sp, isPreplacedBoss: true);
             boss.RespawnSeconds = double.MaxValue; // JASS: không hồi sinh, lượt sau tạo con mới
@@ -124,9 +124,10 @@ public partial class CoopNetworkManager
             BroadcastChatAll(ChatFeed.EventSender, $"{killer.Entity.Name} tại Tần Lăng 1 đánh bại {mob.Name}!");
             foreach (var p in Sessions.Values)
             {
-                if (!TombBossSchedule.InRegion(p.Entity.X,p.Entity.Z)) continue;
+                var (ox, oz) = WorldLayout.Unmap(p.Entity.X, p.Entity.Z);
+                if (!TombBossSchedule.InRegion(ox, oz)) continue;
                 TombBossSchedule.Award(BuildRepeatableEnv(p));
-                SayReward(p.PeerId, $"Tần Lăng – {mob.Name}: +200 danh vọng, +6.000 bạc, +8 hoạt bát.");
+                SayReward(p.PeerId, $"Tần Lăng – {mob.Name}: +{PointRate.Of(200)} danh vọng, +6.000 bạc, +8 hoạt bát.");
                 Godot.GD.Print($"[TombBoss] kill={mob.Id} rewardPeer={p.PeerId}");
             }
             PushAllPlayerStates();

@@ -116,8 +116,6 @@ public partial class CoopNetworkManager
             }
             if (mob.UnitTypeId != QuyMonZone.LaThien) continue;
             p.Progression.DungeonClears++;
-            foreach (var q in p.Quests)
-                if (Content.Quests.TryGetValue(q.QuestId, out var qDef)) q.RecordEvent("dungeon", QuyMonId, qDef);
         }
         PushAllPlayerStates();
         return true;

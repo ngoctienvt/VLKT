@@ -1,5 +1,6 @@
 using Godot;
 using VLKT.Core;
+using VLKT.Net;
 using VLKT.UI;
 
 namespace VLKT.Presentation;
@@ -17,24 +18,23 @@ public partial class NpcMarkers : Node
         if (_t > 0) return;
         _t = 0.5;
         var session = _main.Net?.LocalSession;
-        foreach (var n in _main.World.InteractiveNpcs)
-            Apply(n.node, NpcQuestMarker.For(n.npcId, session, _main.Content));
-        // NPC bản đồ gốc: '!' trên NPC cần gặp ở bước Tân Thủ hiện tại / NPC giao chuỗi cốt truyện nhận được ngay,
-        // '?' trên NPC cần gặp ở bước cốt truyện đang làm.
-        string? tanThuNpc = session == null ? null : TanThuRules.MarkerNpc(session.Progression.Repeatable);
-        // Chưởng Môn phái mình: '?' chờ trả, '!' có thể nhận nhiệm vụ Sư Môn.
-        string? master = session == null ? null : SuMonTravel.MasterOf(session.Entity.SectId);
-        char masterMark = session == null ? '\0' : SuMonRules.Marker(session.Progression.Repeatable);
-        var story = _main.Content.Story;
-        foreach (var (rawUnitId, node) in _main.World.ChunkNpcNodes)
-        {
-            char c = rawUnitId.Length == 0 ? '\0'
-                : rawUnitId == tanThuNpc ? '!'
-                : session != null && story != null ? StoryObjectives.Marker(story, rawUnitId, session.Progression, session.Entity.Level, session.Entity.ChuyenSinh)
-                : '\0';
-            if (rawUnitId == master && (c == '\0' || masterMark == '?')) c = masterMark;
-            Apply(node, c);
-        }
+        foreach (var (rawUnitId, node) in _main.World.ChunkNpcNodes) Apply(node, MarkOf(rawUnitId, session, _main.Content));
+    }
+
+    /// <summary>
+    /// '!' trên NPC cần gặp ở bước Tân Thủ hiện tại hoặc NPC giao chuỗi cốt truyện nhận được ngay, '?' trên NPC cần gặp ở bước cốt truyện đang làm.
+    /// Chưởng Môn phái mình: '?' chờ trả, '!' có thể nhận nhiệm vụ Sư Môn. Bản đồ nhỏ dùng chung luật này.
+    /// </summary>
+    public static char MarkOf(string rawUnitId, PlayerSession? session, ContentDatabase content)
+    {
+        if (session == null || rawUnitId.Length == 0) return '\0';
+        var quests = session.Progression.Repeatable;
+        char mark = rawUnitId == TanThuRules.MarkerNpc(quests) ? '!'
+            : content.Story is { } story ? StoryObjectives.Marker(story, rawUnitId, session.Progression, session.Entity.Level, session.Entity.ChuyenSinh)
+            : '\0';
+        if (rawUnitId != SuMonTravel.MasterOf(session.Entity.SectId)) return mark;
+        char master = SuMonRules.Marker(quests);
+        return mark == '\0' || master == '?' ? master : mark;
     }
 
     private static void Apply(Node3D node, char c)

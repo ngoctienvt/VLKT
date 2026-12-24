@@ -36,9 +36,9 @@ public static class NpcServiceRewards
         {
             case 1: env.GiveExp(2L * DF); env.Say($"Bạn nhận được {ExperienceRate.Of(20)} vạn kinh nghiệm!"); break;
             case 2: env.GiveBac(5L * Fh); env.Say("Bạn nhận được 5 lượng vàng!"); break;
-            default: env.Prog.AddPoint("cong_trang", Fh); env.Say("Bạn nhận được 1000 công trạng!"); break;
+            default: env.Say($"Bạn nhận được {env.Prog.EarnPoint("cong_trang", Fh)} công trạng!"); break;
         }
-        env.Prog.AddPoint("quan_cong", 1);
+        env.Prog.EarnPoint("quan_cong", 1);
         env.Say($"Quân công: {env.Prog.QuanCong}");
         return env.Done();
     }
@@ -117,7 +117,7 @@ public static class NpcServiceRewards
         bool newBook = env.ResolveItem(book) is { } id && !bookUsed(id);
         if (newBook) env.GiveItem(book);
         env.GiveItem(floor <= 3 ? 396 : floor <= 6 ? 397 : 398);
-        env.Say($"Bạn nhận được phần thưởng Yêu Tháp tầng {floor}: {(floor + 1) * 3} vàng, {floor * 50} danh vọng, {(floor + 2) * 4 * Fh:N0} chân khí, " +
+        env.Say($"Bạn nhận được phần thưởng Yêu Tháp tầng {floor}: {(floor + 1) * 3} vàng, {PointRate.Of(floor * 50)} danh vọng, {PointRate.Of((floor + 2) * 4 * Fh):N0} chân khí, " +
                 $"Kinh Mạch {(floor <= 3 ? "Đồng" : floor <= 6 ? "Ngân" : "Kim")} Nhân{(newBook ? $", Yêu Đế Thánh Kinh (tầng {floor})" : "")}!");
         if (env.Prog.YeuThapPending.Count > 0) env.Say($"Còn {env.Prog.YeuThapPending.Count} phần thưởng chưa nhận.");
         return env.Done();

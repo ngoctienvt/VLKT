@@ -34,7 +34,7 @@ public static partial class WikiBuilder
     private static WikiPage RebirthPage(WikiContext c)
     {
         var p = new WikiPage("grow/rebirth", Growth, "Chuyển sinh") { Subtitle = "Tối đa 12 lần, mở phụ bản và trang bị mới" };
-        p.Text("Đạt cấp 100 thì gặp Thế Ngoại Cao Nhân, chọn hướng ở lần đầu rồi chuyển sinh. Hướng đã chọn giữ cho mọi lần sau.");
+        p.Text("Đạt cấp 100 thì gặp Thế Ngoại Cao Nhân, chọn hướng ở lần đầu rồi chuyển sinh. Hướng đã chọn giữ cho mọi lần sau, muốn đổi lúc nào cũng được và không tốn vàng.");
         int pot(int cs) => (int)new ProgressionState { ChuyenSinh = cs, CsPath = ChuyenSinhPath.Long }.GetProgressionModifiers().First(m => m.Source == "chuyensinh" && m.Stat == StatKey.SucManh).Value;
         p.Heading("Mỗi lần chuyển sinh").List(
             "Trở về cấp 40, giữ nguyên trang bị và kỹ năng.",
@@ -54,12 +54,12 @@ public static partial class WikiBuilder
         foreach (var s in c.Db.NpcCatalog.ShopSlots.Values.Where(s => s.Title.StartsWith("Nhận Thưởng Chuyển Sinh ", System.StringComparison.Ordinal))
                      .OrderBy(s => int.Parse(s.Title.Split(' ')[^1])))
             p.Entry(s.IconPath, "Chuyển sinh " + s.Title.Split(' ')[^1], "", string.Join(", ", HoatBatGuide.ChestRewards(s)) + ".");
-        p.Heading("Điều kiện thêm theo từng cấp").Text("Cải Lão Hoàn Đồng ở Thế Ngoại Cao Nhân cần thêm vàng, chân khí và Thái Dịch Hỗn Nguyên Phổ đúng tầng. Phổ chỉ cho người chưa đạt tầng đó, lấy ở boss cuối hoặc bảo rương của phụ bản:");
+        p.Heading("Điều kiện thêm theo từng cấp").Text("Cải Lão Hoàn Đồng ở Thế Ngoại Cao Nhân cần thêm vàng, chân khí và Thái Dịch Hỗn Nguyên Phổ đúng tầng (bị trừ), cùng danh vọng và điểm sư môn (chỉ cần đủ). Phổ chỉ cho người chưa đạt tầng đó, lấy ở boss cuối hoặc bảo rương của phụ bản:");
         foreach (var s in c.Db.NpcCatalog.ShopSlots.Values.Where(s => s.RebirthTier > 0).OrderBy(s => s.RebirthTier))
         {
             var boss = ManualBosses.FirstOrDefault(b => b.Tier == s.RebirthTier).Unit;
             p.Entry(s.IconPath, $"Chuyển sinh {s.RebirthTier}", $"{N(s.PriceGold)} vàng, {N(s.ChanKhiCost)} chân khí",
-                boss == null ? "" : $"Thái Dịch Hỗn Nguyên Phổ tầng {s.RebirthTier}: {ManualHowTo(c, boss)}.", boss == null ? "" : ManualLink(c, boss));
+                $"Danh vọng {N(s.RequiredDanhVong)}, điểm sư môn {N(s.RequiredSuMonPoints)}." + (boss == null ? "" : $"\nThái Dịch Hỗn Nguyên Phổ tầng {s.RebirthTier}: {ManualHowTo(c, boss)}."), boss == null ? "" : ManualLink(c, boss));
         }
         return p;
     }
@@ -147,10 +147,11 @@ public static partial class WikiBuilder
     private static WikiPage MatTichPage(WikiContext c)
     {
         var p = new WikiPage("grow/mattich", Growth, "Mật Tịch môn phái và Yếu Quyết") { Subtitle = "Sức mạnh riêng của từng nhánh" };
-        p.Text($"Mở cửa sổ Mật Tịch{c.Key("mattich")}. Mật Tịch Sơ Cấp nhận từ mốc 50 nhiệm vụ Sư Môn, tu luyện bằng Tu Chân Yếu Quyết tới cấp 100, rồi nâng lên Cao Cấp.");
+        p.Text($"Mở cửa sổ Mật Tịch{c.Key("mattich")}. Mật Tịch Sơ Cấp nhận từ mốc 50 nhiệm vụ Sư Môn, lên cấp bằng Tu Chân Yếu Quyết hoặc Nhân Sâm Quả tới cấp 100, rồi nâng lên Cao Cấp.");
         p.Heading("Mật Tịch").List(
             "Mỗi cấp cộng thêm tiềm năng theo nhánh, xem ở trang từng nhánh.",
             "Cấp 10 mở kỹ năng Mật Tịch. Cứ mỗi 10 cấp, kỹ năng này tăng một cấp.",
+            $"Nâng lên Cao Cấp cần chuyển sinh {MatTichRules.BreakthroughRebirth}, {MatTichRules.BreakthroughSuMon:N0} điểm sư môn (không bị trừ), {MatTichRules.BreakthroughGold} vàng và 1 Thiên Tàng Quyển.",
             "Mật Tịch Cao Cấp bật thêm các dòng \"Mật Tịch Cao Cấp\" trong mô tả kỹ năng.");
         p.Heading("Yếu Quyết").List(
             "Mỗi nhánh có 12 Yếu Quyết, mỗi cuốn đổi cách hoạt động của một kỹ năng. Nhận từ mốc 60 nhiệm vụ Sư Môn trở đi.",
@@ -202,7 +203,7 @@ public static partial class WikiBuilder
         p.Text("Vân Du Chân Nhân tặng Trứng Linh Thú khi danh vọng đạt 10.000. Ấp trứng ra Chân Nguyên rồi cho xuất chiến. Tư chất càng cao càng mạnh, tối đa 120.");
         p.Heading("Lên cấp").Text("Cần bạc, chân khí, linh lực và Tiên Linh Quả. Tiên Linh Quả đổi từ bốn loại quả của cây Tứ Linh.");
         p.Facts(Enumerable.Range(1, 8).Select(l => ($"Lên cấp {l + 1}", $"{N((l + 1L) * (l + 1) * 11000)} bạc, {N(l * l * 15000L)} chân khí, {N(l * 1000)} linh lực, {1 + l / 2} Tiên Linh Quả")).ToArray());
-        p.List("Đồng Hành luôn cho +20% kinh nghiệm hạ quái.", "Từ cấp 3 được thêm +40 cả bốn tiềm năng.", "Sách kỹ năng đồng hành đổi ở Yến Tiệc Bang Hội.");
+        p.List("Đồng hành đi theo chủ và cho chỉ số, không đánh quái.", "Đang xuất chiến luôn cho +20% kinh nghiệm hạ quái.", "Từ cấp 2 thu thập nguyên liệu nhanh hơn 0,7 giây.", "Từ cấp 4 mỗi cấp mở một ô kỹ năng. Xóa kỹ năng thì được trả lại sách.", "Phải xóa hết kỹ năng mới thu hồi được; con mới kế thừa cấp và linh lực.", "Từ cấp 3 được thêm +40 cả bốn tiềm năng.", "Sách kỹ năng đồng hành đổi ở Yến Tiệc Bang Hội.");
         p.Entry("", "Cây Tứ Linh", "", "", "act/tulinh");
         return p;
     }

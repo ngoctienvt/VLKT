@@ -25,10 +25,29 @@ public partial class CoopNetworkManager
     public IReadOnlyList<BossMeterDto> BossMeters { get; private set; } = Array.Empty<BossMeterDto>();
     public event Action? OnBossMetersChanged;
 
+    /// <summary>Sát thương cả lượt phụ bản, cho bảng tổng kết.</summary>
+    private DungeonDamageMeter _dungeonDamage = new();
+
+    private void RecordDungeonDamage(DamageReport report)
+    {
+        if (!report.Victim.Id.StartsWith("dg_") || report.Victim.Id.StartsWith("dg_chest_")) return;
+        if (report.Credited is { } hero && Sessions.Values.FirstOrDefault(s => s.Entity == hero) is { } who)
+            _dungeonDamage.Record(who.PlayerId, who.Entity.Name, report.HpLost, report.Tag, Combat!.Time);
+    }
+
+    /// <summary>Tổng kết cả lượt của từng người trong phòng, kể cả người chưa gây sát thương.</summary>
+    private string PackDungeonDamage()
+    {
+        foreach (var s in Sessions.Values) _dungeonDamage.Join(s.PlayerId, s.Entity.Name);
+        return BossMeterDto.Serialize(new[] { _dungeonDamage.Snapshot() });
+    }
+
     private void OnDamageReported(DamageReport report)
     {
         var boss = report.Victim;
-        if (ActiveDungeon == null || !boss.Id.StartsWith(DungeonBossPrefix)) return;
+        if (ActiveDungeon == null) return;
+        RecordDungeonDamage(report);
+        if (!boss.Id.StartsWith(DungeonBossPrefix)) return;
         double now = Combat!.Time;
         if (!_bossMeters.TryGetValue(boss, out var meter))
         {

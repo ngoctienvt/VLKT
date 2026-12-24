@@ -14,6 +14,18 @@ public static class DebugLoadout
 {
     public const int DebugLevel = 100;
     public const int DebugChuyenSinh = 4;
+    public const string MountItemId = "orig_44_thu_cuoi_phieu_vu";
+
+    /// <summary>Món đầu trong bậc đồ chế tạo cao nhất mà nhân vật Test Nhanh mặc được (category 1 vũ khí, 2 nón, 3 áo, 4 quần).</summary>
+    private static string? CraftedGearId(ContentDatabase content, string sectId, string branchId, int category)
+    {
+        if (content.Sandbox is not { } data) return null;
+        int branch = category == 1 ? KinhMachCatalog.ResolveWc3SectIndex(sectId, branchId) : 0;
+        return data.GearPools.Where(p => p.Category == category && p.Branch == branch)
+            .OrderByDescending(p => p.Tier).Select(p => $"map_equip_{p.First}")
+            .FirstOrDefault(id => content.Items.TryGetValue(id, out var def) && def.ReqChuyenSinh <= DebugChuyenSinh && def.ReqLevel <= DebugLevel);
+    }
+
     public const int DebugEnhanceLevel = 10;
 
     public static bool ApplyDebugLevel100(
@@ -134,25 +146,13 @@ public static class DebugLoadout
         inventory.AddSilver(100000);
 
         string primaryGemId = GemRules.Id(primaryDamage == DamageKind.Internal ? 2 : 1, 1);
-        string[] equipItemIds =
+        // Đồ chế tạo của map gốc hợp cấp nhân vật; Kim Xà nằm trong tiến trình (KimXaTier ở trên), không phải món trong túi.
+        var gearIds = Enumerable.Range(1, 4).Select(category => CraftedGearId(content, sect.Id, resolvedBranchId, category));
+        foreach (var itemId in gearIds)
         {
-            "wpn_tang_kiem",
-            "arm_tang_kiem",
-            "kimxa_cloak_6",
-            "kimxa_boots_6",
-            "kimxa_badge_6"
-        };
-
-        foreach (var itemId in equipItemIds)
-        {
-            if (!content.Items.TryGetValue(itemId, out var def) || def.Slot == EquipSlot.None) continue;
-            var inst = new ItemInstance
-            {
-                ItemId = def.Id,
-                Quantity = 1,
-                EnhanceLevel = def.Slot == EquipSlot.Mount ? 0 : DebugEnhanceLevel
-            };
-            if (def.MaxSockets > 0 && content.Items.ContainsKey(primaryGemId))
+            if (itemId == null || !content.Items.TryGetValue(itemId, out var def) || def.Slot == EquipSlot.None) continue;
+            var inst = new ItemInstance { ItemId = def.Id, Quantity = 1, EnhanceLevel = DebugEnhanceLevel };
+            if (def.MaxSockets > 0)
             {
                 inst.SocketedGems.Add(primaryGemId);
                 inst.SocketedGems.Add(GemRules.Id(3, 1));
@@ -190,8 +190,8 @@ public static class DebugLoadout
         foreach (var feed in new[] { "map_item_12", "map_item_13" })
             if (content.Items.ContainsKey(feed)) inventory.AddItem(feed, 20, stackable: true);
         // Thú cưỡi để trong túi, không trang bị sẵn: cưỡi sẵn (+320) đẩy tốc chạy lên trần 840, gấp 3 tốc đi bộ gốc 280.
-        if (content.Items.ContainsKey("mount_tuyet_anh"))
-            inventory.AddItem("mount_tuyet_anh", 1, stackable: false);
+        if (content.Items.ContainsKey(MountItemId))
+            inventory.AddItem(MountItemId, 1, stackable: false);
 
         // 5. Recompute external modifiers and restore HP/MP to full
         entity.ExternalModifiers.Clear();

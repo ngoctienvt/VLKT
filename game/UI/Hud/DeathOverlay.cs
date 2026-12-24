@@ -61,7 +61,6 @@ public partial class DeathOverlay : Control
         v.AddChild(_daiBi);
         v.AddChild(_town);
         v.AddChild(_here);
-        v.AddChild(ScreenKit.Dim("Hồi sinh tại chỗ cần 1 Hồi Sinh Đan (mua ở Chủ Tiệm Dược Phẩm).", VlktTheme.FontSmall));
     }
 
     /// <summary>Nhận trạng thái mới từ host: đã chết hay đã hồi sinh.</summary>
@@ -93,8 +92,9 @@ public partial class DeathOverlay : Control
         _daiBi.Visible = _offerPct > 0;
         _daiBi.Text = $"Đại Bi Chú phục sinh ({_offerPct}% sinh lực, nội lực)";
         int items = ReviveItemCount();
-        _here.Disabled = items <= 0;
-        _here.Text = items > 0 ? $"Hồi sinh tại chỗ (Hồi Sinh Đan x{items})" : "Hồi sinh tại chỗ (không có Hồi Sinh Đan)";
+        // Hồi Sinh Đan chỉ kiếm được khi bật Mở rộng: không có đan thì ẩn nút.
+        _here.Visible = items > 0;
+        _here.Text = $"Hồi sinh tại chỗ (Hồi Sinh Đan x{items})";
     }
 }
 

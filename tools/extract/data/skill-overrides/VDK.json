@@ -600,30 +600,6 @@
       },
       "effects": [
         {
-          "kind": "AoE",
-          "damageKind": "Internal",
-          "shape": "TargetCircle",
-          "element": "Tho",
-          "statScale": 0,
-          "radius": 2.5,
-          "knockbackDistance": 1.5625,
-          "knockbackSeconds": 0.2,
-          "knockbackDirection": "away",
-          "hitBuffs": [
-            {
-              "id": "kb_vdk_huyen_vu",
-              "name": "Huyền Vũ Kiếm Trận",
-              "isDebuff": true,
-              "duration": 1,
-              "control": "Knockback",
-              "controlRatePct": 100
-            }
-          ],
-          "sources": {
-            "wall": "jass:pc9el/zdi gồng 1.5/(1+Bu)s dựng tường kiếm 10+2L giây, đẩy lùi $64=100wc3 trong r=$A0=160wc3; unmodeled bức tường chắn vật lý"
-          }
-        },
-        {
           "kind": "ApplyBuff",
           "shape": "SelfCircle",
           "targetTeam": "Self",
@@ -638,7 +614,31 @@
           "buffDurationBase": 10,
           "buffDurationPerLevel": 2,
           "sources": {
-            "buff": "jass:zdi SuY=F9×2+qd×2 nhịp 16 flaj, F9=10+2L; Suj đếm trận cho zd2"
+            "buff": "jass:zdi SuY=F9×2+qd×2 nhịp 16 flaj, F9=10+2L; Suj đếm trận cho zd2",
+            "wall": "jass:zdg 13 mảnh e002 từ +300 tới −300wc3 mỗi 50wc3 vuông góc hướng thi triển, chỗ đi được (Vel); zdi máu 2×FZ×L, giáp máu/200, đẩy kẻ địch r=160wc3 100wc3 .2s theo hướng thi triển; qvyuq hiện sau 16 flaj, phụ hiệu L+7+KP trần 80 → mỗi .5s đầy máu"
+          },
+          "unitWall": {
+            "unitId": "e002",
+            "name": "Huyền Vũ Kiếm Trận",
+            "model": "VDK_huyenvukiemtran.mdl",
+            "modelScale": 1.2,
+            "pieces": 13,
+            "spacing": 0.78125,
+            "appearDelay": 0.5,
+            "hpPerLevel": 20000,
+            "armorHpDivisor": 200,
+            "collisionRadius": 0.1875,
+            "element": "Tho",
+            "pushRadius": 2.5,
+            "pushDistance": 1.5625,
+            "pushSeconds": 0.2,
+            "regenProc": {
+              "name": "Nguyệt Bán Thần Tinh",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80
+            },
+            "regenInterval": 0.5
           }
         }
       ],
@@ -659,7 +659,7 @@
       },
       "matTich": [
         {
-          "path": "Effects[1].BuffDurationBase",
+          "path": "Effects[0].BuffDurationBase",
           "op": "add"
         },
         {
@@ -678,6 +678,14 @@
       "castImmunity": {
         "enabled": false,
         "controlImmunePct": 0
+      },
+      "descriptionFix": {
+        "replace": [
+          [
+            "Kiếm khí phục hồi mỗi giây",
+            "Kiếm khí hồi đầy sinh lực mỗi nửa giây"
+          ]
+        ]
       }
     },
     "9": {
@@ -775,6 +783,14 @@
       ]
     },
     "10": {
+      "descriptionFix": {
+        "values": {
+          "2": {
+            "base": 560,
+            "perLevel": 240
+          }
+        }
+      },
       "tags": [
         "tho",
         "vdk_chan_vu"

@@ -327,14 +327,13 @@ public class CoreTests
                 // All essential equipment slots must be equipped
                 Assert.True(inv.Equipped.ContainsKey(EquipSlot.Weapon));
                 Assert.True(inv.Equipped.ContainsKey(EquipSlot.Armor));
+                Assert.All(inv.Equipped.Values, item => Assert.StartsWith("map_equip_", item.ItemId));
                 // Thú cưỡi để trong túi: nhân vật debug đi bộ đúng tốc gốc (280 + bị động, trần 522), cưỡi khi cần.
                 Assert.False(inv.Equipped.ContainsKey(EquipSlot.Mount));
-                Assert.Contains(inv.Bag, b => b.ItemId == "mount_tuyet_anh");
+                Assert.Contains(inv.Bag, b => b.ItemId == DebugLoadout.MountItemId);
                 double runSpeed = entity.GetEffectiveStats().EffectiveMoveSpeed;
                 Assert.InRange(runSpeed, JassCombatCurves.HeroBaseMoveSpeed, 522.0);
-                Assert.True(inv.Equipped.ContainsKey(EquipSlot.KimXaCloak));
-                Assert.True(inv.Equipped.ContainsKey(EquipSlot.KimXaBoots));
-                Assert.True(inv.Equipped.ContainsKey(EquipSlot.KimXaBadge));
+                Assert.Equal(6, prog.KimXaTier);
                 Assert.Equal(DebugLoadout.DebugEnhanceLevel, inv.Equipped[EquipSlot.Weapon].EnhanceLevel);
                 Assert.Equal(2, inv.Equipped[EquipSlot.Weapon].SocketedGems.Count);
                 Assert.False(entity.BaseStats.IsMounted);
@@ -405,13 +404,6 @@ public class UiTextTests
         Assert.DoesNotContain("zzz_unknown", UiTextFormatter.Dungeon(c, "zzz_unknown"));
     }
 
-    [Fact]
-    public void CombatPower_MatchesLegacyFormula()
-    {
-        var st = new CombatStats { MaxHp = 1000, NgoaiCong = 100, NoiKich = 50, NgoaiPhong = 20, NoiPhong = 10 };
-        // 1000*0.12 + 150*3.5 + 30*12 + 2*2500 = 120 + 525 + 360 + 5000
-        Assert.Equal(6005, CombatPowerCalculator.Calculate(st, 2));
-    }
 }
 
 public class FrontEndLogicTests

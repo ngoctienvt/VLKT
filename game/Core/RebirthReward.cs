@@ -26,16 +26,16 @@ public sealed record RebirthReward(int Tier, int Gold, int GuildFund, Dictionary
         if (tier>6) { message="Đã nhận đủ 6 mốc tích lũy hoạt bát."; return false; }
         if (qty!=1 || Math.Max(state.TotalHoatBat,state.HoatBat)<6000*tier)
         { message=$"Cần tích lũy {6000*tier:N0} hoạt bát và nhận từng mốc."; return false; }
-        if (state.ChanKhi>long.MaxValue-60000*tier || state.DanhVong>int.MaxValue-1000*tier)
+        if (state.ChanKhi>long.MaxValue-PointRate.Of(60000*tier) || state.DanhVong>int.MaxValue-PointRate.Of(1000*tier))
         { message="Không thể cộng chân khí hoặc danh vọng."; return false; }
         var items=new Dictionary<string,int>{{slot.ActivityFlower,5}};
         if (tier==6) items.Add(slot.ActivityPill,1);
         var reward=new RebirthReward(tier,100*tier,60000,items);
         if (!reward.Grant(state,inv,db,out message)) return false;
-        state.ChanKhi+=60000*tier;
-        state.DanhVong+=1000*tier;
+        EventItemRules.GiveChanKhi(state,60000*tier);
+        state.DanhVong+=PointRate.Of(1000*tier);
         state.ClaimedRewards.Add($"activity_total_{tier}");
-        message=$"Mốc {6000*tier:N0} hoạt bát: {60000*tier:N0} chân khí, {1000*tier:N0} danh vọng, " + message;
+        message=$"Mốc {6000*tier:N0} hoạt bát: {PointRate.Of(60000*tier):N0} chân khí, {PointRate.Of(1000*tier):N0} danh vọng, " + message;
         return true;
     }
 

@@ -46,13 +46,13 @@ public partial class MainController
         foreach (var s in Net.Sessions.Values)
         {
             int pots = s.Inventory.Bag.Where(i => i.ItemId == "pot_hp_1").Sum(i => i.Quantity);
-            GD.Print($"[COOP_UI] {who} sees peer={s.PeerId} name={s.Entity.Name} silver={s.Inventory.Silver} pot_hp_1={pots} quests={s.Quests.Count} level={s.Entity.Level}");
+            GD.Print($"[COOP_UI] {who} sees peer={s.PeerId} name={s.Entity.Name} silver={s.Inventory.Silver} pot_hp_1={pots} tanthu={s.Progression.Repeatable.TanThuStage} level={s.Entity.Level}");
         }
         var ls = Net.LocalSession;
         if (!Net.IsHost && ls != null)
         {
             int pots = ls.Inventory.Bag.Where(i => i.ItemId == "pot_hp_1").Sum(i => i.Quantity);
-            GD.Print($"[COOP_UI] client-local name={ls.Entity.Name} silver={ls.Inventory.Silver} pot_hp_1={pots} quests={ls.Quests.Count}");
+            GD.Print($"[COOP_UI] client-local name={ls.Entity.Name} silver={ls.Inventory.Silver} pot_hp_1={pots} tanthu={ls.Progression.Repeatable.TanThuStage}");
             var kinds = ActorInfos.All.Values.GroupBy(a => a.Kind).Select(g => $"{g.Key}={g.Count()}");
             GD.Print($"[COOP_UI] client-snapshot actors {string.Join(" ", kinds)}");
         }
@@ -86,8 +86,8 @@ public partial class MainController
         GetTree().CreateTimer(secs).Timeout += () => GetTree().Quit(0);
     }
 
-    private static void PrintBagOrder(string who, PlayerSession player) =>
-        GD.Print($"[BagOrder] {who} " + BagOrder(player));
+    private void PrintBagOrder(string who, PlayerSession player) =>
+        GD.Print($"[BagOrder] {who} " + BagOrder(player) + $" | lịch tiết khí {Net.SolarTermElapsed:0.0}s lúc {DateTime.Now:mm:ss.f}");
 
     private static string BagOrder(PlayerSession player) =>
         string.Join(",", player.Inventory.Bag.Select(i => $"{i.InstanceId}x{i.Quantity}"));
@@ -123,8 +123,7 @@ public partial class MainController
                     return;
                 }
                 if (OS.GetCmdlineUserArgs().Contains("look")) { CoopLookScript(false); return; }
-                var q = Content.Quests.Keys.First();
-                t.CreateTimer(4).Timeout += () => { Net.DoUiAction("buy", "pot_hp_1", "", 3); Net.DoUiAction("accept", q); Ui.Windows.Open("inventory"); };
+                t.CreateTimer(4).Timeout += () => { Net.DoUiAction("buy", "pot_hp_1", "", 3); Net.DoUiAction("npc_talk", VLKT.Core.TanThuRules.ExpectedNpc(ls.Progression.Repeatable) ?? ""); Ui.Windows.Open("inventory"); };
                 t.CreateTimer(8).Timeout += () => { Ui.Windows.Open("quests"); CoopShot("coop-client"); };
                 t.CreateTimer(secs - 6).Timeout += () => CoopReport("client");
                 if (OS.GetCmdlineUserArgs().Contains("die")) CoopDeathScript(false, ls);

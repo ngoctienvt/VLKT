@@ -27,11 +27,16 @@ public partial class CoopNetworkManager
         }
     }
 
+    /// <summary>Số giây lịch Hạ Vũ Tiên Tử đã chạy; client tự cộng tiếp giữa hai lần host gửi, null khi chưa nhận.</summary>
+    public double? SolarTermElapsed => IsHost ? _haVu.Time
+        : _clientHoangKim.TryGetValue(SolarTermClock.SyncSlot, out var r) ? r.Seconds + (Godot.Time.GetTicksMsec() - r.At) / 1000.0 : null;
+
     private List<HoangKimRemaining> ActivityTimersForClients(WorldBossScheduler sched)
     {
         var list = sched.Remaining();
         for (int slot = ActivityTable.TangKiem; slot <= ActivityTable.TaiNguyen; slot++)
             if (ActivityRemaining(slot) is { } r) list.Add(new HoangKimRemaining(slot, r.Seconds, r.Alive));
+        list.Add(new HoangKimRemaining(SolarTermClock.SyncSlot, _haVu.Time, false));
         return list;
     }
 }

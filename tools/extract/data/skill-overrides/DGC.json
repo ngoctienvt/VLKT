@@ -447,6 +447,14 @@
       ]
     },
     "6": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 10,
+            "perLevel": 2
+          }
+        }
+      },
       "tags": [
         "cung"
       ],
@@ -488,7 +496,8 @@
                 {
                   "source": "debuff_dgc_trien_van",
                   "stat": "NeTranhPct",
-                  "value": -0.12
+                  "value": -0.1,
+                  "perLevel": -0.02
                 }
               ]
             },
@@ -533,7 +542,8 @@
         ]
       },
       "sources": {
-        "vfx": "jass:qGklb SbA=DGC_trienvantien.mdl"
+        "vfx": "jass:qGklb SbA=DGC_trienvantien.mdl",
+        "neTranh": "jass:zEf Data2_f3=R2I((.1+.02L)×ED) (mô tả ghi 9+3L; lấy số JASS thực)"
       },
       "matTich": [
         {

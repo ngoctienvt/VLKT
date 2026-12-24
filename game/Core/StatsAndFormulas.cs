@@ -80,7 +80,12 @@ public enum StatKey
     NoiCongProcPct
 }
 
-public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false);
+public sealed record StatModifier(string Source, StatKey Stat, double Value, bool IsPercent = false)
+{
+    /// <summary>Gắn qua HitBuffs của kỹ năng: Value cộng PerLevel × cấp kỹ năng (có dấu), riêng từng chỉ số.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public double PerLevel { get; init; }
+}
 
 public sealed class PotentialStats
 {

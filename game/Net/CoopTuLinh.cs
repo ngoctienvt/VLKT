@@ -9,30 +9,50 @@ namespace VLKT.Net;
 public partial class CoopNetworkManager
 {
     private readonly Dictionary<long, TuLinhTree> _tuLinhTrees = new();
-    private const string TuLinhUnit = "n08W";
 
     private static string TuLinhNpcId(long peerId) => $"tulinh_{peerId}";
+
+    /// <summary>Dựng cây (hoặc dựng lại với cỡ mới sau mỗi lần tưới).</summary>
+    private void ShowTuLinhTree(PlayerSession s, TuLinhTree tree) =>
+        SetEventNpc(new EventNpc(TuLinhNpcId(s.PeerId), TuLinhRules.TreeUnit, $"Cây Tứ Linh ({s.Entity.Name})",
+            (float)tree.X, (float)tree.Z, (float)TuLinhRules.Scale(tree.Growth)));
 
     private void TickTuLinh(double delta)
     {
         foreach (var (peer, tree) in _tuLinhTrees.ToList())
         {
             var (notice, died) = TuLinhRules.Tick(tree, delta);
-            bool auto = Sessions.TryGetValue(peer, out var owner) && owner.Progression.TuLinhAuto;
-            if (notice != null) SendSystemMsgToPeer(peer, auto ? notice + " (A)" : notice);
-            if (!died && owner != null && TuLinhRules.AutoTick(tree, auto, delta))
+            Sessions.TryGetValue(peer, out var owner);
+            var env = owner == null ? null : BuildRepeatableEnv(owner);
+            bool hasTienLo = env?.CountItem(TuLinhRules.TienLo) > 0;
+            if (notice != null && owner != null)
+                SendSystemMsgToPeer(peer, hasTienLo || tree.NourishCooldown > 0 ? notice : $"{notice} {TuLinhRules.NoTienLoText}");
+            if (!died)
             {
-                if (BuildRepeatableEnv(owner).TakeItem(TuLinhRules.TienLo))
+                if (owner == null) continue;
+                switch (TuLinhRules.AutoTick(tree, hasTienLo, delta))
                 {
-                    SendSystemMsgToPeer(peer, Nourish(owner, tree));
+                    case TuLinhAutoStep.Water when env!.TakeItem(TuLinhRules.TienLo):
+                        SendSystemMsgToPeer(peer, "Cây Tứ Linh tự tưới 1 Tiên Lộ. " + Nourish(owner, tree));
+                        PushPlayerState(peer);
+                        break;
+                    case TuLinhAutoStep.WarnNoTienLo:
+                        NotifyPeer(peer, "tu_linh.no_tien_lo", TuLinhRules.NoTienLoText);
+                        break;
                 }
                 continue;
             }
-            if (!died) continue;
             _tuLinhTrees.Remove(peer);
             RemoveEventNpc(TuLinhNpcId(peer));
             SendSystemMsgToPeer(peer, "Cây Tứ Linh đã chết do không được chăm sóc đầy đủ!");
         }
+    }
+
+    /// <summary>Báo cho một người bằng thông báo nổi giữa màn hình (kèm dòng nhật ký), như kết quả thao tác UI bị từ chối.</summary>
+    private void NotifyPeer(long peer, string key, string text)
+    {
+        if (peer == 1) OnUiActionResult?.Invoke(new UiActionResult(false, key, text));
+        else RpcId(peer, MethodName.RpcUiActionResult, false, key, text);
     }
 
     /// <summary>Dùng vật phẩm Tứ Linh trong túi; null nếu không phải vật phẩm Tứ Linh.</summary>
@@ -46,13 +66,17 @@ public partial class CoopNetworkManager
         {
             case TuLinhRules.Seed:
             {
-                double wx = s.Entity.X * 64.0, wy = -s.Entity.Z * 64.0;
+                // Rect thành thị là toạ độ map gốc, còn người chơi đứng theo bố cục đang dùng.
+                var (ox, oz) = WorldLayout.Unmap(s.Entity.X, s.Entity.Z);
+                double wx = ox * 64.0, wy = -oz * 64.0;
                 if (TuLinhRules.CanPlant(_tuLinhTrees.GetValueOrDefault(s.PeerId), wx, wy) is { } err) return err;
                 inv.RemoveItem(def.Id, 1);
-                _tuLinhTrees[s.PeerId] = new TuLinhTree { X = s.Entity.X, Z = s.Entity.Z };
-                SetEventNpc(new EventNpc(TuLinhNpcId(s.PeerId), TuLinhUnit, $"Cây Tứ Linh ({s.Entity.Name})",
-                    (float)s.Entity.X, (float)s.Entity.Z));
-                return "Cây Tứ Linh đã được trồng và tồn tại trong 15 phút!";
+                var tree = _tuLinhTrees[s.PeerId] = new TuLinhTree { X = s.Entity.X, Z = s.Entity.Z };
+                ShowTuLinhTree(s, tree);
+                int have = BuildRepeatableEnv(s).CountItem(TuLinhRules.TienLo);
+                return "Cây Tứ Linh đã được trồng và tồn tại trong 15 phút! " + (have >= TuLinhRules.MaxGrowth
+                    ? "Cây sẽ tự tưới bằng Tiên Lộ trong hành trang."
+                    : $"Cây tự tưới bằng Tiên Lộ trong hành trang, cần {TuLinhRules.MaxGrowth} mà bạn đang có {have}: mua thêm ở Chủ Tiệm Tạp Hóa (Biện Kinh).");
             }
             case TuLinhRules.ThanhLongQua:
             {
@@ -83,11 +107,6 @@ public partial class CoopNetworkManager
     internal string ActionTuLinh(PlayerSession s, string op)
     {
         var env = BuildRepeatableEnv(s);
-        if (op == "auto")
-        {
-            s.Progression.TuLinhAuto = !s.Progression.TuLinhAuto;
-            return s.Progression.TuLinhAuto ? "Bật tự động trồng cây Tứ Linh!" : "Tắt tự động trồng cây Tứ Linh!";
-        }
         if (op == "exchange")
         {
             int[] fruits = { TuLinhRules.ThanhLongQua, TuLinhRules.HoaPhuongHoa, TuLinhRules.BachHoDiep, TuLinhRules.HuyenVuCan };
@@ -109,7 +128,11 @@ public partial class CoopNetworkManager
     {
         var env = BuildRepeatableEnv(s);
         var h = TuLinhRules.Nourish(tree, s.Entity.ChuyenSinh, _rng);
-        if (h is not { } r) return $"Độ phát triển: {tree.Growth}/5";
+        if (h is not { } r)
+        {
+            ShowTuLinhTree(s, tree);
+            return $"Độ phát triển: {tree.Growth}/5";
+        }
         _tuLinhTrees.Remove(s.PeerId);
         RemoveEventNpc(TuLinhNpcId(s.PeerId));
         env.GiveBac(r.Bac);
@@ -119,7 +142,7 @@ public partial class CoopNetworkManager
         env.GiveItem(r.ExtraItem);
         env.GiveHoatBat(r.HoatBat);
         RefreshEntityModifiers(s);
-        return $"Độ phát triển: 5/5. Cây Tứ Linh đã trưởng thành, thu thập được thành quả! +{r.Bac / RepeatableQuestConst.Fh} lượng, +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{r.ChanKhi:N0} chân khí.";
+        return $"Độ phát triển: 5/5. Cây Tứ Linh đã trưởng thành, thu thập được thành quả! +{r.Bac / RepeatableQuestConst.Fh} lượng, +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{PointRate.Of(r.ChanKhi):N0} chân khí.";
     }
 }
 
@@ -134,8 +157,8 @@ public partial class CoopNetworkManager
         var r = ThanhHoaDanRules.UseFlame(s.Progression.ThanhHoaFlames, j);
         var env = BuildRepeatableEnv(s);
         env.GiveExp(r.Exp);
-        s.Progression.EventPoints += r.EventPoints;
-        string msg = $"Sử dụng {def.Name}: +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{r.EventPoints} điểm sự kiện.";
+        s.Progression.EarnPoint("su_kien", r.EventPoints);
+        string msg = $"Sử dụng {def.Name}: +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{PointRate.Of(r.EventPoints)} điểm sự kiện.";
         if (r.MadeNguSac && env.GiveItem(ThanhHoaDanRules.NguSacFlame)) msg += " Nhận được Ngọn Lửa Ngũ Sắc!";
         return msg;
     }
@@ -147,8 +170,8 @@ public partial class CoopNetworkManager
         var r = ThanhHoaDanRules.TurnIn();
         env.GiveBac(r.Bac);
         EventItemRules.GiveChanKhi(s.Progression, (long)r.ChanKhi);
-        s.Progression.EventPoints += r.EventPoints;
+        s.Progression.EarnPoint("su_kien", r.EventPoints);
         s.Progression.NguSacChiTinh += r.NguSacChiTinh;
-        return $"Nhận được phần thưởng Ngũ Sắc Thánh Hỏa: +{r.Bac / RepeatableQuestConst.Fh} lượng, +{r.ChanKhi:N0} chân khí, +{r.EventPoints} điểm sự kiện, +1 Ngũ Sắc Chi Tinh.";
+        return $"Nhận được phần thưởng Ngũ Sắc Thánh Hỏa: +{r.Bac / RepeatableQuestConst.Fh} lượng, +{PointRate.Of(r.ChanKhi):N0} chân khí, +{PointRate.Of(r.EventPoints)} điểm sự kiện, +1 Ngũ Sắc Chi Tinh.";
     }
 }

@@ -77,15 +77,11 @@ async function main() {
     }
   }
 
-  // Collect all unitIds we need models for (world spawns, mob catalog, mobs.json, dungeons.json)
+  // Collect all unitIds we need models for (world spawns, mob catalog, dungeons.json)
   const targetUnitIds = new Set(Object.keys(mobCatalog));
   for (const n of worldSpawns.npcs) targetUnitIds.add(n.unitId);
   for (const c of worldSpawns.worldCreeps) targetUnitIds.add(c.unitId);
   for (const b of worldSpawns.worldBosses) targetUnitIds.add(b.unitId);
-  try {
-    const mobsJson = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'mobs.json'), 'utf8'));
-    for (const m of mobsJson) if (m.rawUnitId) targetUnitIds.add(m.rawUnitId);
-  } catch {}
   try {
     const dungeonsJson = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'dungeons.json'), 'utf8'));
     for (const d of dungeonsJson) {

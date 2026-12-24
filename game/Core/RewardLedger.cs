@@ -1,6 +1,38 @@
 using System.Globalization;
+using System.Text.Json;
 
 namespace VLKT.Core;
+
+/// <summary>Một khoản thưởng để giao diện vẽ thành ô hình.</summary>
+/// <param name="Key">Mã vật phẩm, "craft:nghề:cấp", hoặc tên của tiền và điểm.</param>
+/// <param name="Dropped">Còn nằm dưới đất, phải nhặt.</param>
+/// <param name="IsItem">Chỉ vật phẩm mới hiện thành hình; tiền, kinh nghiệm và điểm chỉ ghi trong khung chat.</param>
+public sealed record RewardEntry(string Key, string Name, long Quantity, bool Dropped = false, bool IsItem = true)
+{
+    public const string CraftPrefix = "craft:";
+
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string? CraftIcon => Key.StartsWith(CraftPrefix) && Key.Split(':') is [_, var skill, var tier] && Icons.TryGetValue(skill, out var icon)
+        ? $"icons/lifeskill/BTNnguyenlieu_{icon}{tier}.png" : null;
+
+    private static readonly Dictionary<string, string> Icons = new() { ["Eitn"] = "khoang", ["KW7k"] = "go", ["Hz6S"] = "to", ["D2NK"] = "da", ["KjFc"] = "thuoc" };
+
+    /// <summary>Số ngắn cho ô nhỏ: 950, 12,5k, 1,8tr. Luôn làm tròn xuống.</summary>
+    public static string Compact(long n)
+    {
+        static string Short(long value, long unit, string suffix) =>
+            (Math.Floor(value * 10.0 / unit) / 10).ToString("0.#", CultureInfo.InvariantCulture).Replace('.', ',') + suffix;
+        return n >= 1_000_000_000 ? Short(n, 1_000_000_000, "tỷ") : n >= 1_000_000 ? Short(n, 1_000_000, "tr") : n >= 10_000 ? Short(n, 1_000, "k") : n.ToString("#,0", CultureInfo.InvariantCulture).Replace(',', '.');
+    }
+
+    /// <summary>Danh sách gửi cho giao diện: chỉ gồm vật phẩm.</summary>
+    public static string Pack(IEnumerable<RewardEntry> entries) => JsonSerializer.Serialize(entries.Where(e => e.IsItem));
+    public static RewardEntry[] Unpack(string json) => json.Length == 0 ? [] : JsonSerializer.Deserialize<RewardEntry[]>(json) ?? [];
+
+    /// <summary>Gộp các món cùng mã.</summary>
+    public static IEnumerable<RewardEntry> Merge(IEnumerable<RewardEntry> entries) =>
+        entries.GroupBy(e => (e.Key, e.Dropped)).Select(g => g.First() with { Quantity = g.Sum(e => e.Quantity) });
+}
 
 /// <summary>
 /// Ảnh chụp những gì nhân vật đang có. So hai ảnh trước và sau một việc (hạ boss, trả nhiệm vụ, vượt ải) để biết đã nhận được gì,
@@ -40,6 +72,10 @@ public sealed class RewardLedger
         foreach (var item in inventory.Bag) Count(item.ItemId, item.Quantity);
         foreach (var item in inventory.Equipped.Values) Count(item.ItemId, item.Quantity);
         foreach (var (id, qty) in inventory.PendingStageRewards) Count(id, qty);
+        foreach (var (key, qty) in progression.CraftResources) Count(RewardEntry.CraftPrefix + key, qty);
+        for (int type = 1; type <= GemRules.Types; type++)
+            for (int grade = 1; grade <= GemRules.MaxGrade; grade++)
+                if (GemRules.Stock(progression, type, grade) is > 0 and var stock) Count(GemRules.Id(type, grade), stock);
     }
 
     private void Count(string id, long qty) => _items[id] = _items.GetValueOrDefault(id) + qty;
@@ -53,19 +89,27 @@ public sealed class RewardLedger
     }
 
     /// <summary>Các khoản tăng thêm tính tới <paramref name="after"/>; khoản giảm (nộp vật phẩm, trả tiền) bỏ qua.</summary>
-    public List<string> GainsUntil(RewardLedger after, Func<string, string> itemName)
+    public List<RewardEntry> EntriesUntil(RewardLedger after, Func<string, string> itemName)
     {
-        var gains = new List<string>();
-        void Add(long amount, string label) { if (amount > 0) gains.Add($"+{Number(amount)} {label}"); }
+        var gains = new List<RewardEntry>();
+        void Add(long amount, string label) { if (amount > 0) gains.Add(new(label, label, amount, IsItem: false)); }
 
         Add(after._exp - _exp, "kinh nghiệm");
         long silver = after._silver - _silver;
         Add(silver / RepeatableQuestConst.Fh, "vàng");
         Add(silver % RepeatableQuestConst.Fh, "bạc");
         for (int i = 0; i < Points.Length; i++) Add(after._points[i] - _points[i], Points[i].Label);
-        gains.AddRange(ItemList(after._items.Select(x => (itemName(x.Key), x.Value - _items.GetValueOrDefault(x.Key)))));
+        foreach (var (id, count) in after._items)
+            if (count - _items.GetValueOrDefault(id) is > 0 and var more) gains.Add(new(id, itemName(id), more));
         return gains;
     }
+
+    /// <summary>Như <see cref="EntriesUntil"/>, viết thành chữ cho khung chat.</summary>
+    public List<string> GainsUntil(RewardLedger after, Func<string, string> itemName) => Texts(EntriesUntil(after, itemName));
+
+    public static List<string> Texts(IReadOnlyCollection<RewardEntry> entries) =>
+        entries.Where(e => !e.IsItem).Select(e => $"+{Number(e.Quantity)} {e.Name}")
+            .Concat(ItemList(entries.Where(e => e.IsItem).Select(e => (e.Name, e.Quantity)))).ToList();
 
     /// <summary>Gộp các món trùng tên: "Thiên Thạch ×3".</summary>
     public static IEnumerable<string> ItemList(IEnumerable<(string Name, long Quantity)> items) => items
@@ -91,7 +135,7 @@ public static class RewardActions
 {
     public static string? SourceOf(string kind, string arg) => kind switch
     {
-        "turnin" or "npc_talk" or "tanthu_skip" => "Nhiệm vụ",
+        "npc_talk" or "tanthu_skip" => "Nhiệm vụ",
         "shop_slot" when arg is "36" or "38" => "Nhiệm vụ Dã Tẩu",
         "shop_slot" when arg is "123" or "125" => "Nhiệm vụ Sư Môn",
         "guild_quest" => "Nhiệm vụ Bang Hội",

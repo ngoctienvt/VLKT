@@ -6,8 +6,8 @@ using VLKT.Core;
 namespace VLKT.Net;
 
 /// <summary>
-/// Thế giới động (không có trong map gốc): định kỳ một con quái "★ Tinh Anh" xuất hiện gần người chơi ngoài bãi.
-/// Máu ×8, công ×1,6, hạ được thì thưởng thêm kinh nghiệm, bạc và 4 lượt rơi đồ. Không ai đánh thì tự biến mất sau 5 phút.
+/// Nội dung "Mở rộng" (tự thiết kế, không có trong map gốc, chỉ chạy khi bật công tắc): định kỳ một con quái "★ Tinh Anh" xuất hiện gần người chơi ngoài bãi.
+/// Máu ×8, công ×1,6, hạ được thì thưởng thêm bạc và có thể được Hồi Sinh Đan, còn đồ rơi theo luật Tinh Anh của map gốc. Không ai đánh thì tự biến mất sau 5 phút.
 /// Host tính; client nhận ra Tinh Anh nhờ tiền tố ★ và vẽ nó khác quái thường (xem MobEliteRules.IsEliteName).
 /// </summary>
 public partial class CoopNetworkManager
@@ -16,7 +16,6 @@ public partial class CoopNetworkManager
     private const double EliteIntervalSeconds = 150.0;
     private const double EliteLifetimeSeconds = 300.0;
     private const int EliteMaxAlive = 3;
-    private const int EliteExtraDropRolls = 4;
 
     private readonly Dictionary<string, double> _eliteLife = new();
     private double _eliteTimer = 45.0;
@@ -38,6 +37,7 @@ public partial class CoopNetworkManager
             if (life <= 0 && untouched) { Mobs.Remove(id); _eliteLife.Remove(id); }
         }
 
+        if (!VLKT.World.SeamlessWorldSwitch.Enabled) return;
         _eliteTimer -= delta;
         if (_eliteTimer > 0) return;
         // Nội dung "Mở rộng": ban đêm Tinh Anh xuất hiện dày hơn.
@@ -80,29 +80,15 @@ public partial class CoopNetworkManager
         // Tinh Anh không phát thông báo khi xuất hiện. Người chơi nhận biết qua bản đồ và tên trên đầu.
     }
 
-    /// <summary>Bạc và vật phẩm thêm khi hạ quái Tinh Anh sự kiện. Kinh nghiệm do GrantKillExperience lo.</summary>
+    /// <summary>Bạc thêm và cơ hội được Hồi Sinh Đan khi hạ quái Tinh Anh sự kiện. Kinh nghiệm do GrantKillExperience lo.</summary>
     private void GrantEliteKillBonus(PlayerSession killer, CombatEntity mob)
     {
         if (!mob.Id.StartsWith("elite_")) return;
         int silver = Math.Max(500, mob.Level * 200);
         killer.Inventory.AddSilver(silver);
 
-        if (!string.IsNullOrEmpty(mob.DropTableId) && Content.DropTables.TryGetValue(mob.DropTableId, out var dt))
-        {
-            var recipients = LootRecipients(killer, mob);
-            int k = 0;
-            for (int i = 0; i < EliteExtraDropRolls; i++)
-            {
-                var roll = dt.RollDetailed(killer.Entity.GetEffectiveStats().MayMan, _rng, 1.5, 1.0, killer.Entity.ChuyenSinh);
-                foreach (var (itemId, qty) in roll.Items)
-                {
-                    DropForEach(recipients, killer.ZoneId, itemId, qty,
-                        mob.X + Math.Cos(2.0 + k * 1.1) * 2.0, mob.Z + Math.Sin(2.0 + k * 1.1) * 2.0);
-                    k++;
-                }
-            }
-        }
-        SendSystemMsgToPeer(killer.PeerId, $"Đã hạ {mob.Name}: +{silver:N0} Bạc và thêm vật phẩm rơi.");
+        SendSystemMsgToPeer(killer.PeerId, $"Đã hạ {mob.Name}: +{silver:N0} Bạc.");
+        RevivePillSources.TryEliteDrop(killer.Inventory, _rng);
         PushAllPlayerStates();
         OnPlayerStateChanged?.Invoke();
     }

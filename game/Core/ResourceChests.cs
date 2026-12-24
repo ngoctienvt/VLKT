@@ -73,7 +73,7 @@ public static class ResourceChests
         }
         p.AddPoint("hoat_bat",HoatBatRules.ResourceChest);
         int before=p.CongTrang;
-        p.AddPoint("cong_trang",merit);
+        p.EarnPoint("cong_trang",merit);
         message=$"Nhận {Supplies[supply-1]}, {p.CongTrang-before} Công trạng, 1 Hoạt bát và {qty} nguyên liệu cấp {tier}.";
         return true;
     }

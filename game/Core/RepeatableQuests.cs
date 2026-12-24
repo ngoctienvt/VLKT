@@ -156,10 +156,11 @@ public sealed class RepeatableQuestEnv
         return true;
     }
 
-    public void GiveDanhVong(int amount)
+    /// <summary>Danh vọng từ một mức thưởng gốc, đã nhân <see cref="PointRate.Multiplier"/>.</summary>
+    public void GiveDanhVong(int baseAmount)
     {
-        if (amount <= 0) return;
-        Prog.DanhVong = (int)Math.Min(int.MaxValue, (long)Prog.DanhVong + amount); // không còn trần VsV, chỉ chặn tràn số
+        if (baseAmount <= 0) return;
+        Prog.DanhVong = (int)Math.Min(int.MaxValue, (long)Prog.DanhVong + PointRate.Of(baseAmount)); // không còn trần VsV, chỉ chặn tràn số
     }
 
     public void GiveHoatBat(int amount)
@@ -294,7 +295,7 @@ public static class DaTauRules
         if (st.DaTauDone == 10) silver += RepeatableQuestConst.FZ;
         env.GiveBac(silver);
         env.GiveDanhVong(danhVong);
-        env.Say($"Bạn nhận được {silver} bạc, {danhVong} danh vọng");
+        env.Say($"Bạn nhận được {silver} bạc, {PointRate.Of(danhVong)} danh vọng");
 
         if (env.Rng.NextDouble() * 100 <= 10 && env.GiveItem(136)) env.Say("Nhận được 1 Hạt Giống Tứ Linh!");
         if (env.Rng.NextDouble() * 100 <= 10 && env.GiveItem(182)) env.Say("Bạn nhận được 1 Bộ Nấu Bếp!");
@@ -353,7 +354,7 @@ public static class DaTauRules
         env.GiveBac(bac);
         env.GiveDanhVong(danhVong);
         if (gear != 0 && !env.GiveItem(gear)) st.PendingGear.Add(gear);
-        env.Say($"Nhận thưởng mốc Dã Tẩu {MilestoneThresholds[i]}: {bac} bạc, {danhVong} danh vọng" +
+        env.Say($"Nhận thưởng mốc Dã Tẩu {MilestoneThresholds[i]}: {bac} bạc, {PointRate.Of(danhVong)} danh vọng" +
             (gear != 0 ? (st.PendingGear.Contains(gear) ? $" (trang bị #{gear} chưa có dữ liệu, sẽ bù khi có)" : $", trang bị #{gear}") : ""));
         return env.Done();
     }
@@ -466,7 +467,7 @@ public static partial class SuMonRules
         var (exp, diem, danhVong) = chamber && env.GuildRank == 0
             ? (6 * unit + 2 * unit * tier * sfv, (90 + 10 * tier * ov * sfv) * EarnRate, 45 + 5 * tier * sfv)
             : BaseReward(env, tier, ov, sfv);
-        env.Say($"Hoàn thành nhiệm vụ Sư Môn nhận được phần thưởng {ExperienceRate.Of(exp)} kinh nghiệm, {diem} cống hiến sư môn, {danhVong} danh vọng");
+        env.Say($"Hoàn thành nhiệm vụ Sư Môn nhận được phần thưởng {ExperienceRate.Of(exp)} kinh nghiệm, {diem} cống hiến sư môn, {PointRate.Of(danhVong)} danh vọng");
         env.Prog.AddPoint("su_mon", diem);
         env.GiveDanhVong(danhVong);
         env.GiveExp(exp);
@@ -564,7 +565,7 @@ public static partial class SuMonRules
         string extra = "1 Tu Chân Yếu Quyết";
         if (ft >= 5 && ssl == 4)
         {
-            if (!st.HasMatTich) st.HasMatTich = true; else env.Say("Bạn đã sở hữu mật tịch!");
+            if (!MatTichRules.Grant(env.Prog)) env.Say("Bạn đã sở hữu mật tịch!");
             tuChan = 2;
             extra = "1 Mật Tịch Môn Phái, 2 Tu Chân Yếu Quyết";
         }
@@ -585,7 +586,7 @@ public static partial class SuMonRules
         env.GiveExp(5L * RepeatableQuestConst.DF);
         env.GiveDanhVong(500);
         env.GiveItem(193, tuChan);
-        env.Say($"Nhận thưởng mốc nhiệm vụ sư môn {st.SuMonMilestone * 10}: {ExperienceRate.Of(50)} vạn kinh nghiệm, 500 điểm cống hiến sư môn, 500 danh vọng, {extra}");
+        env.Say($"Nhận thưởng mốc nhiệm vụ sư môn {st.SuMonMilestone * 10}: {ExperienceRate.Of(50)} vạn kinh nghiệm, 500 điểm cống hiến sư môn, {PointRate.Of(500)} danh vọng, {extra}");
         return env.Done();
     }
 
@@ -690,7 +691,7 @@ public static class TanThuRules
             case 4: env.Say("Phân phối điểm tiềm năng vào 4 thuộc tính: sức mạnh (-sm), thân pháp (-tp), nội công (-nc), gân cốt (-gc)!"); break;
             case 5:
                 env.Say("Nhận được kỹ năng Khinh Công (phím tắt C)!");
-                env.Say("Bấm phím tắt K để vào giao diện kỹ năng, khi tăng kỹ năng tiêu hao một lượng bạc và điểm kỹ năng. Có thể tẩy điểm kỹ năng ở Võ Sư!"); break;
+                env.Say("Bấm phím tắt K để vào giao diện kỹ năng, khi tăng kỹ năng tiêu hao điểm kỹ năng. Có thể tẩy điểm kỹ năng ở Võ Sư!"); break;
             case 6:
                 st.TanThuRabbits = 0;
                 env.Say("Bước vào cổng dịch chuyển ở các cổng thành sẽ di chuyển ra khu vực ngoại thành, khu vực thích hợp tân thủ là đông và nam Biện Kinh!"); break;

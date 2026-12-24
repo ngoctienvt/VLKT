@@ -16,10 +16,10 @@ public partial class UiCapture
     private static readonly string[] AuditWindows =
     {
         "inventory", "character", "skills", "mattich", "comau", "jianghu", "titles", "lichduyet", "hoatbat", "ngoaihinh", "kytrancac",
-        "linhdieu", "lifeskill", "activity", "guild", "quests", "map", "kinhmach", "progression", "pause", "dungeon_result", "socket",
+        "linhdieu", "companion", "lifeskill", "activity", "guild", "quests", "map", "kinhmach", "progression", "pause", "dungeon_result", "socket",
         "keybinds", "settings", "autoplay", "test_sect"
     };
-    private static readonly string[] AuditNpcs = { "npc_tiem_duoc" };
+    private static readonly string[] AuditNpcs = { "n0EN" };
 
     private void BuildAuditSteps()
     {
@@ -60,7 +60,6 @@ public partial class UiCapture
         var menu = _main.Hud.NewHud!.Menu;
         var w = _main.Ui.Windows;
         float width = 0;
-        bool companionBefore = false;
         void Check(string what, bool ok) => GD.Print($"[UI_AUDIT] menu {what}: {(ok ? "PASS" : "FAIL")}");
         void Send(InputEvent e) => Input.ParseInputEvent(e);
         _steps.Add(("", () => { w.CloseAll(); width = UiSettings.RequiredHudWidth; Press(menu, "Xem thêm"); }, 0.4));
@@ -68,8 +67,8 @@ public partial class UiCapture
         _steps.Add(("", () => Send(new InputEventKey { Keycode = Godot.Key.Escape, Pressed = true }), 0.3));
         _steps.Add(("", () => { Check("Esc chỉ đóng bảng bung", !menu.MoreOpen && !w.OpenIds.Any()); Press(menu, "Xem thêm"); Press(menu, "Kinh Mạch"); }, 0.3));
         _steps.Add(("", () => { Check("chọn mục", !menu.MoreOpen && w.OpenIds.SequenceEqual(new[] { "kinhmach" })); w.CloseAll(); Press(_main.Hud.NewHud, "Hoạt Động"); }, 0.2));
-        _steps.Add(("", () => { Check("nút Hoạt Động", w.OpenIds.SequenceEqual(new[] { "activity" })); w.CloseAll(); companionBefore = _main.Net.LocalSession!.Companion != null; Press(menu, "Đồng Hành"); }, 0.2));
-        _steps.Add(("", () => Check("nút Đồng Hành", (_main.Net.LocalSession!.Companion != null) != companionBefore && !w.OpenIds.Any()), 0.2));
+        _steps.Add(("", () => { Check("nút Hoạt Động", w.OpenIds.SequenceEqual(new[] { "activity" })); w.CloseAll(); Press(menu, "Đồng Hành"); }, 0.2));
+        _steps.Add(("", () => { Check("nút Đồng Hành", w.OpenIds.SequenceEqual(new[] { "companion" })); w.CloseAll(); }, 0.2));
     }
 
     /// <summary>Mở bảng này thì bảng kia phải tự đóng, trừ các cặp dùng chung; đóng bảng con thì về bảng chính.</summary>
@@ -112,11 +111,14 @@ public partial class UiCapture
         p.Repeatable.SuMonPoints = 12_345;
         for (int type = 1; type <= GemRules.Types; type++)
             for (int grade = 1; grade <= GemRules.MaxGrade; grade += 3) p.GemStock[GemRules.StockKey(type, grade)] = 80;
+        p.CompanionEssences.AddRange([new(20, 95), new(1, 30), new(14, 8), new(23, 61)]);
+        _main.Net.DoUiAction("companion", "deploy", "", 0);
+        p.CompanionTraining.Level = 7;
+        p.CompanionTraining.Skills.AddRange([2, 9, 13]);
         // Tên và chỉ số dài nhất của mỗi loại đồ là trường hợp dễ tràn nhất.
         foreach (var group in _main.Content.Items.Values.GroupBy(i => i.Slot))
             foreach (var item in group.OrderByDescending(i => i.Name.Length).Take(4))
                 s.Inventory.AddItem(item.Id, group.Key == EquipSlot.None ? 9_999 : 1, group.Key == EquipSlot.None);
-        foreach (var q in _main.Content.Quests.Values.OrderByDescending(q => q.Description.Length).Take(4)) _main.Net.DoUiAction("accept", q.Id);
     }
 
     private void AddAuditWindow(string id, Func<GameWindow?> open)
@@ -143,7 +145,7 @@ public partial class UiCapture
 
     private void AddAuditNpcs()
     {
-        foreach (var npc in AuditNpcs) AddAuditWindow($"npc-{npc}", () => { _main.Hud.OpenNpcDialog(npc); return _main.Ui.Windows.Get("npc"); });
+        foreach (var npc in AuditNpcs) AddAuditWindow($"npc-{npc}", () => { _main.Hud.OpenNpcDialog("npc", null, npc); return _main.Ui.Windows.Get("npc"); });
         // NPC có nhiều mục nhất: đủ cả danh sách dài lẫn mô tả dài.
         foreach (var bind in _main.Content.NpcCatalog.NpcsByUnitId.Values.OrderByDescending(n => n.MenuOptionIds.Count).Take(6))
             AddAuditWindow($"npc-{bind.UnitId}", () => { _main.Hud.OpenNpcDialog("npc_giang_ho", bind.Name, bind.UnitId); return _main.Ui.Windows.Get("npc"); });
@@ -157,10 +159,9 @@ public partial class UiCapture
         {
             if (npcs.FirstOrDefault(n => n.MenuOptionIds.Contains(option)) is not { } npc) { GD.Print($"[UI_AUDIT] npc-{name}: không NPC nào có mục {option}"); continue; }
             string title = _main.Content.NpcCatalog.GetMenuOption(option)!.Title;
-            string npcId = option == 1 ? _main.Content.Npcs.Values.OrderByDescending(n => n.QuestIds.Count).First().Id : "npc_giang_ho";
             AddAuditWindow($"npc-{name}", () =>
             {
-                _main.Hud.OpenNpcDialog(npcId, npc.Name, npc.UnitId);
+                _main.Hud.OpenNpcDialog("npc", npc.Name, npc.UnitId);
                 var w = _main.Ui.Windows.Get("npc");
                 Press(w, title);
                 return w;

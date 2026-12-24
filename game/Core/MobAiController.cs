@@ -34,6 +34,8 @@ public sealed class MobAiController
     public const double ChaseGiveUpSeconds = 2.5;
     /// <summary>Kẹt trên đường về quá ngần này giây thì đặt thẳng về chỗ đứng.</summary>
     public const double ReturnHomeStuckSeconds = 3.0;
+    /// <summary>Bị tường dựng bằng chiêu chặn lối ngần này giây thì quay sang đánh mảnh tường gần nhất trong tầm.</summary>
+    public const double BarrierBreakSeconds = 0.5;
     /// <summary>Thời gian không nhắm lại mục tiêu vừa bỏ vì không tới được.</summary>
     public const double UnreachableRetargetSeconds = 6.0;
 
@@ -98,12 +100,12 @@ public sealed class MobAiController
     }
 
     /// <summary>
-    /// Boss đang đuổi một người ngoài tầm mà bị người khác đứng gần hơn đánh thì quay sang người đó,
+    /// Quái hoặc boss đang đuổi một người ngoài tầm mà bị người khác đứng gần hơn đánh thì quay sang người đó,
     /// không dí mãi người đang chạy. Đang đánh được mục tiêu thì giữ nguyên.
     /// </summary>
     private void TurnOnCloserAttacker(CombatEntity mob, CombatEntity attacker)
     {
-        if (!mob.IsBoss || State != MobAiState.Chase || HasForcedTarget || _target is not { IsAlive: true } current) return;
+        if (State != MobAiState.Chase || HasForcedTarget || _target is not { IsAlive: true } current) return;
         if (ReferenceEquals(attacker, current) || !attacker.IsAlive || attacker.Invulnerable || attacker.Team == mob.Team
             || attacker.Buffs.IsStealthed || ReferenceEquals(attacker, _unreachableTarget)) return;
         double reach = ReachTo(mob, current), toCurrent = BasicAttackSwing.Distance(mob, current);
@@ -125,6 +127,19 @@ public sealed class MobAiController
         if (best != null && !ReferenceEquals(best, _target)) SwitchTarget(best);
     }
 
+    private CombatEntity? BarrierInReach(CombatEntity mob, IReadOnlyList<CombatEntity> players)
+    {
+        CombatEntity? best = null;
+        double bestDist = double.MaxValue;
+        foreach (var p in players)
+        {
+            if (!p.IsBarrier || !p.IsAlive || p.Team == mob.Team) continue;
+            double d = BasicAttackSwing.Distance(mob, p);
+            if (d < bestDist && d <= ReachTo(mob, p)) (best, bestDist) = (p, d);
+        }
+        return best;
+    }
+
     private void SwitchTarget(CombatEntity target)
     {
         _target = target;
@@ -134,12 +149,17 @@ public sealed class MobAiController
 
     /// <summary>
     /// Quái nhận sát thương từ bất kỳ nguồn nào (map gốc bIfx8 → zqd, nhánh TAUREN): boss bật Cuồng Bạo khi máu ≤ 50%,
-    /// và 3% ra lệnh chiêu Điểm nhắm nguồn sát thương. Trả về true khi vừa bật Cuồng Bạo.
+    /// và 3% ra lệnh chiêu Điểm nhắm nguồn sát thương. Quái thường chỉ xét đổi mục tiêu. Trả về true khi vừa bật Cuồng Bạo.
     /// </summary>
     public bool OnDamagedBy(CombatEntity mob, CombatEntity? source, Random rng,
         Func<CombatEntity, SkillDefinition, CombatEntity, bool>? tryCast)
     {
-        if (!mob.IsBoss || !mob.IsAlive) return false;
+        if (!mob.IsAlive) return false;
+        if (!mob.IsBoss)
+        {
+            if (source != null) TurnOnCloserAttacker(mob, source);
+            return false;
+        }
         // zqd → z84: kiểm tra khi nhận sát thương, không phải mỗi frame.
         if (double.Hypot(mob.X - mob.HomeX, mob.Z - mob.HomeZ) > 4000.0 / 64
             && rng.NextDouble() <= 0.30)
@@ -286,7 +306,8 @@ public sealed class MobAiController
             State = MobAiState.Chase;
             if (mob.AnimState == "Attack") mob.ActionLockTimer = 0;
             MoveTowards(mob, target.X, target.Z, dt, pathing);
-            if (_stuckTime >= ChaseGiveUpSeconds && !HasForcedTarget)
+            if (_stuckTime >= BarrierBreakSeconds && !HasForcedTarget && BarrierInReach(mob, players) is { } barrier) SwitchTarget(barrier);
+            else if (_stuckTime >= ChaseGiveUpSeconds && !HasForcedTarget)
             {
                 // Mục tiêu ở chỗ không tới được (bên kia tường thành, trên vách): bỏ, về nhà, tạm không nhắm lại.
                 _unreachableTarget = target;

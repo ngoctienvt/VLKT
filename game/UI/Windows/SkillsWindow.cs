@@ -202,7 +202,7 @@ public partial class SkillTreeCanvas : Control
         else if (can) status = $"[color=#73eb85]▲ Bấm để nâng lên cấp {lv + 1} (tốn {e.SkillPointCostFor(k)} điểm kỹ năng).[/color]";
         else status = $"[color=#ff6b5c]✖ {SkillTooltip.Esc(reason)}[/color]";
         if (!k.IsPassive && lv > 0) status += "\n[color=#9fb5b0]Kéo xuống thanh phím tắt để gán phím.[/color]";
-        return SkillTooltip.Build(k, lv, e, HotkeyOf?.Invoke(k.Id), status);
+        return SkillTooltip.Build(k, lv, e, HotkeyOf?.Invoke(k.Id), status, showNext: true);
     }
 
     public override void _Draw()

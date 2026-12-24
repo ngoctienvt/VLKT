@@ -58,8 +58,8 @@ public static class PhucLoiRules
         if (tier == 0) return $"{UiTextFormatter.Number(ExperienceRate.Of(2L * RepeatableQuestConst.DF))} kinh nghiệm, 40 vàng, 15 Mảnh Thiên Thạch, 5 Thần Hành Tán";
         var g = Gifts[tier - 1];
         var l = new List<string> { $"{g.StoneQty} {StoneName(g.Stone)}", $"{g.Gold} vàng", $"{UiTextFormatter.Number(g.SuMon * SuMonRules.EarnRate)} cống hiến sư môn" };
-        if (g.HiepNghia > 0) l.Add($"{g.HiepNghia} hiệp nghĩa");
-        if (g.CongTrang > 0) l.Add($"{UiTextFormatter.Number(g.CongTrang)} công trạng");
+        if (g.HiepNghia > 0) l.Add($"{PointRate.Of(g.HiepNghia)} hiệp nghĩa");
+        if (g.CongTrang > 0) l.Add($"{UiTextFormatter.Number(PointRate.Of(g.CongTrang))} công trạng");
         l.Add($"{UiTextFormatter.Number(g.GuildFund)} ngân quỹ bang hội");
         l.Add("1 Hạt Giống Tứ Linh");
         if (g.TuChan > 0) l.Add($"{g.TuChan} Tu Chân Yếu Quyết");
@@ -96,9 +96,9 @@ public static class PhucLoiRules
         else
         {
             p.AddPoint("su_mon", g.SuMon * SuMonRules.EarnRate);
-            p.AddPoint("hiep_nghia", g.HiepNghia);
+            p.EarnPoint("hiep_nghia", g.HiepNghia);
             p.AddPoint("ngan_quy", g.GuildFund);
-            p.AddPoint("cong_trang", g.CongTrang);
+            p.EarnPoint("cong_trang", g.CongTrang);
         }
         env.Say($"Nhận Phúc Lợi {(tier == 0 ? "Tân Thủ" : $"bậc {tier}")}: {Describe(tier)}.");
         return env.Done();

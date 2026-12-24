@@ -28,6 +28,9 @@ public partial class CoopNetworkManager
     private readonly Dictionary<int, (double Seconds, bool Alive, ulong At)> _clientHoangKim = new();
     private readonly Dictionary<long, (string? Major, string? Minor, ulong At)> _lastPushedSignature = new();
 
+    /// <summary>Lực chiến của một người chơi, tách theo nguồn.</summary>
+    public CombatPower PowerOf(PlayerSession s) => CombatPowerCalculator.Of(s.Progression, s.Inventory, Content.Items);
+
     /// <summary>Bảng Chiến Tích: host dựng lại mỗi giây, gửi cho client nếu có.</summary>
     private void TickChienTich(double delta)
     {
@@ -37,7 +40,7 @@ public partial class CoopNetworkManager
         if (_chienTichAccum < 1.0) return;
         _chienTichAccum = 0;
         _chienTich = Sessions.OrderBy(kv => kv.Key)
-            .Select(kv => ChienTichRow.Build(kv.Value.Entity, kv.Value.Progression, (int)_playSeconds.GetValueOrDefault(kv.Key)))
+            .Select(kv => ChienTichRow.Build(kv.Value.Entity, kv.Value.Progression, PowerOf(kv.Value).Total, (int)_playSeconds.GetValueOrDefault(kv.Key)))
             .ToList();
         if (Multiplayer.MultiplayerPeer != null && Sessions.Keys.Any(p => p != 1))
             Rpc(MethodName.RpcChienTich, JsonSerializer.Serialize(_chienTich));
@@ -110,11 +113,10 @@ public partial class CoopNetworkManager
         string major = SignatureOf(new
         {
             s.Inventory, e.SkillLevels, e.Potentials, e.Level, e.SkillPoints,
-            Finished = s.Quests.Where(q => q.Completed || q.TurnedIn).Select(q => new { q.QuestId, q.TurnedIn }),
             s.ZoneId, s.AutoCastSkillId, Dead = s.Death.IsDead, Companion = s.Companion != null, s.IsDebugTestMode,
             Dungeon = ActiveDungeon?.InstanceId, Stage = ActiveDungeon?.CurrentStageIndex, Done = ActiveDungeon?.IsCompleted,
         });
-        string minor = SignatureOf(new { s.Progression, s.Quests });
+        string minor = SignatureOf(new { s.Progression });
         return (major, minor);
     }
 

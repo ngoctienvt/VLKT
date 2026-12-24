@@ -47,6 +47,7 @@ public static class SkillHitShapeResolver
         foreach (var e in candidates)
         {
             if (!e.IsAlive || !TeamMatches(caster, e, eff.TargetTeam)) continue;
+            if (eff.OnlyTargetElement is { } only && e.GetEffectiveStats().Element != only) continue;
             if (Inside(eff, ox, oz, dirX, dirZ, cx, cz, e.X, e.Z)) res.Add(e);
         }
         return res;

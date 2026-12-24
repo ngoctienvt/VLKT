@@ -246,6 +246,6 @@ public partial class ActionBar : HBoxContainer
             + (rule == null ? "" : $"\nHồi {UiTextFormatter.Number(rule.Amount)} {(hp ? "sinh lực" : "nội lực")} mỗi giây trong 10 giây.")
             + (rule == null ? "" : rule.Id == chosen ? "\n[color=#ffdb66]Loại bạn đã chọn.[/color]" : "\n[color=#7fff00]Tự động: loại mạnh nhất dùng được.[/color]")
             + "\n[color=#9fb5b0]Chuột phải, hoặc kéo bình từ Hành Trang vào đây, để chọn loại khác.[/color]"
-            + (count == 0 ? "\n[color=#ffa633]Hết! Mua ở Chủ Tiệm Dược Phẩm tại Biện Kinh.[/color]" : "");
+            + (count == 0 ? "\n[color=#ffa633]Hết! Mua ở Chủ Dược Điếm Biện Kinh.[/color]" : "");
     }
 }

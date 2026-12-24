@@ -9,29 +9,54 @@ public sealed class CompanionTraining
     public List<int> Skills { get; set; } = new();
     public int Power => Active == null ? 0 : 400 * Level + 300 * Skills.Count;
 
-    // Brab tooltip, indexed by Ar type.
-    private static readonly int[] Attributes = [4,1,3,3,1,4,2,3,2,4,1,3,1,2,4,1,3,4,2,1,4,2,3];
     private static readonly StatKey[] Keys = [StatKey.SucManh,StatKey.GanCot,StatKey.NoiCong,StatKey.ThanPhap];
+
+    /// <summary>S85: từ cấp 2 thu thập nhanh hơn 0,7 giây (20% của 3,5 giây) khi đang xuất chiến.</summary>
+    public const double GatherCut = .7;
+    public double GatherCutSeconds => Active != null && Level >= 2 ? GatherCut : 0;
+    /// <summary>zcs: số kỹ năng cao cấp học được theo tư chất.</summary>
+    public static int AdvancedSkillCap(int aptitude) => aptitude switch { >= 90 => 6, >= 70 => 5, >= 50 => 4, >= 40 => 3, >= 30 => 2, _ => 1 };
+    /// <summary>Số ô kỹ năng đang mở: cấp 4 mở ô đầu, cấp 9 đủ 6 ô.</summary>
+    public int SkillSlots => Math.Clamp(Level - 3, 0, 6);
 
     public string Deploy(List<CompanionEssence> bag, int slot)
     {
-        if (Active != null) return "Cần thu hồi Đồng Hành đang xuất chiến.";
+        if (Active != null) return "Cần thu hồi Đồng Hành đang xuất chiến trước.";
         if (slot < 0 || slot >= bag.Count || bag[slot].Type is < 1 or > 23) return "Không tìm thấy Chân Nguyên.";
         Active = bag[slot];
         bag.RemoveAt(slot);
         Level = Math.Max(1, Level);
-        Attribute = Attributes[Active.Type-1];
-        return $"Đồng Hành cấp {Level}, tư chất {Active.Aptitude}/120, linh lực {Spirit}.";
+        Attribute = CompanionSpecies.Get(Active.Type)!.Attribute;
+        return $"{CompanionSpecies.Get(Active.Type)!.Name} xuất chiến: cấp {Level}, tư chất {Active.Aptitude}/120, linh lực {Spirit}.";
     }
 
     public string Recall(List<CompanionEssence> bag)
     {
         if (Active == null) return "Chưa xuất chiến.";
-        if (Skills.Count != 0) return "Đồng Hành đã học kỹ năng, không thể thu hồi về Chân Nguyên.";
-        if (bag.Count >= 4) return "Cần một ô Chân Nguyên trống.";
+        if (Skills.Count != 0) return "Cần xóa hết kỹ năng Đồng Hành đang lĩnh ngộ trước.";
+        if (bag.Count >= 4) return "Đã đủ 4 Chân Nguyên, cần giải tán bớt 1.";
         bag.Add(Active);
         Active = null;
         return "Đã thu hồi Đồng Hành về Chân Nguyên.";
+    }
+
+    /// <summary>zcQ: giải tán một Chân Nguyên trong 4 ô.</summary>
+    public static string Dissolve(List<CompanionEssence> bag, int slot)
+    {
+        if (slot < 0 || slot >= bag.Count) return "Không tìm thấy Chân Nguyên.";
+        string name = CompanionSpecies.Get(bag[slot].Type)?.Name ?? "Chân Nguyên";
+        bag.RemoveAt(slot);
+        return $"Đã giải tán {name}.";
+    }
+
+    /// <summary>zf1: xóa một kỹ năng đang lĩnh ngộ và trả lại sách kỹ năng đó.</summary>
+    public string Forget(RepeatableQuestEnv env, int index)
+    {
+        if (index < 0 || index >= Skills.Count) return "Ô này chưa có kỹ năng.";
+        int skill = Skills[index];
+        if (!env.GiveItem(CompanionSpecies.FirstSkillBook + skill - 1)) return "Không trả lại được sách kỹ năng.";
+        Skills.RemoveAt(index);
+        return $"Đã xóa {CompanionSpecies.Skills[skill - 1].Name}, sách kỹ năng trả về hành trang.";
     }
 
     public string Advance(RepeatableQuestEnv env)
@@ -69,10 +94,10 @@ public sealed class CompanionTraining
         int skill = id - 104;
         if (skill is < 1 or > 14 || Skills.Count >= Level-3) return (false,"Không còn ô kỹ năng Đồng Hành.");
         if (Skills.Contains(skill)) return (false,"Đã học kỹ năng này.");
-        int cap = Active.Aptitude switch { >=90 => 6, >=70 => 5, >=50 => 4, >=40 => 3, >=30 => 2, _ => 1 };
+        int cap = AdvancedSkillCap(Active.Aptitude);
         if (skill >= 8 && Skills.Count(x => x >= 8) >= cap) return (false, $"Tư chất chỉ cho phép {cap} kỹ năng cao cấp.");
         Skills.Add(skill);
-        return (true, "Đồng Hành đã lĩnh ngộ kỹ năng.");
+        return (true, $"Đồng Hành đã lĩnh ngộ {CompanionSpecies.Skills[skill - 1].Name}.");
     }
 
     public List<StatModifier> Modifiers()

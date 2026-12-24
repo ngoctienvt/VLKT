@@ -85,7 +85,7 @@ public sealed partial class PathingMap
     public bool IsCellWalkable(int cx, int cy)
     {
         if (cx < 0 || cx >= Width || cy < 0 || cy >= Height) return false;
-        return (Flags[cy * Width + cx] & NoWalkBit) == 0;
+        return (Flags[cy * Width + cx] & NoWalkBit) == 0 && (_blockedCells.Count == 0 || !_blockedCells.ContainsKey(cy * Width + cx));
     }
 
     public bool IsWalkable(double gx, double gz, double radius = DefaultActorRadius)

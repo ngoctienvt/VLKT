@@ -37,7 +37,7 @@ public static class ExplorationTab
         }
         list.AddChild(ScreenKit.Text("Linh mạch", VlktTheme.FontBody, UiColors.Accent));
         list.AddChild(ScreenKit.Dim(string.Join(" · ", map.Veins.Select(v => $"{v.Name} ({map.Region(v.RegionId)?.Name})"))));
-        list.AddChild(ScreenKit.Dim($"Bay tới bằng điểm đạp rồi bấm vào để tọa thiền: {SpiritVeinRules.DayChanKhi} chân khí mỗi {SpiritVeinRules.TickSeconds:0} giây, ban đêm {SpiritVeinRules.NightChanKhi}. Vùng nào đã ngắm vọng cảnh thì bản đồ nhỏ hiện chấm xanh ở linh mạch."));
+        list.AddChild(ScreenKit.Dim($"Bay tới bằng điểm đạp rồi bấm vào để tọa thiền: {PointRate.Of(SpiritVeinRules.DayChanKhi)} chân khí mỗi {SpiritVeinRules.TickSeconds:0} giây, ban đêm {PointRate.Of(SpiritVeinRules.NightChanKhi)}. Vùng nào đã ngắm vọng cảnh thì bản đồ nhỏ hiện chấm xanh ở linh mạch."));
         list.AddChild(ScreenKit.Dim($"Đan Điền đạt {KinhMachCatalog.GetRealmDef(SwordFlight.MinRealm).Name}: bấm {Keybinds.Label("ngu_kiem")} để ngự kiếm tới các vùng đã đặt chân."));
         list.AddChild(ScreenKit.Text("Đổi trang lấy mật tịch giang hồ", VlktTheme.FontBody, UiColors.Accent));
         for (int i = 1; i <= JianghuTomeRules.Count; i++)

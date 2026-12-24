@@ -162,7 +162,7 @@ public class SkillDataAndSimulationTests
         var world = new CombatWorld(Db.Skills, new Random(1));
         Assert.False(world.TryCast(hero, skill, null, 4, 0, out _, out var reason));
         Assert.Contains("cưỡi ngựa", reason);
-        var mount = Assert.Single(bag.Bag, item => item.ItemId == "mount_tuyet_anh");
+        var mount = Assert.Single(bag.Bag, item => item.ItemId == DebugLoadout.MountItemId);
         Assert.True(bag.TryEquip(mount.InstanceId, hero, Db.Items, out var error), error);
         Assert.Equal(mount.InstanceId, bag.Equipped[EquipSlot.Mount].InstanceId);
         hero.BaseStats.IsMounted = bag.Equipped.ContainsKey(EquipSlot.Mount);
@@ -252,6 +252,7 @@ public class SkillDataAndSimulationTests
         if (s.Effects.Any(e => e.MatchLastZoneElement)) hero.LastZoneElement = ElementType.Thuy;
         foreach (var from in s.RequiresComboFrom) hero.ComboWindows[from] = (0, 1e9); // chiêu nối chuỗi: giả lập đã ra chiêu dẫn
         foreach (var req in s.TargetRequirements) if (req.ElementIs is { } must) dummies[0].BaseStats.Element = must; // chiêu chỉ dùng lên hệ nhất định
+        foreach (var only in s.Effects.Select(e => e.OnlyTargetElement).OfType<ElementType>()) foreach (var d in dummies) d.BaseStats.Element = only;
         var ok = world.TryCast(hero, s, s.Cast?.Targeting == SkillTargeting.Ally ? null : dummies[0], 4, 0, out var res, out var err);
         Assert.True(ok, err);
         CombatTestKit.Run(world, hero, dummies, 12);

@@ -85,7 +85,7 @@ public partial class OverheadBarLayer : Control
         var font = GetThemeDefaultFont();
         float lineH = DebuffFontSize + 1;
         // Bắt đầu trên đỉnh tên (tên cao ~ cỡ chữ + 3 px đệm)
-        float y = anchor.Y - 3 - (bar.IsBoss ? OverheadName.BossFontSize : OverheadName.NormalFontSize) - 6;
+        float y = anchor.Y - 3 - (bar.IsBoss ? OverheadName.BossFontSize : OverheadName.NormalFontSize) - 6 - (bar.RankAbove ? RankSize.Y : 0);
         width = Mathf.Max(width, 72);
         int rows = Mathf.Min(bar.Debuffs.Count, MaxDebuffRows);
         for (int i = 0; i < rows; i++)
@@ -109,6 +109,9 @@ public partial class OverheadBarLayer : Control
             y = br.Position.Y - lineH - 4;
         }
     }
+
+    /// <summary>Cỡ hình xưng hiệu trên đầu (ảnh gốc 256×64).</summary>
+    private static readonly Vector2 RankSize = new(112, 28);
 
     private static float IconRadius(int fontSize) => fontSize * 0.58f;
 
@@ -170,6 +173,8 @@ public partial class OverheadBarLayer : Control
                 float radius = IconRadius(fs);
                 ElementIconPainter.Draw(this, new Vector2(rects[i].Position.X + radius, rects[i].GetCenter().Y), radius, element, alpha);
             }
+            if (n.PowerRank > 0 && UiAssets.Load(VLKT.Core.CombatPowerCalculator.RankIcon(n.PowerRank)) is { } badge)
+                DrawTextureRect(badge, new Rect2(new Vector2(rects[i].GetCenter().X - RankSize.X / 2, rects[i].Position.Y - RankSize.Y).Round(), RankSize), false, new Color(1, 1, 1, alpha));
             int outline = n.IsBoss || n.IsElite ? 6 : 5;
             DrawStringOutline(font, pos, n.Text, HorizontalAlignment.Left, -1, fs, outline, new Color(OutlineColor, OutlineColor.A * alpha));
             DrawString(font, pos, n.Text, HorizontalAlignment.Left, -1, fs, new Color(n.Color, n.Color.A * alpha));

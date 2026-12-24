@@ -88,7 +88,7 @@ public partial class CoopNetworkManager
                 env.GiveDanhVong(party.DanhVong);
                 env.GiveBac(party.Silver);
                 env.GiveHoatBat(party.HoatBat);
-                SayReward(p.PeerId, $"Phần thưởng đánh bại {mob.Name}: {party.DanhVong} danh vọng, {party.Silver} bạc");
+                SayReward(p.PeerId, $"Phần thưởng đánh bại {mob.Name}: {PointRate.Of(party.DanhVong)} danh vọng, {party.Silver} bạc");
             }
 
         BuildRepeatableEnv(killer).GiveBac(rw.KillerSilver);

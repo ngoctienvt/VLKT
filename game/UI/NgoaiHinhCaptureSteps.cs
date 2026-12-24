@@ -51,6 +51,12 @@ public partial class UiCapture
             _steps.Add(("ride-window", () => { Report("after key 2"); (_main.Ui.Windows.Open("ngoaihinh") as NgoaiHinhWindow)?.Try(0, NgoaiHinhKind.ThuCuoi, 7); }, 1));
             return;
         }
+        if (args.Contains("species"))
+        {
+            _steps.Add(("", () => { _main.Wc3Cam.MinDistance = 12; _main.Wc3Cam.SetZoom(16); }, 1));
+            _steps.Add(("species", () => _main.ShowCompanionSpecies(), 2));
+            return;
+        }
         if (!args.Contains("world-only"))
         {
             NgoaiHinhWindow? Win() => _main.Ui.Windows.Open("ngoaihinh") as NgoaiHinhWindow;
@@ -74,7 +80,8 @@ public partial class UiCapture
         _steps.Add((tag + "-pet", () =>
         {
             Do("toggle", NgoaiHinhKind.DongHanh, 26);
-            GD.Print($"[NGOAIHINH] companion: {_main.Net.DoUiAction("companion", "", "", 0).Message}");
+            _main.Net.LocalSession!.Progression.CompanionEssences.Add(new CompanionEssence(20, 90));
+            GD.Print($"[NGOAIHINH] companion: {_main.Net.DoUiAction("companion", "deploy", "", 0).Message}");
         }, 3));
         _steps.Add((tag + "-mount7", () => Do("toggle", NgoaiHinhKind.ThuCuoi, 7), 1));
         _steps.Add((tag + "-mount7-run", () => { var e = _main.Net.LocalSession!.Entity; _main.Net.SendMoveOrder((float)e.X + 14, (float)e.Z); }, .7));

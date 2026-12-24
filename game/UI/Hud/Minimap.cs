@@ -28,7 +28,7 @@ public partial class Minimap : Control
     public Func<string>? LocalKey;
     public Func<ContentDatabase>? Content;
     public Func<VLKT.Net.PlayerSession?>? Session;
-    public Func<System.Collections.Generic.IReadOnlyList<(string npcId, string name, Vector3 pos)>>? Npcs;
+    public Func<System.Collections.Generic.IReadOnlyList<(string unitId, Vector3 pos)>>? Npcs;
     /// <summary>Điểm cần tới của nhiệm vụ cốt truyện đang làm: vẽ ngôi sao vàng, ra ngoài khung thì ghim ở mép.</summary>
     public Func<System.Collections.Generic.IReadOnlyList<Vector2>>? QuestTargets;
 
@@ -160,8 +160,9 @@ public partial class Minimap : Control
             foreach (var n in Npcs.Invoke())
             {
                 var lp = ToLocal(n.pos.X, n.pos.Z);
-                DrawDiamond(lp, NpcColor(content, n.npcId), 5);
-                char mark = NpcQuestMarker.For(n.npcId, Session?.Invoke(), content);
+                if (!new Rect2(Vector2.Zero, Size).HasPoint(lp)) continue;
+                DrawDiamond(lp, NpcColor(content, n.unitId), 5);
+                char mark = VLKT.Presentation.NpcMarkers.MarkOf(n.unitId, Session?.Invoke(), content);
                 if (mark != '\0') DrawString(ThemeDB.FallbackFont, lp + new Vector2(-4, -7), mark.ToString(), HorizontalAlignment.Left, -1, 18, mark == '!' ? new Color(1f, 0.85f, 0.2f) : new Color(0.45f, 0.9f, 1f));
             }
         // Vùng thu thập kỹ năng sống: ô vuông màu theo nghề, mờ khi cấp nghề chưa đủ.
@@ -312,15 +313,13 @@ public partial class Minimap : Control
         DrawPolyline(outline, new Color(0.25f, 0.15f, 0f), 1.2f);
     }
 
-    private static Color NpcColor(ContentDatabase c, string npcId)
+    private static Color NpcColor(ContentDatabase c, string unitId) => c.NpcCatalog.RoleOf(unitId) switch
     {
-        if (!c.Npcs.TryGetValue(npcId, out var n)) return Colors.White;
-        if (!string.IsNullOrEmpty(n.DungeonId)) return new Color(0.75f, 0.45f, 1f);
-        if (!string.IsNullOrEmpty(n.TeleportZoneId)) return UiColors.Link;
-        if (n.QuestIds.Count > 0) return UiColors.Good;
-        if (n.ShopItemIds.Count > 0) return UiColors.Accent;
-        return Colors.White;
-    }
+        NpcMapRole.Dungeon => new Color(0.75f, 0.45f, 1f),
+        NpcMapRole.Travel => UiColors.Link,
+        NpcMapRole.Shop => UiColors.Accent,
+        _ => Colors.White
+    };
 
     private void DrawDiamond(Vector2 c, Color col, float r)
         => DrawColoredPolygon(new[] { c + new Vector2(0, -r), c + new Vector2(r, 0), c + new Vector2(0, r), c + new Vector2(-r, 0) }, col);

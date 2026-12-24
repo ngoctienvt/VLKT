@@ -93,7 +93,6 @@ public static class YeuQuyetRules
         if (!inventory.TryConsume(itemId, 1))
         { message = "Không còn Tu Chân Yếu Quyết."; return false; }
         player.MatTichLevel++;
-        player.MatTichPower += 30;
         message = $"Mật Tịch đã tăng lên cấp {player.MatTichLevel}. Lực chiến +30.";
         return true;
     }

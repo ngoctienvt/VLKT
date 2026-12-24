@@ -6,7 +6,7 @@ public sealed record MatchReward(int Points,int Gold,int Energy,int Merit,int Gu
     public int GemGrade { get; init; }
     public string[] GemNames { get; init; } = Array.Empty<string>();
 
-    /// <summary>xih4: mốc nào cũng cộng 100 cống hiến bang.</summary>
+    /// <summary>xih4: mốc nào cũng cộng 100 cống hiến bang (chưa nhân <see cref="PointRate"/>).</summary>
     public const int ContributionPerClaim = 100;
 
     public bool Claim(ProgressionState state, Inventory inv, ContentDatabase db, int qty, out string message)
@@ -19,7 +19,7 @@ public sealed record MatchReward(int Points,int Gold,int Energy,int Merit,int Gu
             { message=$"Cần nhận mốc {prev.Points} hoạt bát trước."; return false; }
         if (state.HoatBat<Points)
         { message=$"Chưa đủ điều kiện mốc {Points} hoạt bát."; return false; }
-        if (state.ChanKhi>long.MaxValue-Energy || state.DanhVong>int.MaxValue-Points || state.CongTrang>int.MaxValue-Merit)
+        if (state.ChanKhi>long.MaxValue-PointRate.Of(Energy) || state.DanhVong>int.MaxValue-PointRate.Of(Points))
         { message="Không thể cộng thêm điểm."; return false; }
         var items = new Dictionary<string,int>(Rewards);
         int gemKey = 0, gemIndex = 0;
@@ -48,12 +48,12 @@ public sealed record MatchReward(int Points,int Gold,int Energy,int Merit,int Gu
             state.HeroMedals += medals;
             message += $", {medals} Huân Chương Anh Hùng (Lịch Duyệt)";
         }
-        state.ChanKhi+=Energy;
-        state.DanhVong+=Points;
-        state.CongTrang+=Merit;
-        state.AddPoint("hiep_nghia",ContributionPerClaim);
+        EventItemRules.GiveChanKhi(state,Energy);
+        state.DanhVong+=PointRate.Of(Points);
+        int merit = state.EarnPoint("cong_trang",Merit);
+        int contribution = state.EarnPoint("hiep_nghia",ContributionPerClaim);
         state.ClaimedRewards.Add(key);
-        message=$"Mốc {Points} hoạt bát: {Energy} chân khí, {Points} danh vọng, {Merit} công trạng, {ContributionPerClaim} cống hiến bang, " + message;
+        message=$"Mốc {Points} hoạt bát: {PointRate.Of(Energy)} chân khí, {PointRate.Of(Points)} danh vọng, {merit} công trạng, {contribution} cống hiến bang, " + message;
         if (Points==HoatBatRules.CycleLength)
         {
             int gift = HoatBatRules.StartNextCycle(state);

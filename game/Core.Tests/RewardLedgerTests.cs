@@ -72,6 +72,27 @@ public class RewardLedgerTests
         Assert.Equal("", RewardLedger.Describe("Hạ Như Hoa", [], []));
     }
 
+    [Fact]
+    public void Entries_carry_item_ids_and_craft_materials_for_the_icons()
+    {
+        var before = Now();
+        _bag.AddItem("da", 3);
+        _prog.CraftResources["Eitn:4"] = 5;
+        _prog.DanhVong += 20;
+        var entries = before.EntriesUntil(Now(), id => id);
+        Assert.Equal(new RewardEntry[] { new("danh vọng", "danh vọng", 20, IsItem: false), new("da", "da", 3), new("craft:Eitn:4", "craft:Eitn:4", 5) }, entries);
+        Assert.Equal("icons/lifeskill/BTNnguyenlieu_khoang4.png", entries[2].CraftIcon);
+        Assert.Null(entries[1].CraftIcon);
+        Assert.Equal(entries.Skip(1), RewardEntry.Unpack(RewardEntry.Pack(entries)));   // danh vọng không gửi lên bảng thưởng
+    }
+
+    [Theory]
+    [InlineData(9_999, "9.999")]
+    [InlineData(12_590, "12,5k")]
+    [InlineData(1_792_000, "1,7tr")]
+    [InlineData(2_000_000_000, "2tỷ")]
+    public void Card_numbers_are_short_and_never_rounded_up(long amount, string text) => Assert.Equal(text, RewardEntry.Compact(amount));
+
     [Theory]
     [InlineData("[Hệ thống]", ChatChannel.System)]
     [InlineData("[Thưởng]", ChatChannel.Reward)]

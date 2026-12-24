@@ -64,6 +64,7 @@ public sealed class MobCatalogEntry
     public double Backswing { get; set; } = BasicAttackSwing.DefaultBackswing;
     /// <summary>Đệm tầm đánh (RngBuff1 / 64), mét: mục tiêu ra ngoài tầm + đệm trước damage point thì huỷ đòn.</summary>
     public double RangeBuffer { get; set; } = BasicAttackSwing.DefaultRangeBuffer;
-    public string DropTableId { get; set; } = "drop_train_lv1";
+    /// <summary>Bảng rơi riêng (vật thể phụ bản, boss phụ Tần Lăng, boss triệu hồi). Rỗng: chỉ rơi theo luật <see cref="CreepKillDrops"/>.</summary>
+    public string DropTableId { get; set; } = "";
     public double RespawnSeconds { get; set; } = 12.0;
 }

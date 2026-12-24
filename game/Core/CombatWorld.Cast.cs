@@ -198,6 +198,7 @@ public sealed partial class CombatWorld
             default: ScheduleDamage(caster, skill, eff, idx, lv, target, res, immediate); break;
         }
         if (eff.RingWall is { } ring) CreateRingWall(caster, ring, lv, res.TargetX, res.TargetZ);
+        if (eff.UnitWall is { } wall) CreateUnitWall(caster, skill, eff, wall, lv, res);
         if (eff.ReviveAlly is { } revive) TryOfferRevive(caster, revive, lv, res.TargetX, res.TargetZ);
     }
 
@@ -435,7 +436,8 @@ public sealed partial class CombatWorld
                 if (proc.TargetBuff != null) GiveBuff(caster, caster, proc.TargetBuff, res);
             return;
         }
-        double step = Math.Min(eff.DashDistance, Math.Max(0, double.Hypot(res.TargetX - res.OriginX, res.TargetZ - res.OriginZ)));
+        double reach = eff.DashDistance + eff.DashDistancePerLevel * lv;
+        double step = Math.Min(reach, Math.Max(0, double.Hypot(res.TargetX - res.OriginX, res.TargetZ - res.OriginZ)));
         bool khinhCong = caster.IsPlayer && eff.DashJumpHeight > 0 && !eff.DashDamages;
         // Không nhắm đâu cả (đích ngay chân) thì lấy hướng mặt.
         double aim = step < 1e-6 ? 1 : 0;
@@ -445,7 +447,7 @@ public sealed partial class CombatWorld
             return;
         }
         if (eff.DashStep > 0) step = Math.Max(1, Math.Floor(step / eff.DashStep)) * eff.DashStep;
-        else if (step < 1e-6) step = eff.DashDistance; // không có điểm đích: lướt theo hướng mặt
+        else if (step < 1e-6) step = reach; // không có điểm đích: lướt theo hướng mặt
         double ex = res.OriginX + res.DirX * step, ez = res.OriginZ + res.DirZ * step;
         if (Pathing != null)
         {
@@ -501,8 +503,8 @@ public sealed partial class CombatWorld
         if (eff.CaoCap is { } cc && caster.MatTichCaoCapLevel > 0 && cc.DamageMultBase > 0)
             amount *= cc.DamageMultBase + cc.DamageMultPerRl * caster.MatTichCaoCapLevel;
         double pct = eff.HealPctMaxHp + eff.HealPctMaxHpPerLevel * (lv - 1);
-        if (eff.Procs.Any(p => p.BonusHealPctMaxHp > 0))
-            pct += RollProcs(caster, eff, lv, res).Sum(p => p.BonusHealPctMaxHp);
+        var procs = eff.Procs.Any(p => p.BonusHealPctMaxHp > 0 || p.TargetBuff != null) ? RollProcs(caster, eff, lv, res) : new List<ProcDef>();
+        pct += procs.Sum(p => p.BonusHealPctMaxHp);
         foreach (var e in HealTargets(caster, eff, res))
         {
             if (eff.CleansesPoison)
@@ -515,6 +517,8 @@ public sealed partial class CombatWorld
             double a = (amount + pct * (eff.HealPctOfCasterMaxHp ? healer.MaxHp : e.GetEffectiveStats().MaxHp)) * eff.HealMult;
             e.CurrentHp = Math.Min(e.GetEffectiveStats().MaxHp, e.CurrentHp + a);
             res.Heals.Add(new HealRecord(e.Id, a));
+            foreach (var p in procs)
+                if (p.TargetBuff != null) GiveBuff(caster, e, p.TargetBuff, res);
         }
     }
 

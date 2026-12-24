@@ -59,6 +59,14 @@
       }
     },
     "2": {
+      "descriptionFix": {
+        "replace": [
+          [
+            "Phiêu Tuyêt",
+            "Phiêu Tuyết"
+          ]
+        ]
+      },
       "tags": [
         "thuy"
       ],
@@ -230,10 +238,27 @@
           "flatPerLevel": 500,
           "healPctMaxHp": 0.15,
           "sources": {
-            "heal": "jass:zxa/bDm4 hồi 1500+500L + 13+2L% MaxHp cho đồng đội trong r=$12C=300wc3=4.6875m"
+            "heal": "jass:zxa/bDm4 hồi 1500+500L + 13+2L% MaxHp cho đồng đội trong r=$12C=300wc3=4.6875m",
+            "proc": "jass:zmk ysdc=L+7+KP trần 80; bDm4 → zmt: mỗi 16 flaj hồi 10% sinh lực tối đa của chính người nhận, 10 lần. Độc zmJ lên kẻ địch Âm không có trong mô tả nên không đưa vào."
           },
           "healPctOfCasterMaxHp": true,
-          "healPctMaxHpPerLevel": 0.02
+          "healPctMaxHpPerLevel": 0.02,
+          "procs": [
+            {
+              "name": "Thiên Giáng Cam Lâm",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "buff_nmk_cam_lam",
+                "name": "Thiên Giáng Cam Lâm",
+                "isDebuff": false,
+                "duration": 5,
+                "tickInterval": 0.5,
+                "tickHealPctMaxHp": 0.1
+              }
+            }
+          ]
         },
         {
           "kind": "AoE",
@@ -244,8 +269,9 @@
           "radius": 4.6875,
           "quang": true,
           "sources": {
-            "damage": "jass:vwav/bDm4 z8y(7+3L) (L1=1000%) thuộc tính Quang lên kẻ địch trong r=300wc3"
-          }
+            "damage": "jass:vwav/bDm4 z8y(7+3L) (L1=1000%) thuộc tính Quang, r=300wc3, chỉ kẻ địch hệ Âm (z8c==fY)"
+          },
+          "onlyTargetElement": "AmHe"
         }
       ],
       "cast": {
@@ -1078,6 +1104,14 @@
       ]
     },
     "13": {
+      "descriptionFix": {
+        "values": {
+          "2": {
+            "base": 210,
+            "perLevel": 90
+          }
+        }
+      },
       "tags": [
         "quang",
         "tranphai"

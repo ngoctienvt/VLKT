@@ -57,13 +57,16 @@ public partial class CoopNetworkManager
     /// Trường ngoại hình của dòng P và C trong snapshot. Snapshot chạy nhiều lần mỗi giây nên chỉ tính lại
     /// mỗi nửa giây (hoặc ngay sau khi đổi món).
     /// </summary>
-    private static (string Player, string Pet) LookTokens(PlayerSession s)
+    private (string Player, string Pet) LookTokens(PlayerSession s)
     {
         ulong now = Godot.Time.GetTicksMsec();
         if (s.LookTokens is { } cached && now < s.LookExpiresAt) return cached;
         string? worn = s.Inventory.Equipped.TryGetValue(EquipSlot.Mount, out var mount) ? mount.ItemId : null;
-        int pet = NgoaiHinhRules.PetOf(s.Progression);
-        var fresh = (NgoaiHinhRules.LookOf(s.Progression, s.Entity, worn).Encode(), pet > 0 ? NgoaiHinhRules.PetUnitPrefix + pet : "");
+        // Hình dạng đang chọn (Aa) thay hình loài (Av) của con đang xuất chiến.
+        int pet = NgoaiHinhRules.PetOf(s.Progression) is > 0 and var shape ? shape : s.Progression.CompanionTraining.Active?.Type ?? 0;
+        // Trường kế tiếp của dòng P: bậc xưng hiệu theo lực chiến, hiện trên đầu cho cả phòng thấy.
+        int rank = CombatPowerCalculator.RankOf(PowerOf(s).Total);
+        var fresh = (NgoaiHinhRules.LookOf(s.Progression, s.Entity, worn).Encode() + "|" + rank, pet > 0 ? NgoaiHinhRules.PetUnitPrefix + pet : "");
         s.LookTokens = fresh;
         s.LookExpiresAt = now + 500;
         return fresh;

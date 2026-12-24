@@ -1,7 +1,7 @@
 namespace VLKT.Core;
 
 /// <summary>Nguồn gốc của một lần mất máu, để bảng đo sát thương xếp dòng.</summary>
-public enum DamageOrigin { Skill, BasicAttack, JianghuTome, Pet, Companion, Reflect, Mechanic }
+public enum DamageOrigin { Skill, BasicAttack, JianghuTome, Pet, Reflect, Mechanic }
 
 /// <summary>Quan hệ ngũ hành của đòn: có lợi (hệ số &gt; 1), bất lợi (&lt; 1), trung tính (= 1), hoặc đòn không xét hệ.</summary>
 public enum ElementRelation { None, Neutral, Advantage, Disadvantage }
@@ -9,7 +9,7 @@ public enum ElementRelation { None, Neutral, Advantage, Disadvantage }
 /// <summary>
 /// Nhãn của một lần gây sát thương. PetUnit: mã loại thú ra đòn (rỗng nếu chính nhân vật đánh).
 /// Name: tên hiển thị khi SkillId không phải mã kỹ năng (độc chỉ biết mã buff).
-/// ElementMult null: đòn không xét ngũ hành (độc sát, Quang, trừ % sinh lực, phản đòn, Hiệp Khách).
+/// ElementMult null: đòn không xét ngũ hành (độc sát, Quang, trừ % sinh lực, phản đòn).
 /// </summary>
 public readonly record struct DamageTag(DamageOrigin Origin, string SkillId = "", string PetUnit = "", string Name = "",
     bool IsDot = false, bool IsHpLoss = false, double? ElementMult = null)

@@ -28,7 +28,6 @@ public sealed class CharacterSaveData
     public Dictionary<string, int> SkillLevels { get; set; } = new();
     public Inventory Inventory { get; set; } = new();
     public ProgressionState Progression { get; set; } = new();
-    public List<QuestProgress> Quests { get; set; } = new();
     /// <summary>Kỹ năng bật tự động khi đánh thường (chuột phải ô kỹ năng); "" = tắt.</summary>
     public string AutoCastSkillId { get; set; } = "";
     /// <summary>Cấu hình chế độ Auto riêng của nhân vật.</summary>
@@ -58,7 +57,7 @@ public static class SaveSystem
         if (data.SaveVersion > CharacterSaveData.CurrentSaveVersion)
             throw new InvalidDataException("Save thuộc phiên bản mới hơn.");
         if (data.Inventory?.Bag == null || data.Progression == null || data.Potentials == null ||
-            data.SkillLevels == null || data.Quests == null)
+            data.SkillLevels == null)
             throw new InvalidDataException("Save thiếu dữ liệu nhân vật.");
         if (data.SaveVersion < 1)
         {
@@ -69,6 +68,7 @@ public static class SaveSystem
         data.Inventory.MaxBagSlots = Math.Max(Inventory.DefaultBagSlots, data.Inventory.MaxBagSlots);
         data.Inventory.EnsureCapacity(0);
         data.Progression.NormalizeKinhMachState();
+        MatTichRules.RestoreMissing(data.Progression);
         data.AutoPlay ??= new AutoPlay.AutoPlayConfig();
         data.AutoPlay.Normalize();
         return data;

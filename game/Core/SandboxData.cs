@@ -1,6 +1,7 @@
 namespace VLKT.Core;
 
-public sealed record MapItemLink(int ItemId, string Name, string? RuntimeId);
+/// <param name="Description">Mô tả gốc của map, có khi vật phẩm nằm trong items.json và không có lời riêng.</param>
+public sealed record MapItemLink(int ItemId, string Name, string? RuntimeId, string? Description = null);
 public sealed record JournalStep(int Step, string Title, string Description);
 public sealed record MapJournal(int Id, string Title, int Level, int Cs, string? Npc, string? Location, int Line, JournalStep[] Steps);
 public sealed record RewardResolution(string Status, int[] CandidateIds);
@@ -69,7 +70,8 @@ public sealed partial record SandboxData(int Version, RecoveryRate[] Recovery, D
         foreach (var link in Links)
         {
             if (link.RuntimeId == null || !db.Items.TryGetValue(link.RuntimeId, out var item)) continue;
-            // The source tooltip list is offset here. z1Z and z1U identify items by id.
+            if (link.Description != null) item.Description = link.Description;
+            // Vật phẩm sự kiện: lời gốc không ghi đủ công thức và giới hạn mỗi trận (z1Z, z1U).
             if (link.ItemId is >= 451 and <= 457)
                 item.Description = link.ItemId switch
                 {
@@ -86,6 +88,12 @@ public sealed partial record SandboxData(int Version, RecoveryRate[] Recovery, D
                 item.IsConsumable = false;
                 item.Description = "Dùng để nuôi dưỡng cây Tứ Linh. Mỗi lần tốn 1 Tiên Lộ.";
             }
+            item.IsUsable = item.Slot == EquipSlot.None && UsableItemRules.Handles(link.ItemId);
+            if (link.ItemId == TuLinhRules.Seed)
+                item.Description = "Dùng khi đứng trong Biện Kinh, Phượng Tường hoặc Đại Lý để trồng một cây Tứ Linh. " +
+                    "Cây sống 15 phút; tưới đủ 5 lần, mỗi lần 1 Tiên Lộ và cách nhau 1 phút, thì thu hoạch. Có Tiên Lộ trong hành trang thì cây tự tưới.";
+            if (link.ItemId is >= ThanhHoaDanRules.FirstFlame and <= ThanhHoaDanRules.LastFlame)
+                item.Description = $"Dùng nhận {5L * RepeatableQuestConst.FZ:N0} kinh nghiệm và 3 điểm sự kiện. Dùng đủ 5 màu được 1 Ngọn Lửa Ngũ Sắc.";
             if (link.ItemId is YenTiecRules.TuChanYeuQuyet or YeuQuyetRules.TanQuyenMapItem)
             {
                 item.Slot = EquipSlot.None;
@@ -135,20 +143,7 @@ public sealed partial record SandboxData(int Version, RecoveryRate[] Recovery, D
             if (Units.TryGetValue(unitId, out var entry)) entry.DropTableId = table;
 
         foreach (var (id, unit) in Units)
-            if (unit.UnitId != id || unit.MaxHp <= 0 || (!unit.IsStaticDummy && !db.DropTables.ContainsKey(unit.DropTableId)))
+            if (unit.UnitId != id || unit.MaxHp <= 0 || (unit.DropTableId.Length > 0 && !db.DropTables.ContainsKey(unit.DropTableId)))
                 throw new InvalidDataException($"Invalid map unit {id}");
-        foreach (var mob in db.Mobs.Values)
-        {
-            if (mob.RawUnitId == null) continue;
-            var unit = Units[mob.RawUnitId];
-            mob.Name = unit.Name;
-            mob.Level = unit.Level;
-            mob.IsBoss = unit.IsBoss;
-            mob.MaxHp = unit.MaxHp;
-            mob.Attack = unit.Attack;
-            mob.Defense = unit.NgoaiPhong;
-            mob.TierChuyenSinh = unit.ChuyenSinh;
-            mob.DropTableId = unit.DropTableId;
-        }
     }
 }

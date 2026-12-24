@@ -79,7 +79,7 @@ public static class HaVuTienTuRules
         if (!claimed.Add(playerId)) { env.Say("Bạn đã nhận thưởng lần này rồi!"); return env.Done(false); }
         const int fh = RepeatableQuestConst.Fh;
         int cs = env.Hero.ChuyenSinh;
-        env.Prog.EventPoints += 2;
+        env.Prog.EarnPoint("su_kien", 2);
         env.GiveHoatBat(4);
         int gold = (cs + 6) * 2;
         env.GiveBac(gold * (long)fh);
@@ -90,7 +90,7 @@ public static class HaVuTienTuRules
             env.Say("Nhận được Túi Đá Quý cấp 1!");
             long chanKhi = cs * (long)fh * 4;
             EventItemRules.GiveChanKhi(env.Prog, chanKhi);
-            env.Say($"Nhận được {chanKhi:N0} chân khí!");
+            env.Say($"Nhận được {PointRate.Of(chanKhi):N0} chân khí!");
         }
         EventItemRules.GiveStone(env, 2, 2 + cs);
         env.Say($"Nhận được {2 + cs} Thiên Thạch!");

@@ -5,6 +5,7 @@
  *  - bảng SKILL_RQ ('DoRM') -> CS, cấp yêu cầu, điểm kỹ năng, tiên quyết
  */
 import { evalExpr, findCalls, splitArgs } from './jass-functions.mjs';
+import { RUNTIME_GLOBALS, evalWithDigits, localsBefore } from './level-branch-evaluator.mjs';
 
 const LEVELUP_SIG = /unit \w+,player \w+,integer \w+,integer \w+,boolean \w+,integer \w+/;
 
@@ -49,6 +50,12 @@ function evalPerLevel(expr, varName) {
   return out;
 }
 
+/** Như evalPerLevel, nhưng biểu thức không tính thẳng được thì thử lại với các biến gán trước lệnh gọi `call`. */
+function evalPerLevelIn(branch, call, expr, varName) {
+  return evalPerLevel(expr, varName).map((v, i) => v
+    ?? evalWithDigits(expr, localsBefore(branch, call, { ...RUNTIME_GLOBALS, [varName]: i + 1, mH: 1 })));
+}
+
 /** Trích mana/cooldown/znr/passive cho 1 nhánh level-up. */
 function parseBranch(branch, varName) {
   const res = { mana: null, cooldown: null, znr: null, statCalls: [], rawLen: branch.length };
@@ -62,12 +69,12 @@ function parseBranch(branch, varName) {
     res.mana = { expr, perLevel: evalPerLevel(expr, varName) };
   }
   const cdCall = findCalls(branch, 'BlzSetUnitAbilityCooldown')[0];
-  if (cdCall) res.cooldown = { expr: cdCall[3], perLevel: evalPerLevel(cdCall[3], varName) };
+  if (cdCall) res.cooldown = { expr: cdCall[3], perLevel: evalPerLevelIn(branch, 'BlzSetUnitAbilityCooldown', cdCall[3], varName) };
   const znr = findCalls(branch, 'znr')[0];
   if (znr) {
     // znr(unit, sectIdx, abilityId, pU, py, DMO, DMn, A1)
     const args = znr.slice(3, 7);
-    res.znr = args.map(a => ({ expr: a, perLevel: evalPerLevel(a, varName) }));
+    res.znr = args.map(a => ({ expr: a, perLevel: evalPerLevelIn(branch, 'znr', a, varName) }));
   }
   for (const fn of ['z8m', 'z8v', 'z8X', 'z8W', 'z8Y', 'z8w']) {
     for (const c of findCalls(branch, fn)) {

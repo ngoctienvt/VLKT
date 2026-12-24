@@ -269,8 +269,12 @@ public static class StoryObjectives
     public static bool CanTalk(StoryStepGoal.TalkGoal t, ProgressionState p, int level, int cs) =>
         level >= t.MinLevel && cs >= t.MinCs && t.Prereq.All(x => StoryQuestRules.GetStep(p, x.Chain) == x.Step);
 
+    /// <summary>Chuỗi chưa bắt đầu và có NPC giao được ngay: đủ cấp, đủ Chuyển Sinh, đã xong chuỗi đòi trước.</summary>
+    public static bool CanStart(StoryQuestCatalog cat, int chain, ProgressionState p, int level, int cs) =>
+        StoryQuestRules.GetStep(p, chain) == 0 && cat.Goals.TryGetValue((chain, 0), out var g) && g.Talks.Any(t => CanTalk(t, p, level, cs));
+
     /// <summary>
-    /// Dấu trên đầu NPC gốc (mã unit): '!' có chuỗi nhận được ngay ở đây, '?' là NPC cần gặp ở bước đang làm, '\0' không có.
+    /// Dấu trên đầu NPC gốc (mã unit): '!' có chuỗi nhận được ngay ở đây, '?' là NPC gặp được ngay ở bước đang làm, '\0' không có.
     /// Chuỗi Tân Thủ (15) do <see cref="TanThuRules.MarkerNpc"/> lo.
     /// </summary>
     public static char Marker(StoryQuestCatalog cat, string npc, ProgressionState p, int level, int cs)
@@ -284,8 +288,9 @@ public static class StoryObjectives
             foreach (var t in g.Talks)
             {
                 if (t.Npc != npc) continue;
+                if (!CanTalk(t, p, level, cs)) continue;
                 if (step > 0) return '?';
-                if (CanTalk(t, p, level, cs)) start = true;
+                start = true;
             }
             if (step > 0 && g.Spawns.Any(s => s.ByNpc == npc)) return '?';
         }

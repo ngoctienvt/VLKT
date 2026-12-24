@@ -66,6 +66,6 @@ public partial class CoopNetworkManager
             if (!ok) SendSystemMsgToPeer(killer.PeerId, "Bạn không phải người triệu hồi.");
             if (ok) PushAllPlayerStates();
         }
-        else killer.Progression.ChanKhi += (entry.Rule.Kind == 10 ? 3 : 5) * RepeatableQuestConst.FZ;
+        else EventItemRules.GiveChanKhi(killer.Progression, (entry.Rule.Kind == 10 ? 3 : 5) * RepeatableQuestConst.FZ);
     }
 }

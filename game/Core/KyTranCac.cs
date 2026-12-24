@@ -37,6 +37,7 @@ public static class KyTranCacRules
     public const int RequiredLevel = 1;
     public const int TuLuyenStep = 900, TuLuyenTick = 30;
     public const double TuLuyenFactor = 1.3;
+    private const int BoiNguyenChanKhi = 29000;
     public const int LenhKyBonus = 5, CuocBonus = 20;
     public const double CuocCut = .5;
 
@@ -44,7 +45,7 @@ public static class KyTranCacRules
     {
         new(1, "Bàn Long Bích", 20, "Nhận 10 vàng"),
         new(12, "Hoàng Kim Đại Ngân Phiếu", 1800, "Nhận 1.000 vàng"),
-        new(2, "Bồi Nguyên Đơn", 100, "Nhận 29.000 chân khí"),
+        new(2, "Bồi Nguyên Đơn", 100, $"Nhận {UiTextFormatter.Number(PointRate.Of(BoiNguyenChanKhi))} chân khí"),
         new(9, "Tu Luyện Đơn", 15, "15 phút kinh nghiệm hạ quái +30%, dùng nhiều lần cộng dồn thời gian"),
         new(4, "Sư Môn Lệnh Thư", 50, "Mang theo khi trả nhiệm vụ sư môn: 20% nhận gấp đôi cống hiến (chỉ mất khi có tác dụng)"),
         new(3, "Thần Nông Đơn", 120, "Trong trận này: 20% nhận thêm 1 nguyên liệu khi thu thập"),
@@ -129,7 +130,7 @@ public static class KyTranCacRules
         {
             case 1: env.GiveBac(10L * RepeatableQuestConst.Fh); break;
             case 12: env.GiveBac(1000L * RepeatableQuestConst.Fh); break;
-            case 2: EventItemRules.GiveChanKhi(p, 29000); break;
+            case 2: EventItemRules.GiveChanKhi(p, BoiNguyenChanKhi); break;
             case 3: p.KyTran.ThanNong = 20; break;
             case 22: p.KyTran.ThanNong = 30; break;
             case 23: p.KyTran.CuocThanNong = true; break;

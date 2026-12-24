@@ -60,7 +60,7 @@ public partial class WindowManager : Control
         if (!wasOpen)
         {
             Sound?.Invoke("click");
-            w.Position = _savedPositions.TryGetValue(id, out var p) ? w.ClampToScreen(p) : FindFreePosition(w);
+            w.Position = _savedPositions.TryGetValue(id, out var p) ? w.ClampToScreen(p) : w.Centered ? w.CenteredPosition : FindFreePosition(w);
             w.OnOpened();
             w.PlayOpenAnimation();
         }

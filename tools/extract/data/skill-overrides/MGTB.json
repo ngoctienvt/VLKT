@@ -718,6 +718,14 @@
       }
     },
     "8": {
+      "descriptionFix": {
+        "values": {
+          "0": {
+            "base": 630,
+            "perLevel": 270
+          }
+        }
+      },
       "tags": [
         "hoa",
         "tran_ky"
@@ -865,6 +873,14 @@
       }
     },
     "9": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 450,
+            "perLevel": 50
+          }
+        }
+      },
       "tags": [
         "buff"
       ],
@@ -1236,7 +1252,6 @@
         "utility"
       ],
       "range": 11.71875,
-      "cooldown": 38,
       "vfx": {
         "archetype": "DashTrail",
         "element": "Hoa",

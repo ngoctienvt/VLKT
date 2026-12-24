@@ -8,6 +8,7 @@ public readonly record struct OverheadContext(string LocalKey, string SelectedKe
 /// <summary>
 /// Tên, cấp và thanh máu trên đầu actor (đã dựng sẵn trong CreateActorVisual): chỉ cập nhật chữ, màu và độ hiện.
 /// Quy tắc: không in số máu trên đầu; thanh máu chỉ hiện khi bị thương, được chọn hoặc rê chuột (người chơi/đồng hành luôn hiện);
+/// đồng hành (gửi máu tối đa 0: không bị đánh, không chọn được như map gốc) không có tên, thanh máu và vòng chân;
 /// quái ở xa quá <see cref="FarDistance"/> ẩn tên và thanh máu; quái hơn mình 10 cấp thì tên đỏ.
 /// </summary>
 public static class ActorOverhead
@@ -36,6 +37,13 @@ public static class ActorOverhead
         return chuyenSinh > 0 ? $"{name}  CS{chuyenSinh} Lv.{level}" : $"{name}  Lv.{level}";
     }
 
+    /// <summary>Hình xưng hiệu theo lực chiến (K9 của map gốc) phía trên tên người chơi; 0 = không có.</summary>
+    public static void SetRank(Node3D node, int rank)
+    {
+        if (node.GetNodeOrNull<OverheadName>(Interned.Path(OverheadName.NodeName)) is { } name) name.PowerRank = rank;
+        if (node.GetNodeOrNull<OverheadHpBar>(Interned.Path(OverheadHpBar.NodeName)) is { } bar) bar.RankAbove = rank > 0;
+    }
+
     public static void Update(Node3D node, string kind, string key, string name, int level, int chuyenSinh, float hp, float maxHp, bool isBoss, in OverheadContext ctx, VLKT.Core.ElementType? element = null)
     {
         bool alive = hp > 0.5f;
@@ -43,7 +51,8 @@ public static class ActorOverhead
         float dist = new Vector2(node.GlobalPosition.X - ctx.LocalPos.X, node.GlobalPosition.Z - ctx.LocalPos.Z).Length();
         // Boss luôn có thông tin trên đầu để người chơi theo dõi dù đứng xa hay chưa chọn mục tiêu.
         bool near = kind != "M" || dist <= FarDistance || selected || isBoss;
-        bool friendly = kind is "P" or "C";
+        bool bare = kind == "C" && maxHp <= 0;
+        bool friendly = kind is "P" or "C" && !bare;
         bool elite = kind == "M" && !isBoss && VLKT.Core.MobEliteRules.IsEliteName(name);
 
         var lbl = node.GetNodeOrNull<OverheadName>(Interned.Path(OverheadName.NodeName));
@@ -53,7 +62,7 @@ public static class ActorOverhead
             lbl.Color = NameColor(kind, key, isBoss, level, ctx, elite);
             lbl.Element = element == VLKT.Core.ElementType.VoHe ? null : element;
             lbl.Highlighted = selected || hovered;
-            lbl.Visible = near && alive;
+            lbl.Visible = near && alive && !bare;
         }
         // Tinh Anh luôn hiện thanh máu (khung xanh) khi ở gần để dễ nhận ra giữa bãi quái
         bool showBar = alive && near && maxHp > 0 && (friendly || isBoss || elite || selected || hovered || hp < maxHp - 0.5f);
@@ -65,7 +74,7 @@ public static class ActorOverhead
             bar.Visible = showBar;
         }
         var ring = node.GetNodeOrNull<MeshInstance3D>(Interned.Path("SelectionRing"));
-        if (ring != null) ring.Visible = alive && (friendly || selected || hovered);
+        if (ring != null) ring.Visible = alive && !bare && (friendly || selected || hovered);
         var aura = node.GetNodeOrNull<Node3D>(Interned.Path(EliteLook.AuraNodeName));
         if (aura != null) aura.Visible = alive;
     }

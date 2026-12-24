@@ -40,7 +40,7 @@ public sealed class CombatEntity
     public double HomeZ { get; set; }
     public double FacingDeg { get; set; } = 270.0;
     public double RespawnSeconds { get; set; } = 12.0;
-    public string DropTableId { get; set; } = "drop_train_lv1";
+    public string DropTableId { get; set; } = "";
 
     /// <summary>Thể lực dùng cho Khinh Công: tối đa StaminaMax, hồi 1 điểm mỗi StaminaRegenSeconds.</summary>
     public int Stamina { get; set; } = StaminaMax;
@@ -118,6 +118,8 @@ public sealed class CombatEntity
     public bool Invulnerable { get; set; }
     /// <summary>PauseUnit của map gốc: quái đứng yên tại chỗ, không đuổi, không đánh, không ra chiêu, không bị đẩy.</summary>
     public bool Paused { get; set; }
+    /// <summary>Vật chắn đường dựng bằng chiêu (mảnh tường kiếm): đứng yên, đánh vỡ được; quái bị nó chặn lối thì quay sang phá.</summary>
+    public bool IsBarrier { get; set; }
     /// <summary>Thú triệu hồi biến mất khi chủ chết (SummonPetDef.DiesWithOwner).</summary>
     public bool DiesWithOwner { get; set; }
     /// <summary>Mật tịch của chủ lúc triệu hồi (SummonPetDef): hệ số sát thương đòn, độc theo đòn và thời điểm độc sẵn sàng lại.</summary>

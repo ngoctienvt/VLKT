@@ -120,10 +120,14 @@ public partial class MatTichWindow : GameWindow
         var s = _main.Net.LocalSession;
         if (s == null) return;
         var p = s.Progression;
-        if (p.MatTichTier <= 0) _main.Net.DoUiAction("mattich_claim");
-        else if (p.MatTichTier == 1 && p.MatTichLevel >= 100) _main.Net.DoUiAction("mattich_breakthrough");
-        else _main.Net.DoUiAction("mattich_train", "", "", 10);
+        if (p.MatTichTier == 1 && p.MatTichLevel >= MatTichRules.MaxLevel) _main.Net.DoUiAction("mattich_breakthrough");
+        else if (TuChan(s) is { } stack) _main.Net.DoUiAction("use", stack.InstanceId);
     }
+
+    private string? RuntimeId(int mapItem) => _main.Content.Sandbox?.Links.FirstOrDefault(l => l.ItemId == mapItem)?.RuntimeId;
+
+    private ItemInstance? TuChan(PlayerSession s) =>
+        RuntimeId(MatTichRules.TuChanItem) is { } id ? s.Inventory.Bag.FirstOrDefault(i => i.ItemId == id && i.Quantity > 0) : null;
 
     public override void Refresh()
     {
@@ -140,21 +144,23 @@ public partial class MatTichWindow : GameWindow
         _hint.Text = open < _sockets.Length ? $"Cấp {(open + 1) * 20} mở ô khảm thứ {open + 1}." : "Đã mở đủ 5 ô khảm.";
         if (p.MatTichTier == 0)
         {
-            _train.Text = "Nhận Mật Tịch Sơ Cấp";
-            _hint.Text = "Tu luyện đến cấp 10 để học kỹ năng.";
+            _train.Text = "Chưa nhận Mật Tịch";
+            _train.Disabled = true;
+            _hint.Text = "Nhận khi lĩnh thưởng mốc 50 nhiệm vụ Sư Môn.";
         }
         else if (level < 100)
         {
-            int steps = Mathf.Min(10, 100 - level);
-            _train.Text = $"Tu luyện +{steps} cấp  ·  {steps * 5} vàng";
-            _train.Disabled = s.Inventory.Gold < steps * 5;
-            if (_train.Disabled) _hint.Text = $"Còn thiếu {steps * 5 - s.Inventory.Gold} vàng.";
+            int books = RuntimeId(MatTichRules.TuChanItem) is { } id ? s.Inventory.CountOf(id) : 0;
+            _train.Text = $"Dùng Tu Chân Yếu Quyết  ·  có {books}";
+            _train.Disabled = books == 0;
+            if (books == 0) _hint.Text = "Lên cấp bằng Tu Chân Yếu Quyết hoặc Nhân Sâm Quả.";
         }
         else if (!advanced)
         {
             _train.Text = "Đột phá Cao Cấp  ·  500 vàng";
-            _hint.Text = $"Cần Chuyển Sinh 3 và 60.000 điểm Sư Môn. Hiện có CS {p.ChuyenSinh} · {p.SuMonPoints:N0} điểm.";
-            _train.Disabled = p.ChuyenSinh < 3 || p.SuMonPoints < 60000 || s.Inventory.Gold < 500;
+            string missing = MatTichRules.MissingForBreakthrough(p, s.Inventory, RuntimeId(MatTichRules.BreakthroughItem) ?? "");
+            _hint.Text = missing.Length > 0 ? missing : "Tốn 500 vàng và 1 Thiên Tàng Quyển.";
+            _train.Disabled = missing.Length > 0;
         }
         else
         {
@@ -207,7 +213,7 @@ public partial class MatTichWindow : GameWindow
         _skill.SetContent(icon, "MT", UiColors.GoldBright);
         _skill.SetLocked(level == 0);
         _skillName.Text = $"{mtSkill.Name}  ·  {level}/{mtSkill.MaxLevel}";
-        _skillInfo.Text = level == 0 ? "Tu luyện đến cấp 10 hoặc trang bị sách để học." : "Kỹ năng bị động";
+        _skillInfo.Text = level == 0 ? "Mật Tịch đạt cấp 10 hoặc trang bị sách thì học được." : "Kỹ năng bị động";
         if (level > 0 && !mtSkill.IsPassive)
         {
             _skill.DragData = new SlotDragData { Source = "skill", Key = mtSkill.Id, Icon = icon };

@@ -23,6 +23,7 @@ public partial class QuestLogWindow : GameWindow
     private VBoxContainer _detailBox = null!;
     private string _selectedId = "";
     private string _quickGuideKey = "";
+    private readonly Dictionary<string, Button> _quickButtons = new();
 
     public QuestLogWindow(MainController main)
     {
@@ -30,17 +31,6 @@ public partial class QuestLogWindow : GameWindow
         WindowId = "quests"; WindowTitle = "Nhiệm Vụ";
         HelpText = "Danh sách trái hiển thị toàn bộ nhiệm vụ có thể làm, đang làm và đã xong. Bấm từng mục để xem NPC hướng dẫn, tiến độ và phần thưởng.";
         SetContentSize(new Vector2(630, 560));
-    }
-
-    public static string RewardText(QuestDefinition q, ContentDatabase c)
-    {
-        var sb = new StringBuilder("Thưởng: ");
-        var parts = new List<string>();
-        if (q.RewardExp > 0) parts.Add($"{UiTextFormatter.Number(ExperienceRate.Of(q.RewardExp))} kinh nghiệm");
-        if (q.RewardSilver > 0) parts.Add($"{UiTextFormatter.Number(q.RewardSilver)} bạc");
-        if (q.RewardSuMonPoints > 0) parts.Add($"{q.RewardSuMonPoints * SuMonRules.EarnRate} điểm sư môn");
-        foreach (var id in q.RewardItems) parts.Add(c.Items.TryGetValue(id, out var it) ? it.Name : "vật phẩm");
-        return parts.Count == 0 ? "Thưởng: không" : sb.Append(string.Join(", ", parts)).ToString();
     }
 
     protected override void Build()
@@ -93,7 +83,7 @@ public partial class QuestLogWindow : GameWindow
     {
         var b = new Button { Text = text, CustomMinimumSize = new Vector2(0, 30), FocusMode = FocusModeEnum.None };
         b.AddThemeFontSizeOverride("font_size", VlktTheme.FontSmall);
-        b.AddThemeColorOverride("font_color", UiColors.GoldBright);
+        _quickButtons[key] = b;
         b.Pressed += () => { _quickGuideKey = key; _selectedId = ""; Refresh(); };
         return b;
     }
@@ -105,36 +95,17 @@ public partial class QuestLogWindow : GameWindow
         foreach (var c in _treeList.GetChildren()) { _treeList.RemoveChild(c); c.QueueFree(); }
         foreach (var c in _detailBox.GetChildren()) { _detailBox.RemoveChild(c); c.QueueFree(); }
 
-        var allDbQuests = _main.Content.Quests.Values.OrderBy(q => q.ReqLevel).ToList();
-        var progressById = s.Quests.ToDictionary(q => q.QuestId);
+        foreach (var (key, button) in _quickButtons)
+            button.AddThemeColorOverride("font_color", RepeatableQuestAvailability.CanTake(key, s.Entity, s.Progression) ? UiColors.GoldBright : UiColors.TextDim);
 
         // Tự chọn nhiệm vụ đầu tiên đang làm hoặc có thể nhận để khung Thông Tin không bao giờ trống
         if (string.IsNullOrEmpty(_selectedId) && string.IsNullOrEmpty(_quickGuideKey) && !TanThuRules.IsDone(s.Progression.Repeatable))
             _selectedId = TanThuChainId;
-        if (string.IsNullOrEmpty(_selectedId) && string.IsNullOrEmpty(_quickGuideKey))
-        {
-            var firstActive = allDbQuests.FirstOrDefault(q => progressById.TryGetValue(q.Id, out var p) && !p.TurnedIn);
-            var firstAvail = allDbQuests.FirstOrDefault(q => !progressById.ContainsKey(q.Id));
-            _selectedId = firstActive?.Id ?? firstAvail?.Id ?? allDbQuests.FirstOrDefault()?.Id ?? "story:1";
-        }
+        if (string.IsNullOrEmpty(_selectedId) && string.IsNullOrEmpty(_quickGuideKey)) _selectedId = "story:1";
 
         // 1. Nhiệm Vụ Tân Thủ (từ dữ liệu game thật — luôn hiển thị cả Có thể nhận, Đang làm, Đã xong)
         _treeList.AddChild(ScreenKit.Text("Nhiệm Vụ Tân Thủ:", VlktTheme.FontSmall, UiColors.GoldBright, true));
         AddTanThuChainButton(s);
-        foreach (var q in allDbQuests)
-        {
-            progressById.TryGetValue(q.Id, out var prog);
-            bool selected = _selectedId == q.Id;
-            string prefix;
-            Color col;
-            if (prog != null && prog.TurnedIn) { prefix = "✔ "; col = UiColors.TextDim; }
-            else if (prog != null && prog.Completed) { prefix = "★ "; col = UiColors.Good; }
-            else if (prog != null) { prefix = "▶ "; col = UiColors.GoldBright; }
-            else if (s.Entity.Level >= q.ReqLevel) { prefix = "! "; col = UiColors.Link; }
-            else { prefix = "▸ "; col = UiColors.TextDim; }
-
-            AddTreeButton(q.Id, prefix + q.Title, selected ? UiColors.GoldBright : col, selected);
-        }
 
         // 2-3. Nhiệm Vụ Hoàng Kim / Thế Giới: chuỗi cốt truyện chạy theo JASS (story-quests.json)
         void Chains(string header, int[] ids)
@@ -147,9 +118,11 @@ public partial class QuestLogWindow : GameWindow
                 string id = "story:" + c;
                 int step = StoryQuestRules.GetStep(s.Progression, c);
                 bool selected = _selectedId == id;
-                string prefix = step >= def.Steps ? "✔ " : step > 0 ? "▶ " : s.Entity.Level >= def.Level ? "! " : "▸ ";
-                Color col = step >= def.Steps ? UiColors.TextDim : step > 0 ? UiColors.GoldBright : s.Entity.Level >= def.Level ? UiColors.Link : UiColors.TextDim;
-                AddTreeButton(id, prefix + def.Name, selected ? UiColors.GoldBright : col, selected);
+                bool open = StoryObjectives.CanStart(story, c, s.Progression, s.Entity.Level, s.Entity.ChuyenSinh);
+                string prefix = step >= def.Steps ? "✔ " : step > 0 ? "▶ " : open ? "! " : "▸ ";
+                // Chỉ nhiệm vụ nhận được ngay mới sáng vàng.
+                Color col = open ? UiColors.GoldBright : step > 0 && step < def.Steps ? UiColors.Text : UiColors.TextDim;
+                AddTreeButton(id, prefix + def.Name, col, selected);
             }
         }
         Chains("Nhiệm Vụ Hoàng Kim:", HoangKimChains);
@@ -160,8 +133,6 @@ public partial class QuestLogWindow : GameWindow
             RenderQuickGuide(_quickGuideKey);
         else if (_selectedId == TanThuChainId)
             RenderTanThuChainDetail(s);
-        else if (_main.Content.Quests.TryGetValue(_selectedId, out var dbQuest))
-            RenderRealQuestDetail(dbQuest, progressById.GetValueOrDefault(dbQuest.Id), s);
         else if (_selectedId.StartsWith("story:") && int.TryParse(_selectedId[6..], out int chain))
             RenderStoryDetail(chain, s);
     }
@@ -183,61 +154,16 @@ public partial class QuestLogWindow : GameWindow
         _treeList.AddChild(b);
     }
 
-    private void RenderRealQuestDetail(QuestDefinition q, QuestProgress? prog, PlayerSession s)
-    {
-        _detailBox.AddChild(ScreenKit.Text(q.Title, VlktTheme.FontBody + 2, UiColors.GoldBright, true));
-
-        // Nhãn trạng thái rõ ràng
-        string statusText;
-        Color statusColor;
-        if (prog != null && prog.TurnedIn) { statusText = "Trạng thái: Đã hoàn thành"; statusColor = UiColors.TextDim; }
-        else if (prog != null && prog.Completed) { statusText = "Trạng thái: Đủ điều kiện — Quay lại NPC trả nhiệm vụ!"; statusColor = UiColors.Good; }
-        else if (prog != null) { statusText = "Trạng thái: Đang thực hiện"; statusColor = UiColors.GoldBright; }
-        else if (s.Entity.Level >= q.ReqLevel) { statusText = $"Trạng thái: Có thể nhận ngay (yêu cầu Cấp {q.ReqLevel})"; statusColor = UiColors.Link; }
-        else { statusText = $"Trạng thái: Chưa đủ cấp (cần Cấp {q.ReqLevel})"; statusColor = UiColors.Warn; }
-        _detailBox.AddChild(ScreenKit.Text(statusText, VlktTheme.FontSmall, statusColor, true));
-
-        var npcDef = _main.Content.Npcs.GetValueOrDefault(q.GiverNpcId);
-        string npcName = npcDef?.Name ?? "Sứ Giả Tân Thủ";
-        string zoneName = npcDef != null ? UiTextFormatter.Zone(npcDef.ZoneId) : "Biện Kinh";
-        var npcLbl = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false };
-        string actionHint = prog == null ? "tiếp nhận nhiệm vụ" : prog.Completed ? "trả nhiệm vụ và nhận thưởng" : "báo cáo khi hoàn thành";
-        npcLbl.Text = $"Tới gặp [color=#{UiColors.Hex(UiColors.Good)}][b]{npcName}[/b][/color] ({zoneName}) để {actionHint}.";
-        _detailBox.AddChild(npcLbl);
-
-        var desc = ScreenKit.Text(q.Description, VlktTheme.FontSmall, UiColors.Text, false);
-        desc.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _detailBox.AddChild(desc);
-
-        _detailBox.AddChild(ScreenKit.Text("Mục tiêu:", VlktTheme.FontSmall, UiColors.Accent, true));
-        foreach (var o in q.Objectives)
-        {
-            string key = $"{o.Kind}:{o.TargetId}";
-            int have = prog == null ? 0 : System.Math.Min(prog.Counts.GetValueOrDefault(key, prog.Counts.GetValueOrDefault(o.TargetId, 0)), o.RequiredCount);
-            bool ok = prog != null && (prog.TurnedIn || have >= o.RequiredCount);
-            _detailBox.AddChild(ScreenKit.Text($"  {(ok ? "✔" : "•")} {ObjectiveName(o)}: {have}/{o.RequiredCount}", VlktTheme.FontSmall, ok ? UiColors.Good : UiColors.Text, false));
-        }
-
-        var rew = ScreenKit.Text(RewardText(q, _main.Content), VlktTheme.FontSmall, UiColors.GoldBright, false);
-        rew.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _detailBox.AddChild(rew);
-
-        if (npcDef != null)
-        {
-            var talkBtn = ScreenKit.Small($"Gặp {npcName}", () => _main.Hud.OpenNpcDialog(npcDef.Id), 170);
-            _detailBox.AddChild(talkBtn);
-        }
-    }
-
     private void RenderStoryDetail(int chain, PlayerSession s)
     {
         if (_main.Content.Story?.Chains.TryGetValue(chain, out var def) != true) return;
         int step = StoryQuestRules.GetStep(s.Progression, chain);
         _detailBox.AddChild(ScreenKit.Text(def!.Name, VlktTheme.FontBody + 2, UiColors.GoldBright, true));
+        bool open = StoryObjectives.CanStart(_main.Content.Story!, chain, s.Progression, s.Entity.Level, s.Entity.ChuyenSinh);
         string status = step >= def.Steps ? "Trạng thái: Đã hoàn thành"
             : step > 0 ? $"Trạng thái: Đang làm (bước {step}/{def.Steps})"
-            : s.Entity.Level >= def.Level ? $"Trạng thái: Có thể nhận (yêu cầu Cấp {def.Level})" : $"Trạng thái: Chưa đủ cấp (cần Cấp {def.Level})";
-        _detailBox.AddChild(ScreenKit.Text(status, VlktTheme.FontSmall, step >= def.Steps ? UiColors.TextDim : UiColors.Good, true));
+            : open ? "Trạng thái: Có thể nhận ngay" : "Trạng thái: Chưa nhận được";
+        _detailBox.AddChild(ScreenKit.Text(status, VlktTheme.FontSmall, step >= def.Steps ? UiColors.TextDim : step > 0 || open ? UiColors.Good : UiColors.Warn, true));
         if (step == 0 && def.Npc != "")
         {
             var npcLbl = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false };
@@ -318,13 +244,4 @@ public partial class QuestLogWindow : GameWindow
             _detailBox.AddChild(ScreenKit.Small(hunting ? "Tới bãi quái" : "Về sư môn", () => _main.Net.DoUiAction("su_mon_go", hunting ? "target" : "master"), 180));
         }
     }
-
-    private string ObjectiveName(QuestObjectiveDef o) => o.Kind switch
-    {
-        "kill" => "Hạ " + (_main.Content.Mobs.GetValueOrDefault(o.TargetId)?.Name ?? "quái"),
-        "collect" => "Thu thập " + (_main.Content.Items.GetValueOrDefault(o.TargetId)?.Name ?? "vật phẩm"),
-        "talk" => "Gặp " + (_main.Content.Npcs.GetValueOrDefault(o.TargetId)?.Name ?? "NPC"),
-        "dungeon" => "Hoàn thành " + UiTextFormatter.Dungeon(_main.Content, o.TargetId),
-        _ => "Mục tiêu",
-    };
 }

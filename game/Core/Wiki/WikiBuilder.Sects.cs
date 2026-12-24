@@ -98,10 +98,10 @@ public static partial class WikiBuilder
         return l.Count > 0 ? "Cần " + string.Join(", ", l) : "";
     }
 
-    /// <summary>Mô tả gốc của chiêu, bố cục lại thành dòng như tooltip kỹ năng.</summary>
+    /// <summary>Mô tả gốc của chiêu, bố cục lại thành dòng như tooltip kỹ năng; số đổi theo cấp ghi "cấp 1 → cấp tối đa".</summary>
     private static string SkillText(SkillDefinition k)
     {
-        var layout = SkillDescriptionLayout.Parse(k.Description);
+        var layout = SkillDescriptionLayout.Parse(SkillDescriptionLevels.Compare(k.DescriptionAt(1), k.DescriptionAt(k.MaxLevel)));
         var l = new List<string>();
         if (layout.Flavor.Length > 0) l.Add(layout.Flavor);
         foreach (var b in layout.Blocks)

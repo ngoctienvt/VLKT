@@ -113,7 +113,6 @@
     "maxSockets": 1,
     "buyPriceSilver": 100,
     "sellPriceSilver": 25,
-    "setId": "set_tan_thu",
     "baseModifiers": [
       {
         "source": "item",
@@ -140,7 +139,6 @@
     "maxSockets": 1,
     "buyPriceSilver": 100,
     "sellPriceSilver": 25,
-    "setId": "set_tan_thu",
     "baseModifiers": [
       {
         "source": "item",
@@ -167,7 +165,6 @@
     "maxSockets": 3,
     "buyPriceSilver": 2500,
     "sellPriceSilver": 600,
-    "setId": "set_tang_kiem",
     "baseModifiers": [
       {
         "source": "item",
@@ -199,7 +196,6 @@
     "maxSockets": 3,
     "buyPriceSilver": 2200,
     "sellPriceSilver": 550,
-    "setId": "set_tang_kiem",
     "baseModifiers": [
       {
         "source": "item",
@@ -275,7 +271,6 @@
     "reqLevel": 40,
     "reqChuyenSinh": 10,
     "maxSockets": 5,
-    "setId": "set_viem_de",
     "baseModifiers": [
       {
         "source": "item",
@@ -305,7 +300,6 @@
     "rarity": "Gold",
     "reqLevel": 60,
     "reqChuyenSinh": 0,
-    "setId": "set_kimxa_1",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -330,7 +324,6 @@
     "rarity": "Gold",
     "reqLevel": 60,
     "reqChuyenSinh": 0,
-    "setId": "set_kimxa_1",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -355,7 +348,6 @@
     "rarity": "Gold",
     "reqLevel": 60,
     "reqChuyenSinh": 0,
-    "setId": "set_kimxa_1",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -375,7 +367,6 @@
     "rarity": "Gold",
     "reqLevel": 60,
     "reqChuyenSinh": 0,
-    "setId": "set_kimxa_2",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -400,7 +391,6 @@
     "rarity": "Gold",
     "reqLevel": 60,
     "reqChuyenSinh": 0,
-    "setId": "set_kimxa_2",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -425,7 +415,6 @@
     "rarity": "Gold",
     "reqLevel": 60,
     "reqChuyenSinh": 0,
-    "setId": "set_kimxa_2",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -445,7 +434,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 1,
-    "setId": "set_kimxa_3",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -470,7 +458,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 1,
-    "setId": "set_kimxa_3",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -495,7 +482,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 1,
-    "setId": "set_kimxa_3",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -515,7 +501,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 2,
-    "setId": "set_kimxa_4",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -540,7 +525,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 2,
-    "setId": "set_kimxa_4",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -565,7 +549,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 2,
-    "setId": "set_kimxa_4",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -585,7 +568,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 3,
-    "setId": "set_kimxa_5",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -610,7 +592,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 3,
-    "setId": "set_kimxa_5",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -635,7 +616,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 3,
-    "setId": "set_kimxa_5",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -655,7 +635,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 4,
-    "setId": "set_kimxa_6",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -680,7 +659,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 4,
-    "setId": "set_kimxa_6",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -705,7 +683,6 @@
     "rarity": "Gold",
     "reqLevel": 40,
     "reqChuyenSinh": 4,
-    "setId": "set_kimxa_6",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -725,7 +702,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 5,
-    "setId": "set_kimxa_7",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -750,7 +726,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 5,
-    "setId": "set_kimxa_7",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -775,7 +750,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 5,
-    "setId": "set_kimxa_7",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -795,7 +769,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 6,
-    "setId": "set_kimxa_8",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -820,7 +793,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 6,
-    "setId": "set_kimxa_8",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -845,7 +817,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 6,
-    "setId": "set_kimxa_8",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -865,7 +836,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 7,
-    "setId": "set_kimxa_9",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -890,7 +860,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 7,
-    "setId": "set_kimxa_9",
     "baseModifiers": [
       {
         "source": "kimxa",
@@ -915,7 +884,6 @@
     "rarity": "Platinum",
     "reqLevel": 40,
     "reqChuyenSinh": 7,
-    "setId": "set_kimxa_9",
     "baseModifiers": [
       {
         "source": "kimxa",

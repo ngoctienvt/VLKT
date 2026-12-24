@@ -107,7 +107,7 @@ public sealed class BuffDefinition
     /// <summary>Gắn qua HitBuffs: mỗi modifier tăng độ lớn thêm ModifierPerLevel × cấp kỹ năng (cùng dấu).</summary>
     public double ModifierPerLevel { get; set; }
     public bool ScalesWithLevel => DurationPerLevel != 0 || ControlRatePctPerLevel != 0 || ModifierPerLevel != 0
-        || VictimStatPctMods.Exists(m => m.PctPerLevel != 0);
+        || VictimStatPctMods.Exists(m => m.PctPerLevel != 0) || Modifiers.Exists(m => m.PerLevel != 0);
     public double StealthFadeSeconds { get; set; }
     /// <summary>Bị đánh thường trong AttackedReflectRange (m): phản lại kẻ đánh hệ số × Gân cốt (TLTG Kim Chung Tráo mdsy).</summary>
     public double AttackedReflectGanCotScale { get; set; }

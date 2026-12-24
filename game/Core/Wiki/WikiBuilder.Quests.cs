@@ -66,7 +66,7 @@ public static partial class WikiBuilder
         {
             long last = StoryQuestRules.StepSilver(id, chain.Steps);
             p.Heading("Thưởng").List(
-                $"Mỗi bước: 100 danh vọng và {(first == last ? N(Paid(first)) : $"{N(Paid(first))} đến {N(Paid(last))}")} bạc, kèm kinh nghiệm.",
+                $"Mỗi bước: {PointRate.Of(100)} danh vọng và {(first == last ? N(Paid(first)) : $"{N(Paid(first))} đến {N(Paid(last))}")} bạc, kèm kinh nghiệm.",
                 gold ? $"Xong chuỗi: {KinhMachCatalog.PointsPerGoldenQuest} điểm Kinh Mạch." : "");
         }
         return p;

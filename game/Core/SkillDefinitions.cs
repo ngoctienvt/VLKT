@@ -234,7 +234,9 @@ public sealed class PassiveModDef
     public StatKey Stat { get; set; }
     public double Base { get; set; }
     public double PerLevel { get; set; }
-    public double At(int level) => Base + PerLevel * level;
+    /// <summary>Giá trị riêng từng cấp khi map gốc nhảy bậc không đều (La Hán Trận zxO: 1,1,2,2,3,3,4,4,5,6%); rỗng = Base + PerLevel × cấp.</summary>
+    public List<double> Levels { get; set; } = new();
+    public double At(int level) => Levels.Count > 0 && level > 0 ? Levels[Math.Min(level, Levels.Count) - 1] : Base + PerLevel * level;
 
     /// <summary>
     /// Phần cộng theo chỉ số (map gốc: znK "mỗi 12 Gân cốt +1 Ngoại phòng", zde "+Thân pháp Né tránh"):
@@ -628,6 +630,10 @@ public sealed partial class SkillEffectDef
     public double Duration { get; set; }
     public double ProjectileSpeed { get; set; } = 16.0;
     public double DashDistance { get; set; } = 6.0;
+    /// <summary>Cự li lướt tăng theo cấp: DashDistance + DashDistancePerLevel × cấp (TYVT Đạp Vân Xảo Bộ 250 + 50L wc3).</summary>
+    public double DashDistancePerLevel { get; set; }
+    /// <summary>Chỉ tác động lên mục tiêu mang hệ này (z8c, vd. Phổ Tế Chúng Sinh chỉ gây sát thương lên quái hệ Âm); null = mọi mục tiêu.</summary>
+    public ElementType? OnlyTargetElement { get; set; }
     public bool DashDamages { get; set; }
     public double IgnoreDefensePct { get; set; }
     public double ArmorCompensationCap { get; set; }
@@ -841,7 +847,12 @@ public sealed class SkillDefinition
     public double ManaCost { get; set; } = 20.0;
     public double ManaCostPerLevel { get; set; }
     public double Range { get; set; } = 5.0;
+    /// <summary>Mô tả ở cấp 1. Muốn đúng cấp đang có thì dùng <see cref="DescriptionAt"/>.</summary>
     public string Description { get; set; } = "";
+    /// <summary>Mẫu mô tả có số đổi theo cấp; null = mô tả giống nhau ở mọi cấp.</summary>
+    public SkillDescriptionLevels? DescriptionLevels { get; set; }
+    /// <summary>Mô tả với số liệu của một cấp (chưa học thì xem như cấp 1).</summary>
+    public string DescriptionAt(int level) => DescriptionLevels?.At(level) ?? Description;
     public string IconPath { get; set; } = "";
     public string VfxModelPath { get; set; } = "";
     public int BranchIndex { get; set; }

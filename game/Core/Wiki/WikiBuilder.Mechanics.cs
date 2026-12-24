@@ -157,7 +157,6 @@ public static partial class WikiBuilder
         p.Text("Khi hết sinh lực bạn bị trọng thương. Không mất kinh nghiệm, không rơi đồ.");
         p.List(
             $"Sau {Time(DeathRules.RespawnCountdownSeconds)} bạn tự về thành, đầy sinh lực và nội lực.",
-            c.Db.Items.GetValueOrDefault(DeathRules.ReviveItemId) is { } item ? $"Có {item.Name} trong túi thì đứng dậy ngay tại chỗ." : "",
             $"Đồng đội có chiêu hồi sinh có thể gọi bạn dậy, lời mời giữ {Time(DeathRules.ReviveOfferDuration)}.",
             "Ở Cửu Tầng Yêu Tháp, cả đội cùng ngã thì đồng hồ chỉ còn 30 giây, nên giữ ít nhất một người đứng xa boss.");
         return p;

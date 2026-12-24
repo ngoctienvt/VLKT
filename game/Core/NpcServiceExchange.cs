@@ -34,7 +34,7 @@ public static class NpcServiceExchange
         switch (ring)
         {
             case 1: env.GiveBac(5L * Fh); env.Say("Nhận được 5 vàng!"); break;
-            case 2: env.Prog.ChanKhi += 3000; env.Say("Nhận được 3.000 chân khí!"); break;
+            case 2: EventItemRules.GiveChanKhi(env.Prog, 3000); env.Say($"Nhận được {UiTextFormatter.Number(PointRate.Of(3000))} chân khí!"); break;
             case 3: EventItemRules.GiveStone(env, 2, 3); env.Say("Nhận được 3 Thiên Thạch!"); break;
             case 4: env.GiveExp(2L * DF); env.Say($"Nhận được {ExperienceRate.Of(20)} vạn kinh nghiệm!"); break;
             case 5:
@@ -45,7 +45,7 @@ public static class NpcServiceExchange
                 break;
             case 6: env.GiveItem(env.Rng.Next(162, 165)); env.Say("Nhận được 1 nguyên liệu quý!"); break;
             case 7: env.GiveItem(194); env.Say("Nhận được Trứng Linh Thú - Sơ Cấp!"); break;
-            case 8: env.Prog.AddPoint("cong_trang", Fh); env.Say("Nhận được 1.000 công trạng!"); break;
+            case 8: env.Say($"Nhận được {UiTextFormatter.Number(env.Prog.EarnPoint("cong_trang", Fh))} công trạng!"); break;
         }
         return env.Done();
     }
@@ -96,11 +96,10 @@ public static class NpcServiceExchange
             case 67:
                 env.GiveBac(30L * Fh);
                 env.GiveItem(136);
-                p.HiepNghia = Math.Min(180_000, p.HiepNghia + 100);
-                env.Say("Nhận Gói Quà Tân Tú: 30 vàng, 1 Hạt Giống Tứ Linh, 100 cống hiến bang!");
+                env.Say($"Nhận Gói Quà Tân Tú: 30 vàng, 1 Hạt Giống Tứ Linh, {p.EarnPoint("hiep_nghia", 100)} cống hiến bang!");
                 break;
-            case 68: GiveLarge(300, 200_000, 60_000); env.Say("Nhận Gói Quà Trưởng Thành: 300 vàng, 200.000 chân khí, ngân quỹ bang +60.000!"); break;
-            case 69: GiveLarge(600, 400_000, 100_000); env.Say("Nhận Gói Quà Lịch Luyện: 600 vàng, 400.000 chân khí, ngân quỹ bang +100.000!"); break;
+            case 68: GiveLarge(300, 200_000, 60_000); env.Say($"Nhận Gói Quà Trưởng Thành: 300 vàng, {UiTextFormatter.Number(PointRate.Of(200_000))} chân khí, ngân quỹ bang +60.000!"); break;
+            case 69: GiveLarge(600, 400_000, 100_000); env.Say($"Nhận Gói Quà Lịch Luyện: 600 vàng, {UiTextFormatter.Number(PointRate.Of(400_000))} chân khí, ngân quỹ bang +100.000!"); break;
             case 565: env.GiveItem(193, 10); env.Say("Nhận được 10 Tu Chân Yếu Quyết!"); break;
             default: env.GiveItem(493); env.GiveItem(494); env.Say("Nhận được 1 Hồi Tiên Đơn và 1 Linh Phách Đơn!"); break;
         }
@@ -109,9 +108,22 @@ public static class NpcServiceExchange
         void GiveLarge(int gold, int chanKhi, int fund)
         {
             env.GiveBac((long)gold * Fh);
-            p.ChanKhi += chanKhi;
+            EventItemRules.GiveChanKhi(p, chanKhi);
             p.AddPoint("ngan_quy", fund);
         }
+    }
+
+    /// <summary>be64 (Vân Du Chân Nhân, "Nhận Đồng Hành"): danh vọng đủ 10.000 thì tặng 1 Trứng Linh Thú sơ cấp, mỗi nhân vật một lần.</summary>
+    public const int CompanionGiftSlot = 43, CompanionGiftDanhVong = 10_000;
+    public static RepeatableResult ClaimCompanionEgg(RepeatableQuestEnv env)
+    {
+        string key = GiftKey(CompanionGiftSlot);
+        if (env.Prog.DanhVong < CompanionGiftDanhVong) { env.Say($"Danh vọng chưa đạt yêu cầu ({env.Prog.DanhVong:N0}/{CompanionGiftDanhVong:N0})!"); return env.Done(false); }
+        if (env.Prog.ClaimedRewards.Contains(key)) { env.Say("Mỗi nhân vật chỉ có thể nhận 1 lần!"); return env.Done(false); }
+        if (!env.GiveItem(194)) { env.Say("Không tìm thấy Trứng Linh Thú."); return env.Done(false); }
+        env.Prog.ClaimedRewards.Add(key);
+        env.Say("Bạn nhận được Trứng Linh Thú - Sơ Cấp!");
+        return env.Done();
     }
 
     /// <summary>ctm8r: mọi chuỗi nhiệm vụ đều tới bước cuối.</summary>

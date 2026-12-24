@@ -10,10 +10,10 @@ public static class GatherNodes
 {
     public const double ChannelSeconds = 3.5, MinChannelSeconds = .5;
 
-    /// <summary>z_N: 3,5 giây trừ phần giảm theo Lịch Duyệt và Cuốc Thần Nông, tối thiểu 0,5 giây.</summary>
+    /// <summary>z_N: 3,5 giây trừ phần giảm theo Lịch Duyệt, đồng hành cấp 2 và Cuốc Thần Nông, tối thiểu 0,5 giây.</summary>
     public static double Seconds(ProgressionState p) =>
         Math.Max(MinChannelSeconds, ChannelSeconds - LichDuyetRules.GatherCut(LichDuyetRules.Level(p))
-            - (p.KyTran.CuocThanNong ? KyTranCacRules.CuocCut : 0));
+            - p.CompanionTraining.GatherCutSeconds - (p.KyTran.CuocThanNong ? KyTranCacRules.CuocCut : 0));
 
     /// <summary>Động tác khi thu thập: clip <see cref="Skill.WorkClip"/> phát lặp suốt thời gian thu thập.</summary>
     public static string WorkAnimState(Skill skill) => SkillCastSpec.RepeatClipState(skill.WorkClip, 1);

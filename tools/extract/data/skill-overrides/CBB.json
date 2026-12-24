@@ -176,12 +176,14 @@
                 {
                   "source": "dieu_thu_quyet",
                   "stat": "TangStNgoaiPct",
-                  "value": -0.09
+                  "value": -0.08,
+                  "perLevel": -0.01
                 },
                 {
                   "source": "dieu_thu_quyet",
                   "stat": "NeTranhPct",
-                  "value": -0.15
+                  "value": -0.13,
+                  "perLevel": -0.02
                 },
                 {
                   "source": "dieu_thu_quyet",

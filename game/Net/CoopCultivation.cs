@@ -62,7 +62,7 @@ public partial class CoopNetworkManager
         s.MeditateSeconds += SpiritVeinRules.TickSeconds;
         long gain = SpiritVeinRules.PerTick(WorldHours ?? WorldClock.StartHours);
         EventItemRules.GiveChanKhi(s.Progression, gain);
-        s.MeditateGain += gain;
+        s.MeditateGain += PointRate.Of(gain);
         if (s.PeerId == 1) OnPlayerStateChanged?.Invoke();
     }
 

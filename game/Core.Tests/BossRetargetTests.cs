@@ -5,7 +5,7 @@ using Xunit;
 
 namespace VLKT.Core.Tests;
 
-/// <summary>Boss không dí mãi một người: đổi sang kẻ gần nhất 0,75 giây sau chiêu, và quay sang người gần hơn đang đánh nó khi đuổi hụt.</summary>
+/// <summary>Quái và boss không dí mãi một người: đổi sang kẻ gần nhất 0,75 giây sau chiêu, và quay sang người gần hơn đang đánh nó khi đuổi hụt.</summary>
 public class BossRetargetTests
 {
     private const double Dt = 0.05;
@@ -44,8 +44,10 @@ public class BossRetargetTests
     [InlineData(true, 10, 3, "b")]   // đang đuổi, người đánh gần hơn: quay sang
     [InlineData(true, 10, 12, "a")]  // người đánh ở xa hơn: giữ
     [InlineData(true, 1, 0.5, "a")]  // đang đánh được mục tiêu: giữ
-    [InlineData(false, 10, 3, "a")]  // quái thường: không đổi
-    public void ChasingBoss_TurnsOnACloserAttacker(bool isBoss, double targetX, double attackerX, string expected)
+    [InlineData(false, 10, 3, "b")]  // quái thường theo cùng luật
+    [InlineData(false, 10, 12, "a")]
+    [InlineData(false, 1, 0.5, "a")]
+    public void ChasingMob_TurnsOnACloserAttacker(bool isBoss, double targetX, double attackerX, string expected)
     {
         var ai = new MobAiController { AggroRange = 30, AttackRange = 2 };
         var (boss, a, b) = (Boss(isBoss), Hero("a", targetX), Hero("b", 25));
@@ -56,5 +58,18 @@ public class BossRetargetTests
         ai.OnAttackedBy(b, boss);
         ai.Update(boss, players, Dt, new Random(1));
         Assert.Equal(expected, ai.CurrentTargetId);
+    }
+
+    [Fact]
+    public void ChasingNormalMob_TurnsOnACloserAttacker_WhoOnlyUsesSkills()
+    {
+        var ai = new MobAiController { AggroRange = 30, AttackRange = 2 };
+        var (mob, a, b) = (Boss(isBoss: false), Hero("a", 10), Hero("b", 25));
+        var players = new List<CombatEntity> { a, b };
+        ai.Update(mob, players, Dt, new Random(1));
+        b.X = 3;
+        Assert.False(ai.OnDamagedBy(mob, b, new Random(1), null)); // chỉ nhận sát thương, không có đòn đánh thường
+        ai.Update(mob, players, Dt, new Random(1));
+        Assert.Equal("b", ai.CurrentTargetId);
     }
 }

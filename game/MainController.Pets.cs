@@ -36,11 +36,7 @@ public partial class MainController
         pet.HasMeta(OwnerMeta) && ActorNodeForEntity((string)pet.GetMeta(OwnerMeta)) is { } owner && IsInstanceValid(owner) ? Presentation.Vfx.SkillVfxPlayer.HandOf(owner) : null;
 
     /// <summary>Boss có xác phong ấn được thành Cương Thi.</summary>
-    private bool IsSealBoss(string unitTypeId)
-    {
-        string raw = Content.Mobs.TryGetValue(unitTypeId, out var mob) && !string.IsNullOrEmpty(mob.RawUnitId) ? mob.RawUnitId! : unitTypeId;
-        return CuongThiData.SealTiers.Any(t => t.Unit == raw);
-    }
+    private static bool IsSealBoss(string unitTypeId) => CuongThiData.SealTiers.Any(t => t.Unit == unitTypeId);
 
     private static bool IsCorpseLine(string[] f) => f.Length > 17 && f[1].StartsWith("corpse_", StringComparison.Ordinal);
 

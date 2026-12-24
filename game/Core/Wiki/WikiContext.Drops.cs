@@ -49,7 +49,7 @@ public sealed partial class WikiContext
     {
         page.Heading("Phần thưởng");
         page.Facts(
-            ("Cả đội", r.Party is { } p ? $"{N(p.DanhVong)} danh vọng, {N(p.Silver)} bạc, {p.HoatBat} hoạt bát" : ""),
+            ("Cả đội", r.Party is { } p ? $"{N(PointRate.Of(p.DanhVong))} danh vọng, {N(p.Silver)} bạc, {p.HoatBat} hoạt bát" : ""),
             ("Người kết liễu", string.Join(", ", new[] { r.KillerSilver > 0 ? $"{N(r.KillerSilver)} bạc" : "" }
                 .Concat(r.Stones.Select(s => $"{s.Min} đến {s.Max} {StoneName(s.Slot)}")).Where(s => s.Length > 0))));
         foreach (var g in r.Gear)

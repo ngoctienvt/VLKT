@@ -187,7 +187,7 @@ public partial class MainController : Node3D
         Content = ContentDatabase.LoadFromDirectory(contentDir);
         if (Content.Sandbox is { } data)
             GD.Print($"[Sandbox] units={data.Units.Count} shop={data.Npc.ShopSlots.Count} journal={data.Quests.Length}");
-        GD.Print($"[VLKT] Content loaded: {Content.Sects.Count} sects, {Content.Skills.Count} skills, {Content.Items.Count} items, {Content.Mobs.Count} mobs, {Content.Dungeons.Count} dungeons (hash={Content.ContentHash})");
+        GD.Print($"[VLKT] Content loaded: {Content.Sects.Count} sects, {Content.Skills.Count} skills, {Content.Items.Count} items, {Content.Sandbox?.Units.Count ?? 0} mobs, {Content.Dungeons.Count} dungeons (hash={Content.ContentHash})");
 
         World = new WorldManager { Name = "WorldManager" };
         AddChild(World);
@@ -328,45 +328,69 @@ public partial class MainController : Node3D
         Net.OnEventNpcsChanged += list => World.SetEventNpcs(list.Select(n =>
         {
             var u = Content.Sandbox?.Units.GetValueOrDefault(n.RawUnitId);
-            return (n.Id, n.RawUnitId, n.Name, n.X, n.Z, u?.GlbRel, u?.ModelScale > 0 ? (float)u.ModelScale : 1f);
+            string? model = EventNpcModels.Of(n.RawUnitId) ?? u?.GlbRel;
+            return (n.Id, n.RawUnitId, n.Name, n.X, n.Z, model, u?.ModelScale > 0 ? (float)u.ModelScale : 1f, n.Scale);
         }).ToList());
         int activeLocalStageVoteId = -1;
         string activeLocalStageVoteTitle = "";
         bool localPlayerAgreedVote = false;
+        int stageVoteAgreed = 0, stageVoteTotal = 0, stageVoteSeconds = 0;
+        string StageVoteCountdown() => $"\nTự chuyển sau {stageVoteSeconds} giây.";
+        string StageVotePrompt() => (localPlayerAgreedVote
+            ? $"Bạn đã đồng ý sang {activeLocalStageVoteTitle}.\nĐang chờ đồng đội xác nhận ({stageVoteAgreed}/{stageVoteTotal})..."
+            : stageVoteTotal <= 1
+                ? $"Bạn có muốn chuyển sang {activeLocalStageVoteTitle} không?\n(Hãy kiểm tra đã nhặt hết vật phẩm chưa)"
+                : $"Đề nghị chuyển sang {activeLocalStageVoteTitle}.\nChuyển ngay khi tất cả đồng ý ({stageVoteAgreed}/{stageVoteTotal}).") + StageVoteCountdown();
+        // Đếm ngược chỉ để hiển thị; chủ phòng mới là bên quyết định lúc chuyển ải.
+        var stageVoteClock = new Godot.Timer { Name = "StageVoteClock", WaitTime = 1.0 };
+        AddChild(stageVoteClock);
+        void StopStageVotePrompt() { activeLocalStageVoteId = -1; stageVoteClock.Stop(); }
+        stageVoteClock.Timeout += () =>
+        {
+            stageVoteSeconds = Math.Max(0, stageVoteSeconds - 1);
+            ConfirmDialog.UpdatePrompt(StageVotePrompt(), yesDisabled: localPlayerAgreedVote ? true : null);
+        };
         Net.OnDungeonStageVoteStarted += (voteId, initiator, nextStageName, agreed, total) =>
         {
             activeLocalStageVoteId = voteId;
             activeLocalStageVoteTitle = nextStageName;
             localPlayerAgreedVote = false;
-            string prompt = total <= 1
-                ? $"Bạn có muốn chuyển sang {nextStageName} không?\n(Hãy kiểm tra đã nhặt hết vật phẩm chưa)"
-                : $"{initiator} đề nghị chuyển sang {nextStageName}.\nCần tất cả thành viên đồng ý để chuyển ải ({agreed}/{total}).";
+            (stageVoteAgreed, stageVoteTotal, stageVoteSeconds) = (agreed, total, (int)DungeonStageVote.AutoAdvanceSeconds);
+            stageVoteClock.Start();
             ConfirmDialog.Ask(
-                prompt,
+                total <= 1 ? StageVotePrompt() : $"{initiator} đề nghị chuyển sang {nextStageName}.\nChuyển ngay khi tất cả đồng ý ({agreed}/{total}).{StageVoteCountdown()}",
                 onYes: () =>
                 {
                     localPlayerAgreedVote = true;
                     if (total > 1)
-                        ConfirmDialog.UpdatePrompt($"Bạn đã đồng ý sang {nextStageName}.\nĐang chờ đồng đội xác nhận ({Math.Min(agreed + 1, total)}/{total})...", yesDisabled: true, yesText: "Đã đồng ý");
+                    {
+                        stageVoteAgreed = Math.Min(stageVoteAgreed + 1, total);
+                        ConfirmDialog.UpdatePrompt(StageVotePrompt(), yesDisabled: true, yesText: "Đã đồng ý");
+                    }
                     Net.SendDungeonStageVoteResponse(voteId, true);
                 },
                 yesText: "Đồng ý",
-                onNo: () => Net.SendDungeonStageVoteResponse(voteId, false),
+                onNo: () =>
+                {
+                    StopStageVotePrompt(); // hộp thoại này đã đóng, đừng ghi đè hộp thoại khác mở sau đó
+                    Net.SendDungeonStageVoteResponse(voteId, false);
+                },
                 noText: total <= 1 ? "Ở lại nhặt đồ" : "Từ chối",
                 closeOnYes: total <= 1);
         };
         Net.OnDungeonStageVoteUpdated += (voteId, agreed, total) =>
         {
             if (voteId != activeLocalStageVoteId) return;
-            string prompt = localPlayerAgreedVote
-                ? $"Bạn đã đồng ý sang {activeLocalStageVoteTitle}.\nĐang chờ đồng đội xác nhận ({agreed}/{total})..."
-                : $"Đề nghị chuyển sang {activeLocalStageVoteTitle}.\nCần tất cả thành viên đồng ý để chuyển ải ({agreed}/{total}).";
-            ConfirmDialog.UpdatePrompt(prompt, yesDisabled: localPlayerAgreedVote ? true : null);
+            (stageVoteAgreed, stageVoteTotal) = (agreed, total);
+            ConfirmDialog.UpdatePrompt(StageVotePrompt(), yesDisabled: localPlayerAgreedVote ? true : null);
         };
         Net.OnDungeonStageVoteEnded += (voteId, approved, reason) =>
         {
-            if (voteId == activeLocalStageVoteId) activeLocalStageVoteId = -1;
-            ConfirmDialog.CloseIfOpen();
+            if (voteId == activeLocalStageVoteId)
+            {
+                StopStageVotePrompt();
+                ConfirmDialog.CloseIfOpen();
+            }
             if (!approved && !string.IsNullOrWhiteSpace(reason))
                 ToastService.Show(reason, ToastKind.Warn);
         };
@@ -518,6 +542,9 @@ public partial class MainController : Node3D
                 : cmdArgs.Contains("seamless") ? "seamless"
                 : cmdArgs.Contains("terrain") ? "terrain"
                 : cmdArgs.Contains("lighting") ? "lighting"
+                : cmdArgs.Contains("npcs") ? "npcs"
+                : cmdArgs.Contains("rebirth") ? "rebirth"
+                : cmdArgs.Contains("dungeon-clock") ? "dungeon-clock"
                 : cmdArgs.Contains("boss-dps") ? "boss-dps"
                 : cmdArgs.Contains("weapons") ? "weapons"
                 : cmdArgs.Contains("hpbars") ? "hpbars"
@@ -1331,6 +1358,7 @@ public partial class MainController : Node3D
             {
                 var ctx = new VLKT.Presentation.OverheadContext(_localPeerKey, _selectedEntityId, HoverKey, _localLevel, _localPos);
                 VLKT.Presentation.ActorOverhead.Update(node, kind, key, name, level, chuyenSinh, hp, maxHp, isBoss, ctx, element);
+                if (kind == "P") VLKT.Presentation.ActorOverhead.SetRank(node, f.Length > 17 && int.TryParse(f[17], out int rank) ? rank : 0);
                 if (key == _localPeerKey) UpdateLocalOverheadExtras(node);
             }
         }
@@ -1462,10 +1490,7 @@ public partial class MainController : Node3D
     private UnitModelMeta? MobModelMeta(string unitTypeId)
     {
         if (string.IsNullOrEmpty(unitTypeId)) return null;
-        if (!_unitModels.TryGetValue(unitTypeId, out var meta)
-            && Content.Mobs.TryGetValue(unitTypeId, out var mobDef) && !string.IsNullOrWhiteSpace(mobDef.RawUnitId))
-            _unitModels.TryGetValue(mobDef.RawUnitId, out meta);
-        return meta != null && !string.IsNullOrWhiteSpace(meta.Glb) ? meta : null;
+        return _unitModels.TryGetValue(unitTypeId, out var meta) && !string.IsNullOrWhiteSpace(meta.Glb) ? meta : null;
     }
 
     /// <summary>File GLB (tính từ data/raw/models) của người chơi, đồng hành hoặc quái.</summary>
@@ -1484,6 +1509,7 @@ public partial class MainController : Node3D
         if (kind == "C")
         {
             // Standard VLKT companion/pet model (Linh Nhi), or specific pet unitTypeId if provided
+            if (CompanionSpecies.FromLook(unitTypeId) is { } species) return species.Model;
             if (PetLookModel(unitTypeId) is { } lookGlb) return lookGlb;
             if (!string.IsNullOrEmpty(unitTypeId) && _unitModels.TryGetValue(unitTypeId, out var petMeta) && !string.IsNullOrWhiteSpace(petMeta.Glb))
                 return petMeta.Glb;

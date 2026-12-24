@@ -17,12 +17,18 @@ public static class SkillTooltip
     private static readonly Regex Numbers = new(@"\(\s*\d[^()]*\)\s*%|\d+(?:[.,]\d+)?\s*%?", RegexOptions.CultureInvariant);
 
     private const string CText = "e9eee6", CDim = "9fb5b0", CNum = "ffd75e", CRule = "35615a",
-        CProc = "d9a6ff", CGroup = "7fd8c0", CMatTich = "f0a0ff", CNote = "8fa39f";
+        CProc = "d9a6ff", CGroup = "7fd8c0", CMatTich = "f0a0ff", CNote = "8fa39f", CNext = "73eb85";
+
+    /// <summary>Số đứng sau mũi tên là của cấp kế tiếp: tô xanh thay vì vàng.</summary>
+    private static readonly Regex NextNumbers = new(Regex.Escape(SkillDescriptionLevels.Arrow.TrimStart()) + @"\[color=#" + CNum + @"\]", RegexOptions.CultureInvariant);
 
     /// <param name="status">Các dòng trạng thái đã tô màu (BBCode), in sau đường kẻ cuối; có thể rỗng.</param>
-    public static string Build(SkillDefinition k, int level, CombatEntity e, string? hotkey, string status)
+    /// <param name="showNext">Ghi kèm số của cấp kế tiếp ("350% → 440%") khi đã học và chưa tối đa.</param>
+    public static string Build(SkillDefinition k, int level, CombatEntity e, string? hotkey, string status, bool showNext = false)
     {
-        var layout = SkillDescriptionLayout.Parse(k.Description);
+        bool next = showNext && level > 0 && level < k.MaxLevel;
+        string text = k.DescriptionAt(level);
+        var layout = SkillDescriptionLayout.Parse(next ? SkillDescriptionLevels.Compare(text, k.DescriptionAt(level + 1)) : text);
         var sb = new StringBuilder();
         sb.Append($"[font_size={VlktTheme.FontSmall + 1}]");
 
@@ -38,7 +44,7 @@ public static class SkillTooltip
         {
             Rule(sb);
             sb.Append(Stat("Hồi chiêu", $"{k.CooldownFor(e):0.#} giây"));
-            sb.Append("    ").Append(Stat("Nội lực", $"{k.ManaAtLevel(System.Math.Max(1, level)):0}"));
+            sb.Append("    ").Append(Stat("Nội lực", ManaText(k, level, next)));
             if (k.Range > 0) sb.Append("    ").Append(Stat("Tầm", $"{k.Range:0.#}"));
             if (!string.IsNullOrEmpty(hotkey)) sb.Append("    ").Append(Stat("Phím", hotkey!));
             sb.Append('\n');
@@ -50,7 +56,7 @@ public static class SkillTooltip
             if (block.IsProc)
             {
                 Rule(sb);
-                sb.Append($"[b][color=#{CProc}]✦ {Esc(block.Title)}[/color][/b]  [color=#{CDim}]tỉ lệ phát động[/color] [b][color=#{CNum}]{Esc(block.Chance!)}[/color][/b]\n");
+                sb.Append($"[b][color=#{CProc}]✦ {Esc(block.Title)}[/color][/b]  [color=#{CDim}]tỉ lệ phát động[/color] [b][color=#{CNum}]{Highlight(block.Chance!)}[/color][/b]\n");
             }
             else if (block.Title.Length > 0)
                 sb.Append($"[b][color=#{CGroup}]{Esc(block.Title)}:[/color][/b]\n");
@@ -73,6 +79,12 @@ public static class SkillTooltip
         return sb.ToString().TrimEnd('\n');
     }
 
+    private static string ManaText(SkillDefinition k, int level, bool next)
+    {
+        string now = $"{k.ManaAtLevel(System.Math.Max(1, level)):0}", then = $"{k.ManaAtLevel(level + 1):0}";
+        return next && now != then ? now + SkillDescriptionLevels.Arrow + then : now;
+    }
+
     /// <summary>Màu theo nhóm loại: tấn công đỏ cam, bị động ngọc bích, phòng thủ xanh lam, khống chế/hỗ trợ tím nhạt.</summary>
     public static string CategoryColor(string category, bool passive)
     {
@@ -90,7 +102,8 @@ public static class SkillTooltip
 
     /// <summary>Tô vàng các con số / tỉ lệ (350%, 15 giây, (7 + cấp)%) để mắt bắt được ngay.</summary>
     public static string Highlight(string text) =>
-        Numbers.Replace(Esc(text), m => $"[color=#{CNum}]{m.Value}[/color]");
+        NextNumbers.Replace(Numbers.Replace(Esc(text), m => $"[color=#{CNum}]{m.Value}[/color]"),
+            m => $"{SkillDescriptionLevels.Arrow.TrimStart()}[color=#{CNext}]");
 
     /// <summary>Chặn ký tự '[' trong mô tả gốc bị hiểu là thẻ BBCode.</summary>
     public static string Esc(string s) => s.Replace("[", "[lb]");

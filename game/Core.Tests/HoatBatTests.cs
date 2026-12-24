@@ -53,10 +53,10 @@ public class HoatBatTests
                 Assert.True(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
                 Assert.True(chest.Claim(p, inv, Db, 1, out var msg), msg);
             }
-            Assert.Equal((cycle, (3 - cycle) * 1500 + 40), (p.HoatBatCycles, p.HoatBat));
+            Assert.Equal((cycle, (3 - cycle) * 1500 + 40 + 10 * cycle), (p.HoatBatCycles, p.HoatBat));
             Assert.Equal(1, HoatBatRules.NextMilestone(p, Db.NpcCatalog)!.Value.index);
         }
-        Assert.Equal(4540, p.TotalHoatBat);
+        Assert.Equal(4570, p.TotalHoatBat);   // mỗi vòng thêm 10 quà Lịch Duyệt cấp 2
         Assert.Equal(45, p.HeroMedalsPending);
         Assert.Equal(3 * 305, inv.Gold);
         Assert.False(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
@@ -65,7 +65,7 @@ public class HoatBatTests
     [Fact]
     public void NextCycleGivesLichDuyetGiftButEnteringMatchDoesNot()
     {
-        var p = new ProgressionState { ChuyenSinh = 5, HoatBat = 1510 };   // 500 điểm Lịch Duyệt + 15: cấp 5
+        var p = new ProgressionState { ChuyenSinh = 5, HoatBat = 1510 };   // 500 điểm Lịch Duyệt + 60: cấp 5
         p.EnterActivityMatch(Guid.NewGuid());
         Assert.Equal(1510, p.HoatBat);
         Assert.Equal(25, HoatBatRules.StartNextCycle(p));
@@ -171,8 +171,9 @@ public class HoatBatTests
     {
         var p = new ProgressionState { HoatBat = 120, TotalHoatBat = 3400, ChuyenSinh = 2 };
         var e = new CombatEntity { Name = "A", Level = 90 };
-        var row = ChienTichRow.Build(e, p, 3 * 3600 + 7 * 60 + 5);
+        var row = ChienTichRow.Build(e, p, 4000, 3 * 3600 + 7 * 60 + 5);
         Assert.Equal((120, 3400L, 2), (row.HoatBat, row.TotalHoatBat, row.ChuyenSinh));
+        Assert.Equal(4000, row.Power);
         Assert.Equal("3h7", row.PlayTimeText);
         var json = System.Text.Json.JsonSerializer.Serialize(new[] { row });
         Assert.Equal(row, System.Text.Json.JsonSerializer.Deserialize<ChienTichRow[]>(json)![0]);

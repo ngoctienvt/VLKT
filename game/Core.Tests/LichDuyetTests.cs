@@ -18,7 +18,7 @@ public class LichDuyetTests
         var p = new ProgressionState { ChuyenSinh = 2, DungeonClears = 7, TotalHoatBat = 1299 };
         p.Repeatable.SuMonPoints = 40;
         p.Repeatable.DaTauMilestone = 3;
-        Assert.Equal(200 + 14 + 12 + 40 + 75, LichDuyetRules.Score(p));
+        Assert.Equal(200 + 28 + 51 + 80 + 150, LichDuyetRules.Score(p));
 
         var max = new ProgressionState { ChuyenSinh = int.MaxValue, DungeonClears = int.MaxValue, TotalHoatBat = long.MaxValue };
         max.Repeatable.SuMonPoints = max.Repeatable.DaTauMilestone = int.MaxValue;
@@ -102,8 +102,8 @@ public class LichDuyetTests
         }
         var low = Claim(0, 0);
         Assert.Equal(0, low.medals);
-        Assert.Equal((1, low.flames), Claim(7, 0));       // 706 điểm: cấp 6
-        Assert.Equal((1, low.flames + 1), Claim(12, 25)); // 1256 điểm: cấp 8
+        Assert.Equal((1, low.flames), Claim(7, 0));       // 724 điểm: cấp 6
+        Assert.Equal((1, low.flames + 1), Claim(12, 25)); // 1324 điểm: cấp 8
     }
 
     [Fact]

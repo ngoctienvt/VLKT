@@ -6,6 +6,7 @@ import {buildRings} from './shop-rings.mjs';
 import {bindShopResources} from './shop-resources.mjs';
 import {applyActivityCycleTexts} from './activity-cycle-texts.mjs';
 import {removeVipTexts} from './remove-vip-texts.mjs';
+import {removeRebirthCapTexts} from './remove-rebirth-cap-texts.mjs';
 import {applySuMonExchange,applyYeuQuyetCosts} from './yeu-quyet-costs.mjs';
 import {mobElement} from './mob-elements.mjs';
 import fs from 'node:fs';
@@ -60,14 +61,18 @@ function build(){
     // A creature without a map level would silently become level 1.
     assert(u.isObject || u.isStaticDummy || Number.isInteger(u.rawLevel),`No level: ${u.unitId}`);
     assert(/^[a-zA-Z0-9]{4}$/.test(u.unitId) && u.name && u.maxHp>0,u.unitId);
-    if(!u.isStaticDummy) assert(drops.has(u.dropTableId),u.unitId);
+    // Các bảng rơi chung theo cấp trong bản dump cũ không có trong map gốc: bỏ, chỉ giữ bảng của phụ bản.
+    if(!drops.has(u.dropTableId)) u.dropTableId='';
   }
-  for(const m of game('mobs'))assert(units.has(m.rawUnitId),m.id);
   const items=index(game('items'),'id'), mapItems=index(raw('item-catalog-decoded'),'itemId');
   const clean=s=>s.replace(/\|c[0-9a-f]{8}|\|r/gi,'').trim().normalize('NFC').toLowerCase().replace(/\s+-\s+/g,' ');
   const matches=name=>[...items.values()].filter(i=>clean(i.name)===clean(name)).map(i=>i.id);
   const npc=raw('npc-catalog-decoded'), legacy=game('npc-catalog');
   const plain=s=>s.replace(/\|c[0-9a-f]{8}|\|r/gi,'').replace(/\|n/g,'\n').trim();
+  // Saves here keep the whole bag, so the original "not kept when saving" lines would be false.
+  const itemText=s=>plain(s).split('\n').filter(line=>!/không bảo lưu khi save/i.test(line)).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  // These old items carry texts written for their own rules (amounts, use limits, towns).
+  const ownText=/^(pot|km|scroll)_/;
   const counts=new Map();
   for(const row of mapItems.values()) counts.set(clean(row.name),(counts.get(clean(row.name))??0)+1);
   const additions=[];
@@ -98,9 +103,10 @@ function build(){
                 : 'war3mapImported/Item_ruongvatpham.glb';
       // Never leave an imported item without a texture. A missing source asset
       // uses the neutral item icon and is reported by the extraction audit.
-      additions.push({id:runtimeId,name:plain(name),description:plain(tooltip),iconPath:icon||'icons/items/generic.png',dropModelPath,dropModelScale:baseItemCode === 'I07C' ? 0.42 : 0.85});
+      additions.push({id:runtimeId,name:plain(name),description:itemText(tooltip),iconPath:icon||'icons/items/generic.png',dropModelPath,dropModelScale:baseItemCode === 'I07C' ? 0.42 : 0.85});
     }
-    return {itemId,name:plain(name),runtimeId};
+    const old=items.get(runtimeId);
+    return {itemId,name:plain(name),runtimeId,...(old && !ownText.test(runtimeId) && itemText(tooltip) ? {description:itemText(tooltip)} : {})};
   });
   const byMap=index(links,'itemId');
   index(links,'runtimeId');
@@ -476,6 +482,7 @@ function build(){
   assert.equal(recovery.filter(Boolean).length,19);
   applyActivityCycleTexts(npc);
   removeVipTexts(npc);
+  removeRebirthCapTexts(npc);
   applyYeuQuyetCosts(npc);
   applySuMonExchange(npc);
   const packageText=JSON.stringify({version:8,recovery,materialNames,craftedGear,gearPools:crafting.pools,legacyGear,tierGear,assassinWeapons,thaiHu,rings,potions,stealItems,additions,units:Object.fromEntries(units),npc,links,quests,

@@ -49,7 +49,7 @@ public class GuildRankTests
         var inv = new Inventory();
         Assert.True(reward.Claim(p, inv, db, 1, out string message), message);
         Assert.Equal(1, inv.Bag.Single(i => i.ItemId == item).Quantity);
-        Assert.Equal(100, p.HiepNghia);
+        Assert.Equal(200, p.HiepNghia);
     }
 
     [Theory]

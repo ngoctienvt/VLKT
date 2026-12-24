@@ -225,7 +225,8 @@ public static class ExplorationRules
                 if (have > int.MaxValue - ChestMaterials) { message = "Kho nguyên liệu đã đầy."; return false; }
                 p.CraftResources[key] = have + ChestMaterials;
                 env.GiveBac(ChestSilver);
-                message = $"Nhận {ChestSilver} bạc và {ChestMaterials} {materialName(skill.Key, tier)}.";
+                env.Inv.AddItem(DeathRules.ReviveItemId, RevivePillSources.PerHiddenChest);
+                message = $"Nhận {ChestSilver} bạc, {ChestMaterials} {materialName(skill.Key, tier)} và {RevivePillSources.PerHiddenChest} Hồi Sinh Đan.";
                 break;
             case DiscoverySpot.Cave:
                 p.Exploration.Pages++;
@@ -233,7 +234,7 @@ public static class ExplorationRules
                 break;
             default:
                 env.GiveDanhVong(HermitDanhVong);
-                message = $"{spot.Name} gật đầu hài lòng. Nhận {HermitDanhVong} danh vọng.";
+                message = $"{spot.Name} gật đầu hài lòng. Nhận {PointRate.Of(HermitDanhVong)} danh vọng.";
                 break;
         }
         p.Exploration.Found.Add(spot.Id);

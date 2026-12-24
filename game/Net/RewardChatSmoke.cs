@@ -7,7 +7,7 @@ using VLKT.Core;
 
 namespace VLKT.Net;
 
-/// <summary>Tạo thưởng thật (trả nhiệm vụ, hạ boss, hạ quái) để "ui-capture audit only=chat" chụp và kiểm khung chat.</summary>
+/// <summary>Tạo thưởng thật (hạ boss, hạ quái, vượt ải) để "ui-capture audit only=chat" chụp và kiểm khung chat.</summary>
 public partial class CoopNetworkManager
 {
     /// <summary>Trả về các lỗi tìm thấy; rỗng là đạt.</summary>
@@ -20,14 +20,21 @@ public partial class CoopNetworkManager
         var s = Sessions[1];
         s.Entity.Invulnerable = true;
 
-        var quest = Content.Quests.Values.OrderByDescending(q => q.RewardItems.Count).ThenByDescending(q => q.RewardGold).First();
-        s.Quests.RemoveAll(q => q.QuestId == quest.Id);
-        s.Quests.Add(new QuestProgress { QuestId = quest.Id, Completed = true });
-        DoUiAction("turnin", quest.Id);
-        CheckOnly("trả nhiệm vụ", $"Nhiệm vụ {quest.Title}: nhận ");
+        // Mở rộng: Tinh Anh sự kiện có 20% cho Hồi Sinh Đan, rương ẩn luôn cho 1 viên.
+        int Pills() => s.Inventory.CountOf(DeathRules.ReviveItemId);
+        int kills = 0, pills = Pills();
+        for (; kills < 200 && Pills() == pills; kills++)
+            HandleMobKilled(s, new CombatEntity { Id = $"elite_demo_{kills}", UnitTypeId = "n0DY", Name = "★ Tinh Anh Thử", IsElite = true, Level = 90, X = s.Entity.X, Z = s.Entity.Z });
+        GD.Print($"[RevivePill] Tinh Anh cho đan sau {kills} con");
+        if (Pills() != pills + 1) errors.Add("Tinh Anh sự kiện không cho Hồi Sinh Đan");
+        ClaimDiscovery(s, new DiscoverySpot("demo_ruong", "bien_kinh", DiscoverySpot.Chest, "Rương ẩn thử", s.Entity.X, s.Entity.Z, null));
+        GD.Print($"[RevivePill] {string.Join(" | ", lines.TakeLast(2).Select(l => l.Text))}");
+        if (Pills() != pills + 2) errors.Add("Rương ẩn không cho Hồi Sinh Đan");
+        lines.Clear();
 
-        var mapBoss = Mobs.Values.Select(m => m.entity).First(m => m.IsBoss && m.IsAlive && Content.DropTables.ContainsKey(m.DropTableId));
-        KillBoss("boss bản đồ", mapBoss);
+        const string summonUnit = "n0DY";
+        KillBoss("boss triệu hồi", new CombatEntity { Id = "summon_demo", UnitTypeId = summonUnit, Name = "Boss Triệu Hồi Thử", IsBoss = true, Level = 90,
+            DropTableId = Content.Sandbox!.Units[summonUnit].DropTableId, X = s.Entity.X, Z = s.Entity.Z });
         // Boss thế giới có thêm bạc, đá và đồ theo bảng thưởng riêng, trả ở nhiều chỗ.
         string unit = Content.WorldBosses!.KillRewards.First(r => r.Value.Party != null && r.Value.KillerSilver > 0).Key;
         var worldBoss = new CombatEntity { Id = $"wb_{unit}_999999", UnitTypeId = unit, Name = "Boss Thế Giới Thử", IsBoss = true, Level = 90, X = s.Entity.X, Z = s.Entity.Z };
@@ -45,7 +52,15 @@ public partial class CoopNetworkManager
         BroadcastChatAll("[Phụ Bản]", "Đã vượt qua Tàng Kiếm ải 1! Hãy nhặt hết vật phẩm rồi đối thoại với Sứ Giả Chuyển Ải.");
         BroadcastChatAll(ChatFeed.EventSender, "[ Boss Thế Giới ] Như Hoa xuất hiện tại Phục Ngưu Sơn !");
         BroadcastChatAll(s.Entity.Name, "Đi boss [b]không[/b] mọi người?");
-        ResultDrops = "Thất Tinh Long Uyên Kiếm, Thiên Thạch Tinh Thạch ×12, Bảo Rương Tử Quang Các ×3, Hoàng Kim Lệnh";
+        ResultRewards = [.. Content.DropTables["drop_tl_sub_co_quan"].Entries.Select(e => e.ItemId).Distinct().Where(Content.Items.ContainsKey)
+                .Select((id, i) => new RewardEntry(id, Content.Items[id].Name, i + 1, Dropped: i % 4 == 3))];
+        var run = new DungeonDamageMeter();
+        var tag = new DamageTag(DamageOrigin.Skill, "", ElementMult: 1.25);
+        run.Record(s.PlayerId, s.Entity.Name, 38_400_000, tag, 0);
+        run.Record("b", "Hoa Mộc Lan Tiên Tử Ngàn Năm", 21_700_000, tag with { ElementMult = 1 }, 4);
+        run.Record("c", "Phong", 9_300_000, tag with { ElementMult = .75 }, 8);
+        run.Join("d", "Lan");
+        ResultDamage = run.Snapshot();
         return errors;
 
         void KillBoss(string what, CombatEntity boss)

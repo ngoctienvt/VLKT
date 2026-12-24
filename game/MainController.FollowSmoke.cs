@@ -10,6 +10,20 @@ namespace VLKT;
 
 public partial class MainController
 {
+    /// <summary>ui-capture after ngoaihinh species: xếp cả 23 loài đồng hành thành lưới quanh nhân vật để soát hình và cỡ.</summary>
+    internal void ShowCompanionSpecies()
+    {
+        for (int i = 0; i < CompanionSpecies.All.Count; i++)
+        {
+            var s = CompanionSpecies.All[i];
+            var node = CreateActorVisual("C_species_" + s.Type, "C", s.Name, "", 0, "look_" + s.Type, false, 270, 0);
+            node.Position = _localPos + new Vector3((i % 8 - 3.5f) * 2.3f, 0, (i / 8 - 1) * 3f);
+            _actorsRoot.AddChild(node);
+            Presentation.ActorAnimator.FindAnimationPlayer(node);
+            GD.Print($"[SPECIES] {s.Type} {s.Name}: {ActorModelPath("C", "", "look_" + s.Type)}");
+        }
+    }
+
     /// <summary>
     /// mob-attack-smoke follow=n002: người chơi chạy qua lại ở tốc độ cao, đo đồng hành và Cương Thi có bám kịp không,
     /// clip đi/đứng đang phát có khớp với chuyển động vẽ trên màn hình không và có nháy không.

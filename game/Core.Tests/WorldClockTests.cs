@@ -126,7 +126,7 @@ public class WorldClockTests
         var trade = new StrangerChoice { Cost = 800, Outcomes = { new StrangerOutcome { Silver = 300, DanhVong = 40, Materials = 5, LoseHpPct = 40 } } };
         Assert.True(RoadEventRules.CanAfford(env, trade));
         RoadEventRules.Resolve(env, trade);
-        Assert.Equal((9500L, 40, 5), (Bac(), env.Prog.DanhVong, env.Prog.CraftResources.Values.Sum()));
+        Assert.Equal((9500L, 80, 5), (Bac(), env.Prog.DanhVong, env.Prog.CraftResources.Values.Sum()));
         Assert.Equal(1, env.Hero.CurrentHp);
         RoadEventRules.Resolve(env, new StrangerChoice { Outcomes = { new StrangerOutcome { Heal = true } } });
         Assert.Equal(env.Hero.GetEffectiveStats().MaxHp, env.Hero.CurrentHp);

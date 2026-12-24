@@ -5,8 +5,8 @@ namespace VLKT.Core;
 /// </summary>
 public sealed record ChienTichRow(string Name, int Level, int ChuyenSinh, long Power, int PlaySeconds, int HoatBat, long TotalHoatBat)
 {
-    public static ChienTichRow Build(CombatEntity e, ProgressionState p, int playSeconds) =>
-        new(e.Name, e.Level, Math.Max(e.ChuyenSinh, p.ChuyenSinh), CombatPowerCalculator.Calculate(e.GetEffectiveStats(), p),
+    public static ChienTichRow Build(CombatEntity e, ProgressionState p, long power, int playSeconds) =>
+        new(e.Name, e.Level, Math.Max(e.ChuyenSinh, p.ChuyenSinh), power,
             playSeconds, p.HoatBat, Math.Max(p.TotalHoatBat, p.HoatBat));
 
     /// <summary>Cột TG gốc: "{giờ}h{phút}".</summary>

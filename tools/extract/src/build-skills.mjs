@@ -7,6 +7,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { applyDescriptionFix } from './jass/description-levels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const OVR_DIR = path.join(ROOT, 'tools/extract/data/skill-overrides');
@@ -40,6 +41,10 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
     const mana = slot.levelUp?.mana?.perLevel;
     const cd = slot.levelUp?.cooldown?.perLevel;
     const passive = !!o.passive;
+    // Chữ mô tả là của map; số nào lệch JASS thì override ghi descriptionFix (xem applyDescriptionFix).
+    const desc = o.descriptionFix
+      ? applyDescriptionFix(o.description ?? clean(slot.descriptionL1), o.description == null ? slot.descriptionLevels : null, o.descriptionFix)
+      : { description: o.description ?? clean(slot.descriptionL1), levels: o.description == null ? slot.descriptionLevels : null };
     const def = {
       id: idOf(slot.slot), name: slot.name, sectId: ovr.sectId, branch: ovr.branchId,
       hotkey: passive ? '' : slot.hotkey, slot: slot.slot, maxLevel: 10,
@@ -59,7 +64,9 @@ for (const file of fs.readdirSync(OVR_DIR).filter(f => f.endsWith('.json')).sort
       manaCost: o.manaCost ?? mana?.[0] ?? slot.objectData.manaCost ?? 0,
       manaCostPerLevel: o.manaCostPerLevel ?? (mana ? (mana[1] ?? mana[0]) - mana[0] : 0),
       range: o.range ?? (slot.objectData.range > 0 ? +(slot.objectData.range / 64).toFixed(2) : 5),
-      description: o.description ?? clean(slot.descriptionL1),
+      description: desc.description,
+      // Số trong mô tả đổi theo cấp: UI điền phần tử thứ cấp của values[i] vào {i} (như hàm znr của map).
+      ...(desc.levels ? { descriptionLevels: desc.levels } : {}),
       iconPath: `icons/skills/${path.win32.basename(slot.icon).replace(/\.blp$/i, '.png')}`,
       vfxModelPath: '', branchIndex: 0,
       vfx: o.vfx ?? { archetype: passive ? '' : 'ElementalBurst', element: '' },

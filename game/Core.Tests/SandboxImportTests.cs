@@ -131,7 +131,7 @@ public class SandboxImportTests
         Assert.Equal(324, data.Quests.Sum(x => x.Steps.Length));
         Assert.Equal(20, data.Grants.Count(x => x.ItemResolution.Status == "dynamic_item_expression"));
         Assert.Equal(10, data.WorldItems.Length);
-        var boss = Db.Mobs["boss_thieu_lam_lv60"];
+        var boss = data.Units["n04O"];
         Assert.Equal("Xi Hỏa Ác Tăng", boss.Name);
         Assert.Equal(31200000, boss.MaxHp);
         Assert.Equal(130, boss.Level);
@@ -153,8 +153,8 @@ public class SandboxImportTests
         Assert.True(Exchange());
         Assert.False(Exchange());
         Assert.Equal(10,p.MilitarySupplies[id-29]);
-        Assert.Equal(800,p.CongTrang);
-        Assert.Equal(2,p.QuanCong);
+        Assert.Equal(1600,p.CongTrang);
+        Assert.Equal(4,p.QuanCong);
         Assert.Empty(inv.Bag);
     }
     [Fact]

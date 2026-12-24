@@ -49,6 +49,14 @@
       }
     },
     "2": {
+      "descriptionFix": {
+        "values": {
+          "3": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "buff"
       ],
@@ -157,6 +165,14 @@
       }
     },
     "3": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "kim"
       ],
@@ -288,6 +304,14 @@
       }
     },
     "5": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "kim"
       ],
@@ -403,6 +427,14 @@
       ]
     },
     "7": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "kim"
       ],
@@ -496,6 +528,14 @@
       ]
     },
     "8": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "kim"
       ],
@@ -603,8 +643,18 @@
         },
         {
           "stat": "TiLePhatDongPhuPct",
-          "base": 0.004,
-          "perLevel": 0.0056
+          "levels": [
+            0.01,
+            0.01,
+            0.02,
+            0.02,
+            0.03,
+            0.03,
+            0.04,
+            0.04,
+            0.05,
+            0.06
+          ]
         }
       ],
       "sources": {
@@ -612,6 +662,14 @@
       }
     },
     "10": {
+      "descriptionFix": {
+        "values": {
+          "3": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "kim"
       ],
@@ -898,6 +956,14 @@
       ]
     },
     "11": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "kim"
       ],
@@ -1011,6 +1077,14 @@
       ]
     },
     "12": {
+      "descriptionFix": {
+        "values": {
+          "3": {
+            "base": 12,
+            "perLevel": 1
+          }
+        }
+      },
       "tags": [
         "buff"
       ],
@@ -1145,6 +1219,18 @@
       ]
     },
     "13": {
+      "descriptionFix": {
+        "values": {
+          "0": {
+            "base": 350,
+            "perLevel": 150
+          },
+          "1": {
+            "base": 1050,
+            "perLevel": 450
+          }
+        }
+      },
       "tags": [
         "kim",
         "tranphai"
@@ -1365,7 +1451,7 @@
       "manaCost": 200,
       "manaCostPerLevel": 60,
       "cooldown": 60,
-      "description": "Hỗ trợ chủ động (Mật Tịch) - Chí dương chân kinh, chiêu chiêu chí mạng.\n- Trạng thái Tiềm Long: miễn nhiễm khống chế khi đang gồng thi triển kỹ năng\n- Bạo kích vốn có tăng (12 + 3×cấp)% và cộng thêm (40 + 10×cấp)\n- Sát thương bạo kích tăng (17 + 3×cấp)%\n- Giới hạn bạo kích tối đa tăng 30%\n- Duy trì 30 giây · Giãn cách 60 giây\n\nLong Hành Bất Vũ: (7 + cấp)% phát động\n- Phòng ngự nội công tăng 50\n\n[Mật Tịch Cao Cấp] Tỉ lệ bỏ qua né tránh tăng (10 + 4×tầng)%",
+      "description": "Hỗ trợ chủ động (Mật Tịch) - Chí dương chân kinh, chiêu chiêu chí mạng.\n- Trạng thái Tiềm Long: miễn nhiễm khống chế khi đang gồng thi triển kỹ năng\n- Bạo kích vốn có tăng (12 + 3×cấp)% và cộng thêm (40 + 10×cấp)\n- Sát thương bạo kích tăng (17 + 3×cấp)%\n- Giới hạn bạo kích tối đa tăng 30%\n- Duy trì 30 giây · Giãn cách 60 giây\n\nLong Hành Bất Vũ: (12 + cấp)% phát động\n- Phòng ngự nội công tăng 50\n\n[Mật Tịch Cao Cấp] Tỉ lệ bỏ qua né tránh tăng (10 + 4×tầng)%",
       "vfx": {
         "archetype": "AuraBuff",
         "element": "Kim",

@@ -33,9 +33,8 @@ public sealed class TombBossSchedule
     {
         env.GiveDanhVong(200);
         env.GiveBac(6 * RepeatableQuestConst.Fh);
-        int remaining = 180 * RepeatableQuestConst.Fh - env.Prog.HiepNghia;
-        if (env.Rng.NextDouble() * 100 <= (guildFlag ? 15 : 10) && remaining > 0)
-            env.Prog.AddPoint("hiep_nghia",Math.Min(100,remaining));
+        if (env.Rng.NextDouble() * 100 <= (guildFlag ? 15 : 10))
+            env.Prog.EarnPoint("hiep_nghia",100);
         if (env.Rng.Next(101) <= 15 && env.ResolveItem(451) is { } id)
             DungeonRewards.Give(env.Inv,id);
         env.GiveHoatBat(HoatBatRules.TombBoss);

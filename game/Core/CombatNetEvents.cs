@@ -7,7 +7,7 @@ namespace VLKT.Core;
 /// <summary>Phiên bản giao thức chiến đấu co-op. Tăng khi đổi định dạng sự kiện; host từ chối client lệch bản.</summary>
 public static class NetProtocol
 {
-    public const int Version = 12; // Bảng đo sát thương boss phụ bản (RpcBossMeters).
+    public const int Version = 15; // Tổng kết phụ bản gửi danh sách vật phẩm và DPS từng người. 14: NPC sự kiện mang thêm cỡ model (cây Tứ Linh lớn dần). 13: Tường kiếm chặn đường: client phải biết các mảnh tường từ sự kiện Summon.
 }
 
 public readonly record struct ScatterPoint(double X, double Z);

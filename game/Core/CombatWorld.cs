@@ -148,6 +148,7 @@ public sealed partial class CombatWorld
         Traps.Clear();
         foreach (var s in Summons) OnSummon?.Invoke(new SummonRecord(s.Id, s.OwnerId, "", s.UnitTypeId, s.X, s.Z, 0), "expired");
         Summons.Clear();
+        ClearUnitWalls();
         foreach (var e in EntitySource()) e.Buffs.Dispel(false);
     }
 
@@ -213,6 +214,7 @@ public sealed partial class CombatWorld
         _tickEntities.Clear();
         TickForms(dt);
         TickTraps(dt);
+        TickUnitWalls(dt);
         TickSummons(dt);
         TickCorpses(dt);
         RaiseBuffProcs();

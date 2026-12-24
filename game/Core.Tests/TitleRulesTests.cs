@@ -56,9 +56,9 @@ public class TitleRulesTests
         p.DungeonClears = 100;
         TitleRules.Activate(p, 30);
         Assert.Contains(TitleRules.Modifiers(p), x => x.Stat == StatKey.DodgeCapBonus && x.Value == 3);
-        Assert.Equal(379, LichDuyetRules.Score(p));  // 179 điểm hoạt bát + 200 điểm phụ bản: cấp 4
-        Assert.True(TitleRules.Eligible(p, 33));
-        Assert.False(TitleRules.Eligible(p, 34));    // cần cấp 5
+        Assert.Equal(800, LichDuyetRules.Score(p));  // 400 điểm hoạt bát (tối đa) + 400 điểm phụ bản: cấp 6
+        Assert.True(TitleRules.Eligible(p, 35));
+        Assert.False(TitleRules.Eligible(p, 36));    // cần cấp 7
     }
 
     [Fact]

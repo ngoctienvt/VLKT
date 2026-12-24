@@ -19,8 +19,8 @@ public partial class QuestLogWindow
         bool selected = _selectedId == TanThuChainId;
         string label = done
             ? "✔ Nhiệm Vụ Tân Thủ"
-            : $"▶ Nhiệm Vụ Tân Thủ ({st.TanThuStage}/{TanThuRules.FinalStage})";
-        AddTreeButton(TanThuChainId, label, selected ? UiColors.GoldBright : done ? UiColors.TextDim : UiColors.Good, selected);
+            : $"{(st.TanThuStage == 0 ? "!" : "▶")} Nhiệm Vụ Tân Thủ ({st.TanThuStage}/{TanThuRules.FinalStage})";
+        AddTreeButton(TanThuChainId, label, done ? UiColors.TextDim : st.TanThuStage == 0 ? UiColors.GoldBright : UiColors.Text, selected);
     }
 
     private void RenderTanThuChainDetail(PlayerSession s)

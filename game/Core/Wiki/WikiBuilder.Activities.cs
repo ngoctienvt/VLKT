@@ -113,7 +113,7 @@ public static partial class WikiBuilder
         var p = new WikiPage("act/tulinh", Activities, "Cây Tứ Linh") { Subtitle = "Trồng trong thành, thu bốn loại quả" };
         p.Text($"Dùng {c.ItemName(TuLinhRules.Seed)} trong thành thị để trồng. Mỗi người chỉ có một cây, tồn tại {Time(TuLinhRules.LifetimeSeconds)}.");
         p.List(
-            $"Tưới bằng {c.ItemName(TuLinhRules.TienLo)}, mỗi lần cách nhau {Time(TuLinhRules.NourishCooldownSeconds)}. Tưới đủ {TuLinhRules.MaxGrowth} lần thì thu hoạch.",
+            $"Cây tự tưới khi hành trang có {c.ItemName(TuLinhRules.TienLo)} (mua ở Chủ Tiệm Tạp Hóa, Biện Kinh), mỗi lần cách nhau {Time(TuLinhRules.NourishCooldownSeconds)}. Tưới đủ {TuLinhRules.MaxGrowth} lần thì thu hoạch.",
             "Không tưới đủ trước khi hết giờ thì cây héo mất.",
             $"Thu hoạch được {HoatBatRules.TuLinh} hoạt bát và một loại quả ngẫu nhiên.",
             $"Đủ {string.Join(", ", new[] { TuLinhRules.ThanhLongQua, TuLinhRules.HoaPhuongHoa, TuLinhRules.BachHoDiep, TuLinhRules.HuyenVuCan }.Select(c.ItemName))} thì đổi một {c.ItemName(TuLinhRules.TienLinhQua)} ở Lưu Điển.");

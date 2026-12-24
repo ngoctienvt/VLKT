@@ -9,6 +9,7 @@ import { parseW3o } from '../../script-analysis/w3a.mjs';
 import { loadJass, loadConstants } from './jass/jass-functions.mjs';
 import { parseSects, parseSkillRq } from './jass/sect-roster-parser.mjs';
 import { digestHandler } from './jass/handler-digest.mjs';
+import { fillTemplate, levelTemplate } from './jass/description-levels.mjs';
 import { buildRefCounts, traceHandler, extractFacts, functionsWithString } from './jass/handler-tracer.mjs';
 
 const RAW = (process.env.VLKT_ROOT || 'E:/VoLamKyTruyen') + '/data/raw';
@@ -31,13 +32,8 @@ const sects = parseSects(jass);
 
 const cleanText = s => String(s || '').replace(/^"|"$/g, '').replace(/\|c[0-9a-fA-F]{8}/g, '').replace(/\|r/g, '').replace(/\|n/g, '\n').trim();
 
-/** Điền ! @ # $ vào mô tả mẫu theo giá trị znr ở cấp L. */
-function fillTemplate(tpl, znr, L) {
-  if (!tpl) return '';
-  const vals = (znr || []).map(z => z.perLevel?.[L - 1]);
-  const map = { '!': vals[0], '@': vals[1], '#': vals[2], '$': vals[3] };
-  return tpl.replace(/[!@#$]/g, ch => (map[ch] != null ? String(map[ch]) : ch));
-}
+/** Tên ngũ hành theo số thứ tự (ability ABI_TEXT), dùng cho ký tự & trong mô tả. */
+const abiText = String(abilities.RBvH?.tip || '').split(',');
 
 /** Hàm tiện ích/boilerplate không cần đọc khi duyệt handler. */
 function isBoilerplate(f) {
@@ -74,8 +70,9 @@ for (const s of sects) {
       znr0: slot.znr0 ?? null,
       levelUp: slot.levelUp || null,
       descriptionTemplate: tpl,
-      descriptionL1: fillTemplate(tpl, znr, 1),
-      descriptionL10: fillTemplate(tpl, znr, 10),
+      descriptionL1: fillTemplate(tpl, znr, 1, abiText),
+      descriptionL10: fillTemplate(tpl, znr, 10, abiText),
+      descriptionLevels: levelTemplate(tpl, znr, abiText),
       objectData: { range: lvl.range ?? null, area: lvl.area ?? null, cooldown: lvl.cooldown ?? null, manaCost: lvl.manaCost ?? null, duration: lvl.duration ?? null, levels: ab.levels ?? null, targetDataA: lvl.dataA ?? null },
       procNames,
       digest: digestHandler(jass, fns, slot.slot),

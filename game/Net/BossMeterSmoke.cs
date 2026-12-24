@@ -79,7 +79,6 @@ public partial class CoopNetworkManager
             }
         }
 
-        SpawnCompanion(hero);
         hero.AutoAttackTargetMobId = boss.Id;
         await Fight(3);
         foreach (var skill in Content.Skills.Values.Where(s => s.Id.StartsWith("ngu_doc_")))
@@ -109,7 +108,6 @@ public partial class CoopNetworkManager
         Check("có đánh thường", Has(DamageOrigin.BasicAttack));
         Check("có kỹ năng", Has(DamageOrigin.Skill));
         Check("có cương thi", Has(DamageOrigin.Pet));
-        Check("có Hiệp Khách", Has(DamageOrigin.Companion));
         Check($"đang đo ({m.Seconds:0.0}s)", !m.Ended && m.Seconds > 5);
 
         int kills = 0;

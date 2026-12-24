@@ -22,7 +22,6 @@ public static class BossDpsCaptureSteps
         m.Record(selfId, "HiepKhach", 400_000, new DamageTag(DamageOrigin.BasicAttack, ElementMult: 1.25));
         m.Record(selfId, "HiepKhach", 200_000, new DamageTag(DamageOrigin.JianghuTome, "mattichgh_3"));
         m.Record(selfId, "HiepKhach", 150_000, new DamageTag(DamageOrigin.Skill, "nga_my_tg_01", ElementMult: 1));
-        m.Record(selfId, "HiepKhach", 90_000, new DamageTag(DamageOrigin.Companion));
         m.Record(selfId, "HiepKhach", 9_500, new DamageTag(DamageOrigin.Reflect));
         if (players > 1)
         {

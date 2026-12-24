@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using VLKT.Core;
 using VLKT.Net;
@@ -25,7 +27,7 @@ public partial class ProgressionWindow : GameWindow
         _main = main;
         WindowId = "progression"; WindowTitle = "Tiến Cấp";
         HelpText = "Chuyển Sinh: về cấp 40 nhưng mạnh hơn vĩnh viễn. Hoá Cảnh: ở cấp 100, mỗi 100 kinh nghiệm nhận được thành 1 kinh nghiệm Hoá Cảnh. Mỗi lần Chuyển Sinh nhận điểm Kinh Mạch, dùng ở bảng Kinh Mạch.";
-        SetContentSize(new Vector2(600, 560));
+        SetContentSize(new Vector2(600, 620));
     }
 
     protected override void Build()
@@ -57,20 +59,39 @@ public partial class ProgressionWindow : GameWindow
     {
         _cs.AddChild(Line($"Chuyển Sinh hiện tại: {p.ChuyenSinh}/12", UiColors.Accent));
         _cs.AddChild(Line(p.CsPath == ChuyenSinhPath.None ? "Chưa chọn nhánh." : $"Nhánh: {PathName(p.CsPath)}"));
-        bool can = s.Entity.Level >= 100 && p.ChuyenSinh < 12;
-        _cs.AddChild(Line(s.Entity.Level >= 100 ? "Bạn đủ điều kiện (cấp 100)." : $"Cần đạt cấp 100 (hiện {s.Entity.Level}).", s.Entity.Level >= 100 ? UiColors.Good : UiColors.Error));
-        if (p.CsPath == ChuyenSinhPath.None)
+        if (RebirthRequirements.NextSlot(_main.Content, p) is not { } slot)
         {
-            _cs.AddChild(Line("Chọn nhánh Chuyển Sinh (chỉ chọn một lần, ghi nhớ cho các lần sau):"));
-            foreach (var (path, name) in Paths) _cs.AddChild(PathButton(path.ToString(), name, Core.Wiki.WikiBuilder.RebirthBonus(path, p.ChuyenSinh + 1), can));
+            _cs.AddChild(Line("Đã đạt Chuyển Sinh tối đa.", UiColors.Good));
+            BuildPathChoices(p, p.ChuyenSinh);
+            return;
         }
-        else _cs.AddChild(PathButton(p.CsPath.ToString(), $"Chuyển Sinh lên {p.ChuyenSinh + 1}", "Về cấp 40, nhận thêm 8 điểm Kinh Mạch và chỉ số vĩnh viễn.", can));
+
+        var needs = RebirthRequirements.For(slot, s.Entity, s.Inventory, p);
+        _cs.AddChild(Line($"Điều kiện Chuyển Sinh {slot.RebirthTier}:"));
+        foreach (var n in needs)
+            _cs.AddChild(Line($"{(n.Met ? "✓" : "✗")} {n.Label}: {n.Have:N0}/{n.Need:N0}{(n.Spent ? " (bị trừ)" : "")}", n.Met ? UiColors.Good : UiColors.Error));
+        _cs.AddChild(Line($"Chỗ lấy phổ của từng tầng có trong Wiki ({Keybinds.Label("wiki")}), trang Chuyển sinh.", UiColors.TextDim));
+
+        if (p.CsPath != ChuyenSinhPath.None)
+            _cs.AddChild(PathButton(p.CsPath.ToString(), $"Chuyển Sinh lên {slot.RebirthTier}", $"Về cấp 40, nhận thêm {KinhMachCatalog.PointsPerChuyenSinh} điểm Kinh Mạch và chỉ số vĩnh viễn.",
+                needs.All(n => n.Met), "Chuyển Sinh sẽ đưa bạn về cấp 40 (giữ lại sức mạnh vĩnh viễn). Tiếp tục?", "Chuyển Sinh"));
+        BuildPathChoices(p, p.CsPath == ChuyenSinhPath.None ? p.ChuyenSinh + 1 : Math.Max(1, p.ChuyenSinh));
     }
 
-    private Control PathButton(string code, string name, string desc, bool can)
+    /// <summary>Các nhánh còn lại để chọn hoặc đổi; đổi nhánh miễn phí và chỉ số tính lại ngay.</summary>
+    private void BuildPathChoices(ProgressionState p, int bonusLevel)
+    {
+        bool first = p.CsPath == ChuyenSinhPath.None;
+        _cs.AddChild(Line(first ? "Chọn nhánh trước khi chuyển sinh (miễn phí, đổi lại lúc nào cũng được):" : "Đổi nhánh, không tốn vàng:"));
+        foreach (var (path, name) in Paths.Where(x => x.path != p.CsPath))
+            _cs.AddChild(PathButton(path.ToString(), name, Core.Wiki.WikiBuilder.RebirthBonus(path, bonusLevel), true,
+                first ? $"Chọn nhánh {name}? Chọn xong chưa chuyển sinh ngay." : $"Đổi sang nhánh {name}? Không tốn vàng.", "Chọn Nhánh"));
+    }
+
+    private Control PathButton(string code, string name, string desc, bool can, string question, string title)
     {
         var b = new Button { Text = $"{name} — {desc}", Disabled = !can, FocusMode = Control.FocusModeEnum.None, Alignment = HorizontalAlignment.Left, AutowrapMode = TextServer.AutowrapMode.WordSmart };
-        b.Pressed += () => ConfirmDialog.Ask("Chuyển Sinh sẽ đưa bạn về cấp 40 (giữ lại sức mạnh vĩnh viễn). Tiếp tục?", () => CallDeferred(nameof(DoChuyenSinhDeferred), code), "Chuyển Sinh");
+        b.Pressed += () => ConfirmDialog.Ask(question, () => CallDeferred(nameof(DoChuyenSinhDeferred), code), title);
         return b;
     }
 

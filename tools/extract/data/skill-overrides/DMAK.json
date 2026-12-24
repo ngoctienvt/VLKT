@@ -49,6 +49,14 @@
       }
     },
     "2": {
+      "descriptionFix": {
+        "values": {
+          "1": {
+            "base": 0,
+            "perLevel": 3
+          }
+        }
+      },
       "passive": true,
       "tags": [
         "passive"
@@ -118,7 +126,11 @@
             "isDebuff": true,
             "duration": 6,
             "tickInterval": 1,
-            "tickDamageKind": "Poison"
+            "tickDamageKind": "Poison",
+            "tickBonusIfBearerBuff": "slow_dmak_cau_hon_tinh",
+            "tickBonusBase": 1.12,
+            "tickBonusPerLevel": 0.03,
+            "tickBonusLevelSkillId": "duong_mon_05"
           },
           "dotScaleBase": 4,
           "dotScalePerLevel": 2,
@@ -146,7 +158,8 @@
         "sectGearXg": "jass:zcy L61342 Sxi×(1+.25Xg).",
         "vfxCasterArt": "object data: ability CasterArt DMB_tamnhan (overhead) (data/raw/ability-art.json)",
         "vfxTrapModel": "jass:zcU AddSpecialEffect DMB_docthichcot.mdl tại vị trí bẫy",
-        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5, \"animHasteTrapSpeed\": true}"
+        "anim": "jass:SetUnitTimeScale khi thi triển {\"animHasteFactor\": 0.5, \"animHasteTrapSpeed\": true}",
+        "cauHonBonus": "jass:cf66d nạn nhân có B01G (Câu Hồn Tĩnh): mỗi nhịp ×(1.12+.03×cấp ô 5)"
       },
       "itemCost": {
         "itemId": "orig_13_co_quan",
@@ -180,6 +193,14 @@
       ]
     },
     "4": {
+      "descriptionFix": {
+        "values": {
+          "0": {
+            "base": 210,
+            "perLevel": 90
+          }
+        }
+      },
       "tags": [
         "am_khi"
       ],
@@ -655,6 +676,14 @@
       ]
     },
     "9": {
+      "descriptionFix": {
+        "values": {
+          "2": {
+            "base": 840,
+            "perLevel": 360
+          }
+        }
+      },
       "tags": [
         "am_khi"
       ],
@@ -955,6 +984,11 @@
           "stat": "KhangDocPct",
           "base": 0.07,
           "perLevel": 0.02
+        },
+        {
+          "stat": "TrapSpeedPct",
+          "base": 0.2,
+          "perLevel": 0.03
         }
       ],
       "sources": {

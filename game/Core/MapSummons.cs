@@ -49,7 +49,7 @@ public sealed record MapSummon(int Kind, string Unit, double X, double Y)
         env.GiveItem(Kind switch { 1 => 396, 2 or 3 or 7 => 397, _ => 398 });
         env.GiveItem(453);
         env.GiveBac(energy);
-        env.Prog.ChanKhi += energy;
+        EventItemRules.GiveChanKhi(env.Prog, energy);
         return true;
     }
 }

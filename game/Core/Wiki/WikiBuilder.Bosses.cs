@@ -159,7 +159,7 @@ public static partial class WikiBuilder
         {
             var r = BoPhiYenRules.Reward(1, new System.Random(0));
             c.AddKillReward(p, new WorldBossKillReward { Gear = r.Gear });
-            p.Facts(("Cả đội", $"{N(r.Party!.DanhVong)} danh vọng và {N(r.Party.Silver)} bạc nhân với bậc của boss"), ("Bậc của boss", "bằng cấp chuyển sinh của người triệu hồi"),
+            p.Facts(("Cả đội", $"{N(PointRate.Of(r.Party!.DanhVong))} danh vọng và {N(r.Party.Silver)} bạc nhân với bậc của boss"), ("Bậc của boss", "bằng cấp chuyển sinh của người triệu hồi"),
                 ("Người triệu hồi", "thêm Thiên Thạch và hiệp nghĩa theo bậc"));
             return true;
         }
@@ -170,11 +170,11 @@ public static partial class WikiBuilder
         }
         if (c.Db.WorldBosses.CaoThu?.Entries.FirstOrDefault(e => e.BossUnitId == id) is not { } master || src.Group != GroupMaster)
         {
-            if (TombBosses.Contains(id)) p.Heading("Thưởng cho cả đội").Text($"200 danh vọng, 6.000 bạc, {HoatBatRules.TombBoss} hoạt bát và 10% cơ hội nhận 100 hiệp nghĩa.");
+            if (TombBosses.Contains(id)) p.Heading("Thưởng cho cả đội").Text($"{PointRate.Of(200)} danh vọng, 6.000 bạc, {HoatBatRules.TombBoss} hoạt bát và 10% cơ hội nhận {PointRate.Of(100)} hiệp nghĩa.");
             return false;
         }
         var rng = new System.Random(1);
-        string At(int cs) => CaoThuMonPhaiEvent.RewardFor(cs, cs, rng, true) is { } w ? $"{N(w.DanhVong)} danh vọng, {N(w.SuMon)} cống hiến sư môn, {N(ExperienceRate.Of(w.Exp))} kinh nghiệm" : "";
+        string At(int cs) => CaoThuMonPhaiEvent.RewardFor(cs, cs, rng, true) is { } w ? $"{N(PointRate.Of(w.DanhVong))} danh vọng, {N(w.SuMon)} cống hiến sư môn, {N(ExperienceRate.Of(w.Exp))} kinh nghiệm" : "";
         p.Heading("Phần thưởng").Facts(("Cao thủ chuyển sinh 1", At(1)), ("Cao thủ chuyển sinh 6", At(6)), ("Cao thủ chuyển sinh 12", At(12)));
         p.Text("Mọi người đều nhận, trừ ai kém cao thủ hơn 2 cấp chuyển sinh.");
         var gear = Enumerable.Range(0, 300).SelectMany(_ => CaoThuMonPhaiEvent.Drops(master.Index, 1, 0, rng)).Distinct().Order().Select(c.Item).OfType<ItemDefinition>().ToList();

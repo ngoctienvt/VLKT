@@ -70,7 +70,7 @@ public sealed class StoryQuestGuide
     public string UnitName(string id) =>
         _names.TryGetValue(id, out var n) ? n
         : _content.Sandbox?.Units.TryGetValue(id, out var u) == true && !string.IsNullOrWhiteSpace(u.Name) ? u.Name
-        : _content.Mobs.Values.FirstOrDefault(m => m.RawUnitId == id)?.Name ?? id;
+        : id;
 
     public StoryObjectiveContext Context(PlayerSession s) => new()
     {

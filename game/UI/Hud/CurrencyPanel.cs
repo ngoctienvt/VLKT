@@ -11,10 +11,11 @@ namespace VLKT.UI;
 /// </summary>
 public partial class CurrencyPanel : HBoxContainer
 {
-    private readonly Label _power = ScreenKit.Text("", VlktTheme.FontHeader, Colors.White, true, HorizontalAlignment.Center);
+    private readonly Label _power = ScreenKit.Text("", VlktTheme.FontHeader, Colors.Yellow, true, HorizontalAlignment.Center);
     private readonly Label _silver = ScreenKit.Text("", VlktTheme.FontBody, new Color(0.90f, 0.93f, 0.96f), true);
     private readonly Label _gold = ScreenKit.Text("", VlktTheme.FontBody, UiColors.GoldBright, true);
     private long _lastPower = -1;
+    private CombatPower _parts;
 
     public override void _Ready()
     {
@@ -29,7 +30,7 @@ public partial class CurrencyPanel : HBoxContainer
         pRow.AddChild(pLabel);
         pRow.AddChild(_power);
         powerBanner.AddChild(pRow);
-        TooltipService.Attach(powerBanner, "[b]Lực chiến[/b]\nTổng hợp sinh lực, ngoại/nội công, phòng thủ và cấp chuyển sinh.");
+        TooltipService.Attach(powerBanner, PowerTip);
         AddChild(powerBanner);
 
         // 2 ô tiền tệ Bạc / Vàng dạng thẻ ngọc dùng icon PNG gốc của game
@@ -58,10 +59,19 @@ public partial class CurrencyPanel : HBoxContainer
         return pill;
     }
 
-    public void Refresh(PlayerSession s)
+    private string PowerTip()
     {
-        long power = CombatPowerCalculator.Calculate(s.Entity.GetEffectiveStats(), s.Progression);
-        _power.Text = UiTextFormatter.Number(power);
+        int rank = CombatPowerCalculator.RankOf(_parts.Total);
+        return "[b]Lực chiến[/b]"
+            + $"\nTrang bị: {_parts.Gear}\nMật tịch: {_parts.MatTich}\nKim Xà: {_parts.KimXa}\nĐồng hành: {_parts.Companion}\nChuyển sinh: {_parts.ChuyenSinh}"
+            + $"\n[color=#9fb5b0]Xưng hiệu bậc {rank}/{CombatPowerCalculator.RankCount}, mỗi {CombatPowerCalculator.PowerPerRank} lực chiến lên một bậc.[/color]";
+    }
+
+    public void Refresh(PlayerSession s, CombatPower parts)
+    {
+        _parts = parts;
+        long power = parts.Total;
+        _power.Text = power.ToString();
         _silver.Text = UiTextFormatter.Number(s.Inventory.Silver);
         _gold.Text = UiTextFormatter.Number(s.Inventory.Gold);
         if (_lastPower >= 0 && power != _lastPower) Popup(power - _lastPower);

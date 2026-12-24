@@ -37,7 +37,7 @@ Trạng thái: `đặc tả` → `code` → `đối chiếu` → `xong`.
 | 14 | Quang Minh Đỉnh | CS7 / CS10–11 | [phuban__quangminhdinh.txt](../reference/wiki/phuban__quangminhdinh.txt) | `quang_minh_dinh` | `code` |
 | 15 | Cửu Tầng Yêu Tháp (9 tầng, tầng n cần CS n+1) | CS2–CS10 | [phuban__cuutangyeuthap.txt](../reference/wiki/phuban__cuutangyeuthap.txt) | `cuu_tang_yeu_thap` | `code` |
 
-Bảng đo sát thương boss phụ bản (tiện ích, không có ở map gốc): host đo từng boss từ đòn đầu tới khi boss chết, gồm kỹ năng, đánh thường, cương thi và thú, Hiệp Khách, phản đòn; bảng cũ giữ tới khi boss kế tiếp nhận đòn đầu. Mã: `BossDamageMeter`, `CoopBossDamageMeter`, `BossDpsBoard`, `BossDpsWindow` (phím F10). Kiểm tra: `boss-meter-smoke`, `host-dedicated boss-meter-net` cùng `join-smoke boss-meter-net`, `ui-capture boss-dps`.
+Bảng đo sát thương boss phụ bản (tiện ích, không có ở map gốc): host đo từng boss từ đòn đầu tới khi boss chết, gồm kỹ năng, đánh thường, cương thi và thú, phản đòn; bảng cũ giữ tới khi boss kế tiếp nhận đòn đầu. Mã: `BossDamageMeter`, `CoopBossDamageMeter`, `BossDpsBoard`, `BossDpsWindow` (phím F10). Kiểm tra: `boss-meter-smoke`, `host-dedicated boss-meter-net` cùng `join-smoke boss-meter-net`, `ui-capture boss-dps`.
 
 Build môn phái và dòng trang bị trong wiki F5 (tiện ích, không có ở map gốc): mọi số đọc từ dữ liệu và công thức đang chạy, gợi ý đồ theo mốc do `BuildAdvisor` chấm. Mã: `game/Core/Wiki/` (`WikiBuilder.Builds`, `WikiBuilder.Gear`, `GearFamilies`, `GearCosts`), `WikiGearView`. Kiểm tra: `WikiBuildTests`, `ui-capture wiki`.
 
@@ -61,7 +61,7 @@ Build môn phái và dòng trang bị trong wiki F5 (tiện ích, không có ở
 | 15 | Chế Độ Auto (Sinh tồn / Chiến đấu / Treo máy, 21 nhánh, DPS & Nhật ký) | Bậc 0 | — | `code` ([hướng dẫn](che-do-auto.md)) |
 
 ## 4. Mười Hoạt Động
-1. Nhiệm vụ Tân Thủ & Sư Môn (`hoatdong__nhiemvu.txt`) — Bậc 0. Khác bản gốc: mọi nguồn điểm sư môn và lượt tích lũy ×2 (`SuMonRules.EarnRate`); mốc, giá đổi, số quái và quà mốc giữ nguyên. Yêu cầu có và nâng yếu quyết giảm một nửa (`yeu-quyet-costs.mjs`, `YeuQuyetRules.UpgradeCost`)
+1. Nhiệm vụ Tân Thủ & Sư Môn (`hoatdong__nhiemvu.txt`) — Bậc 0. Khác bản gốc: mọi nguồn điểm sư môn và lượt tích lũy ×2 (`SuMonRules.EarnRate`), chân khí, danh vọng, công trạng, quân công, hiệp nghĩa, tích lũy Tàng Kiếm / Tử Quang và điểm sự kiện ×2 (`PointRate`, chỉ khi kiếm được, không khi đổi điểm); mốc, giá đổi, số quái và quà mốc giữ nguyên. Yêu cầu có và nâng yếu quyết giảm một nửa (`yeu-quyet-costs.mjs`, `YeuQuyetRules.UpgradeCost`)
 2. Boss Thế Giới cấp 30–80 (`hoatdong__bossthegioi.txt`) — Bậc 0
 3. Hiệp Khách Hành F7 (`hoatdong__hiepkhachhanh.txt`) — Bậc 0
 4. Cao Thủ Môn Phái (`hoatdong__caothumonphai.txt`) — CS1+

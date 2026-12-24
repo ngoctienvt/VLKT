@@ -43,6 +43,12 @@ public partial class CoopNetworkManager
     private IEnumerable<CombatEntity> PetsInZone(string zoneId)
         => PlayerPets().Where(p => ZoneSpace.Same(SessionOfEntity(p.OwnerId)?.ZoneId, zoneId));
 
+    /// <summary>Thứ của người chơi mà quái đánh được ngoài chính họ: thú và các mảnh tường đang chặn đường.</summary>
+    private IEnumerable<CombatEntity> PlayerMinions() => PlayerPets().Concat(Combat?.Summons.Where(p => p.IsAlive && p.IsBarrier) ?? []);
+
+    private IEnumerable<CombatEntity> MinionsInZone(string zoneId)
+        => PlayerMinions().Where(p => ZoneSpace.Same(SessionOfEntity(p.OwnerId)?.ZoneId, zoneId));
+
     private MobAiController PetAiFor(CombatEntity pet)
     {
         if (_petAi.TryGetValue(pet.Id, out var ai)) return ai;
