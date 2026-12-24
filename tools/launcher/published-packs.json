@@ -62,6 +62,15 @@
                      "sizeBytes":  7517229,
                      "contentHash":  "0a6592dc11c608969cb46ea994f38fb54ce8336f8be50e4acdb88eab4384d25a",
                      "checkFile":  "data/raw/icons/items/item-icons.json"
+                 },
+                 {
+                     "id":  "data-v2026.12.24-1",
+                     "asset":  "vlkt-data.zip",
+                     "url":  "https://github.com/ngoctienvt/VLKT/releases/download/v2026.12.24-1/vlkt-data.zip",
+                     "sha256":  "ca26678c6848eef8b3c937488e86a46a429fdc2e3ded0f4c0f4023629a3d86eb",
+                     "sizeBytes":  3716590,
+                     "contentHash":  "b2e195c080f6859d5a2d2f424d9d8117aee53cbb074e37bbaf5f664b9561f730",
+                     "checkFile":  "data/raw/icons/cosmetics/Pet_icon1.png"
                  }
              ]
 }

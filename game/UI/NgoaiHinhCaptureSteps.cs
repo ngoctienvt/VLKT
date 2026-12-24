@@ -51,12 +51,14 @@ public partial class UiCapture
             _steps.Add(("ride-window", () => { Report("after key 2"); (_main.Ui.Windows.Open("ngoaihinh") as NgoaiHinhWindow)?.Try(0, NgoaiHinhKind.ThuCuoi, 7); }, 1));
             return;
         }
+#if DEBUG
         if (args.Contains("species"))
         {
             _steps.Add(("", () => { _main.Wc3Cam.MinDistance = 12; _main.Wc3Cam.SetZoom(16); }, 1));
             _steps.Add(("species", () => _main.ShowCompanionSpecies(), 2));
             return;
         }
+#endif
         if (!args.Contains("world-only"))
         {
             NgoaiHinhWindow? Win() => _main.Ui.Windows.Open("ngoaihinh") as NgoaiHinhWindow;

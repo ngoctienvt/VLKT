@@ -95,6 +95,11 @@ if (-not $SkipExport) {
     if (-not (Test-Path -LiteralPath $BuildDir)) {
         New-Item -ItemType Directory -Path $BuildDir -Force | Out-Null
     }
+    # Godot exits 0 even when the C# build fails; removing the old DLLs makes the check below catch it
+    foreach ($dll in @("VLKT.dll", "VLKT.Core.dll")) {
+        $oldDll = Join-Path $BuildDir "data_VLKT_windows_x86_64\$dll"
+        if (Test-Path -LiteralPath $oldDll) { Remove-Item -LiteralPath $oldDll -Force }
+    }
     $proc = Start-Process -FilePath $godot `
         -ArgumentList @("--headless", "--path", "`"$GameDir`"", "--export-release", "`"Windows Desktop (VLKT Co-op)`"", "`"../build/VoLamKyTruyen.exe`"") `
         -NoNewWindow -Wait -PassThru
