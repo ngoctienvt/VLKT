@@ -13,6 +13,20 @@
 
 Khi có vật cản, Auto tìm đường vòng và tránh lướt thẳng vào vật cản. Nếu không tìm được đường vào tầm hoặc nhân vật di chuyển dưới 0,5 m trong 2 giây, Auto bỏ qua quái, vật phẩm hoặc lệnh quay về neo đó trong 10 giây. Nếu đang rút lui vì máu nguy hiểm và hết thuốc mà bị kẹt, Auto tắt ngay. Xem lý do và tọa độ trong **F7 → Thống kê → Nhật ký Auto**.
 
+## Chế độ khi treo máy
+
+Khi đang ở mức **Treo máy**, bảng trạng thái Auto hiện dưới ô nhiệm vụ. Ô chọn trên cùng có các chế độ sau (trong **F7 → Cơ bản** cũng có ô này):
+
+- **Luyện tại chỗ**: đánh quanh điểm bật Auto.
+- **Tự làm Sư Môn**: tự nhận, đi tới bãi quái, đánh, về trả và nhận thưởng mốc, lặp lại. Có thể bật bằng nút **Tự làm** ở ô nhiệm vụ. Auto không đi mua thuốc: hết thuốc thì nghỉ hồi máu. Auto dừng kèm lý do khi 3 nhiệm vụ liên tiếp quá sức, hoặc nghỉ mãi không hồi máu.
+- **Theo + tên đồng đội**: chạy theo và đánh cùng người đó, đi Xa Phu theo khi họ đi xa. Có thể bật bằng nút **Theo** ở khung đồng đội. Cách đánh khi theo chỉnh trong F7. Auto dừng nếu người đó rời phòng quá 60 giây.
+
+Sư Môn và Theo là hai chế độ riêng, mỗi lúc chỉ chạy một. Khi đang chạy một trong hai, bấm chuột phải để tạm điều khiển tay, Auto tự làm tiếp sau đó.
+
+**Gom quái** (nút trên bảng trạng thái, hoặc trong F7): kéo nhiều quái lại rồi mới tung chiêu diện rộng. Tính năng này tắt sẵn, nhân vật đủ khỏe thì hãy bật; tắt lúc đang gom thì Auto thôi gom ngay. Số con bắt đầu thấp và tăng dần theo lượng máu còn lại sau mỗi lượt. Dù đã bật từ trước, khi theo đồng đội vẫn phải bấm nút để bật thêm cho lúc theo.
+
+**Né vùng nguy hiểm**: Auto tránh các vùng có cảnh báo trên mặt đất. Chiêu không có cảnh báo trong dữ liệu thì không né được.
+
 ## Ba thẻ trong F7
 
 - **Cơ bản** chỉnh ngưỡng uống thuốc, bán kính luyện cấp, nhặt đồ và tránh Tinh Anh/Boss. Mở **Nâng cao** để chọn thuốc, chiêu di chuyển và hỗ trợ đồng đội khi nhánh có hỗ trợ.

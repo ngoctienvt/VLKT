@@ -230,7 +230,8 @@ Mỗi nhánh phái có kỹ năng thứ 14, học từ tiến độ Mật Tịch
 - Mỗi `GroupEnumUnitsInRange(..., bán kính)` trong hàm tick là một vùng trúng. Đơn vị wc3 chia 64 ra mét game (`Wc3ToGodotScale = 1/64`). Bán kính 160 → rộng đường 5.
 - `GetUnitX(caster)` đọc lại mỗi tick nghĩa là vùng đi theo người thi triển → `followCaster: true`.
 - `c8 == N` rồi `GroupClear` nghĩa là giới hạn N mục tiêu → `maxTargets: N`.
-- Đạo phù bay dừng khi gặp địch rồi tách nhánh (Vạn Lôi Toái Tinh) → `probeRange`, `probeRadius`, `probeSpeed`, `branchAnglesDeg`. Không mô phỏng bằng nhiều đường thẳng từ người thi triển.
+- Đạo phù bay dừng khi gặp địch rồi tách nhánh (Vạn Lôi Toái Tinh) → `probeRange`, `probeRadius`, `probeSpeed`, `branchAnglesDeg`. Không mô phỏng bằng nhiều đường thẳng từ người thi triển. Đạn dò nổ ở bước bay đầu tiên có địch trong `probeRadius`, không nổ giữa hai bước.
+- Đạn xuất phát lệch khỏi người thi triển: `length` = khoảng lệch + số bước × bước (tính từ người thi triển), không phải chỉ quãng bay.
 - Một nhóm `IsUnitInGroup` riêng cho mỗi đạo nghĩa là mỗi đạo chỉ trúng một mục tiêu một lần, nhưng nhiều đạo có thể trúng cùng mục tiêu.
 
 ## 5. Trường dữ liệu và luật Core có sẵn (dùng lại, đừng viết mới)
@@ -258,6 +259,13 @@ Mỗi nhánh phái có kỹ năng thứ 14, học từ tiến độ Mật Tịch
 | Nhiều khống chế `zz?` liền nhau trên mỗi mục tiêu trúng | `hitBuffs[]` (tỉ lệ ở `controlRatePct` của buff) | `ExecuteStrike` → `ControlResistRules` |
 | Đòn đánh boss không nhân Cuồng Bạo (`tUknf` OV = 1) | `ignoreRage` | `ExecuteStrike` |
 | Đạn xuất phát cách gốc (`x + 50·cos cS`) | `missileStartOffset` (`length` tính từ gốc) | `AdvanceMissile` |
+| Đạn bay: `v` wc3/flaj, `R2I(tầm/v)` bước, đĩa bán kính `r` | `travelSpeed` = v/2 (m/s), `length` = (lệch + số bước × v)/64, `lineWidth` = 2r/64, `sampleMissileDisc`, `delay` = lúc phóng + 0,03125 (bỏ phần cộng nếu có `liveFacingVolley`) | `AdvanceMissile`, `LaunchMissile` |
+| Mũi tên dò tới địch đầu tiên rồi mở vùng (`il1z0`) | `TargetCircle` + `probeRange/probeRadius/probeSpeed` | `ProbeTravel` |
+| Quay đầu bắn ra sau lưng (`zEq`/`uZ03i`) | `cast.rearTurnSeconds` = lúc quay mặt lại. Người chơi: bắn ngược hướng mặt, không theo chuột. Auto: gửi kèm mục tiêu thì quay lưng về nó | `RearShotRules`, `CombatWorld.RearShot` |
+| Vùng đánh mỗi địch một lần lúc vào, rồi cháy theo người (`jhlwc` → `zEO`) | `entryZoneSeconds` + `wavesRepeatOnVictim`, `waves` = 1 + số đòn cháy; hình giữ bằng `endHold` | `EnterZone`, `ScheduleVictimRepeats` |
+| Phụ hiệu chỉ đổi đòn chạm / đòn cháy | `nearHitMult` + `nearHitRadius`; `victimRepeatsQuang` | `ProcDef` |
+| Gồng có nhịp đầu chỉ trừ nội lực (`pD2q`) | `cast.silentPulses`, `pulseTimerStep` (nhịp 0,3 giây thực tế dài 10 flaj) | `SongPulse` |
+| Đạn chạm rồi đánh tiếp riêng từng nạn nhân (`iM80c` → `zFp`) | `waves` + `wavesRepeatOnVictim` | `ScheduleVictimRepeats` |
 | Hệ ngũ hành cố định (`VrK(…, fa/fv/fM/f4/ft)` = Kim/Mộc/Thủy/Hỏa/Thổ) | `element` | `ExecuteStrike` |
 | Trừ % nội lực / sinh lực hiện có (`SetUnitState(x, x × k)`) | `targetManaLossPct` / `targetHpLossPct` | `ExecuteStrike` |
 | Rơi ngẫu nhiên trong ô vuông (`GetRandomReal(x − h, x + h)`) | `scatterSquareHalf` | `ScheduleDamage` |
@@ -303,7 +311,7 @@ Mã nằm ở `game/Core/CombatWorld.SkillRules.cs`, `CombatWorld.Cast.cs`, `Com
   - Rồi gọi `z0X` / `z0K` / `z0C`. Ba hàm này rẽ nhánh theo mã unit sang hàm riêng của boss.
 - **Sát thương.** `FE = BaseDamage × OV × nI0o8(0,051) × 16 = 0,816 × công kích gốc`. `OV = 1,5` khi Cuồng Bạo.
   - Hàm boss gây sát thương qua `VrK(…, WV=true, …)`, tức phòng thủ nội.
-  - Đạn chung `z2L`: chờ 16 nhịp 0,03125s, bay 20wc3/nhịp (10 m/s), đi 1200wc3, vùng trúng tròn bán kính 100wc3, mỗi đạn trúng mỗi địch một lần, kèm phong bế 2s qua `zzj`.
+  - Đạn chung `z2L`: chờ 16 nhịp 0,03125s, bay 20wc3/nhịp (10 m/s), đi 880wc3 (60 nhịp gồm cả 16 nhịp chờ), quét đĩa tròn sau từng bước (`sampleMissileDisc`), vùng trúng tròn bán kính 100wc3, mỗi đạn trúng mỗi địch một lần, kèm phong bế 2s qua `zzj`.
 - **Kích hoạt** (`qsjz`, `EVENT_PLAYER_UNIT_ATTACKED`, chỉ đòn đánh thường):
   - Boss vung đòn hoặc bị đánh thường → 0,5s sau `iMchd` ra lệnh `chainlightning` (Điểm), `breathoffrost` (Đường thẳng), `fanofknives` (Tức thì).
   - Lệnh sau đè lệnh trước, nên ưu tiên Tức thì > Đường thẳng > Điểm.
@@ -391,7 +399,7 @@ Mã nằm ở `game/Core/CombatWorld.SkillRules.cs`, `CombatWorld.Cast.cs`, `Com
 - **Ô 14 Mật tịch cao cấp** (mục 3.12) đã hoàn thiện cho đủ 19 nhánh phái (gồm `SBP`/`VSv` miễn khống chế khi gồng, tầng phụ `rl[lk]` 1–10 của Mật Tịch Cao Cấp `qL == 2`, vòng đời nhận Sơ Cấp ở mốc 50 Sư Môn `z_2` → lên cấp bằng Tu Chân Yếu Quyết hoặc Nhân Sâm Quả `z_g` → đột phá Cao Cấp `z_i` (xem `MatTichRules`), và các luật riêng `TLTT`, `NMK`, `NMD`, `VDK`, `VDB`, `CBQ`, `CBB`, `DMAK`, `MGTB`, `NDCS`); các phần ngoài phạm vi chiến đấu cơ bản (như phong ấn thi thể thành vật phẩm `Thi Phù`, tiêu hao `Cơ Quan`/`Linh Cổ`, dựng 18 trụ vật lý `zBt`) được ghi rõ trong `sources.unmodeled`.
 - **Huyền Phong `br6w9`:** khi máu ≤ 35% và bảng `z7w(qo, lk)` hàng 12 > 0 thì gọi `zdD`: 60 giây +20 tỉ lệ phụ hiệu, +30 giáp, +30 nội phòng. Nguồn của `qo` hàng 12 chưa rõ (có thể là vật phẩm hoặc mật tịch), nên chưa làm.
 - **Boss:**
-  - Leash 4000wc3 dịch tức thời (`z84`) chưa làm; game đang dùng leash đi bộ 22 m có sẵn, và đã bỏ Cuồng Bạo khi về chỗ.
+  - Leash 4000wc3 (62,5 m) dịch tức thời (`z84`) đã làm trong `MobAiController.OnDamagedBy`: mỗi lần boss nhận sát thương ngoài tầm này có 30% về chỗ cũ, hồi đầy máu, hết Cuồng Bạo. Leash đi bộ 22 m chỉ áp cho quái thường.
   - Phong bế của đạn boss đi qua `GiveBuff` nên đã chịu kháng khống chế (mục 3.10).
   - Luật né (quyết định của người dùng, áp cho mọi kỹ năng): né thành công thì không sát thương, không mất nội lực / sinh lực (`targetManaLossPct`, `targetHpLossPct`), không nhận buff có lợi, không chạy hiệu ứng con `onHit` (DoT). Debuff (`IsDebuff`, gồm khống chế `hitBuffs`, choáng, đẩy lùi) vẫn dính vì trong JASS `zz?`/`zzy` gọi độc lập với `VrK`. Test: `DodgedHitKeepsHpAndManaButStillTakesDebuffs`.
   - Đòn `statScale: 0` (như `z2A`) vẫn phát `HitEntry` sát thương 0, client có thể hiện số "0".

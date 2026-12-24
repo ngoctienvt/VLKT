@@ -39,6 +39,8 @@ Trạng thái: `đặc tả` → `code` → `đối chiếu` → `xong`.
 
 Bảng đo sát thương boss phụ bản (tiện ích, không có ở map gốc): host đo từng boss từ đòn đầu tới khi boss chết, gồm kỹ năng, đánh thường, cương thi và thú, phản đòn; bảng cũ giữ tới khi boss kế tiếp nhận đòn đầu. Mã: `BossDamageMeter`, `CoopBossDamageMeter`, `BossDpsBoard`, `BossDpsWindow` (phím F10). Kiểm tra: `boss-meter-smoke`, `host-dedicated boss-meter-net` cùng `join-smoke boss-meter-net`, `ui-capture boss-dps`.
 
+Cẩm nang boss (tiện ích, không có ở map gốc): chọn boss thì hiện chỉ số, giai đoạn, cơ chế riêng của ải, từng chiêu (hồi chiêu, sát thương trước phòng thủ, trạng thái dính, cách né). Lời mô tả sinh từ dữ liệu chiêu đang chạy, trang boss trong wiki F5 dùng chung nguồn. Mã: `BossGuide`, `BossMoveText`, `BossMechanicNotes`, `BossInfoPanel`. Kiểm tra: `BossGuideTests`, `ui-capture boss-info`.
+
 Build môn phái và dòng trang bị trong wiki F5 (tiện ích, không có ở map gốc): mọi số đọc từ dữ liệu và công thức đang chạy, gợi ý đồ theo mốc do `BuildAdvisor` chấm. Mã: `game/Core/Wiki/` (`WikiBuilder.Builds`, `WikiBuilder.Gear`, `GearFamilies`, `GearCosts`), `WikiGearView`. Kiểm tra: `WikiBuildTests`, `ui-capture wiki`.
 
 ## 3. Mười Bốn Hệ Thống Tính Năng
@@ -58,7 +60,7 @@ Build môn phái và dòng trang bị trong wiki F5 (tiện ích, không có ở
 | 12 | Kinh Mạch (L — 6 cảnh giới Đan Điền, 8 điểm/CS) | CS1 | [tinhnang__kinhmach.txt](../reference/wiki/tinhnang__kinhmach.txt) | `code` |
 | 13 | Mật Tịch Môn Phái (Thường / Cao cấp) | Bậc 0 / CS3 | [tinhnang__mattich.txt](../reference/wiki/tinhnang__mattich.txt) | `code` |
 | 14 | Mật Tịch Giang Hồ | Bậc 0 (Lv50+) | [tinhnang__mattichgiangho.txt](../reference/wiki/tinhnang__mattichgiangho.txt) | `code` |
-| 15 | Chế Độ Auto (Sinh tồn / Chiến đấu / Treo máy, 21 nhánh, DPS & Nhật ký) | Bậc 0 | — | `code` ([hướng dẫn](che-do-auto.md)) |
+| 15 | Chế Độ Auto (Sinh tồn / Chiến đấu / Treo máy, 21 nhánh, DPS & Nhật ký; tự làm Sư Môn, theo đồng đội, gom quái, né vùng có cảnh báo; chiêu không có cảnh báo trong dữ liệu thì không né được) | Bậc 0 | — | `code` ([hướng dẫn](che-do-auto.md)) |
 
 ## 4. Mười Hoạt Động
 1. Nhiệm vụ Tân Thủ & Sư Môn (`hoatdong__nhiemvu.txt`) — Bậc 0. Khác bản gốc: mọi nguồn điểm sư môn và lượt tích lũy ×2 (`SuMonRules.EarnRate`), chân khí, danh vọng, công trạng, quân công, hiệp nghĩa, tích lũy Tàng Kiếm / Tử Quang và điểm sự kiện ×2 (`PointRate`, chỉ khi kiếm được, không khi đổi điểm); mốc, giá đổi, số quái và quà mốc giữ nguyên. Yêu cầu có và nâng yếu quyết giảm một nửa (`yeu-quyet-costs.mjs`, `YeuQuyetRules.UpgradeCost`)

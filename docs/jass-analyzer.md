@@ -43,6 +43,7 @@ Names are heuristics. Before relying on a name, check its `reason` in the symbol
 - A call is logged when it runs from cast code (the trigger, or timers started by cast code) or when it touches the caster, a target, or a unit the cast created. Area enumeration only sees those units.
 - `TriggerSleepAction`/`PolledWait` are not suspended. They are counted under `sleeps`.
 - `--rng max` (the default) makes `GetRandomReal/Int` return the upper bound, so `roll <= chance` procs and crits never fire and the trace shows base numbers. `--rng min` forces every proc to fire. `--rng seeded` uses the sandbox PRNG.
+- From code, `world.rng` also accepts a function returning `[0,1)`, which gives repeatable statistics over many casts, and `world.casterUnitTypes` lists the `UNIT_TYPE_*` names the caster has. VLKT marks bosses with `UNIT_TYPE_TAUREN`, so pass it (with `casterPlayer: 24`, the neutral-aggressive owner) when tracing a boss function that branches on it. Call arguments accept `null`, `true` and `false`.
 - Units have 1e9 life and mana, so a multi-hit spell is never cut short. The report gives `lifeLost` per unit.
 
 ### Tracing a function directly (boss skills)
