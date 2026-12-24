@@ -38,6 +38,22 @@ public class YeuQuyetTests
         Assert.Equal(5, YeuQuyetRules.Tier(Prog(2, 1)));
     }
 
+    [Theory]
+    [InlineData(1, 0)]
+    [InlineData(19, 0)]
+    [InlineData(20, 10 + 1 * 2)]
+    [InlineData(79, 10 + 3 * 2)]
+    [InlineData(100, 10 + 5 * 2)]
+    public void CaoCap_QoFollowsManualLevel_WhileQdStaysAtFive(int level, int qo)
+    {
+        var p = Prog(2, level, 2);
+        p.YeuQuyetCaoCap.Add(2);
+        Assert.Equal("", YeuQuyetRules.Equip(p, 2));
+        var m = YeuQuyetRules.Compute(p, 1);
+        Assert.True(m.UO(3));
+        Assert.Equal((10 + 5 * 5, qo), (m.Qd(3), m.Qo(3)));
+    }
+
     [Fact]
     public void Equip_FillsOpenSlots_ThenComputesQdByTier()
     {
@@ -85,7 +101,7 @@ public class YeuQuyetTests
     public void Equip_LaHanTranQuyet_AddsBothDefenses_ByQd()
     {
         // sXt8 qG==9: z8C(qd) + z8A(qd); La Hán Trận Quyết qd = 5 + c2 × 5.
-        var p = Prog(2, 1, 8);
+        var p = Prog(2, 100, 8);
         p.YeuQuyetCaoCap.Add(8);
         Assert.Equal("", YeuQuyetRules.Equip(p, 8));
         var m = YeuQuyetRules.Compute(p, 1);

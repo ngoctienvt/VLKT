@@ -64,6 +64,8 @@ public sealed class BuffDefinition
     public int AttackedNoKhiGain { get; set; }
     /// <summary>Xác suất (0–100) hóa giải toàn bộ sát thương nhận vào (vd. Ngưng Bích Hỏa: 2 + 2×L %).</summary>
     public double DamageNegateChancePct { get; set; }
+    /// <summary>&gt; 0: cứ n lần nhận sát thương thì hóa giải trọn lần thứ n (map gốc IS5N / DJK: 7).</summary>
+    public int NegateEveryNthHit { get; set; }
     /// <summary>Mỗi lần gắn là một phiên bản độc lập (map gốc tạo bộ đếm riêng cho mỗi lần trúng, vd. độc đánh thường NDTH zml).</summary>
     public bool IndependentInstances { get; set; }
     /// <summary>Mỗi nhịp TickInterval hồi đầy 100% sinh lực (vd. Càn Khôn Đại Na Di: mỗi 0.5s).</summary>
@@ -218,7 +220,7 @@ public sealed class BuffDefinition
         AttackerStunChance = AttackerStunChance, AttackerStunSeconds = AttackerStunSeconds,
         ControlRatePct = ControlRatePct,
         AttackedNoKhiChance = AttackedNoKhiChance, AttackedNoKhiGain = AttackedNoKhiGain,
-        DamageNegateChancePct = DamageNegateChancePct, IndependentInstances = IndependentInstances, FullHealOnTick = FullHealOnTick,
+        DamageNegateChancePct = DamageNegateChancePct, NegateEveryNthHit = NegateEveryNthHit, IndependentInstances = IndependentInstances, FullHealOnTick = FullHealOnTick,
         FastChannelSeconds = FastChannelSeconds, ExtraZoneCap = ExtraZoneCap,
         ControlImmuneWhileChanneling = ControlImmuneWhileChanneling,
         TickHealPctMaxHp = TickHealPctMaxHp, TickMpPctMaxMp = TickMpPctMaxMp, TickNoKhiGain = TickNoKhiGain, EndsWhenNoKhiZero = EndsWhenNoKhiZero, TickNeedsLivingSource = TickNeedsLivingSource,
@@ -243,6 +245,8 @@ public sealed class BuffInstance
     public string SourceEntityId { get; }
     public double Remaining { get; set; }
     public int Stacks { get; set; } = 1;
+    /// <summary>Số lần nhận sát thương từ lần hóa giải trước (NegateEveryNthHit).</summary>
+    public int HitsTaken { get; set; }
     public double TickTimer { get; set; }
     /// <summary>Số lần triệt tiêu khống chế còn lại (BuffDefinition.ControlCharges).</summary>
     public int Charges { get; set; }

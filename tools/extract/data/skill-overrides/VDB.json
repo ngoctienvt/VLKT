@@ -347,7 +347,8 @@
           "buffDurationBase": 3,
           "sources": {
             "buff": "jass:hpjb uO zdU DsW=qo% 3s, bỏ qua nếu đã có SMP"
-          }
+          },
+          "casterMpCostPctMax": 0.3
         },
         {
           "kind": "ApplyBuff",
@@ -885,7 +886,13 @@
             "name": "Bắc Đẩu Thất Tinh Trận",
             "isDebuff": false,
             "duration": 180,
-            "modifiers": []
+            "modifiers": [
+              {
+                "source": "buff_vdb_bac_dau",
+                "stat": "ChinhXac",
+                "value": 0
+              }
+            ]
           },
           "buffMods": [
             {
@@ -912,6 +919,11 @@
           "buffDurationBase": 180,
           "sources": {
             "buff": "jass:zxh A1==11 180s +8+2L% tốc xuất chiêu, +16+2L% ST nội ngoại, +4+1L% tỉ lệ phụ hiệu"
+          },
+          "allyBuffScale": 0.5,
+          "allyBuffFloorSteps": {
+            "TiLePhatDongPhuPct": 0.01,
+            "ChinhXac": 1
           }
         },
         {
@@ -940,8 +952,29 @@
         "vfx": "jass:không có model riêng",
         "vfxCasterArt": "object data: TQTU CasterArt (data/raw/ability-art.json)",
         "castBar": "jass:VaE thanh thi triển \"Bắc Đẩu Trận\"",
-        "channel": "jass:nHzbb/aju43 si40=2/(1+Bu) thunderclap; GetUnitCurrentOrder khác → huỷ, không buff"
-      }
+        "channel": "jass:nHzbb/aju43 si40=2/(1+Bu) thunderclap; GetUnitCurrentOrder khác → huỷ, không buff",
+        "dongDoi": "jass:zle lA!=lu: × (.5 + .01 qd), KP và E6 làm tròn xuống",
+        "yeuQuyet": "jass:zle uO & B2==8: E6 +qo, IS5N/DJK 7 lần trúng miễn 1 lần"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].AllyBuffScale",
+          "op": "add",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].Buff.NegateEveryNthHit",
+          "op": "set",
+          "caoCap": true,
+          "base": 7,
+          "scale": 0
+        }
+      ]
     },
     "12": {
       "tags": [

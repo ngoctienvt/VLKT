@@ -8,7 +8,6 @@ namespace VLKT.Core.AutoPlay;
 /// </summary>
 public static class AutoJianghuTomeRules
 {
-    public const string CooldownKey = "jianghu_tome";
     public const double LangBaTravelMinDistance = 10.0;
 
     public static AutoIntent? Decide(
@@ -45,7 +44,7 @@ public static class AutoJianghuTomeRules
             return null;
         }
 
-        if (self.SkillCooldowns.GetValueOrDefault(CooldownKey, 0) > 1e-9)
+        if (self.SkillCooldowns.GetValueOrDefault(JianghuTomeRules.CooldownKey(c8), 0) > 1e-9)
             return null;
 
         string buffId = JianghuTomeRules.BuffId(c8);

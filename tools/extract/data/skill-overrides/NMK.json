@@ -853,7 +853,18 @@
             "name": "Bất Diệt Tâm Pháp",
             "isDebuff": false,
             "duration": 180,
-            "modifiers": []
+            "modifiers": [
+              {
+                "source": "buff_nmk_bat_diet",
+                "stat": "GiamStPhaiChiuPct",
+                "value": 0
+              },
+              {
+                "source": "buff_nmk_bat_diet",
+                "stat": "MaxHp",
+                "value": 0
+              }
+            ]
           },
           "buffMods": [
             {
@@ -905,8 +916,21 @@
         "barLabel": "Bất Diệt Tâm Pháp"
       },
       "sources": {
-        "vfx": "jass:nY3f/zFc NMK_buffcast5.mdl + NMK_buff2.mdl"
-      }
+        "vfx": "jass:nY3f/zFc NMK_buffcast5.mdl + NMK_buff2.mdl",
+        "yeuQuyet": "jass:zFl W9 z8m(BJ, .01 qd), uO z8W(+qo sinh lực tối đa), 180s"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].Buff.Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].Buff.Modifiers[1].Value",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "11": {
       "tags": [

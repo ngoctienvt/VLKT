@@ -122,7 +122,7 @@ public partial class NpcDialogWindow : GameWindow
             foreach (int optId in _binding.MenuOptionIds)
             {
                 var def = _main.Content.NpcCatalog.GetMenuOption(optId);
-                if (def != null) options.Add((def.Id, def.Title, def.Description));
+                if (def != null) options.Add((def.Id, def.Title, WithStatus(optId, def.Description, s.Progression)));
             }
         }
 
@@ -153,6 +153,14 @@ public partial class NpcDialogWindow : GameWindow
         if (options.Count == 0)
             list.AddChild(ScreenKit.Wrapped("Người này không có việc gì cần bàn với bạn.", 360, VlktTheme.FontSmall, UiColors.TextDim));
     }
+
+    /// <summary>Lựa chọn có điều kiện thì ghi thêm tình trạng của nhân vật, để biết vì sao chưa nhận / nâng được.</summary>
+    private static string WithStatus(int optionId, string description, ProgressionState p) => optionId switch
+    {
+        43 => $"{description}\n{NpcServiceExchange.CompanionEggStatus(p)}",
+        44 => $"{description}\n{p.CompanionTraining.AdvanceStatus()}",
+        _ => description,
+    };
 
     private const int OptionFontSize = 14;
     private const float OptionWidth = 360, OptionPadX = 10, OptionPadY = 7;
@@ -278,11 +286,11 @@ public partial class NpcDialogWindow : GameWindow
                 break;
             case 43: // Nhận Đồng Hành
                 _main.Net.DoUiAction("companion_egg");
-                Manager?.Close(WindowId);
+                ScheduleRefresh();
                 break;
             case 44: // Tiến Cấp Đồng Hành
                 _main.Net.DoUiAction("companion_advance");
-                Manager?.Close(WindowId);
+                ScheduleRefresh();
                 break;
             case 46: // Tẩy Điểm Kỹ Năng (Võ Sư)
                 ConfirmDialog.Ask("Tẩy toàn bộ điểm kỹ năng đã nâng?", () => _main.Net.DoUiAction("reset_skills"), "Tẩy điểm");

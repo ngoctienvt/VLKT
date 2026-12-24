@@ -13,7 +13,7 @@ public class YeuQuyetSweepTests
 
     private static MatTichMods Equip(int b2, params (int idx, bool cc)[] eq)
     {
-        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 1 };
+        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 100 };
         foreach (var (idx, cc) in eq)
         {
             p.Repeatable.YeuQuyet.Add(idx);
@@ -34,17 +34,17 @@ public class YeuQuyetSweepTests
     }
 
     [Fact]
-    public void VoDangKiem_Uo12IsZeroInJass_NoEmptyImmunityBuff()
+    public void VoDangKiem_Uo12_GivesControlImmunityFromQo()
     {
         var m = Equip(7, (11, true));
         Assert.True(m.UO(12));
-        Assert.Equal(0, m.Qo(12));                                                        // zoN: qo 0 + 0c2
+        Assert.Equal(85, m.Qo(12));                                                       // zoN: qo 10 + 15c2
         var s4 = MatTichSkillMods.Apply(Db.Skills["vo_dang_04"], m, () => 0);
         Assert.True(s4.CastImmunity!.Enabled);
         var (w, hero) = World(m, "vo_dang");
         hero.SkillLevels["vo_dang_04"] = 1;
         Assert.True(w.TryCast(hero, Db.Skills["vo_dang_04"], null, 1, 0, out _, out var err), err);
-        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, x => x.Def.Id == "cast_immunity_vo_dang_04");
+        Assert.Equal(85, hero.GetEffectiveStats().ControlImmunePct, 6);
     }
 
     [Fact]

@@ -4,10 +4,22 @@ using System.Linq;
 
 namespace VLKT.Core;
 
-/// <summary>Một yếu quyết của nhánh: chỉ số 1..12 (ô kỹ năng = Index + 1), qd = QdBase + c2 × QdPer, qo = QoBase + c2 × QoPer.</summary>
-public sealed record YeuQuyetRow(int Index, string Name, string Desc, string CaoCapDesc, int QdBase, int QdPer, int QoBase, int QoPer)
+/// <summary>
+/// Một yếu quyết của nhánh: chỉ số 1..12 (ô kỹ năng = Index + 1), qd = QdBase + c2 × QdPer, qo = QoBase + c2 × QoPer.
+/// Các phần Prefix / Suffix là câu thông số của map gốc, trị số nằm giữa (z_z / z_L).
+/// </summary>
+public sealed record YeuQuyetRow(int Index, string Name, string Desc, string CaoCapDesc, int QdBase, int QdPer, int QoBase, int QoPer,
+    string QdPrefix, string QdSuffix, string QoPrefix, string QoSuffix)
 {
     public int SkillSlot => Index + 1;
+    /// <summary>Nhánh sở hữu, gắn khi tra qua <see cref="YeuQuyetRules.Row"/>; dùng để lấy câu đã sửa ở <see cref="YeuQuyetText"/>.</summary>
+    public int B2 { get; init; }
+    public int Qd(int tier) => QdBase + tier * QdPer;
+    public int Qo(int tier) => QoBase + tier * QoPer;
+    /// <summary>Câu thông số khi mật tịch mở <paramref name="tier"/> ô.</summary>
+    public string Effect(int tier) => YeuQuyetText.For(B2, Index, false, Qd(tier)) ?? (QdPrefix + Qd(tier) + QdSuffix).Trim();
+    /// <summary>Câu thông số phần Cao Cấp.</summary>
+    public string CaoCapEffect(int tier) => YeuQuyetText.For(B2, Index, true, Qo(tier)) ?? (QoPrefix + Qo(tier) + QoSuffix).Trim();
 }
 
 /// <summary>
@@ -110,10 +122,25 @@ public static class YeuQuyetRules
     }
 
     public static YeuQuyetRow? Row(int b2, int index) =>
-        YeuQuyetData.ByB2.TryGetValue(b2, out var rows) && index is >= 1 and <= 12 ? rows[index - 1] : null;
+        YeuQuyetData.ByB2.TryGetValue(b2, out var rows) && index is >= 1 and <= 12 ? rows[index - 1] with { B2 = b2 } : null;
 
-    /// <summary>c2 của z_z / z_L và số ô khảm của z_c: Cao Cấp = 5, Sơ Cấp = qV / 20.</summary>
+    /// <summary>
+    /// (B2, chỉ số, phần Cao Cấp) có câu mô tả nhưng map gốc không dùng giá trị: DGT 12 qo và CBB 6 qd không được đọc, NDTH 4 qd tự triệt tiêu
+    /// lúc khảm (sRvk), NDTH 13 qd chỉ đổi biến bán kính không dùng (tB0c), TYVT 9 qd chỉ được tự đánh đọc (z9s), MGTB 8 qo bị thay bằng qd (zmS).
+    /// </summary>
+    private static readonly HashSet<(int B2, int Index, bool CaoCap)> Inert = new()
+    {
+        (3, 11, true), (11, 5, false), (12, 3, false), (12, 12, false), (16, 8, false), (18, 7, true),
+    };
+
+    /// <summary>Phần thường / Cao Cấp của yếu quyết này không có tác dụng (giữ như map gốc); câu hiển thị nằm ở YeuQuyetText.</summary>
+    public static bool IsInert(int b2, int index, bool caoCap) => Inert.Contains((b2, index, caoCap));
+
+    /// <summary>c2 của z_z và số ô khảm của z_c: Cao Cấp = 5, Sơ Cấp = qV / 20.</summary>
     public static int Tier(ProgressionState p) => p.MatTichTier >= 2 ? SlotCountMax : p.MatTichTier > 0 ? Math.Clamp(p.MatTichLevel / 20, 0, SlotCountMax) : 0;
+
+    /// <summary>c2 của z_L (qi trong z_H): phần Cao Cấp = cấp Mật Tịch Cao Cấp / 20, dưới cấp 20 thì qo = 0.</summary>
+    public static int CaoCapTier(ProgressionState p) => p.MatTichTier >= 2 ? Math.Clamp(p.MatTichLevel / 20, 0, SlotCountMax) : 0;
 
     public static bool Owns(ProgressionState p, int index) => p.Repeatable.YeuQuyet.Contains(index);
     public static bool IsCaoCap(ProgressionState p, int index) => p.YeuQuyetCaoCap.Contains(index);
@@ -186,12 +213,13 @@ public static class YeuQuyetRules
     {
         int c2 = Tier(p);
         if (c2 <= 0) return MatTichMods.None;
+        int qoTier = CaoCapTier(p);
         var m = new MatTichMods();
         var s = Slots(p);
         for (int i = 0; i < c2; i++)
         {
             if (s[i] == 0 || !Owns(p, s[i]) || Row(b2, s[i]) is not { } r) continue;
-            m.Set(r.SkillSlot, IsCaoCap(p, s[i]), r.QdBase + c2 * r.QdPer, r.QoBase + c2 * r.QoPer);
+            m.Set(r.SkillSlot, IsCaoCap(p, s[i]), r.Qd(c2), qoTier > 0 ? r.Qo(qoTier) : 0);
         }
         if (YeuQuyetData.EquipByB2.TryGetValue(b2, out var eq))
             foreach (var e in eq) m.AddEquip(e);

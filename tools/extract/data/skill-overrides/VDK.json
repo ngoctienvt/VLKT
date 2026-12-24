@@ -275,7 +275,11 @@
                 "duration": 5,
                 "tickInterval": 1,
                 "tickDamageKind": "Internal"
-              }
+              },
+              "victimRepeats": 5,
+              "victimRepeatInterval": 1,
+              "victimRepeatMult": 0.8,
+              "victimRepeatStopsWithCaster": true
             }
           ],
           "sources": {

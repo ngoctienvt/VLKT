@@ -99,6 +99,23 @@ public class MinhGiaoSkillRulesTests
     }
 
     [Fact]
+    public void CanKhonDaiNaDi_IsNotAChannel_MovingKeepsTheBuffForItsFullDuration()
+    {
+        var ckdnd = Db.Skills["minh_giao_13"];
+        var (world, hero, dummies) = CombatTestKit.Setup(ckdnd, 1);
+        hero.NoKhi = 10;
+        Assert.True(world.TryCast(hero, ckdnd, null, hero.X, hero.Z, out _, out var err), err);
+
+        Assert.False(world.InterruptChannel(hero)); // lệnh đi không có gì để ngắt
+        hero.X += 20;
+        CombatTestKit.Run(world, hero, dummies, 5);
+        Assert.Equal("Stand", hero.AnimState);
+        Assert.InRange(Assert.Single(hero.Buffs.ActiveBuffs, b => b.Def.Id == "buff_mg_can_khon_dai_na_di").Remaining, 5.9, 6.0); // Run có thể dư một bước 0,05s
+        CombatTestKit.Run(world, hero, dummies, 6.2);
+        Assert.DoesNotContain(hero.Buffs.ActiveBuffs, b => b.Def.Id == "buff_mg_can_khon_dai_na_di");
+    }
+
+    [Fact]
     public void TranKy_DefaultCap2_ExpandedTo5WithQuangMinhNguHanh_AndFastChannel()
     {
         var kim = Db.Skills["minh_giao_tb_02"];

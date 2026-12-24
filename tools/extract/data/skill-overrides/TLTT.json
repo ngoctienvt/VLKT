@@ -577,7 +577,8 @@
       },
       "sources": {
         "vfx": "jass:zFf DSi=TLTT_casanew.mdl, iM80c DSB=TLTT_targeteffect1.mdl",
-        "matTich": "jass:zFf uO: DSc += qo×30, đường bay R2I((ptqs0+DSc)/hEp7); DSd (cửa sổ zFd của Minh Chú Quyết): DSc += qd ô 11 × 30, Fj = 3 + DSm/4 + 2 (zFp trần 10)."
+        "matTich": "jass:zFf uO: DSc += qo×30, đường bay R2I((ptqs0+DSc)/hEp7); DSd (cửa sổ zFd của Minh Chú Quyết): DSc += qd ô 11 × 30, Fj = 3 + DSm/4 + 2 (zFp trần 10).",
+        "yeuQuyet": "jass:bR0y W9[8]: FE × (1 + .01 qd)"
       },
       "matTich": [
         {
@@ -604,6 +605,16 @@
           "path": "Effects[0].LineWidth",
           "op": "add",
           "scale": 0.9375
+        },
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01
         }
       ]
     },

@@ -9,12 +9,12 @@ public class AutoJianghuTomeRulesTests
 {
     private static AutoPlaySnapshot MakeSnap(
         int tome, int lv = 5, double hp = 1000, double maxHp = 1000, double mp = 1000, double maxMp = 1000,
-        bool hasTomeBuff = false, double cd = 0, bool isMelee = true, AutoEntityInfo? target = null, double now = 10.0)
+        bool hasTomeBuff = false, double cd = 0, bool isMelee = true, AutoEntityInfo? target = null, double now = 10.0, int cooldownTome = 0)
     {
         var buffs = new List<AutoBuffSnapshot>();
         if (hasTomeBuff) buffs.Add(new AutoBuffSnapshot(JianghuTomeRules.BuffId(tome), 30, false));
         var cds = new Dictionary<string, double>();
-        if (cd > 0) cds[AutoJianghuTomeRules.CooldownKey] = cd;
+        if (cd > 0) cds[JianghuTomeRules.CooldownKey(cooldownTome > 0 ? cooldownTome : tome)] = cd;
 
         return new AutoPlaySnapshot
         {
@@ -30,6 +30,13 @@ public class AutoJianghuTomeRulesTests
             SelectedTarget = target,
             NearbyEnemies = target != null ? new[] { target } : new AutoEntityInfo[0]
         };
+    }
+
+    [Fact]
+    public void EachTomeHasItsOwnCooldown()
+    {
+        Assert.Null(AutoJianghuTomeRules.Decide(MakeSnap(8, cd: 100), new AutoPlayConfig(), new AutoPlayState(), null, 0, out _, out _));
+        Assert.NotNull(AutoJianghuTomeRules.Decide(MakeSnap(8, cd: 100, cooldownTome: 9), new AutoPlayConfig(), new AutoPlayState(), null, 0, out _, out _));
     }
 
     [Theory]

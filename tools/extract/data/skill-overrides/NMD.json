@@ -130,7 +130,26 @@
         "pulseAnimAfterSeconds": 1,
         "pulseAnimSpeed": 2,
         "barLabel": "Tùy Ý Khúc",
-        "barFromPulses": true
+        "barFromPulses": true,
+        "channelBuff": {
+          "id": "nmd_khuc_nghe",
+          "name": "Khúc Nghệ Tinh Thông",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 60,
+          "victimStatPctMods": [
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
+        }
       },
       "sources": {
         "vfx": "jass:pxuc0/zO5 NMD_tuyycaster.mdl + NMD_tuyykhuc.mdl",
@@ -140,7 +159,8 @@
         "kinhMachNx30": "jass:pxuc0 L77600 VVK×(1+.06Nx[30]).",
         "animation": "jass:SetUnitAnimation L77514, flaj, z8e",
         "castBar": "jass:VaE thanh thi triển \"Tùy Ý Khúc\"",
-        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\", \"pulseAnimSpeed\": 2}"
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\", \"pulseAnimSpeed\": 2}",
+        "yeuQuyetO3": "jass:onCast qd[3]>0: z8A/BlzSetUnitArmor + R2I(.01 qd × nội / ngoại phòng), gỡ khi hết khúc"
       },
       "castImmunity": {
         "enabled": false,
@@ -209,6 +229,18 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 0.06
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
         }
       ]
     },
@@ -306,7 +338,26 @@
         "pulseAnimAfterSeconds": 1,
         "pulseAnimSpeed": 2,
         "barLabel": "Nguyệt Thực Khúc",
-        "barFromPulses": true
+        "barFromPulses": true,
+        "channelBuff": {
+          "id": "nmd_khuc_nghe",
+          "name": "Khúc Nghệ Tinh Thông",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 60,
+          "victimStatPctMods": [
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
+        }
       },
       "sources": {
         "vfx": "jass:qS9ix/sivvt NMD_vongnguyet2.mdl + NMD_nguyetthuckhuc.mdl",
@@ -315,7 +366,8 @@
         "kinhMachNx30": "jass:qS9ix L69094 Ska×(1+.06Nx[30]).",
         "animation": "jass:SetUnitAnimation L68986, flaj, z8e",
         "castBar": "jass:VaE thanh thi triển \"Nguyệt Thực Khúc\"",
-        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}"
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}",
+        "yeuQuyetO3": "jass:onCast qd[3]>0: z8A/BlzSetUnitArmor + R2I(.01 qd × nội / ngoại phòng), gỡ khi hết khúc"
       },
       "castImmunity": {
         "enabled": false,
@@ -368,6 +420,18 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 0.06
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
         }
       ]
     },
@@ -528,7 +592,26 @@
         "pulseAnimAfterSeconds": 1,
         "pulseAnimSpeed": 2,
         "barLabel": "Tĩnh Dạ Tư",
-        "barFromPulses": true
+        "barFromPulses": true,
+        "channelBuff": {
+          "id": "nmd_khuc_nghe",
+          "name": "Khúc Nghệ Tinh Thông",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 60,
+          "victimStatPctMods": [
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
+        }
       },
       "sources": {
         "vfx": "jass:sxxg/jMvv NMD_effectdan3.mdl + NMD_soundeffect.mdl",
@@ -537,7 +620,8 @@
         "kinhMachNx30": "jass:sxxg L75889 V7F×(1+.06Nx[30]).",
         "animation": "jass:SetUnitAnimation L75772, flaj, z8e",
         "castBar": "jass:VaE thanh thi triển \"Tĩnh Dạ Tư\"",
-        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}"
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}",
+        "yeuQuyetO3": "jass:onCast qd[3]>0: z8A/BlzSetUnitArmor + R2I(.01 qd × nội / ngoại phòng), gỡ khi hết khúc"
       },
       "castImmunity": {
         "enabled": false,
@@ -595,6 +679,18 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 0.06
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
         }
       ]
     },
@@ -729,7 +825,26 @@
         "pulseAnimAfterSeconds": 1,
         "pulseAnimSpeed": 2,
         "barLabel": "Dương Quan Tam Điệp",
-        "barFromPulses": true
+        "barFromPulses": true,
+        "channelBuff": {
+          "id": "nmd_khuc_nghe",
+          "name": "Khúc Nghệ Tinh Thông",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 60,
+          "victimStatPctMods": [
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
+        }
       },
       "sources": {
         "vfx": "jass:ie76 SNF=NMD_duongquantamdiep6.mdl",
@@ -737,7 +852,8 @@
         "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
         "animation": "jass:SetUnitAnimation L63128, flaj, z8e",
         "castBar": "jass:VaE thanh thi triển \"Dương Quan Tam Điệp\"",
-        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Spell One\"}"
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Spell One\"}",
+        "yeuQuyetO3": "jass:onCast qd[3]>0: z8A/BlzSetUnitArmor + R2I(.01 qd × nội / ngoại phòng), gỡ khi hết khúc"
       },
       "castImmunity": {
         "enabled": false,
@@ -785,6 +901,18 @@
           "op": "set",
           "base": 7,
           "scale": 0
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
         }
       ]
     },
@@ -1013,7 +1141,26 @@
         "pulseAnimAfterSeconds": 1,
         "pulseAnimSpeed": 2,
         "barLabel": "Ô Dạ Đề",
-        "barFromPulses": true
+        "barFromPulses": true,
+        "channelBuff": {
+          "id": "nmd_khuc_nghe",
+          "name": "Khúc Nghệ Tinh Thông",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 60,
+          "victimStatPctMods": [
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
+        }
       },
       "sources": {
         "vfx": "jass:dsz6 NMD_odade.mdl; dsz6 mỗi nhịp SZZ=AIilTarget gắn origin",
@@ -1021,7 +1168,8 @@
         "sectGearXg": "jass:F9 = base*(1-DtG-.1*Xg), R2I(SN6/F9)",
         "animation": "jass:SetUnitAnimation L69740, flaj, z8e",
         "castBar": "jass:VaE thanh thi triển \"Ô Dạ Đề\"",
-        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}"
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1, \"pulseAnim\": \"Attack\"}",
+        "yeuQuyetO3": "jass:onCast qd[3]>0: z8A/BlzSetUnitArmor + R2I(.01 qd × nội / ngoại phòng), gỡ khi hết khúc"
       },
       "castImmunity": {
         "enabled": false,
@@ -1068,6 +1216,18 @@
           "op": "set",
           "base": 7,
           "scale": 0
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
         }
       ]
     },
@@ -1162,7 +1322,26 @@
         "scaleSongInterval": true,
         "flyHeight": 1.5625,
         "barLabel": "Mê Tâm Phiêu Hương",
-        "barFromPulses": true
+        "barFromPulses": true,
+        "channelBuff": {
+          "id": "nmd_khuc_nghe",
+          "name": "Khúc Nghệ Tinh Thông",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 60,
+          "victimStatPctMods": [
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
+        }
       },
       "sources": {
         "vfx": "jass:bglnh/nQdw NMD_MeTamPhieuHuong_new2.mdl + NMK_buff1.mdl",
@@ -1171,7 +1350,8 @@
         "kinhMachNx30": "jass:bglnh L67485 S4X×(1+.06Nx[30]).",
         "animation": "jass:SetUnitAnimation L67381, flaj, z8e",
         "castBar": "jass:VaE thanh thi triển \"Mê Tâm Phiêu Hương\"",
-        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 2, \"pulseAnim\": \"Attack\"}"
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 2, \"pulseAnim\": \"Attack\"}",
+        "yeuQuyetO3": "jass:onCast qd[3]>0: z8A/BlzSetUnitArmor + R2I(.01 qd × nội / ngoại phòng), gỡ khi hết khúc"
       },
       "castImmunity": {
         "enabled": false,
@@ -1230,6 +1410,18 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 0.06
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
         }
       ]
     },
@@ -1351,14 +1543,34 @@
         "blocksRecast": true,
         "pulseTimerStep": 0.03125,
         "pulseAnim": "Spell Two",
-        "flyHeight": 1.5625
+        "flyHeight": 1.5625,
+        "channelBuff": {
+          "id": "nmd_khuc_nghe",
+          "name": "Khúc Nghệ Tinh Thông",
+          "isDebuff": false,
+          "dispellable": false,
+          "duration": 60,
+          "victimStatPctMods": [
+            {
+              "stat": "NoiPhong",
+              "pct": 0,
+              "add": true
+            },
+            {
+              "stat": "NgoaiPhong",
+              "pct": 0,
+              "add": true
+            }
+          ]
+        }
       },
       "sources": {
         "vfx": "jass:yLa3/cb0p7 NMD_thienamcaster.mdl + NMD_thienam2.mdl",
         "song": "jass: mỗi nhịp F9 trừ 105 nội lực (thiếu thì stop), GetUnitCurrentOrder khác lệnh khúc thì dứt + zcM (uO ô 5: qo% hồi 10% sinh lực); W9 ô 5 miễn Wf/a8/af/f5/WL khi gồng",
         "kinhMachNx30": "jass:yLa3 L73555 Sjb×(1+.06Nx[30]).",
         "animation": "jass:SetUnitAnimation L73453, flaj, z8e",
-        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1.5, \"pulseAnim\": \"Spell Two\"}"
+        "anim": "jass: SetUnitTimeScale/SetUnitAnimation theo nhịp (R2I(1/F9) nhịp đầu giữ clip gồng, sau đó mỗi nhịp phát lại clip nhịp) {\"animSpeed\": 1.5, \"pulseAnim\": \"Spell Two\"}",
+        "yeuQuyetO3": "jass:onCast qd[3]>0: z8A/BlzSetUnitArmor + R2I(.01 qd × nội / ngoại phòng), gỡ khi hết khúc"
       },
       "castImmunity": {
         "enabled": false,
@@ -1411,6 +1623,18 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 0.06
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[0].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
+        },
+        {
+          "path": "Cast.ChannelBuff.VictimStatPctMods[1].Pct",
+          "op": "set",
+          "slot": 3,
+          "scale": 0.01
         }
       ]
     },

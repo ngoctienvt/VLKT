@@ -23,6 +23,8 @@ public sealed partial class SkillEffectDef
     /// làm nhánh đổi lệnh gây thêm lần nữa trong cùng nhịp).</summary>
     public int OutOfManaInterruptFires { get; set; } = 1;
     public double BonusVsElementMult { get; set; } = 1;
+    /// <summary>Cộng thẳng vào hệ số bù phòng ngự (sau trần ArmorCompensationCap) khi mục tiêu mang hệ BonusVsElement (tm7i9: mH + .01 × qd).</summary>
+    public double BonusVsElementAdd { get; set; }
     /// <summary>Hiệu ứng con không kế thừa hệ số phụ hiệu của đòn cha (map gốc DpI = Dpf × qo% tính trước ×1.7).</summary>
     public bool OwnDamageMult { get; set; }
     /// <summary>"hit"/"miss": chỉ dựng hiệu ứng khi phụ hiệu (Procs, lăn chung theo SharedProcKey) phát động / không phát động
@@ -54,6 +56,10 @@ public sealed partial class SkillEffectDef
     /// <summary>Chỉ gỡ debuff độc (TickDamage hệ Poison), như UnitRemoveAbility(uW) của Lục Khí Hóa Ngọc Công.</summary>
     public bool CleansePoisonOnly { get; set; }
 
+    /// <summary>&gt; 0: buff chỉ gắn khi còn ít nhất chừng này nội lực tối đa (phần) và có người chưa mang buff, rồi trừ đúng chừng đó một lần
+    /// (Lục Hóa Quyết Cao Cấp: hpjb z8G ≥ 30 → −.3 × nội lực tối đa).</summary>
+    public double CasterMpCostPctMax { get; set; }
+
     /// <summary>Đạn chỉ bay một lần; Waves − 1 đòn còn lại đánh tiếp lên từng nạn nhân mỗi WaveInterval sau khi đạn chạm
     /// (Cà Sa Phục Ma: iM80c gọi zFp cho mỗi mục tiêu).</summary>
     public bool WavesRepeatOnVictim { get; set; }
@@ -72,6 +78,16 @@ public sealed partial class SkillEffectDef
         c.WavesRepeatOnVictim = false;
         c.WavesFromCasterBuff = null;
         c.EntryZoneSeconds = 0;
+        return c;
+    }
+
+    /// <summary>Bản sao cho đòn lặp của phụ hiệu (ProcDef.VictimRepeats): chỉ gây sát thương, không kèm khống chế hay hiệu ứng con.</summary>
+    public SkillEffectDef CloneAsProcRepeat()
+    {
+        var c = CloneAsVictimRepeat();
+        c.StunSeconds = 0;
+        c.Buff = null;
+        c.OnHit = new();
         return c;
     }
 

@@ -167,6 +167,9 @@ public static class JianghuTomeRules
         5 => 15, 8 => 60, 9 => 180, 11 => 60, 12 => 60, 13 => 180, LangBaVuBo => 10, _ => 0,
     };
 
+    /// <summary>V_j / ScN khóa theo (người chơi, cuốn): mỗi cuốn hồi riêng, đổi cuốn không bị khóa theo cuốn trước.</summary>
+    public static string CooldownKey(int c8) => "jianghu_tome:" + c8;
+
     public static string BuffId(int c8) => BuffPrefix + c8;
 
     /// <summary>Kết quả phím V: hồi máu tức thời, gắn buff, hay gỡ buff Lăng Ba đang bật.</summary>

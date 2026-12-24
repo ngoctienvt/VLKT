@@ -59,12 +59,22 @@ public sealed class CompanionTraining
         return $"Đã xóa {CompanionSpecies.Skills[skill - 1].Name}, sách kỹ năng trả về hành trang.";
     }
 
+    private (long Silver, long Energy, int Fruits) AdvanceCost => ((Level+1)*(Level+1)*11000L, Level*Level*15000L, 1 + Level/2);
+
+    /// <summary>Dòng trạng thái dưới lựa chọn "Tiến Cấp Đồng Hành": cấp hiện tại và chi phí lên cấp kế.</summary>
+    public string AdvanceStatus()
+    {
+        if (Active == null) return "Chưa có Đồng Hành xuất chiến.";
+        if (Level >= 9) return "Đồng Hành đã đạt cấp tối đa.";
+        var (silver, energy, fruits) = AdvanceCost;
+        return $"Cấp {Level} lên {Level + 1}: {silver:N0} bạc, {energy:N0} chân khí, {fruits} Tiên Linh Quả, linh lực {Spirit:N0}/{Level * 1000:N0}.";
+    }
+
     public string Advance(RepeatableQuestEnv env)
     {
         if (Active == null) return "Cần Đồng Hành đang xuất chiến.";
         if (Level is < 1 or >= 9) return "Đồng Hành đã đạt cấp tối đa.";
-        long silver = (Level+1)*(Level+1)*11000L, energy = Level*Level*15000L;
-        int fruits = 1 + Level/2;
+        var (silver, energy, fruits) = AdvanceCost;
         if (Spirit < Level*1000) return $"Cần {Level*1000} linh lực, hiện có {Spirit}.";
         if (env.Prog.ChanKhi < energy || env.CountItem(135) < fruits || !env.SpendBac(silver))
             return $"Cần {silver:N0} bạc, {energy:N0} chân khí và {fruits} Tiên Linh Quả.";

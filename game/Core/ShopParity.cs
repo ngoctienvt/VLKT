@@ -21,6 +21,7 @@ internal static class ShopParity
     public static void Apply(ContentDatabase db, IReadOnlyDictionary<int, int> shopGear)
     {
         var npc = db.NpcCatalog;
+        JianghuTomeText.ApplyToShop(npc);
         void Edit(int id, Action<NpcShopSlotDef> edit) { if (npc.GetShopSlot(id) is { } slot) edit(slot); }
 
         var idsByCode = db.Items.Keys.Select(id => (id, code: db.GearCodeOf(id))).Where(x => x.code != null)

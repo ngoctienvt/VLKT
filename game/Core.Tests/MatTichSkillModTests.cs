@@ -9,7 +9,7 @@ public class MatTichSkillModTests
 {
     private static MatTichMods Mods(int b2, params (int idx, bool cc)[] eq)
     {
-        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 1 };
+        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 100 };
         foreach (var (idx, cc) in eq)
         {
             p.Repeatable.YeuQuyet.Add(idx);

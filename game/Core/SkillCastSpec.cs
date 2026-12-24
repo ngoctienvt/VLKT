@@ -90,6 +90,9 @@ public sealed class SkillCastSpec
     public bool Gated { get; set; }
     /// <summary>Buff tự thân của chiêu chỉ tồn tại khi còn gồng: hết gồng hoặc bị ngắt (đi, ra lệnh khác) thì gỡ (CBB Khất Thiên Thảo Địa ukh9).</summary>
     public bool BuffEndsWithChannel { get; set; }
+    /// <summary>Buff của người thi triển từ lúc bắt đầu tới khi hết gồng hoặc bị ngắt. VictimStatPctMods tính theo chỉ số lúc bắt đầu;
+    /// mọi Pct = 0 (yếu quyết chưa khảm) thì không gắn (cầm khúc NMD: qd ô 3 % nội ngoại phòng).</summary>
+    public BuffDefinition? ChannelBuff { get; set; }
     /// <summary>Thời điểm chiêu bùng phát khi <see cref="Gated"/> (s); 0 = bằng <see cref="ChannelSeconds"/>.</summary>
     public double GateSeconds { get; set; }
     /// <summary>Tên clip animation của nhân vật khi thi triển, ví dụ "Spell Six".</summary>

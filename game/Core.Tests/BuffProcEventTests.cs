@@ -140,6 +140,28 @@ public class BuffProcEventTests
     }
 
     [Fact]
+    public void Skill_damage_reflect_reports_the_attacker_and_reflects_the_exact_multiple()
+    {
+        var strike = Skill("strike", Dmg(SkillShape.Single));
+        var (w, hero, dummies) = Setup(strike);
+        var seen = new List<BuffProcRecord>();
+        w.OnBuffProc += seen.Add;
+        var foe = dummies[0];
+        foe.Buffs.Apply(Buff("na_di", d => d.Modifiers.Add(new StatModifier("na_di", StatKey.ReflectDamagePct, 5))), foe.Id);
+        foe.Buffs.Apply(Buff("khac", _ => { }), foe.Id);
+        double before = hero.CurrentHp;
+
+        Assert.True(w.TryCast(hero, strike, foe, foe.X, foe.Z, out var cast, out var err), err);
+        double dealt = cast.ImmediateStrikes.SelectMany(s => s.Hits).Single().Damage;
+        double lost = before - hero.CurrentHp;
+        w.Tick(0.05);
+
+        Assert.True(dealt > 0);
+        Assert.Equal(dealt * 5, lost, 6);
+        Assert.Equal(new BuffProcRecord(foe.Id, "na_di", BuffProcKind.Reflect, hero.Id, 0), Assert.Single(seen));
+    }
+
+    [Fact]
     public void Dealt_damage_reflect_reports_once_on_the_attacker_and_keeps_the_reflected_amount()
     {
         var (w, hero, foe, seen) = World();

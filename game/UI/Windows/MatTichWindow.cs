@@ -265,9 +265,13 @@ public partial class MatTichWindow : GameWindow
             title.Text = $"{i + 1}. {row?.Name ?? $"Yếu Quyết {idx}"}{(YeuQuyetRules.IsCaoCap(p, idx) ? " · Cao Cấp" : "")}";
             title.AddThemeColorOverride("font_color", UiColors.JadeLight);
             detail.Visible = row != null;
-            detail.Text = row == null ? "" : $"{row.Desc}: {row.QdBase + open * row.QdPer}";
+            detail.Text = row == null ? "" : row.Effect(open)
+                + (YeuQuyetRules.IsCaoCap(p, idx) ? $"\nCao Cấp: {CaoCapText(row, YeuQuyetRules.CaoCapTier(p))}" : "");
         }
     }
+
+    /// <summary>z_L: dưới cấp 20 phần Cao Cấp chưa có trị số.</summary>
+    private static string CaoCapText(YeuQuyetRow row, int tier) => tier > 0 || YeuQuyetRules.IsInert(row.B2, row.Index, true) ? row.CaoCapEffect(tier) : "có tác dụng từ Mật Tịch Cao Cấp cấp 20";
 
     // The last scroll only has the _2 texture in the extracted set.
     private static Texture2D? Icon(ProgressionState p, int idx) =>
@@ -279,14 +283,20 @@ public partial class MatTichWindow : GameWindow
         var s = _main.Net.LocalSession;
         if (s == null) return "";
         var p = s.Progression;
-        var row = YeuQuyetRules.Row(B2Of(s), idx);
+        int b2 = B2Of(s);
+        var row = YeuQuyetRules.Row(b2, idx);
         if (row == null) return $"[b]Yếu Quyết #{idx}[/b]";
         bool owned = YeuQuyetRules.Owns(p, idx), cc = YeuQuyetRules.IsCaoCap(p, idx), on = YeuQuyetRules.IsEquipped(p, idx);
         int c2 = YeuQuyetRules.Tier(p);
         var sb = new System.Text.StringBuilder();
         sb.Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{row.Name}{(cc ? " - Cao Cấp" : "")}[/color][/b]  [color=#9fb5b0](ô kỹ năng {row.SkillSlot})[/color]\n");
-        sb.Append($"{row.Desc}: {row.QdBase + c2 * row.QdPer}\n");
-        if (cc || p.MatTichTier >= 2) sb.Append($"[color=#{UiColors.Hex(cc ? UiColors.Good : UiColors.TextDim)}]Cao Cấp: {row.CaoCapDesc}: {row.QoBase + c2 * row.QoPer}[/color]\n");
+        int max = YeuQuyetRules.SlotCountMax, shown = System.Math.Max(1, c2);   // chưa mở ô nào: xem trước trị số ở 1 ô
+        sb.Append($"[color=#9fb5b0]Thông số khi mở {shown}/{max} ô khảm{(c2 == 0 ? " (xem trước)" : "")}[/color]\n");
+        int ccTier = YeuQuyetRules.CaoCapTier(p);
+        sb.Append($"{row.Effect(shown)}\n");
+        sb.Append($"[color=#{UiColors.Hex(cc ? UiColors.Good : UiColors.TextDim)}]Cao Cấp{(cc ? "" : " (chưa nâng)")}: {CaoCapText(row, ccTier)}[/color]\n");
+        if (shown < max || ccTier < max)
+            sb.Append($"[color=#9fb5b0]Khi mở đủ {max} ô: {row.Effect(max)}\nCao Cấp (cấp 100): {row.CaoCapEffect(max)}[/color]\n");
         if (!owned) sb.Append("[color=#9fb5b0]Chưa sở hữu (nhận từ mốc nhiệm vụ Sư Môn).[/color]");
         else
         {

@@ -342,6 +342,35 @@ public sealed partial class CombatWorld
                 });
     }
 
+    /// <summary>zEK / zOl: mỗi nạn nhân (kể cả khi né) có một chuỗi đòn riêng; các lần phát động chồng nhau, không làm mới.</summary>
+    private void StartProcRepeats(PendingStrike p, SkillEffectDef eff, ProcDef proc, List<CombatEntity> victims)
+    {
+        if (victims.Count == 0) return;
+        var repeat = eff.CloneAsProcRepeat();
+        foreach (var v in victims)
+            _pending.Add(new PendingStrike
+            {
+                CastId = p.CastId, StrikeIndex = NextStrikeIndex(p.CastId), EffectIndex = p.EffectIndex, Level = p.Level,
+                DueAt = Time + proc.VictimRepeatInterval, Caster = p.Caster, Skill = p.Skill, Effect = repeat, Target = v,
+                OriginX = v.X, OriginZ = v.Z, CenterX = v.X, CenterZ = v.Z, DirX = p.DirX, DirZ = p.DirZ,
+                DashStartX = v.X, DashStartZ = v.Z, DamageMult = p.DamageMult * proc.VictimRepeatMult, PulseCharged = true,
+                ReturnX = p.ReturnX, ReturnZ = p.ReturnZ, RepeatProc = proc, RepeatsLeft = proc.VictimRepeats,
+                WaveProcResolved = true, ScatterLocked = true
+            });
+    }
+
+    /// <summary>Hẹn nhịp kế của chuỗi đòn lặp, trừ khi hết nhịp, mục tiêu đã chết hoặc chuỗi dừng theo người thi triển.</summary>
+    private void ChainProcRepeat(PendingStrike p)
+    {
+        if (p.RepeatsLeft <= 1 || p.Target is not { IsAlive: true } v || p.RepeatProc!.VictimRepeatStopsWithCaster && !p.Caster.IsAlive) return;
+        var q = p.CopyStrike();
+        q.StrikeIndex = NextStrikeIndex(p.CastId);
+        q.RepeatsLeft--;
+        q.DueAt = p.DueAt + p.RepeatProc.VictimRepeatInterval;
+        (q.OriginX, q.OriginZ, q.CenterX, q.CenterZ) = (v.X, v.Z, v.X, v.Z);
+        _pending.Add(q);
+    }
+
     /// <summary>jhlwc: quét vùng mỗi nhịp tới hết hạn, trả về những kẻ địch lần đầu có mặt trong vùng.</summary>
     private List<CombatEntity> EnterZone(PendingStrike p, SkillEffectDef eff, List<CombatEntity> inside)
     {
@@ -493,6 +522,13 @@ public sealed partial class CombatWorld
                 BuildEffect(caster, skill, skill.Effects[i], i, level, target, res, immediate);
         OnCast?.Invoke(res);
         foreach (var p in immediate) { var rec = ExecuteStrike(p); if (rec != null) res.ImmediateStrikes.Add(rec); }
+    }
+
+    /// <summary>Đòn kỹ năng vừa bị phản: báo mọi buff phản đòn kỹ năng của người chịu đòn để vẽ nhịp quật trả; không đổi số liệu.</summary>
+    private static void NoteSkillReflect(CombatEntity victim, CombatEntity attacker)
+    {
+        foreach (var b in victim.Buffs.ActiveBuffs)
+            if (b.Def.Modifiers.Any(m => m.Stat == StatKey.ReflectDamagePct && m.Value > 0)) victim.NoteBuffProc(b, BuffProcKind.Reflect, attacker.Id);
     }
 
     /// <summary>Thực thể vung đòn đánh thường vào victim: cộng Nộ Khí bị động (nếu có) và áp phản ứng "bị công kích".</summary>

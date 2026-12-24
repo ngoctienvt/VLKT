@@ -7,8 +7,6 @@ namespace VLKT.Net;
 /// <summary>Mật Tịch Giang Hồ: đổi cuốn đang dùng (z0g), phím V (reuy), Võ Lâm Mật Tịch (Vft), đánh thường của 4 phổ đầu.</summary>
 public partial class CoopNetworkManager
 {
-    public const string JianghuCooldownKey = "jianghu_tome";
-
     /// <summary>ui action "jianghu": a = "equip" (n = cuốn, 0 = bỏ) | "cast".</summary>
     private string ActionJianghu(PlayerSession s, string a, int n)
     {
@@ -34,14 +32,14 @@ public partial class CoopNetworkManager
         int c8 = s.Progression.JianghuEquipped;
         if (!hero.IsAlive) return "Không thể thao tác khi đang trọng thương !";
         if (c8 == 0 || JianghuTomeRules.Cooldown(c8) <= 0) return "";
-        if (hero.SkillCooldowns.TryGetValue(JianghuCooldownKey, out double left) && left > 0)
+        if (hero.SkillCooldowns.TryGetValue(JianghuTomeRules.CooldownKey(c8), out double left) && left > 0)
             return $"Giãn cách kỹ năng: {Math.Ceiling(left)} giây!";
         int c2 = JianghuTomeRules.Level(s.Progression, c8);
         string langBa = JianghuTomeRules.BuffId(JianghuTomeRules.LangBaVuBo);
         var st = hero.GetEffectiveStats();
         var r = JianghuTomeRules.Activate(c8, c2, st, hero.Buffs.ActiveBuffs.Any(b => b.Def.Id == langBa));
         if (r == null) return "";
-        hero.SkillCooldowns[JianghuCooldownKey] = JianghuTomeRules.Cooldown(c8);
+        hero.SkillCooldowns[JianghuTomeRules.CooldownKey(c8)] = JianghuTomeRules.Cooldown(c8);
         if (r.Heal > 0) hero.CurrentHp = Math.Min(st.MaxHp, hero.CurrentHp + r.Heal);
         if (r.RemoveLangBa) hero.Buffs.Remove(langBa);
         if (r.Buff != null) hero.Buffs.Replace(r.Buff, hero.Id);

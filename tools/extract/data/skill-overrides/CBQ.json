@@ -126,7 +126,8 @@
       "sources": {
         "vfx": "jass:zFO Djd=CBQ_targeteffect.mdl",
         "sectGearXF": "jass:56420 zFO XF (trang bị môn phái Cr[B2], .15): sát thương ×(1+XF).",
-        "tuyDiep": "jass:zdE sát thương ×zV6 (Túy Điệp / Thâu Long chép Túy Điệp)"
+        "tuyDiep": "jass:zdE sát thương ×zV6 (Túy Điệp / Thâu Long chép Túy Điệp)",
+        "yeuQuyetO2": "jass:zFO/zOo/zd3 W9[2]: bán kính × (1 + .01 qd[2])"
       },
       "matTich": [
         {
@@ -167,6 +168,12 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 1
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "slot": 2,
+          "scale": 0.01
         }
       ]
     },
@@ -469,7 +476,8 @@
         "vfx": "jass:zOo eb=CBQ_toahaucam.mdl",
         "timing": "jass:jZuf8 7 × 60wc3/32Hz, chỉ quét tiếp khi eW<5, chặn ngay ở 7, kéo VQv−100wc3 trong 0.5s",
         "kinhMachNx15": "jass:zOo L76007 ea=.04Nx[15]; zOn: Og +ea trong 5s.",
-        "gate": "jass:vj28/zIu6a 16 flaj → zOo: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
+        "gate": "jass:vj28/zIu6a 16 flaj → zOo: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát",
+        "yeuQuyetO2": "jass:zFO/zOo/zd3 W9[2]: bán kính × (1 + .01 qd[2])"
       },
       "matTich": [
         {
@@ -490,6 +498,12 @@
           "op": "set",
           "base": 0,
           "scale": 0.04
+        },
+        {
+          "path": "Effects[0].LineWidth",
+          "op": "mul",
+          "slot": 2,
+          "scale": 0.01
         }
       ]
     },
@@ -678,7 +692,8 @@
         "vfx": "jass:zd3 Tn=CBQ_caster1.mdl, TC=CBQ_luchopquyenphap.mdl",
         "sectGearXg": "jass:qRp7i L66942 SMf×(1+.3Xg).",
         "anim": "jass:SetUnitTimeScale khi thi triển {\"animSpeed\": 2}",
-        "gate": "jass:qRp7i/dlw20 16 flaj → zd3: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát"
+        "gate": "jass:qRp7i/dlw20 16 flaj → zd3: VaE gồng, hiệu lực chỉ phát ở hàm cuối kênh (if not lx), đổi lệnh/ngắt thì không phát",
+        "yeuQuyetO2": "jass:zFO/zOo/zd3 W9[2]: bán kính × (1 + .01 qd[2])"
       },
       "matTich": [
         {
@@ -702,6 +717,12 @@
           "path": "Effects[*].PowerMult",
           "op": "mul",
           "scale": 0.3
+        },
+        {
+          "path": "Effects[0].Radius",
+          "op": "mul",
+          "slot": 2,
+          "scale": 0.01
         }
       ]
     },

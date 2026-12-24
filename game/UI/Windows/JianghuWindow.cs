@@ -63,8 +63,6 @@ public partial class JianghuWindow : GameWindow
         _main.Net.DoUiAction("jianghu", "equip", "", p.JianghuEquipped == c8 ? 0 : c8);
     }
 
-    private static int ShopSlotOf(int c8) => c8 <= 5 ? 496 + c8 : c8 <= 15 ? 539 + c8 : 678 + c8;
-
     private string Tip(int c8)
     {
         var p = _main.Net.LocalSession?.Progression;
@@ -72,9 +70,7 @@ public partial class JianghuWindow : GameWindow
         string head = $"[b]{JianghuTomeRules.Name(c8)}[/b]  "
             + (lv > 0 ? $"[color=#7fff00]Cấp {lv}/{JianghuTomeRules.MaxLevel}[/color]" : "[color=#9fb5b0]Chưa sở hữu[/color]")
             + $"\nVĩnh viễn tăng {JianghuTomeRules.Tier(c8) * lv} điểm tất cả thuộc tính (+{JianghuTomeRules.Tier(c8)} mỗi cấp)";
-        string body = _main.Content.NpcCatalog.GetShopSlot(ShopSlotOf(c8))?.TooltipBbcode ?? "";
-        int cut = body.IndexOf("Kỹ năng:");
-        return cut >= 0 ? head + "\n\n" + body[cut..] : head;
+        return head + "\n\n" + JianghuTomeText.Body(c8, System.Math.Max(1, lv));
     }
 
     public override void Refresh()
@@ -94,7 +90,7 @@ public partial class JianghuWindow : GameWindow
         {
             _active.SetContent(UiAssets.Load($"icons/shop/mattichgh_{eq}.png"), "V", UiColors.GoldBright);
             double cd = JianghuTomeRules.Cooldown(eq);
-            double left = s.Entity.SkillCooldowns.GetValueOrDefault(VLKT.Net.CoopNetworkManager.JianghuCooldownKey);
+            double left = s.Entity.SkillCooldowns.GetValueOrDefault(JianghuTomeRules.CooldownKey(eq));
             _active.SetCooldown(left, cd);
             _info.Text = $"Đang dùng: {JianghuTomeRules.Name(eq)} cấp {JianghuTomeRules.Level(p, eq)}"
                 + (cd > 0 ? $"\nPhím V thi triển, giãn cách {cd} giây." : "\nHiệu quả bị động.");

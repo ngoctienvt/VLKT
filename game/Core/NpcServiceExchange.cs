@@ -126,6 +126,12 @@ public static class NpcServiceExchange
         return env.Done();
     }
 
+    /// <summary>Dòng trạng thái dưới lựa chọn "Nhận Đồng Hành": đã nhận, đủ điều kiện hay còn thiếu bao nhiêu danh vọng.</summary>
+    public static string CompanionEggStatus(ProgressionState p) =>
+        p.ClaimedRewards.Contains(GiftKey(CompanionGiftSlot)) ? "Nhân vật này đã nhận trứng."
+        : p.DanhVong >= CompanionGiftDanhVong ? "Đủ danh vọng, bấm để nhận trứng."
+        : $"Danh vọng hiện có {p.DanhVong:N0}/{CompanionGiftDanhVong:N0}, còn thiếu {CompanionGiftDanhVong - p.DanhVong:N0}.";
+
     /// <summary>ctm8r: mọi chuỗi nhiệm vụ đều tới bước cuối.</summary>
     public static bool AllQuestsDone(ProgressionState p, StoryQuestCatalog? story) => story is { Chains.Count: > 0 }
         && story.Chains.All(c => StoryQuestRules.GetStep(p, c.Key) >= c.Value.Steps);

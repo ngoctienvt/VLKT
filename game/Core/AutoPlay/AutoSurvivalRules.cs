@@ -9,7 +9,6 @@ namespace VLKT.Core.AutoPlay;
 /// </summary>
 public static class AutoSurvivalRules
 {
-    public const string JianghuCooldownKey = "jianghu_tome";
     public const int KhiLieuThuatTome = 5;
 
     public static AutoIntent? Decide(AutoPlaySnapshot snap, AutoPlayConfig config)
@@ -129,7 +128,7 @@ public static class AutoSurvivalRules
         // Phím V: Khí Liệu Thuật (cuốn 5)
         if (self.JianghuEquipped == KhiLieuThuatTome && self.JianghuEquippedLevel > 0)
         {
-            double cd = self.SkillCooldowns.GetValueOrDefault(JianghuCooldownKey, 0);
+            double cd = self.SkillCooldowns.GetValueOrDefault(JianghuTomeRules.CooldownKey(KhiLieuThuatTome), 0);
             if (cd <= 1e-9)
                 return AutoIntent.PressTomeV($"Cứu nguy (Khí Liệu Thuật): máu {self.HpPct:F0}%");
         }

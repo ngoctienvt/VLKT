@@ -30,7 +30,7 @@ public class NgaMyDanJassParityTests
 
     private static MatTichMods Quyet(int index, bool caoCap)
     {
-        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 1 };
+        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 100 };
         p.Repeatable.YeuQuyet.Add(index);
         if (caoCap) p.YeuQuyetCaoCap.Add(index);
         Assert.Equal("", YeuQuyetRules.Equip(p, index));

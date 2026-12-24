@@ -114,6 +114,7 @@ public sealed partial class CombatWorld
         }
         _channels.Add(ch);
         caster.IsChanneling = true;
+        if (spec.ChannelBuff is { } own) GiveBuff(caster, caster, own, res);
         RaiseChannel(ch, "start");
     }
 
@@ -226,6 +227,7 @@ public sealed partial class CombatWorld
     private static void EndChannelBuffs(ActiveChannel ch)
     {
         if (ch.Skill.CastImmunity != null) ch.Caster.Buffs.Remove(CastImmunityBuffId(ch.Skill));
+        if (ch.Skill.Cast?.ChannelBuff is { } own) ch.Caster.Buffs.Remove(own.Id);
         if (ch.Skill.Cast?.BuffEndsWithChannel != true) return;
         foreach (var eff in ch.Skill.Effects)
             if (eff.Kind == SkillEffectKind.ApplyBuff && eff.Buff is { IsDebuff: false } b) ch.Caster.Buffs.Remove(b.Id);

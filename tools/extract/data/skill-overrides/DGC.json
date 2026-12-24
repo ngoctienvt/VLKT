@@ -317,6 +317,14 @@
             "effectIndex": 0,
             "speed": 15,
             "distance": 15.625
+          },
+          {
+            "kind": "launch",
+            "model": "DGC_hoilongtien.mdl",
+            "from": "caster",
+            "effectIndex": 2,
+            "speed": 15,
+            "distance": 15.625
           }
         ]
       },
@@ -356,12 +364,15 @@
                     "duration": 5,
                     "tickInterval": 0.5,
                     "tickDamageKind": "Physical"
-                  }
+                  },
+                  "victimRepeats": 10,
+                  "victimRepeatInterval": 0.5
                 }
               ],
               "sources": {
                 "damage": "jass:zEC r=$78=120wc3, z8U(4+2L), zzy($15E,0.5s)"
-              }
+              },
+              "procPerWave": true
             }
           ],
           "sources": {
@@ -390,6 +401,73 @@
           "sources": {
             "buff": "jass:zEX S0x 16 flaj (W9: 64) cho Toái Kim Tiễn"
           }
+        },
+        {
+          "kind": "Projectile",
+          "damageKind": "Physical",
+          "shape": "Line",
+          "statScale": 4,
+          "statScalePerLevel": 2,
+          "lineWidth": 3.125,
+          "length": 15.625,
+          "travelSpeed": 15,
+          "sources": {
+            "movement": "jass:aVfqk xz77o=30wc3/flaj=15m/s, fScy=900wc3, r=$64",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "flight": "jass:zEq/uZ03i bắn ở nhịp 11; zEA/aVfqk xuất phát 100wc3, 30wc3/flaj, 30 bước, đĩa r100; zEA(Sws+180) bắn ra sau lưng, nhịp 11 SetUnitFacing(Sws)",
+            "damage": "jass:aVfqk f12: mỗi địch trong r=$64 trúng một lần, đủ FE, zEK khi phát động, zzy($15E,.5s), không dừng"
+          },
+          "element": "VoHe",
+          "sampleMissileDisc": true,
+          "liveFacingVolley": true,
+          "lockCastDirection": true,
+          "missileStartOffset": 1.5625,
+          "delay": 0.34375,
+          "enabled": false,
+          "knockbackDistance": 5.46875,
+          "knockbackSeconds": 0.5,
+          "knockbackDirection": "cast",
+          "procs": [
+            {
+              "name": "Long Hồi Đầu",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "targetBuff": {
+                "id": "dot_dgc_hoi_long",
+                "name": "Long Hồi Đầu",
+                "isDebuff": true,
+                "duration": 5,
+                "tickInterval": 0.5,
+                "tickDamageKind": "Physical"
+              },
+              "victimRepeats": 10,
+              "victimRepeatInterval": 0.5
+            }
+          ]
+        },
+        {
+          "kind": "ApplyBuff",
+          "shape": "SelfCircle",
+          "targetTeam": "Self",
+          "radius": 0.1,
+          "enabled": false,
+          "buff": {
+            "id": "dgc_hoi_long_bao_kich",
+            "name": "Hồi Long Tiễn: bạo kích",
+            "isDebuff": false,
+            "duration": 3,
+            "modifiers": [
+              {
+                "source": "dgc_hoi_long_bao_kich",
+                "stat": "BaoKich",
+                "value": 0
+              }
+            ]
+          },
+          "sources": {
+            "buff": "jass:zE1 z8m(ES, qo) 3s"
+          }
         }
       ],
       "cast": {
@@ -417,6 +495,28 @@
           "op": "set",
           "base": 2,
           "scale": 0
+        },
+        {
+          "path": "Effects[2].Enabled",
+          "op": "enable",
+          "chance": true,
+          "chanceGroup": "xuyen"
+        },
+        {
+          "path": "Effects[0].Enabled",
+          "op": "disable",
+          "chance": true,
+          "chanceGroup": "xuyen"
+        },
+        {
+          "path": "Effects[3].Enabled",
+          "op": "enable",
+          "caoCap": true
+        },
+        {
+          "path": "Effects[3].Buff.Modifiers[0].Value",
+          "op": "set",
+          "caoCap": true
         }
       ]
     },

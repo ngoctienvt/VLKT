@@ -599,7 +599,24 @@
               "skillTag": "dao",
               "sources": {
                 "damage": "jass:kn91 z8U(8.4+3.6L) (L1=1200%, L10=4440%), zmo bán kính $15E=350wc3=5.46875m, VrK(...,fW,FE,fa=KIM)"
-              }
+              },
+              "hitBuffs": [
+                {
+                  "id": "tltg_nhien_moc_og",
+                  "name": "Nhiên Mộc Đao: chịu thêm ngoại công",
+                  "isDebuff": true,
+                  "duration": 10,
+                  "skipWhenZero": true,
+                  "noRefresh": true,
+                  "modifiers": [
+                    {
+                      "source": "tltg_nhien_moc_og",
+                      "stat": "TakeExtraNgoaiPct",
+                      "value": 0
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "sources": {
@@ -616,8 +633,21 @@
         "anim": "Spell One"
       },
       "sources": {
-        "vfx": "jass:qw3yj SkT=TLTG_BuddhaSpirit.mdl; zm1 Dfn=TLTG_nhienmocdp3.mdl; zmo DfX/DfK/DfC=TLTG_effect2/effect1/BuddhistRoar.mdl; zmo đặt cả 3 model tại điểm nổ, zV5(DfA=TLVT_effect1) tại mỗi địch trúng"
-      }
+        "vfx": "jass:qw3yj SkT=TLTG_BuddhaSpirit.mdl; zm1 Dfn=TLTG_nhienmocdp3.mdl; zmo DfX/DfK/DfC=TLTG_effect2/effect1/BuddhistRoar.mdl; zmo đặt cả 3 model tại điểm nổ, zV5(DfA=TLVT_effect1) tại mỗi địch trúng",
+        "yeuQuyet": "jass:zmo W9 zmn z8m(Og, .01 qd) 10s không làm mới; uO z89(lA, qo) mỗi địch trúng"
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].OnEnd[0].HitBuffs[0].Modifiers[0].Value",
+          "op": "set",
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[0].OnEnd[0].CasterHealPerHitFlat",
+          "op": "set",
+          "caoCap": true
+        }
+      ]
     },
     "8": {
       "tags": [

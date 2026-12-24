@@ -63,6 +63,7 @@ public sealed partial class CombatWorld
             p.KnockbackGuaranteed |= proc.KnockbackGuaranteed;
             p.PlayerManaLossOfMaxPct += proc.PlayerManaLossOfMaxPct;
             p.ExtraStun += proc.StunSeconds;
+            if (proc.VictimRepeats > 0) p.RepeatProc ??= proc;
             if (proc.NoKhiGain != 0) p.Caster.AddNoKhi(proc.NoKhiGain);
             if (proc.SelfBuff != null) GiveBuff(p.Caster, p.Caster, proc.SelfBuff, null);
             p.ExtraBuff ??= ProcTargetBuff(p.Caster, p.Skill, proc);
@@ -174,6 +175,7 @@ public sealed partial class CombatWorld
     {
         var eff = p.Effect ?? p.Skill.Effects[p.EffectIndex];
         if (eff.HomingSpeed > 0) { StepHoming(p, eff); return null; }
+        if (p.RepeatsLeft > 0) ChainProcRepeat(p);
         if (!p.Caster.IsAlive && p.CastId != 0 && !p.ScatterLocked)
         {
             if (p.ZoneInstanceId > 0) EndZone(p.ZoneInstanceId);
@@ -360,6 +362,7 @@ public sealed partial class CombatWorld
         }
         // zFC lăn phụ hiệu một lần khi tạo sóng, không lăn lại cho mỗi nạn nhân dọc đường.
         if (eff.ProcPerWave && !p.WaveProcResolved) ResolveWaveProcs(p, eff);
+        if (p.RepeatProc is { } rp && p.RepeatsLeft == 0) StartProcRepeats(p, eff, rp, victims);
         double tagMult = p.EffectIndex == -1 ? 1 : p.Caster.GetTagDamageMultiplier(p.Skill.Tags);
         double mult = tagMult * p.DamageMult * eff.PowerMult;
         if (eff.LinhDieuBonusElement is { } ldEl && linhDieu?.ElementType == ldEl) mult *= eff.LinhDieuBonusMult;
@@ -423,7 +426,8 @@ public sealed partial class CombatWorld
                 // VrA → zqH: bù ngoại phòng trước VrK, không xuyên vô hạn khi giáp cao.
                 double compensation = eff.ArmorCompensationCap > 0
                     && (eff.ArmorCompensationChancePct <= 0 || Rng.NextDouble() * 100 <= eff.ArmorCompensationChancePct)
-                    ? Math.Min(eff.ArmorCompensationCap, 1 + eff.ArmorCompensationFactor * Math.Max(0, def.NgoaiPhong) * .01) : 1;
+                    ? Math.Min(eff.ArmorCompensationCap, 1 + eff.ArmorCompensationFactor * Math.Max(0, eff.ArmorCompensationStat == StatKey.NoiPhong ? def.NoiPhong : def.NgoaiPhong) * .01) : 1;
+                if (eff.BonusVsElementAdd != 0 && eff.BonusVsElement is { } addVs && def.Element == addVs) compensation += eff.BonusVsElementAdd;
                 var dr = DamageCalculator.Calculate(atk, def, eff.DamageKind, flat * compensation, scale * compensation, v.Buffs.IsWounded,
                     (eff.IgnoreDodge || oneHit) ? 1.0 : Rng.NextDouble(), Rng.NextDouble(), eff.Quang,
                     critBonusPct: eff.ForceCrit || eff.ForceCritChancePct > 0 && Rng.NextDouble() * 100 < eff.ForceCritChancePct ? 1e6 : eff.CritChanceBonusPct,
@@ -480,7 +484,10 @@ public sealed partial class CombatWorld
                     LoseHpPct(p, v, eff.PostDamageHpLossPct);
                 // Phản đòn sát thương kỹ năng (DtJ = 93: La Hán Trận, Càn Khôn Đại Na Di).
                 if (dealt > 0 && def.ReflectDamagePct > 0 && p.Caster.IsAlive && !ReferenceEquals(p.Caster, v))
+                {
                     Sink.Apply(v, p.Caster, dealt * def.ReflectDamagePct, "reflect");
+                    NoteSkillReflect(v, p.Caster);
+                }
                 rec.Hits.Add(new HitEntry(v.Id, dealt, dr.IsCrit, dr.IsDodged, killed) { DirectHpLoss = directLoss });
                 if (eff.LifeStealPct > 0 && dealt > 0 && !dr.IsDodged && !noDamage && p.Caster.IsAlive)
                     p.Caster.CurrentHp = Math.Min(p.Caster.GetEffectiveStats().MaxHp, p.Caster.CurrentHp + dealt * eff.LifeStealPct);
@@ -522,6 +529,8 @@ public sealed partial class CombatWorld
                     LoseHpPct(p, v, hpLoss);
                 if (h == 0 && eff.CasterHealPerHitChancePct > 0 && Rng.NextDouble() * 100 < eff.CasterHealPerHitChancePct)
                     HealPct(p.Caster, eff.CasterHealPerHitPctMaxHp);
+                if (h == 0 && eff.CasterHealPerHitFlat > 0 && p.Caster.IsAlive)
+                    p.Caster.CurrentHp = Math.Min(p.Caster.GetEffectiveStats().MaxHp, p.Caster.CurrentHp + eff.CasterHealPerHitFlat);
                 if (h == 0 && eff.CasterBuffPerHit is { } cbh && eff.CasterBuffPerHitChancePct > 0
                     && !p.Caster.Buffs.ActiveBuffs.Any(b => b.Def.Id == cbh.Id) && Rng.NextDouble() * 100 < eff.CasterBuffPerHitChancePct)
                     GiveBuff(p.Caster, p.Caster, cbh, null);

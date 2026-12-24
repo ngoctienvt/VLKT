@@ -13,7 +13,7 @@ public class YeuQuyetVoDangKhiTests
 
     private static MatTichMods Equip(params (int idx, bool cc)[] eq)
     {
-        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 1 };
+        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 100 };
         foreach (var (idx, cc) in eq)
         {
             p.Repeatable.YeuQuyet.Add(idx);
@@ -140,7 +140,7 @@ public class YeuQuyetVoDangKhiTests
         hero.CurrentMp = max;
         ManaShieldRules.Apply(hero, 1000);
         double plainCost = max - hero.CurrentMp;
-        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 1 };
+        var p = new ProgressionState { MatTichTier = 2, MatTichLevel = 100 };
         p.Repeatable.YeuQuyet.Add(5); p.YeuQuyetCaoCap.Add(5);
         Assert.Equal("", YeuQuyetRules.Equip(p, 5));
         hero.MatTich = YeuQuyetRules.Compute(p, 7);

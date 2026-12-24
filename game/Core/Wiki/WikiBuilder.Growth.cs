@@ -156,7 +156,8 @@ public static partial class WikiBuilder
         p.Heading("Yếu Quyết").List(
             "Mỗi nhánh có 12 Yếu Quyết, mỗi cuốn đổi cách hoạt động của một kỹ năng. Nhận từ mốc 60 nhiệm vụ Sư Môn trở đi.",
             $"Khảm tối đa {YeuQuyetRules.SlotCountMax} cuốn cùng lúc. Mật Tịch Sơ Cấp mở một ô mỗi 20 cấp, Cao Cấp mở đủ {YeuQuyetRules.SlotCountMax} ô.",
-            "Có Mật Tịch Cao Cấp thì nâng được Yếu Quyết lên Cao Cấp bằng bạc và Yếu Quyết Tàn Quyển, nhớ tháo ra trước khi nâng.");
+            "Có Mật Tịch Cao Cấp thì nâng được Yếu Quyết lên Cao Cấp bằng bạc và Yếu Quyết Tàn Quyển, nhớ tháo ra trước khi nâng.",
+            "Phần Cao Cấp của Yếu Quyết mạnh dần theo mỗi 20 cấp Mật Tịch Cao Cấp: dưới cấp 20 chưa có trị số, cấp 100 đạt tối đa.");
         p.Entry("", "Nhiệm vụ Sư Môn", "", "", "act/sumon");
         return p;
     }
@@ -175,7 +176,7 @@ public static partial class WikiBuilder
                 string at1 = string.Join(", ", Lines(JianghuTomeRules.EquippedModifiers(i, 1))), at10 = string.Join(", ", Lines(JianghuTomeRules.EquippedModifiers(i, JianghuTomeRules.MaxLevel)));
                 double cd = JianghuTomeRules.Cooldown(i);
                 p.Entry("", JianghuTomeRules.Name(i), at1.Length == 0 && cd > 0 && cd < 1e6 ? $"Chủ động, hồi {Num(cd)} giây" : "",
-                    at1.Length > 0 ? $"Khi dùng, cấp 1: {at1}.\nCấp {JianghuTomeRules.MaxLevel}: {at10}." : i <= 4 ? "Khi dùng: đòn đánh thường gây thêm sát thương, tăng theo cấp." : "");
+                    at1.Length > 0 ? $"Khi dùng, cấp 1: {at1}.\nCấp {JianghuTomeRules.MaxLevel}: {at10}." : $"Khi dùng, cấp 1: {string.Join(", ", JianghuTomeText.Lines(i, 1))}.\nCấp {JianghuTomeRules.MaxLevel}: {string.Join(", ", JianghuTomeText.Lines(i, JianghuTomeRules.MaxLevel))}.");
             }
         }
         p.Text("Đổi cuốn sơ cấp ở Thần Du Chân Nhân, nâng cấp bằng Võ Lâm Mật Tịch đúng bậc ở Đặc Sứ Võ Lâm.");

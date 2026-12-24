@@ -3,7 +3,7 @@ namespace VLKT.Core;
 /// <summary>Cách một buff vừa phát huy tác dụng; chỉ dùng để vẽ nhịp "kích hoạt", không ảnh hưởng số liệu chiến đấu.</summary>
 public enum BuffProcKind
 {
-    /// <summary>Bị đánh thường thì phản sát thương về kẻ đánh (AttackedReflectGanCotScale).</summary>
+    /// <summary>Bị đánh thường thì phản sát thương về kẻ đánh (AttackedReflectGanCotScale), hoặc bị kỹ năng đánh trúng thì phản lại (ReflectDamagePct).</summary>
     Reflect,
     /// <summary>Hoá giải toàn bộ sát thương nhận vào (DamageNegateChancePct).</summary>
     Negate,

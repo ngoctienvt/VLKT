@@ -190,6 +190,7 @@ public static partial class YeuQuyetData
         },
         [19] = new YeuQuyetEquip[]
         {
+            new(2, false, default, 0) { MaxNoKhi = true }, // zBA: DyD ≤ 10 + qd (không nằm trong hàm khảm)
             YeuQuyetEquip.Cooldown(6, false, 6, 45),
             new(2, true, StatKey.ChinhXacPct, 1), // Od
             new(12, true, StatKey.NgoaiCong, 1), // z8M

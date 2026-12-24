@@ -203,6 +203,15 @@ public sealed class ProcDef
     public double TargetDotNoiCongScale { get; set; }
     /// <summary>Sát thương độc ở trên nhân hệ số tag của kỹ năng (vd. NDCS zFZ: DjM × zVS).</summary>
     public bool TargetDotUsesTagMult { get; set; }
+    /// <summary>
+    /// &gt; 0: mỗi mục tiêu trúng đòn chịu thêm chừng này đòn cách nhau VictimRepeatInterval giây, mỗi đòn = VictimRepeatMult × đòn gốc và
+    /// tính qua phòng ngự / bạo kích như đòn thường (DGC zEK: 10 × FE mỗi 0.5s; VDK zOl: 5 × 0.8 FE mỗi 1s).
+    /// </summary>
+    public int VictimRepeats { get; set; }
+    public double VictimRepeatInterval { get; set; }
+    public double VictimRepeatMult { get; set; } = 1.0;
+    /// <summary>Người thi triển đã chết ở một nhịp thì nhịp đó là nhịp cuối (VDK ucg2k); false = đánh đủ số nhịp (DGC okwa).</summary>
+    public bool VictimRepeatStopsWithCaster { get; set; }
     /// <summary>TargetBuff chỉ gắn lên mục tiêu đầu tiên trúng đòn của lần phát động (vd. NDCS vasq3: Djv tắt sau lần zFY đầu).</summary>
     public bool TargetBuffFirstVictimOnly { get; set; }
     /// <summary>TargetBuff.CastHpLoss = hệ số × tổng 4 tiềm năng của người thi triển lúc ra chiêu (zdH SWj = 80 × (Str+Agi+Int+BH)).</summary>
@@ -646,6 +655,8 @@ public sealed partial class SkillEffectDef
     public double ArmorCompensationCap { get; set; }
     /// <summary>Hệ số TX của zqH: bù (1 + TX × ngoại phòng / 100), trần ArmorCompensationCap.</summary>
     public double ArmorCompensationFactor { get; set; } = 1.0;
+    /// <summary>Phòng ngự được bù (chỉ NgoaiPhong hoặc NoiPhong): zqH đọc ngoại phòng, tm7i9 (Vô Cực Phong Lôi) đọc nội phòng.</summary>
+    public StatKey ArmorCompensationStat { get; set; } = StatKey.NgoaiPhong;
     /// <summary>&gt; 0: chỉ bù ngoại phòng khi GetRandomReal(0,100) ≤ giá trị này, lăn riêng từng mục tiêu (DMAK Bạo Vũ uO).</summary>
     public double ArmorCompensationChancePct { get; set; }
     public double SnapshotEnemyRadius { get; set; }
@@ -708,6 +719,10 @@ public sealed partial class SkillEffectDef
     public bool MatchLastZoneElement { get; set; }
     /// <summary>Thưởng tầng Mật Tịch Cao Cấp (rl[lk] = 1..10) của effect này.</summary>
     public CaoCapBonusDef? CaoCap { get; set; }
+    /// <summary>Đồng đội (không phải người thi triển) nhận chỉ số của buff × hệ số này (zle: .5 + .01 × qd).</summary>
+    public double AllyBuffScale { get; set; } = 1;
+    /// <summary>Chỉ số làm tròn xuống theo bước này sau khi nhân AllyBuffScale (zle: R2I của KP theo 1% và của E6 theo 1).</summary>
+    public Dictionary<StatKey, double> AllyBuffFloorSteps { get; set; } = new();
     /// <summary>Thời gian buff theo cấp (0 = dùng Buff.Duration).</summary>
     public double BuffDurationBase { get; set; }
     public double BuffDurationPerLevel { get; set; }
@@ -724,6 +739,8 @@ public sealed partial class SkillEffectDef
     /// <summary>Mỗi kẻ địch trong đòn: lăn (0–100) &lt; tỉ lệ này thì người thi triển hồi CasterHealPerHitPctMaxHp sinh lực tối đa (Mê Tâm W9).</summary>
     public double CasterHealPerHitChancePct { get; set; }
     public double CasterHealPerHitPctMaxHp { get; set; }
+    /// <summary>Mỗi kẻ địch trong đòn: người thi triển hồi ngay chừng này sinh lực (Nhiên Mộc Đao uO: z89(lA, qo)).</summary>
+    public double CasterHealPerHitFlat { get; set; }
     /// <summary>Mỗi kẻ địch trong đòn: lăn (0–100) &lt; tỉ lệ thì người thi triển nhận CasterBuffPerHit, trừ khi đang có buff đó (TYVT wDie → zOH).</summary>
     public double CasterBuffPerHitChancePct { get; set; }
     public BuffDefinition? CasterBuffPerHit { get; set; }

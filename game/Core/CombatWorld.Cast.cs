@@ -249,6 +249,7 @@ public sealed partial class CombatWorld
             dmgMult *= ccDmg.DamageMultBase + ccDmg.DamageMultPerRl * caster.MatTichCaoCapLevel;
         double procMult = 1.0, nearMult = 1.0, nearRadius = 0;
         bool repeatsQuang = false;
+        ProcDef? repeatProc = null;
         if (!eff.ProcPerWave)
         {
             foreach (var proc in RollProcs(caster, eff, lv, res))
@@ -258,6 +259,7 @@ public sealed partial class CombatWorld
                 stun += proc.StunSeconds;
                 extraWaves += proc.ExtraWaves;
                 repeatsQuang |= proc.VictimRepeatsQuang;
+                if (proc.VictimRepeats > 0) repeatProc ??= proc;
                 if (proc.NearHitRadius > 0) (nearMult, nearRadius) = (proc.NearHitMult, proc.NearHitRadius);
                 extraBuffDur += proc.ExtraDuration;
                 if (proc.NoKhiGain != 0) caster.AddNoKhi(proc.NoKhiGain);
@@ -415,7 +417,7 @@ public sealed partial class CombatWorld
                 ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(cx, cz));
             var p = new PendingStrike
             {
-                CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, VictimRepeats = victimRepeats, VictimRepeatsQuang = repeatsQuang, NearHitMult = nearMult, NearHitRadius = nearRadius, WaveAngleDeg = lockedHeading, Level = lv,
+                CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, VictimRepeats = victimRepeats, VictimRepeatsQuang = repeatsQuang, RepeatProc = repeatProc, NearHitMult = nearMult, NearHitRadius = nearRadius, WaveAngleDeg = lockedHeading, Level = lv,
                 DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + delay + w * interval, Caster = caster, Skill = skill,
                 OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
                 CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
@@ -601,6 +603,14 @@ public sealed partial class CombatWorld
                 res.TargetX, res.TargetZ, target ?? caster, AllEntities());
         else
             recipients = HealTargets(caster, eff, res);
+        if (eff.CasterMpCostPctMax > 0)
+        {
+            var missing = recipients.Where(r => !r.Buffs.ActiveBuffs.Any(b => b.Def.Id == eff.Buff.Id)).ToList();
+            double cost = eff.CasterMpCostPctMax * caster.GetEffectiveStats().MaxMp;
+            if (missing.Count == 0 || caster.CurrentMp < cost) return;
+            caster.CurrentMp -= cost;
+            recipients = missing;
+        }
         if (eff.RemoveTargetBuffIds.Count > 0)
         {
             // Cổ phòng ngự loại trừ nhau (zEQ / zEs / zn0 gỡ ability của hai cổ còn lại).
@@ -666,11 +676,25 @@ public sealed partial class CombatWorld
             }
             if (eff.PullToCenter && eff.Buff.IsDebuff && !r.IsBoss)
                 Displace(r, res.TargetX - r.X, res.TargetZ - r.Z, 0.1);
-            GiveBuff(caster, r, def, res);
+            GiveBuff(caster, r, ReferenceEquals(r, caster) ? def : AllyScaledBuff(eff, def), res);
             if (eff.BuffStacksFromEnemiesRadius > 0 && r.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == def.Id) is { } inst)
                 inst.Stacks = AllEntities().Count(x => x.IsAlive && x.Team != caster.Team
                     && double.Hypot(x.X - res.TargetX, x.Z - res.TargetZ) <= eff.BuffStacksFromEnemiesRadius);
         }
+    }
+
+    /// <summary>Bản buff đồng đội nhận: mọi chỉ số × AllyBuffScale, làm tròn xuống theo AllyBuffFloorSteps.</summary>
+    private static BuffDefinition AllyScaledBuff(SkillEffectDef eff, BuffDefinition def)
+    {
+        if (eff.AllyBuffScale == 1) return def;
+        var c = CloneBuff(def);
+        c.Modifiers = def.Modifiers.Select(m =>
+        {
+            double v = m.Value * eff.AllyBuffScale;
+            if (eff.AllyBuffFloorSteps.TryGetValue(m.Stat, out var step) && step > 0) v = Math.Floor(v / step + 1e-9) * step;
+            return new StatModifier(m.Source, m.Stat, v);
+        }).ToList();
+        return c;
     }
 
     /// <summary>zdv (NMK ô 7): người nhận có Xg &gt; 0 thì KP của người thi triển +15×Xg người nhận trong thời gian buff.</summary>

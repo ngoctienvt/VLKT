@@ -1021,7 +1021,7 @@
       ],
       "sources": {
         "passiveMods": "jass:zwQ A1==12 z8m(OH, 0.1*L) (L1=10%, L10=100%)",
-        "reactiveBuff": "jass:gg0z/bNi93/usea EVENT_PLAYER_UNIT_ATTACKED (khi chính anh hùng bị đánh thường) và MGD05 Thiên Kiếp Phần onSpell L73925 gọi zdF nếu chưa có buff: z8m(co,.1+.02L) trong 5s. Mật tịch W9 (aW/WH) chưa port."
+        "reactiveBuff": "jass:gg0z/bNi93/usea EVENT_PLAYER_UNIT_ATTACKED (khi chính anh hùng bị đánh thường) và MGD05 Thiên Kiếp Phần onSpell L73925 gọi zdF nếu chưa có buff: z8m(co,.1+.02L) trong 5s. Yếu quyết W9: zdF z8m(aW, qd) và z8m(WH, qd) trong lúc còn buff."
       },
       "reactiveBuff": {
         "onAttacked": true,
@@ -1039,9 +1039,29 @@
             "stat": "VoCuPct",
             "base": 0.1,
             "perLevel": 0.02
+          },
+          {
+            "stat": "SealImmunePct",
+            "base": 0,
+            "perLevel": 0
+          },
+          {
+            "stat": "ConfuseImmunePct",
+            "base": 0,
+            "perLevel": 0
           }
         ]
-      }
+      },
+      "matTich": [
+        {
+          "path": "ReactiveBuff.BuffMods[1].Base",
+          "op": "set"
+        },
+        {
+          "path": "ReactiveBuff.BuffMods[2].Base",
+          "op": "set"
+        }
+      ]
     },
     "13": {
       "tags": [

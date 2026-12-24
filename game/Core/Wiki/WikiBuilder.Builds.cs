@@ -169,7 +169,7 @@ public static partial class WikiBuilder
         AddSpirits(page, b);
 
         page.Heading("Chiêu nên ưu tiên và Yếu Quyết đi kèm");
-        page.Text($"Thứ tự theo bộ tự đánh có sẵn của game. Trị số Yếu Quyết là khi Mật Tịch mở đủ {YeuQuyetRules.SlotCountMax} ô.");
+        page.Text($"Thứ tự theo bộ tự đánh có sẵn của game. Trị số Yếu Quyết là khi Mật Tịch mở đủ {YeuQuyetRules.SlotCountMax} ô, phần Cao Cấp là khi Mật Tịch Cao Cấp đạt cấp 100.");
         var byId = skills.ToDictionary(k => k.Id);
         int rank = 0;
         foreach (string id in c.Db.GetAutoPreset(b.Sect.Id, b.Branch.Id)?.Priority ?? new())
@@ -186,10 +186,7 @@ public static partial class WikiBuilder
     {
         if (YeuQuyetRules.Row(b2, slot - 1) is not { } row) return "";
         const int tier = YeuQuyetRules.SlotCountMax;
-        // Vài dòng không có trị số trong bảng, khi đó chỉ ghi mô tả.
-        static string Line(string desc, double value) => LowerFirst(desc) + (value > 0 ? $": {value}." : ".");
-        return $"{row.Name}: {Line(row.Desc, row.QdBase + tier * row.QdPer)}" +
-            (row.CaoCapDesc.Length > 0 ? $"\nCao Cấp: {Line(row.CaoCapDesc, row.QoBase + tier * row.QoPer)}" : "");
+        return $"{row.Name}: {LowerFirst(row.Effect(tier))}.\nCao Cấp: {LowerFirst(row.CaoCapEffect(tier))}.";
     }
 
     /// <summary>Chiêu có hiệu ứng chỉ bật khi mặc món này (cờ Xg của nón Hoàng Kim, XF của vũ khí Trấn Phái).</summary>

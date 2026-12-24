@@ -11,6 +11,9 @@ public sealed class PendingStrike
     /// <summary>Số đòn đánh tiếp lên từng nạn nhân sau khi đạn chạm (WavesRepeatOnVictim).</summary>
     public int VictimRepeats;
     public bool VictimRepeatsQuang;
+    /// <summary>Phụ hiệu đánh lặp (ProcDef.VictimRepeats) đã phát động; trên đòn lặp, RepeatsLeft là số nhịp còn lại kể cả nhịp này.</summary>
+    public ProcDef? RepeatProc;
+    public int RepeatsLeft;
     /// <summary>Phụ hiệu nhân đòn chạm khi nạn nhân ở gần tâm đạn (ProcDef.NearHitMult).</summary>
     public double NearHitMult = 1.0, NearHitRadius;
     /// <summary>Thời điểm quét cuối của vùng EntryZoneSeconds; NaN = chưa mở.</summary>

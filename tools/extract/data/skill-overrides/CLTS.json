@@ -557,17 +557,17 @@
         },
         {
           "path": "Effects[0].Waves",
-          "op": "set",
+          "op": "divfloor",
           "caoCap": true,
-          "base": 14,
-          "scale": 0
+          "base": 1,
+          "scale": -0.1
         },
         {
           "path": "Effects[0].Procs[0].ExtraWaves",
-          "op": "set",
+          "op": "divfloor",
           "caoCap": true,
-          "base": 6,
-          "scale": 0
+          "base": 1,
+          "scale": -0.1
         },
         {
           "gate": "Xg",
@@ -1006,27 +1006,31 @@
           "radius": 12.5,
           "waves": 20,
           "waveInterval": 0.5,
-          "ignoreDefensePct": 0.5,
           "ignoreDodge": true,
           "skillTag": "loi",
           "sources": {
             "damage": "jass:znr $230+$F0L",
             "radius": "jass:tm7i9 800wc3/64",
             "waves": "10s / 0.5s = 20 đợt; tm7i9 lấy GetUnitX/Y người thi triển mỗi đợt, dừng ở mục tiêu thứ 7 (c8==7)",
-            "ignore": "description 50% phòng thủ nội, bỏ qua né",
+            "ignore": "jass:tm7i9 OS = .5 × E2 (nội phòng), bù 1/(1−OS%/(OS%+1)) = 1 + .5 × nội phòng/100, trần 3; bỏ qua né",
             "element": "jass:zz3(...,T7) DAMAGE_TYPE_MIND = Quang",
             "nonBoss": "jass:zz3 ×1.5 nếu không TAUREN/HERO"
           },
           "followCaster": true,
           "maxTargets": 7,
           "quang": true,
-          "nonBossDamageMult": 1.5
+          "nonBossDamageMult": 1.5,
+          "armorCompensationCap": 3,
+          "armorCompensationFactor": 0.5,
+          "armorCompensationStat": "NoiPhong",
+          "bonusVsElement": "AmHe"
         }
       ],
       "sources": {
         "vfx": "jass: znE vocucbuff origin 10s; mỗi 0.5s vanloi ngực + effect3 origin, tiaset4 tại tối đa 7 kẻ trúng",
         "cast": "SLK AbilityData DataA (follow-through) + CampaignAbilityStrings Animnames + JASS zLL(600)/VaE/GetUnitCurrentOrder/SetUnitTimeScale",
-        "form": "jass znE: SetUnitFlyHeight 225, AddUnitAnimationProperties Alternate, z8K +300 tốc chạy, z8j khoá kỹ năng ô 2-14, VaE 10s; tm7i9 hạ xuống sau 20 nhịp 0.5s; z8m(Ab,+1) = miễn dịch sát thương 100% (trần 99,9% ở hàm tính sát thương), khớp mô tả \"miễn dịch 100%\". z8m(fT,+1) chỉ là 1% kháng khống chế và mô tả không nhắc, nên không làm"
+        "form": "jass znE: SetUnitFlyHeight 225, AddUnitAnimationProperties Alternate, z8K +300 tốc chạy, z8j khoá kỹ năng ô 2-14, VaE 10s; tm7i9 hạ xuống sau 20 nhịp 0.5s; z8m(Ab,+1) = miễn dịch sát thương 100% (trần 99,9% ở hàm tính sát thương), khớp mô tả \"miễn dịch 100%\". z8m(fT,+1) chỉ là 1% kháng khống chế và mô tả không nhắc, nên không làm",
+        "yeuQuyet": "jass:bltf FE × (1 + .01 qo); tm7i9 z8c(lu)==fY (hệ Âm): hệ số bù + .01 qd sau trần 3"
       },
       "cast": {
         "targeting": "self",
@@ -1040,7 +1044,26 @@
         "formMoveSpeed": 300,
         "formLocksSkills": true,
         "formDamageImmunity": 1
-      }
+      },
+      "matTich": [
+        {
+          "path": "Effects[0].StatScale",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].StatScalePerLevel",
+          "op": "mul",
+          "scale": 0.01,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[0].BonusVsElementAdd",
+          "op": "set",
+          "scale": 0.01
+        }
+      ]
     },
     "14": {
       "tags": [
