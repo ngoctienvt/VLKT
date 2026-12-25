@@ -9,6 +9,7 @@
  * Needs traces from: cli.mjs trace --adapter vlkt --all-spells --level <L>
  */
 import fs from 'fs';
+import {STAT_BASE} from './vlkt-adapter.mjs';
 
 const ROOT = 'E:/VoLamKyTruyen';
 /** Hero Str + Agi + Int in the cast world (100 each) plus Thân pháp BH (unset, 0). */
@@ -50,6 +51,9 @@ for (const L of levels) {
     const round = v => Math.round(v * 10000) / 10000;
     const expected = [...new Set(effects.flatMap(e => {
       let values = [e.statScale + (e.statScalePerLevel || 0) * L];
+      // The trace divides every raw hit by attack, including GetHeroInt-based poison.
+      if (e.damageKind === 'Poison' && e.dotPotentialKind === 'NoiCong')
+        values = values.map(v => v * 100 / STAT_BASE);
       if (e.allPotentialBonusDivisor) {
         const bonus = Math.min(e.allPotentialBonusCap || Infinity, (TRACE_POTENTIAL_SUM / e.allPotentialBonusDivisor) * 0.01);
         values = values.map(v => v * (1 + bonus));

@@ -12,6 +12,8 @@ import { fourCCFromInt } from './jass-source-model.mjs';
 export const EFFECT_NATIVE = /^(UnitDamage\w*|SetUnitState|SetWidgetLife|UnitAddAbility|UnitRemoveAbility|SetUnitAbilityLevel|UnitMakeAbilityPermanent|Issue\w*Order\w*|CreateUnit\w*|KillUnit|RemoveUnit|SetUnitX|SetUnitY|SetUnitPosition\w*|SetUnitMoveSpeed|SetUnitTimeScale|SetUnitAnimation\w*|PauseUnit|SetUnitInvulnerable|SetUnitPathing|AddSpecialEffect\w*|DestroyEffect|TimerStart|UnitApplyTimedLife|BlzSetUnit\w+|SetUnitScale|SetUnitVertexColor|SetUnitFlyHeight|UnitAddItem\w*|SetHero(Str|Agi|Int)|ShowUnit|SetUnitOwner|AddLightning\w*|MoveLightning\w*|DestroyLightning|UnitRemoveBuffs\w*|BlzUnitHideAbility|BlzStartUnitAbilityCooldown|BlzEndUnitAbilityCooldown)$/;
 
 const SPELL_PHASES = ['CHANNEL', 'CAST', 'EFFECT', 'FINISH', 'ENDCAST'];
+/** Obfuscated maps register these events by number: ConvertPlayerUnitEvent(272..276) in the order above. */
+const SPELL_EVENT_BASE = 272;
 const SANDBOX_FILE = /jass-sandbox\.mjs|jass-analyzer[\\/]/;
 
 const moduleCache = new Map();
@@ -86,6 +88,7 @@ function resolveCallArg(arg, world, ctx) {
  * @param {string} opts.transpiledPath module from jass-transpile.mjs (renamed source gives readable traces)
  * @param {string} opts.ability 4-char rawcode
  * @param {number} [opts.level=1] [opts.seconds=10] [opts.targets=1] [opts.distance=200] [opts.warmup=5] seconds of init timers before the cast
+ * @param {Array<[number, number]>} [opts.targetPositions] wc3 coordinates per target instead of a circle of radius `distance`
  * @param {Map} [opts.catalog] rawcode -> {name}
  * @param {(ctx) => void} [opts.prepare] map-specific setup (hero stats, skill levels), see prepareContext
  * @param {Map<string,string>} [opts.renames] original -> traced name, for `prepare`
@@ -159,9 +162,11 @@ export async function traceSpellCast(opts) {
   w.caster.abilities.set(abilityId | 0, level);
   for (let i = 0; i < targets; i++) {
     const ang = (i / Math.max(targets, 1)) * Math.PI * 2;
-    w.targets.push(rt._fn('CreateUnit')(N(opts.targetPlayer ?? 12), 0x6E303030, Math.cos(ang) * distance, Math.sin(ang) * distance, 180));
+    const [x, y] = opts.targetPositions?.[i] ?? [Math.cos(ang) * distance, Math.sin(ang) * distance];
+    w.targets.push(rt._fn('CreateUnit')(N(opts.targetPlayer ?? 12), 0x6E303030, x, y, 180));
   }
   w.spell = { abilityId: abilityId | 0, x: w.targets[0]?.x ?? distance, y: w.targets[0]?.y ?? 0, eventId: 0, orderId: 0 };
+  if (opts.attackEvent) w.attackTarget = w.targets[0];
   if (opts.prepare) run('prepare', () => opts.prepare(prepareContext(rt, runner, w, level, ability, opts.renames)));
   castStart = scheduler.now();
   castRooted = true;
@@ -175,8 +180,9 @@ export async function traceSpellCast(opts) {
   for (const phase of opts.call ? [] : SPELL_PHASES) {
     const ev = rt._g(`EVENT_PLAYER_UNIT_SPELL_${phase}`);
     const evUnit = rt._g(`EVENT_UNIT_SPELL_${phase}`);
+    const evNumber = SPELL_EVENT_BASE + SPELL_PHASES.indexOf(phase);
     w.spell.eventId = ev;
-    const matching = st.triggers.filter(tr => tr.events.some(e => e.event === ev || e.event === evUnit));
+    const matching = st.triggers.filter(tr => tr.events.some(e => e.event === ev || e.event === evUnit || e.event === evNumber));
     for (const tr of matching) {
       run(`trigger:${phase}`, () => {
         if (rt._fn('TriggerEvaluate')(tr)) rt._fn('TriggerExecute')(tr);

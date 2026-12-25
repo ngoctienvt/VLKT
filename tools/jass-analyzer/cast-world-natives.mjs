@@ -133,7 +133,8 @@ export function createCastWorld(api, cfg = {}) {
     GroupEnumUnitsInRect: (g, rect, filter) => enumInRange(g, 0, 0, 1e9, filter),
     GetFilterUnit: () => world.filterUnit,
     CountUnitsInGroup: g => g?.members?.size ?? 0,
-    GetTriggerUnit: () => world.caster,
+    GetAttacker: () => world.attackTarget ? world.caster : null,
+    GetTriggerUnit: () => world.attackTarget ?? world.caster,
     GetSpellAbilityUnit: () => world.caster,
     GetSpellTargetUnit: () => world.targets[0] ?? null,
     GetSpellAbilityId: () => world.spell.abilityId,
@@ -144,6 +145,8 @@ export function createCastWorld(api, cfg = {}) {
     GetTriggerPlayer: () => api.players[world.caster?.owner ?? 0],
     GetIssuedOrderId: () => world.spell.orderId,
     GetUnitCurrentOrder: () => world.spell.orderId,
+    // The caster never gets another order, so a channel's GetUnitCurrentOrder(u) != OrderId("x") check keeps it going.
+    OrderId: () => world.spell.orderId,
     TriggerSleepAction: () => { world.sleeps = (world.sleeps || 0) + 1; },
     PolledWait: () => { world.sleeps = (world.sleeps || 0) + 1; },
   };
