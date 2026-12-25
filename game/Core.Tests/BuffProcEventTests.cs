@@ -165,6 +165,7 @@ public class BuffProcEventTests
     public void Dealt_damage_reflect_reports_once_on_the_attacker_and_keeps_the_reflected_amount()
     {
         var (w, hero, foe, seen) = World();
+        w.Sink.Difficulty = GameDifficulty.HiepKhach;   // phản đòn dùng hệ số thật
         foe.Buffs.Apply(Buff("thi_co", d => { d.IsDebuff = true; d.DealtDamageReflectFlat = 100; }), hero.Id);
         double before = foe.CurrentHp;
 

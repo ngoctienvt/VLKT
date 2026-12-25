@@ -15,6 +15,8 @@ public sealed class DungeonStateDto
 {
     public string DungeonId { get; set; } = "";
     public string Name { get; set; } = "";
+    /// <summary>Chuyển sinh của quái ở ải hiện tại.</summary>
+    public int ChuyenSinh { get; set; }
     public int Stage { get; set; }
     public int StageCount { get; set; }
     public string StageName { get; set; } = "";
@@ -84,6 +86,7 @@ public partial class CoopNetworkManager
     {
         DungeonId = d.Def.Id,
         Name = d.Def.Name,
+        ChuyenSinh = MobRebirthTag.OfStage(d.Def, d.CurrentStage, d.EffectiveChuyenSinh),
         Stage = Math.Min(d.CurrentStageIndex + 1, Math.Max(1, d.ActiveStages.Count)),
         StageCount = d.ActiveStages.Count,
         StageName = d.CurrentStage?.Name ?? (d.IsCompleted ? "Hoàn thành" : ""),
@@ -175,7 +178,9 @@ public partial class CoopNetworkManager
             case "sort": s.Inventory.SortBag(Content.Items); return new UiActionResult(true, "sort.ok", "Đã sắp xếp túi.");
             case "socket" or "unsocket" or "gem_transfer" or "gem_combine": msg = ActionGem(s, kind, a, b); break;
             case "dungeon":
-                msg = RequestDungeon(peerId, a, startStageIndex: Math.Max(0, n));
+                // b = độ khó (bậc chuyển sinh) tự chọn, rỗng = theo người thấp nhất trong đội.
+                msg = RequestDungeon(peerId, a, startStageIndex: Math.Max(0, n),
+                    chosenCs: int.TryParse(b, out int chosenCs) ? chosenCs : DungeonDifficulty.Auto);
                 break;
             case "dungeon_jump_stage":
                 msg = ActionJumpDungeonStage(peerId, Math.Max(0, n));

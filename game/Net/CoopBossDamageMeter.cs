@@ -7,7 +7,7 @@ using VLKT.Core;
 namespace VLKT.Net;
 
 /// <summary>
-/// Bảng đo sát thương lên boss phụ bản. Host đo từ đòn đầu tiên lên mỗi boss, ngừng khi boss chết hoặc trận dừng,
+/// Bảng đo sát thương lên boss phụ bản và lên từng đợt quái Thái Hư (ải ở đó không có boss). Host đo từ đòn đầu tiên lên mỗi boss, ngừng khi boss chết hoặc trận dừng,
 /// giữ kết quả tới khi boss kế tiếp nhận đòn đầu tiên, và gửi cho mọi người trong ải.
 /// </summary>
 public partial class CoopNetworkManager
@@ -15,7 +15,11 @@ public partial class CoopNetworkManager
     private const string DungeonBossPrefix = "dg_boss_";
     private const double BossMeterSendInterval = 1.0;
 
-    private readonly Dictionary<CombatEntity, BossDamageMeter> _bossMeters = new();
+    /// <summary>Phụ bản thuần quái có bảng đo riêng: cả đợt quái của một ải tính chung một bảng.</summary>
+    private const string WaveMeterDungeon = "thai_hu";
+
+    /// <summary>Khoá là boss, hoặc ải (<see cref="DungeonStageDef"/>) khi đo cả đợt quái.</summary>
+    private readonly Dictionary<object, BossDamageMeter> _bossMeters = new();
     /// <summary>Phiên bản số liệu đã gửi cho từng người, để người vào ải muộn vẫn nhận được kết quả đã chốt.</summary>
     private readonly Dictionary<long, int> _bossMeterSent = new();
     private int _bossMeterVersion, _bossMeterSerial;
@@ -44,23 +48,32 @@ public partial class CoopNetworkManager
 
     private void OnDamageReported(DamageReport report)
     {
-        var boss = report.Victim;
+        var victim = report.Victim;
         if (ActiveDungeon == null) return;
         RecordDungeonDamage(report);
-        if (!boss.Id.StartsWith(DungeonBossPrefix)) return;
-        double now = Combat!.Time;
-        if (!_bossMeters.TryGetValue(boss, out var meter))
+        object target;
+        string name = victim.Name;
+        if (victim.Id.StartsWith(DungeonBossPrefix)) target = victim;
+        else if (ActiveDungeon.Def.Id == WaveMeterDungeon && victim.Id.StartsWith("dg_mob_") && ActiveDungeon.CurrentStage is { } stage)
+        {
+            target = stage;
+            string kind = MobCatalog.TryGetValue(victim.UnitTypeId, out var cat) && cat.Name.Length > 0 ? cat.Name : victim.Name;
+            name = $"{kind} [Quái Ải {stage.StageIndex}]";
+        }
+        else return;
+        if (!_bossMeters.TryGetValue(target, out var meter))
         {
             foreach (var old in _bossMeters.Where(m => m.Value.Ended).Select(m => m.Key).ToList()) _bossMeters.Remove(old);
-            _bossMeters[boss] = meter = new BossDamageMeter(++_bossMeterSerial, boss.Name, now);
+            _bossMeters[target] = meter = new BossDamageMeter(++_bossMeterSerial, name, Combat!.Time) { BossElement = victim.GetEffectiveStats().Element };
         }
         var who = report.Credited is { } hero ? Sessions.Values.FirstOrDefault(s => s.Entity == hero) : null;
         meter.Record(who?.PlayerId ?? "", who?.Entity.Name ?? "", report.HpLost, report.Tag);
     }
 
-    private void EndBossMeter(CombatEntity mob)
+    /// <summary>Boss ngã, hoặc con quái cuối của đợt ngã: chốt bảng của mục tiêu đó.</summary>
+    private void EndBossMeter(object target)
     {
-        if (Combat == null || !_bossMeters.TryGetValue(mob, out var meter) || meter.Ended) return;
+        if (Combat == null || !_bossMeters.TryGetValue(target, out var meter) || meter.Ended) return;
         JoinBossMeterMembers(meter);
         meter.End(Combat.Time, killed: true);
         SendBossMeters();
@@ -76,12 +89,19 @@ public partial class CoopNetworkManager
         else DeliverBossMeters();
     }
 
-    /// <summary>Boss không còn trên bản đồ (hết giờ, dọn ải, thua) thì ngừng đo mà không tính là hạ được.</summary>
+    /// <summary>Boss hay đợt quái không còn trên bản đồ (hết giờ, dọn ải, thua) thì ngừng đo mà không tính là hạ được.</summary>
     private void EndLostBossMeters()
     {
-        foreach (var (boss, meter) in _bossMeters)
-            if (!meter.Ended && !(boss.IsAlive && Mobs.TryGetValue(boss.Id, out var m) && m.entity == boss))
-                meter.End(Combat!.Time, killed: !boss.IsAlive);
+        foreach (var (target, meter) in _bossMeters)
+        {
+            if (meter.Ended) continue;
+            if (target is CombatEntity boss)
+            {
+                if (!(boss.IsAlive && Mobs.TryGetValue(boss.Id, out var m) && m.entity == boss)) meter.End(Combat!.Time, killed: !boss.IsAlive);
+            }
+            else if (ActiveDungeon?.CurrentStage != target || !Mobs.Values.Any(m => m.entity.IsAlive && m.entity.Id.StartsWith("dg_mob_")))
+                meter.End(Combat!.Time, killed: false);
+        }
     }
 
     /// <summary>Phụ bản dừng: chốt các bảng đang chạy và gửi ngay, trước khi mọi người bị đưa ra ngoài.</summary>
@@ -107,11 +127,11 @@ public partial class CoopNetworkManager
 
     private void SendBossMeters()
     {
-        foreach (var (boss, meter) in _bossMeters)
+        foreach (var (target, meter) in _bossMeters)
         {
             if (meter.Ended) continue;
             JoinBossMeterMembers(meter);
-            meter.BossElement = boss.GetEffectiveStats().Element;
+            if (target is CombatEntity boss) meter.BossElement = boss.GetEffectiveStats().Element;
         }
         _bossMeterVersion++;
         BossMeters = _bossMeters.Values.OrderBy(m => m.Serial).Select(m => m.Snapshot(Combat?.Time ?? 0)).ToList();

@@ -32,7 +32,7 @@ public class MobBasicAttackTests
 
     private static CombatWorld World(params CombatEntity[] all)
     {
-        var world = new CombatWorld(new Dictionary<string, SkillDefinition>(), new Random(3)) { EntitySource = () => all };
+        var world = new CombatWorld(new Dictionary<string, SkillDefinition>(), new Random(3)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         foreach (var e in all) world.Register(e);
         return world;
     }

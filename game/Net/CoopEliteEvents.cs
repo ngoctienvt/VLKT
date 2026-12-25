@@ -84,7 +84,7 @@ public partial class CoopNetworkManager
     private void GrantEliteKillBonus(PlayerSession killer, CombatEntity mob)
     {
         if (!mob.Id.StartsWith("elite_")) return;
-        int silver = Math.Max(500, mob.Level * 200);
+        int silver = GoldRate.Of(Math.Max(500, mob.Level * 200));
         killer.Inventory.AddSilver(silver);
 
         SendSystemMsgToPeer(killer.PeerId, $"Đã hạ {mob.Name}: +{silver:N0} Bạc.");

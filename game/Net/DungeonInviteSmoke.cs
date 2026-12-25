@@ -36,6 +36,8 @@ public partial class CoopNetworkManager
         await Until(() => Role("a") != null && Role("b") != null && Role("c") != null, 40);
         if (Role("a") is not { } a || Role("b") is not { } b || Role("c") is not { } c) { GD.Print("[InviteSmoke] thiếu khách"); GetTree().Quit(4); return; }
         foreach (var p in new[] { a, b, c }) { p.Entity.Invulnerable = true; p.Entity.Level = 150; p.Entity.ChuyenSinh = 10; }
+        b.Entity.ChuyenSinh = 4;
+        a.IsDebugTestMode = false; // Test Nhanh luôn mở ở bậc cao nhất, không xét người thấp nhất.
         await Wait(1);
 
         GD.Print("[InviteSmoke] " + RequestDungeon(a.PeerId, "tang_kiem"));
@@ -45,6 +47,7 @@ public partial class CoopNetworkManager
         await Until(() => _dungeonInvite == null, 15);
         Check("đủ trả lời thì vào ngay, không chờ hết giờ", ActiveDungeon != null);
         Check("a và b vào, c ở lại", InDungeon(a) && InDungeon(b) && !InDungeon(c));
+        Check($"không chọn thì theo người thấp nhất (CS{ActiveDungeon?.EffectiveChuyenSinh})", ActiveDungeon?.EffectiveChuyenSinh == 4);
         Check("c không thấy phụ bản", DungeonDtoFor(c) == null && DungeonDtoFor(b) != null);
         string busy = RequestDungeon(c.PeerId, "tang_kiem");
         Check($"c không mở đè được ({busy})", _dungeonInvite == null && InDungeon(a));
@@ -57,10 +60,11 @@ public partial class CoopNetworkManager
         await Wait(1);
 
         ulong start = Time.GetTicksMsec();
-        RequestDungeon(a.PeerId, "tang_kiem");
+        GD.Print("[InviteSmoke] " + RequestDungeon(a.PeerId, "tang_kiem", chosenCs: 7));
         await Until(() => _dungeonInvite == null, 40);
         double waited = (Time.GetTicksMsec() - start) / 1000.0;
         Check($"c im lặng: vào sau 30 giây ({waited:0.0})", waited is > 28 and < 33 && InDungeon(a) && InDungeon(b) && !InDungeon(c));
+        Check($"độ khó đã chọn được giữ (CS{ActiveDungeon?.EffectiveChuyenSinh})", ActiveDungeon?.EffectiveChuyenSinh == 7);
         ActionLeaveDungeon(a.PeerId);
         await Wait(1);
 

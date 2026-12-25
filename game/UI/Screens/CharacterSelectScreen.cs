@@ -16,6 +16,7 @@ public partial class CharacterSelectScreen : UiScreen
     public bool TestQuick { get; set; }
     /// <summary>Lựa chọn "Mở rộng" cho phòng sắp mở.</summary>
     public bool Expansion { get; set; }
+    public GameDifficulty Difficulty { get; set; } = GameDifficulty.HiepKhach;
     private Label _hint = null!;
     public Action? OnCreate;
     public Action<CharacterChoice, bool>? OnPlay;
@@ -142,7 +143,9 @@ public partial class CharacterSelectScreen : UiScreen
 
     private void AddExpansionBox()
     {
-        if (Mode != FrontEndMode.Join) _detail.AddChild(ScreenKit.ExpansionBox(Expansion, on =>
+        if (Mode == FrontEndMode.Join) return;
+        _detail.AddChild(ScreenKit.DifficultyBox(Difficulty, d => Difficulty = d));
+        _detail.AddChild(ScreenKit.ExpansionBox(Expansion, on =>
         {
             Expansion = on;
             if (_play != null) _play.Text = PlayText();

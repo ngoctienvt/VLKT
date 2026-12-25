@@ -147,7 +147,7 @@ public class CombatMechanicsTests
         var catalog = new Dictionary<string, SkillDefinition> { [atk.Id] = atk, [pas.Id] = pas };
         var hero = Caster(); hero.SkillLevels[atk.Id] = 1; hero.SkillLevels[pas.Id] = 1;
         var d1 = Dummy("d1", 3, 0); var d2 = Dummy("d2", 3, 0);
-        var world = new CombatWorld(catalog, new Random(1)) { EntitySource = () => new[] { hero, d1, d2 } };
+        var world = new CombatWorld(catalog, new Random(1)) { EntitySource = () => new[] { hero, d1, d2 }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         Assert.True(world.TryCast(hero, atk, d1, 3, 0, out var r1, out _));
         double withBonus = 1_000_000 - d1.CurrentHp;
         hero.SkillLevels[pas.Id] = 0; hero.SkillCooldowns.Clear();

@@ -63,6 +63,7 @@ public class SkillDataAndSimulationTests
         var (world, hero, targets) = CombatTestKit.Setup(skill, 5);
         hero.BaseStats.IsMounted = true;
         targets.Single(t => t.Id == "diag").IsBoss = true;
+        targets.Single(t => t.Id == "diag").BaseStats.ControlImmunePct = 100; // không phụ thuộc 10% boss dính đẩy lùi
         var hits = new List<HitEntry>();
         world.OnStrike += r => hits.AddRange(r.Hits);
         Assert.True(world.TryCast(hero, skill, null, 4, 0, out _, out var error), error);
@@ -367,3 +368,4 @@ public class SkillIdMigrationTests
         Assert.True(bad.Count == 0, string.Join("\n", bad));
     }
 }
+ 

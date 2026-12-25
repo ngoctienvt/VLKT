@@ -12,6 +12,7 @@ public sealed partial class CombatWorld
         IReadOnlyDictionary<string, ISkillHook>? hooks = null)
     {
         result = null;
+        if (caster.IsSteering) { error = "Đang điều khiển chiêu thức."; return false; }
         if (!caster.IsAlive) { error = "Nhân vật đã tử vong."; return false; }
         if (!caster.Buffs.CanCast) { error = "Đang bị khống chế, không thể xuất chiêu."; return false; }
         if (ChannelOf(caster) is { } playing && playing.Skill.Id == skill.Id && playing.Skill.Cast!.BlocksRecast)
@@ -61,6 +62,7 @@ public sealed partial class CombatWorld
         if (skill.RequiresPet.Length > 0 && PetOf(caster, skill.RequiresPet) == null) { error = "Mục tiêu không hợp lệ."; return false; }
         // Lệnh mới thay lệnh cũ: đang gồng chiêu khác thì huỷ chiêu đó (như WC3 đổi order).
         InterruptChannel(caster);
+        var cursor = (X: tx, Z: tz);
         if (spec?.Targeting == SkillTargeting.Self) { target = null; tx = caster.X; tz = caster.Z; }
         if (target != null) { tx = target.X; tz = target.Z; }
         double ox = caster.X, oz = caster.Z, dx = tx - ox, dz = tz - oz, d = double.Hypot(dx, dz);
@@ -102,6 +104,7 @@ public sealed partial class CombatWorld
             caster.ComboWindows[skill.Id] = (Time + skill.ComboOpenDelay, Time + skill.ComboOpenDelay + skill.ComboOpenSeconds);
         ReactiveBuffRules.OnCast(caster, skill.Id);
         if (spec?.Targeting != SkillTargeting.Self || d > 1e-6) caster.FaceTowards(tx, tz);
+        if (spec is { SteerSeconds: > 0, SteerSpeed: > 0 }) StartSteering(caster, spec, cursor);
         if (rearShot) ScheduleTurnBack(caster, facingBefore, spec!.RearTurnSeconds);
         if (spec != null && spec.Anim != "")
         {
@@ -331,6 +334,11 @@ public sealed partial class CombatWorld
         // Một đạn duy nhất; các đợt còn lại đánh tiếp lên từng nạn nhân sau khi đạn chạm.
         int victimRepeats = eff.WavesRepeatOnVictim ? waves - 1 : 0;
         if (eff.WavesRepeatOnVictim) waves = 1;
+        if (eff.LockVictimsAtCast)
+        {
+            ScheduleLockedVictims(caster, skill, eff, idx, lv, target, res, waves, delay, interval, dmgMult, stun - eff.StunSeconds, extraBuff);
+            return;
+        }
         double lockedHeading = eff.LiveFacingVolley && eff.LockCastDirection ? Math.Atan2(-res.DirZ, res.DirX) * 180 / Math.PI : 0;
         PendingStrike? previousLaunch = null;
         for (int w = 0; w < waves; w++)
@@ -402,8 +410,8 @@ public sealed partial class CombatWorld
                 int pick = Rng.Next(Math.Max(1, steps + 1));
                 double along = eff.RandomOriginAlongMin + pick * eff.RandomOriginAlongStep;
                 double angle = eff.RandomOriginAnglesDeg[Rng.Next(eff.RandomOriginAnglesDeg.Count)] * Math.PI / 180.0;
-                double dx = res.DirX * Math.Cos(angle) - res.DirZ * Math.Sin(angle);
-                double dz = res.DirZ * Math.Cos(angle) + res.DirX * Math.Sin(angle);
+                double dx = res.DirX * Math.Cos(angle) + res.DirZ * Math.Sin(angle);
+                double dz = res.DirZ * Math.Cos(angle) - res.DirX * Math.Sin(angle);
                 cx += res.DirX * eff.RandomOriginBaseAlong + dx * along;
                 cz += res.DirZ * eff.RandomOriginBaseAlong + dz * along;
             }
@@ -415,24 +423,28 @@ public sealed partial class CombatWorld
                 eff.RandomOriginAnglesDeg.Count > 0;
             if (randomOrigin)
                 ((res.Geometry ??= new()).MissileOrigins ??= new(waves)).Add(new(cx, cz));
-            var p = new PendingStrike
+            foreach (var (hx, hz) in eff.CentresAround(cx, cz))
             {
-                CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, VictimRepeats = victimRepeats, VictimRepeatsQuang = repeatsQuang, RepeatProc = repeatProc, NearHitMult = nearMult, NearHitRadius = nearRadius, WaveAngleDeg = lockedHeading, Level = lv,
-                DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + delay + w * interval, Caster = caster, Skill = skill,
-                OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
-                CenterX = cx, CenterZ = cz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
-                Target = target, DamageMult = (w == 1 ? dmgMult * secondScale : dmgMult) / (eff.ProcFinalWaveOnly && w < waves - 1 ? procMult : 1.0), ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,
-                KnockbackGuaranteed = kbGuaranteed, ZoneGroup = eff.ZoneGroup, ZoneInstanceId = zoneId,
-                ReturnX = caster.X, ReturnZ = caster.Z
-            };
-            if (eff.UsePreviousFacing)
-            {
-                if (previousLaunch != null) previousLaunch.NextLaunch = p;
-                previousLaunch = p;
+                var p = new PendingStrike
+                {
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, VictimRepeats = victimRepeats, VictimRepeatsQuang = repeatsQuang, RepeatProc = repeatProc, NearHitMult = nearMult, NearHitRadius = nearRadius, WaveAngleDeg = lockedHeading, Level = lv,
+                    DamageLevel = eff.LevelFromSkillId.Length > 0 ? caster.SkillLevels.GetValueOrDefault(eff.LevelFromSkillId) : null,
+                    DueAt = Time + (eff.AfterDash ? res.DashSeconds : 0) + delay + w * interval, Caster = caster, Skill = skill,
+                    OriginX = randomOrigin ? cx : ox, OriginZ = randomOrigin ? cz : oz, DirX = res.DirX, DirZ = res.DirZ,
+                    CenterX = hx, CenterZ = hz, DashStartX = res.OriginX, DashStartZ = res.OriginZ,
+                    Target = target, DamageMult = (w == 1 ? dmgMult * secondScale : dmgMult) / (eff.ProcFinalWaveOnly && w < waves - 1 ? procMult : 1.0), ExtraStun = stun - eff.StunSeconds, ExtraBuffDuration = extraBuffDur, ExtraBuff = extraBuff,
+                    KnockbackGuaranteed = kbGuaranteed, ZoneGroup = eff.ZoneGroup, ZoneInstanceId = zoneId,
+                    ReturnX = caster.X, ReturnZ = caster.Z
+                };
+                if (eff.UsePreviousFacing)
+                {
+                    if (previousLaunch != null) previousLaunch.NextLaunch = p;
+                    previousLaunch = p;
+                }
+                ScheduleLaunchOriginCapture(p, eff);
+                if (p.DueAt <= Time) immediate.Add(p);
+                else { _pending.Add(p); res.ScheduledStrikes++; }
             }
-            ScheduleLaunchOriginCapture(p, eff);
-            if (p.DueAt <= Time) immediate.Add(p);
-            else { _pending.Add(p); res.ScheduledStrikes++; }
         }
     }
 
@@ -496,6 +508,7 @@ public sealed partial class CombatWorld
         {
             dmgMult *= proc.DamageMultFor(caster);
             if (proc.NoKhiGain != 0) caster.AddNoKhi(proc.NoKhiGain);
+            if (proc.SelfBuff != null) GiveBuff(caster, caster, proc.SelfBuff, res);
             if (eff.SwapWithTarget && proc.TargetBuff != null) GiveBuff(caster, caster, proc.TargetBuff, res);
         }
         if (dashDur > 0)
@@ -674,7 +687,8 @@ public sealed partial class CombatWorld
                 RaiseBuffGiven(r, next, res);
                 continue;
             }
-            if (eff.PullToCenter && eff.Buff.IsDebuff && !r.IsBoss)
+            if (eff.PullToCenter && eff.Buff.IsDebuff
+                && (!r.IsBoss || Rng.NextDouble() * 100 >= ControlResistRules.ImmunePct(r, r.GetEffectiveStats())))
                 Displace(r, res.TargetX - r.X, res.TargetZ - r.Z, 0.1);
             GiveBuff(caster, r, ReferenceEquals(r, caster) ? def : AllyScaledBuff(eff, def), res);
             if (eff.BuffStacksFromEnemiesRadius > 0 && r.Buffs.ActiveBuffs.FirstOrDefault(b => b.Def.Id == def.Id) is { } inst)
@@ -909,7 +923,8 @@ public sealed partial class CombatWorld
         var t = new ActiveTrap
         {
             Id = NewSpawnId("trap"), Owner = caster, Skill = skill, Level = lv, EffectIndex = idx,
-            X = res.TargetX, Z = res.TargetZ, Radius = def.TriggerRadius, Remaining = def.Lifetime
+            X = res.TargetX, Z = res.TargetZ, Radius = def.TriggerRadius, Remaining = def.Lifetime,
+            PollInterval = def.PollInterval, NextPoll = Time + def.PollInterval
         };
         if (def.ForwardOffset > 0)
         {

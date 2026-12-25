@@ -8,7 +8,7 @@ namespace VLKT.UI;
 /// <summary>Tên hiển thị của nguồn sát thương và cách viết số trong bảng DPS boss.</summary>
 public static class DamageSourceLabels
 {
-    public const string Legend = "Xanh lá: có lợi, khắc boss. Xám: trung tính. Đỏ: bất lợi, bị khắc.";
+    public const string Legend = "Xanh lá: có lợi, khắc mục tiêu. Xám: trung tính. Đỏ: bất lợi, bị khắc.";
     public const string MechanicName = "Cơ chế phụ bản";
     private static readonly CultureInfo Vi = new("vi-VN");
 
@@ -58,8 +58,8 @@ public static class DamageSourceLabels
     /// <summary>Lý do của màu thanh, hiện khi rê chuột.</summary>
     public static string Explain(DamageTag tag) => DamageTag.RelationOf(tag.ElementMult) switch
     {
-        ElementRelation.Advantage => $"[color=#4cc261]Có lợi[/color]: ngũ hành khắc boss, sát thương ×{Mult(tag)}.",
-        ElementRelation.Disadvantage => $"[color=#ff6b60]Bất lợi[/color]: ngũ hành bị boss khắc chế, sát thương ×{Mult(tag)}.",
+        ElementRelation.Advantage => $"[color=#4cc261]Có lợi[/color]: ngũ hành khắc mục tiêu, sát thương ×{Mult(tag)}.",
+        ElementRelation.Disadvantage => $"[color=#ff6b60]Bất lợi[/color]: ngũ hành bị mục tiêu khắc chế, sát thương ×{Mult(tag)}.",
         ElementRelation.Neutral => "Trung tính: ngũ hành không khắc và không bị khắc, sát thương ×1.",
         _ => tag switch
         {

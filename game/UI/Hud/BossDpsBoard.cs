@@ -77,7 +77,7 @@ public partial class BossDpsBoard : PanelContainer
         }
         row.AddChild(Clipped(meter.BossName, UiColors.GoldBright));
         row.AddChild(Text(DamageSourceLabels.Clock(meter), meter.Killed ? UiColors.Good : UiColors.TextDim));
-        TooltipService.Attach(row, () => "[b]Sát thương lên boss[/b]\nBấm để thu gọn hoặc mở. Bấm tên một người, hoặc phím "
+        TooltipService.Attach(row, () => "[b]Sát thương lên boss, đợt quái Thái Hư[/b]\nBấm để thu gọn hoặc mở. Bấm tên một người, hoặc phím "
             + $"{Keybinds.Label("boss_dps")}, để xem từng kỹ năng.\n{DamageSourceLabels.Legend}");
         OnClick(row, () =>
         {

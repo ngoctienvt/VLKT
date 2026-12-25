@@ -106,6 +106,6 @@ public partial class ZoneInfoPanel : VBoxContainer
         else
             counter = $"Mục tiêu còn lại: {d.RemainingMobs}/{d.TotalMobs}";
         string objLine = !string.IsNullOrWhiteSpace(d.ObjectiveText) ? $"\n{d.ObjectiveText}" : "";
-        _dungeon.Text = $"{d.Name}\nẢi {d.Stage}/{d.StageCount}: {d.StageName}\n{counter}{objLine}";
+        _dungeon.Text = $"{d.Name}\nQuái: {MobRebirthTag.Full(d.ChuyenSinh)}\nẢi {d.Stage}/{d.StageCount}: {d.StageName}\n{counter}{objLine}";
     }
 }

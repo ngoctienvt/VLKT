@@ -19,9 +19,9 @@ public partial class BossDpsWindow : GameWindow
     public BossDpsWindow(MainController main)
     {
         _main = main;
-        WindowId = "boss_dps"; WindowTitle = "Sát thương lên boss";
-        HelpText = "Đo từ đòn đầu tiên lên boss tới khi boss chết. DPS = tổng sát thương chia thời gian trận. " + DamageSourceLabels.Legend
-            + " Đánh boss kế tiếp thì bảng cũ bị xoá.";
+        WindowId = "boss_dps"; WindowTitle = "Sát thương lên boss và quái Thái Hư";
+        HelpText = "Đo từ đòn đầu tiên lên boss tới khi boss chết. Thái Hư Huyễn Cảnh không có boss nên đo cả đợt quái của mỗi ải. DPS = tổng sát thương chia thời gian trận. " + DamageSourceLabels.Legend
+            + " Đánh boss hoặc ải kế tiếp thì bảng cũ bị xoá.";
         SetContentSize(new Vector2(PlayersWidth + SourcesWidth + 50, ListHeight + 110));
     }
 
@@ -75,7 +75,7 @@ public partial class BossDpsWindow : GameWindow
         _bosses.Visible = meters.Count > 1;
         if (meters.Count == 0)
         {
-            _sources.AddChild(ScreenKit.Wrapped("Chưa có số liệu. Vào phụ bản và đánh boss, bảng sẽ tự đo.", SourcesWidth - 20, VlktTheme.FontBody, UiColors.TextDim));
+            _sources.AddChild(ScreenKit.Wrapped("Chưa có số liệu. Vào phụ bản và đánh boss, hoặc đánh quái Thái Hư, bảng sẽ tự đo.", SourcesWidth - 20, VlktTheme.FontBody, UiColors.TextDim));
             return;
         }
         var meter = meters.FirstOrDefault(m => m.Serial == _serial) ?? meters.LastOrDefault(m => !m.Ended) ?? meters[^1];
@@ -138,7 +138,7 @@ public partial class BossDpsWindow : GameWindow
     {
         if (player.Sources.Count == 0)
         {
-            _sources.AddChild(ScreenKit.Text("Chưa gây sát thương lên boss này.", VlktTheme.FontBody, UiColors.TextDim));
+            _sources.AddChild(ScreenKit.Text("Chưa gây sát thương lên mục tiêu này.", VlktTheme.FontBody, UiColors.TextDim));
             return;
         }
         double longest = player.Sources[0].Damage;
@@ -199,7 +199,7 @@ public partial class BossDpsWindow : GameWindow
         h.AddThemeConstantOverride("separation", 6);
         foreach (var (color, text) in new[]
         {
-            (UiColors.ElementAdvantage, "Có lợi (khắc boss)"), (UiColors.ElementNeutral, "Trung tính"), (UiColors.ElementDisadvantage, "Bất lợi (bị khắc)")
+            (UiColors.ElementAdvantage, "Có lợi (khắc mục tiêu)"), (UiColors.ElementNeutral, "Trung tính"), (UiColors.ElementDisadvantage, "Bất lợi (bị khắc)")
         })
         {
             h.AddChild(new ColorRect { Color = color, CustomMinimumSize = new Vector2(12, 12), SizeFlagsVertical = SizeFlags.ShrinkCenter });

@@ -1116,9 +1116,9 @@
           ],
           "armorCompensationFactor": 0.5,
           "element": "VoHe",
+          "centerForward": 1.5625,
           "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
-          "centerForward": 1.5625
+          "lossIgnoresDodge": true
         }
       ],
       "vfx": {
@@ -1137,8 +1137,9 @@
           {
             "kind": "point",
             "model": "CBQ_caster1.mdl",
-            "anchor": "target",
-            "at": 0
+            "anchor": "caster",
+            "at": 0,
+            "forwardOffset": 1.5625
           },
           {
             "kind": "hit",
@@ -2926,9 +2927,9 @@
               ]
             }
           ],
+          "delay": 0.125,
           "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
-          "delay": 0.125
+          "lossIgnoresDodge": true
         }
       ],
       "vfx": {
@@ -9437,9 +9438,9 @@
               ]
             }
           ],
+          "delay": 0.125,
           "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
-          "delay": 0.125
+          "lossIgnoresDodge": true
         }
       ],
       "vfx": {
@@ -9834,7 +9835,7 @@
           {
             "kind": "sweep",
             "model": "VDK_vodangkp.mdl",
-            "from": "host-launch",
+            "from": "caster",
             "angles": [
               0
             ],
@@ -9842,7 +9843,10 @@
             "heightOffset": 1.5625,
             "scale": 0.5,
             "distance": 18.75,
-            "speed": 15
+            "speed": 15,
+            "repeat": 50,
+            "every": 0.1,
+            "at": 0.1
           }
         ]
       },
@@ -10074,9 +10078,9 @@
           "waves": 33,
           "wavesPerLevel": 0,
           "waveInterval": 0.12,
-          "delay": 0.12,
+          "delay": 0.46375,
           "scatterSquareHalf": 3.4375,
-          "scatterImpactDelay": 0.3125,
+          "scatterImpactDelay": 0.34375,
           "hitBuffs": [
             {
               "id": "stun_boss_zLP",
@@ -10103,13 +10107,15 @@
             "kind": "scatter",
             "model": "VDK_huyenvukiemtran.mdl",
             "anchor": "target",
-            "repeat": 21,
+            "repeat": 33,
             "every": 0.12,
             "at": 0.12,
             "radius": 3.4375,
             "square": true,
             "scale": 1.25,
-            "heightOffset": 7.1875
+            "heightOffset": 7.1875,
+            "fallSeconds": 0.34375,
+            "upright": true
           },
           {
             "kind": "hit",
@@ -10121,8 +10127,9 @@
       "sources": {
         "timer": "jass:zLP V5a .12; P6=21+12*Fg",
         "scatter": "jass:qqap0 GetRandomReal(c7-220,c7+220), GetRandomReal(cZ-220,cZ+220)",
-        "impact": "jass:zLv P2=10; mD27w GroupEnumUnitsInRange r160; zzQ 100/1",
+        "impact": "jass:zLv P5=10; mD27w giảm trước rồi mới xét <0 nên chạm đất ở nhịp thứ 11 (11 × flaj 1/32 = 0,34375 s); GroupEnumUnitsInRange r160; zzQ 100/1",
         "vfx": "jass:Pl VDK_huyenvukiemtran.mdl; Pc BlinkCaster.mdl",
+        "fall": "jass:zLv Z+460, mD27w −30/nhịp; chỉ SetSpecialEffectYaw 270 nên kiếm dựng đứng",
         "fn": "jass:zLP (zLP -> qqap0: (21 + 12*Fg) điểm ngẫu nhiên trong ô vuông ±220 WC3, mỗi 0,12s; zLv chờ 10 nhịp rồi nổ r160)",
         "feCoef": "jass:z0C n05X: FE = BaseDamage*OV*nI0o8*16 → zLP(lA,FE,c7,cZ,1)"
       }
@@ -11344,6 +11351,7 @@
               "duration": 5
             }
           ],
+          "dotPotentialKind": "NoiCong",
           "statScalePerLevel": 0,
           "procs": [],
           "scaleOnBaseAttack": true,
@@ -19118,14 +19126,17 @@
           {
             "kind": "sweep",
             "model": "EFF_fire1.mdl",
-            "from": "host-launch",
+            "from": "caster",
             "angles": [
               0
             ],
             "anglesRelative": true,
             "heightOffset": 0.78125,
             "distance": 14.0625,
-            "speed": 7.5
+            "speed": 7.5,
+            "repeat": 24,
+            "every": 0.1,
+            "at": 0.1
           }
         ]
       },
@@ -24653,14 +24664,17 @@
           {
             "kind": "sweep",
             "model": "EFF_fire1.mdl",
-            "from": "host-launch",
+            "from": "caster",
             "angles": [
               0
             ],
             "anglesRelative": true,
             "heightOffset": 0.78125,
             "distance": 14.0625,
-            "speed": 7.5
+            "speed": 7.5,
+            "repeat": 24,
+            "every": 0.1,
+            "at": 0.1
           }
         ]
       },
@@ -28932,18 +28946,23 @@
             "at": 0
           },
           {
-            "kind": "sweep",
+            "kind": "launch",
+            "model": "NMK_ngocnukiem.mdl",
+            "from": "caster",
+            "distance": 23.4375,
+            "speed": 10,
+            "heightOffset": 1.5625,
+            "scale": 1.5
+          },
+          {
+            "kind": "launch",
             "model": "NMK_ngocnukiem.mdl",
             "from": "caster",
             "distance": 23.4375,
             "speed": 10,
             "heightOffset": 1.5625,
             "scale": 1.5,
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "at": 0.15
+            "effectIndex": 1
           }
         ]
       },
@@ -30194,7 +30213,6 @@
           "damageKind": "Physical",
           "shape": "TargetCircle",
           "dashDistance": 100,
-          "dashSeconds": 0.35,
           "dashDamages": true,
           "statScale": 1.02,
           "statScalePerLevel": 0,
@@ -30208,7 +30226,7 @@
               "chanceBase": 7,
               "chancePerLevel": 0,
               "chanceCap": 80,
-              "targetBuff": {
+              "selfBuff": {
                 "id": "buff_thieu_lam_xa_than_thanh_phat",
                 "name": "Xả Thân Thành Phật",
                 "isDebuff": false,
@@ -30234,10 +30252,10 @@
             }
           ],
           "element": "VoHe",
-          "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
           "dashStep": 0.78125,
-          "dashSpeed": 25
+          "dashSpeed": 25,
+          "scaleOnBaseAttack": true,
+          "lossIgnoresDodge": true
         },
         {
           "kind": "Heal",
@@ -30279,7 +30297,7 @@
             "kind": "point",
             "model": "TLTG_buffcast1.mdl",
             "anchor": "target",
-            "at": 0.35
+            "at": 0.25
           }
         ],
         "channel": null
@@ -31947,18 +31965,13 @@
             "at": 0
           },
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "NDTH_attack_thuongthan.mdl",
             "from": "caster",
             "distance": 9.375,
             "speed": 15,
             "heightOffset": 0.78125,
-            "scale": 1,
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "at": 0.1
+            "scale": 1
           }
         ]
       },
@@ -35371,9 +35384,9 @@
           ],
           "armorCompensationFactor": 0.5,
           "element": "VoHe",
+          "centerForward": 1.5625,
           "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
-          "centerForward": 1.5625
+          "lossIgnoresDodge": true
         }
       ],
       "vfx": {
@@ -35392,8 +35405,9 @@
           {
             "kind": "point",
             "model": "CBQ_caster1.mdl",
-            "anchor": "target",
-            "at": 0
+            "anchor": "caster",
+            "at": 0,
+            "forwardOffset": 1.5625
           },
           {
             "kind": "hit",
@@ -39783,9 +39797,9 @@
               ]
             }
           ],
+          "delay": 0.125,
           "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
-          "delay": 0.125
+          "lossIgnoresDodge": true
         }
       ],
       "vfx": {
@@ -40404,14 +40418,17 @@
           {
             "kind": "sweep",
             "model": "EFF_fire1.mdl",
-            "from": "host-launch",
+            "from": "caster",
             "angles": [
               0
             ],
             "anglesRelative": true,
             "heightOffset": 0.78125,
             "distance": 14.0625,
-            "speed": 7.5
+            "speed": 7.5,
+            "repeat": 24,
+            "every": 0.1,
+            "at": 0.1
           }
         ]
       },
@@ -41915,7 +41932,7 @@
           "statScalePerLevel": 0,
           "radius": 3.28,
           "waves": 6,
-          "waveInterval": 0.1667,
+          "waveInterval": 0.1875,
           "procs": [
             {
               "name": "Thanh Tuyền Điệp Phi",
@@ -41932,9 +41949,9 @@
           "bonusVsTargetBuffMult": 1.1,
           "bonusVsTargetBuffMultPerLevel": 0.02,
           "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14",
+          "delay": 0.1875,
           "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
-          "delay": 0.1667
+          "lossIgnoresDodge": true
         }
       ],
       "vfx": {
@@ -41955,7 +41972,7 @@
             "model": "TYLN_effect13.mdl",
             "anchor": "target",
             "at": 0,
-            "every": 0.1667,
+            "every": 0.1875,
             "repeat": 6
           },
           {
@@ -42126,18 +42143,23 @@
             "at": 0
           },
           {
-            "kind": "sweep",
+            "kind": "launch",
+            "model": "NMK_ngocnukiem.mdl",
+            "from": "caster",
+            "distance": 23.4375,
+            "speed": 10,
+            "heightOffset": 1.5625,
+            "scale": 1.5
+          },
+          {
+            "kind": "launch",
             "model": "NMK_ngocnukiem.mdl",
             "from": "caster",
             "distance": 23.4375,
             "speed": 10,
             "heightOffset": 1.5625,
             "scale": 1.5,
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "at": 0.55
+            "effectIndex": 1
           }
         ]
       },
@@ -45675,18 +45697,13 @@
             "at": 0
           },
           {
-            "kind": "sweep",
+            "kind": "launch",
             "model": "FrostWyrmMissile.mdl",
             "from": "caster",
             "distance": 19.96875,
             "speed": 9,
             "heightOffset": 1.5625,
-            "scale": 0.6,
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "at": 0.1
+            "scale": 0.6
           }
         ]
       },
@@ -49233,9 +49250,9 @@
           ],
           "armorCompensationFactor": 0.5,
           "element": "VoHe",
+          "centerForward": 1.5625,
           "scaleOnBaseAttack": true,
-          "lossIgnoresDodge": true,
-          "centerForward": 1.5625
+          "lossIgnoresDodge": true
         }
       ],
       "vfx": {
@@ -49254,8 +49271,9 @@
           {
             "kind": "point",
             "model": "CBQ_caster1.mdl",
-            "anchor": "target",
-            "at": 0
+            "anchor": "caster",
+            "at": 0,
+            "forwardOffset": 1.5625
           },
           {
             "kind": "hit",
@@ -51711,14 +51729,17 @@
           {
             "kind": "sweep",
             "model": "EFF_fire1.mdl",
-            "from": "host-launch",
+            "from": "caster",
             "angles": [
               0
             ],
             "anglesRelative": true,
             "heightOffset": 0.78125,
             "distance": 14.0625,
-            "speed": 7.5
+            "speed": 7.5,
+            "repeat": 24,
+            "every": 0.1,
+            "at": 0.1
           }
         ]
       },
@@ -52488,23 +52509,28 @@
             "at": 0
           },
           {
-            "kind": "sweep",
+            "kind": "launch",
+            "model": "AvengerMissile.mdl",
+            "from": "caster",
+            "distance": 13.75,
+            "speed": 10,
+            "heightOffset": 1.5625,
+            "scale": 1
+          },
+          {
+            "kind": "hit",
+            "model": "AvengerMissile.mdl",
+            "anchor": "chest"
+          },
+          {
+            "kind": "launch",
             "model": "AvengerMissile.mdl",
             "from": "caster",
             "distance": 13.75,
             "speed": 10,
             "heightOffset": 1.5625,
             "scale": 1,
-            "angles": [
-              0
-            ],
-            "anglesRelative": true,
-            "at": 0.58
-          },
-          {
-            "kind": "hit",
-            "model": "AvengerMissile.mdl",
-            "anchor": "chest"
+            "effectIndex": 1
           }
         ]
       },
@@ -54083,7 +54109,7 @@
           {
             "kind": "sweep",
             "model": "VDK_vodangkp.mdl",
-            "from": "host-launch",
+            "from": "caster",
             "angles": [
               0
             ],
@@ -54091,7 +54117,10 @@
             "heightOffset": 1.5625,
             "scale": 0.5,
             "distance": 18.75,
-            "speed": 15
+            "speed": 15,
+            "repeat": 50,
+            "every": 0.1,
+            "at": 0.1
           }
         ]
       },
@@ -54131,9 +54160,9 @@
           "waves": 45,
           "wavesPerLevel": 0,
           "waveInterval": 0.12,
-          "delay": 0.12,
+          "delay": 0.46375,
           "scatterSquareHalf": 3.4375,
-          "scatterImpactDelay": 0.3125,
+          "scatterImpactDelay": 0.34375,
           "hitBuffs": [
             {
               "id": "stun_boss_zLP",
@@ -54160,13 +54189,15 @@
             "kind": "scatter",
             "model": "VDK_huyenvukiemtran.mdl",
             "anchor": "target",
-            "repeat": 21,
+            "repeat": 45,
             "every": 0.12,
             "at": 0.12,
             "radius": 3.4375,
             "square": true,
             "scale": 1.25,
-            "heightOffset": 7.1875
+            "heightOffset": 7.1875,
+            "fallSeconds": 0.34375,
+            "upright": true
           },
           {
             "kind": "hit",
@@ -54178,8 +54209,9 @@
       "sources": {
         "timer": "jass:zLP V5a .12; P6=21+12*Fg",
         "scatter": "jass:qqap0 GetRandomReal(c7-220,c7+220), GetRandomReal(cZ-220,cZ+220)",
-        "impact": "jass:zLv P2=10; mD27w GroupEnumUnitsInRange r160; zzQ 100/1",
+        "impact": "jass:zLv P5=10; mD27w giảm trước rồi mới xét <0 nên chạm đất ở nhịp thứ 11 (11 × flaj 1/32 = 0,34375 s); GroupEnumUnitsInRange r160; zzQ 100/1",
         "vfx": "jass:Pl VDK_huyenvukiemtran.mdl; Pc BlinkCaster.mdl",
+        "fall": "jass:zLv Z+460, mD27w −30/nhịp; chỉ SetSpecialEffectYaw 270 nên kiếm dựng đứng",
         "fn": "jass:zLP (zLP -> qqap0: (21 + 12*Fg) điểm ngẫu nhiên trong ô vuông ±220 WC3, mỗi 0,12s; zLv chờ 10 nhịp rồi nổ r160)",
         "feCoef": "jass:z0C n0FF: FE = BaseDamage*OV*nI0o8*24 → zLP(lA,FE,c7,cZ,2)"
       }

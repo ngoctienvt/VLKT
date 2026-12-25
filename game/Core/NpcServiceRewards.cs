@@ -35,7 +35,7 @@ public static class NpcServiceRewards
         switch (roll)
         {
             case 1: env.GiveExp(2L * DF); env.Say($"Bạn nhận được {ExperienceRate.Of(20)} vạn kinh nghiệm!"); break;
-            case 2: env.GiveBac(5L * Fh); env.Say("Bạn nhận được 5 lượng vàng!"); break;
+            case 2: env.ReturnBac(5L * Fh); env.Say("Bạn nhận được 5 lượng vàng!"); break;
             default: env.Say($"Bạn nhận được {env.Prog.EarnPoint("cong_trang", Fh)} công trạng!"); break;
         }
         env.Prog.EarnPoint("quan_cong", 1);
@@ -71,7 +71,7 @@ public static class NpcServiceRewards
         env.GiveBac((long)r.Gold * Fh);
         EventItemRules.GiveStone(env, r.StoneSlot, r.StoneQty);
         env.Prog.AddPoint("ngan_quy", r.Fund);
-        env.Say($"Nhận thưởng bang hội cấp {tier + 1}: {r.Gold} vàng, {r.StoneQty} {StoneNames[r.StoneSlot]}, ngân quỹ bang +{r.Fund:N0}!");
+        env.Say($"Nhận thưởng bang hội cấp {tier + 1}: {GoldRate.Of(r.Gold)} vàng, {r.StoneQty} {StoneNames[r.StoneSlot]}, ngân quỹ bang +{r.Fund:N0}!");
         return env.Done();
     }
 
@@ -117,7 +117,7 @@ public static class NpcServiceRewards
         bool newBook = env.ResolveItem(book) is { } id && !bookUsed(id);
         if (newBook) env.GiveItem(book);
         env.GiveItem(floor <= 3 ? 396 : floor <= 6 ? 397 : 398);
-        env.Say($"Bạn nhận được phần thưởng Yêu Tháp tầng {floor}: {(floor + 1) * 3} vàng, {PointRate.Of(floor * 50)} danh vọng, {PointRate.Of((floor + 2) * 4 * Fh):N0} chân khí, " +
+        env.Say($"Bạn nhận được phần thưởng Yêu Tháp tầng {floor}: {GoldRate.Of((floor + 1) * 3)} vàng, {PointRate.Of(floor * 50)} danh vọng, {PointRate.Of((floor + 2) * 4 * Fh):N0} chân khí, " +
                 $"Kinh Mạch {(floor <= 3 ? "Đồng" : floor <= 6 ? "Ngân" : "Kim")} Nhân{(newBook ? $", Yêu Đế Thánh Kinh (tầng {floor})" : "")}!");
         if (env.Prog.YeuThapPending.Count > 0) env.Say($"Còn {env.Prog.YeuThapPending.Count} phần thưởng chưa nhận.");
         return env.Done();

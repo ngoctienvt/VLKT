@@ -94,7 +94,7 @@ public class SkillLevelScalingContentTests
         var hero = CombatTestKit.Caster();
         hero.SkillCatalog = Db.Skills;
         hero.SkillLevels["duong_mon_03"] = 1; hero.SkillLevels["duong_mon_05"] = level;
-        var world = new CombatWorld(Db.Skills, new Random(1)) { EntitySource = () => new[] { hero, mob } };
+        var world = new CombatWorld(Db.Skills, new Random(1)) { EntitySource = () => new[] { hero, mob }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         world.Register(hero); world.Register(mob);
         hero.FreeCasting = true;
         Assert.True(world.TryCast(hero, Db.Skills["duong_mon_03"], null, 5, 0, out _, out var error), error);

@@ -43,7 +43,7 @@ public class DungeonRewardsTests
             inv.DeliverStageRewards();
             int stones = inv.CountOf(EquipmentEnhanceLogic.StoneThienThachId);
             var result = (inv.Gold - gold, player.ChanKhi - energy, stones);
-            Assert.True(result is (40,0,0) or (0,160000,0) or (0,0,>=10 and <=15));
+            Assert.True(result is (160,0,0) or (0,160000,0) or (0,0,>=10 and <=15));
             seen.Add(stones > 0 ? 1 : inv.Gold > gold ? 2 : 3);
         }
         Assert.Equal(3, seen.Count);

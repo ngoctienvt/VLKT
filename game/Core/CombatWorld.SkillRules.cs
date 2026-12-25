@@ -342,6 +342,27 @@ public sealed partial class CombatWorld
                 });
     }
 
+    /// <summary>LockVictimsAtCast: chốt nạn nhân ngay bây giờ, đợt k đánh đúng họ sau delay + (k + 1) × interval.</summary>
+    private void ScheduleLockedVictims(CombatEntity caster, SkillDefinition skill, SkillEffectDef eff, int idx, int lv, CombatEntity? target,
+        SkillCastResult res, int waves, double delay, double interval, double dmgMult, double extraStun, BuffDefinition? extraBuff)
+    {
+        var single = eff.CloneAsVictimRepeat();
+        foreach (var v in SkillHitShapeResolver.Select(eff, caster, res.OriginX, res.OriginZ, res.DirX, res.DirZ,
+                     res.TargetX, res.TargetZ, target, AllEntities()))
+            for (int w = 0; w < waves; w++)
+            {
+                _pending.Add(new PendingStrike
+                {
+                    CastId = res.CastId, StrikeIndex = NextStrikeIndex(res.CastId), EffectIndex = idx, Wave = w, TotalWaves = waves, Level = lv,
+                    DueAt = Time + delay + (w + 1) * interval, Caster = caster, Skill = skill, Effect = single, Target = v,
+                    OriginX = res.OriginX, OriginZ = res.OriginZ, CenterX = v.X, CenterZ = v.Z, DirX = res.DirX, DirZ = res.DirZ,
+                    DashStartX = v.X, DashStartZ = v.Z, DamageMult = dmgMult, ExtraStun = extraStun, ExtraBuff = extraBuff,
+                    ScatterLocked = true, LockedVictim = true
+                });
+                res.ScheduledStrikes++;
+            }
+    }
+
     /// <summary>zEK / zOl: mỗi nạn nhân (kể cả khi né) có một chuỗi đòn riêng; các lần phát động chồng nhau, không làm mới.</summary>
     private void StartProcRepeats(PendingStrike p, SkillEffectDef eff, ProcDef proc, List<CombatEntity> victims)
     {
@@ -546,7 +567,7 @@ public sealed partial class CombatWorld
             if (!victim.IsAlive || !attacker.IsAlive || double.Hypot(attacker.X - victim.X, attacker.Z - victim.Z) > b.Def.AttackedReflectRange + 1e-9) continue;
             if (b.Def.AttackedReflectGanCotScale > 0)
             {
-                Sink.Apply(victim, attacker, b.Def.AttackedReflectGanCotScale * victim.GetEffectiveStats().GanCotTotal, "reflect");
+                Sink.Apply(victim, attacker, b.Def.AttackedReflectGanCotScale * victim.GetEffectiveStats().GanCotTotal * Sink.Difficulty.ReflectMult(victim), "reflect");
                 victim.NoteBuffProc(b, BuffProcKind.Reflect, attacker.Id);
             }
             if (victim.IsAlive && b.Def.AttackedHealChancePct > 0 && Rng.NextDouble() * 100 < b.Def.AttackedHealChancePct)

@@ -131,7 +131,7 @@ public sealed class ShopParityTests
         Assert.False(NpcServiceExchange.ClaimGift(env, 67, false, 0).Ok);
         env.Hero.Level = 50;
         Assert.True(NpcServiceExchange.ClaimGift(env, 67, false, 0).Ok);
-        Assert.Equal((30_000, 1, 400), (Bac(env.Inv), Count(env.Inv, env.ResolveItem(136)!), env.Prog.HiepNghia));
+        Assert.Equal((120_000, 1, 400), (Bac(env.Inv), Count(env.Inv, env.ResolveItem(136)!), env.Prog.HiepNghia));
         Assert.False(NpcServiceExchange.ClaimGift(env, 67, false, 0).Ok);
         env.Prog.ChuyenSinh = 5;
         env.Prog.TotalHoatBat = 10_000;
@@ -140,7 +140,7 @@ public sealed class ShopParityTests
         Assert.False(NpcServiceExchange.ClaimGift(env, 69, false, 0).Ok);
         env.Prog.TotalHoatBat = 20_000;
         Assert.True(NpcServiceExchange.ClaimGift(env, 69, false, 0).Ok);
-        Assert.Equal((930_000, 2_400_000, 160_000), (Bac(env.Inv), env.Prog.ChanKhi, env.Prog.GetPoint("ngan_quy")));
+        Assert.Equal((3_720_000, 2_400_000, 160_000), (Bac(env.Inv), env.Prog.ChanKhi, env.Prog.GetPoint("ngan_quy")));
     }
 
     [Fact]

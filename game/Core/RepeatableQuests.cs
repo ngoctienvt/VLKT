@@ -134,13 +134,29 @@ public sealed class RepeatableQuestEnv
     public RepeatableResult Done(bool ok = true) => new(ok, Lines.ToList());
 
     // ----- Nguồn thưởng (Vs8/VsS/VsV/Vs2/Vsl/Vpm) -----
-    public void GiveExp(long amount)
+    /// <summary>Vs8: hệ số kinh nghiệm theo số người trong phòng ở chế độ Anh Hùng, Tông Sư.</summary>
+    public double ExpMult { get; init; } = 1.0;
+
+    /// <summary>Trả về số kinh nghiệm thật sự cộng, đã tính <see cref="ExpMult"/>.</summary>
+    public long GiveExp(long amount)
     {
-        if (amount > 0) Prog.AddExp(Hero, amount, out _);
+        if (amount <= 0) return 0;
+        long given = (long)(amount * ExpMult + 1e-6);
+        Prog.AddExp(Hero, given, out _);
+        if (given > amount) Say($"Đi cùng đồng đội: thêm {ExperienceRate.Of(given - amount):N0} kinh nghiệm.");
+        return given;
     }
 
-    /// <summary>VsS: tổng tiền theo bạc, 1 vàng = Fh bạc (E5/Fh = vàng, phần dư = bạc).</summary>
-    public void GiveBac(long amount)
+    /// <summary>VsS: bạc kiếm được từ một mức thưởng gốc, đã nhân <see cref="GoldRate.Multiplier"/>. Trả về số thật sự cộng.</summary>
+    public long GiveBac(long baseAmount)
+    {
+        long amount = GoldRate.Of(Math.Max(0, baseAmount));
+        ReturnBac(amount);
+        return amount;
+    }
+
+    /// <summary>Trả bạc đúng số, không nhân: hoàn tiền hoặc đổi vật phẩm lấy tiền. 1 vàng = Fh bạc.</summary>
+    public void ReturnBac(long amount)
     {
         // Bản gốc kẹp ở 9.999 vàng vì giới hạn lưu trữ của WC3; ở đây chỉ chặn tràn số.
         if (amount > 0) Inv.AddSilver(amount);
@@ -293,7 +309,7 @@ public static class DaTauRules
             danhVong = (int)((40 + 2 * st.DaTauDone) * q9 * ov * guild);
         }
         if (st.DaTauDone == 10) silver += RepeatableQuestConst.FZ;
-        env.GiveBac(silver);
+        silver = env.GiveBac(silver);
         env.GiveDanhVong(danhVong);
         env.Say($"Bạn nhận được {silver} bạc, {PointRate.Of(danhVong)} danh vọng");
 
@@ -354,7 +370,7 @@ public static class DaTauRules
         env.GiveBac(bac);
         env.GiveDanhVong(danhVong);
         if (gear != 0 && !env.GiveItem(gear)) st.PendingGear.Add(gear);
-        env.Say($"Nhận thưởng mốc Dã Tẩu {MilestoneThresholds[i]}: {bac} bạc, {PointRate.Of(danhVong)} danh vọng" +
+        env.Say($"Nhận thưởng mốc Dã Tẩu {MilestoneThresholds[i]}: {GoldRate.Of(bac)} bạc, {PointRate.Of(danhVong)} danh vọng" +
             (gear != 0 ? (st.PendingGear.Contains(gear) ? $" (trang bị #{gear} chưa có dữ liệu, sẽ bù khi có)" : $", trang bị #{gear}") : ""));
         return env.Done();
     }
@@ -714,9 +730,9 @@ public static class TanThuRules
         string title = st.TanThuStage >= FinalStage ? "Nhiệm Vụ Tân Thủ (hoàn thành)" : "Cập nhật nhiệm vụ Tân Thủ";
         env.Say(title);
         env.Say(StepText[Math.Min(st.TanThuStage, StepText.Length) - 1]);
-        env.GiveBac((long)(RepeatableQuestConst.Fh * 1.3));
+        long bac = env.GiveBac((long)(RepeatableQuestConst.Fh * 1.3));
         env.GiveDanhVong(100);
-        env.Say($"Bạn nhận được {RepeatableQuestConst.Fh} bạc");
+        env.Say($"Bạn nhận được {bac} bạc");
     }
 
     // z_U: B2 là chỉ số nhánh, không phải chỉ số môn phái.
@@ -739,7 +755,7 @@ public static class TanThuRules
         env.GiveItem(352, 5);
         env.GiveItem(325, 5);
         env.GiveItem(335, 5);
-        env.Say("Nhận phần thưởng Tân Thủ gồm: 20 vàng, 10 mảnh thiên thạch, 5 Thần Hành Tán, 5 Bách Chuyển Đan cấp 1, 5 Hội Thần Đan cấp 1");
+        env.Say($"Nhận phần thưởng Tân Thủ gồm: {GoldRate.Of(20)} vàng, 10 mảnh thiên thạch, 5 Thần Hành Tán, 5 Bách Chuyển Đan cấp 1, 5 Hội Thần Đan cấp 1");
     }
 
     public static string StatusLine(RepeatableQuestState st) => st.TanThuStage >= FinalStage

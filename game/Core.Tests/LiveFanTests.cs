@@ -15,10 +15,84 @@ public sealed class LiveFanTests
             Assert.Equal(count, effect.Waves);
             Assert.Equal(0, effect.WavesPerLevel);
             Assert.Equal(.12, effect.WaveInterval, 8);
-            Assert.Equal(10d / 32, effect.ScatterImpactDelay, 8);
+            // JASS zLv: P5 = 10, mD27w trừ trước rồi mới xét < 0 nên kiếm chạm đất ở nhịp thứ 11.
+            Assert.Equal(11d / 32, effect.ScatterImpactDelay, 8);
+            Assert.Equal(.12 + 11d / 32, effect.Delay, 8);
+            // Mỗi đợt nổ có đúng một thanh kiếm rơi, dựng đứng và chạm đất cùng lúc với sát thương.
+            var sword = Assert.Single(MobSkillCatalog.For(id)!.Point!.Vfx.Steps, s => s.Kind == "scatter");
+            Assert.Equal(count, sword.Repeat);
+            Assert.Equal(effect.ScatterImpactDelay, sword.FallSeconds, 8);
+            Assert.Equal(460d / 64, sword.HeightOffset, 8);
+            Assert.True(sword.Upright);
             Assert.Equal(220d / 64, effect.ScatterSquareHalf, 8);
             Assert.Equal(160d / 64, effect.Radius, 8);
         }
+    }
+
+    /// <summary>Kiếm/đạn bay nhiều nhịp phải vẽ đủ số viên host phóng, không phải một viên lúc thi triển.</summary>
+    [Theory]
+    [InlineData("n05X", "instant")]
+    [InlineData("n0FF", "instant")]
+    [InlineData("n0FF", "line")]
+    [InlineData("n0BR", "instant")]
+    [InlineData("n0DY", "instant")]
+    [InlineData("n0FD", "line")]
+    public void MultiWaveBossMissilesDrawEveryLaunch(string unit, string slot)
+    {
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var kit = MobSkillCatalog.For(unit)!;
+        var skill = (slot == "line" ? kit.Line : kit.Instant)!;
+        for (int i = 0; i < skill.Effects.Count; i++)
+        {
+            var effect = skill.Effects[i];
+            var step = Assert.Single(skill.Vfx.Steps, s => s.Kind is "launch" or "sweep" && s.EffectIndex == i);
+            if (step.Kind == "launch") continue; // Vẽ theo từng sự kiện phóng của host.
+            Assert.Equal(effect.Waves, step.Repeat);
+            Assert.Equal(effect.WaveInterval, step.Every, 8);
+            Assert.Equal(effect.Delay, step.At, 8);
+        }
+    }
+
+    [Theory]
+    [InlineData("n0BR", "instant")]
+    [InlineData("n0DY", "instant")]
+    [InlineData("n0C4", "instant")]
+    [InlineData("n0E7", "instant")]
+    [InlineData("n0FD", "line")]
+    public void JitteredBossMissilesReportEveryWaveOfEveryEffect(string unit, string slot)
+    {
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var kit = MobSkillCatalog.For(unit)!;
+        var skill = (slot == "line" ? kit.Line : kit.Instant)!;
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        world.EntitySource = () => new[] { boss, targets[0] };
+        var launches = new List<MissileLaunchDto>();
+        world.OnMissileLaunch += launches.Add;
+        Assert.True(world.TryMobCast(boss, skill, targets[0]));
+        for (int i = 0; i < 300; i++) world.Tick(1d / 30);
+        for (int i = 0; i < skill.Effects.Count; i++)
+            Assert.Equal(skill.Effects[i].Waves, launches.Count(l => l.EffectIndex == i));
+    }
+
+    [Fact]
+    public void ConvergingSwordsReportEveryLaunchFromTheRingTowardTheBoss()
+    {
+        ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
+        var skill = MobSkillCatalog.For("n0FF")!.Instant!;
+        var (world, boss, targets) = CombatTestKit.Setup(skill);
+        world.EntitySource = () => new[] { boss, targets[0] };
+        var launches = new List<MissileLaunchDto>();
+        world.OnMissileLaunch += launches.Add;
+        Assert.True(world.TryMobCast(boss, skill, targets[0]));
+        for (int i = 0; i < 180; i++) world.Tick(1d / 30);
+        Assert.Equal(100, launches.Count);
+        Assert.Equal(100, launches.Select(l => l.Wave).Distinct().Count());
+        Assert.All(launches, l =>
+        {
+            double dx = boss.X - l.X, dz = boss.Z - l.Z, a = l.AngleDeg * Math.PI / 180;
+            Assert.Equal(1000d / 64, double.Hypot(dx, dz), 6);
+            Assert.Equal(1, (dx * Math.Cos(a) - dz * Math.Sin(a)) / double.Hypot(dx, dz), 6);
+        });
     }
 
     [Fact]

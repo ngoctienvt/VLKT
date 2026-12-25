@@ -87,6 +87,7 @@ public sealed class CombatEntity
     public CombatDamageSink? DamageSink { get; set; }
     /// <summary>Đang gồng kỹ năng (đồng bộ bởi CombatWorld.Channel để xét miễn khống chế khi gồng).</summary>
     public bool IsChanneling { get; set; }
+    public bool IsSteering { get; internal set; }
     /// <summary>Đang múa (YeC2): id kỹ năng và lần thi triển của điệu múa; rỗng / 0 khi không múa.</summary>
     public string DanceSkillId { get; set; } = "";
     public int DanceCastId { get; set; }

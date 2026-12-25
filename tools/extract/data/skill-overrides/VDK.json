@@ -412,7 +412,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "delay": 0.125
         }
       ],
       "cast": {
@@ -455,7 +456,7 @@
       ],
       "passiveMods": [],
       "sources": {
-        "aura": "jass:L119678 học ô 6 thêm M9Ct (Aspb chứa BHZA Endurance Aura 900wc3, buff B017). zqd L105952: anh hùng mang B017 khi nội lực >30% hút (.17+.03L) sát thương, tốn 1 nội lực mỗi (2+L) sát thương; L là cấp ô 6 của người bị đánh. Giảm tiêu hao theo mật tịch (uO/qo) chưa port."
+        "aura": "jass:L119678 học ô 6 thêm M9Ct (Aspb chứa BHZA Endurance Aura 900wc3, buff B017). zqd L105952: anh hùng mang B017 khi nội lực >30% hút (.17+.03L) sát thương, tốn 1 nội lực mỗi (2+L) sát thương; L là cấp ô 6 của người bị đánh. uO ô 6: nội lực tốn × (1 − qo%) (ManaShieldRules)."
       },
       "aura": {
         "radius": 14.0625,
@@ -1529,12 +1530,14 @@
             }
           ],
           "sources": {
-            "all": "jass:oogu/zoE/zoc + oJ0mi B2==7 (mana 80+20L, cd 10s, range 800wc3, r=150wc3, 5 waves/5 ticks, z8y(4.2+1.8L), ignoreDodge, confuse 2s, proc self +144 speed/+44% Bu 5s)"
+            "all": "jass:oogu/zoE/zoc + oJ0mi B2==7 (mana 80+20L, cd 10s, range 800wc3, r=150wc3, 5 waves/5 ticks, z8y(4.2+1.8L), ignoreDodge, confuse 2s, proc self +144 speed/+44% Bu 5s)",
+            "timing": "jass:oogu → zoE chốt nạn nhân lúc ra chiêu, 5 đòn mỗi 5 flaj, đòn đầu sau 5 flaj"
           },
           "caoCap": {
             "selfControlImmuneSeconds": 2,
             "waveEscalationPct": 0.15
-          }
+          },
+          "lockVictimsAtCast": true
         }
       ],
       "sources": {

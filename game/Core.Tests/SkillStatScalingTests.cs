@@ -776,6 +776,7 @@ public class KimChungTraoTests
         var db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
         var skill = db.Skills["thieu_lam_04"];
         var (world, hero, d) = CombatTestKit.Setup(skill, level: 2);
+        world.Sink.Difficulty = GameDifficulty.HiepKhach;   // phản đòn dùng hệ số thật
         hero.CurrentMp = 100;
         Assert.True(world.TryCast(hero, skill, null, 0, 0, out _, out var err), err);
         const string id = "buff_thieu_lam_kim_chung_trao";
@@ -840,6 +841,7 @@ public class PhongBinhLenhTests
         var (world, hero, d) = CombatTestKit.Setup(skill, level: 5);
         var mob = d.First(x => x.Id == "front");
         var boss = d.First(x => x.Id == "diag"); boss.X = 4; boss.Z = 1; boss.IsBoss = true;
+        boss.BaseStats.ControlImmunePct = 100; // không phụ thuộc 10% boss dính phong bế
         Assert.True(world.TryCast(hero, skill, null, 4, 0, out _, out var err), err);
         CombatTestKit.Run(world, hero, d, 0.1, 1d / 32);
         var seal = mob.Buffs.ActiveBuffs.Single(b => b.Def.Control == ControlStatus.Seal);

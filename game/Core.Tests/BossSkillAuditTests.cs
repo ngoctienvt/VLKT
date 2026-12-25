@@ -32,7 +32,7 @@ public sealed class BossSkillAuditTests
             Boss = new CombatEntity { Id = "boss", Team = 1, IsBoss = true, FacingDeg = 0, CurrentHp = 900, BaseStats = new CombatStats { MaxHp = 1000, NgoaiCong = 100, NoiKich = 100, BaoKich = 0 } },
             Hero = new CombatEntity { Id = "hero", IsPlayer = true, X = distance, CurrentHp = 1e6, CurrentMp = 1000, BaseStats = new CombatStats { MaxHp = 1e6, MaxMp = 1000, NgoaiPhong = 0, NoiPhong = 0, NeTranh = 0 } }
         };
-        a.World = new CombatWorld(kit.All().ToDictionary(s => s.Id), rng ?? new UpperRandom()) { EntitySource = () => new[] { a.Boss, a.Hero } };
+        a.World = new CombatWorld(kit.All().ToDictionary(s => s.Id), rng ?? new UpperRandom()) { EntitySource = () => new[] { a.Boss, a.Hero }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         a.World.OnStrike += r => a.Hits.AddRange(r.Hits.Where(h => h.VictimId == "hero" && h.Damage > 0).Select(h => (a.World.Time, h.Damage)));
         Assert.True(a.World.TryMobCast(a.Boss, slot(kit)!, a.Hero));
         Run(a, seconds);
@@ -314,7 +314,7 @@ public sealed class BossSkillAuditTests
         var kit = Kit("n0FF");
         var boss = new CombatEntity { Id = "boss", Team = 1, IsBoss = true, CurrentHp = 100, BaseStats = new CombatStats { MaxHp = 100, NgoaiCong = 100 } };
         var hero = new CombatEntity { Id = "hero", IsPlayer = true, X = 5, CurrentHp = 1e6, BaseStats = new CombatStats { MaxHp = 1e6 } };
-        var w = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => new[] { boss, hero } };
+        var w = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => new[] { boss, hero }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         Assert.True(w.TryCast(boss.WithSkill(kit.Instant!), kit.Instant!, hero, 5, 0, out var res, out _));
         Assert.Equal(100, res.Geometry!.Angles!.Count);
         Assert.All(res.Geometry.Angles, d => Assert.Equal(0, Math.Round(d) % 10));
@@ -358,7 +358,7 @@ public sealed class BossSkillAuditTests
         var kit = Kit("n0BG");
         var boss = new CombatEntity { Id = "boss", Team = 1, IsBoss = true, CurrentHp = 100, BaseStats = new CombatStats { MaxHp = 100, NgoaiCong = 100 } };
         var hero = new CombatEntity { Id = "hero", IsPlayer = true, X = 410 / 64.0, CurrentHp = 1e6, BaseStats = new CombatStats { MaxHp = 1e6 } };
-        var w = new CombatWorld(kit.All().ToDictionary(s => s.Id), new UpperRandom()) { EntitySource = () => new[] { boss, hero } };
+        var w = new CombatWorld(kit.All().ToDictionary(s => s.Id), new UpperRandom()) { EntitySource = () => new[] { boss, hero }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         var strikes = new List<StrikeRecord>();
         w.OnStrike += strikes.Add;
         Assert.True(w.TryMobCast(boss, kit.Line!, hero));

@@ -48,7 +48,26 @@ void fragment() {
 
     private static void ApplyRimRecursive(Node n, Material mat)
     {
-        if (n is MeshInstance3D mi && mi.MaterialOverlay == null) mi.MaterialOverlay = mat;
+        if (n is MeshInstance3D mi && mi.MaterialOverlay == null)
+        {
+            if (mi.HasMeta("hidden_surfaces")) RimVisibleSurfaces(mi, mat);
+            else mi.MaterialOverlay = mat;
+        }
         foreach (Node c in n.GetChildren()) ApplyRimRecursive(c, mat);
+    }
+
+    /// <summary>
+    /// MaterialOverlay vẽ lên mọi surface, làm lộ các mặt bộ nạp đã giấu (quầng sáng đội dưới chân, geoset ẩn).
+    /// Mesh có mặt giấu thì nối viền sáng vào riêng từng mặt đang hiện, trên bản sao vật liệu vì vật liệu dùng chung giữa các quái.
+    /// </summary>
+    private static void RimVisibleSurfaces(MeshInstance3D mi, Material rim)
+    {
+        int[] hidden = mi.GetMeta("hidden_surfaces").AsInt32Array();
+        for (int s = 0, count = mi.Mesh?.GetSurfaceCount() ?? 0; s < count; s++)
+        {
+            if (System.Array.IndexOf(hidden, s) >= 0 || mi.GetActiveMaterial(s)?.Duplicate() is not Material own) continue;
+            own.NextPass = rim;
+            mi.SetSurfaceOverrideMaterial(s, own);
+        }
     }
 }

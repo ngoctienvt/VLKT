@@ -7,9 +7,12 @@ namespace VLKT.Core;
 public sealed class PendingStrike
 {
     public int CastId, StrikeIndex, EffectIndex, Wave, Level;
+    public int? DamageLevel;
     public double WaveAngleDeg;
     /// <summary>Số đòn đánh tiếp lên từng nạn nhân sau khi đạn chạm (WavesRepeatOnVictim).</summary>
     public int VictimRepeats;
+    /// <summary>Đòn chính của hiệu ứng nhưng đánh nạn nhân đã chốt sẵn (LockVictimsAtCast): không phải đòn nối tiếp.</summary>
+    public bool LockedVictim;
     public bool VictimRepeatsQuang;
     /// <summary>Phụ hiệu đánh lặp (ProcDef.VictimRepeats) đã phát động; trên đòn lặp, RepeatsLeft là số nhịp còn lại kể cả nhịp này.</summary>
     public ProcDef? RepeatProc;
@@ -78,7 +81,7 @@ public sealed class ActiveTrap
     public CombatEntity Owner = null!;
     public SkillDefinition Skill = null!;
     public int Level, EffectIndex;
-    public double X, Z, Radius, Remaining;
+    public double X, Z, Radius, Remaining, PollInterval, NextPoll;
 }
 
 /// <summary>
@@ -149,6 +152,8 @@ public sealed partial class CombatWorld
         _silencedWaves.Clear();
         _chaseCenters.Clear();
         _relocations.Clear();
+        foreach (var hero in _steering.Keys) hero.IsSteering = false;
+        _steering.Clear();
         _boundBuffs.Clear();
         foreach (var d in _displacements) d.Entity.IsDisplaced = false;
         _displacements.Clear();
@@ -187,10 +192,12 @@ public sealed partial class CombatWorld
         const double schedulingTolerance = 1e-9;
         foreach (var p in _pending.Where(p => p.DueAt <= Time + schedulingTolerance).OrderBy(p => p.DueAt).ToList())
         {
+            AdvanceSteering(p.DueAt);
             _pending.Remove(p);
             ExecuteStrike(p);
         }
 
+        AdvanceSteering(Time);
         TickRelocations();
         TickTurnBacks();
 
@@ -256,6 +263,11 @@ public sealed partial class CombatWorld
                 Traps.RemoveAt(i);
                 OnTrap?.Invoke(ToRecord(t), "expired");
                 continue;
+            }
+            if (t.PollInterval > 0)
+            {
+                if (t.NextPoll > Time + 1e-9) continue;   // mốc giờ tuyệt đối: bẫy đặt giữa tick không mất nhịp đầu
+                t.NextPoll += t.PollInterval;
             }
             bool tripped = AllEntities().Any(e => e.IsAlive && e.Team != t.Owner.Team && double.Hypot(e.X - t.X, e.Z - t.Z) <= t.Radius);
             if (!tripped) continue;

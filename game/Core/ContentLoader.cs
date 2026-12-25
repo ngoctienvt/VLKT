@@ -173,6 +173,7 @@ public sealed class ContentDatabase
         BranchDamageKind.Apply(db);
         ExperienceRate.ApplyToDescriptions(db);
         PointRate.ApplyToDescriptions(db);
+        GoldRate.ApplyToDescriptions(db);
 
         byte[] hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(hashBuilder.ToString()));
         db.ContentHash = Convert.ToHexString(hashBytes)[..16];

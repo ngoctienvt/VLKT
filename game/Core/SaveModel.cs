@@ -32,6 +32,8 @@ public sealed class CharacterSaveData
     public string AutoCastSkillId { get; set; } = "";
     /// <summary>Cấu hình chế độ Auto riêng của nhân vật.</summary>
     public AutoPlay.AutoPlayConfig AutoPlay { get; set; } = new();
+    /// <summary>Bậc Cương Thi đang sống lúc lưu (0 = không có); vào game thì gọi lại, như Dk2 của map gốc.</summary>
+    public int CuongThiTier { get; set; }
     public DateTime SavedAtUtc { get; set; } = DateTime.UtcNow;
 }
 

@@ -211,14 +211,14 @@ public sealed class PlayerMissileFlightTests
     }
 
     [Fact]
-    public void StreamingArrowsFlyFortyEightPerTick()
+    public void StreamingArrowsFlyThirtyPerTick()
     {
-        // zdy/uOil: góc lệch 0 → xuất phát 100, 48wc3/flaj × 18, r150.
+        // zdy/uOil: góc lệch 0 → xuất phát 100, 30wc3/flaj × 30, r150.
         var rng = new FixedRandom(.5);
         var hits = Cast("duong_gia_ck_11", rng, 290, 770).Hits;
         double near = hits.Where(h => h.Id == "d290").Min(h => h.Time), far = hits.Where(h => h.Id == "d770").Min(h => h.Time);
-        Assert.Equal(10 * 0.03125, far - near, 6);
-        Assert.NotEmpty(Cast("duong_gia_ck_11", rng, 1109).Hits);
-        Assert.Empty(Cast("duong_gia_ck_11", rng, 1119).Hits);
+        Assert.Equal(16 * 0.03125, far - near, 6);
+        Assert.NotEmpty(Cast("duong_gia_ck_11", rng, 1149).Hits);
+        Assert.Empty(Cast("duong_gia_ck_11", rng, 1151).Hits);
     }
 }

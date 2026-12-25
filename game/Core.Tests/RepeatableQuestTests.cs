@@ -143,7 +143,7 @@ public class RepeatableQuestTests
         env.Inv.AddItem("it12", 1);
         long before = Bac(env.Inv);
         Assert.True(DaTauRules.Talk(env).Ok);
-        Assert.Equal(6000, Bac(env.Inv) - before);
+        Assert.Equal(24_000, Bac(env.Inv) - before);
         Assert.Contains(env.Prog.GuildFund, new long[] { 5000, 10000, 20000 });
         Assert.Equal(800, env.Prog.DanhVong);
         Assert.Equal(13, env.Prog.HoatBat);        // 3 + 10
@@ -168,10 +168,10 @@ public class RepeatableQuestTests
         Assert.False(DaTauRules.ClaimMilestone(env).Ok);
         st.DaTauPoints = 100;
         Assert.True(DaTauRules.ClaimMilestone(env).Ok);   // mốc 50: 3*FZ bạc, 3*Fh danh vọng (nhân 4)
-        Assert.Equal(30_000, Bac(env.Inv));
+        Assert.Equal(120_000, Bac(env.Inv));
         Assert.Equal(12_000, env.Prog.DanhVong);
         Assert.True(DaTauRules.ClaimMilestone(env).Ok);   // mốc 100: 6*FZ, 4*Fh
-        Assert.Equal(90_000, Bac(env.Inv));
+        Assert.Equal(360_000, Bac(env.Inv));
         Assert.Equal(28_000, env.Prog.DanhVong);
         Assert.False(DaTauRules.ClaimMilestone(env).Ok);  // mốc 150 chưa đủ
         Assert.Equal(2, st.DaTauMilestone);
@@ -189,7 +189,7 @@ public class RepeatableQuestTests
         Assert.True(DaTauRules.ClaimMilestone(env).Ok);   // 5101 chưa có dữ liệu → xếp hàng, vẫn tiến mốc
         Assert.Equal(4, st.DaTauMilestone);
         Assert.Contains(5101, st.PendingGear);
-        Assert.Equal(120_000, Bac(inv));                  // mốc 200 là index 3 → 12*FZ
+        Assert.Equal(480_000, Bac(inv));                  // mốc 200 là index 3 → 12*FZ
     }
 
     [Fact]
@@ -198,7 +198,7 @@ public class RepeatableQuestTests
         var env = Env();
         env.State.DaTauPoints = 1000; env.State.DaTauMilestone = 13;
         Assert.True(DaTauRules.ClaimMilestone(env).Ok);
-        Assert.Equal(420_000, Bac(env.Inv));
+        Assert.Equal(1_680_000, Bac(env.Inv));
         Assert.Equal(64_000, env.Prog.DanhVong);
     }
 
@@ -399,7 +399,7 @@ public class RepeatableQuestTests
         Assert.Equal(5, env.CountItem(335));
         Assert.Equal(10, env.Inv.Bag.Where(i => i.ItemId == EquipmentEnhanceLogic.StoneManhId).Sum(i => i.Quantity));
         // 11 bước × 1300 bạc + 20.000 phần thưởng cuối
-        Assert.Equal(11 * 1300 + 20_000, Bac(env.Inv));
+        Assert.Equal(4 * (11 * 1300 + 20_000), Bac(env.Inv));
         Assert.Equal(11 * 400, env.Prog.DanhVong);
         Assert.False(TanThuRules.Talk(env, "n029").Ok);                  // không lặp
     }
@@ -415,7 +415,7 @@ public class RepeatableQuestTests
         Assert.True(r.Ok, r.Message);
         Assert.True(TanThuRules.IsDone(env.State));
         Assert.True(env.State.TanThuRewardGiven);
-        Assert.Equal(11 * 1300 + 20_000, Bac(env.Inv));
+        Assert.Equal(4 * (11 * 1300 + 20_000), Bac(env.Inv));
         Assert.Equal(11 * 400, env.Prog.DanhVong);
         Assert.Equal(50, env.CountItem(1));
         Assert.Equal(50, env.CountItem(6));
@@ -438,10 +438,10 @@ public class RepeatableQuestTests
 
         Assert.True(TanThuRules.SkipAll(env).Ok);
         Assert.True(TanThuRules.IsDone(st));
-        Assert.Equal(4 * 1300 + 20_000, Bac(env.Inv));
+        Assert.Equal(4 * (4 * 1300 + 20_000), Bac(env.Inv));
         Assert.Equal(0, env.CountItem(1));                               // dược phẩm bước 3 đã nhận trước đó
         Assert.False(TanThuRules.SkipAll(env).Ok);                        // không nhận lại lần hai
-        Assert.Equal(4 * 1300 + 20_000, Bac(env.Inv));
+        Assert.Equal(4 * (4 * 1300 + 20_000), Bac(env.Inv));
     }
 
     [Fact]
@@ -517,7 +517,7 @@ public class RepeatableQuestTests
     public void Money_normalises_gold_and_silver()
     {
         var env = Env();
-        env.GiveBac(2_756);
+        env.ReturnBac(2_756);
         Assert.Equal(2, env.Inv.Gold);
         Assert.Equal(756, env.Inv.Silver);
         Assert.True(env.SpendBac(1_000));
@@ -571,7 +571,7 @@ public class RepeatableQuestTests
         env.State.DaTauSelector=12;
         env.Inv.AddItem("it12",1);
         Assert.True(DaTauRules.Talk(env).Ok);
-        Assert.Equal(14155,Bac(env.Inv));
+        Assert.Equal(4*14155,Bac(env.Inv));
         Assert.Equal(268,env.Prog.DanhVong);
     }
 
@@ -591,12 +591,12 @@ public class RepeatableQuestTests
         // Bản gốc kẹp 9.999 vàng, 9×DF danh vọng, 35×FZ điểm sư môn, 8 triệu chân khí.
         var inv = new Inventory { Gold = 12000, Silver = 5 };
         var env = Env(inv: inv);
-        env.GiveBac(1300);
+        env.ReturnBac(1300);
         Assert.Equal(12001, inv.Gold);
         Assert.Equal(305, inv.Silver);
 
         var near = new Inventory { Gold = 9999, Silver = 900 };
-        Env(inv: near).GiveBac(1300);
+        Env(inv: near).ReturnBac(1300);
         Assert.Equal(10001, near.Gold);
         Assert.Equal(200, near.Silver);
 

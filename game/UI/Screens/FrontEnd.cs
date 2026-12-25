@@ -59,6 +59,7 @@ public partial class FrontEnd : Control
         AddChild(_overlay);
 
         _select.Expansion = SeamlessWorldSwitch.Enabled;
+        _select.Difficulty = UiSettings.ReadDifficulty();
         Show(_title);
         if (_resume is not { } resume) return;
         _resume = null;
@@ -114,6 +115,8 @@ public partial class FrontEnd : Control
         if (_mode != FrontEndMode.Join)
         {
             if (!OS.GetCmdlineUserArgs().Contains(WorldLayout.Argument)) UiSettings.SaveExpansion(_select.Expansion);
+            UiSettings.SaveDifficulty(_select.Difficulty);
+            _main.Net.Difficulty = _select.Difficulty;
             if (_select.Expansion != SeamlessWorldSwitch.Enabled) { SwitchExpansion(_select.Expansion, c); return; }
         }
         switch (_mode)

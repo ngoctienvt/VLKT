@@ -79,9 +79,9 @@ public sealed partial record SandboxData(int Version, RecoveryRate[] Recovery, D
                     452 => "Ghép với 1 Kỷ Yếu và 10.000 bạc để tạo 1 Lưu Bút.",
                     453 => "Ghép với 1 Sổ Tay Trống và 5.000 bạc để tạo 1 Kỷ Yếu.",
                     454 => "Nhận 1 điểm sự kiện, 50.000–100.000 kinh nghiệm và phần thưởng ngẫu nhiên.",
-                    455 => "Nhận 4 điểm sự kiện, 8.000 bạc và kinh nghiệm. Tối đa 10 Diều Giấy mỗi trận.",
-                    456 => "Ghép với Hoa Phượng Đỏ để tạo Lưu Bút hoặc dùng để nhận 3 điểm sự kiện, 10.000 bạc, kinh nghiệm và quà. Kỷ Yếu và Lưu Bút dùng chung giới hạn 30 lần mỗi trận.",
-                    _ => "Nhận 5 điểm sự kiện, 30.000 bạc, kinh nghiệm và quà. Kỷ Yếu và Lưu Bút dùng chung giới hạn 30 lần mỗi trận."
+                    455 => $"Nhận 4 điểm sự kiện, {UiTextFormatter.Number(GoldRate.Of(8000))} bạc và kinh nghiệm. Tối đa 10 Diều Giấy mỗi trận.",
+                    456 => $"Ghép với Hoa Phượng Đỏ để tạo Lưu Bút hoặc dùng để nhận 3 điểm sự kiện, {UiTextFormatter.Number(GoldRate.Of(10000))} bạc, kinh nghiệm và quà. Kỷ Yếu và Lưu Bút dùng chung giới hạn 30 lần mỗi trận.",
+                    _ => $"Nhận 5 điểm sự kiện, {UiTextFormatter.Number(GoldRate.Of(30000))} bạc, kinh nghiệm và quà. Kỷ Yếu và Lưu Bút dùng chung giới hạn 30 lần mỗi trận."
                 };
             if (link.ItemId == TuLinhRules.TienLo)
             {

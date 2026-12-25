@@ -268,7 +268,8 @@
             "damage": "jass:gmav0/uRks 3 đợt 1.0s, r=320wc3 (5.0m), z8U(4.2+1.8L) (L1=600%), đẩy lùi 150wc3 (non-boss); proc *1.5",
             "matTich": "jass:gmav0 uO S4I=S4I+(1+qo%) (cộng phẳng); DI9 F9 nhịp, R2I(3/F9) nhịp"
           },
-          "delay": 1
+          "delay": 1,
+          "knockbackDirection": "facing"
         },
         {
           "kind": "ApplyBuff",

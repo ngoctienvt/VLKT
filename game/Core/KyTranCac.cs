@@ -128,8 +128,8 @@ public static class KyTranCacRules
         if (Stones(id) is { } stone) return env.Inv.AddItem(stone.Id, stone.Qty, true);
         switch (id)
         {
-            case 1: env.GiveBac(10L * RepeatableQuestConst.Fh); break;
-            case 12: env.GiveBac(1000L * RepeatableQuestConst.Fh); break;
+            case 1: env.ReturnBac(10L * RepeatableQuestConst.Fh); break;
+            case 12: env.ReturnBac(1000L * RepeatableQuestConst.Fh); break;
             case 2: EventItemRules.GiveChanKhi(p, BoiNguyenChanKhi); break;
             case 3: p.KyTran.ThanNong = 20; break;
             case 22: p.KyTran.ThanNong = 30; break;

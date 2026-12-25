@@ -23,32 +23,26 @@ public class CoopBalanceTests
         => Assert.Equal(expected, CoopBalance.WorldLoot(boss, isKiller, nearby));
 
     [Theory]
-    [InlineData(1, 1.0, 1.0, 1.0)]
-    [InlineData(2, 1.6, 1.35, 1.1)]
-    [InlineData(3, 2.2, 1.7, 1.2)]
-    [InlineData(4, 2.8, 2.05, 1.3)]
-    public void MultipliersPerPartySize(int players, double boss, double mob, double attack)
-    {
-        Assert.Equal(boss, CoopBalance.HpMult(players, true), 9);
-        Assert.Equal(mob, CoopBalance.HpMult(players, false), 9);
-        Assert.Equal(attack, CoopBalance.AttackMult(players), 9);
-        // Chơi chung luôn nhanh hơn một mình: máu tăng chậm hơn số người.
-        Assert.True(CoopBalance.HpMult(players, true) <= players);
-    }
+    [InlineData(1, 1.0)]
+    [InlineData(2, 1.3)]
+    [InlineData(3, 1.6)]
+    [InlineData(4, 1.9)]
+    public void HpPerPartySizeFollowsTheOriginalMap(int players, double hp)
+        => Assert.Equal(hp, CoopBalance.HpMult(players), 9);
 
     [Theory]
-    [InlineData(true, 2800, 1400)]
-    [InlineData(false, 2050, 1025)]
-    public void PartySizeScalesStatsAndKeepsHpRatio(bool boss, double maxHp, double hp)
+    [InlineData(true)]
+    [InlineData(false)]
+    public void PartySizeScalesOnlyHpAndKeepsHpRatio(bool boss)
     {
         var mob = Mob(boss);
         var solo = mob.GetEffectiveStats();
         CoopBalance.SetPartySize(mob, 4);
         var st = mob.GetEffectiveStats();
-        Assert.Equal(maxHp, st.MaxHp, 6);
-        Assert.Equal(hp, mob.CurrentHp, 6);
-        Assert.Equal(solo.NgoaiCong * 1.3, st.NgoaiCong, 6);
-        Assert.Equal(solo.NoiKich * 1.3, st.NoiKich, 6);
+        Assert.Equal(1900, st.MaxHp, 6);
+        Assert.Equal(950, mob.CurrentHp, 6);
+        Assert.Equal(solo.NgoaiCong, st.NgoaiCong, 6);
+        Assert.Equal(solo.NoiKich, st.NoiKich, 6);
         Assert.Equal(solo.NgoaiPhong, st.NgoaiPhong, 6);
 
         CoopBalance.SetPartySize(mob, 1);
@@ -57,12 +51,12 @@ public class CoopBalanceTests
     }
 
     [Fact]
-    public void EliteUsesBossMultiplier()
+    public void EliteScalesLikeOtherMobs()
     {
         var mob = Mob(false);
         mob.IsElite = true;
         CoopBalance.SetPartySize(mob, 2);
-        Assert.Equal(1600, mob.GetEffectiveStats().MaxHp, 6);
+        Assert.Equal(1300, mob.GetEffectiveStats().MaxHp, 6);
     }
 
     [Fact]

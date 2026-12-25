@@ -385,7 +385,8 @@
           "liveFacingVolley": true,
           "lockCastDirection": true,
           "missileStartOffset": 1.5625,
-          "delay": 0.34375
+          "delay": 0.34375,
+          "onHitAtMissileCenter": true
         },
         {
           "kind": "ApplyBuff",
@@ -1365,8 +1366,8 @@
             "at": 0.4375,
             "every": 0.0625,
             "repeatFromCast": true,
-            "speed": 24,
-            "distance": 13.5
+            "speed": 15,
+            "distance": 14.0625
           }
         ]
       },
@@ -1378,10 +1379,10 @@
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
           "lineWidth": 4.6875,
-          "length": 13.5,
+          "length": 14.0625,
           "waves": 26,
           "waveInterval": 0.0625,
-          "travelSpeed": 24,
+          "travelSpeed": 15,
           "procs": [
             {
               "name": "Lưu Quang Tứ Tán",
@@ -1404,7 +1405,7 @@
             "timing": "jass:qSgi .0625s, SMe=32, SMs=26 → 26 mũi từ .4375s",
             "movement": "jass:zdy/uOil 30wc3/flaj, aIpll=900wc3, xuất phát 100wc3 lệch mZ×10°",
             "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
-            "flight": "jass:zdy/uOil xuất phát 100wc3 ở góc lệch GetRandomInt(-6,6)×10°, 48wc3/flaj, R2I(900/48)=18 bước, đĩa r150"
+            "flight": "jass:zdy/uOil vQr48=30, 900wc3 / 30 = 30 bước, góc xuất phát -60..60 độ"
           },
           "delay": 0.46875,
           "randomOriginFromCaster": true,

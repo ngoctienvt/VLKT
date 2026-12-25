@@ -21,6 +21,9 @@ public sealed class CombatDamageSink
     /// <summary>Tra entity theo id (độc tick chỉ lưu id nguồn).</summary>
     public Func<string, CombatEntity?>? ResolveEntity { get; set; }
 
+    /// <summary>Chế độ chơi của phòng: hệ số sát thương nhân vật gây ra và nhận vào.</summary>
+    public GameDifficulty Difficulty { get; set; } = GameDifficulty.HiepKhach;
+
     /// <summary>Số ngẫu nhiên [0,1) của thế giới chiến đấu, dùng cho các lần lăn trong nhịp buff.</summary>
     public Func<double>? Roll { get; set; }
 
@@ -64,20 +67,21 @@ public sealed class CombatDamageSink
         double flat = 0;
         foreach (var b in source.Buffs.ActiveBuffs) flat += b.Def.DealtDamageReflectFlat;
         if (flat <= 0 || source.Invulnerable) return;
-        if (victim.IsPlayer) flat *= ReflectHeroFactor;
+        if (victim.IsPlayer) flat *= ReflectHeroFactor * Difficulty.DealtMult;
         foreach (var b in source.Buffs.ActiveBuffs)
             if (b.Def.DealtDamageReflectFlat > 0) { source.NoteBuffProc(b, BuffProcKind.Reflect, victim.Id); break; }
         Apply(victim, source, flat, "reflect");
     }
 
     /// <summary>eKg3 của map gốc.</summary>
-    public const double ReflectHeroFactor = 0.6;
+    public const double ReflectHeroFactor = GameDifficulty.HeroDealtBase;
 
     /// <summary>Nhịp độc: map gốc gây bằng VrK nên cũng qua bước hóa giải của bộ xử lý sát thương (Tục Mệnh Quyết XfsF, Ab...).</summary>
     public bool ApplyDotTick(string sourceId, CombatEntity victim, double amount, string buffId, DamageTag? tag = null)
     {
         var source = string.IsNullOrEmpty(sourceId) ? null : ResolveEntity?.Invoke(sourceId);
         if (DotMult != null) amount *= DotMult(source, victim, buffId);
+        amount *= Difficulty.DamageMult(source, victim);
         if (Roll != null) amount = DamageNegateRules.Apply(victim, amount, Roll);
         if (amount <= 0) return false;
         return Apply(source, victim, amount, buffId, tag ?? new DamageTag(DamageOrigin.Skill, buffId, IsDot: true));

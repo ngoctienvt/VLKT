@@ -729,8 +729,8 @@
             "kind": "point",
             "model": "TLTT_stheffect.mdl",
             "anchor": "caster",
-            "at": 0.3,
-            "every": 0.3,
+            "at": 0.28125,
+            "every": 0.28125,
             "repeat": 3
           }
         ]
@@ -744,7 +744,7 @@
           "statScalePerLevel": 3,
           "radius": 9.375,
           "waves": 4,
-          "waveInterval": 0.3,
+          "waveInterval": 0.28125,
           "hitBuffs": [
             {
               "id": "stun_tltt_su_tu_hong",
@@ -768,9 +768,10 @@
           ],
           "sources": {
             "damage": "jass:bl6i/zmj 4 đợt z8y(7+3L) (L1=1000%, L10=3700%), r=$258=600wc3=9.375m, zzQ(36+4L%,2s)",
-            "proc": "jass:zmj ysdc=L+7 cap80 → *2.0 + choáng 3s"
+            "proc": "jass:zmj ysdc=L+7 cap80 → *2.0 + choáng 3s",
+            "timing": "jass: .3 trừ flaj → 9 flaj = 0.28125 s"
           },
-          "delay": 0.9
+          "delay": 0.84375
         }
       ],
       "cast": {
@@ -1211,8 +1212,10 @@
           ],
           "sources": {
             "damage": "jass:kRd0/zBc 10 đợt mỗi 1s z8y(7+3L) (L1=1000%, L10=3700%), r=$258=600wc3=9.375m, zz3(...,WV,FE,T7=Quang), bỏ qua né, ×1.5 quái thường",
-            "debuff": "mô tả: -99% tốc chạy & tốc đánh, +40% sát thương nội phải chịu"
-          }
+            "debuff": "mô tả: -99% tốc chạy & tốc đánh, +40% sát thương nội phải chịu",
+            "timing": "jass:ehk6 sau mỗi nhịp cộng thêm 10% sát thương gốc"
+          },
+          "waveLinearGrowthPct": 0.1
         }
       ],
       "cast": {

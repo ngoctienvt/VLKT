@@ -35,7 +35,7 @@ public sealed partial class SkillEffectDef
     public int BuffControlChargesBase { get; set; }
     public int BuffControlChargesPerLevel { get; set; }
 
-    /// <summary>ApplyBuff tính thời gian / chỉ số / phụ hiệu theo cấp của kỹ năng này thay vì cấp chiêu đang thi triển (0 nếu chưa học).</summary>
+    /// <summary>Sát thương cơ sở và ApplyBuff tính thời gian / chỉ số / phụ hiệu theo cấp của kỹ năng này thay vì cấp chiêu đang thi triển (0 nếu chưa học).</summary>
     public string LevelFromSkillId { get; set; } = "";
 }
 

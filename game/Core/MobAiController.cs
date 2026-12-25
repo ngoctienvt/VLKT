@@ -423,6 +423,7 @@ public sealed class MobAiController
             blockRoll: tst.BlockChancePct > 0 ? rng.NextDouble() : 1.0,
             procDamageRoll: st.ProcDamageBonusPct > 0 ? rng.NextDouble() : 1.0);
         if (res.IsDodged || target.Invulnerable) return res;
+        if (target.DamageSink is { } sink) res = res with { FinalDamage = res.FinalDamage * sink.Difficulty.DamageMult(mob, target) };
         double dealt = DamageNegateRules.Apply(target, res.FinalDamage, rng);
         double before = target.CurrentHp;
         target.CurrentHp = Math.Max(0, before - Math.Max(0, ManaShieldRules.Apply(target, dealt)));

@@ -269,9 +269,11 @@
           "radius": 4.6875,
           "quang": true,
           "sources": {
-            "damage": "jass:vwav/bDm4 z8y(7+3L) (L1=1000%) thuộc tính Quang, r=300wc3, chỉ kẻ địch hệ Âm (z8c==fY)"
+            "damage": "jass:vwav/bDm4 z8y(7+3L) (L1=1000%) thuộc tính Quang, r=300wc3, chỉ kẻ địch hệ Âm (z8c==fY)",
+            "timing": "jass:bDm4 đánh địch hệ Âm ở flaj thứ 20 sau khi gồng xong"
           },
-          "onlyTargetElement": "AmHe"
+          "onlyTargetElement": "AmHe",
+          "delay": 0.625
         }
       ],
       "cast": {
@@ -1080,7 +1082,8 @@
           "quang": true,
           "sources": {
             "damage": "jass:zc0/pJzz Kim Đan Hiển Thánh: 10 nhịp mỗi 1s z8y(9.1+3.9L) (L1=1300%), r=$C8=200wc3=3.125m, Quang",
-            "revive": "jass:zc0 B3=40+4L, phụ hiệu Cửu Khí Quy Chân (7+L+KP, tối đa 80) → B3=100; đồng minh anh hùng đã chết đầu tiên trong 200wc3 quanh điểm đích, SDO==0; b4>=2 (1 Xá Lợi Kim Đơn) thì zcw: SDO=B3 trong 30s, hiện nút S6o[4]; yjty XC==3 → zqK(…, SDO) \"Đại Bi Chú phục sinh!\""
+            "revive": "jass:zc0 B3=40+4L, phụ hiệu Cửu Khí Quy Chân (7+L+KP, tối đa 80) → B3=100; đồng minh anh hùng đã chết đầu tiên trong 200wc3 quanh điểm đích, SDO==0; b4>=2 (1 Xá Lợi Kim Đơn) thì zcw: SDO=B3 trong 30s, hiện nút S6o[4]; yjty XC==3 → zqK(…, SDO) \"Đại Bi Chú phục sinh!\"",
+            "timing": "jass:zc0 → zcx: nạn nhân chốt lúc gồng xong, 10 nhịp mỗi 32 flaj, nhịp đầu sau 1 s, đi theo người"
           },
           "reviveAlly": {
             "radius": 3.125,
@@ -1092,7 +1095,8 @@
             "fullChanceCap": 80,
             "costItemId": "orig_391_xa_loi_kim_don",
             "costMessage": "Cần 1 Xá Lợi Kim Đơn để hồi sinh mục tiêu!"
-          }
+          },
+          "lockVictimsAtCast": true
         }
       ],
       "cast": {
@@ -1152,7 +1156,8 @@
             "kind": "attach",
             "model": "NMK_VanTuongThanCong3.mdl",
             "anchor": "origin",
-            "hold": 7
+            "hold": 5,
+            "holdPerLevel": 2
           },
           {
             "kind": "point",
@@ -1160,7 +1165,9 @@
             "anchor": "caster",
             "at": 1,
             "every": 1,
-            "repeat": 7
+            "repeat": 7,
+            "repeatFromCast": true,
+            "effectIndex": 2
           }
         ]
       },
@@ -1230,7 +1237,7 @@
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
           "radius": 6.25,
-          "waves": 7,
+          "waves": 5,
           "waveInterval": 1,
           "delay": 1,
           "followCaster": true,
@@ -1238,8 +1245,10 @@
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "sources": {
-            "damage": "jass:npepj/sevn4 z8y(2.1+0.9L) (JASS thực; mô tả 500% ở L1), r=$190=400wc3=6.25m, zz3(...,WV,VLB,T7=Quang), bỏ qua né, ×1.5 quái thường"
-          }
+            "damage": "jass:npepj/sevn4 z8y(2.1+0.9L) (JASS thực; mô tả 500% ở L1), r=$190=400wc3=6.25m, zz3(...,WV,VLB,T7=Quang), bỏ qua né, ×1.5 quái thường",
+            "timing": "jass: 5+2L nhịp mỗi 1 s, bằng thời gian duy trì"
+          },
+          "wavesPerLevel": 2
         }
       ],
       "cast": {

@@ -76,7 +76,7 @@ public partial class CoopNetworkManager
             blockRoll: tst.BlockChancePct > 0 ? _rng.NextDouble() : 1.0,
             procDamageRoll: hst.ProcDamageBonusPct > 0 ? _rng.NextDouble() : 1.0,
             statProcRoll: _rng.NextDouble());
-        double dealt = res.IsDodged ? 0 : DamageNegateRules.Apply(mob, res.FinalDamage, _rng);
+        double dealt = res.IsDodged ? 0 : DamageNegateRules.Apply(mob, res.FinalDamage * Difficulty.DamageMult(hero, mob), _rng);
         if (dealt <= 0) return;
         double before = mob.CurrentHp;
         mob.CurrentHp = Math.Max(0, before - dealt);

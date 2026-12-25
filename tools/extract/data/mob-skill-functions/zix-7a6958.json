@@ -36,14 +36,17 @@
     {
       "kind": "sweep",
       "model": "EFF_fire1.mdl",
-      "from": "host-launch",
+      "from": "caster",
       "angles": [
         0
       ],
       "anglesRelative": true,
       "heightOffset": 0.78125,
       "distance": 14.0625,
-      "speed": 7.5
+      "speed": 7.5,
+      "repeat": 24,
+      "every": 0.1,
+      "at": 0.1
     }
   ],
   "sources": {

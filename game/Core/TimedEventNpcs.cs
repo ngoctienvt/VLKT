@@ -83,7 +83,7 @@ public static class HaVuTienTuRules
         env.GiveHoatBat(4);
         int gold = (cs + 6) * 2;
         env.GiveBac(gold * (long)fh);
-        env.Say($"Nhận được {gold} vàng!");
+        env.Say($"Nhận được {GoldRate.Of(gold)} vàng!");
         if (cs > 0)
         {
             env.GiveItem(TuiDaQuy1);

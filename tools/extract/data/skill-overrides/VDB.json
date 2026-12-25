@@ -654,22 +654,30 @@
       "effects": [
         {
           "kind": "Dash",
-          "damageKind": "Physical",
           "shape": "TargetCircle",
           "dashDistance": 9.375,
-          "dashSeconds": 0.2,
-          "dashDamages": true,
+          "dashStep": 0.78125,
+          "dashSpeed": 25,
+          "statScale": 0,
+          "radius": 0.1,
+          "sources": {
+            "dash": "jass:qcz2b jNav=50wc3/flaj = 25 m/s"
+          }
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Physical",
+          "shape": "TargetCircle",
           "statScale": 5.6,
           "statScalePerLevel": 2.4,
-          "radius": 3.125,
-          "hits": 3,
+          "radius": 2.34375,
           "procs": [
             {
               "name": "Càn Khôn Nhất Trịch",
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "targetBuff": {
+              "selfBuff": {
                 "id": "buff_vdb_can_khon",
                 "name": "Càn Khôn Nhất Trịch",
                 "isDebuff": false,
@@ -685,8 +693,14 @@
             }
           ],
           "sources": {
-            "damage": "jass:bmlk9/qcz2b lướt $258=600wc3, 3 đòn z8U(5.6+2.4L) (L1=800%); proc znQ miễn sát thương 3s"
-          }
+            "damage": "jass:bmlk9/qcz2b lướt $258=600wc3, 3 đòn z8U(5.6+2.4L) (L1=800%); proc znQ miễn sát thương 3s",
+            "timing": "jass:iF0z .3 → 10 flaj mỗi đòn sau khi đáp, tâm +120wc3, r=150wc3"
+          },
+          "waves": 3,
+          "delay": 0.3125,
+          "waveInterval": 0.3125,
+          "afterDash": true,
+          "dashForwardOffset": 1.875
         },
         {
           "kind": "ApplyBuff",
@@ -795,59 +809,59 @@
       },
       "matTich": [
         {
-          "path": "Effects[0].Procs[0].ChanceBase",
+          "path": "Effects[1].Procs[0].ChanceBase",
           "op": "add"
         },
         {
-          "path": "Effects[0].Procs[0].NoCap",
+          "path": "Effects[1].Procs[0].NoCap",
           "op": "enable"
         },
         {
-          "path": "Effects[0].StatScale",
+          "path": "Effects[1].StatScale",
           "op": "mul",
           "caoCap": true,
           "scale": 0.01
         },
         {
-          "path": "Effects[0].StatScalePerLevel",
+          "path": "Effects[1].StatScalePerLevel",
           "op": "mul",
-          "caoCap": true,
-          "scale": 0.01
-        },
-        {
-          "path": "Effects[1].Enabled",
-          "op": "enable",
-          "slot": 3,
-          "caoCap": true
-        },
-        {
-          "path": "Effects[1].BuffMods[0].Base",
-          "op": "set",
-          "slot": 3,
           "caoCap": true,
           "scale": 0.01
         },
         {
           "path": "Effects[2].Enabled",
           "op": "enable",
+          "slot": 3,
+          "caoCap": true
+        },
+        {
+          "path": "Effects[2].BuffMods[0].Base",
+          "op": "set",
+          "slot": 3,
+          "caoCap": true,
+          "scale": 0.01
+        },
+        {
+          "path": "Effects[3].Enabled",
+          "op": "enable",
           "always": true,
           "requireCasterBuff": "vdb_tan_anh_quyet"
         },
         {
-          "path": "Effects[2].Buff.VictimStatPctMods[1].Pct",
+          "path": "Effects[3].Buff.VictimStatPctMods[1].Pct",
           "op": "set",
           "scale": 0.01,
           "slot": 8
         },
         {
-          "path": "Effects[2].BuffMods[1].Base",
+          "path": "Effects[3].BuffMods[1].Base",
           "op": "set",
           "caoCap": true,
           "scale": 0.01,
           "slot": 8
         },
         {
-          "path": "Effects[2].BuffMods[2].Base",
+          "path": "Effects[3].BuffMods[2].Base",
           "op": "set",
           "caoCap": true,
           "base": 100,
@@ -993,27 +1007,27 @@
             "kind": "point",
             "anchor": "caster",
             "model": "VDB_ThuongThanhVoCuc2.mdl",
-            "at": 0.2,
+            "at": 0.21875,
             "forwardOffset": 1.875,
             "face": true,
-            "every": 0.2,
+            "every": 0.21875,
             "repeat": 4
           },
           {
             "kind": "point",
             "anchor": "caster",
             "model": "VDB_thuongthanhbut.mdl",
-            "at": 0.2,
+            "at": 0.21875,
             "forwardOffset": 1.875,
             "face": true,
-            "every": 0.2,
+            "every": 0.21875,
             "repeat": 4
           },
           {
             "kind": "point",
             "anchor": "caster",
             "model": "VDB_ThuongThanhVoCuc3.mdl",
-            "at": 1.2,
+            "at": 1.3125,
             "forwardOffset": 1.875,
             "face": true
           },
@@ -1021,7 +1035,7 @@
             "kind": "point",
             "anchor": "caster",
             "model": "VDB_thuongthanhbut.mdl",
-            "at": 1.2,
+            "at": 1.3125,
             "forwardOffset": 1.875,
             "face": true
           }
@@ -1036,7 +1050,7 @@
           "statScalePerLevel": 2.4,
           "radius": 2.5,
           "waves": 4,
-          "waveInterval": 0.2,
+          "waveInterval": 0.21875,
           "procs": [
             {
               "name": "Chính Khí Bát Phương",
@@ -1075,7 +1089,7 @@
             }
           ],
           "centerForward": 1.875,
-          "delay": 0.2
+          "delay": 0.21875
         },
         {
           "kind": "AoE",
@@ -1084,7 +1098,7 @@
           "statScale": 7,
           "statScalePerLevel": 3,
           "radius": 3.125,
-          "delay": 1.2,
+          "delay": 1.3125,
           "sources": {
             "damage": "jass:dGhau/wCvh thức 2: z8U(7+3L) (L1=1000%) r=$C8=200wc3=3.125m"
           },
@@ -1112,7 +1126,7 @@
         "targeting": "facing",
         "anim": "Spell Two",
         "animSpeed": 1.5,
-        "channelSeconds": 1.2,
+        "channelSeconds": 1.3125,
         "cancelStrikesOnInterrupt": true
       },
       "sources": {

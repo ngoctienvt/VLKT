@@ -15,7 +15,7 @@
     "launchFacingJitterDeg": 15,
     "length": 19.96875,
     "lineWidth": 3.125,
-    "travelSpeed": 9.0,
+    "travelSpeed": 9,
     "sampleMissileDisc": true,
     "hitBuffs": [
       {
@@ -42,18 +42,13 @@
   },
   "vfx": [
     {
-      "kind": "sweep",
+      "kind": "launch",
       "model": "FrostWyrmMissile.mdl",
       "from": "caster",
       "distance": 19.96875,
-      "speed": 9.0,
+      "speed": 9,
       "heightOffset": 1.5625,
-      "scale": 0.6,
-      "angles": [
-        0
-      ],
-      "anglesRelative": true,
-      "at": 0.1
+      "scale": 0.6
     }
   ],
   "sources": {

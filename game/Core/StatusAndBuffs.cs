@@ -248,6 +248,7 @@ public sealed class BuffInstance
     /// <summary>Số lần nhận sát thương từ lần hóa giải trước (NegateEveryNthHit).</summary>
     public int HitsTaken { get; set; }
     public double TickTimer { get; set; }
+    internal bool StartsAtTickEnd { get; set; }
     /// <summary>Số lần triệt tiêu khống chế còn lại (BuffDefinition.ControlCharges).</summary>
     public int Charges { get; set; }
 
@@ -337,6 +338,8 @@ public sealed class BuffManager
         for (int i = _buffs.Count - 1; i >= 0; i--)
         {
             var b = _buffs[i];
+            // Host resolves trap contacts before ticking entities for the elapsed frame.
+            if (b.StartsAtTickEnd) { b.StartsAtTickEnd = false; continue; }
             b.Remaining -= dt;
             if (b.Def.TickInterval > 0)
             {

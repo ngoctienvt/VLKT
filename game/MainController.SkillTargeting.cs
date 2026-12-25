@@ -36,6 +36,7 @@ public partial class MainController
         switch (spec.Targeting)
         {
             case SkillTargeting.Self:
+                if (spec.SteerSeconds > 0 && mouse.HasValue) point = mouse.Value;
                 return true;
             case SkillTargeting.Unit:
                 string near = mouse.HasValue ? FindNearestActorKey(mouse.Value, 3.5f, includePlayer: false) : "";

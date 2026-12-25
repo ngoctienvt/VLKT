@@ -117,7 +117,7 @@ public class DamageReportSourceTests
         var hero = Caster();
         hero.SkillLevels["mot"] = hero.SkillLevels["hai"] = 1;
         var boss = Dummy("boss", 4, 0);
-        var w = new CombatWorld(catalog, new Random(7)) { EntitySource = () => new[] { hero, boss } };
+        var w = new CombatWorld(catalog, new Random(7)) { EntitySource = () => new[] { hero, boss }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         w.Register(hero); w.Register(boss);
         var seen = new List<DamageReport>();
         w.Sink.OnReported += seen.Add;

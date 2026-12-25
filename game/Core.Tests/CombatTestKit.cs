@@ -8,6 +8,9 @@ namespace VLKT.Core.Tests;
 /// <summary>Dựng caster + lưới hình nộm để test cơ chế kỹ năng.</summary>
 public static class CombatTestKit
 {
+    /// <summary>Khử hệ số nền của nhân vật (gây 0,6, nhận 0,75) để test công thức riêng của từng chiêu. Hệ số nền có test ở GameDifficultyTests.</summary>
+    public static readonly GameDifficulty Unscaled = new("test", "Test", 1 / GameDifficulty.HeroDealtBase, 1 / GameDifficulty.HeroTakenBase, 0);
+
     public static CombatEntity Caster(double x = 0, double z = 0, int team = 0) => new()
     {
         Id = "hero", Name = "hero", IsPlayer = true, Team = team, X = x, Z = z, Level = 100, ChuyenSinh = 4,
@@ -36,7 +39,7 @@ public static class CombatTestKit
         var dummies = Grid();
         var all = new List<CombatEntity> { hero };
         all.AddRange(dummies);
-        var world = new CombatWorld(catalog, new Random(seed)) { EntitySource = () => all };
+        var world = new CombatWorld(catalog, new Random(seed)) { EntitySource = () => all, Sink = { Difficulty = Unscaled } };
         world.Register(hero);
         foreach (var d in dummies) world.Register(d);
         return (world, hero, dummies);

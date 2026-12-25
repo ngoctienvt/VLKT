@@ -58,7 +58,7 @@ public class HoatBatTests
         }
         Assert.Equal(4570, p.TotalHoatBat);   // mỗi vòng thêm 10 quà Lịch Duyệt cấp 2
         Assert.Equal(45, p.HeroMedalsPending);
-        Assert.Equal(3 * 305, inv.Gold);
+        Assert.Equal(4 * 3 * 305, inv.Gold);
         Assert.False(HoatBatRules.CanClaimNext(p, Db.NpcCatalog));
     }
 

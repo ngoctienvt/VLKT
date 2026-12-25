@@ -53,17 +53,20 @@ public sealed class ChainAndDisplacementTests
         Assert.Equal(4 + 3.125, front.X, 6);
     }
 
-    [Fact]
-    public void BossIsNeverKnockedBack()
+    [Theory]
+    [InlineData(0.8999, 0)]
+    [InlineData(0.9001, 3)]
+    public void BossResistsNinetyPercentOfKnockbacks(double roll, double pushed)
     {
         var eff = Dmg(SkillShape.TargetCircle, 3, 0.01);
         eff.IgnoreDodge = true; eff.KnockbackDistance = 3; eff.KnockbackSeconds = 0.2;
         var (world, hero, dummies) = Setup(Skill("kb", eff));
         var front = dummies.Single(d => d.Id == "front");
         front.IsBoss = true;
+        world = new CombatWorld(world.Catalog, new JassCombatCoreTests.FixedRandom(roll)) { EntitySource = () => dummies.Append(hero) };
         world.TryCast(hero, world.Catalog["kb"], front, front.X, front.Z, out _, out _);
         Run(world, hero, dummies, 0.5);
-        Assert.Equal(4, front.X, 6);
+        Assert.Equal(4 + pushed, front.X, 6);
     }
 
     [Fact]

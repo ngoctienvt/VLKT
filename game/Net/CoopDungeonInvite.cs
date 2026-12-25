@@ -29,7 +29,7 @@ public partial class CoopNetworkManager
     private DungeonStateDto? DungeonDtoFor(PlayerSession s) => IsDungeonMember(s) ? BuildDungeonDto(ActiveDungeon!) : null;
 
     /// <summary>Đăng ký vào phụ bản: chơi một mình thì vào ngay, có người khác trong phòng thì hỏi họ trước.</summary>
-    public string RequestDungeon(long peerId, string dungeonId, int startStageIndex = 0)
+    public string RequestDungeon(long peerId, string dungeonId, int startStageIndex = 0, int chosenCs = DungeonDifficulty.Auto)
     {
         if (!Sessions.TryGetValue(peerId, out var s)) return "Không có phiên.";
         if (!Content.Dungeons.TryGetValue(dungeonId, out var def)) return "Không tìm thấy phụ bản.";
@@ -39,23 +39,26 @@ public partial class CoopNetworkManager
         if (ActiveDungeon is { IsCompleted: false, IsFailed: false } && !InDungeon(s) && Sessions.Values.Any(InDungeon))
             return $"Đồng đội đang ở trong {ActiveDungeon.Def.Name}, hãy chờ họ ra rồi đăng ký.";
 
-        if (PrepareDungeon(s, def, new[] { s }, startStageIndex, out _) is { } refusal) return refusal;
+        chosenCs = DungeonDifficulty.Resolve(def, chosenCs, s.Entity.ChuyenSinh, s.IsDebugTestMode);
+        if (PrepareDungeon(s, def, new[] { s }, startStageIndex, chosenCs, out _) is { } refusal) return refusal;
         if (NeedsMatThatToken(s, def) && SuMonRules.MatThatRefusal(BuildRepeatableEnv(s)) is { } noToken) return noToken;
 
         // Yêu Tháp đòi cả đội đủ chuyển sinh: người chưa đủ thì không mời.
         var invited = Sessions.Values
             .Where(p => p != s && (s.IsDebugTestMode || !def.ResumesProgress || p.Entity.ChuyenSinh >= def.ReqChuyenSinh))
             .Select(p => p.PeerId).ToList();
-        if (invited.Count == 0) return StartDungeon(s, def, new[] { s }, startStageIndex);
+        if (invited.Count == 0) return StartDungeon(s, def, new[] { s }, startStageIndex, chosenCs);
 
-        var invite = _dungeonInvite = new DungeonInvite(++_dungeonInviteId, dungeonId, startStageIndex, peerId, invited);
-        BroadcastChatAll("[Phụ Bản]", $"{s.Entity.Name} đăng ký vào {def.Name}. Ai muốn đi cùng hãy bấm Đồng ý trong {DungeonInvite.WaitSeconds:0} giây.");
+        var invite = _dungeonInvite = new DungeonInvite(++_dungeonInviteId, dungeonId, startStageIndex, peerId, invited, chosenCs);
+        // Người được mời phải thấy độ khó trước khi đồng ý: nó có thể cao hơn bậc của họ.
+        string label = chosenCs == DungeonDifficulty.Auto ? def.Name : $"{def.Name} (độ khó Chuyển Sinh {chosenCs})";
+        BroadcastChatAll("[Phụ Bản]", $"{s.Entity.Name} đăng ký vào {label}. Ai muốn đi cùng hãy bấm Đồng ý trong {DungeonInvite.WaitSeconds:0} giây.");
         foreach (long peer in invite.Invited.Prepend(peerId))
         {
-            if (peer == 1) RpcDungeonInviteStart(invite.Id, s.Entity.Name, def.Name, invited.Count, peer == peerId);
-            else RpcId(peer, MethodName.RpcDungeonInviteStart, invite.Id, s.Entity.Name, def.Name, invited.Count, peer == peerId);
+            if (peer == 1) RpcDungeonInviteStart(invite.Id, s.Entity.Name, label, invited.Count, peer == peerId);
+            else RpcId(peer, MethodName.RpcDungeonInviteStart, invite.Id, s.Entity.Name, label, invited.Count, peer == peerId);
         }
-        return $"Đã mời đồng đội vào {def.Name}, chờ tối đa {DungeonInvite.WaitSeconds:0} giây.";
+        return $"Đã mời đồng đội vào {label}, chờ tối đa {DungeonInvite.WaitSeconds:0} giây.";
     }
 
     private string DungeonName(string id) => Content.Dungeons.GetValueOrDefault(id)?.Name ?? id;
@@ -113,7 +116,7 @@ public partial class CoopNetworkManager
             return;
         }
         var goers = invite.Goers.Select(p => Sessions.GetValueOrDefault(p)).OfType<PlayerSession>().ToList();
-        SendSystemMsgToPeer(s.PeerId, StartDungeon(s, def, goers, invite.StartStage));
+        SendSystemMsgToPeer(s.PeerId, StartDungeon(s, def, goers, invite.StartStage, invite.ChosenCs));
     }
 
     [Rpc(MultiplayerApi.RpcMode.Authority, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]

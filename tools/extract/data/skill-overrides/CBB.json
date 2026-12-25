@@ -774,18 +774,18 @@
           {
             "kind": "point",
             "model": "CBB_dacaubong.mdl",
-            "anchor": "target",
+            "anchor": "origin",
             "at": 0.24,
             "every": 0.24,
-            "repeat": 4
+            "repeat": 4,
+            "forwardOffset": 3.90625
           },
           {
             "kind": "point",
             "model": "CBQ_tuydiepcv.mdl",
-            "anchor": "target",
+            "anchor": "origin",
             "at": 1.44,
-            "every": 0.24,
-            "repeat": 4
+            "forwardOffset": 5.234375
           },
           {
             "kind": "hit",
@@ -817,9 +817,9 @@
           ],
           "sources": {
             "damage": "jass:aaqjk/ft9k8 thức 1: 4 đợt 0.24s, r=280wc3 (4.375m), z8U(5.6+2.4L) (L1=800%), zzQ(30, 1.0s) (mô tả ghi 2s — theo JASS)",
-            "unresolved": "Thiên Hạ Vô Cẩu trong JASS lăn một lần và nhân cả thức 1 lẫn thức 2 (SCP, SCM); port mới gắn hệ số zc1 vào thức 1.",
-            "thienHaVoCau": "jass:aaqjk/zc1 khi phát động Thiên Hạ Vô Cẩu (7+L% , trần 80%) sát thương ×(1+floor(BH/15)×0.01), trần ×2.5",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "thienHaVoCau": "jass:aaqjk/zc1 khi phát động Thiên Hạ Vô Cẩu (7+L% , trần 80%) sát thương ×(1+floor(BH/15)×0.01), trần ×2.5; lăn một lần lúc thi triển, nhân cả thức 1 (SCP) và thức 2 (SCM) → sharedProcKey",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "center": "jass:aaqjk tâm = chỗ đứng + $FA (250wc3 = 3.90625m) theo hướng zL7; nhịp đầu ở .24s (SCr=6)"
           },
           "hitBuffs": [
             {
@@ -831,7 +831,10 @@
               "controlRatePct": 30
             }
           ],
-          "element": "VoHe"
+          "element": "VoHe",
+          "delay": 0.24,
+          "centerForward": 3.90625,
+          "sharedProcKey": "cbb_thien_ha_vo_cau"
         },
         {
           "kind": "AoE",
@@ -843,7 +846,8 @@
           "delay": 1.44,
           "sources": {
             "damage": "jass:aaqjk/ft9k8 thức 2 (SCr==1): r=360wc3 (5.625m), z8U(8.4+3.6L) (L1=1200%), zzQ(100, 2.0s)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "center": "jass:ft9k8 SCr==1: tâm dời thêm 85wc3 → 335wc3 = 5.234375m trước chỗ đứng"
           },
           "hitBuffs": [
             {
@@ -855,7 +859,21 @@
               "controlRatePct": 100
             }
           ],
-          "element": "VoHe"
+          "element": "VoHe",
+          "centerForward": 5.234375,
+          "sharedProcKey": "cbb_thien_ha_vo_cau",
+          "procs": [
+            {
+              "name": "Thiên Hạ Vô Cẩu",
+              "chanceBase": 7,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1,
+              "damageStat": "ThanPhap",
+              "damageStatStep": 15,
+              "damageStatMultCap": 2.5
+            }
+          ]
         }
       ],
       "cast": {
@@ -894,6 +912,10 @@
           "op": "add"
         },
         {
+          "path": "Effects[1].Procs[0].ChanceBase",
+          "op": "add"
+        },
+        {
           "path": "CastImmunity.Enabled",
           "op": "enable"
         },
@@ -927,7 +949,15 @@
           "op": "mul",
           "scale": 1
         }
-      ]
+      ],
+      "descriptionFix": {
+        "replace": [
+          [
+            "tỉ lệ 30% khiến kẻ địch bị choáng trong 2 giây",
+            "tỉ lệ 30% khiến kẻ địch bị choáng trong 1 giây"
+          ]
+        ]
+      }
     },
     "12": {
       "tags": [
@@ -1057,7 +1087,7 @@
             "kind": "ring",
             "anchor": "caster",
             "model": "CBB_thienhavc1.mdl",
-            "at": 0.6,
+            "at": 0.9375,
             "radius": 4.69,
             "count": 6,
             "startDeg": 0,
@@ -1068,7 +1098,7 @@
             "kind": "ring",
             "anchor": "caster",
             "model": "CBB_thienhavc3.mdl",
-            "at": 0.6,
+            "at": 1.78125,
             "every": 1,
             "repeat": 6,
             "radius": 9.375,
@@ -1086,7 +1116,7 @@
           "buff": {
             "id": "da_cau_con_tran_mien_nhiem",
             "name": "Đả Cẩu Côn Trận",
-            "duration": 6.6,
+            "duration": 6.875,
             "modifiers": [
               {
                 "source": "da_cau_con_tran_mien_nhiem",
@@ -1109,11 +1139,12 @@
           "shape": "TargetCircle",
           "statScale": 10.5,
           "statScalePerLevel": 4.5,
-          "radius": 10.9375,
+          "radius": 3.125,
           "waves": 6,
           "waveInterval": 1,
           "sources": {
-            "damage": "jass:zcC/zcK/zAg7/zcX 6 đợt (vòng trong r=300wc3 6 trụ + vòng ngoài r=600wc3 12 trụ, mỗi trụ r=200wc3), z8U(10.5+4.5L) (L1=1500%), aS=true, zz3 Hỏa (+50% non-boss), zLD 100% 5s"
+            "damage": "jass:zcC/zcK/zAg7/zcX 6 đợt (vòng trong r=300wc3 6 trụ + vòng ngoài r=600wc3 12 trụ, mỗi trụ r=200wc3), z8U(10.5+4.5L) (L1=1500%), aS=true, zz3 Hỏa (+50% non-boss), zLD 100% 5s",
+            "timing": "jass:vKaqe nhịp .3 (10 flaj) lần 3 gọi zcC; zAg7 đánh khi bộ đếm = 26 (27 flaj), rồi mỗi 32 flaj; mỗi trụ zcX quét riêng r=200wc3 nên chỗ hai trụ chồng nhau trúng hai lần"
           },
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
@@ -1127,13 +1158,25 @@
               "controlRatePct": 100
             }
           ],
-          "delay": 0.6
+          "delay": 1.78125,
+          "ringCentres": [
+            {
+              "count": 6,
+              "distance": 4.6875,
+              "startDeg": 60
+            },
+            {
+              "count": 12,
+              "distance": 9.375,
+              "startDeg": 30
+            }
+          ]
         }
       ],
       "cast": {
         "targeting": "self",
         "anim": "Spell Two",
-        "channelSeconds": 6.6,
+        "channelSeconds": 6.875,
         "barLabel": "Đả Cẩu Côn Trận",
         "animSpeed": 2,
         "animSteps": [

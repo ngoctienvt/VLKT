@@ -135,6 +135,29 @@ public partial class CoopNetworkManager
         Check($"đánh boss sau thì đo lại từ 0 ({BossMeters[^1].TotalDamage})", BossMeters.Single().TotalDamage == 123);
         ActionLeaveDungeon(hero.PeerId);
         Check("rời ải giữa trận thì dừng, không tính là hạ", BossMeters.Single() is { Ended: true, Killed: false });
+
+        // Thái Hư không có boss: cả đợt quái của ải là một bảng, ải sau đo lại từ đầu.
+        List<CombatEntity> Wave() => Mobs.Values.Select(x => x.entity).Where(x => x.IsAlive && x.Id.StartsWith("dg_mob_")).ToList();
+        ActionStartDungeon(hero.PeerId, "thai_hu", 0);
+        Check("vào Thái Hư thì chưa có bảng", BossMeters.Count == 0);
+        var wave = Wave();
+        double waveHp = wave.Sum(x => x.CurrentHp);
+        Combat.Sink.Apply(e, wave[0], 100, "");
+        Combat.Sink.Apply(e, wave[1], 50, "");
+        SendBossMeters();
+        Check($"hai con quái chung một bảng ({BossMeters.Single().BossName}: {BossMeters.Single().TotalDamage})",
+            BossMeters.Single() is { TotalDamage: 150, Ended: false } && BossMeters.Single().BossName.EndsWith("[Quái Ải 1]"));
+        foreach (var x in wave) Combat.Sink.Apply(e, x, 1e15, "");
+        var waveMeter = BossMeters.Single();
+        Check($"dọn hết đợt thì chốt bảng, tổng {waveMeter.TotalDamage:N0} = máu cả đợt {waveHp:N0}",
+            waveMeter is { Ended: true, Killed: true } && Math.Abs(waveMeter.TotalDamage - waveHp) < 1);
+        for (double t = 0; t < 15 && ActiveDungeon!.CurrentStageIndex == 0; t += 0.5) await Wait(0.5);
+        Check("ải 2 chưa đánh thì bảng ải 1 còn", BossMeters.Single().Killed);
+        Combat.Sink.Apply(e, Wave()[0], 77, "");
+        SendBossMeters();
+        Check("đánh ải 2 thì đo lại từ 0", BossMeters.Single() is { TotalDamage: 77 } && BossMeters.Single().BossName.EndsWith("[Quái Ải 2]"));
+        ActionLeaveDungeon(hero.PeerId);
+        Check("rời Thái Hư giữa đợt thì dừng, không tính là hạ", BossMeters.Single() is { Ended: true, Killed: false });
         return ok;
     }
 }

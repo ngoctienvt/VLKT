@@ -5,7 +5,7 @@
   "skipChannel": true,
   "jass": "zF6 = Bách Điệp Nghênh Hương (TYLN ô 11): 6 nhịp cách 0.1667s tại điểm đích r210, FE nội; Thanh Tuyền Điệp Phi 7% ×2",
   "effect": {
-    "delay": 0.1667
+    "delay": 0.1875
   },
   "sources": {
     "reuse": "jass:zF6 là handler TYLN ô 11; dùng lại thuy_yen_ln_11",

@@ -189,7 +189,7 @@ public class ExplorationTests
         long Bac() => env.Inv.Silver + env.Inv.Gold * 1000L;
         long before = Bac();
         Assert.True(ExplorationRules.Claim(env, Spot("ruong"), (s, t) => $"{s}{t}", out _));
-        Assert.Equal(1000, Bac() - before);
+        Assert.Equal(4000, Bac() - before);
         Assert.Equal(3, env.Prog.CraftResources.Values.Sum());
         Assert.Equal(1, env.Inv.CountOf(DeathRules.ReviveItemId));
         Assert.True(ExplorationRules.Claim(env, Spot("hang"), (_, _) => "", out _));
@@ -202,7 +202,7 @@ public class ExplorationTests
         Assert.True(ExplorationRules.VistaOpen(env.Prog, region));
         foreach (string kind in new[] { "ruong", "hang", "cao_nhan", "vong_canh" })
             Assert.False(ExplorationRules.Claim(env, Spot(kind), (_, _) => "", out _));
-        Assert.Equal((1000L, 3, 1, 1200), (Bac() - before, env.Prog.CraftResources.Values.Sum(), env.Prog.Exploration.Pages, env.Prog.DanhVong));
+        Assert.Equal((4000L, 3, 1, 1200), (Bac() - before, env.Prog.CraftResources.Values.Sum(), env.Prog.Exploration.Pages, env.Prog.DanhVong));
         Assert.Equal(1, env.Inv.CountOf(DeathRules.ReviveItemId));
         Assert.Equal(4, env.Prog.Exploration.Found.Count);
     }

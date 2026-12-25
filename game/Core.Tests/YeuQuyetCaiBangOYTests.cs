@@ -47,6 +47,7 @@ public class YeuQuyetCaiBangOYTests
         Assert.Equal(20, s7.Effects[0].CopyBuff!.DurationBase, 9);
         var s11 = MatTichSkillMods.Apply(Db.Skills["cai_bang_11"], m, () => 0);
         Assert.Equal(32, s11.Effects[0].Procs[0].ChanceBase, 9);
+        Assert.Equal(32, s11.Effects[1].Procs[0].ChanceBase, 9);
         Assert.True(s11.CastImmunity!.Enabled);
         Assert.Equal(ControlStatus.Seal | ControlStatus.Confuse, s11.CastImmunity.Controls);
         Assert.Equal(8.4 * 1.4, s11.Effects[1].StatScale, 9);

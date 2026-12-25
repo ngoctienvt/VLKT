@@ -13,7 +13,7 @@ public partial class CoopLobbyScreen : UiScreen
     public ContentDatabase Content { get; set; } = null!;
     public Action? OnStart;
 
-    private Label _ip = null!, _hint = null!;
+    private Label _ip = null!, _hint = null!, _difficulty = null!;
     private VBoxContainer _players = null!;
     private double _accum;
     private string _address = "";
@@ -44,6 +44,9 @@ public partial class CoopLobbyScreen : UiScreen
         v.AddChild(ipRow);
         _hint = ScreenKit.Dim("");
         v.AddChild(_hint);
+        _difficulty = ScreenKit.Text("", VlktTheme.FontBody, UiColors.JadeLight);
+        _difficulty.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        v.AddChild(_difficulty);
         if (WorldLayout.Active != null)
             v.AddChild(ScreenKit.Text("Mở rộng: đang bật. Bạn vào phòng sẽ tự chuyển theo.", VlktTheme.FontBody, UiColors.JadeLight));
 
@@ -68,6 +71,7 @@ public partial class CoopLobbyScreen : UiScreen
         var (ip, radmin) = DetectAddress();
         _address = Net.RoomPort == CoopNetworkManager.DefaultPort ? ip : $"{ip}:{Net.RoomPort}";
         _ip.Text = _address;
+        _difficulty.Text = $"Độ khó {Net.Difficulty.Name}: {Net.Difficulty.Summary}";
         _hint.Text = radmin ? $"Cổng {Net.RoomPort}. Radmin VPN đang hoạt động."
                             : "Chưa thấy địa chỉ Radmin VPN (26.x.x.x). Hãy bật Radmin VPN để bạn bè ở xa vào được.";
         _hint.AddThemeColorOverride("font_color", radmin ? UiColors.TextDim : UiColors.Warn);

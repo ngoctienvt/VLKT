@@ -47,6 +47,7 @@ public partial class CoopNetworkManager
     internal RepeatableQuestEnv BuildRepeatableEnv(PlayerSession s) => new()
     {
         Prog = s.Progression,
+        ExpMult = Difficulty.ExpMult(Sessions.Count),
         Inv = s.Inventory,
         Hero = s.Entity,
         Rng = Random.Shared,

@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using Godot;
+using VLKT.Core;
 
 namespace VLKT.UI;
 
@@ -124,6 +126,32 @@ public static class ScreenKit
     }
 
     /// <summary>Khung "Công cụ test" gom mọi tuỳ chọn debug, có nhãn rõ ràng và mô tả từng thứ nó cho.</summary>
+    /// <summary>Khung chọn chế độ chơi của phòng, chỉ hiện khi chơi đơn hoặc làm chủ phòng.</summary>
+    public static PanelContainer DifficultyBox(GameDifficulty current, Action<GameDifficulty> changed)
+    {
+        var card = Card(null, 10);
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 4);
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 10);
+        row.AddChild(Text("ĐỘ KHÓ", VlktTheme.FontSmall, UiColors.JadeLight));
+        var pick = new OptionButton { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        foreach (var d in GameDifficulty.All) pick.AddItem(d.Name);
+        pick.Selected = GameDifficulty.All.ToList().IndexOf(current);
+        row.AddChild(pick);
+        v.AddChild(row);
+        var note = Dim(current.Summary, VlktTheme.FontTiny);
+        v.AddChild(note);
+        pick.ItemSelected += i =>
+        {
+            var chosen = GameDifficulty.All[(int)i];
+            note.Text = chosen.Summary;
+            changed(chosen);
+        };
+        card.AddChild(v);
+        return card;
+    }
+
     /// <summary>Khung bật nội dung tự thiết kế, chỉ hiện khi chơi đơn hoặc làm chủ phòng (khách theo phòng).</summary>
     public static PanelContainer ExpansionBox(bool on, Action<bool> changed)
     {

@@ -729,7 +729,13 @@
             "base": 315,
             "perLevel": 135
           }
-        }
+        },
+        "replace": [
+          [
+            "Oán Hồn miễn nhiễm trạng thái bất lợi",
+            "Oán Hồn kháng 90% trạng thái bất lợi"
+          ]
+        ]
       },
       "tags": [
         "summon",
@@ -765,12 +771,13 @@
             "hpPerLevel": 40000,
             "defBase": 40,
             "defPerLevel": 10,
-            "controlImmune": true
+            "controlImmunePct": 90
           },
           "sources": {
             "summon": "jass:vzyy/fi8re gồng 1.5s/(1+Bu); zB7 đã có Cương Thi thì báo \"Cương thi đang được triệu hồi!\"; zBS tạo n003 cách 200wc3 trước mặt, chiếm chỗ Cương Thi (Dkm), phòng ngoại/nội 40+10L, máu 5×dF+4×FZ×L = 500000+40000L, Ab .08+.02L6 (Tạp Thi), miễn nhiễm trạng thái (LWnQ), hồi đầy máu",
             "attack": "jass:zcg/qG7sb mỗi đòn: z8y(chủ, 2.1+.9L)×1.5 (×1+SKX khi có Thôi Thi) nội công Âm, r=250wc3 2 đợt .6s, zzj 15% 3s, đợt đầu 10% đẩy lùi 150wc3",
-            "matTich": "jass:zBS máu ×(1+qd%); zcg SK1 ×(1+qd%); uO SKK=(30+3qo)×Int+Ot, zFU 5s, zci 5s"
+            "matTich": "jass:zBS máu ×(1+qd%); zcg SK1 ×(1+qd%); uO SKK=(30+3qo)×Int+Ot, zFU 5s, zci 5s",
+            "controlImmunePct": "design: người dùng chọn kháng 90% thay cho miễn nhiễm (LWnQ) của bản gốc"
           }
         }
       ],

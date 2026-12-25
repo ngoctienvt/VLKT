@@ -32,7 +32,7 @@ public class YeuQuyetNguDocThiHonTests
         hero.SkillCatalog = Db.Skills;
         hero.MatTich = m;
         var all = new List<CombatEntity> { hero };
-        var w = new CombatWorld(Db.Skills, new Random(3)) { EntitySource = () => all };
+        var w = new CombatWorld(Db.Skills, new Random(3)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         w.Register(hero);
         return (w, hero, all);
     }
@@ -99,6 +99,7 @@ public class YeuQuyetNguDocThiHonTests
         Assert.Equal("n003", oh.UnitTypeId);
         Assert.Equal(Math.Floor((500000 + 40000 * 3) * 1.3), oh.GetEffectiveStats().MaxHp, 6);
         Assert.Equal(1.3, oh.PetAttackMult, 9);
+        Assert.Equal(90, oh.GetEffectiveStats().ControlImmunePct, 9);
         var a = CombatTestKit.Dummy("a", oh.X, oh.Z + 1); all.Add(a); w.Register(a);
         w.OnPetAttack(oh, a);
         CombatTestKit.Run(w, hero, new[] { a, oh }, 0.7, 0.01);

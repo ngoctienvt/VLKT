@@ -119,22 +119,27 @@ public sealed partial class CombatWorld
         }, null);
     }
 
-    /// <summary>Đẩy lùi / kéo nạn nhân theo eff (zzy): boss không bị đẩy; miễn theo fT (ControlImmunePct) và Wp (KnockbackResistPct).</summary>
+    /// <summary>Đẩy lùi / kéo nạn nhân theo eff (zzy): miễn theo fT (ControlResistRules.ImmunePct, boss 90%) và Wp (KnockbackResistPct).</summary>
     private void ApplyKnockback(PendingStrike p, SkillEffectDef eff, CombatEntity v)
     {
         double distance = eff.PullStopDistance is { } stop
             ? stop - double.Hypot(v.X - p.OriginX, v.Z - p.OriginZ) : eff.KnockbackDistance;
-        if (distance == 0 || v.IsBoss) return;
+        if (distance == 0) return;
         if (eff.KnockbackFinalWaveOnly && p.Wave < p.TotalWaves - 1) return;
         if (eff.KnockbackMinDistance > 0 && double.Hypot(v.X - p.CenterX, v.Z - p.CenterZ) < eff.KnockbackMinDistance) return;
         double chance = p.KnockbackGuaranteed ? 100.0 : eff.KnockbackChancePct;
         if (chance <= 0 || chance < 100.0 && Rng.NextDouble() * 100.0 > chance) return;
         var st = v.GetEffectiveStats();
-        if (Rng.NextDouble() * 100 < st.ControlImmunePct || Rng.NextDouble() < st.KnockbackResistPct) return;
+        if (Rng.NextDouble() * 100 < ControlResistRules.ImmunePct(v, st) || Rng.NextDouble() < st.KnockbackResistPct) return;
         foreach (var nb in v.Buffs.ActiveBuffs)
             if (nb.Def.NegateKnockbackChancePct > 0 && Rng.NextDouble() * 100 <= nb.Def.NegateKnockbackChancePct) return;
         double dx, dz;
         if (eff.KnockbackDirection == "cast") { dx = p.DirX; dz = p.DirZ; }
+        else if (eff.KnockbackDirection == "facing")
+        {
+            double a = p.Caster.FacingDeg * Math.PI / 180;
+            (dx, dz) = (Math.Cos(a), -Math.Sin(a));
+        }
         else
         {
             // Kéo một mục tiêu (z2K): tâm đòn chính là nạn nhân nên hướng phải lấy từ người thi triển.

@@ -69,6 +69,7 @@ public partial class CoopNetworkManager
             // z8h(u, 5, 0): quái sự kiện dùng bậc nền 5 như quái phụ bản, không phải chỉ số quái ngoài trời.
             MobCatalog.TryGetValue(unit, out var cat);
             ent.BaseStats = DungeonMobStats.BuildMob(cat, def, def.Stages[1], 0, false, ent.BaseStats.Element);
+            ent.ChuyenSinh = DungeonMobStats.MobTier(def, def.Stages[1], 0, unit);
             ent.CurrentHp = ent.BaseStats.MaxHp;
         }
         Mobs[ent.Id] = (ent, BuildMobAi(unit), "world", 0.0);

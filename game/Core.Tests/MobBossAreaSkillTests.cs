@@ -774,7 +774,7 @@ public sealed class MobBossAreaSkillTests
         Assert.True(child.ScaleOnBaseAttack);
         var boss = new CombatEntity { Id = "boss", Team = 1, IsBoss = true, CurrentHp = 100, BaseStats = new CombatStats { MaxHp = 100, NgoaiCong = 100 } };
         var hero = new CombatEntity { Id = "hero", X = 4, IsPlayer = true, CurrentHp = 100000, BaseStats = new CombatStats { MaxHp = 100000 } };
-        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => new[] { boss, hero } };
+        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => new[] { boss, hero }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         var hits = new List<double>();
         world.OnStrike += r => { if (r.Hits.Count > 0) hits.Add(world.Time); };
         Assert.True(world.TryMobCast(boss, skill, hero));
@@ -792,7 +792,7 @@ public sealed class MobBossAreaSkillTests
         var kit = Kit(id);
         var boss = new CombatEntity { Id = "boss", Team = 1, IsBoss = true, CurrentHp = 100, BaseStats = new CombatStats { MaxHp = 100, NgoaiCong = 100 } };
         var hero = new CombatEntity { Id = "hero", X = 4, IsPlayer = true, CurrentHp = 10000, CurrentMp = 1000, BaseStats = new CombatStats { MaxHp = 10000, MaxMp = 1000 } };
-        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => new[] { boss, hero } };
+        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => new[] { boss, hero }, Sink = { Difficulty = CombatTestKit.Unscaled } };
         double damage = 0;
         world.Sink.OnDamaged += (_, _, amount, _) => damage += amount;
         Assert.True(world.TryMobCast(boss, id == "n06L" ? kit.Instant! : kit.Point!, hero));
@@ -814,7 +814,7 @@ public sealed class MobBossAreaSkillTests
         var hero = new CombatEntity { Id = "hero", IsPlayer = true, X = 5, CurrentHp = 1000, BaseStats = new CombatStats { MaxHp = 1000 } };
         var far = new CombatEntity { Id = "far", IsPlayer = true, X = 10, CurrentHp = 1000, BaseStats = new CombatStats { MaxHp = 1000 } };
         var all = new List<CombatEntity> { boss, hero, far };
-        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => all };
+        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(1)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         Assert.True(world.TryMobCast(boss, kit.Instant, hero));
         Assert.Equal(300, hero.CurrentHp, 6);
         Assert.Equal(1000, far.CurrentHp, 6);
@@ -832,7 +832,7 @@ public sealed class MobBossAreaSkillTests
         var boss = new CombatEntity { Id = "boss", Team = 1, IsBoss = true, CurrentHp = 1, BaseStats = new CombatStats { MaxHp = 1, NgoaiCong = 100 } };
         var hero = new CombatEntity { Id = "hero", IsPlayer = true, X = 10, Z = 3, CurrentHp = 1e9, BaseStats = new CombatStats { MaxHp = 1e9 } };
         var all = new List<CombatEntity> { boss, hero };
-        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(5)) { EntitySource = () => all };
+        var world = new CombatWorld(kit.All().ToDictionary(s => s.Id), new Random(5)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         CastEventDto? cast = null;
         world.OnCast += r => cast = CombatNetEvents.Deserialize<CastEventDto>(CombatNetEvents.Serialize(CombatNetEvents.ToDto(r)));
         var centres = new List<(double x, double z)>();

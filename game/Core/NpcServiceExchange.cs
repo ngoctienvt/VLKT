@@ -33,7 +33,7 @@ public static class NpcServiceExchange
         if (!TakeRing(env, id)) { env.Say("Không có Vòng Thái Hư Bát Quái này!"); return env.Done(false); }
         switch (ring)
         {
-            case 1: env.GiveBac(5L * Fh); env.Say("Nhận được 5 vàng!"); break;
+            case 1: env.ReturnBac(5L * Fh); env.Say("Nhận được 5 vàng!"); break;
             case 2: EventItemRules.GiveChanKhi(env.Prog, 3000); env.Say($"Nhận được {UiTextFormatter.Number(PointRate.Of(3000))} chân khí!"); break;
             case 3: EventItemRules.GiveStone(env, 2, 3); env.Say("Nhận được 3 Thiên Thạch!"); break;
             case 4: env.GiveExp(2L * DF); env.Say($"Nhận được {ExperienceRate.Of(20)} vạn kinh nghiệm!"); break;
@@ -96,10 +96,10 @@ public static class NpcServiceExchange
             case 67:
                 env.GiveBac(30L * Fh);
                 env.GiveItem(136);
-                env.Say($"Nhận Gói Quà Tân Tú: 30 vàng, 1 Hạt Giống Tứ Linh, {p.EarnPoint("hiep_nghia", 100)} cống hiến bang!");
+                env.Say($"Nhận Gói Quà Tân Tú: {GoldRate.Of(30)} vàng, 1 Hạt Giống Tứ Linh, {p.EarnPoint("hiep_nghia", 100)} cống hiến bang!");
                 break;
-            case 68: GiveLarge(300, 200_000, 60_000); env.Say($"Nhận Gói Quà Trưởng Thành: 300 vàng, {UiTextFormatter.Number(PointRate.Of(200_000))} chân khí, ngân quỹ bang +60.000!"); break;
-            case 69: GiveLarge(600, 400_000, 100_000); env.Say($"Nhận Gói Quà Lịch Luyện: 600 vàng, {UiTextFormatter.Number(PointRate.Of(400_000))} chân khí, ngân quỹ bang +100.000!"); break;
+            case 68: GiveLarge(300, 200_000, 60_000); env.Say($"Nhận Gói Quà Trưởng Thành: {GoldRate.Of(300)} vàng, {UiTextFormatter.Number(PointRate.Of(200_000))} chân khí, ngân quỹ bang +60.000!"); break;
+            case 69: GiveLarge(600, 400_000, 100_000); env.Say($"Nhận Gói Quà Lịch Luyện: {GoldRate.Of(600)} vàng, {UiTextFormatter.Number(PointRate.Of(400_000))} chân khí, ngân quỹ bang +100.000!"); break;
             case 565: env.GiveItem(193, 10); env.Say("Nhận được 10 Tu Chân Yếu Quyết!"); break;
             default: env.GiveItem(493); env.GiveItem(494); env.Say("Nhận được 1 Hồi Tiên Đơn và 1 Linh Phách Đơn!"); break;
         }

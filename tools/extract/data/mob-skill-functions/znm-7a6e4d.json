@@ -16,7 +16,7 @@
       "launchFacingJitterDeg": 8,
       "length": 23.4375,
       "lineWidth": 4.6875,
-      "travelSpeed": 10.0,
+      "travelSpeed": 10,
       "sampleMissileDisc": true,
       "knockbackDistance": 2.34375,
       "knockbackSeconds": 0.5,
@@ -45,7 +45,7 @@
       "launchFacingJitterDeg": 8,
       "length": 23.4375,
       "lineWidth": 4.6875,
-      "travelSpeed": 10.0,
+      "travelSpeed": 10,
       "sampleMissileDisc": true,
       "knockbackDistance": 2.34375,
       "knockbackSeconds": 0.5,
@@ -64,18 +64,23 @@
   ],
   "vfx": [
     {
-      "kind": "sweep",
+      "kind": "launch",
       "model": "NMK_ngocnukiem.mdl",
       "from": "caster",
       "distance": 23.4375,
-      "speed": 10.0,
+      "speed": 10,
+      "heightOffset": 1.5625,
+      "scale": 1.5
+    },
+    {
+      "kind": "launch",
+      "model": "NMK_ngocnukiem.mdl",
+      "from": "caster",
+      "distance": 23.4375,
+      "speed": 10,
       "heightOffset": 1.5625,
       "scale": 1.5,
-      "angles": [
-        0
-      ],
-      "anglesRelative": true,
-      "at": 0.55
+      "effectIndex": 1
     }
   ],
   "sources": {

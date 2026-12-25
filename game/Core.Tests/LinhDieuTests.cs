@@ -20,7 +20,7 @@ public class LinhDieuTests
         var mob = CombatTestKit.Dummy("m", 4, 0);
         mob.BaseStats.HoaGiaiNguHanhPct = hoaGiai;
         var all = new List<CombatEntity> { hero, mob };
-        var w = new CombatWorld(Db.Skills, new Random(seed)) { EntitySource = () => all };
+        var w = new CombatWorld(Db.Skills, new Random(seed)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         w.Register(hero); w.Register(mob);
         var strikes = new List<(double, StrikeRecord)>();
         w.OnStrike += r => strikes.Add((w.Time, r));
@@ -92,11 +92,11 @@ public class LinhDieuTests
     }
 
     [Fact]
-    public void LuuThuy_FourHitsEveryPoint2s_LinhDieuAddsToInternalAttack_ProcOnlyOnLast()
+    public void LuuThuy_FourHitsEverySevenTicks_LinhDieuAddsToInternalAttack_ProcOnlyOnLast()
     {
         var plain = WaveDamage(null, 5, out var times, out var crits);
         Assert.Equal(4, plain.Count);
-        for (int i = 0; i < 4; i++) Assert.Equal(0.2 * (i + 1), times[i], 1);
+        for (int i = 0; i < 4; i++) Assert.InRange(times[i], 0.21875 * (i + 1) - 1e-6, 0.21875 * (i + 1) + 0.0101);
 
         // Linh Điêu cấp 25, còn no: z8y cộng 25×30 + 2×200 = 1150 vào công kích nội công.
         var ld = new LinhDieuState { Level = 25, Hunger = 50 };
@@ -128,7 +128,7 @@ public class LinhDieuTests
         {
             var (w, hero, mob, all, strikes) = World(new LinhDieuState { Level = 1, Hunger = 0, Element = element }, 9, hoaGiai: 0.5);
             Cast(w, hero, "thuy_yen_ln_07", mob);
-            CombatTestKit.Run(w, hero, all.Skip(1), 0.1);
+            CombatTestKit.Run(w, hero, all.Skip(1), 0.7);   // nổ 20 flaj sau khi thi triển
             return strikes.Where(s => s.r.EffectIndex == 0 && s.r.Wave == 0).Select(s => s.r.Hits.Single()).Single().Damage;
         }
         double vo = Hit(0), moc = Hit(2), kim = Hit(1);
@@ -144,7 +144,7 @@ public class LinhDieuTests
             var (w, hero, mob, all, _) = World(new LinhDieuState { Level = 25, Hunger = 50, Element = element }, 4);
             hero.Potentials.NoiCong = 90;
             Cast(w, hero, "thuy_yen_ln_07", mob);
-            CombatTestKit.Run(w, hero, all.Skip(1), 0.5);
+            CombatTestKit.Run(w, hero, all.Skip(1), 0.7);
             double after = mob.CurrentHp;
             CombatTestKit.Run(w, hero, all.Skip(1), 10.2);
             return after - mob.CurrentHp;

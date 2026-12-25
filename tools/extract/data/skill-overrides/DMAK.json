@@ -118,7 +118,8 @@
             "lifetime": 120,
             "triggerRadius": 1.40625,
             "maxActive": 5,
-            "forwardOffset": 0.78125
+            "forwardOffset": 0.78125,
+            "pollInterval": 0.21875
           },
           "buff": {
             "id": "dot_dmak_doc_thich_cot",
@@ -135,9 +136,11 @@
           "dotScaleBase": 4,
           "dotScalePerLevel": 2,
           "sources": {
-            "trap": "jass:zcy bẫy 120s, tối đa 5 bẫy, độc 4+2L × Nội công trong 6s"
+            "trap": "jass:zcy bẫy 120s, tối đa 5 bẫy, độc 4+2L × Nội công trong 6s",
+            "potential": "jass: hệ số × GetHeroInt (điểm Nội công) + Độc sát"
           },
-          "dotPlusDocSat": true
+          "dotPlusDocSat": true,
+          "dotPotentialKind": "NoiCong"
         }
       ],
       "cast": {
@@ -490,7 +493,8 @@
             "lifetime": 120,
             "triggerRadius": 1.40625,
             "maxActive": 2,
-            "forwardOffset": 0.78125
+            "forwardOffset": 0.78125,
+            "pollInterval": 0.21875
           },
           "buff": {
             "id": "dot_dmak_xuyen_tam_thich",
@@ -507,9 +511,11 @@
           "dotScaleBase": 10,
           "dotScalePerLevel": 2,
           "sources": {
-            "trap": "jass:zn9 bẫy 120s, tối đa 2 bẫy, độc 10+2L × Nội công trong 6s"
+            "trap": "jass:zn9 bẫy 120s, tối đa 2 bẫy, độc 10+2L × Nội công trong 6s",
+            "potential": "jass: hệ số × GetHeroInt (điểm Nội công) + Độc sát"
           },
-          "dotPlusDocSat": true
+          "dotPlusDocSat": true,
+          "dotPotentialKind": "NoiCong"
         }
       ],
       "cast": {
@@ -1077,7 +1083,8 @@
             "lifetime": 120,
             "triggerRadius": 1.40625,
             "maxActive": 2,
-            "forwardOffset": 0.78125
+            "forwardOffset": 0.78125,
+            "pollInterval": 0.21875
           },
           "buff": {
             "id": "dot_dmak_toa_menh_cham",
@@ -1090,7 +1097,8 @@
           "dotScaleBase": 25,
           "dotScalePerLevel": 5,
           "sources": {
-            "trap": "jass:zOx bẫy 120s, tối đa 2 bẫy, tê liệt 5s + độc 25+5L × Nội công 3s"
+            "trap": "jass:zOx bẫy 120s, tối đa 2 bẫy, tê liệt 5s + độc 25+5L × Nội công 3s",
+            "potential": "jass: hệ số × GetHeroInt (điểm Nội công) + Độc sát"
           },
           "dotPlusDocSat": true,
           "hitBuffs": [
@@ -1122,7 +1130,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "dotPotentialKind": "NoiCong"
         }
       ],
       "cast": {

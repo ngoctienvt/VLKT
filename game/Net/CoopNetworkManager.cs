@@ -340,12 +340,22 @@ public partial class CoopNetworkManager : Node
     public bool AdvertiseRoom { get; set; }
     public int RoomPort { get; private set; }
 
+    /// <summary>Chế độ chơi của phòng này; đặt trước <see cref="HostRoom"/>. Chỉ máy chủ phòng dùng, vì mọi sát thương tính ở đó.</summary>
+    public GameDifficulty Difficulty { get; set; } = GameDifficulty.HiepKhach;
+
+    private void ApplyDifficulty()
+    {
+        if (Combat != null) Combat.Sink.Difficulty = Difficulty;
+        GD.Print($"[Room] difficulty={Difficulty.Id}");
+    }
+
     public Error HostRoom(int port = DefaultPort, bool solo = false, bool dedicated = false)
     {
         if (solo)
         {
             Multiplayer.MultiplayerPeer = new OfflineMultiplayerPeer();
             EnsureCombatWorld();
+            ApplyDifficulty();
             SpawnInitialMobs();
             return Error.Ok;
         }
@@ -369,6 +379,7 @@ public partial class CoopNetworkManager : Node
         AdvertiseRoom = dedicated;
         GD.Print($"[Room] UDP {usedPort} dedicated={dedicated}");
         EnsureCombatWorld();
+        ApplyDifficulty();
         SpawnInitialMobs();
         OnSystemMessage?.Invoke($"Đã tạo phòng co-op trên cổng {usedPort} (tối đa {MaxPlayers} người).");
         return Error.Ok;
@@ -622,7 +633,7 @@ public partial class CoopNetworkManager : Node
 
             // Đang gồng: đứng yên, không đánh thường, không đi (mọi lệnh mới đã huỷ gồng ở Handle*).
             bool aboard = TickFerry(s, delta) || TickFlight(s, delta);
-            bool ordersPaused = aboard || TickReturnScroll(s, delta) || TickChest(s,delta) || s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true || s.Entity.IsDancing;
+            bool ordersPaused = aboard || TickReturnScroll(s, delta) || TickChest(s,delta) || s.Entity.IsSteering || s.Entity.IsDisplaced || Combat?.IsChanneling(s.Entity) == true || s.Entity.IsDancing;
             TickPlayerConfuse(s, delta);
             if (!ordersPaused) TickAttackMove(s);
 
@@ -1062,7 +1073,7 @@ public partial class CoopNetworkManager : Node
             RpcId(sender, MethodName.RpcHandshakeResult, false, "Không thể nạp nhân vật này vào phòng.");
             return;
         }
-        RpcId(sender, MethodName.RpcHandshakeResult, true, $"Chào mừng {s.Entity.Name} gia nhập giang hồ!");
+        RpcId(sender, MethodName.RpcHandshakeResult, true, $"Chào mừng {s.Entity.Name} gia nhập giang hồ! Chế độ {Difficulty.Name}: {Difficulty.Summary}");
         SendEventNpcsTo(sender);
     }
 
@@ -1158,6 +1169,9 @@ public partial class CoopNetworkManager : Node
         // Bản lưu cũ có thể đứng trong tường mới (khối chặn đường của map): đẩy ra ô đi được gần nhất.
         (session.Entity.X, session.Entity.Z) = ResolveWalkablePos(session.Entity.X, session.Entity.Z);
         Sessions[peerId] = session;
+        // Trước Checkpoint, nếu không bản lưu đầu phiên sẽ ghi đè mất bậc Cương Thi.
+        EnsureCombatWorld();
+        Combat!.RestoreCuongThi(session.Entity, loaded?.CuongThiTier ?? 0);
         Checkpoint(session);
         return session;
     }
@@ -1235,6 +1249,27 @@ public partial class CoopNetworkManager : Node
     /// <summary>Dự đoán di chuyển của nhân vật mình trên máy khách (host không cần: đã đọc thẳng vị trí gốc).</summary>
     public LocalMovePredictor LocalMove { get; } = new();
 
+    public bool SteeringActive => IsHost ? Sessions.TryGetValue(1, out var self) && self.Entity.IsSteering
+        : _lastLiveSelf?.IsSteering == true;
+
+    public void SendSteeringAim(float x, float z)
+    {
+        if (IsHost) ApplySteeringAim(1, x, z);
+        else RpcId(1, MethodName.RpcSteeringAim, x, z);
+    }
+
+    [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.UnreliableOrdered)]
+    private void RpcSteeringAim(float x, float z)
+    {
+        if (IsHost) ApplySteeringAim(Multiplayer.GetRemoteSenderId(), x, z);
+    }
+
+    private void ApplySteeringAim(long peer, float x, float z)
+    {
+        if (Sessions.TryGetValue(peer, out var s) && s.Entity.IsSteering)
+            Combat?.SetSteeringAim(s.Entity, x, z);
+    }
+
     public void SendMoveOrder(float x, float z)
     {
         StopClientChase();
@@ -1259,7 +1294,7 @@ public partial class CoopNetworkManager : Node
         if (s.Flight is { } flight) { SteerFlight(s, flight, x, z); return; }
         if (s.Death.IsDead || BusyWithWork(s) || s.ReturnScroll != null) return;
         // Đang múa (YeC2): map gốc zww/Vjf huỷ mọi lệnh đi/đánh.
-        if (s.Entity.IsDancing) return;
+        if (s.Entity.IsDancing || s.Entity.IsSteering) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = "";
         s.AttackMoveDest = null;
@@ -1293,7 +1328,7 @@ public partial class CoopNetworkManager : Node
         if (!Sessions.TryGetValue(peerId, out var s)) return;
         if (s.Death.IsDead || BusyWithWork(s) || s.ReturnScroll != null) return;
         // Đang múa (YeC2): map gốc zww/Vjf huỷ mọi lệnh đi/đánh.
-        if (s.Entity.IsDancing) return;
+        if (s.Entity.IsDancing || s.Entity.IsSteering) return;
         Combat?.InterruptChannel(s.Entity);
         s.AutoAttackTargetMobId = mobId;
         s.AttackMoveDest = null;
@@ -1356,7 +1391,7 @@ public partial class CoopNetworkManager : Node
         if (IsHost) HandleCastSkill(1, skillId, targetId, tx, tz);
         else
         {
-            if (Content.Skills.GetValueOrDefault(skillId)?.Cast is { HoldSeconds: > 0 })
+            if (Content.Skills.GetValueOrDefault(skillId)?.Cast is { HoldSeconds: > 0 } or { SteerSeconds: > 0 })
                 LocalMove.Cancel();
             RpcId(1, MethodName.RpcRequestCastSkill, skillId, targetId, tx, tz);
             // Diễn động tác ngay trên máy mình (host vẫn quyết định; sai thì MainController huỷ khi hết hạn chờ).
@@ -1398,7 +1433,7 @@ public partial class CoopNetworkManager : Node
             if (peerId != 1) _snapshotAccum = 1.0 / SnapshotRateHz;
             if (skill.CommandsPet.Length > 0) CommandPet(s, skill.CommandsPet, target, tx, tz);
 
-            if (Combat.IsChanneling(s.Entity) || s.Entity.IsDancing)
+            if (Combat.IsChanneling(s.Entity) || s.Entity.IsDancing || s.Entity.IsSteering)
             {
                 // Lệnh gồng thay mọi lệnh đi/đánh đang có, kể cả lệnh chờ tìm đường và đích qua cổng.
                 if (s.IsDebugTestMode && (s.HasMoveOrder || s.PendingMove.HasValue))
@@ -1559,6 +1594,7 @@ public partial class CoopNetworkManager : Node
                     bool waveDone = ActiveDungeon.RecordWaveMobKilled();
                     if (waveDone)
                     {
+                        EndBossMeter(curStg);
                         if (!curStg.HasAnyBoss)
                         {
                             using var stageRewards = TrackRewards($"Vượt {curStg.Name}");
@@ -1915,23 +1951,21 @@ public partial class CoopNetworkManager : Node
     private static bool NeedsMatThatToken(PlayerSession s, DungeonDefinition def) => def.Id == "mat_that_su_mon" && !s.IsDebugTestMode;
 
     /// <summary>Dựng lượt phụ bản cho nhóm <paramref name="goers"/>, chưa đổi gì trong phòng. Trả lý do nếu chưa vào được.</summary>
-    private string? PrepareDungeon(PlayerSession s, DungeonDefinition def, IReadOnlyCollection<PlayerSession> goers, int startStageIndex, out DungeonInstance inst)
+    private string? PrepareDungeon(PlayerSession s, DungeonDefinition def, IReadOnlyCollection<PlayerSession> goers, int startStageIndex, int chosenCs, out DungeonInstance inst)
     {
         int partyCs = DungeonRewards.PartyCs(goers.Select(p => p.Entity.ChuyenSinh), def.ReqChuyenSinh);
         int highestCs = goers.Max(p => p.Entity.ChuyenSinh);
         if (s.IsDebugTestMode)
         {
-            int maxStageCs = def.Stages
-                .Select(st => Math.Max(st.MinChuyenSinh, st.MemberMinChuyenSinh))
-                .DefaultIfEmpty(0)
-                .Max();
+            int maxStageCs = DungeonDifficulty.HighestStageCs(def);
             partyCs = Math.Max(partyCs, maxStageCs);
             highestCs = Math.Max(highestCs, maxStageCs);
         }
         inst = null!;
         if (!s.IsDebugTestMode && def.ResumesProgress && goers.FirstOrDefault(p => p.Entity.ChuyenSinh < def.ReqChuyenSinh) is { } low)
             return $"{low.Entity.Name} chưa đạt Chuyển Sinh {def.ReqChuyenSinh}, tổ đội chưa thể khiêu chiến {def.Name}.";
-        partyCs = DungeonRewards.ReducedCs(partyCs, def.ReqChuyenSinh, _dgReduction.GetValueOrDefault(def.Id));
+        // Người đăng ký chọn thẳng độ khó thì không áp thêm lệnh giảm cấp ở NPC.
+        partyCs = chosenCs >= 0 ? chosenCs : DungeonRewards.ReducedCs(partyCs, def.ReqChuyenSinh, _dgReduction.GetValueOrDefault(def.Id));
         inst = new DungeonInstance(def, partyCs, highestCs);
         if (!inst.CanEnter(s.Entity, out string reason, bypassRequirements: s.IsDebugTestMode)) return $"Chưa đủ điều kiện vào {def.Name}: {reason}";
         if (s.IsDebugTestMode && startStageIndex > 0 && inst.ActiveStages.Count > 0)
@@ -1941,12 +1975,13 @@ public partial class CoopNetworkManager : Node
         return inst.CurrentStage == null ? $"Phụ bản {def.Name} chưa có dữ liệu ải." : null;
     }
 
-    private string StartDungeon(PlayerSession s, DungeonDefinition def, IReadOnlyCollection<PlayerSession> goers, int startStageIndex)
+    private string StartDungeon(PlayerSession s, DungeonDefinition def, IReadOnlyCollection<PlayerSession> goers, int startStageIndex,
+        int chosenCs = DungeonDifficulty.Auto)
     {
         // Mở lượt mới sẽ xoá lượt cũ, nên không được bỏ lại ai ở trong đó.
         if (Sessions.Values.FirstOrDefault(p => InDungeon(p) && !goers.Contains(p)) is { } inside)
             return $"{inside.Entity.Name} còn ở trong {ActiveDungeon!.Def.Name}, chưa thể mở {def.Name}.";
-        if (PrepareDungeon(s, def, goers, startStageIndex, out var inst) is { } refusal) return refusal;
+        if (PrepareDungeon(s, def, goers, startStageIndex, chosenCs, out var inst) is { } refusal) return refusal;
         if (NeedsMatThatToken(s, def))
         {
             // zXp: cần nhiệm vụ Sư Môn đang làm + tiêu hao 1 Lệnh Bài Sư Môn

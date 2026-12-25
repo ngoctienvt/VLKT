@@ -8,11 +8,12 @@ namespace VLKT.Core;
 /// </summary>
 public sealed partial class SkillEffectDef
 {
-    /// <summary>Đẩy nạn nhân chừng này mét trong KnockbackSeconds (âm = kéo về phía tâm). Boss (TAUREN) không bị đẩy.</summary>
+    /// <summary>Đẩy nạn nhân chừng này mét trong KnockbackSeconds (âm = kéo về phía tâm). Boss kháng 90% (ControlResistRules).</summary>
     public double KnockbackDistance { get; set; }
     public double? PullStopDistance { get; set; }
     public double KnockbackSeconds { get; set; }
-    /// <summary>Hướng đẩy: "cast" = hướng thi triển / hướng đạn bay (zzy(…, cS)); "away" = từ tâm đòn ra nạn nhân.</summary>
+    /// <summary>Hướng đẩy: "cast" = hướng thi triển / hướng đạn bay (zzy(…, cS)); "facing" = hướng mặt người thi triển
+    /// ngay lúc trúng (zzy(…, GetUnitFacing), Mị Hoa); "away" = từ tâm đòn ra nạn nhân.</summary>
     public string KnockbackDirection { get; set; } = "away";
     /// <summary>Tỉ lệ đẩy lùi (0–100, mặc định 100; vd. Chích Phong Tuyền 80%, nâng lên 100% khi phát động phụ hiệu).</summary>
     public double KnockbackChancePct { get; set; } = 100;
@@ -96,6 +97,7 @@ public sealed partial class SkillEffectDef
     public bool OnHitChanceOncePerCast { get; set; }
     /// <summary>OnHit chỉ chạy khi phụ hiệu của đợt (ProcPerWave) phát động (zo7 DoP → zoS).</summary>
     public bool OnHitRequiresProc { get; set; }
+    public bool OnHitAtMissileCenter { get; set; }
     public bool OnHitOnDodge { get; set; }
     public List<SkillEffectDef> OnHit { get; set; } = new();
     /// <summary>Hiệu ứng con OnHit chỉ gắn một lần cho mỗi nạn nhân trong một lần thi triển (vd. Vô Ảnh Ma Cổ znl).</summary>

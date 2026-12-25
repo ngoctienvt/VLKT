@@ -19,7 +19,7 @@ public class CoSuPoisonTests
         hero.FacingDeg = 0;
         var mob = CombatTestKit.Dummy("m", mobX, 0);
         var all = new List<CombatEntity> { hero, mob };
-        var w = new CombatWorld(Db.Skills, new Random(2)) { EntitySource = () => all };
+        var w = new CombatWorld(Db.Skills, new Random(2)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         w.Register(hero); w.Register(mob);
         var hits = new List<HitEntry>();
         w.OnStrike += r => hits.AddRange(r.Hits);

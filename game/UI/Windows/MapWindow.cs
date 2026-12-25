@@ -14,12 +14,15 @@ public partial class MapWindow : GameWindow
     private readonly MainController _main;
     private readonly VBoxContainer _zones = new(), _dungeons = new(), _exploration = new();
     private TabContainer _tabs = null!;
+    /// <summary>Độ khó đã chọn theo phụ bản. Danh sách dựng lại mỗi lần làm mới nên phải nhớ ở ngoài.</summary>
+    private readonly Dictionary<string, int> _chosenCs = new();
+    private readonly List<OptionButton> _csPicks = new();
 
     public MapWindow(MainController main)
     {
         _main = main;
         WindowId = "map"; WindowTitle = "Bản Đồ & Phụ Bản";
-        HelpText = "Chọn khu vực để dịch chuyển. Phụ bản: số đỏ là yêu cầu bạn chưa đạt. Địa Ngục là chế độ khó cần Chuyển Sinh cao hơn.";
+        HelpText = "Chọn khu vực để dịch chuyển. Phụ bản: số đỏ là yêu cầu bạn chưa đạt. Độ khó chọn được từ Chuyển Sinh của bạn trở xuống; để Tự động thì theo người thấp nhất trong đội.";
         SetContentSize(new Vector2(640, 600));
     }
 
@@ -50,6 +53,9 @@ public partial class MapWindow : GameWindow
     {
         var s = _main.Net.LocalSession;
         if (s == null || _zones == null) return;
+        // Dựng lại lúc danh sách độ khó đang mở sẽ làm nó tự đóng.
+        if (_csPicks.Any(p => p.GetPopup().Visible)) return;
+        _csPicks.Clear();
         foreach (var c in _zones.GetChildren()) { _zones.RemoveChild(c); c.QueueFree(); }
         foreach (var c in _dungeons.GetChildren()) { _dungeons.RemoveChild(c); c.QueueFree(); }
         foreach (var zone in WorldManager.Zones.Where(z => !z.IsDungeon))
@@ -95,10 +101,33 @@ public partial class MapWindow : GameWindow
         info.AddChild(ScreenKit.Text($"Yêu cầu {UiTextFormatter.LevelReq(d.ReqLevel, d.ReqChuyenSinh)} · {stages} ải · {UiTextFormatter.Duration(d.TimeLimitSeconds)}{testNote}", VlktTheme.FontSmall, ok ? UiColors.TextDim : UiColors.Error, false));
         row.AddChild(info);
         string did = d.Id;
+        if (ok && DifficultyPick(d, s) is { } pick) row.AddChild(pick);
         var enter = new Button { Text = "Vào", Disabled = !ok, FocusMode = Control.FocusModeEnum.None };
-        enter.Pressed += () => { _main.Net.DoUiAction("dungeon", did); Manager?.Close(WindowId); };
+        enter.Pressed += () => { _main.Net.DoUiAction("dungeon", did, _chosenCs.TryGetValue(did, out int cs) ? cs.ToString() : ""); Manager?.Close(WindowId); };
         row.AddChild(enter);
         card.AddChild(row);
         return card;
+    }
+
+    /// <summary>Ô chọn độ khó; null nếu phụ bản không có gì để chọn.</summary>
+    private OptionButton? DifficultyPick(DungeonDefinition d, PlayerSession s)
+    {
+        var choices = DungeonDifficulty.Choices(d, s.Progression.ChuyenSinh, s.IsDebugTestMode).ToList();
+        if (choices.Count < 2) return null;
+        var pick = new OptionButton
+        {
+            FocusMode = Control.FocusModeEnum.None,
+            TooltipText = "Độ khó phụ bản. Tự động: theo người có Chuyển Sinh thấp nhất trong đội.",
+        };
+        pick.AddItem("Tự động");
+        foreach (int cs in choices) pick.AddItem($"Chuyển Sinh {cs}");
+        if (_chosenCs.TryGetValue(d.Id, out int chosen)) pick.Selected = choices.IndexOf(chosen) + 1;
+        pick.ItemSelected += i =>
+        {
+            if (i == 0) _chosenCs.Remove(d.Id);
+            else _chosenCs[d.Id] = choices[(int)i - 1];
+        };
+        _csPicks.Add(pick);
+        return pick;
     }
 }

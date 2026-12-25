@@ -12,6 +12,7 @@ public partial class TargetFrame : PanelContainer
 {
     private readonly Label _name = ScreenKit.Text("", VlktTheme.FontBody, UiColors.Text, true);
     private readonly Label _tag = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.TextDim, false, HorizontalAlignment.Right);
+    private readonly Label _rebirth = ScreenKit.Text("", VlktTheme.FontSmall, UiColors.JadeLight, true);
     private readonly ElementIcon _element = new() { Visible = false };
     private readonly HudBar _hp = new(18) { Fill = HealthBarPainter.EnemyRed };
     private string _shownKey = "";
@@ -26,11 +27,13 @@ public partial class TargetFrame : PanelContainer
         var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         _name.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         row.AddChild(_element); row.AddChild(_name); row.AddChild(_tag);
-        v.AddChild(row); v.AddChild(_hp);
+        _rebirth.Visible = false;
+        _rebirth.MouseFilter = MouseFilterEnum.Ignore;
+        v.AddChild(row); v.AddChild(_rebirth); v.AddChild(_hp);
         AddChild(v);
     }
 
-    public void Refresh(ActorInfoStore store, string selectedKey)
+    public void Refresh(ActorInfoStore store, string selectedKey, int heroCs)
     {
         var a = selectedKey.Length == 0 ? null : store.Get(selectedKey);
         if (a == null || a.Kind == "L") { Visible = false; _shownKey = ""; return; }
@@ -47,7 +50,16 @@ public partial class TargetFrame : PanelContainer
         _name.AddThemeColorOverride("font_color", boss ? UiColors.Accent : elite ? VLKT.Presentation.EliteLook.NameColor : UiColors.Text);
         _element.Visible = a.Kind == "M" && a.Element != ElementType.VoHe;
         _element.Show(a.Element, boss ? VlktTheme.FontHeader : VlktTheme.FontBody);
-        string cs = a.ChuyenSinh > 0 ? $"CS{a.ChuyenSinh} " : "";
+        // Quái phụ bản: chuyển sinh tách thành dòng riêng, kèm mức phạt sát thương nếu có.
+        bool dungeonMob = a.Kind == "M" && MobRebirthTag.InDungeon(a.Key[2..], a.X, a.Z);
+        _rebirth.Visible = dungeonMob;
+        if (dungeonMob)
+        {
+            string penalty = MobRebirthTag.Penalty(heroCs, a.ChuyenSinh);
+            _rebirth.Text = MobRebirthTag.Full(a.ChuyenSinh) + (penalty.Length > 0 ? $" · {penalty}" : "");
+            _rebirth.AddThemeColorOverride("font_color", ActorOverhead.RebirthColor(heroCs, a.ChuyenSinh));
+        }
+        string cs = a.ChuyenSinh > 0 && !dungeonMob ? $"CS{a.ChuyenSinh} " : "";
         _name.Text = a.Kind == "M" ? $"{a.Name}  ({cs}Lv.{a.Level})" : a.Name;
         _tag.Text = a.Kind switch { "M" => boss ? "Thủ lĩnh" : elite ? "Tinh Anh" : "Quái", "P" => "Người chơi", "C" => "Đồng hành", _ => "" };
         _hp.Set(a.Hp, a.MaxHp);

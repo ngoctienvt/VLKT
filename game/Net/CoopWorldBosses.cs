@@ -127,7 +127,7 @@ public partial class CoopNetworkManager
                 var (ox, oz) = WorldLayout.Unmap(p.Entity.X, p.Entity.Z);
                 if (!TombBossSchedule.InRegion(ox, oz)) continue;
                 TombBossSchedule.Award(BuildRepeatableEnv(p));
-                SayReward(p.PeerId, $"Tần Lăng – {mob.Name}: +{PointRate.Of(200)} danh vọng, +6.000 bạc, +8 hoạt bát.");
+                SayReward(p.PeerId, $"Tần Lăng – {mob.Name}: +{PointRate.Of(200)} danh vọng, +{GoldRate.Of(6000):N0} bạc, +8 hoạt bát.");
                 Godot.GD.Print($"[TombBoss] kill={mob.Id} rewardPeer={p.PeerId}");
             }
             PushAllPlayerStates();

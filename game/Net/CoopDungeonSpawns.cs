@@ -95,7 +95,8 @@ public partial class CoopNetworkManager
             IsBoss = false,
             Team = 1,
             Level = cat?.Level ?? ActiveDungeon.Def.ReqLevel,
-            ChuyenSinh = Math.Max(cat?.ChuyenSinh ?? 0, DungeonMobStats.MobTier(ActiveDungeon.Def, stg, dungeonCs, unitId)),
+            // z8h ghi đè chuyển sinh gốc của loài; chỉ cọc gỗ (zLS) giữ số riêng.
+            ChuyenSinh = cat is { IsStaticDummy: true } ? cat.ChuyenSinh : DungeonMobStats.MobTier(ActiveDungeon.Def, stg, dungeonCs, unitId),
             X = mx,
             Z = mz,
             HomeX = mx,

@@ -6,17 +6,25 @@ namespace VLKT.Core;
 /// <summary>
 /// Kháng khống chế theo khuôn chung của các hàm zz? trong JASS (zzQ choáng, zzj điểm huyệt, zz5 tê liệt,
 /// zzT chậm, zzh thọ thương, zzs hỗn loạn):
-/// - Miễn: mục tiêu là boss; đang dính đúng loại đó (không làm mới); random(0,100) &lt; fT; riêng chậm MW, điểm huyệt aW, hỗn loạn WH.
+/// - Miễn: đang dính đúng loại đó (không làm mới); random(0,100) &lt; fT; riêng chậm MW, điểm huyệt aW, hỗn loạn WH.
 /// - Thời gian: giây×10 / (1 + giảm riêng + OH), lấy phần nguyên theo 0,1s, kẹp 0,1–10s (choáng, tê liệt, chậm)
 ///   hoặc 0,1–5s (điểm huyệt, thọ thương). Hỗn loạn: giây / (1 + wB + OH), không kẹp,
 ///   rồi làm tròn xuống theo nhịp 0,3s của zze (tối thiểu một nhịp).
 /// - Tỉ lệ: tỉ lệ / (1 + Xz + giảm tỉ lệ riêng), lăn random(0,100).
+/// Boss: JASS miễn hẳn (TAUREN); game chỉ cho kháng BossControlImmunePct theo quyết định của người dùng.
 /// Đẩy lùi và đánh ngã không đi qua các hàm này nên giữ nguyên.
 /// </summary>
 public static class ControlResistRules
 {
     /// <summary>Hậu tố Id của bản buff đã bỏ phần khống chế.</summary>
     public const string NoControlSuffix = "~nocontrol";
+
+    /// <summary>Tỉ lệ (%) boss kháng mỗi lần bị khống chế, đẩy lùi hoặc kéo; phần còn lại vẫn dính như quái thường.</summary>
+    public const double BossControlImmunePct = 90;
+
+    /// <summary>fT thật của mục tiêu: boss có sàn BossControlImmunePct, buff miễn khống chế (fT 100) vẫn miễn hẳn.</summary>
+    public static double ImmunePct(CombatEntity victim, CombatStats st)
+        => victim.IsBoss ? Math.Max(BossControlImmunePct, st.ControlImmunePct) : st.ControlImmunePct;
 
     private const ControlStatus Resisted =
         ControlStatus.Stun | ControlStatus.Seal | ControlStatus.Root | ControlStatus.Slow | ControlStatus.Wounded | ControlStatus.Confuse;
@@ -38,7 +46,6 @@ public static class ControlResistRules
     {
         var kind = PrimaryKind(def);
         if (kind == ControlStatus.None || (def.Control & Resisted) == 0) return def;
-        if (victim.IsBoss) return WithoutControl(def);
         if (victim.IsChanneling && victim.Buffs.ActiveBuffs.Any(b => b.Def.ControlImmuneWhileChanneling))
             return WithoutControl(def);
         if (victim.Buffs.ActiveBuffs.Any(b => (b.Def.ImmuneControls & kind) != 0))
@@ -51,7 +58,7 @@ public static class ControlResistRules
         }
 
         var st = victim.GetEffectiveStats();
-        if (rng.NextDouble() * 100 < st.ControlImmunePct) return WithoutControl(def);
+        if (rng.NextDouble() * 100 < ImmunePct(victim, st)) return WithoutControl(def);
         double ownImmune = kind switch
         {
             ControlStatus.Slow => st.SlowImmunePct,

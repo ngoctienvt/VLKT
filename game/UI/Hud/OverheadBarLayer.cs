@@ -118,6 +118,27 @@ public partial class OverheadBarLayer : Control
     /// <summary>Bề ngang icon ngũ hành cộng khoảng cách tới chữ (0 khi tên không có icon).</summary>
     private static float IconAdvance(OverheadName n) => n.Element == null ? 0f : Mathf.Ceil(IconRadius(n.FontSize) * 2 + 4);
 
+    private const float TagPad = 5f, TagGap = 6f;
+
+    private static int TagFontSize(OverheadName n) => n.FontSize - 2;
+
+    /// <summary>Bề ngang nhãn sau tên, gồm khoảng cách tới tên (0 khi không có nhãn).</summary>
+    private static float TagAdvance(OverheadName n, Font font)
+        => n.Tag.Length == 0 ? 0f : TagGap + TagPad * 2 + font.GetStringSize(n.Tag, HorizontalAlignment.Left, -1, TagFontSize(n)).X;
+
+    /// <summary>Nhãn: nền tối viền màu, chữ cùng màu, căn giữa theo chiều cao tên.</summary>
+    private void DrawTag(OverheadName n, Rect2 name, Font font, float alpha)
+    {
+        int fs = TagFontSize(n);
+        float w = TagAdvance(n, font) - TagGap, h = fs + 5;
+        var r = new Rect2(new Vector2(name.End.X - w, name.GetCenter().Y - h / 2).Round(), new Vector2(w, h));
+        var color = new Color(n.TagColor, n.TagColor.A * alpha);
+        DrawRect(r, new Color(0.03f, 0.05f, 0.06f, 0.85f * alpha));
+        DrawRect(r, color, false, 1.5f);
+        float baseline = r.GetCenter().Y + (font.GetAscent(fs) - font.GetDescent(fs)) / 2;
+        DrawString(font, new Vector2(r.Position.X + TagPad, baseline).Round(), n.Tag, HorizontalAlignment.Left, -1, fs, color);
+    }
+
     private void DrawNames(Camera3D cam, Vector2 screen)
     {
         _names.Clear();
@@ -153,7 +174,7 @@ public partial class OverheadBarLayer : Control
             var (n, p, _) = _names[i];
             int fs = n.FontSize;
             Vector2 sz = font.GetStringSize(n.Text, HorizontalAlignment.Left, -1, fs);
-            sz.X += IconAdvance(n);
+            sz.X += IconAdvance(n) + TagAdvance(n, font);
             // Chân chữ cách điểm neo 3 px để chừa thanh máu treo ngay bên dưới
             var r = new Rect2(new Vector2(p.X - sz.X / 2, p.Y - 3 - sz.Y).Round(), sz);
             bool overlap = false;
@@ -178,6 +199,7 @@ public partial class OverheadBarLayer : Control
             int outline = n.IsBoss || n.IsElite ? 6 : 5;
             DrawStringOutline(font, pos, n.Text, HorizontalAlignment.Left, -1, fs, outline, new Color(OutlineColor, OutlineColor.A * alpha));
             DrawString(font, pos, n.Text, HorizontalAlignment.Left, -1, fs, new Color(n.Color, n.Color.A * alpha));
+            if (n.Tag.Length > 0) DrawTag(n, rects[i], font, alpha);
         }
     }
 }

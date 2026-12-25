@@ -67,12 +67,12 @@ public class DropSystemTests
         for (int i = 0; i < 50; i++)
         {
             var normal = dt.RollDetailed(0, rng, dropRateMul: 1.0, currencyMul: 1.0);
-            Assert.InRange(normal.Silver, 100, 200);
-            Assert.InRange(normal.Gold, 5, 10);
+            Assert.InRange(normal.Silver, 400, 800);
+            Assert.InRange(normal.Gold, 20, 40);
 
             var hell = dt.RollDetailed(0, rng, dropRateMul: 1.5, currencyMul: 1.6);
-            Assert.InRange(hell.Silver, 160, 320);
-            Assert.InRange(hell.Gold, 8, 16);
+            Assert.InRange(hell.Silver, 640, 1280);
+            Assert.InRange(hell.Gold, 32, 64);
         }
     }
 

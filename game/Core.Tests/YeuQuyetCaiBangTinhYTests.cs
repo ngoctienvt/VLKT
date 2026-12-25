@@ -109,7 +109,7 @@ public class YeuQuyetCaiBangTinhYTests
         var g = MatTichSkillMods.Apply(Db.Skills["cai_bang_ty_13"], m, () => 0);
         Assert.Equal(45, g.Effects[1].Buff!.Duration, 9);
         Assert.Equal(2.8 * 1.6, g.Effects[2].StatScale, 9);
-        Assert.Equal(8.4 * 1.6, g.Effects[3].StatScale, 9);
+        Assert.Equal(16.8 * 1.6, g.Effects[3].StatScale, 9);
         var t = MatTichSkillMods.Apply(Db.Skills["cai_bang_ty_11"], m, () => 0);
         Assert.Equal(25, t.Effects[0].Procs[0].ChanceBase, 9);
         Assert.True(t.Effects[0].Procs[0].NoCap);

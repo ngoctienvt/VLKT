@@ -6,9 +6,10 @@ namespace VLKT.Core;
 public enum LootDelivery { None, Ground, Bag }
 
 /// <summary>
-/// Cân bằng khi chơi nhiều người (luật riêng của bản remake, map gốc không có).
+/// Cân bằng khi chơi nhiều người. Máu theo map gốc (z8h): quái và boss +30% cho mỗi người thêm, không tăng công.
+/// Map gốc đếm cả phòng (EO); bản remake chỉ đếm người tham gia. Chia đồ là luật riêng của bản remake.
 /// Đồ rơi: mỗi người tham gia nhận một bản của cùng kết quả tung, nên cả đội có món cần tìm cùng lúc.
-/// Bù lại, quái phụ bản, boss và Tinh Anh mạnh lên theo số người tham gia. Một người chơi thì mọi chỉ số giữ nguyên gốc.
+/// Quái phụ bản, boss và Tinh Anh thêm máu theo số người tham gia. Một người chơi thì mọi chỉ số giữ nguyên gốc.
 /// </summary>
 public static class CoopBalance
 {
@@ -22,19 +23,13 @@ public static class CoopBalance
     public static LootDelivery WorldLoot(bool roomWideBoss, bool isKiller, bool nearby) =>
         isKiller || nearby ? LootDelivery.Ground : roomWideBoss ? LootDelivery.Bag : LootDelivery.None;
 
-    /// <summary>Mỗi người thêm: boss / Tinh Anh +60% máu, quái phụ bản thường +35% máu.</summary>
-    public const double BossHpPerExtraPlayer = 0.60;
-    public const double MobHpPerExtraPlayer = 0.35;
-    /// <summary>Mỗi người thêm: +10% công (ngoại công và nội kích).</summary>
-    public const double AttackPerExtraPlayer = 0.10;
+    /// <summary>z8h: mỗi người thêm +30% máu, quái và boss như nhau.</summary>
+    public const double HpPerExtraPlayer = 0.30;
 
-    public static double HpMult(int players, bool strong) =>
-        1.0 + (strong ? BossHpPerExtraPlayer : MobHpPerExtraPlayer) * Extra(players);
-
-    public static double AttackMult(int players) => 1.0 + AttackPerExtraPlayer * Extra(players);
+    public static double HpMult(int players) => 1.0 + HpPerExtraPlayer * Math.Max(0, players - 1);
 
     /// <summary>Hệ số máu đang áp lên một con quái.</summary>
-    public static double HpMult(CombatEntity mob) => HpMult(mob.PartySize, mob.IsBoss || mob.IsElite);
+    public static double HpMult(CombatEntity mob) => HpMult(mob.PartySize);
 
     /// <summary>
     /// Số người dùng để tính độ khó. Trong phụ bản là số người đang ở trong đó.
@@ -53,13 +48,5 @@ public static class CoopBalance
         mob.CurrentHp *= HpMult(mob) / before;
     }
 
-    internal static void Apply(CombatEntity mob, CombatStats stats)
-    {
-        stats.MaxHp *= HpMult(mob);
-        double attack = AttackMult(mob.PartySize);
-        stats.NgoaiCong *= attack;
-        stats.NoiKich *= attack;
-    }
-
-    private static int Extra(int players) => Math.Max(0, players - 1);
+    internal static void Apply(CombatEntity mob, CombatStats stats) => stats.MaxHp *= HpMult(mob);
 }

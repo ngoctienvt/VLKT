@@ -16,9 +16,11 @@ public sealed class DungeonInvite
 
     private readonly HashSet<long> _waiting, _agreed = new();
 
-    public DungeonInvite(int id, string dungeonId, int startStage, long initiator, IEnumerable<long> invited)
+    public DungeonInvite(int id, string dungeonId, int startStage, long initiator, IEnumerable<long> invited,
+        int chosenCs = DungeonDifficulty.Auto)
     {
         (Id, DungeonId, StartStage, Initiator) = (id, dungeonId, startStage, initiator);
+        ChosenCs = chosenCs;
         _waiting = invited.Where(p => p != initiator).ToHashSet();
         Invited = _waiting.ToArray();
     }
@@ -27,6 +29,8 @@ public sealed class DungeonInvite
     public string DungeonId { get; }
     public int StartStage { get; }
     public long Initiator { get; }
+    /// <summary>Độ khó người đăng ký chọn, hoặc <see cref="DungeonDifficulty.Auto"/>.</summary>
+    public int ChosenCs { get; }
     public IReadOnlyList<long> Invited { get; }
     public double Remaining { get; private set; } = WaitSeconds;
     public int Agreed => _agreed.Count;

@@ -222,7 +222,7 @@ public static class EventItemRules
         env.Prog.EarnPoint("su_kien", 40);
         st.MountShards += 50;
         env.Prog.AddPoint("ngan_quy", 20 * 5 * Fh);
-        env.Say("Nhận thưởng sử dụng Diều Giấy 200 vàng, 40 Thiên Thạch Tinh Thạch, 5 Ngân Phiếu 2 Vạn Lượng, 50 Mảnh Thú Cưỡi, 80 điểm sự kiện!");
+        env.Say($"Nhận thưởng sử dụng Diều Giấy {GoldRate.Of(200)} vàng, 40 Thiên Thạch Tinh Thạch, 5 Ngân Phiếu 2 Vạn Lượng, 50 Mảnh Thú Cưỡi, 80 điểm sự kiện!");
         return env.Done();
     }
 
@@ -259,7 +259,7 @@ public static class EventItemRules
             GiveStone(env, 3, 40);
             env.Prog.EarnPoint("su_kien", 100);
             env.GiveItem(362);
-            env.Say("Nhận thưởng sử dụng Kỷ Yếu 400 vàng, Bảo Rương Thần Nông, 40 Thiên Thạch Tinh Thạch, 600k Chân Khí, 60000 Điểm Tàng Kiếm, 160000 Điểm Tử Quang Các, Vòng sáng và danh hiệu, 200 điểm sự kiện!");
+            env.Say($"Nhận thưởng sử dụng Kỷ Yếu {GoldRate.Of(400)} vàng, Bảo Rương Thần Nông, 40 Thiên Thạch Tinh Thạch, 600k Chân Khí, 60000 Điểm Tàng Kiếm, 160000 Điểm Tử Quang Các, Vòng sáng và danh hiệu, 200 điểm sự kiện!");
         }
         else
         {
@@ -274,7 +274,7 @@ public static class EventItemRules
             env.GiveItem(359, 20);
             env.GiveItem(360, 20);
             env.GiveItem(361, 20);
-            env.Say("Nhận thưởng sử dụng Lưu Bút 500 vàng, 2 Bảo Rương Thần Nông, 50 Thiên Thạch Tinh Thạch, 800k Chân Khí, 100000 Điểm Tàng Kiếm, 300000 Điểm Tử Quang Các, 20 Bánh Bột Vàng, 20 Minh Nguyệt Dạ, 20 Tây Bắc Vọng, Thú cưỡi, 200 điểm sự kiện!");
+            env.Say($"Nhận thưởng sử dụng Lưu Bút {GoldRate.Of(500)} vàng, 2 Bảo Rương Thần Nông, 50 Thiên Thạch Tinh Thạch, 800k Chân Khí, 100000 Điểm Tàng Kiếm, 300000 Điểm Tử Quang Các, 20 Bánh Bột Vàng, 20 Minh Nguyệt Dạ, 20 Tây Bắc Vọng, Thú cưỡi, 200 điểm sự kiện!");
         }
         return env.Done();
     }
@@ -413,7 +413,7 @@ public static class EventNpcRules
         }
         else
         {
-            env.GiveBac(TuyetTheCost);
+            env.ReturnBac(TuyetTheCost);
             st.TuyetTheCharm = false;
             env.Say("Hoàn trả Tuyệt Thế Thần Binh Phù nhận lại ngân lượng");
         }

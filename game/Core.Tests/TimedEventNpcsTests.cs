@@ -57,7 +57,7 @@ public class TimedEventNpcsTests
         var env = Env(cs: 3, kind: 5);
         var claimed = new HashSet<string>();
         Assert.True(HaVuTienTuRules.Claim(env, claimed, "a").Ok);
-        Assert.Equal(18_000, env.Inv.Gold * 1000 + env.Inv.Silver);  // (3+6)×2 vàng
+        Assert.Equal(72_000, env.Inv.Gold * 1000 + env.Inv.Silver);  // (3+6)×2 vàng
         Assert.Equal(8, env.Prog.EventPoints);
         Assert.Equal(48_000, env.Prog.ChanKhi);                       // 3×1000×4, nhân 4
         Assert.Equal(1, Count(env.Inv, "it401"));
@@ -76,7 +76,7 @@ public class TimedEventNpcsTests
     {
         var env = Env(cs: 0, kind: 1);
         HaVuTienTuRules.Claim(env, new HashSet<string>(), "a");
-        Assert.Equal(12_000, env.Inv.Gold * 1000 + env.Inv.Silver);
+        Assert.Equal(48_000, env.Inv.Gold * 1000 + env.Inv.Silver);
         Assert.Equal(0, env.Prog.ChanKhi);
         Assert.Equal(0, Count(env.Inv, "it401"));
         Assert.Equal(2, Count(env.Inv, EquipmentEnhanceLogic.StoneThienThachId));

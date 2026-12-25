@@ -135,6 +135,8 @@ public sealed class VfxStep
     public double StepForward { get; set; }
     public double HeightOffset { get; set; }
     public double FallSeconds { get; set; }
+    /// <summary>scatter rơi: model vốn dựng đứng nên chỉ xoay yaw; mặc định model nằm ngang được chúc đầu xuống (JASS SetSpecialEffectPitch 90°).</summary>
+    public bool Upright { get; set; }
     public int WaveStride { get; set; } = 1;
     public bool MatchesWave(int effectIndex, int wave) => Kind is "pulse" or "wave" &&
         EffectIndex == effectIndex && WaveStride > 0 && wave % WaveStride == 0;
@@ -145,6 +147,8 @@ public sealed class TrapDef
 {
     public double Lifetime { get; set; } = 30;
     public double TriggerRadius { get; set; } = 2.0;
+    /// <summary>&gt; 0: bẫy chỉ dò kẻ địch mỗi chừng này giây kể từ lúc đặt (map gốc mnshi: .2 → 7 flaj); 0 = dò mọi nhịp.</summary>
+    public double PollInterval { get; set; }
     /// <summary>&gt; 0: số bẫy cùng loại tối đa của một người (map gốc DHV: "Chỉ được đặt tối đa N Cạm Bẫy!"), đủ thì không thi triển được.</summary>
     public int MaxActive { get; set; }
     /// <summary>&gt; 0: bẫy đặt tại vị trí người thi triển lúc bắt đầu + chừng này mét theo hướng thi triển (map gốc +50wc3), thay vì điểm chọn.</summary>

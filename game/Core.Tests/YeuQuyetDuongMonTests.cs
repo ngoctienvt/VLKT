@@ -32,7 +32,7 @@ public class YeuQuyetDuongMonTests
         hero.SkillCatalog = Db.Skills;
         var all = new List<CombatEntity> { hero };
         all.AddRange(others);
-        var w = new CombatWorld(Db.Skills, new Random(5)) { EntitySource = () => all };
+        var w = new CombatWorld(Db.Skills, new Random(5)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         foreach (var e in all) w.Register(e);
         return (w, hero, all);
     }

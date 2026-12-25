@@ -72,7 +72,7 @@ public static partial class WikiBuilder
         return p;
     }
 
-    private static long Paid(long silver) => (long)System.Math.Round(silver * 1.3);
+    private static long Paid(long silver) => GoldRate.Of((long)(silver * 1.3));
 
     /// <summary>Việc của một bước như Sổ Nhiệm Vụ hiện, bỏ phần tiến độ ("0/10" thành "10").</summary>
     private static List<string> Tasks(StoryQuestCatalog story, int chain, int step, StoryObjectiveContext ctx)

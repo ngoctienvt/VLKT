@@ -18,8 +18,19 @@ public static partial class WikiBuilder
         yield return ControlPage();
         yield return ExperiencePage();
         yield return EliteAndRagePage();
+        yield return DifficultyPage();
         yield return DeathPage(c);
         yield return CurrencyPage(c);
+    }
+
+    private static WikiPage DifficultyPage()
+    {
+        var p = new WikiPage("mech/difficulty", Mechanics, "Độ khó của phòng") { Subtitle = "Chủ phòng chọn khi mở phòng" };
+        p.Text("Chọn ở màn chọn nhân vật trước khi vào game, áp dụng cho cả phòng. Nhân vật dùng được ở mọi độ khó.");
+        p.Facts(GameDifficulty.All.Select(d => (d.Name, d.Summary)).ToArray());
+        p.Text($"Ở mọi độ khó, nhân vật đánh quái chỉ gây {GameDifficulty.HeroDealtBase * 100:0}% và chỉ nhận {GameDifficulty.HeroTakenBase * 100:0}% sát thương tính theo chỉ số. Các tỉ lệ ở trên nhân thêm vào đó.");
+        p.Text("Đánh quái hơn bạn 1 chuyển sinh thì chỉ còn một nửa sát thương, hơn từ 2 chuyển sinh trở lên thì chỉ còn 1%.");
+        return p;
     }
 
     private static WikiPage ElementPage()
@@ -109,7 +120,7 @@ public static partial class WikiBuilder
             "Có hai loại chỉ số: giảm tỉ lệ bị dính và giảm thời gian chịu. Cả hai cộng từ trang bị, kinh mạch, chuyển sinh hướng Ưng.",
             "Đang dính một loại thì không bị dính thêm cùng loại cho tới khi hết, nên không bị khống chế nối nhau mãi bằng một chiêu.",
             $"Choáng, tê liệt và làm chậm kéo dài tối đa {Num(Max(ControlStatus.Stun))} giây; phong bế và thọ thương tối đa {Num(Max(ControlStatus.Seal))} giây; thấp nhất là {Num(Min(ControlStatus.Stun))} giây.",
-            "Boss miễn nhiễm mọi trạng thái khống chế, chỉ còn chịu phần sát thương của chiêu.");
+            $"Boss kháng {Num(ControlResistRules.BossControlImmunePct)}% trạng thái khống chế: đa số lần chỉ chịu phần sát thương của chiêu, thỉnh thoảng vẫn dính.");
         return p;
     }
 
@@ -166,7 +177,7 @@ public static partial class WikiBuilder
     {
         var p = new WikiPage("mech/currency", Mechanics, "Tiền và các loại điểm") { Subtitle = "Lấy ở đâu, dùng làm gì" };
         p.Facts(
-            ("Bạc", "Rơi từ quái, thưởng phụ bản và nhiệm vụ. Mua thuốc, đạo cụ. Thiếu bạc thì tự lấy từ vàng, 1 vàng bằng 1.000 bạc."),
+            ("Bạc", $"Rơi từ quái, thưởng phụ bản và nhiệm vụ, đều gấp {GoldRate.Multiplier} lần map gốc. Mua thuốc, đạo cụ. Thiếu bạc thì tự lấy từ vàng, 1 vàng bằng 1.000 bạc."),
             ("Vàng", "Chuyển sinh, Phúc Lợi. Dùng cường hóa và chế tạo."),
             ("Chân khí", "Thưởng phụ bản và hoạt động. Nạp vào Đan Điền để lên cảnh giới Kinh Mạch."),
             ("Danh vọng", "Nhiệm vụ, boss. Là điều kiện nhận đồng hành và một số cửa hàng."),

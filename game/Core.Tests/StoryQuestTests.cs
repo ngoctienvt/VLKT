@@ -88,7 +88,7 @@ public class StoryQuestTests
         // cấp 50: Phạm Trọng Yêm / Khấu Chuẩn còn mở luôn bước 1 của Thân Thế Chi Mê và Hành Hiệp Trượng Nghĩa (lY = 0)
         Assert.Equal(1, env.Prog.Story.Step[1]);
         Assert.Equal(1, env.Prog.Story.Step[3]);
-        Assert.Equal(11 * 1300 + 20_000 + 2 * 1430, Bac(env.Inv));
+        Assert.Equal(4 * (11 * 1300 + 20_000 + 2 * 1430), Bac(env.Inv));
         Assert.Equal(13 * 400, env.Prog.DanhVong);
     }
 
@@ -105,7 +105,7 @@ public class StoryQuestTests
         Assert.Contains("tiêu diệt Lưu Manh: 30/30", r.Message);
         Assert.Equal(3, env.Prog.Story.Step[2]);
         // z_k chuỗi 2: lx = Fh + 100·3 = 1300 → 1690 bạc
-        Assert.Equal(1690, Bac(env.Inv));
+        Assert.Equal(4 * 1690, Bac(env.Inv));
         Assert.True(env.Hero.Exp > exp0 || env.Hero.Level > lv0);
     }
 

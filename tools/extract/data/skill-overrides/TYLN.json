@@ -77,9 +77,11 @@
           "sources": {
             "damage": "jass:zcu/zcW/ruq8f channel 1.5s (haste), r=250wc3 (3.91m), 10 đợt 1.0s độc sát (30+5L)*Nội công + Ot + VWL(lk); proc *1.3",
             "linhDieu": "jass:zcu (30+5L)×GetHeroInt+Ot+VWL(lk): VWL cộng qua ActiveLinhDieu trong Strike",
-            "matTich": "jass:zcW uO Sqe=10+qo"
+            "matTich": "jass:zcW uO Sqe=10+qo",
+            "timing": "jass:ruq8f mỗi 1 s gắn độc zcf, độc đánh sau 1 s nữa"
           },
-          "dotPotentialKind": "NoiCong"
+          "dotPotentialKind": "NoiCong",
+          "delay": 2
         }
       ],
       "cast": {
@@ -142,7 +144,7 @@
           "statScale": 1.4,
           "statScalePerLevel": 0.6,
           "waves": 4,
-          "waveInterval": 0.2,
+          "waveInterval": 0.21875,
           "procs": [
             {
               "name": "Lưu Thủy Vô Tình",
@@ -158,7 +160,7 @@
             "matTich": "jass:zd0 W9 độc đòn cuối qd×Int+Ot+VWL; uO DeJ×(1+qo%)",
             "vwz": "jass:xmn7 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
           },
-          "delay": 0.2,
+          "delay": 0.21875,
           "procFinalWaveOnly": true,
           "elementFromLinhDieu": true,
           "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
@@ -388,7 +390,7 @@
             "kind": "point",
             "model": "TYLN_effect16.mdl",
             "anchor": "target",
-            "at": 0
+            "at": 0.625
           },
           {
             "kind": "hit",
@@ -433,7 +435,8 @@
           "sources": {
             "damage": "jass:zOb r=250wc3 (3.91m), z8y(7+3L) (L1=1000%), ngũ hành VWH, Thanh Mộc Điêu ×1.3 cả sát thương lẫn độc; proc giảm 30% chính xác & né tránh 10s",
             "matTich": "jass:zOb W9 DMO=qd% → zOw z8m(OF) 10s; uO uP×(1+qo%)",
-            "vwz": "jass:zOb VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
+            "vwz": "jass:zOb VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)",
+            "timing": "jass:got8 20 flaj, tâm là chỗ mục tiêu đang đứng; mục tiêu chết thì không nổ"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Moc",
@@ -476,7 +479,9 @@
           "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
           "bonusVsTargetBuffMult": 1.1,
           "bonusVsTargetBuffMultPerLevel": 0.02,
-          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14",
+          "delay": 0.625,
+          "stopWhenTargetDies": true
         }
       ],
       "cast": {
@@ -760,7 +765,7 @@
             "model": "TYLN_effect13.mdl",
             "anchor": "target",
             "at": 0,
-            "every": 0.1667,
+            "every": 0.1875,
             "repeat": 6
           },
           {
@@ -778,7 +783,7 @@
           "statScalePerLevel": 1.2,
           "radius": 3.28,
           "waves": 6,
-          "waveInterval": 0.1667,
+          "waveInterval": 0.1875,
           "procs": [
             {
               "name": "Thanh Tuyền Điệp Phi",
@@ -791,7 +796,8 @@
           "sources": {
             "damage": "jass:zFD/zF6/hR1f5 channel 0.6s (haste), 6 đợt 0.1667s, r=210wc3 (3.28m), z8y(2.8+1.2L) (L1=400%); proc *2.0; Qk=VWH, Hỏa Diễm Điêu (f4) ×1.3",
             "matTich": "jass:zF6 W9 QZ=210+30qd; hR1f5 uO Q3+=qo% mỗi đợt",
-            "vwz": "jass:hR1f5 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)"
+            "vwz": "jass:hR1f5 VrK(…×VWz) → zwv: mục tiêu có B043 (hào quang Phong Hoa Thiên Diệp) thì ×(1.1+.02×cấp ô 14 của người đánh)",
+            "timing": "jass:hR1f5 .1667 trừ flaj → 6 flaj"
           },
           "elementFromLinhDieu": true,
           "linhDieuBonusElement": "Hoa",
@@ -799,7 +805,8 @@
           "bonusVsTargetBuff": "debuff_tyln_phong_hoa",
           "bonusVsTargetBuffMult": 1.1,
           "bonusVsTargetBuffMultPerLevel": 0.02,
-          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14"
+          "bonusVsTargetBuffLevelSkill": "thuy_yen_ln_14",
+          "delay": 0.1875
         }
       ],
       "cast": {

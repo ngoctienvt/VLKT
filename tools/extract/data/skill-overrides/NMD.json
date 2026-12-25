@@ -701,7 +701,7 @@
       ],
       "passiveMods": [],
       "sources": {
-        "note": "Dư Âm Nhiễu Lương Công: +0,5 giây duy trì mỗi cấp cho 6 cầm khúc (NMD02/04/06/09/11/12), mô hình bằng durationWavesSeconds/durationBonusSkillId. Giảm F9 theo DtG chưa port."
+        "note": "Dư Âm Nhiễu Lương Công: +0,5 giây duy trì mỗi cấp cho 6 cầm khúc (NMD02/04/06/09/11/12), mô hình bằng durationWavesSeconds/durationBonusSkillId. DtG (rút F9) là của ô 3 Khúc Nghệ Tinh Thông (SongTimeReducePct), không thuộc chiêu này."
       }
     },
     "8": {

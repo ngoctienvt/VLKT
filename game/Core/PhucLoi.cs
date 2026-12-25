@@ -55,9 +55,9 @@ public static class PhucLoiRules
 
     public static string Describe(int tier)
     {
-        if (tier == 0) return $"{UiTextFormatter.Number(ExperienceRate.Of(2L * RepeatableQuestConst.DF))} kinh nghiệm, 40 vàng, 15 Mảnh Thiên Thạch, 5 Thần Hành Tán";
+        if (tier == 0) return $"{UiTextFormatter.Number(ExperienceRate.Of(2L * RepeatableQuestConst.DF))} kinh nghiệm, {GoldRate.Of(40)} vàng, 15 Mảnh Thiên Thạch, 5 Thần Hành Tán";
         var g = Gifts[tier - 1];
-        var l = new List<string> { $"{g.StoneQty} {StoneName(g.Stone)}", $"{g.Gold} vàng", $"{UiTextFormatter.Number(g.SuMon * SuMonRules.EarnRate)} cống hiến sư môn" };
+        var l = new List<string> { $"{g.StoneQty} {StoneName(g.Stone)}", $"{UiTextFormatter.Number(GoldRate.Of(g.Gold))} vàng", $"{UiTextFormatter.Number(g.SuMon * SuMonRules.EarnRate)} cống hiến sư môn" };
         if (g.HiepNghia > 0) l.Add($"{PointRate.Of(g.HiepNghia)} hiệp nghĩa");
         if (g.CongTrang > 0) l.Add($"{UiTextFormatter.Number(PointRate.Of(g.CongTrang))} công trạng");
         l.Add($"{UiTextFormatter.Number(g.GuildFund)} ngân quỹ bang hội");

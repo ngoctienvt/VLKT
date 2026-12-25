@@ -228,13 +228,35 @@ public class JassCombatCoreTests
     private static BuffDefinition Stun(double sec = 2) => new() { Id = "stun", IsDebuff = true, Duration = sec, Control = ControlStatus.Stun };
 
     [Fact]
-    public void Control_BossAndFullImmunityAreImmune()
+    public void Control_FullImmunityIsImmune()
     {
-        Assert.Null(ControlResistRules.Resolve(Victim(boss: true), Stun(), new Random(1)));
+        Assert.Null(ControlResistRules.Resolve(Victim(s => s.ControlImmunePct = 100, boss: true), Stun(), new FixedRandom(0.999)));
         Assert.Null(ControlResistRules.Resolve(Victim(s => s.ControlImmunePct = 100), Stun(), new Random(1)));
         Assert.Null(ControlResistRules.Resolve(Victim(s => s.SlowImmunePct = 100),
             new BuffDefinition { Id = "s", IsDebuff = true, Duration = 2, Control = ControlStatus.Slow }, new Random(1)));
         Assert.NotNull(ControlResistRules.Resolve(Victim(s => s.SlowImmunePct = 100), Stun(), new Random(1)));
+    }
+
+    [Theory]
+    [InlineData(ControlStatus.Stun)]
+    [InlineData(ControlStatus.Seal)]
+    [InlineData(ControlStatus.Root)]
+    [InlineData(ControlStatus.Slow)]
+    [InlineData(ControlStatus.Wounded)]
+    [InlineData(ControlStatus.Confuse)]
+    public void Control_BossResistsExactlyNinetyPercent(ControlStatus kind)
+    {
+        var def = new BuffDefinition { Id = "cc", IsDebuff = true, Duration = 3, Control = kind };
+        Assert.Null(ControlResistRules.Resolve(Victim(boss: true), def, new FixedRandom(0.8999)));
+        var landed = ControlResistRules.Resolve(Victim(boss: true), def, new FixedRandom(0.9001));
+        Assert.Equal(kind, landed!.Control);
+        Assert.Equal(3.0, landed.Duration, 6);
+    }
+
+    /// <summary>Mọi lần lăn đều ra cùng một giá trị, để kiểm đúng ngưỡng tỉ lệ.</summary>
+    internal sealed class FixedRandom(double value) : Random
+    {
+        public override double NextDouble() => value;
     }
 
     [Fact]

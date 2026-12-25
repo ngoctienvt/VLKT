@@ -157,7 +157,7 @@ public sealed partial class CombatWorld
             BaseStats = new CombatStats
             {
                 MaxHp = hp, NgoaiCong = type.Damage, NgoaiPhong = armor, NoiPhong = armor, BaseAttackCooldown = type.AttackCooldown,
-                TocChay = type.MoveSpeed, ControlImmunePct = def.ControlImmune ? 100 : 0,
+                TocChay = type.MoveSpeed, ControlImmunePct = def.ControlImmunePct,
             },
         };
         Register(pet);

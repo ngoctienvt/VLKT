@@ -165,7 +165,7 @@ public sealed class ConLonSkillRulesTests
     }
 
     [Fact]
-    public void AttackedHolderMayStunAttackerButNotBoss()
+    public void AttackedHolderMayStunAttacker_BossResistsNinetyPercent()
     {
         var holder = Caster();
         holder.Buffs.Apply(new BuffDefinition { Id = "huyen_phong", Duration = 180, AttackerStunChance = 1, AttackerStunSeconds = 2 }, "hero");
@@ -173,8 +173,11 @@ public sealed class ConLonSkillRulesTests
         var boss = Dummy("boss", 1, 0); boss.IsBoss = true;
         Assert.NotNull(AttackedReactionRules.OnAttacked(mob, holder, new Random(1)));
         Assert.False(mob.Buffs.CanAttack);
-        Assert.Null(AttackedReactionRules.OnAttacked(boss, holder, new Random(1)));
+        // AttackerStunChance = 1 nên ngưỡng duy nhất là 90% kháng của boss.
+        Assert.Null(AttackedReactionRules.OnAttacked(boss, holder, new JassCombatCoreTests.FixedRandom(0.8999)));
         Assert.True(boss.Buffs.CanAttack);
+        Assert.NotNull(AttackedReactionRules.OnAttacked(boss, holder, new JassCombatCoreTests.FixedRandom(0.9001)));
+        Assert.False(boss.Buffs.CanAttack);
     }
 
     [Fact]

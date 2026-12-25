@@ -41,7 +41,7 @@ public sealed record RebirthReward(int Tier, int Gold, int GuildFund, Dictionary
 
     internal bool Grant(ProgressionState state, Inventory inv, ContentDatabase db, out string message)
     {
-        if (Gold <= 0 || GuildFund <= 0 || inv.Gold > long.MaxValue-Gold || state.GuildFund > long.MaxValue-GuildFund)
+        if (Gold <= 0 || GuildFund <= 0 || inv.Gold > long.MaxValue-GoldRate.Of(Gold) || state.GuildFund > long.MaxValue-GuildFund)
         { message = "Không thể cộng vàng hoặc ngân quỹ."; return false; }
         foreach (var (id,count) in Rewards)
         {
@@ -52,9 +52,9 @@ public sealed record RebirthReward(int Tier, int Gold, int GuildFund, Dictionary
             { message = "Số lượng vật phẩm vượt giới hạn chồng."; return false; }
         }
         foreach (var (id,count) in Rewards) inv.AddItem(id,count);
-        inv.Gold += Gold;
+        inv.Gold += GoldRate.Of(Gold);
         state.GuildFund += GuildFund;
-        message = $"{Gold} vàng, {GuildFund:N0} ngân quỹ bang hội, "
+        message = $"{GoldRate.Of(Gold)} vàng, {GuildFund:N0} ngân quỹ bang hội, "
             + string.Join(", ",Rewards.Select(x=>$"{x.Value} {db.Items[x.Key].Name}"));
         return true;
     }

@@ -435,6 +435,7 @@ public sealed class DropTable
         return (res.Silver, res.Items);
     }
 
+    /// <summary>Tung bảng rơi. Bạc và vàng trả về đã nhân <see cref="GoldRate.Multiplier"/>.</summary>
     public DropRollResult RollDetailed(double luckStat, Random rng, double dropRateMul = 1.0, double currencyMul = 1.0, int effectiveCs = 0, int playerCount = 1, DungeonInstance? dungeon = null, bool? stageClear = null, string owner = "")
     {
         double clampedRateMul = Math.Max(0.0, dropRateMul);
@@ -449,7 +450,7 @@ public sealed class DropTable
             {
                 int lo = Math.Max(0, MinSilver);
                 int hi = Math.Max(lo, MaxSilver);
-                silver = (int)Math.Round((rng.Next(lo, hi + 1) + SilverPerChuyenSinh * Math.Max(0, effectiveCs)) * clampedCurrencyMul);
+                silver = GoldRate.Of((int)Math.Round((rng.Next(lo, hi + 1) + SilverPerChuyenSinh * Math.Max(0, effectiveCs)) * clampedCurrencyMul));
             }
         }
 
@@ -461,7 +462,7 @@ public sealed class DropTable
             {
                 int lo = Math.Max(0, MinGold);
                 int hi = Math.Max(lo, MaxGold);
-                gold = (int)Math.Round(rng.Next(lo, hi + 1) * clampedCurrencyMul);
+                gold = GoldRate.Of((int)Math.Round(rng.Next(lo, hi + 1) * clampedCurrencyMul));
             }
         }
 

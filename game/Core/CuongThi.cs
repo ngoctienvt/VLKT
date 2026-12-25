@@ -97,7 +97,8 @@ public sealed class SummonPetDef
     /// <summary>0 = không hết hạn.</summary>
     public double Lifetime { get; set; }
     public bool Invulnerable { get; set; }
-    public bool ControlImmune { get; set; }
+    /// <summary>Tỉ lệ (%) kháng khống chế và đẩy lùi (fT). Oán Hồn: 90, bản gốc miễn hẳn.</summary>
+    public double ControlImmunePct { get; set; }
     /// <summary>Chủ chết thì thú biến mất ngay (ihs3 của Địa Ngục Thi Vương: VjQ(V2J)).</summary>
     public bool DiesWithOwner { get; set; }
     /// <summary>Mật tịch: máu ×HpMult (zBS qd ô 10), sát thương đòn ×AttackMult (zcg qd ô 10, tB0c qo ô 13).

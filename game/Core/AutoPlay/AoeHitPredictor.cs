@@ -147,7 +147,7 @@ public static class AoeHitPredictor
     {
         double r = 0;
         foreach (var e in sk.Effects)
-            if (IsArea(e) && e.Shape == SkillShape.TargetCircle) r = Math.Max(r, e.Radius);
+            if (IsArea(e) && e.Shape == SkillShape.TargetCircle) r = Math.Max(r, e.Radius + e.RingReach);
         return r;
     }
 
@@ -159,7 +159,7 @@ public static class AoeHitPredictor
             if (IsArea(e))
                 r = Math.Max(r, e.Shape switch
                 {
-                    SkillShape.TargetCircle => e.Radius + e.CenterForward + e.MissileStartOffset + Math.Max(1, e.Waves) * e.WaveAdvance,
+                    SkillShape.TargetCircle => e.Radius + e.RingReach + e.CenterForward + e.MissileStartOffset + Math.Max(1, e.Waves) * e.WaveAdvance,
                     SkillShape.SelfCircle => e.Radius,
                     _ => e.Length + e.LineWidth / 2,
                 });
@@ -207,6 +207,11 @@ public static class AoeHitPredictor
     private static void MarkFirstContact(SkillEffectDef e, double ox, double oz, double dx, double dz, double ax, double az,
         IReadOnlyList<(double X, double Z)> spots, Span<bool> struck)
     {
+        if (e.OnHitAtMissileCenter && e.SampleMissileDisc && e.TravelSpeed * e.MissileInterval > 0)
+        {
+            MarkDiscExplosion(e, ox, oz, dx, dz, spots, struck);
+            return;
+        }
         int first = -1;
         double nearest = double.PositiveInfinity;
         for (int k = 0; k < spots.Count; k++)
@@ -238,6 +243,30 @@ public static class AoeHitPredictor
             if (double.Hypot(spots[k].X - spots[first].X, spots[k].Z - spots[first].Z) <= blast) struck[k] = true;
     }
 
+    // Find the first discrete disc that touches an enemy, including off-axis contacts.
+    private static void MarkDiscExplosion(SkillEffectDef e, double ox, double oz, double dx, double dz,
+        IReadOnlyList<(double X, double Z)> spots, Span<bool> struck)
+    {
+        double step = e.TravelSpeed * e.MissileInterval;
+        double radius = e.LineWidth / 2, head = double.PositiveInfinity;
+        foreach (var (x, z) in spots)
+        {
+            double side = (z - oz) * dx - (x - ox) * dz;
+            if (Math.Abs(side) > radius) continue;
+            double along = (x - ox) * dx + (z - oz) * dz;
+            double half = Math.Sqrt(radius * radius - side * side);
+            double tick = Math.Max(1, Math.Ceiling((along - half - e.MissileStartOffset) / step));
+            double contact = Math.Min(e.Length, e.MissileStartOffset + tick * step);
+            if (Math.Abs(contact - along) <= half) head = Math.Min(head, contact);
+        }
+        if (!double.IsFinite(head)) return;
+        foreach (var child in e.OnHit)
+            if (child.Shape == SkillShape.TargetCircle && child.TargetTeam == TargetTeam.Enemy)
+                for (int k = 0; k < spots.Count; k++)
+                    if (double.Hypot(spots[k].X - ox - head * dx, spots[k].Z - oz - head * dz) <= child.Radius)
+                        struck[k] = true;
+    }
+
     private static bool Hits(SkillEffectDef e, double ox, double oz, double dx, double dz, double ax, double az, double px, double pz)
     {
         if (e.SpreadEven)
@@ -251,6 +280,12 @@ public static class AoeHitPredictor
             return false;
         }
         if (e.CenterForward > 0) (ax, az) = (ox + dx * e.CenterForward, oz + dz * e.CenterForward);
+        if (e.RingCentres.Count > 0)
+        {
+            foreach (var (hx, hz) in e.CentresAround(ax, az))
+                if (SkillHitShapeResolver.Inside(e, ox, oz, dx, dz, hx, hz, px, pz)) return true;
+            return false;
+        }
         if (e.WaveAdvance > 0)
         {
             for (int w = 0; w < Math.Max(1, e.Waves); w++)

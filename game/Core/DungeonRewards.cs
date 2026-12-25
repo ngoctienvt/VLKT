@@ -77,8 +77,8 @@ public static class DungeonRewards
                 Give(inventory, EquipmentEnhanceLogic.StoneThienThachId, count);
                 return $"+{count} Thiên Thạch";
             case 2:
-                inventory.Gold += 40;
-                return "+40 Vàng";
+                inventory.Gold += GoldRate.Of(40);
+                return $"+{GoldRate.Of(40)} Vàng";
             default:
                 EventItemRules.GiveChanKhi(player, 40000);
                 return $"+{UiTextFormatter.Number(PointRate.Of(40000))} Chân Khí";

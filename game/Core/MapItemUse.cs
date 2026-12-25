@@ -69,8 +69,7 @@ public static class MapItemUse
                 }
                 else if (rng.Next(2) == 0)
                 {
-                    int silver = rng.Next(4000, 6001);
-                    env.GiveBac(silver);
+                    long silver = env.GiveBac(rng.Next(4000, 6001));
                     message = $"+{silver:N0} bạc.";
                 }
                 else
@@ -96,7 +95,7 @@ public static class MapItemUse
                 break;
             case >= 209 and <= 214:
                 env.GiveBac(2 * RepeatableQuestConst.FZ);
-                message = "Nhận 20 vàng.";
+                message = $"Nhận {GoldRate.Of(20)} vàng.";
                 break;
             case >= 250 and <= 267:
                 var spirit = GearSpirit.Apply(env.Inv, id, rng);

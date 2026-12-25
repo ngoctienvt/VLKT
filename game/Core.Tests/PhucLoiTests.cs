@@ -38,7 +38,7 @@ public class PhucLoiTests
         var env = Env(p, 40);
         Assert.True(PhucLoiRules.Claim(env, 1).Ok);
         Assert.False(PhucLoiRules.Claim(env, 1).Ok);
-        Assert.Equal((20L, 2000, 400, 5000L), (env.Inv.Gold, p.SuMonPoints, p.HiepNghia, (long)p.GuildFund));
+        Assert.Equal((80L, 2000, 400, 5000L), (env.Inv.Gold, p.SuMonPoints, p.HiepNghia, (long)p.GuildFund));
         Assert.Equal(20, env.Inv.Bag.Single(i => i.ItemId == EquipmentEnhanceLogic.StoneManhId).Quantity);
         Assert.Equal(1, env.CountItem(136));
         Assert.Contains("Lịch Duyệt cấp 3", PhucLoiRules.Blocker(p, 40, 3));
@@ -71,7 +71,7 @@ public class PhucLoiTests
         Assert.False(PhucLoiRules.Claim(env, 0).Ok);
         p.Repeatable.TanThuStage = TanThuRules.FinalStage;
         Assert.True(PhucLoiRules.Claim(env, 0).Ok);
-        Assert.Equal(40, env.Inv.Gold);
+        Assert.Equal(160, env.Inv.Gold);
         Assert.Equal(15, env.Inv.Bag.Single(i => i.ItemId == EquipmentEnhanceLogic.StoneManhId).Quantity);
         Assert.Equal(5, env.CountItem(352));
     }

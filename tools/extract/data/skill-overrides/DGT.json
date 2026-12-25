@@ -1117,7 +1117,7 @@
             "kind": "attach",
             "model": "DGT_caster.mdl",
             "anchor": "origin",
-            "hold": 3
+            "hold": 4
           },
           {
             "kind": "hit",
@@ -1138,7 +1138,7 @@
             "id": "buff_dgt_bich_nguyet",
             "name": "Bích Nguyệt Phi Tinh",
             "isDebuff": false,
-            "duration": 3,
+            "duration": 4,
             "modifiers": [
               {
                 "source": "buff_dgt_bich_nguyet",
@@ -1169,18 +1169,20 @@
           "sources": {
             "damage": "jass:zny/vpkv 6 nhịp mỗi 0.5s z8U(2.8+1.2L) (L1=400%), r=$FA=250wc3=3.90625m",
             "kinhMachNx30": "jass:vpkv Vle=.15×Nx[30] → VrA(lu, Vle, 2.5) = zqH: ×min(2.5, 1+Vle×giáp×.01)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "timing": "jass:vpkv bộ đếm 16 flaj, đòn 1..6 tại 0.5..3.0 s"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "delay": 0.5
         },
         {
           "kind": "AoE",
           "damageKind": "Physical",
-          "shape": "SelfCircle",
+          "shape": "TargetCircle",
           "statScale": 21,
           "statScalePerLevel": 9,
           "radius": 3.90625,
-          "delay": 3,
+          "delay": 4,
           "followCaster": true,
           "procs": [
             {
@@ -1200,15 +1202,19 @@
                     "value": -0.2
                   }
                 ]
-              }
+              },
+              "victimRepeats": 6,
+              "victimRepeatInterval": 1
             }
           ],
           "sources": {
             "damage": "jass:zny/vpkv Phi Tinh Quyết z8U(21+9L) (L1=3000%), r=$FA=250wc3=3.90625m",
             "kinhMachNx30": "jass:vpkv Vle=.15×Nx[30] → VrA(lu, Vle, 2.5) = zqH: ×min(2.5, 1+Vle×giáp×.01)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "timing": "jass:vpkv bước 8 (4.0 s) tâm +150wc3 theo hướng mặt; znU 6 đòn mỗi 1 s bằng sát thương Phi Tinh Quyết"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "centerForward": 2.34375
         }
       ],
       "cast": {
@@ -1224,7 +1230,9 @@
             "every": 0.3125,
             "count": 11
           }
-        ]
+        ],
+        "steerSeconds": 4,
+        "steerSpeed": 9
       },
       "sources": {
         "vfx": "jass:vpkv DGT_caster.mdl + TLVT_target1.mdl",

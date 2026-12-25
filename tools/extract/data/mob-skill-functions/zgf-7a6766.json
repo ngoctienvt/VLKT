@@ -15,7 +15,7 @@
     "launchFacingJitterDeg": 15,
     "length": 9.375,
     "lineWidth": 4.6875,
-    "travelSpeed": 15.0,
+    "travelSpeed": 15,
     "sampleMissileDisc": true,
     "hitBuffs": [
       {
@@ -30,18 +30,13 @@
   },
   "vfx": [
     {
-      "kind": "sweep",
+      "kind": "launch",
       "model": "NDTH_attack_thuongthan.mdl",
       "from": "caster",
       "distance": 9.375,
-      "speed": 15.0,
+      "speed": 15,
       "heightOffset": 0.78125,
-      "scale": 1,
-      "angles": [
-        0
-      ],
-      "anglesRelative": true,
-      "at": 0.1
+      "scale": 1
     }
   ],
   "sources": {

@@ -143,7 +143,7 @@ public class CoreTests
 
         var dt = new DropTable { Id = "t1", MinSilver = 10, MaxSilver = 20, Entries = { new DropEntry { ItemId = "gem_atk_1", BaseChance = 1.0 } } };
         var (silver, items) = dt.Roll(0, new Random(42));
-        Assert.InRange(silver, 10, 20);
+        Assert.InRange(silver, 40, 80);
         Assert.Single(items);
     }
 

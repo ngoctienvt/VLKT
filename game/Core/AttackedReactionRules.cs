@@ -4,7 +4,7 @@ namespace VLKT.Core;
 
 /// <summary>
 /// Phản ứng khi một thực thể bị đánh thường (sự kiện "bị công kích" của map gốc).
-/// Buff có AttackerStunChance (vd. Huyền Phong Triền Ý) có thể làm choáng kẻ đánh; Thủ Lĩnh miễn khống chế.
+/// Buff có AttackerStunChance (vd. Huyền Phong Triền Ý) có thể làm choáng kẻ đánh; Thủ Lĩnh kháng 90% (ControlResistRules).
 /// </summary>
 public static class AttackedReactionRules
 {
@@ -34,7 +34,6 @@ public static class AttackedReactionRules
                 if (rng.NextDouble() * 100.0 <= an.ChanceBase + an.ChancePerLevel * lv) victim.AddNoKhi(an.Gain);
             }
         }
-        if (attacker.IsBoss) return null;
         // 2. Phản ứng choáng ngược kẻ đánh thường (vd. Huyền Phong Triền Ý).
         foreach (var b in victim.Buffs.ActiveBuffs)
         {

@@ -602,6 +602,7 @@ public partial class MainController : Node3D
                 Net.RunBossMeterHostSmoke();
             }
 #endif
+            Net.Difficulty = GameDifficulty.Find(cmdArgs.FirstOrDefault(a => a.StartsWith("do-kho="))?["do-kho=".Length..]);
             if (Net.HostRoom(dedicated: true) != Error.Ok) GetTree().Quit(1);
         }
     }
@@ -713,7 +714,7 @@ public partial class MainController : Node3D
         };
         var timer = new Timer { WaitTime = 0.5, Autostart = true };
         AddChild(timer);
-        int ticks = 0;
+        int ticks = 0, lastProgress = 0, observedCasts = 0;
         bool started = false;
         double fpsMin = 1e9, fpsSum = 0; int fpsN = 0;
         timer.Timeout += () =>
@@ -730,7 +731,10 @@ public partial class MainController : Node3D
                 return;
             }
             bool done = cmdArgs.Contains("stress") ? Net.StressDone : Net.LastCastAll is { Done: true };
-            if (!done && ticks < 2400) return;
+            // The timeout guards a stalled run. Large rosters can take longer than 1200 simulated seconds.
+            if (Net.LastCastAll is { } active && active.Total > observedCasts)
+                (observedCasts, lastProgress) = (active.Total, ticks);
+            if (!done && ticks - lastProgress < 2400) return;
             var r = Net.LastCastAll;
             GD.Print($"[CASTALL_VFX] castEvents={_vfxDirector.CastEventsSeen} skillsWithCast={_vfxDirector.CastSkillIds.Count} spawned={_vfxDirector.SpawnedTotal} modelsLoaded={_vfxDirector.Library.LoadedCount} modelsMissing={_vfxDirector.Library.MissingCount} missing={string.Join(',', _vfxDirector.Library.MissingNames)}");
             if (fpsN > 0) GD.Print($"[CASTALL_FPS] min={fpsMin:F0} avg={fpsSum / fpsN:F0} samples={fpsN}");
@@ -839,12 +843,18 @@ public partial class MainController : Node3D
 
     /// <summary>Cú nhấn chuột phải hiện tại bắt đầu trong thế giới (không bị HUD nuốt), mới cho giữ chuột để chạy.</summary>
     private bool _rightPressStartedInWorld;
+    private double _nextSteeringAim;
     private readonly VLKT.Core.MoveOrderThrottle _holdMoveThrottle = new();
 
     public override void _Process(double delta)
     {
         float dt = (float)delta;
         _holdMoveThrottle.Tick(delta);
+        if (Net.SteeringActive && LocalSeconds >= _nextSteeringAim && MouseGround() is { } aim)
+        {
+            Net.SendSteeringAim(aim.X, aim.Z);
+            _nextSteeringAim = LocalSeconds + 1.0 / 32;
+        }
 
         // Smooth 60+ FPS interpolation, ground height clamping, crisp rotation, and foot-matched walk speed
         float posAlpha = 1f - Mathf.Exp(-22f * dt);
@@ -1380,7 +1390,7 @@ public partial class MainController : Node3D
 
             if (kind != "L")
             {
-                var ctx = new VLKT.Presentation.OverheadContext(_localPeerKey, _selectedEntityId, HoverKey, _localLevel, _localPos);
+                var ctx = new VLKT.Presentation.OverheadContext(_localPeerKey, _selectedEntityId, HoverKey, _localLevel, _localPos, Net.LocalSession?.Progression.ChuyenSinh ?? 0);
                 VLKT.Presentation.ActorOverhead.Update(node, kind, key, name, level, chuyenSinh, hp, maxHp, isBoss, ctx, element);
                 if (kind == "P") VLKT.Presentation.ActorOverhead.SetRank(node, f.Length > 17 && int.TryParse(f[17], out int rank) ? rank : 0);
                 if (key == _localPeerKey) UpdateLocalOverheadExtras(node);

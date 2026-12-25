@@ -636,8 +636,9 @@
           {
             "kind": "point",
             "model": "CBQ_caster1.mdl",
-            "anchor": "target",
-            "at": 0
+            "anchor": "caster",
+            "at": 0,
+            "forwardOffset": 1.5625
           },
           {
             "kind": "hit",
@@ -665,7 +666,8 @@
           ],
           "sources": {
             "damage": "jass:qRp7i/dlw20/zd3 offset 100wc3, r=200wc3 (3.125m), z8U(7+3L) (L1=1000%), zzQ(30, 1.0s); proc *1.7 + 100% Stun 2s",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "timing": "jass:zd3 tâm +100wc3 theo hướng thi triển"
           },
           "hitBuffs": [
             {
@@ -678,7 +680,8 @@
             }
           ],
           "armorCompensationFactor": 0.5,
-          "element": "VoHe"
+          "element": "VoHe",
+          "centerForward": 1.5625
         }
       ],
       "cast": {
@@ -1038,7 +1041,8 @@
           "travelSpeed": 15,
           "sources": {
             "damage": "jass:fjjt/nfk4z/zEM/zvtn 17 đạo r=300wc3, vjns=1500wc3 (23.44m), z8U(2.8+1.2L) (L1=400%), VrA(0.5) bỏ qua 50% ngoại phòng, aS=true, zz3 Hỏa (+50% non-boss)",
-            "flight": "jass:nfk4z/zEM/zvtn 30wc3/flaj, 50 bước; bộ đếm .15 dài 5 flaj; hướng lệch GetRandomInt(-3,3)×7°"
+            "flight": "jass:nfk4z/zEM/zvtn 30wc3/flaj, 50 bước; bộ đếm .15 dài 5 flaj; hướng lệch GetRandomInt(-3,3)×7°",
+            "snapshot": "jass:fjjt tính z8U trước khi zEP cộng Bc, nên 18 chưởng không hưởng Kháng Long Hữu Hối"
           },
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
@@ -1049,27 +1053,30 @@
           "launchFromCastOrigin": true,
           "launchFacingJitterDeg": 21,
           "launchFacingJitterStepDeg": 7,
-          "delay": 0.15625
+          "delay": 0.15625,
+          "ignoreCasterBuffId": "khang_long_huu_hoi"
         },
         {
           "kind": "Projectile",
           "damageKind": "Physical",
           "element": "Hoa",
           "shape": "Line",
-          "statScale": 8.4,
-          "statScalePerLevel": 3.6,
+          "statScale": 16.8,
+          "statScalePerLevel": 7.2,
           "lineWidth": 12.5,
           "length": 23.4375,
           "delay": 3.15625,
           "travelSpeed": 15,
           "sources": {
-            "damage": "jass:nfk4z/zEM đạo thứ 18: r=400wc3, x3 (zEM có thêm *2 khi Fj==1; mô tả ghi x3)",
-            "flight": "jass:nfk4z SNP=1 ở nhịp thứ 20 (100 flaj), đúng hướng thi triển"
+            "damage": "jass:nfk4z ×3, zEM Fj==1 ×2, r=400wc3",
+            "flight": "jass:nfk4z SNP=1 ở nhịp thứ 20 (100 flaj), đúng hướng thi triển",
+            "snapshot": "jass:fjjt tính z8U trước khi zEP cộng Bc, nên 18 chưởng không hưởng Kháng Long Hữu Hối"
           },
           "ignoreDodge": true,
           "nonBossDamageMult": 1.5,
           "ignoreDefensePct": 0.5,
-          "sampleMissileDisc": true
+          "sampleMissileDisc": true,
+          "ignoreCasterBuffId": "khang_long_huu_hoi"
         }
       ],
       "cast": {
@@ -1118,7 +1125,15 @@
           "caoCap": true,
           "scale": 0.01
         }
-      ]
+      ],
+      "descriptionFix": {
+        "replace": [
+          [
+            "x3 lần",
+            "x6 lần"
+          ]
+        ]
+      }
     },
     "14": {
       "tags": [

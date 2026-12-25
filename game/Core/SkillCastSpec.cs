@@ -39,6 +39,8 @@ public sealed class AnimStepDef
 /// </summary>
 public sealed class SkillCastSpec
 {
+    public double SteerSeconds { get; set; }
+    public double SteerSpeed { get; set; }
     public bool RequiresMount { get; set; }
     /// <summary>&gt; 0: quay đầu bắn ra sau lưng, sau chừng này giây thì quay mặt lại hướng cũ (<see cref="RearShotRules"/>).</summary>
     public double RearTurnSeconds { get; set; }

@@ -21,6 +21,9 @@ public partial class OverheadName : Node3D
 
     public string Text { get; set; } = "";
     public Color Color { get; set; } = Colors.White;
+    /// <summary>Nhãn nền màu đứng sau tên (chuyển sinh của quái phụ bản); rỗng = không có.</summary>
+    public string Tag { get; set; } = "";
+    public Color TagColor { get; set; } = Colors.White;
     public bool IsBoss { get; set; }
     /// <summary>Quái Tinh Anh: chữ to hơn quái thường, xếp ưu tiên sau boss.</summary>
     public bool IsElite { get; set; }

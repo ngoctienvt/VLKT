@@ -160,13 +160,13 @@ public class NpcServiceRewardsTests
         env.Prog.HiepNghia = 4_000;
         Assert.True(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
         Assert.False(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
-        Assert.Equal(20_000, Bac(env.Inv));
+        Assert.Equal(80_000, Bac(env.Inv));
         Assert.Equal(20, Count(env.Inv, EquipmentEnhanceLogic.StoneManhId));
         Assert.Equal(10_000, env.Prog.GuildFund);
         env.Prog.HiepNghia = 180_000;
         for (int i = 0; i < 8; i++) Assert.True(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
         Assert.False(NpcServiceRewards.ClaimGuildWelfare(env).Ok);
-        Assert.Equal(540_000, Bac(env.Inv));                    // 20+30+…+100 vàng
+        Assert.Equal(2_160_000, Bac(env.Inv));                    // (20+30+…+100 vàng) × 4
         Assert.Equal(50, Count(env.Inv, EquipmentEnhanceLogic.StoneManhId));
         Assert.Equal(70, Count(env.Inv, EquipmentEnhanceLogic.StoneThienThachId));
         Assert.Equal(70, Count(env.Inv, EquipmentEnhanceLogic.StoneTinhThachId));
@@ -197,11 +197,11 @@ public class NpcServiceRewardsTests
         NpcServiceRewards.RecordYeuThapFloor(env.Prog, 9);
         NpcServiceRewards.RecordYeuThapFloor(env.Prog, 1);
         Assert.True(NpcServiceRewards.ClaimYeuThap(env, _ => false).Ok);
-        Assert.Equal((6_000L, 200, 48_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
+        Assert.Equal((24_000L, 200, 48_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
         Assert.Equal(1, Count(env.Inv, "it396"));
         Assert.Equal(1, Count(env.Inv, "it442"));
         Assert.True(NpcServiceRewards.ClaimYeuThap(env, id => id == "it450").Ok);
-        Assert.Equal((36_000L, 2000, 224_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
+        Assert.Equal((144_000L, 2000, 224_000L), (Bac(env.Inv), env.Prog.DanhVong, env.Prog.ChanKhi));
         Assert.Equal(1, Count(env.Inv, "it398"));
         Assert.Equal(0, Count(env.Inv, "it450"));   // đã dùng Thánh Kinh tầng 9
         Assert.False(NpcServiceRewards.ClaimYeuThap(env, _ => false).Ok);

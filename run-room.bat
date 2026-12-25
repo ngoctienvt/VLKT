@@ -8,5 +8,5 @@ dotnet build game\VLKT.csproj -v q || (pause & exit /b 1)
 echo Giu cua so nay de duy tri phong. Vao game nhu khach qua 127.0.0.1 hoac Radmin VPN.
 set "DOTNET_GCgen0size=0x2000000"
 set "DOTNET_GCgen0MaxBudget=0x2000000"
-"%GODOT%" --headless --path game -- host-dedicated
+"%GODOT%" --headless --path game -- host-dedicated %*
 if errorlevel 1 pause

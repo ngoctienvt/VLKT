@@ -219,9 +219,9 @@ public static class StoryQuestRules
         int v = ei + 1;
         SetStep(env, chain, v);
         long lx = StepSilver(chain, v);
-        env.GiveBac((long)(lx * 1.3));
+        long bac = env.GiveBac((long)(lx * 1.3));
         env.GiveDanhVong(100);
-        env.Say($"Bạn nhận được {lx} bạc");
+        env.Say($"Bạn nhận được {bac} bạc");
     }
 
     /// <summary>Bảng lx trong z_k (v = bước sau khi tăng).</summary>

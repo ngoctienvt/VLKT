@@ -160,7 +160,7 @@ Khóa là số nguyên lưu trong `cO`. Nhãn lấy từ bảng hiển thị c�
 | `OO` (74) / `oQ` (75) | Độc sát gây ra % / kháng độc | `TiLeDocSatPct` / `KhangDocPct` |
 | `Ot` | Độc sát cộng thẳng (DMAK Tâm Nhãn / Tôi Độc, NDTH Vạn Độc, NDCS Bách Cổ / Huyết Đỉnh) | `DocSat` |
 | `os` | Tốc độ đặt bẫy (`2 / (1 + os + Bu*0.5)`, DMAK Hàm Sa Xạ Ảnh) | chưa có |
-| `DtG` | Rút ngắn thời gian xuất chiêu cầm khí (NMD Khúc Nghệ Tinh Thông) | chưa có |
+| `DtG` | Rút ngắn thời gian xuất chiêu cầm khí (NMD Khúc Nghệ Tinh Thông) | `SongTimeReducePct` |
 | `DI9` | Rút ngắn giãn cách nhịp vũ đạo (TYVT) | chưa có |
 | `Bt` (76) | Hiệu lực thuốc | `HieuLucThuocPct` |
 | `oe` (77) / `X6` (78) | Thời gian hỗ trợ tấn công / phòng thủ | `AttackBuffDurationPct` / `DefenseBuffDurationPct` |
@@ -196,6 +196,8 @@ Mọi hàm khống chế `zz?(nguồn, đích, tỉ lệ, giây)` cùng một kh
 - **Thực hiện:** dummy ability bắn lên mục tiêu: `WS` choáng "thunderbolt", `au` phong bế "silence", `aV` tê liệt "ensnare", `Mu` chậm "slow", `JY` thọ thương "drunkenhaze". Hiệu ứng buff mặc định của các ability này là VFX gốc.
 
 - **Không làm mới:** đích đang dính đúng loại đó thì lệnh mới bị bỏ (kiểm buff dummy trước khi bắn).
+
+**Lệch bản gốc (người dùng quyết định 2026-12-25):** boss không miễn hẳn mà kháng 90% (`ControlResistRules.BossControlImmunePct`), áp cho mọi loại trên, đẩy lùi, kéo và choáng ngược; lần nào lọt thì chịu đủ thời gian như quái thường. Buff fT 100 của boss (lúc lao) vẫn miễn hẳn. Oán Hồn `n003` cũng kháng 90% (`summonPet.controlImmunePct`) thay cho miễn nhiễm. Đổi chỗ với mục tiêu (`SwapWithTarget`) vẫn không tác dụng lên boss.
 
 Game áp toàn bộ khuôn này trong `ControlResistRules.Resolve` (gọi từ `CombatWorld.GiveBuff` và `AttackedReactionRules`). Tỉ lệ gốc của buff là `BuffDefinition.ControlRatePct` (mặc định 100). Khi khống chế không vào, phần DoT / chỉ số khác của buff vẫn gắn, chỉ bỏ khống chế (trong JASS sát thương chạy riêng).
 
@@ -386,7 +388,7 @@ Mã nằm ở `game/Core/CombatWorld.SkillRules.cs`, `CombatWorld.Cast.cs`, `Com
 ### 8.5 Khác biệt so với người chơi
 
 - Quái không có cấp kỹ năng theo ô; số là hằng hoặc theo độ khó.
-- Boss mang `IsBoss`: miễn khống chế (mục 3.10), không nhận ×1,5 của `zz3`, và không bị choáng ngược.
+- Boss mang `IsBoss`: kháng 90% khống chế, kể cả choáng ngược (mục 3.10, lệch bản gốc theo quyết định của người dùng), không nhận ×1,5 của `zz3`.
 - Đòn đánh thường của quái gọi `CombatWorld.ReactToBasicAttack`. Choáng ngược của Huyền Phong (`br6w9`, sự kiện bị công kích nên chỉ đòn đánh thường, đúng gốc) phát sự kiện `Buff` qua mạng. Client hiện `ThunderclapTarget` trên đầu cho mọi buff `stun*`.
 
 ## 9. Lệch và câu hỏi còn mở

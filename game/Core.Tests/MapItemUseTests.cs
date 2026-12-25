@@ -89,7 +89,7 @@ public class MapItemUseTests
                     var mods = env.Prog.GetProgressionModifiers().Where(x => x.Source == "nhan_sam_van_nam").ToList();
                     Assert.Equal(4, mods.Count);
                     Assert.All(mods,m => Assert.Equal(100,m.Value)); break;
-                case >= 209 and <= 214: Assert.Equal(20, env.Inv.Gold); break;
+                case >= 209 and <= 214: Assert.Equal(80, env.Inv.Gold); break;
                 case 323 or 324 or 394 or 395: Assert.Single(env.Prog.JianghuTomes); break;
                 case >= 355 and <= 357: Assert.Equal((id-354)*3,env.Prog.CraftResources.Values.Sum()); break;
                 case 358: Assert.Equal(40,env.Hero.Potentials.UnspentPoints); break;
@@ -271,7 +271,7 @@ public class MapItemUseTests
             Assert.Equal(books,env.CountItem(451));
             Assert.Equal(merit,env.Prog.HiepNghia);
             Assert.Equal(80000,env.Prog.DanhVong);
-            Assert.Equal(600,env.Inv.Gold);
+            Assert.Equal(2400,env.Inv.Gold);
             Assert.Equal(800,env.Prog.HoatBat);
             env.Prog.HiepNghia = 179999;
             for(int i=0;i<100;i++) TombBossSchedule.Award(env,flag);
@@ -300,7 +300,7 @@ public class MapItemUseTests
         for(int i=0;i<200;i++)
         {
             Assert.Single(pool.RollDetailed(0,rng).Items,x=>x.ItemId.StartsWith("dg_d") && x.ItemId.Contains("manh_long_chau"));
-            Assert.InRange(Db.DropTables["drop_ytlm_boss"].RollDetailed(0,rng).Silver,200,300);
+            Assert.InRange(Db.DropTables["drop_ytlm_boss"].RollDetailed(0,rng).Silver,800,1200);
             run = new DungeonInstance(Db.Dungeons["tu_quang_cac"]);
             Assert.True(run.JumpToStage(1));
             run.BeginCurrentStage(0,2);

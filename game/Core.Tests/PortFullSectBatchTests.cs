@@ -18,7 +18,7 @@ public class PortFullSectBatchTests
         var procs = Db.Skills.Values.Where(s => s.Id.StartsWith("thieu_lam_vt_"))
             .SelectMany(s => s.Effects).SelectMany(e => e.Procs).Select(p => p.ChanceBase).ToList();
         Assert.NotEmpty(procs);
-        Assert.Equal(11, procs.Count);
+        Assert.Equal(12, procs.Count);   // Văn Thù Xuất Vân Thối khai báo hai hiệu lực chung một lần lăn
         Assert.All(procs, c => Assert.Equal(12, c, 9));
     }
 

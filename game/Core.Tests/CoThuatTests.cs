@@ -19,7 +19,7 @@ public class CoThuatTests
         var mob = CombatTestKit.Dummy("m", 3, 0);
         mob.ChuyenSinh = hero.ChuyenSinh;
         var all = new List<CombatEntity> { hero, mob };
-        var w = new CombatWorld(Db.Skills, new Random(2)) { EntitySource = () => all };
+        var w = new CombatWorld(Db.Skills, new Random(2)) { EntitySource = () => all, Sink = { Difficulty = CombatTestKit.Unscaled } };
         w.Register(hero); w.Register(mob);
         var hits = new List<HitEntry>();
         w.OnStrike += r => hits.AddRange(r.Hits);
@@ -129,6 +129,7 @@ public class CoThuatTests
     public void ThiCo_TargetDealingDamage_TakesFlatReflect()
     {
         var (w, hero, mob, all, _) = World();
+        w.Sink.Difficulty = GameDifficulty.HiepKhach;   // phản đòn dùng hệ số thật
         Cast(w, hero, "ngu_doc_cs_07", mob);
         CombatTestKit.Run(w, hero, all.Skip(1), 2);
         Assert.True(Has(mob, "thi_co"));

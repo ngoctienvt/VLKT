@@ -159,7 +159,7 @@ public static partial class WikiBuilder
         {
             var r = BoPhiYenRules.Reward(1, new System.Random(0));
             c.AddKillReward(p, new WorldBossKillReward { Gear = r.Gear });
-            p.Facts(("Cả đội", $"{N(PointRate.Of(r.Party!.DanhVong))} danh vọng và {N(r.Party.Silver)} bạc nhân với bậc của boss"), ("Bậc của boss", "bằng cấp chuyển sinh của người triệu hồi"),
+            p.Facts(("Cả đội", $"{N(PointRate.Of(r.Party!.DanhVong))} danh vọng và {N(GoldRate.Of(r.Party.Silver))} bạc nhân với bậc của boss"), ("Bậc của boss", "bằng cấp chuyển sinh của người triệu hồi"),
                 ("Người triệu hồi", "thêm Thiên Thạch và hiệp nghĩa theo bậc"));
             return true;
         }
@@ -170,7 +170,7 @@ public static partial class WikiBuilder
         }
         if (c.Db.WorldBosses.CaoThu?.Entries.FirstOrDefault(e => e.BossUnitId == id) is not { } master || src.Group != GroupMaster)
         {
-            if (TombBosses.Contains(id)) p.Heading("Thưởng cho cả đội").Text($"{PointRate.Of(200)} danh vọng, 6.000 bạc, {HoatBatRules.TombBoss} hoạt bát và 10% cơ hội nhận {PointRate.Of(100)} hiệp nghĩa.");
+            if (TombBosses.Contains(id)) p.Heading("Thưởng cho cả đội").Text($"{PointRate.Of(200)} danh vọng, {N(GoldRate.Of(6000))} bạc, {HoatBatRules.TombBoss} hoạt bát và 10% cơ hội nhận {PointRate.Of(100)} hiệp nghĩa.");
             return false;
         }
         var rng = new System.Random(1);

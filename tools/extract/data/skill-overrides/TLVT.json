@@ -334,12 +334,12 @@
         {
           "kind": "AoE",
           "damageKind": "Internal",
-          "shape": "SelfCircle",
+          "shape": "TargetCircle",
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
           "radius": 3.75,
           "waves": 3,
-          "waveInterval": 0.125,
+          "waveInterval": 0.15625,
           "procs": [
             {
               "name": "Bát Bộ Cản Thiềm",
@@ -360,13 +360,16 @@
           "sources": {
             "damage": "jass:oVub z8y(2.1+0.9L) (L1=300%, L10=1110%), dr8b 3 đợt r=$F0=240wc3=3.75m, VrK(...,WV,SoH,fZ)",
             "proc": "jass:zFx/dr8b ysdc=L+7 cap80 → *1.5 + zzh(100%,2s)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "timing": "jass: tâm chốt trước mặt lúc ra chiêu; đòn ở flaj 1, 6, 11..."
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "centerForward": 1.875,
+          "delay": 0.03125
         }
       ],
       "cast": {
-        "targeting": "self",
+        "targeting": "facing",
         "anim": "Spell Two",
         "animSpeed": 1.5
       },
@@ -457,12 +460,12 @@
         {
           "kind": "AoE",
           "damageKind": "Internal",
-          "shape": "SelfCircle",
+          "shape": "TargetCircle",
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
           "radius": 2.1875,
           "waves": 4,
-          "waveInterval": 0.125,
+          "waveInterval": 0.15625,
           "procs": [
             {
               "name": "Vi Đà Phục Ma",
@@ -483,13 +486,16 @@
           "sources": {
             "damage": "jass:xJjdx z8y(2.1+0.9L) (L1=300%, L10=1110%), qNrs 4 đợt r=$8C=140wc3=2.1875m, VrK(...,WV,VLk,fZ)",
             "proc": "jass:zni/qNrs ysdc=L+7 cap80 → *1.7 + zz5(100%,2s)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "timing": "jass: tâm chốt trước mặt lúc ra chiêu; đòn ở flaj 1, 6, 11..."
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "centerForward": 1.5625,
+          "delay": 0.03125
         }
       ],
       "cast": {
-        "targeting": "self",
+        "targeting": "facing",
         "anim": "Spell One",
         "animSpeed": 2
       },
@@ -558,12 +564,11 @@
         {
           "kind": "AoE",
           "damageKind": "Internal",
-          "shape": "SelfCircle",
+          "shape": "TargetCircle",
           "statScale": 2.1,
           "statScalePerLevel": 0.9,
-          "radius": 5.3125,
-          "waves": 4,
-          "waveInterval": 0.125,
+          "radius": 4.0625,
+          "waves": 1,
           "procs": [
             {
               "name": "Thiên Sơn Phi Độ",
@@ -584,13 +589,53 @@
           "sources": {
             "damage": "jass:yJ6f9 z8y(2.1+0.9L) (L1=300%, L10=1110%), tA39u 4 đợt r=$154=340wc3=5.3125m, VrK(...,WV,VzY,fZ)",
             "proc": "jass:znV/tA39u ysdc=L+7 cap80 → *1.5 + zzh(100%,2s)",
-            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ"
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "timing": "jass:znV đòn đầu ngay lúc ra chiêu, r=260wc3, tâm +150wc3"
           },
-          "element": "VoHe"
+          "element": "VoHe",
+          "centerForward": 2.34375,
+          "sharedProcKey": "tlvt_van_thu"
+        },
+        {
+          "kind": "AoE",
+          "damageKind": "Internal",
+          "shape": "TargetCircle",
+          "statScale": 2.1,
+          "statScalePerLevel": 0.9,
+          "radius": 5.3125,
+          "waves": 3,
+          "waveInterval": 0.1875,
+          "procs": [
+            {
+              "name": "Thiên Sơn Phi Độ",
+              "chanceBase": 12,
+              "chancePerLevel": 1,
+              "chanceCap": 80,
+              "damageMultiplier": 1.5,
+              "targetBuff": {
+                "id": "wound_tlvt_van_thu",
+                "name": "Thọ thương",
+                "isDebuff": true,
+                "duration": 2,
+                "control": "Wounded",
+                "controlRatePct": 100
+              }
+            }
+          ],
+          "sources": {
+            "damage": "jass:yJ6f9 z8y(2.1+0.9L) (L1=300%, L10=1110%), tA39u 4 đợt r=$154=340wc3=5.3125m, VrK(...,WV,VzY,fZ)",
+            "proc": "jass:znV/tA39u ysdc=L+7 cap80 → *1.5 + zzh(100%,2s)",
+            "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",
+            "timing": "jass:tA39u 3 đòn ở flaj 6, 12, 18, r=340wc3"
+          },
+          "element": "VoHe",
+          "centerForward": 2.34375,
+          "sharedProcKey": "tlvt_van_thu",
+          "delay": 0.1875
         }
       ],
       "cast": {
-        "targeting": "self",
+        "targeting": "facing",
         "anim": "Spell Two",
         "animSpeed": 3.5
       },
@@ -611,7 +656,7 @@
       "comboOpenDelay": 0.09375,
       "matTich": [
         {
-          "path": "Effects[0].Radius",
+          "path": "Effects[1].Radius",
           "op": "add",
           "scale": 0.46875
         },
@@ -958,6 +1003,10 @@
     "11": {
       "descriptionFix": {
         "values": {
+          "0": {
+            "base": 126,
+            "perLevel": 540
+          },
           "1": {
             "base": 12,
             "perLevel": 1
@@ -994,7 +1043,7 @@
           "kind": "Projectile",
           "damageKind": "Internal",
           "shape": "Line",
-          "statScale": 12.6,
+          "statScale": 1.26,
           "statScalePerLevel": 5.4,
           "lineWidth": 6.25,
           "length": 6.25,
@@ -1019,7 +1068,7 @@
             }
           ],
           "sources": {
-            "damage": "jass:znr $4EC+$21C*L (12.6+5.4L, L1=1800%; lưu ý oc2vw trong map có lỗi gõ 1.26+5.4L), zcu2g r=$C8=200wc3 (rộng 6.25m), VrK(...,WV,Sqd,fZ)",
+            "damage": "jass:oc2vw z8y(1.26+5.4L), zcu2g r=200wc3",
             "proc": "jass:zcN ysdc=L+7 cap80 → *1.35",
             "armor": "jass:zcu2g OS=giáp mục tiêu, lx=min(2.5, 1+Sqo×OS×.01/(OS×.01+1)), Sqo=2 (zcN) → VrK(...,Sqd×lx)",
             "element": "jass:VrK(...,fZ) DAMAGE_TYPE_UNKNOWN: bIfx8 chỉ đổi DAMAGE_TYPE_NORMAL sang hệ người đánh (zq2), fZ giữ nguyên → zqi tính như Vô hệ",

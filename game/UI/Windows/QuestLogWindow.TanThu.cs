@@ -81,7 +81,7 @@ public partial class QuestLogWindow
         long exp = TanThuRules.RemainingExp(st);
         var rew = ScreenKit.Text(
             $"Thưởng còn lại: {UiTextFormatter.Number(exp)} kinh nghiệm, bạc và danh vọng mỗi bước, trang bị tân thủ, vũ khí môn phái, dược phẩm" +
-            (st.TanThuRewardGiven ? "." : "; hoàn thành nhận thêm 20 vàng, 10 mảnh thiên thạch, 5 Thần Hành Tán, 5 Bách Chuyển Đan, 5 Hội Thần Đan."),
+            (st.TanThuRewardGiven ? "." : $"; hoàn thành nhận thêm {GoldRate.Of(20)} vàng, 10 mảnh thiên thạch, 5 Thần Hành Tán, 5 Bách Chuyển Đan, 5 Hội Thần Đan."),
             VlktTheme.FontSmall, UiColors.GoldBright, false);
         rew.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _detailBox.AddChild(rew);

@@ -15,7 +15,7 @@
       ],
       "launchFacingJitterDeg": 180,
       "length": 13.75,
-      "travelSpeed": 10.0,
+      "travelSpeed": 10,
       "lineWidth": 3.125,
       "sampleMissileDisc": true,
       "hitBuffs": [
@@ -42,7 +42,7 @@
       ],
       "launchFacingJitterDeg": 180,
       "length": 13.75,
-      "travelSpeed": 10.0,
+      "travelSpeed": 10,
       "lineWidth": 3.125,
       "sampleMissileDisc": true,
       "hitBuffs": [
@@ -60,23 +60,28 @@
   ],
   "vfx": [
     {
-      "kind": "sweep",
+      "kind": "launch",
       "model": "AvengerMissile.mdl",
       "from": "caster",
       "distance": 13.75,
-      "speed": 10.0,
+      "speed": 10,
       "heightOffset": 1.5625,
-      "scale": 1,
-      "angles": [
-        0
-      ],
-      "anglesRelative": true,
-      "at": 0.58
+      "scale": 1
     },
     {
       "kind": "hit",
       "model": "AvengerMissile.mdl",
       "anchor": "chest"
+    },
+    {
+      "kind": "launch",
+      "model": "AvengerMissile.mdl",
+      "from": "caster",
+      "distance": 13.75,
+      "speed": 10,
+      "heightOffset": 1.5625,
+      "scale": 1,
+      "effectIndex": 1
     }
   ],
   "sources": {

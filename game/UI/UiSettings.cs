@@ -51,6 +51,21 @@ public static class UiSettings
         cfg.Save(Path);
     }
 
+    /// <summary>Chế độ chơi của lần mở phòng trước.</summary>
+    public static VLKT.Core.GameDifficulty ReadDifficulty()
+    {
+        var cfg = new ConfigFile();
+        return VLKT.Core.GameDifficulty.Find(cfg.Load(Path) == Error.Ok ? (string)cfg.GetValue("game", "difficulty", "") : null);
+    }
+
+    public static void SaveDifficulty(VLKT.Core.GameDifficulty difficulty)
+    {
+        var cfg = new ConfigFile();
+        cfg.Load(Path);   // giữ các mục khác
+        cfg.SetValue("game", "difficulty", difficulty.Id);
+        cfg.Save(Path);
+    }
+
     public static void Load()
     {
         Keybinds.Load();

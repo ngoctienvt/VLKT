@@ -226,7 +226,7 @@ public static class ExplorationRules
                 p.CraftResources[key] = have + ChestMaterials;
                 env.GiveBac(ChestSilver);
                 env.Inv.AddItem(DeathRules.ReviveItemId, RevivePillSources.PerHiddenChest);
-                message = $"Nhận {ChestSilver} bạc, {ChestMaterials} {materialName(skill.Key, tier)} và {RevivePillSources.PerHiddenChest} Hồi Sinh Đan.";
+                message = $"Nhận {GoldRate.Of(ChestSilver)} bạc, {ChestMaterials} {materialName(skill.Key, tier)} và {RevivePillSources.PerHiddenChest} Hồi Sinh Đan.";
                 break;
             case DiscoverySpot.Cave:
                 p.Exploration.Pages++;

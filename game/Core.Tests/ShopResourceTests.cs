@@ -484,7 +484,7 @@ public class ShopResourceTests
         Assert.False(Buy(116));
         InventoryCapacityTests.Fill(inv);
         Assert.True(Buy(115));
-        Assert.Equal(1010,inv.Gold);
+        Assert.Equal(1040,inv.Gold);
         Assert.Equal(8000,state.ChanKhi);
         Assert.False(Buy(115));
         foreach(int id in new[]{116,117,118}) Assert.True(Buy(id));
@@ -519,7 +519,7 @@ public class ShopResourceTests
         inv.MaxBagSlots=inv.Bag.Count;
         Assert.True(Buy(122));
         Assert.False(Buy(122));
-        Assert.Equal(3100,inv.Gold);
+        Assert.Equal(9400,inv.Gold);
         Assert.Equal(5040000,state.ChanKhi);
         Assert.Equal(84000,state.DanhVong);
         Assert.Equal(360000,state.GuildFund);
@@ -538,7 +538,7 @@ public class ShopResourceTests
             Assert.False(Buy(id));
         }
         Assert.True(inv.MaxBagSlots > 400);
-        Assert.Equal(4120,inv.Gold);
+        Assert.Equal(13480,inv.Gold);
         Assert.Equal(0,state.ChanKhi);
         Assert.Equal(760000,state.GuildFund);
         int Count(string id)=>inv.Bag.Single(i=>i.ItemId==id).Quantity;

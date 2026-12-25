@@ -22,6 +22,7 @@ public sealed class LiveSelfDto
     public long Gold { get; set; }
     /// <summary>Tốc độ chạy hiệu lực (đơn vị WC3) và có đi được không: máy khách dùng để dự đoán di chuyển.</summary>
     public double MoveSpeed { get; set; }
+    public bool IsSteering { get; set; }
     public bool CanMove { get; set; } = true;
     /// <summary>Việc đang làm có thanh tiến độ (thu thập, mở rương): nhãn rỗng = không làm gì.</summary>
     public string WorkLabel { get; set; } = "";
@@ -120,7 +121,8 @@ public static class LiveSelfSync
         Hp = e.CurrentHp, Mp = e.CurrentMp, NoKhi = e.NoKhi,
         Level = e.Level, Exp = e.Exp, Silver = e.Inventory?.Silver ?? 0, Gold = e.Inventory?.Gold ?? 0,
         MoveSpeed = e.GetEffectiveStats().EffectiveMoveSpeed,
-        CanMove = e.Buffs.CanMove && !e.IsDisplaced && !e.IsChanneling && !e.IsDancing && e.AnimState != FerryRide.AnimState && e.AnimState != SwordFlight.AnimState,
+        IsSteering = e.IsSteering,
+        CanMove = !e.IsSteering && e.Buffs.CanMove && !e.IsDisplaced && !e.IsChanneling && !e.IsDancing && e.AnimState != FerryRide.AnimState && e.AnimState != SwordFlight.AnimState,
     };
 
     /// <summary>Client: áp trạng thái sống lên thực thể gương (buff chỉ để hiển thị và tính chỉ số trong cửa sổ).</summary>

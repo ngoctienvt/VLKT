@@ -81,8 +81,7 @@ public partial class CoopNetworkManager
             case TuLinhRules.ThanhLongQua:
             {
                 inv.RemoveItem(def.Id, 1);
-                long bac = TuLinhRules.ThanhLongQuaBac(cs);
-                BuildRepeatableEnv(s).GiveBac(bac);
+                long bac = BuildRepeatableEnv(s).GiveBac(TuLinhRules.ThanhLongQuaBac(cs));
                 return $"Sử dụng Thanh Long Quả nhận được {bac / RepeatableQuestConst.Fh} lượng vàng.";
             }
             case TuLinhRules.HoaPhuongHoa:
@@ -142,7 +141,7 @@ public partial class CoopNetworkManager
         env.GiveItem(r.ExtraItem);
         env.GiveHoatBat(r.HoatBat);
         RefreshEntityModifiers(s);
-        return $"Độ phát triển: 5/5. Cây Tứ Linh đã trưởng thành, thu thập được thành quả! +{r.Bac / RepeatableQuestConst.Fh} lượng, +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{PointRate.Of(r.ChanKhi):N0} chân khí.";
+        return $"Độ phát triển: 5/5. Cây Tứ Linh đã trưởng thành, thu thập được thành quả! +{GoldRate.Of(r.Bac) / RepeatableQuestConst.Fh} lượng, +{ExperienceRate.Of(r.Exp):N0} kinh nghiệm, +{PointRate.Of(r.ChanKhi):N0} chân khí.";
     }
 }
 
@@ -172,6 +171,6 @@ public partial class CoopNetworkManager
         EventItemRules.GiveChanKhi(s.Progression, (long)r.ChanKhi);
         s.Progression.EarnPoint("su_kien", r.EventPoints);
         s.Progression.NguSacChiTinh += r.NguSacChiTinh;
-        return $"Nhận được phần thưởng Ngũ Sắc Thánh Hỏa: +{r.Bac / RepeatableQuestConst.Fh} lượng, +{PointRate.Of(r.ChanKhi):N0} chân khí, +{PointRate.Of(r.EventPoints)} điểm sự kiện, +1 Ngũ Sắc Chi Tinh.";
+        return $"Nhận được phần thưởng Ngũ Sắc Thánh Hỏa: +{GoldRate.Of(r.Bac) / RepeatableQuestConst.Fh} lượng, +{PointRate.Of(r.ChanKhi):N0} chân khí, +{PointRate.Of(r.EventPoints)} điểm sự kiện, +1 Ngũ Sắc Chi Tinh.";
     }
 }

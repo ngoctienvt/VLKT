@@ -37,8 +37,8 @@ public static class DungeonStageRewards
             switch (key)
             {
                 case "danh_vong": env.GiveDanhVong((int)amount); amount = PointRate.Of(amount); break;
-                case "exp": env.GiveExp(amount); amount = ExperienceRate.Of(amount); break;
-                case "bac": env.GiveBac(amount); break;
+                case "exp": amount = ExperienceRate.Of(env.GiveExp(amount)); break;
+                case "bac": amount = env.GiveBac(amount); break;
                 case "chan_khi": EventItemRules.GiveChanKhi(env.Prog, amount); amount = PointRate.Of(amount); break;
                 default:
                     amount = env.Prog.EarnPoint(key, GuildShop.DungeonPoints(env.Prog, key, (int)amount, now));

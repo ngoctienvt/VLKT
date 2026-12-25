@@ -47,7 +47,7 @@ public partial class CoopNetworkManager
             }
             After(0.5, () =>
             {
-                Expect("boss HP x1.6", boss.PartySize == 2 && Math.Abs(boss.GetEffectiveStats().MaxHp / soloHp - 1.6) < 1e-6);
+                Expect("boss HP x1.3", boss.PartySize == 2 && Math.Abs(boss.GetEffectiveStats().MaxHp / soloHp - 1.3) < 1e-6);
                 for (int i = 0; i < 20; i++) HandleMobKilled(players[0], boss);
                 ExpectDifferentLoot("world boss", players);
                 // Chỉ để lại đồ của một lần hạ có món trùng (món, chỗ) giữa hai người: máy khách sẽ báo lỗi nếu thấy bản của người kia.

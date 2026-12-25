@@ -10,8 +10,8 @@ public sealed partial class WikiContext
     {
         if (!Db.DropTables.TryGetValue(tableId, out var t)) return;
         var money = new List<string>();
-        if (t.MaxSilver > 0) money.Add($"{N(t.MinSilver)} đến {N(t.MaxSilver)} bạc" + (t.SilverChance < 1 ? $" (tỉ lệ {Pct(t.SilverChance)})" : ""));
-        if (t.MaxGold > 0 && t.GoldChance > 0) money.Add($"{N(t.MinGold)} đến {N(t.MaxGold)} vàng" + (t.GoldChance < 1 ? $" (tỉ lệ {Pct(t.GoldChance)})" : ""));
+        if (t.MaxSilver > 0) money.Add($"{N(GoldRate.Of(t.MinSilver))} đến {N(GoldRate.Of(t.MaxSilver))} bạc" + (t.SilverChance < 1 ? $" (tỉ lệ {Pct(t.SilverChance)})" : ""));
+        if (t.MaxGold > 0 && t.GoldChance > 0) money.Add($"{N(GoldRate.Of(t.MinGold))} đến {N(GoldRate.Of(t.MaxGold))} vàng" + (t.GoldChance < 1 ? $" (tỉ lệ {Pct(t.GoldChance)})" : ""));
         if (t.Entries.Count == 0 && money.Count == 0) return;
         page.Heading(heading);
         if (money.Count > 0) page.Text("Tiền: " + string.Join(", ", money) + ".");
@@ -49,8 +49,8 @@ public sealed partial class WikiContext
     {
         page.Heading("Phần thưởng");
         page.Facts(
-            ("Cả đội", r.Party is { } p ? $"{N(PointRate.Of(p.DanhVong))} danh vọng, {N(p.Silver)} bạc, {p.HoatBat} hoạt bát" : ""),
-            ("Người kết liễu", string.Join(", ", new[] { r.KillerSilver > 0 ? $"{N(r.KillerSilver)} bạc" : "" }
+            ("Cả đội", r.Party is { } p ? $"{N(PointRate.Of(p.DanhVong))} danh vọng, {N(GoldRate.Of(p.Silver))} bạc, {p.HoatBat} hoạt bát" : ""),
+            ("Người kết liễu", string.Join(", ", new[] { r.KillerSilver > 0 ? $"{N(GoldRate.Of(r.KillerSilver))} bạc" : "" }
                 .Concat(r.Stones.Select(s => $"{s.Min} đến {s.Max} {StoneName(s.Slot)}")).Where(s => s.Length > 0))));
         foreach (var g in r.Gear)
         {

@@ -3,7 +3,7 @@ using Godot;
 namespace VLKT.Presentation;
 
 /// <summary>Bối cảnh dùng chung để quyết định hiển thị trên đầu mọi actor trong một lượt cập nhật snapshot.</summary>
-public readonly record struct OverheadContext(string LocalKey, string SelectedKey, string HoverKey, int LocalLevel, Vector3 LocalPos);
+public readonly record struct OverheadContext(string LocalKey, string SelectedKey, string HoverKey, int LocalLevel, Vector3 LocalPos, int LocalChuyenSinh = 0);
 
 /// <summary>
 /// Tên, cấp và thanh máu trên đầu actor (đã dựng sẵn trong CreateActorVisual): chỉ cập nhật chữ, màu và độ hiện.
@@ -30,6 +30,14 @@ public static class ActorOverhead
         if (isElite) return EliteLook.NameColor; // map gốc: tên Tinh Anh xanh lam (qF)
         return level >= ctx.LocalLevel + 10 ? DangerColor : MobColor;
     }
+
+    /// <summary>Màu nhãn chuyển sinh: xanh khi ngang hoặc thấp hơn mình, cam khi hơn 1, đỏ khi hơn từ 2.</summary>
+    public static Color RebirthColor(int heroCs, int mobCs) => VLKT.Core.MobRebirthTag.DangerOf(heroCs, mobCs) switch
+    {
+        VLKT.Core.RebirthDanger.TooHigh => VLKT.UI.UiColors.Error,
+        VLKT.Core.RebirthDanger.Higher => VLKT.UI.UiColors.Warn,
+        _ => VLKT.UI.UiColors.JadeLight
+    };
 
     public static string NameText(string kind, string name, int level, int chuyenSinh)
     {
@@ -58,7 +66,10 @@ public static class ActorOverhead
         var lbl = node.GetNodeOrNull<OverheadName>(Interned.Path(OverheadName.NodeName));
         if (lbl != null)
         {
-            lbl.Text = NameText(kind, name, level, chuyenSinh);
+            bool tagged = kind == "M" && VLKT.Core.MobRebirthTag.InDungeon(key[2..], node.GlobalPosition.X, node.GlobalPosition.Z);
+            lbl.Text = NameText(kind, name, level, tagged ? 0 : chuyenSinh);
+            lbl.Tag = tagged ? VLKT.Core.MobRebirthTag.Overhead(chuyenSinh, isBoss) : "";
+            lbl.TagColor = RebirthColor(ctx.LocalChuyenSinh, chuyenSinh);
             lbl.Color = NameColor(kind, key, isBoss, level, ctx, elite);
             lbl.Element = element == VLKT.Core.ElementType.VoHe ? null : element;
             lbl.Highlighted = selected || hovered;

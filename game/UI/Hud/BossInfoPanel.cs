@@ -178,7 +178,7 @@ public partial class BossInfoPanel : PanelContainer
         box.AddChild(grid);
         string element = $"Hệ {UiTextFormatter.Element(a.Element)}. " + (strong.Count > 0 ? $"Đánh lợi nhất bằng hệ {string.Join(", ", strong)}." : "Không hệ nào có lợi thế.");
         box.AddChild(Wrapped(element, VlktTheme.FontTiny, UiColors.Good));
-        box.AddChild(Wrapped("Boss miễn nhiễm mọi trạng thái khống chế.", VlktTheme.FontTiny, UiColors.TextDim));
+        box.AddChild(Wrapped($"Boss kháng {ControlResistRules.BossControlImmunePct:0}% trạng thái khống chế.", VlktTheme.FontTiny, UiColors.TextDim));
         return box;
     }
 

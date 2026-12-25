@@ -50,7 +50,7 @@
     {
       "kind": "sweep",
       "model": "VDK_vodangkp.mdl",
-      "from": "host-launch",
+      "from": "caster",
       "angles": [
         0
       ],
@@ -58,7 +58,10 @@
       "heightOffset": 1.5625,
       "scale": 0.5,
       "distance": 18.75,
-      "speed": 15
+      "speed": 15,
+      "repeat": 50,
+      "every": 0.1,
+      "at": 0.1
     }
   ],
   "sources": {

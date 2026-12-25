@@ -241,7 +241,7 @@ public class ItemAndDungeonParityTests
         for (int n = 0; n < 200; n++)
         {
             var chest = Db.DropTables["drop_tk_chest"].RollDetailed(0, rng, effectiveCs: 4);
-            Assert.InRange(chest.Silver, 3900, 5900);
+            Assert.InRange(chest.Silver, 4 * 3900, 4 * 5900);
             var tmt = Db.DropTables["drop_tmt_boss_5"].RollDetailed(0, rng, effectiveCs: 5, playerCount: 3);
             Assert.Equal(2, tmt.Items.Count(x => x.ItemId.StartsWith("dg_a7_") || x.ItemId.StartsWith("dg_a8_")));
             Assert.InRange(tmt.Items.Single(x => x.ItemId == "dg_132_loi_ho_tinh_phach").Qty, 17, 26);

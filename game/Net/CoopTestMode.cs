@@ -253,9 +253,13 @@ public partial class CoopNetworkManager
             Combat!.ResetTransient();
             // Không mang vị trí sau lướt/đẩy lùi của chiêu trước sang phép thử kế tiếp.
             s.Entity.X = run.OriginX; s.Entity.Z = run.OriginZ;
+            var dummyElement = skill.TargetRequirements.Select(r => r.ElementIs).FirstOrDefault(e => e.HasValue)
+                ?? skill.Effects.Select(e => e.OnlyTargetElement ?? e.OnlyVsElement).FirstOrDefault(e => e.HasValue)
+                ?? new CombatStats().Element;
             foreach (var id in _dummyIds)
             {
                 var dummy = Mobs[id].entity;
+                dummy.BaseStats.Element = dummyElement;
                 dummy.CurrentHp = dummy.BaseStats.MaxHp;
                 dummy.X = dummy.HomeX; dummy.Z = dummy.HomeZ;
             }
@@ -272,6 +276,8 @@ public partial class CoopNetworkManager
             void OnSummoned(SummonRecord r, string phase) { if (r.SkillId == skill.Id && IsPetOutcome(phase)) run.PetOutcomes++; }
             run.PetOutcomes = 0;
             PrepareTestPet(s.Entity, skill, target.X, target.Z);
+            foreach (var opener in skill.RequiresComboFrom)
+                s.Entity.ComboWindows[opener] = (Combat.Time, Combat.Time + dt);
             Combat.OnStrike += OnStrike;
             Combat.OnSummon += OnSummoned;
             run.Total++;

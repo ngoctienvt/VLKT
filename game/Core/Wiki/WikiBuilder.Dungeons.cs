@@ -43,10 +43,11 @@ public static partial class WikiBuilder
             $"Mở Bản Đồ{c.Key("map")}, chọn phụ bản để vào. Nhiều phụ bản cũng vào được từ NPC.",
             $"Chơi nhiều người: khi một người đăng ký, những người khác có {DungeonInvite.WaitSeconds:0} giây để bấm Đồng ý. Ai từ chối hoặc không trả lời thì ở lại, người đã đồng ý vào chung.",
             "Người đã chuyển sinh thì chỉ xét cấp chuyển sinh, không xét cấp nhân vật (trừ nơi ghi rõ).",
-            "Độ khó theo người có chuyển sinh thấp nhất trong đội còn đủ điều kiện vào.",
+            "Độ khó mặc định theo người có chuyển sinh thấp nhất trong đội còn đủ điều kiện vào.",
+            "Người đăng ký có thể tự chọn độ khó trong Bản Đồ, từ chuyển sinh của mình trở xuống đến mức phụ bản yêu cầu. Cửu Tầng Yêu Tháp và khu mở không chọn được.",
             "Phụ bản có thêm ải mở theo chuyển sinh của đội. Thưởng trả ngay sau mỗi ải và tăng theo chuyển sinh.",
             "Hết giờ thì phụ bản kết thúc, thưởng của các ải đã qua vẫn giữ.",
-            "Mỗi người có phần đồ rơi riêng, không giành nhau. Đội càng đông, quái và boss càng nhiều sinh lực và đánh đau hơn.");
+            "Mỗi người có phần đồ rơi riêng, không giành nhau. Mỗi người thêm trong đội làm quái và boss tăng 30% sinh lực, sức đánh không đổi.");
         p.Heading("Danh sách");
         foreach (var d in all) p.Entry("", DungeonName(d), DungeonReq(d), DungeonSummary(d), DungeonId(d.Id));
         yield return p;
@@ -68,7 +69,7 @@ public static partial class WikiBuilder
     /// <summary>Tổng thưởng khi vượt hết các ải, từ chuyển sinh thấp nhất vào được tới chuyển sinh 12.</summary>
     private static (string, string)[] StageRewardRows(DungeonDefinition d)
     {
-        long Total(string key, int cs) => (key switch { "exp" => ExperienceRate.Multiplier, "danh_vong" or "chan_khi" => PointRate.Multiplier, _ => PointRate.For(key) }) * new DungeonInstance(d, cs, cs).ActiveStages.Sum(s => s.Rewards?.GetValueOrDefault(key)?.At(cs) ?? 0);
+        long Total(string key, int cs) => (key switch { "exp" => ExperienceRate.Multiplier, "danh_vong" or "chan_khi" => PointRate.Multiplier, "bac" => GoldRate.Multiplier, _ => PointRate.For(key) }) * new DungeonInstance(d, cs, cs).ActiveStages.Sum(s => s.Rewards?.GetValueOrDefault(key)?.At(cs) ?? 0);
         return d.Stages.SelectMany(s => s.Rewards?.Keys ?? Enumerable.Empty<string>()).Distinct()
             .Select(key => (key, low: Total(key, d.ReqChuyenSinh), high: Total(key, 12)))
             .Where(r => r.high > 0)

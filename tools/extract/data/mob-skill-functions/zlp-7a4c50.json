@@ -9,9 +9,9 @@
     "waves": 21,
     "wavesPerLevel": 0,
     "waveInterval": 0.12,
-    "delay": 0.12,
+    "delay": 0.46375,
     "scatterSquareHalf": 3.4375,
-    "scatterImpactDelay": 0.3125,
+    "scatterImpactDelay": 0.34375,
     "hitBuffs": [
       {
         "id": "stun_boss_zLP",
@@ -34,7 +34,9 @@
       "radius": 3.4375,
       "square": true,
       "scale": 1.25,
-      "heightOffset": 7.1875
+      "heightOffset": 7.1875,
+      "fallSeconds": 0.34375,
+      "upright": true
     },
     {
       "kind": "hit",
@@ -45,19 +47,62 @@
   "sources": {
     "timer": "jass:zLP V5a .12; P6=21+12*Fg",
     "scatter": "jass:qqap0 GetRandomReal(c7-220,c7+220), GetRandomReal(cZ-220,cZ+220)",
-    "impact": "jass:zLv P2=10; mD27w GroupEnumUnitsInRange r160; zzQ 100/1",
-    "vfx": "jass:Pl VDK_huyenvukiemtran.mdl; Pc BlinkCaster.mdl"
+    "impact": "jass:zLv P5=10; mD27w giảm trước rồi mới xét <0 nên chạm đất ở nhịp thứ 11 (11 × flaj 1/32 = 0,34375 s); GroupEnumUnitsInRange r160; zzQ 100/1",
+    "vfx": "jass:Pl VDK_huyenvukiemtran.mdl; Pc BlinkCaster.mdl",
+    "fall": "jass:zLv Z+460, mD27w −30/nhịp; chỉ SetSpecialEffectYaw 270 nên kiếm dựng đứng"
   },
   "perUnit": {
     "n05X.point": {
       "effect": {
         "waves": 33
-      }
+      },
+      "vfx": [
+        {
+          "kind": "scatter",
+          "model": "VDK_huyenvukiemtran.mdl",
+          "anchor": "target",
+          "repeat": 33,
+          "every": 0.12,
+          "at": 0.12,
+          "radius": 3.4375,
+          "square": true,
+          "scale": 1.25,
+          "heightOffset": 7.1875,
+          "fallSeconds": 0.34375,
+          "upright": true
+        },
+        {
+          "kind": "hit",
+          "model": "BlinkCaster.mdl",
+          "anchor": "target"
+        }
+      ]
     },
     "n0FF.point": {
       "effect": {
         "waves": 45
-      }
+      },
+      "vfx": [
+        {
+          "kind": "scatter",
+          "model": "VDK_huyenvukiemtran.mdl",
+          "anchor": "target",
+          "repeat": 45,
+          "every": 0.12,
+          "at": 0.12,
+          "radius": 3.4375,
+          "square": true,
+          "scale": 1.25,
+          "heightOffset": 7.1875,
+          "fallSeconds": 0.34375,
+          "upright": true
+        },
+        {
+          "kind": "hit",
+          "model": "BlinkCaster.mdl",
+          "anchor": "target"
+        }
+      ]
     }
   }
 }

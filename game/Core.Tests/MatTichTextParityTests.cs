@@ -55,9 +55,9 @@ public class MatTichTextParityTests
         Assert.Equal(Db.Skills["thieu_lam_tt_08"].Effects[0].Length + (6 + 200 / 30.0) * 30 / 64, ca.Length, 9);
         var dance = Mod("thuy_yen_09", Equip(16, 8)).ReactiveBuff!;
         Assert.Equal((500, 25), (dance.Buff.Modifiers[0].Value, dance.CooldownBase));
-        var ck = Mod("vo_dang_tg_10", Equip(8, 9)).Effects[0];
+        var ck = Mod("vo_dang_tg_10", Equip(8, 9)).Effects[1];
         Assert.Equal(17, ck.Procs[0].ChanceBase, 9);
-        Assert.Equal(Db.Skills["vo_dang_tg_10"].Effects[0].StatScale * 1.24, ck.StatScale, 9);
+        Assert.Equal(Db.Skills["vo_dang_tg_10"].Effects[1].StatScale * 1.24, ck.StatScale, 9);
         var slow = Mod("minh_giao_06", Equip(19, 5)).Effects[0].Buff!.Modifiers;
         Assert.Equal([StatKey.SlowImmunePct], slow.Select(m => m.Stat));
         Assert.Equal(3, Db.Skills["cai_bang_ty_06"].ReactiveBuff!.Buff.Duration);

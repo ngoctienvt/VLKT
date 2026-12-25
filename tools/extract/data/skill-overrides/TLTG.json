@@ -183,7 +183,7 @@
           "sources": {
             "buffMods": "jass:zdB z8C(24+3L) (L1=27, L10=54)",
             "toggle": "jass:fUvv đang có SaY thì gỡ, không thì zdB; zdB không giới hạn thời gian (dùng 86400s), yid0p mỗi 32 nhịp (1s) nội lực > SaT=4L thì trừ, không thì tự tắt",
-            "reflect": "jass:mdsy (EVENT attacked, buff SaY): kẻ đánh trong $12C=300wc3 (4.6875m) → Vrq phản (30+12×SaQ)×GetHeroStr(Gân cốt)×lQpff(1)×eKg3(.6); bonus Xg và mật tịch qo (hồi 5%) chưa port",
+            "reflect": "jass:mdsy (EVENT attacked, buff SaY): kẻ đánh trong $12C=300wc3 (4.6875m) → Vrq phản (30+12×SaQ)×GetHeroStr(Gân cốt)×lQpff(1)×eKg3(.6); Xg và mật tịch qo xem sectGearXg, matTich",
             "matTich": "jass:zdB W9 z8A(qd); mdsy random<qo → z89(.05×máu tối đa)"
           },
           "buffTickMpCostBase": 0,
@@ -272,7 +272,7 @@
             "kind": "point",
             "model": "TLTG_buffcast1.mdl",
             "anchor": "target",
-            "at": 0.35
+            "at": 0.25
           }
         ]
       },
@@ -282,7 +282,6 @@
           "damageKind": "Physical",
           "shape": "TargetCircle",
           "dashDistance": 9.375,
-          "dashSeconds": 0.35,
           "dashDamages": true,
           "statScale": 7,
           "statScalePerLevel": 3,
@@ -296,7 +295,7 @@
               "chanceBase": 7,
               "chancePerLevel": 1,
               "chanceCap": 80,
-              "targetBuff": {
+              "selfBuff": {
                 "id": "buff_thieu_lam_xa_than_thanh_phat",
                 "name": "Xả Thân Thành Phật",
                 "isDebuff": false,
@@ -329,7 +328,9 @@
               "controlRatePct": 0
             }
           ],
-          "element": "VoHe"
+          "element": "VoHe",
+          "dashStep": 0.78125,
+          "dashSpeed": 25
         },
         {
           "kind": "Heal",
