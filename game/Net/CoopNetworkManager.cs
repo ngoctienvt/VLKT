@@ -1158,6 +1158,9 @@ public partial class CoopNetworkManager : Node
         // Bản lưu cũ có thể đứng trong tường mới (khối chặn đường của map): đẩy ra ô đi được gần nhất.
         (session.Entity.X, session.Entity.Z) = ResolveWalkablePos(session.Entity.X, session.Entity.Z);
         Sessions[peerId] = session;
+        // Trước Checkpoint, nếu không bản lưu đầu phiên sẽ ghi đè mất bậc Cương Thi.
+        EnsureCombatWorld();
+        Combat!.RestoreCuongThi(session.Entity, loaded?.CuongThiTier ?? 0);
         Checkpoint(session);
         return session;
     }

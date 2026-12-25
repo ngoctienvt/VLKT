@@ -44,6 +44,7 @@ public partial class CoopNetworkManager
     {
         if (s.IsDebugTestMode) return;
         var data = Capture(s);
+        data.CuongThiTier = Combat?.CuongThiTierOf(s.Entity) ?? 0;
         string snapshot = PersonalSave.Snapshot(data);
         if (!force && _checkpoints.GetValueOrDefault(s.PeerId) == snapshot) return;
         _checkpoints[s.PeerId] = snapshot;

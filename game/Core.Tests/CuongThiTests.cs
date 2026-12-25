@@ -52,6 +52,58 @@ public class CuongThiTests
     }
 
     [Fact]
+    public void SavedTier_BringsCuongThiBack_AtFullHp_WithCurrentSkillLevel()
+    {
+        var (w, hero, all, _) = World(thanPhap: 500, l6: 1);
+        Assert.Equal(0, w.CuongThiTierOf(hero));
+        w.AddCorpse(hero, CuongThiData.ByTier(1)!, 2, 0);
+        Raise(w, hero, all, 2.5, 0);
+        w.PetOf(hero, "cuong_thi")!.CurrentHp = 10;
+        var saved = SaveSystem.DeserializeAndMigrate(SaveSystem.Serialize(new CharacterSaveData { CuongThiTier = w.CuongThiTierOf(hero) }));
+        Assert.Equal(1, saved.CuongThiTier);
+
+        // Trị Tà Linh 0 vẫn gọi lại được: map gốc không xét khi tải nhân vật.
+        var (w2, back, _, _) = World(thanPhap: 0, l2: 10, l6: 1);
+        back.X = 7; back.Z = -3;
+        var pet = w2.RestoreCuongThi(back, saved.CuongThiTier);
+        Assert.Same(pet, w2.PetOf(back, "cuong_thi"));
+        Assert.Equal("n002", pet!.UnitTypeId);
+        Assert.Equal((7.0, -3.0), (pet.X, pet.Z));
+        Assert.Equal(95000, pet.GetEffectiveStats().MaxHp);
+        Assert.Equal(95000, pet.CurrentHp);
+        Assert.Equal(0.10, pet.GetEffectiveStats().MienDichPct, 6);
+        Assert.Equal(1, w2.CuongThiTierOf(back));
+    }
+
+    [Fact]
+    public void Restore_ReplacesLeftoverPet_AndOldSaveHasNone()
+    {
+        var (w, hero, _, _) = World(thanPhap: 500);
+        w.RestoreCuongThi(hero, 1);
+        w.AddCorpse(hero, CuongThiData.ByTier(1)!, 2, 0);
+        w.RestoreCuongThi(hero, 2);
+        Assert.Equal(2, w.CuongThiTierOf(hero));
+        Assert.Single(w.Summons);
+        Assert.Empty(w.Corpses);
+
+        int old = SaveSystem.DeserializeAndMigrate("{\"SaveVersion\":2}").CuongThiTier;
+        Assert.Equal(0, old);
+        Assert.Null(w.RestoreCuongThi(hero, old));
+        Assert.Empty(w.Summons);
+    }
+
+    [Fact]
+    public void SavedTier_IgnoresDeadPetAndOtherSummons()
+    {
+        var (w, hero, _, _) = World(thanPhap: 500);
+        w.RestoreCuongThi(hero, 3)!.CurrentHp = 0;
+        Assert.Equal(0, w.CuongThiTierOf(hero));
+        w.Summons.Clear();
+        w.Summons.Add(new CombatEntity { Id = "oan", OwnerId = hero.Id, UnitTypeId = "n003", PetKind = "cuong_thi", CurrentHp = 100 });
+        Assert.Equal(0, w.CuongThiTierOf(hero));
+    }
+
+    [Fact]
     public void NguThiThuat_RaisesOwnCorpse_WhenTaLinhEnough_OnlyOne()
     {
         var (w, hero, all, notes) = World(thanPhap: 500, l6: 1);
