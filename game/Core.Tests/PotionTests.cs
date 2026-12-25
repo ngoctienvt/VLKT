@@ -50,15 +50,31 @@ public class PotionTests
         Assert.Equal("pot_hp_2",Pick(true));
     }
     [Fact]
-    public void HighestRankRequiresBothLevelAndRebirthAndDeathStopsTicks()
+    public void RebirthKeepsTheReachedLevelForPotions()
+    {
+        bag.AddItem("pot_hp_2"); bag.AddItem("pot_hp_3"); bag.AddItem("pot_hp_4"); bag.AddItem("pot_mp_2"); bag.AddItem("pot_mp_3");
+        player.Level=40;
+        Assert.Null(PotionSlotRules.Pick(player,bag,Db.Items,true,""));
+        player.Level=100;
+        Assert.True(new ProgressionState().TryChuyenSinh(player,ChuyenSinhPath.Long,out _));
+        Assert.Equal(40,player.Level);
+        Assert.Equal("pot_hp_3",PotionSlotRules.Pick(player,bag,Db.Items,true,"")?.Id);
+        Assert.Equal("pot_mp_3",PotionSlotRules.Pick(player,bag,Db.Items,false,"")?.Id);
+        Assert.Contains("Cấp độ",Drink("pot_hp_4"));
+        Drink("pot_hp_3"); Drink("pot_mp_3");
+        player.Tick(1);
+        Assert.Equal(5001,player.CurrentHp);
+        Assert.Equal(1200,player.CurrentMp);
+    }
+    [Fact]
+    public void HighestRankRequiresRebirthAndDeathStopsTicks()
     {
         Assert.Equal(20,Db.Items.Values.Count(x=>x.Potion != null));
         bag.AddItem("map_item_274");
         player.Level=100; player.ChuyenSinh=7;
         Assert.Contains("Cấp độ",Drink("map_item_274"));
         player.Level=99; player.ChuyenSinh=8;
-        Assert.Contains("Cấp độ",Drink("map_item_274"));
-        player.Level=100; Drink("map_item_274");
+        Drink("map_item_274");
         player.Tick(1);
         Assert.Equal(28001,player.CurrentHp);
         player.CurrentHp=0; player.Tick(1);
