@@ -74,6 +74,7 @@ public partial class VfxLab
         var ctx = new VfxCastContext(_caster, Vector3.Zero, _casterScale, aim.Value, () => new[] { TargetPos }, HitActor: _targetActor);
         _player!.Begin(id, s, ctx, driveAnimation: true);
         BeginCompare(id, s, aim.Value);
+        ScheduleLaunches(id, s, aim.Value);
         ScheduleZoneStrikes(id, s, aim.Value);
         ScheduleVictimSteps(id, s, aim.Value);
         var spec = s.Cast;
@@ -144,6 +145,8 @@ public partial class VfxLab
     {
         if (_channelCast == 0 || _player == null) return false;
         var s = _channelSkill;
+        if (s?.Vfx.Steps.Any(t => t.Kind == "launch") == true && s.Cast?.HoldFromPulses != true)
+            _cancelledLaunches.Add(_channelCast);
         _player.Interrupt(_channelCast);
         _playerOrig?.Interrupt(_channelCast);
         _channelCast = 0; _channelSkill = null;

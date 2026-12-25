@@ -85,7 +85,7 @@ public sealed class VolleyPreset : GuPreset
         }
     }
 
-    private const string Tail = @"
+    internal const string Tail = @"
 shader_type spatial;
 render_mode blend_add, unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 uniform vec3 mid : source_color;

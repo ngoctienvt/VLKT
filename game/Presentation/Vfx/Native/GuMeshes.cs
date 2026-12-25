@@ -24,6 +24,12 @@ public static class GuMeshes
     public static ArrayMesh Fly => _fly ??= BuildFly();
     /// <summary>Bướm đêm: thân nhỏ, hai đôi cánh rộng.</summary>
     public static ArrayMesh Moth => _moth ??= BuildMoth();
+    /// <summary>Bướm phượng: cánh trước nhọn, cánh sau có đuôi én, râu dài.</summary>
+    public static ArrayMesh Butterfly => _butterfly ??= BuildButterfly();
+    private static ArrayMesh? _butterfly;
+    /// <summary>Dơi: thân lông ngắn, tai nhọn, đôi cánh màng khía răng cưa ở mép sau.</summary>
+    public static ArrayMesh Bat => _bat ??= BuildBat();
+    private static ArrayMesh? _bat;
     /// <summary>Một đốt rết kèm đôi chân; ghép nhiều đốt thành con rết.</summary>
     public static ArrayMesh Joint => _joint ??= BuildJoint();
     /// <summary>Một đốt tằm tròn mềm, không chân.</summary>
@@ -217,6 +223,45 @@ public static class GuMeshes
             b.Wing(new(0.08f, 0.05f, 0), fore, side, 0);
             b.Wing(new(-0.02f, 0.03f, 0), hind, side, 0.5f);
             b.Limb(new(0.26f, 0.03f, side * 0.03f), new(0.46f, 0.1f, side * 0.17f), 0.012f, 0.004f, Marked);
+        }
+        return b.Build();
+    }
+
+    private static ArrayMesh BuildButterfly()
+    {
+        var b = new Sketch();
+        b.Ball(new(-0.08f, 0, 0), new(0.3f, 0.05f, 0.05f), Body, 8, 6);
+        b.Ball(new(0.23f, 0.01f, 0), new(0.07f, 0.06f, 0.06f), Marked, 7, 4);
+        // Cánh trước hình tam giác, mũi vươn ra trước, mép ngoài hơi lõm; cánh sau tròn, có đuôi én. Hai cánh chồng nhau nên không tách thành bốn cánh hoa.
+        var fore = new Vector2[]
+        {
+            new(0.05f, 0.03f), new(0.24f, 0.3f), new(0.45f, 0.64f), new(0.58f, 0.92f), new(0.55f, 1.04f), new(0.4f, 1.01f),
+            new(0.2f, 0.88f), new(0.02f, 0.78f), new(-0.12f, 0.66f), new(-0.17f, 0.4f), new(-0.1f, 0.05f),
+        };
+        var hind = new Vector2[]
+        {
+            new(0.02f, 0.05f), new(0.02f, 0.34f), new(-0.02f, 0.6f), new(-0.16f, 0.72f), new(-0.32f, 0.69f), new(-0.45f, 0.56f),
+            new(-0.56f, 0.52f), new(-0.78f, 0.5f), new(-0.82f, 0.43f), new(-0.62f, 0.35f), new(-0.5f, 0.2f), new(-0.3f, 0.04f),
+        };
+        for (int side = -1; side <= 1; side += 2)
+        {
+            b.Wing(new(0.06f, 0.03f, 0), fore, side, 0);
+            b.Wing(new(-0.04f, 0.02f, 0), hind, side, 0.5f);
+            b.Limb(new(0.27f, 0.02f, side * 0.02f), new(0.52f, 0.12f, side * 0.2f), 0.008f, 0.004f, Marked);
+        }
+        return b.Build();
+    }
+
+    private static ArrayMesh BuildBat()
+    {
+        var b = new Sketch();
+        b.Ball(new(0, 0, 0), new(0.24f, 0.09f, 0.09f), Body, 7, 5);
+        b.Ball(new(0.24f, 0.03f, 0), new(0.1f, 0.09f, 0.08f), Body, 7, 4);
+        var wing = new Vector2[] { new(0.12f, 0.04f), new(0.24f, 0.4f), new(0.12f, 0.75f), new(-0.12f, 1.15f), new(-0.16f, 0.88f), new(-0.04f, 0.74f), new(-0.22f, 0.56f), new(-0.04f, 0.42f), new(-0.2f, 0.22f), new(-0.08f, 0.05f) };
+        for (int side = -1; side <= 1; side += 2)
+        {
+            b.Wing(new(0.02f, 0.03f, 0), wing, side, 0);
+            b.Limb(new(0.26f, 0.09f, side * 0.04f), new(0.25f, 0.22f, side * 0.08f), 0.03f, 0.004f, Body);
         }
         return b.Build();
     }

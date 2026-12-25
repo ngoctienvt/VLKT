@@ -91,10 +91,10 @@ public sealed class VfxModelLibrary
     };
 
     /// <summary>Tên model trong dữ liệu (CLTS_vanloi.mdl) → file glb.</summary>
-    public Node3D? Spawn(string modelName, Color tint)
+    public Node3D? Spawn(string modelName, Color tint, bool allowOverride = true)
     {
         if (string.IsNullOrEmpty(modelName)) return null;
-        if (Overrides != null)
+        if (allowOverride && Overrides != null)
         {
             var entry = Overrides.Resolve(modelName, UseOverrides, out string original);
             // Người gọi Spawn (buff, đạn, bẫy) tự giải phóng nút: preset duy trì thì giữ tới lúc đó thay vì tự tắt.

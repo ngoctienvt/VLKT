@@ -60,6 +60,8 @@ public partial class VfxLab
         AddChild(director);
         director.Setup(_content.Skills, raw, (_, _) => 0, id => id == boss.Id ? _caster : _targetActor,
             () => target.Id);
+        director.Library.UseOverrides = _lib.UseOverrides; // vfx-orig: xem chiêu bằng hình gốc của map
+        director.Library.Overrides = _lib.Overrides; // bảng của phòng thử nạp trước nên mới nhớ model gốc
         var labels = new FloatingTextPool();
         AddChild(labels);
         director.DirectHpLoss += (pos, pct) =>

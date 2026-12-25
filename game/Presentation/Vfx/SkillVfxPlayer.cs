@@ -357,7 +357,7 @@ public sealed class SkillVfxPlayer
                     TrackSong(cast);
                 }
                 else
-                    Attach(st.Model, st.Anchor, (float)st.Hold, c);
+                    Attach(st.Model, st.Anchor, (float)(st.Hold + st.HoldPerLevel * c.Level), c);
                 break;
             case "point":
                 if (cast.Skill.Effects.ElementAtOrDefault(st.EffectIndex)?.UsePreviousFacing == true && st.Face)
@@ -387,7 +387,8 @@ public sealed class SkillVfxPlayer
                 var dir = WorldDir(BaseDeg(c));
                 var center = SkillHitShapeResolver.WaveCenter(cast.Skill.Effects[st.EffectIndex], index,
                     c.CasterPos.X, c.CasterPos.Z, dir.X, dir.Z);
-                Place(st.Model, c.Ground?.Invoke(center.X, center.Z) ?? new Vector3((float)center.X, c.CasterPos.Y, (float)center.Z), st.Scale);
+                var step = Place(st.Model, c.Ground?.Invoke(center.X, center.Z) ?? new Vector3((float)center.X, c.CasterPos.Y, (float)center.Z), st.Scale);
+                step?.Preset?.SetDirection(dir);
                 break;
             case "scatter":
                 var points = c.Geometry?.Scatter;
@@ -621,7 +622,7 @@ public sealed class SkillVfxPlayer
         var fx = Spawn(step.Model, landing + Vector3.Up * (float)step.HeightOffset, -1);
         if (fx == null) return;
         fx.Scale = Vector3.One * (float)step.Scale;
-        if (step.Kind == "scatter") fx.RotationDegrees = new Vector3(90, 270, 0);
+        if (step.Kind == "scatter") fx.RotationDegrees = new Vector3(step.Upright ? 0 : 90, 270, 0);
         var tween = fx.CreateTween();
         tween.TweenProperty(fx, "global_position", landing, step.FallSeconds);
         tween.TweenCallback(Callable.From(fx.Destroy));

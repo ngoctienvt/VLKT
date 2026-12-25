@@ -293,6 +293,26 @@ void vertex() {
     v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
+// Tỉ lệ ngoài biên bản đồ (0..1) làm mượt trên 4x4 đỉnh lưới bằng B-spline bậc ba, đổi dần trong khoảng 8 m.
+float soft_boundary(vec2 grid) {
+    ivec2 base = ivec2(floor(grid));
+    vec2 f = fract(grid), g = 1.0 - f;
+    vec2 w[4];
+    w[0] = g * g * g / 6.0;
+    w[1] = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0;
+    w[2] = (4.0 - 6.0 * g * g + 3.0 * g * g * g) / 6.0;
+    w[3] = f * f * f / 6.0;
+    float sum = 0.0;
+    for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 4; i++) {
+            ivec2 at = clamp(base + ivec2(i - 1, j - 1), ivec2(0), ivec2(cells_x, cells_y));
+            int flags = int(round(texelFetch(tile_map, at, 0).a * 255.0));
+            sum += (flags & 24) != 0 ? w[i].x * w[j].y : 0.0;
+        }
+    }
+    return sum;
+}
+
 void fragment() {
     float fx = (v_world_pos.x - offset_x) / cell_size;
     float fy = (-v_world_pos.z - offset_y) / cell_size;
@@ -380,7 +400,11 @@ void fragment() {
     }
 
     // Biên bản đồ WC3 (cờ bit 3 và 4 ở cả 4 góc).
-    if (((f00 & f10 & f01 & f11) & 24) != 0) {
+    // Dưới nước trong, đường cắt theo ô lộ thành vạch thẳng giữa hồ, nên ở ô có nước phần tối loang dần và hơi uốn.
+    if (((f00 | f10 | f01 | f11) & 4) != 0) {
+        vec2 sway = vec2(value_noise(world_xz * 0.16 + 5.3), value_noise(world_xz * 0.16 + 61.7)) - 0.5;
+        albedo *= pow(0.12, soft_boundary(vec2(fx, fy) + sway * 2.2));
+    } else if (((f00 & f10 & f01 & f11) & 24) != 0) {
         albedo *= 0.12;
     }
 

@@ -37,7 +37,7 @@ Xem buff trong phòng thử: `debuffs=id,id` (lên mục tiêu), `buffs=id,id` (
 
 Đòn của đệ phải xem cả trong trận thật (phòng thử không chạy phần phản hồi trúng đòn của game): `Godot --path game -- mob-attack-smoke pets=n003,n002`, ảnh nằm ở `saves/mob-attack-smoke/pet_*.png`.
 
-Đo tốc độ khung: `Godot --path game res://VfxLab.tscn -- hero=minh_giao:tran_binh video bench=Q,W,E,R,T quality=High` (hoặc `Low`; `bench=none` đo nền trống).
+Đo tốc độ khung: `Godot --path game res://VfxLab.tscn -- hero=minh_giao:tran_binh video bench=Q,W,E,R,T quality=High` (hoặc `Low`; `bench=none` đo nền trống; thêm `bench-presets=<tên>*<số lượt mỗi giây>,…` để đo hình theo tên). So gốc với preset: `compare=<tệp> out=<thư mục>`, thêm `cancel-at=<giây>` để xem lúc bẫy sập hoặc trận bị phá.
 
 ## Không có hình dự phòng
 

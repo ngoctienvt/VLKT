@@ -26,6 +26,27 @@ public partial class VfxLab
         AddChild(beat);
     }
 
+    /// <summary>bench-presets=tên*số bản,…: mỗi giây dựng lại chừng đó bản của từng hình dựng sẵn, rải quanh gốc, như lúc nhiều người đánh dồn.</summary>
+    private void BenchPresets(string? list)
+    {
+        foreach (var part in (list ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var bits = part.Split('*');
+            int copies = bits.Length > 1 && int.TryParse(bits[1], out int n) ? Math.Max(1, n) : 1;
+            var entry = new VfxOverrideEntry { Kind = "preset", Preset = bits[0] };
+            int made = 0;
+            var pulse = new Timer { WaitTime = 1.0 / copies, Autostart = true };
+            pulse.Timeout += () =>
+            {
+                if (VLKT.Presentation.Vfx.Native.NativeVfxPresets.Effect(entry, 0) is not { } fx) return;
+                float a = made++ * 2.4f;
+                AddChild(fx);
+                fx.Position = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * (copies > 1 ? 3 : 0);
+            };
+            AddChild(pulse);
+        }
+    }
+
     private async void RunBench(string keys, string quality)
     {
         try
@@ -46,6 +67,7 @@ public partial class VfxLab
                     if (Spawn(st.Model, new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r), (float)st.Hold) is { } fx) { fx.Scale = Vector3.One * (float)st.Scale; live.Add(fx); }
                 }
             foreach (var song in skills.Where(s => s.Cast is { HoldFromPulses: true, PulseEffectIndex: >= 0 })) BenchSong(song);
+            BenchPresets(Arg("bench-presets"));
             int mobs = (int)Number("bench-mobs", 0);
             for (int i = 0; i < mobs; i++)
             {

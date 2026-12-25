@@ -8,6 +8,8 @@ Cú pháp `overrides.json` và danh sách preset nằm ở `vfx-custom/README.md
 | Nên | Không nên | Bài học đến từ |
 |---|---|---|
 | Ranh giới và mặt đất bằng vật có khối, ánh sáng thật, chất liệu (nứt, rêu, nước) | Vòng tròn, ấn chú phẳng dán xuống đất | Côn Lôn: "vòng tròn ở dưới lạ vậy, liên quan gì sét đâu" |
+| Thanh thoát: một hình chủ đạo rõ, tối đa một hai lớp phụ; chiêu Z chi tiết ở chính vật chủ đạo | Nhiều tia, hạt, vệt nhỏ chồng lên nhau | "nhiều tia nhỏ nhỏ trông hơi rối", "vẫn có vẻ thanh thoát, chứ ko rườm rà" |
+| Trận đồ là bản sắc của chiêu (bát quái, thái cực) thì giữ dưới đất, vẽ rõ, nền trong | Thay bằng kiếm, gió hay mực vì luật "không vòng tròn dưới đất" | "bát quái của võ đang cũng mất luôn rồi" |
 | Màu theo ngũ hành của chiêu và màu thật của chất liệu: sét là lam trắng | Phủ một màu môn phái lên tất cả; sét tím | Côn Lôn: "màu sét thành tím hết rồi" |
 | Va chạm nhẹ: rung camera rất ít, đèn và tia loé dịu | Loé trắng màn hình, rung mạnh | Côn Lôn: "impact hơi mạnh" |
 | Giữ model gốc đẹp và có hình cụ thể (3 kiếm quanh người, cờ trận), chỉ thêm lớp quanh nó | Thay bằng hình trừu tượng, đơn giản hơn bản gốc | Côn Lôn: "đơn giản hoá quá mức" |
@@ -56,7 +58,17 @@ Cú pháp `overrides.json` và danh sách preset nằm ở `vfx-custom/README.md
 | Đòn đánh của thú triệu hồi | kế thừa `PetStrikePreset` + mục `events` (`<mã thú>:attack`) | 19 Cương Thi, Oán Hồn, Quỷ Vương |
 | Buff trên thú triệu hồi | mục `buffs` với `wearer: "pet"` | Tà Hiệp D, S, F |
 | Đòn thường của boss dùng hình đòn thú | thêm `<mã boss>:attack` vào `events`; hình tự gom quanh người trúng (`Focused`) | 18 boss phong ấn được |
+| Kiếm thật bay, kiếm rơi cắm đất, kiếm khí bung | `RealSwordPreset`, `SwordBurstPreset` (`flying_sword`, `falling_sword`, `sword_burst_*`, `sword_contact`) | Cửu Tuyệt Kiếm Ma, Hạo Hãn Kiếm Tôn |
+| Vật lấy thẳng lưới và da từ model gốc (giáo, đao, sói, rồng, mõ, đá rêu) | `RelicMeshes.Batch`, `GuPreset.Relics` | `BossWeaponPresets`, `BossCreaturePresets`, `BossElementPresets` |
+| Vật bay tự đo quãng đường, tự tan ở đích | `TravelPreset` | sói, dơi, lốc, đá lửa, vành lửa |
+| Thái Cực, bát quái, mực loang; chữ Vạn, chuông vàng, trận Phật môn | `TaiChi`, `Dharma` | `BossSigilPresets`, `BossBuddhistPresets` |
+| Vầng hào quang tròn liền khối sau tượng | `Nimbus`, `DharmaPreset.Halos` | Dịch Cân Kinh, Tẩy Tủy Kinh, Như Lai Thần Chưởng, Vạn Tướng Thần Công |
+| Trận bát quái dưới chân (bám đất, sáng theo nhịp, quẻ bung ra khi nổ) | `BaguaPreset` | Bát Quái Kiếm Khí, Thái Cực Thần Công, Thượng Thanh Vô Cực Công |
 | Vệt chém, vuốt, luồng dịch bám quỹ đạo vũ khí | `SlashTrail` + `SlashLook` (bản rộng luôn xoay về máy quay) | Kiếm Vương, Hoàng Hổ Vương, Quỷ Vương |
+| Đòn tại chỗ, đòn bay, hình quanh người của chiêu thường | `StrikeSpec`, `BoltSpec`, `WardSpec` (`SchoolStrikePreset`, `SchoolBoltPreset`, `SchoolWardPreset`) + màu phái `SectTone` + vật `Motif` | 13 nhánh phái, `NativeVfxPresets.Sects*.cs` |
+| Tia, nứt, đá văng, khói cuộn, lửa thành lớp gọi một dòng | `GuPreset.Layers.cs` (`Beams`, `Radiate`, `Cracks`, `Debris`, `Billow`…) | chiêu thường và chiêu Z |
+| Sinh vật gốc còn nguyên hoạt hoạ, thay chất liệu | `RelicPuppet`; rồng dài uốn theo đường: `DragonBody` | chiêu Z, Bôn Lang Thương |
+| Bẫy đặt đất, sập thì nổ | `GroundTrapPreset` (gắn theo tên model bẫy trong mục `models`) | Đường Môn |
 | Dáng xác sống, xác mục dần | `UndeadLook`, `UndeadLookPreset` | Cương Thi |
 
 Preset đặt tên theo hình ảnh, không theo tên chiêu; `overrides.json` quyết định chiêu nào dùng preset nào.
@@ -101,6 +113,17 @@ Cách dùng: chuyển công thức hình và nhịp sang shader Godot, không ch
 - **Thu bán kính thì mọi thứ thấp theo:** chỉnh lại chiều cao riêng, không phóng cả preset.
 - **Đòn có hình riêng vẫn bị loá trắng:** khống chế đi kèm đòn bật thêm vòng và tia dùng chung. Gọi `BuffFeedback.HoldBursts` khi đòn đã có hình, vẫn giữ hào quang và tên trạng thái.
 - **Chiêu tác động lên thú mà không thấy gì:** hình phải nằm trên thú, không phải dưới chân người tung.
+- **Làm mới mà mất phong cách gốc:** hình gốc có vật cụ thể (kiếm, giáo, rồng, hoa sen…) thì bản mới phải giữ đúng vật, màu và cách chuyển động đó, không thay bằng vòng nổ hay lưỡi khí chung. Trước khi chọn preset, xem hình gốc bằng `mob-cast=<mã>.<chiêu> vfx-orig`, hoặc đặt gốc cạnh preset bằng `compare=<tệp> out=<thư mục>` của `VfxLab`.
+- **Rườm rà do cộng lớp:** mỗi lớp nhìn riêng thì đẹp, cộng lại thành rối. Khi soát, che từng lớp: bỏ đi mà chiêu vẫn đọc được thì bỏ hẳn.
+- **Giảm số lượng hạt là không đủ, phải thay bằng hình liền:** bớt từ 60 xuống 10 hạt thì mắt vẫn thấy vụn. Khung của môn phái đặt `GuPreset.Fleck = 0`: không hạt sáng, tia toả, đá văng, đốm khói. Hào quang là một đĩa liền (`Nimbus`), không phải nhiều nan rời. Nền mép vùng là cung khí hoặc vòm, không phải vệt dựng đứng.
+- **Vật thật hiện và tắt bằng độ trong, không tan bằng nhiễu:** kiểu tan `discard` theo nhiễu làm tượng và bàn tay rách thành mảnh. Dùng `Fade` ở `RelicMeshes.Batch` và `PuppetLook`.
+- **Cánh hoa, lông, lá:** ít mà to, đọc ra từng cánh.
+- **Khói lộ cạnh vuông:** nhiễu thấp đẩy khói chạm mép tấm. Shader nào méo bán kính bằng nhiễu thì phải nhân thêm mặt nạ theo bán kính thật.
+- **Lưới của Godot (`CylinderMesh`, `SphereMesh`) phình to lúc mọc dần:** shader đặc mọc theo UV riêng của lưới tự dựng. Với lưới Godot thì để `shown` = 1 và tự thu mảnh thân.
+- **`AddLight` trả về null ở mức Thấp:** gọi thẳng `.LightEnergy` thì cả hình không hiện. Luôn chụp thêm một lượt `quality=Low`.
+- **Hình gắn ở ngực hay đầu bị lơ lửng:** dùng `CarriedAt()` để biết độ cao điểm gắn rồi hạ vật xuống chân.
+- **Buff còn hình gốc sau khi đã thay bước hình:** người mang giữ `buffModel` suốt thời gian buff, phải thêm mục `buffs` riêng với bản dịu hơn (`Calm`).
+- **Host phóng 50 kiếm mà chỉ thấy một:** đạn nhiều đợt phải dùng bước `launch` (một bước cho mỗi `effectIndex`) hoặc `sweep` có `repeat` bằng số đợt.
 
 ## 7. Kiểm tra trước khi báo xong
 
@@ -114,27 +137,19 @@ tools/vfx-lab-sheet.ps1 -Hero minh_giao:tran_binh -Sheet thu1 -Shots 'q1|Q|2.84'
 
 - Chụp ít nhất ba thời điểm: đang lấy đà, đúng lúc trúng, lúc tan. Một ảnh dễ bỏ sót lỗi một khung.
 - Trong game: Godot với `castall-smoke sects=<phái>`. Số `hits` phải bằng số đợt nhân số hình nộm trong vùng.
-- FPS: phòng thử với `bench=<các phím> quality=High` rồi `Low`, chạy riêng, không chạy cùng việc khác. Mốc tham chiếu trên RTX 3060, 5 trận cùng lúc: 338 FPS mức Cao, 519 FPS mức Thấp. Ngũ Độc E + Z và 10 nạn nhân mang 6 debuff: 254 và 278.
+- FPS: phòng thử với `bench=<các phím> quality=High` rồi `Low` (hoặc `bench=none bench-presets=<tên>*<số lượt mỗi giây>,…` để đo theo tên hình), chạy riêng, không chạy cùng việc khác. Mốc tham chiếu trên RTX 3060, 5 trận cùng lúc: 338 FPS mức Cao, 519 FPS mức Thấp. Ngũ Độc E + Z và 10 nạn nhân mang 6 debuff: 254 và 278.
 - Mức Thấp không có đèn động (`MaxLights` 0) và chỉ còn 35 % hạt: hình vẫn phải đọc được. Vật làm ranh giới cần số lượng tối thiểu.
 - Chiêu cần thú hoặc xác: `castall-smoke` tự dựng sẵn. Phòng thử có `pets=<mã thú>`, `corpse=<mã>`, `cast=<phím>`, `attack=<giây>`; thêm `measure quality=High` để đo FPS.
 - Hai máy: chạy một Godot với `castall-smoke sects=<phái> startat=24`, 7 giây sau chạy cái thứ hai với `join-smoke watch secs=75`; máy khách in từng hình đã thấy và người mang nó.
 - Đổi luật trong Core thì phải có test số chính xác và chạy toàn bộ test Core.
 - Phòng thử không có host: nó giả nạn nhân nên không chứng minh được sát thương. Phải thử thêm trong game.
 
-## 8. Thứ tự gợi ý cho các phái còn lại
+- Phòng thử dùng CombatWorld để dựng cả loạt đạn `launch` ở cấp 1, ghi số đạn vào log `[VFX-LAUNCH]`. Chế độ so sánh dùng chung hướng, vị trí và nhịp phóng cho hai bên. [Ảnh năm lượt thử](../../plans/reports/vfx-mon-phai/loat-dan.jpg).
 
-Gợi ý theo mức dùng lại được khối sẵn có; người dùng quyết định cuối cùng.
+## 8. Tình trạng các phái
 
-| Đợt | Phái | Dùng lại | Phải làm mới |
-|---|---|---|---|
-| 1 | Minh Giáo Thánh Chiến, Cái Bang, Dương Gia | Lửa, kiếm khí | Chưởng lực và hình rồng (Cái Bang), đường thương (Dương Gia) |
-| 2 | Võ Đang, Thiếu Lâm | Ngũ hành, kiếm, đất nứt, vàng kim | Kiếm khí Thái Cực; côn, chưởng, chuông |
-| 3 | Nga My, Thúy Yên | Nước, giọt, kiếm khí | Băng tuyết, hoa |
-| 4 | Đường Môn (Ngũ Độc nhánh cương thi đã xong) | Khói, độc, dây leo | Ám khí bay |
-
-Đợt 1 nên bắt đầu từ Minh Giáo Thánh Chiến: cùng hệ Hỏa đã được duyệt, rủi ro thấp nhất.
-
+Mọi chiêu chủ động của 10 phái đã có hình mới (25/12/2026). Đợt cuối gồm Cái Bang, Dương Gia, Võ Đang, Thiếu Lâm, Nga My Phật Gia, Thúy Yên, Đường Môn: xem [báo cáo và ảnh gốc | mới](../../plans/reports/vfx-mon-phai/bao-cao-261225-lam-moi-chieu-cac-phai.md). Côn Lôn và Minh Giáo Trận Binh cố ý giữ vài model gốc (kiếm quanh người, cờ trận).
 ## 9. Việc còn ngỏ
 
-- Mới thử co-op với Ngũ Độc Tà Hiệp trên cùng một máy; các phái khác chưa thử. Chưa thử địa hình dốc thật và máy yếu hơn RTX 3060.
+- Đã thử nhận đòn và hình qua localhost, gồm một đoạn Nga My Tục Gia. Chưa thử lái Bích Nguyệt từ máy khách trên mạng thật. Chưa thử địa hình dốc thật và máy yếu hơn RTX 3060.
 - Côn Lôn làm trước khi chốt nguyên tắc "hình bằng vùng sát thương". Các bước gốc của Côn Lôn đều scale 1 nên không dính lỗi phóng to, nhưng chưa đo từng chiêu. Bạo Lôi Phù (D) đã đối chiếu: `lineWidth` 5,625 m là bề rộng luồng, quả cầu trúng trong bán kính 2,81 m, sóng nova vẽ 3 m, nên không lệch.

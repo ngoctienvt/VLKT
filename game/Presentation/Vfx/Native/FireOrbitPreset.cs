@@ -10,6 +10,7 @@ public sealed class FireOrbitPreset : NativePreset
 {
     public const string Key = "fire_orbit";
     private readonly SolidBatch _heads;
+    private readonly SolidBatch? _coins;
     private readonly BillboardBatch _wake;
     private readonly SparkBatch _cinders;
     private readonly VfxStep _ring;
@@ -24,6 +25,8 @@ public sealed class FireOrbitPreset : NativePreset
         _samples = Math.Max(17, Budget.Count(36));
         _heads = AddShaded(ring.Count * 2, ElementMeshes.Tube, Vortex, "FlameTwist", 2);
         _heads.Material.SetShaderParameter("wind", wind);
+        // Bản gốc của trận gió là các đồng Thái Cực trắng, nên mỗi trục gió mang một đồng.
+        if (wind) _coins = AddShaded(ring.Count, TaiChi.Disc, TaiChi.Solid, "TaiChi", 0);
         _wake = AddBillboards(ring.Count * _samples, ElementShaders.Flame, "FlameTrail", 1);
         _cinders = AddSparks(ring.Count * 24);
     }
@@ -33,6 +36,7 @@ public sealed class FireOrbitPreset : NativePreset
     public override void Tick(float t)
     {
         _heads.Clear();
+        _coins?.Clear();
         _wake.Clear();
         _cinders.Clear();
         _wake.Material.SetShaderParameter("clock", t);
@@ -54,6 +58,7 @@ public sealed class FireOrbitPreset : NativePreset
                 var size = new Vector3(r, 3.4f + k * 1.2f, r) * gain;
                 _heads.Emit(new Transform3D(Basis.FromScale(size), At(0)), new Color(t, gain, k == 0 ? 1 : -1, rng.Next()));
             }
+            _coins?.Emit(new Transform3D((new Basis(Vector3.Right, 0.35f) * new Basis(Vector3.Up, t * 10 + i)).Scaled(Vector3.One * (0.95f * gain)), At(0) + Vector3.Up * 1.3f), new Color(i * 0.2f, gain, gain, 0));
             for (int j = 0; !_wind && j < _samples; ++j)
             {
                 float u = j / (float)_samples;
@@ -70,6 +75,7 @@ public sealed class FireOrbitPreset : NativePreset
             }
         }
         _heads.Flush();
+        _coins?.Flush();
         _wake.Flush();
         _cinders.Flush();
     }

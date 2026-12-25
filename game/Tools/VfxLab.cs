@@ -70,6 +70,7 @@ public partial class VfxLab : Node3D
 #if DEBUG
         if (args.Contains("boss-sync")) { CheckBossSync(raw); return; }
 #endif
+        if (Arg("compare") is { Length: > 0 } pairs) { RunCompare(pairs, Arg("out") ?? "."); return; }
         string? mobCast = args.FirstOrDefault(a => a.StartsWith("mob-cast="))?[9..];
         if (!string.IsNullOrEmpty(mobCast)) PreviewMobCast(mobCast, raw);
         if (Arg("pets") != null) { SetupVideo(args); PreviewPets(raw); return; }

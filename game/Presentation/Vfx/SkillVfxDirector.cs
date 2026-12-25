@@ -357,11 +357,15 @@ public partial class SkillVfxDirector : Node3D
             _skills.TryGetValue(t.SkillId, out var s);
             var tint = VfxModelLibrary.TintFor(s?.Vfx.Element ?? "");
             if (string.IsNullOrEmpty(s?.Vfx.TrapModel)) { _lib.ReportMissing(t.SkillId + " (bẫy)"); return; }
-            if (_lib.Spawn(s.Vfx.TrapModel, tint) is not { } n) return;
+            if (_lib.Spawn(s.Vfx.TrapModel, tint, allowOverride: s.SectId.Length > 0 || !s.Vfx.TrapModel.Equals("PossessionTarget.mdl", StringComparison.OrdinalIgnoreCase)) is not { } n) return;
             VfxModelLibrary.PlayFirstAnimation(n);
             AddChild(n); n.GlobalPosition = Ground(t.X, t.Z); _traps[t.TrapId] = n; SpawnedTotal++;
         }
-        else if (_traps.Remove(t.TrapId, out var node) && IsInstanceValid(node)) node.QueueFree();
+        else if (_traps.Remove(t.TrapId, out var node) && IsInstanceValid(node))
+        {
+            // Bẫy sập: hình dựng sẵn tự nổ rồi tan; hết hạn hoặc bị dọn thì bỏ ngay.
+            if (t.Phase == "triggered" && node is Mdx.MdxEffect { Preset: not null } fx) fx.Cancel(); else node.QueueFree();
+        }
     }
 
     private void OnSummon(SummonEventDto s)

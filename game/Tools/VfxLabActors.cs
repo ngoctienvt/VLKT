@@ -77,8 +77,8 @@ public partial class VfxLab
         scale = e.Scale;
         string path = Path.Combine(_rawDir, "models", e.Glb.Replace('/', Path.DirectorySeparatorChar));
         if (!File.Exists(path)) { _status.Text = "Thiếu model " + e.Glb; return null; }
-        var doc = new GltfDocument(); var st = new GltfState();
-        if (doc.AppendFromFile(path, st) != Error.Ok || doc.GenerateScene(st) is not Node3D n) return null;
+        // Nạp như trong trận: bộ nạp của game giấu mặt quầng sáng đội không ảnh, nạp thô thì mặt này hiện thành tấm trắng.
+        if (VLKT.Presentation.VfxSidecarLoader.LoadModelWithVfx(path) is not { } n) return null;
         n.Position = pos; n.Scale = Vector3.One * scale;
         _stage.AddChild(n);
         return n;

@@ -88,7 +88,8 @@ void fragment(){
   float seed = inst.r * 23.0;
   float n = fbm(v * 1.8 + vec2(seed, clock * 0.25 + seed * 0.5));
   float r = length(v);
-  float a = (1.0 - smoothstep(0.25, 1.0, r + (n - 0.5) * 0.7)) * inst.g;
+  // Chặn thêm theo bán kính thật: nhiễu thấp không được đẩy khói chạm cạnh tấm (lộ ra hình vuông).
+  float a = (1.0 - smoothstep(0.25, 1.0, r + (n - 0.5) * 0.7)) * (1.0 - smoothstep(0.68, 0.98, r)) * inst.g;
   // Mềm dần ở chỗ khói chạm đất hoặc chạm người, không để lộ vết cắt thẳng của tấm.
   vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depth_tex, SCREEN_UV).r, 1.0);
   a *= smoothstep(0.0, 0.4, -behind.z / behind.w - eye_depth);

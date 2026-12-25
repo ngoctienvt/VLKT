@@ -44,7 +44,7 @@ public sealed record QiLook(Color Shadow, Color Mid, Color High)
 /// Khung chung cho hiệu ứng cổ trùng: tạo các lô (trùng, tơ, kén, giọt độc, bong bóng), xoá và đẩy chúng mỗi khung,
 /// và các phép đặt vật theo hướng đi. Lớp con chỉ viết <see cref="Draw"/>.
 /// </summary>
-public abstract class GuPreset : NativePreset
+public abstract partial class GuPreset : NativePreset
 {
     private readonly List<SolidBatch> _solids = new();
     private readonly List<BillboardBatch> _boards = new();
@@ -67,6 +67,9 @@ public abstract class GuPreset : NativePreset
     }
 
     protected abstract void Draw(float t);
+
+    /// <summary>Cho khung chung xoá và đẩy một lô dựng ở ngoài.</summary>
+    protected void Track(SolidBatch s) => _solids.Add(s);
 
     private SolidBatch Keep(SolidBatch s) { _solids.Add(s); return s; }
     private BillboardBatch Keep(BillboardBatch b) { _boards.Add(b); return b; }
@@ -106,6 +109,10 @@ public abstract class GuPreset : NativePreset
     }
 
     protected SolidBatch Solids(int capacity, Mesh mesh, SolidLook look, string name) => Keep(AddSolids(capacity, mesh, look, name, false));
+
+    /// <summary>Lô vật thể lấy từ model gốc của map.</summary>
+    protected SolidBatch Relics(int capacity, Relic relic, Color glow, float lift = 1, float molten = 0, float metal = 0.35f, bool ghost = false, Color? wash = null) =>
+        Keep(RelicMeshes.Batch(Root, capacity, relic, glow, lift, molten, metal, ghost, wash: wash, fade: Fleck < 1));
 
     protected SolidBatch Shaded(int capacity, Mesh mesh, string shader, string name, int priority) => Keep(AddShaded(capacity, mesh, shader, name, priority));
 
@@ -171,9 +178,15 @@ public abstract class GuPreset : NativePreset
         return b;
     }
 
+    /// <summary>
+    /// Phần tia và tàn sáng được giữ lại. Chiêu môn phái cần thanh thoát nên hạ thấp: hình chủ đạo tự kể chuyện, hạt chỉ điểm xuyết.
+    /// </summary>
+    protected virtual float Fleck => 1;
+
     protected SparkBatch Dust(int baseCount)
     {
-        var s = AddSparks(baseCount);
+        if (Fleck <= 0) return new SparkBatch(1) { Muted = true };
+        var s = AddSparks(Math.Max(1, (int)(baseCount * Fleck)));
         _sparks.Add(s);
         return s;
     }
@@ -213,6 +226,13 @@ public abstract class GuPreset : NativePreset
         batch.Emit(new Transform3D(new Basis(x * size, f * size * len, x.Cross(f) * size), p), new Color(seed, glow, 1, 0));
     }
 
+    /// <summary>Hướng lên và hướng về phía người xem của camera, theo toạ độ của hiệu ứng.</summary>
+    protected (Vector3 Up, Vector3 Toward) View()
+    {
+        var turn = Root.IsInsideTree() ? Root.GlobalBasis.Orthonormalized().Inverse() * (Root.GetViewport().GetCamera3D()?.GlobalBasis ?? Basis.Identity) : Basis.Identity;
+        return (turn.Y, turn.Z);
+    }
+
     /// <summary>Giữ hiệu ứng đứng thẳng dù gắn vào xương đang xoay.</summary>
     protected void KeepUpright()
     {
@@ -227,6 +247,35 @@ public abstract class GuPreset : NativePreset
         float flat = Root.IsInsideTree() ? -Root.GlobalPosition.Y : 0;
         return (_, _) => flat;
     }
+
+    /// <summary>Xương đang mang hiệu ứng (gắn trên ngực, tay, đầu); null khi hiệu ứng đứng ở mặt đất hoặc gốc nhân vật.</summary>
+    protected BoneAttachment3D? CarrierBone()
+    {
+        Node? up = Root;
+        for (int i = 0; i < 5 && up != null; i++, up = up.GetParent())
+            if (up is BoneAttachment3D bone) return bone;
+        return null;
+    }
+
+    /// <summary>
+    /// Độ cao điểm gắn so với bàn chân người mang (mét); 0 khi hiệu ứng đứng ở mặt đất. Người có xương thì hiệu ứng nằm trong xương,
+    /// người không có xương phù hợp thì nơi gọi gắn thẳng vào thân và nâng lên một đoạn cố định.
+    /// </summary>
+    protected float CarriedAt()
+    {
+        if (!Root.IsInsideTree()) return 0;
+        if (CarrierBone() is { } bone)
+        {
+            Node? up = bone;
+            while (up is not null and not Skeleton3D) up = up.GetParent();
+            return up is Skeleton3D sk ? Root.GlobalPosition.Y - sk.GlobalPosition.Y : 0;
+        }
+        if (Root.GetParent()?.GetParent()?.GetParent() is not Node3D fx || fx.GetParent() is not Node3D actor) return 0;
+        _onActor ??= actor.Name == "ModelRoot" || actor.FindChildren("*", "MeshInstance3D", true, false).Count > 0 && new Vector2(fx.Position.X, fx.Position.Z).Length() < 0.001f;
+        return _onActor == true ? fx.GlobalPosition.Y - actor.GlobalPosition.Y : 0;
+    }
+
+    private bool? _onActor;
 
     protected Vector3 LocalOrigin(Vector3 fallback) => Origin is { } o && Root.IsInsideTree() ? Root.ToLocal(o) : fallback;
 

@@ -59,6 +59,12 @@ public static partial class NativeVfxPresets
         "embermotion_crest",
         "can_khon_opening",
         "solar_detonation",
+        "flying_sword", "falling_sword",
+        "sword_burst_frost", "sword_burst_gold", "sword_contact",
+        "dream_sword", "frost_colossus", "frostfall_sword", "thunderfall_sword", "tassel_spear", "dragon_saber", "whirling_blade", "ember_sickle", "venom_sickle", "jade_shuriken",
+        "tai_chi_disc", "tai_chi_wheel", "tai_chi_seal", "ink_tai_chi", "ink_tai_chi_wave", "ink_tai_chi_wide", "golden_van", "vajra_flame_field", "vajra_flame_slow_field", "woodfish_field", "golden_bell", "octagon_wall", "ancient_burst",
+        "frost_tornado", "lava_boulder", "fire_hoop", "fire_hoop_field", "fel_gate",
+        "spirit_wolf", "fire_dragon", "bat_swarm", "golden_butterfly", "golden_butterfly_small", "rising_petals", "white_lotus", "blood_lotus",
     };
 
     public static NativePreset? Create(string name) => name switch
@@ -83,6 +89,12 @@ public static partial class NativeVfxPresets
         "embermotion_crest" => new EmberMotionPreset(EmberMotionPreset.Style.Crest),
         "can_khon_opening" => new CanKhonOpeningPreset(),
         "solar_detonation" => new SolarDetonationPreset(),
+        "flying_sword" => new RealSwordPreset(false),
+        "falling_sword" => new RealSwordPreset(true),
+        // Cỡ 1 = bán kính 3,125 m như các hình va chạm khác của đòn rơi.
+        "sword_burst_frost" => new SwordBurstPreset(new(NativePalette.Water, 3.125f, 0.85f, 11, 0, true)),
+        "sword_burst_gold" => new SwordBurstPreset(new(NativePalette.Metal, 1.5625f, 1f, 9, 34, false)),
+        "sword_contact" => new SwordBurstPreset(new(NativePalette.Water, 0.9f, 0.45f, 5, 0, false)),
         "falling_glacier" => new SkyfallPreset(1f, ice: true),
         "tidal_field" => new WaterFormationPreset(12.5f, 1f),
         "sand_field" => new EarthFormationPreset(6.25f, 1f),
@@ -217,7 +229,7 @@ public static partial class NativeVfxPresets
         "ink_hit" => new BrushHitPreset(gilded: false),
         "golden_palm" => HeroHitPreset.Palm(),
         "dragon_claw" => HeroHitPreset.DragonClaw(),
-        _ => CreateGu(name),
+        _ => CreateUltimate(name) ?? CreateSect(name) ?? CreateBoss(name) ?? CreateGu(name),
     };
 
     /// <summary>Hiệu ứng cổ trùng, tơ, độc.</summary>

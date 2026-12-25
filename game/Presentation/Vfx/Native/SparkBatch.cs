@@ -47,12 +47,15 @@ public sealed class SparkBatch
         return m;
     }
 
+    /// <summary>true: lô không vẽ gì, dùng cho chiêu cố ý không có hạt vụn.</summary>
+    public bool Muted { get; init; }
+
     public void Clear() => _count = 0;
 
     /// <summary>Thêm một tia: vị trí, hướng, bán kính, độ dài (theo hướng), màu, năng lượng (nhân vào màu).</summary>
     public void Emit(Vector3 p, Vector3 dir, float radius, float length, Color color, float power = 1)
     {
-        if (power < 0.005f || radius < 0.0001f || _count >= _capacity) return;
+        if (Muted || power < 0.005f || radius < 0.0001f || _count >= _capacity) return;
         var z = dir.LengthSquared() > 1e-8f ? dir.Normalized() : Vector3.Up;
         var x = z.Cross(Mathf.Abs(z.Y) > 0.94f ? Vector3.Right : Vector3.Up).Normalized();
         var y = x.Cross(z);

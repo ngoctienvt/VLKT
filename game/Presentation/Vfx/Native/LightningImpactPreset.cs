@@ -30,7 +30,7 @@ public sealed class LightningImpactPreset : NativePreset
     private const float Launch = 0.08f, Flight = 0.08f, Contact = Launch + Flight, Hold = 0.23f;
 
     private readonly LightningImpactSpec _s;
-    private readonly NativePalette _p = NativePalette.Thunder;
+    private readonly NativePalette _p;
     private readonly DischargeMesh _mesh;
     private readonly SparkBatch _sparks;
     private readonly LightningDraw _bolts;
@@ -42,9 +42,10 @@ public sealed class LightningImpactPreset : NativePreset
     private readonly Vector3[] _skyFrom, _skyTo;
     private bool _shook;
 
-    public LightningImpactPreset(LightningImpactSpec spec)
+    public LightningImpactPreset(LightningImpactSpec spec, NativePalette? palette = null)
     {
         _s = spec;
+        _p = palette ?? NativePalette.Thunder;
         _mesh = AddDischarge(_p);
         _sparks = AddSparks(spec.ContactSparks + spec.Burst + 24 * (spec.SkyBolts + spec.GroundArcs) + 40 + (spec.CloudRadius > 0 ? 60 : 0));
         _bolts = new LightningDraw(_mesh, _sparks, Budget, _p);
