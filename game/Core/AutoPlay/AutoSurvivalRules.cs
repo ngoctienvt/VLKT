@@ -79,7 +79,7 @@ public static class AutoSurvivalRules
             var b = bag[i];
             if (b.Quantity <= 0 || b.Potion is not { } rule) continue;
             if (rule.Hp != wantHp) continue;
-            if (self.Level < rule.Level || self.ChuyenSinh < rule.Cs) continue;
+            if (!PotionSlotRules.CanUse(self.Level, self.ChuyenSinh, rule)) continue;
             usable.Add((b, rule));
         }
         if (usable.Count == 0) return null;

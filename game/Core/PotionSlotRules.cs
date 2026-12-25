@@ -13,7 +13,11 @@ public static class PotionSlotRules
             .OfType<PotionRule>().Where(p => p.Hp == hp).Distinct()
             .OrderByDescending(p => p.Amount).ToList();
 
-    public static bool CanUse(CombatEntity owner, PotionRule rule) => owner.Level >= rule.Level && owner.ChuyenSinh >= rule.Cs;
+    public static bool CanUse(CombatEntity owner, PotionRule rule) => CanUse(owner.Level, owner.ChuyenSinh, rule);
+
+    // zzB xét Cc (cấp cao nhất từng đạt): z1X đưa nhân vật về cấp 40 nhưng giữ Cc = 100 từ chuyển sinh 1 trở đi.
+    public static bool CanUse(int level, int chuyenSinh, PotionRule rule) =>
+        chuyenSinh >= rule.Cs && (chuyenSinh > 0 || level >= rule.Level);
 
     /// <param name="chosenId">Mã bình người chơi đã chọn cho ô; rỗng = tự động.</param>
     public static PotionRule? Pick(CombatEntity owner, Inventory inventory, IReadOnlyDictionary<string, ItemDefinition> items, bool hp, string chosenId)
