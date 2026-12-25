@@ -137,9 +137,8 @@ public static class NgoaiHinhRules
         item.Medals > 0 ? p.NgoaiHinh.Owned.Contains(Key(item)) : level >= item.Level;
 
     /// <summary>zzJ: thú cần cấp hoặc số lần chuyển sinh; Dương Môn được bớt 10 cấp.</summary>
-    public static bool CanRide(CombatEntity hero, ThuCuoiSpec m) => m.ReqChuyenSinh > 0
-        ? hero.ChuyenSinh >= m.ReqChuyenSinh
-        : hero.Level >= m.ReqLevel - (hero.SectId == "duong_gia" ? 10 : 0);
+    public static bool CanRide(CombatEntity hero, ThuCuoiSpec m) =>
+        ItemDefinition.MeetsLevel(hero.Level, hero.ChuyenSinh, m.ReqLevel - (hero.SectId == "duong_gia" ? 10 : 0), m.ReqChuyenSinh);
 
     public static string RideRequirement(ThuCuoiSpec m) => m.ReqChuyenSinh > 0 ? $"chuyển sinh {m.ReqChuyenSinh}" : $"cấp {m.ReqLevel}";
 

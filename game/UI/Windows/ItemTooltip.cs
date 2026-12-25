@@ -21,8 +21,7 @@ public static class ItemTooltip
 
         var e = s.Entity;
         int requiredLevel = def.RequiredLevelFor(e);
-        bool ok = def.Potion is { } potion ? PotionSlotRules.CanUse(e, potion)
-            : e.Level >= requiredLevel && s.Progression.ChuyenSinh >= def.ReqChuyenSinh;
+        bool ok = def.MeetsLevel(e);
         if (def.Rank is { } rank)
             sb.AppendLine($"Cấp trang bị: {rank.Level} · Lực chiến: {rank.Power(inst.EnhanceLevel)}");
         if (def.ReqLevel > 1 || def.ReqChuyenSinh > 0)

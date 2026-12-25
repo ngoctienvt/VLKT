@@ -7,6 +7,33 @@ public class GearStatsTests
     private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
 
     [Fact]
+    public void RebirthKeepsTheReachedLevelForGearAndMounts()
+    {
+        var hero = new CombatEntity { Level = 99 };
+        ItemDefinition Gear(int level, int cs) => Db.Items.Values.First(i => i.Rank != null && i.Slot != EquipSlot.Weapon
+            && i.ReqLevel == level && i.ReqChuyenSinh == cs && GearWearRules.Allows(i, hero));
+        bool Wear(ItemDefinition item)
+        {
+            var inv = new Inventory();
+            inv.AddItem(item.Id);
+            return inv.TryEquip(inv.Bag.Single().InstanceId, hero, Db.Items, out _);
+        }
+        var level100 = Gear(100, 0); var rebirth1 = Gear(1, 1); var rebirth2 = Gear(1, 2);
+        var mount70 = NgoaiHinhRules.Mounts.First(m => m.ReqLevel == 70 && m.ReqChuyenSinh == 0);
+        Assert.False(Wear(level100));
+        hero.Level = 40;
+        Assert.False(NgoaiHinhRules.CanRide(hero, mount70));
+        hero.Level = 100;
+        Assert.False(Wear(rebirth1));
+        Assert.True(new ProgressionState().TryChuyenSinh(hero, ChuyenSinhPath.Long, out _));
+        Assert.Equal(40, hero.Level);
+        Assert.True(Wear(level100));
+        Assert.True(Wear(rebirth1));
+        Assert.False(Wear(rebirth2));
+        Assert.True(NgoaiHinhRules.CanRide(hero, mount70));
+    }
+
+    [Fact]
     public void DungeonIdsKeepTheirIdentityAndMatchZpa()
     {
         var drops = Db.Items.Values.Where(x => x.Id.StartsWith("eq_")).ToList();
