@@ -73,6 +73,13 @@ public sealed class ItemDefinition
     public int RequiredLevelFor(CombatEntity owner) =>
         IsMapMount && owner.SectId == "duong_gia" ? Math.Max(1, ReqLevel - 10) : ReqLevel;
 
+    /// <summary>Đủ cấp và chuyển sinh để dùng món này (chưa xét môn phái).</summary>
+    public bool MeetsLevel(CombatEntity owner) => MeetsLevel(owner.Level, owner.ChuyenSinh, RequiredLevelFor(owner), ReqChuyenSinh);
+
+    // zzB, zpg, zzJ xét Cc (cấp cao nhất từng đạt): z1X đưa nhân vật về cấp 40 nhưng giữ Cc = 100 từ chuyển sinh 1 trở đi.
+    public static bool MeetsLevel(int level, int chuyenSinh, int reqLevel, int reqChuyenSinh) =>
+        chuyenSinh >= reqChuyenSinh && (chuyenSinh > 0 || level >= reqLevel);
+
     internal ItemDefinition Variant(string id, string icon)
     {
         var item = (ItemDefinition)MemberwiseClone();
@@ -242,7 +249,7 @@ public sealed class Inventory
             return false;
         }
         int requiredLevel = def.RequiredLevelFor(owner);
-        if (owner.Level < requiredLevel || owner.ChuyenSinh < def.ReqChuyenSinh)
+        if (!def.MeetsLevel(owner))
         {
             error = $"Yêu cầu cấp {requiredLevel}, Chuyển Sinh {def.ReqChuyenSinh}.";
             return false;
