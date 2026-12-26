@@ -91,9 +91,21 @@ public partial class ChatBox : PanelContainer
             Add(ChatChannel.System, $"[color=#9fe8e0]{syntax}[/color] — {meaning}" + (example.Length > 0 ? $" Ví dụ: [i]{example}[/i]" : ""));
     }
 
+    /// <summary>
+    /// Chuột không nằm trên khung thì luôn đứng ở tin mới nhất: ScrollFollowing tắt hẳn sau khi lỡ lăn chuột lên, còn
+    /// lúc đang rê chuột vào đọc lại tin cũ thì không bị kéo đi.
+    /// </summary>
+    private void FollowNewest()
+    {
+        if (GetGlobalRect().HasPoint(GetGlobalMousePosition())) return;
+        var bar = _logs[_bar.CurrentTab].GetVScrollBar();
+        bar.Value = bar.MaxValue;
+    }
+
     public override void _Process(double delta)
     {
         _idle = (InputFocused || _hover) ? 0 : _idle + delta;
+        FollowNewest();
         float target = _idle > 8 ? 0.55f : 1f;
         Modulate = new Color(1, 1, 1, Mathf.MoveToward(Modulate.A, target, (float)delta * 1.5f));
     }
