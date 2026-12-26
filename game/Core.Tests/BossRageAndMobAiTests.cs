@@ -33,6 +33,28 @@ public sealed class BossRageAndMobAiTests
     }
 
     [Fact]
+    public void WorldBossKeepsItsWoundsWhenPulledBackOrWalkingHome()
+    {
+        var boss = Boss(0.4);
+        boss.HomeX = boss.X = 10;
+        boss.Z = 62.51;
+        boss.KeepsWounds = true;
+        var ai = new MobAiController();
+        ai.OnDamagedBy(boss, null, new Random(1), null); // z84: kéo về chỗ
+        Assert.Equal((0, 400), (boss.Z, boss.CurrentHp));
+        Assert.True(boss.Enraged);
+
+        boss.Z = 6; // mất mục tiêu: tự đi bộ về
+        for (int i = 0; i < 200; i++) ai.Update(boss, Array.Empty<CombatEntity>(), 0.05, new Random(1));
+        Assert.InRange(boss.Z, -1.5, 1.5);
+        Assert.Equal(400, boss.CurrentHp);
+        Assert.True(boss.Enraged);
+
+        BossRageRules.OnKilledHero(boss); // hạ người chơi cũng không được hồi 15%
+        Assert.Equal(400, boss.CurrentHp);
+    }
+
+    [Fact]
     public void BossEnragesAtHalfHealthAndBoostsAllies()
     {
         var boss = Boss(0.6);

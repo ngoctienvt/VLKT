@@ -140,6 +140,8 @@ public sealed class CombatEntity
     public string LastAttackerName { get; set; } = "";
     /// <summary>Máu ở lần AI quái kiểm trước, để nhận ra quái vừa bị đánh.</summary>
     public double AiLastHp { get; set; } = double.MaxValue;
+    /// <summary>Không tự hồi máu khi về chỗ hay khi hạ người chơi: boss thế giới (chủ game yêu cầu, khác bản gốc).</summary>
+    public bool KeepsWounds { get; set; }
     /// <summary>Đồng hồ nhịp đi lung tung khi hỗn loạn; âm = không trong hỗn loạn (xem <see cref="ConfuseWander"/>).</summary>
     public double ConfuseWanderTimer { get; set; } = -1;
 

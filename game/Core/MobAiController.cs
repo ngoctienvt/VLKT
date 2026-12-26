@@ -175,8 +175,11 @@ public sealed class MobAiController
             _repathTimer = _provokedTimer = 0;
             State = MobAiState.Idle;
             mob.AnimState = "Stand";
-            BossRageRules.OnLeashReset(mob);
-            mob.CurrentHp = mob.AiLastHp = mob.GetEffectiveStats().MaxHp;
+            if (!mob.KeepsWounds)
+            {
+                BossRageRules.OnLeashReset(mob);
+                mob.CurrentHp = mob.AiLastHp = mob.GetEffectiveStats().MaxHp;
+            }
         }
         if (source != null) TurnOnCloserAttacker(mob, source);
         if (source != null && source.IsAlive && Skills != null && tryCast != null && mob.Buffs.CanCast
@@ -254,8 +257,11 @@ public sealed class MobAiController
             if (double.Hypot(mob.X - mob.HomeX, mob.Z - mob.HomeZ) < HomeArrivalTolerance(mob))
             {
                 ResetStuck();
-                if (HealOnReturnHome) mob.CurrentHp = mob.GetEffectiveStats().MaxHp;
-                BossRageRules.OnLeashReset(mob);
+                if (!mob.KeepsWounds)
+                {
+                    if (HealOnReturnHome) mob.CurrentHp = mob.GetEffectiveStats().MaxHp;
+                    BossRageRules.OnLeashReset(mob);
+                }
                 _waypoints.Clear();
                 State = MobAiState.Idle;
                 if (mob.ActionLockTimer <= 0) mob.AnimState = "Stand";

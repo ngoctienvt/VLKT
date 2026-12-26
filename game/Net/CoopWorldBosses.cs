@@ -44,6 +44,7 @@ public partial class CoopNetworkManager
         var boss = BuildMobEntity($"wb_{spawn.unit}_{_wbSeq++}", sp, isPreplacedBoss: true);
         boss.RespawnSeconds = double.MaxValue;
         _tombBoss = boss.Id;
+        boss.KeepsWounds = true;
         Mobs[boss.Id] = (boss, BuildMobAi(spawn.unit), "world", 0);
         _wbMobs.Add(boss.Id);
         BroadcastChatAll(ChatFeed.EventSender, $"{boss.Name} xuất hiện tại Tần Lăng 1!");
@@ -92,6 +93,7 @@ public partial class CoopNetworkManager
             var boss = BuildMobEntity($"wb_{ev.UnitId}_{_wbSeq++}", sp, isPreplacedBoss: true);
             boss.RespawnSeconds = double.MaxValue; // JASS: không hồi sinh, lượt sau tạo con mới
             if (Content.WorldBosses.KillRewards.ContainsKey(ev.UnitId)) boss.DropTableId = ""; // zCw tự rơi đồ
+            boss.KeepsWounds = true;
             Mobs[boss.Id] = (boss, BuildMobAi(ev.UnitId), "world", 0.0);
             _wbMobs.Add(boss.Id);
             if (ev.Slot > 0)

@@ -36,7 +36,7 @@ public sealed record BossGuide(string UnitId, CombatStats Stats, double AttackRa
         new BossNote($"Từ {Pct(BossRageRules.HpThreshold)} sinh lực: Cuồng Bạo",
             $"Chiêu mạnh gấp {Wiki.WikiContext.Num(BossRageRules.SkillMult)} lần, chạy và đánh nhanh hơn 50%. Quái đứng trong {Math.Round(BossRageRules.AuraRadius)} m cũng nhanh hơn 50%.",
             "Dọn quái nhỏ và hồi đầy sinh lực trước khi đẩy boss xuống mốc này."),
-        new BossNote("Khi boss hạ một người chơi", $"Boss hồi {Pct(BossRageRules.KillHealPct)} sinh lực, lên lại trên {Pct(BossRageRules.HpThreshold)} thì hết Cuồng Bạo.", "Đừng để ai gục ở cuối trận."),
-        new BossNote($"Khi kéo boss đi quá {Math.Round(LeashMeters)} m", "Boss có thể quay về chỗ cũ và hồi đầy sinh lực.", "Đánh gần chỗ boss xuất hiện."),
+        new BossNote("Khi boss hạ một người chơi", $"Boss hồi {Pct(BossRageRules.KillHealPct)} sinh lực, lên lại trên {Pct(BossRageRules.HpThreshold)} thì hết Cuồng Bạo. Boss thế giới không được hồi.", "Đừng để ai gục ở cuối trận."),
+        new BossNote($"Khi kéo boss đi quá {Math.Round(LeashMeters)} m", "Boss có thể quay về chỗ cũ và hồi đầy sinh lực. Boss thế giới giữ nguyên máu đã mất.", "Đánh gần chỗ boss xuất hiện."),
     };
 }

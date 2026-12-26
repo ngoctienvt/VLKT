@@ -35,6 +35,7 @@ public partial class CoopNetworkManager
             boss.BaseStats.Element = new[]{ElementType.Kim,ElementType.Moc,ElementType.Thuy,ElementType.Hoa,ElementType.Tho}[_rng.Next(5)];
         if (rule.OwnerOnly || rule.WorldBoss) boss.DropTableId = "";
         if (!s.Inventory.TryConsume(item.Id, 1)) return "Không còn vật phẩm triệu hồi.";
+        boss.KeepsWounds = rule.WorldBoss;
         Mobs[boss.Id] = (boss, BuildMobAi(rule.Unit), s.ZoneId, 0);
         if (rule.WorldBoss) { _wbMobs.Add(boss.Id); _summonedWorldBosses.Add(boss.Id); }
         else _itemSummons.Add(boss.Id, new(rule, s.PeerId));

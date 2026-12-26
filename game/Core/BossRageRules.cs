@@ -38,7 +38,7 @@ public static class BossRageRules
     /// <summary>Quái giết người chơi: hồi 15% máu tối đa; boss lên trên 50% thì mất Cuồng Bạo.</summary>
     public static void OnKilledHero(CombatEntity killer)
     {
-        if (killer.IsPlayer || !killer.IsAlive) return;
+        if (killer.IsPlayer || !killer.IsAlive || killer.KeepsWounds) return;
         double max = killer.GetEffectiveStats().MaxHp;
         double ratio = Math.Min(1.0, killer.CurrentHp / max + KillHealPct);
         killer.CurrentHp = max * ratio;

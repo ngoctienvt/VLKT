@@ -154,7 +154,7 @@ public static partial class WikiBuilder
             ("Tỉ lệ gặp", $"{Num(MobRespawnRules.EliteChancePct(0, false))}% mỗi lần hồi sinh; con thứ 100 bạn hạ có {Num(MobRespawnRules.EliteChancePct(0, true))}%"));
         p.Heading("Boss Cuồng Bạo").List(
             $"Boss còn từ {Pct(BossRageRules.HpThreshold)} sinh lực trở xuống thì nổi giận: chạy và đánh nhanh hơn, chiêu gây {Num(BossRageRules.SkillMult)} lần sát thương.",
-            $"Boss hạ được một người chơi thì hồi {Pct(BossRageRules.KillHealPct)} sinh lực, vì vậy đừng để đồng đội ngã liên tục.");
+            $"Boss hạ được một người chơi thì hồi {Pct(BossRageRules.KillHealPct)} sinh lực, vì vậy đừng để đồng đội ngã liên tục. Boss thế giới không tự hồi máu.");
         p.Heading("Hồi sinh").List(
             $"Quái thường hồi sinh sau {Time(MobRespawnRules.Seconds("", false, false))}.",
             $"Boss đứng cố định ngoài trời hồi sinh sau {Time(MobRespawnRules.Seconds("", true, false))}.",
