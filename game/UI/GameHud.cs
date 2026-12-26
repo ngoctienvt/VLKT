@@ -33,6 +33,7 @@ public partial class GameHud : CanvasLayer
         _main.Ui.Root.MoveChild(NewHud, 0);
         NewHud.Initialize(_main, UsePotion);
         NewHud.OnMenu = OnMenu;
+        NewHud.Menu.HasExploration = () => _main.Net.Exploration != null;
         RegisterWindows();
 
         _main.Net.OnSystemMessage += msg =>
@@ -90,7 +91,7 @@ public partial class GameHud : CanvasLayer
         w.Register("guild", () => new GuildWindow(_main));
         w.Register("quests", () => new QuestLogWindow(_main));
         w.Register("choice", () => new ChoiceWindow(_main));
-        w.Register("map", () => new MapWindow(_main));
+        w.Register("kham_pha", () => new ExplorationWindow(_main));
         w.Register("kinhmach", () => new KinhMachWindow(_main));
         w.Register("progression", () => new ProgressionWindow(_main));
         w.Register("npc", () => new NpcDialogWindow(_main));
@@ -113,11 +114,6 @@ public partial class GameHud : CanvasLayer
 
     public void OpenNpcDialog(string npcId, string? displayNameOverride = null, string? rawUnitId = null)
     {
-        if (npcId == "open_map")
-        {
-            _main.Ui.Windows.Open("map");
-            return;
-        }
         if (npcId == "npc_dungeon_next_stage")
         {
             _main.Net.RequestDungeonStageAdvanceVote();
@@ -159,7 +155,7 @@ public partial class GameHud : CanvasLayer
             GetViewport().SetInputAsHandled();
             return;
         }
-        if (id is "character" or "inventory" or "skills" or "mattich" or "lifeskill" or "activity" or "guild" or "quests" or "kinhmach" or "progression" or "lichduyet" or "map" or "settings" or "test_sect" or "autoplay" or "wiki" or "boss_dps")
+        if (id is "character" or "inventory" or "skills" or "mattich" or "lifeskill" or "activity" or "guild" or "quests" or "kinhmach" or "progression" or "lichduyet" or "settings" or "test_sect" or "autoplay" or "wiki" or "boss_dps")
         {
             _main.Ui.Windows.Toggle(id);
             GetViewport().SetInputAsHandled();

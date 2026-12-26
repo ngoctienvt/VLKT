@@ -19,6 +19,8 @@ public sealed partial class CombatWorld
         { error = "Đang diễn tấu cầm khúc!"; return false; }
         if (FormBlocksCast(caster, out error)) return false;
         if (skill.IsPassive) { error = "Kỹ năng bị động, không thể thi triển."; return false; }
+        if (caster.IsPlayer && NgoaiHinhRules.BlocksSkill(skill, caster.GetEffectiveStats().IsMounted))
+        { error = NgoaiHinhRules.BlocksSkillsMessage; return false; }
         if (caster.IsDancing && (skill.CastBlockedWhileDancing || skill.Dance != null)) { error = "Đang thi triển kỹ năng!"; return false; }
         if (skill.RequiresComboFrom.Count > 0 && !skill.RequiresComboFrom.Any(id =>
                 caster.ComboWindows.TryGetValue(id, out var w) && Time >= w.From - 1e-9 && Time <= w.Until + 1e-9))

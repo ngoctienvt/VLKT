@@ -61,7 +61,7 @@ public static partial class WikiBuilder
     private static IEnumerable<WikiPage> AreaPages(WikiContext c)
     {
         var p = new WikiPage("area/leveling", Areas, "Luyện cấp ở đâu") { Subtitle = "Quái ngoài trời theo cấp" };
-        p.Text($"Chọn quái ngang hoặc cao hơn cấp của bạn một chút. Vật phẩm ghi kèm là món quái đó rơi, Dã Tẩu hay yêu cầu những món này. Đi nhanh bằng Bản Đồ{c.Key("map")} hoặc Xa Phu.");
+        p.Text($"Chọn quái ngang hoặc cao hơn cấp của bạn một chút. Vật phẩm ghi kèm là món quái đó rơi, Dã Tẩu hay yêu cầu những món này. Đi nhanh bằng Xa Phu.");
         var units = (c.Db.Sandbox?.Units.Values ?? Enumerable.Empty<MobCatalogEntry>())
             .Where(u => !u.IsBoss && u.GrantsExperience && !c.Db.NpcCatalog.NpcsByUnitId.ContainsKey(u.UnitId) && c.UnitName(u.UnitId).Length > 0 && (c.Spawns(u.UnitId).Any() || StealData.ItemByUnit.ContainsKey(u.UnitId)))
             .OrderBy(u => u.ChuyenSinh).ThenBy(u => u.Level).ToList();

@@ -168,6 +168,14 @@ public static class NgoaiHinhRules
         return StableReq.Select(x => Rideable(p, hero, x.Id)).Where(m => m != null).MaxBy(m => m!.Speed)?.Id;
     }
 
+    public const string BlocksSkillsMessage = "Không thể sử dụng chiêu thức khi đang cưỡi ngựa!";
+
+    /// <summary>
+    /// JASS zzP: lên ngựa thì khoá cả 14 chiêu của môn phái, trừ Dương Môn (có 'Xscm', đánh trên ngựa).
+    /// Chiêu không thuộc môn phái như Mật Tịch Giang Hồ không nằm trong danh sách khoá.
+    /// </summary>
+    public static bool BlocksSkill(SkillDefinition skill, bool mounted) => mounted && skill.SectId is not ("" or "duong_gia");
+
     /// <summary>Lên hoặc xuống thú.</summary>
     public static bool ToggleRide(ProgressionState p, CombatEntity hero, bool wearsMount, out string message)
     {

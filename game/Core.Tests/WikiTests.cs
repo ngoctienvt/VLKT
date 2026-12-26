@@ -13,7 +13,7 @@ namespace VLKT.Core.Tests;
 public class WikiTests
 {
     private static readonly ContentDatabase Db = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir);
-    private static readonly WikiContext Ctx = new(Db, Spawns(), a => a == "map" ? "M" : "", new[] { ("Bản Đồ", "M") });
+    private static readonly WikiContext Ctx = new(Db, Spawns(), a => a == "wiki" ? "F5" : "", new[] { ("Wiki", "F5") });
     private static readonly WikiBook Book = WikiBuilder.Build(Ctx);
 
     /// <summary>Vị trí thật nếu máy có data/raw; không thì mỗi quái một chỗ giả để vẫn dựng đủ trang.</summary>

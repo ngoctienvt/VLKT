@@ -32,7 +32,7 @@ public class LingeringHitSkillTests
         public Arena(string skill, double sample, params (string Id, double Wc3X)[] mobs)
         {
             Hero.SectId = Db.Skills[skill].SectId; Hero.Branch = Db.Skills[skill].Branch;
-            Hero.CurrentMp = 1e6; Hero.FreeCasting = true; Hero.BaseStats.IsMounted = true;
+            Hero.CurrentMp = 1e6; Hero.FreeCasting = true; Hero.BaseStats.IsMounted = skill.StartsWith("duong_gia");
             Hero.SkillCatalog = Db.Skills; Hero.SkillLevels[skill] = 1;
             Mobs = mobs.Select(m => CombatTestKit.Dummy(m.Id, m.Wc3X / 64, 0, hp: 1e12)).ToList();
             foreach (var m in Mobs) m.BaseStats.KnockbackResistPct = 1;

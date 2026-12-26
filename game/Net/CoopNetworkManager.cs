@@ -1704,7 +1704,7 @@ public partial class CoopNetworkManager : Node
             {
                 ps.Progression.DungeonClears++;
             }
-            BroadcastChatAll("[Phụ Bản]", $"CHÚC MỪNG! Tổ đội đã hoàn thành {dgName}! Bấm 'Rời phụ bản' hoặc mở Bản Đồ để về Biện Kinh.");
+            BroadcastChatAll("[Phụ Bản]", $"CHÚC MỪNG! Tổ đội đã hoàn thành {dgName}! Bấm 'Rời phụ bản' để về Biện Kinh.");
             BroadcastDungeonResult(dgName, true, (int)ActiveDungeon.ElapsedSeconds, ActiveDungeon.ActiveStages.Count, 0, 0, unclaimed: remaining);
         }
         else

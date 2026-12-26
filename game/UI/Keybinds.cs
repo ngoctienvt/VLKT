@@ -19,7 +19,7 @@ public static class Keybinds
     {
         ("character", "Nhân Vật", Key.B, Windows), ("inventory", "Hành Trang", Key.I, Windows), ("skills", "Kỹ Năng", Key.K, Windows),
         ("mattich", "Mật Tịch", Key.Y, Windows), ("kinhmach", "Kinh Mạch", Key.L, Windows), ("progression", "Tiến Cấp (Chuyển Sinh, Hoá Cảnh)", Key.U, Windows),
-        ("lifeskill", "Kỹ Năng Sống", Key.O, Windows), ("quests", "Nhiệm Vụ", Key.J, Windows), ("map", "Bản Đồ và Phụ Bản", Key.M, Windows),
+        ("lifeskill", "Kỹ Năng Sống", Key.O, Windows), ("quests", "Nhiệm Vụ", Key.J, Windows),
         ("activity", "Thời Gian Hoạt Động", Key.Tab, Windows), ("guild", "Bang Hội", Key.H, Windows),
         ("lichduyet", "Lịch Duyệt và Phúc Lợi", Key.N, Windows), ("settings", "Cài Đặt", Key.P, Windows), ("wiki", "Wiki Tra Cứu", Key.F5, Windows),
         ("companion", "Đồng Hành", Key.F9, Windows),

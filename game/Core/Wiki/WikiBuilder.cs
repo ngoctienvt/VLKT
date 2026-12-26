@@ -102,7 +102,7 @@ public static partial class WikiBuilder
                 $"Mỗi cấp được 4 điểm tiềm năng và 1 điểm kỹ năng. Cộng tiềm năng ở cửa sổ Nhân Vật{c.Key("character")}, kỹ năng ở cửa sổ Kỹ Năng{c.Key("skills")}.",
                 "Nhận nhiệm vụ Dã Tẩu và Sư Môn đều đặn, đây là nguồn kinh nghiệm và bạc ổn định nhất.")
             .Heading("Cấp 30 đến 100: có trang bị và đồng đội").List(
-                $"Mở Bản Đồ{c.Key("map")} để xem phụ bản nào đã đủ cấp vào. Tàng Kiếm Sơn Trang và Thái Hư Huyễn Cảnh không cần chuyển sinh.",
+                $"Mở mục Phụ bản trong Wiki{c.Key("wiki")} để xem phụ bản nào đã đủ cấp và gặp NPC nào để vào. Tàng Kiếm Sơn Trang và Thái Hư Huyễn Cảnh không cần chuyển sinh.",
                 "Cường hóa trang bị luôn thành công, chỉ tốn vàng và đá, nên cứ nâng món đang mặc.",
                 "Làm các chuỗi nhiệm vụ hoàng kim để lấy bạc, danh vọng và điểm kinh mạch.")
             .Heading("Cấp 100: chuyển sinh").List(

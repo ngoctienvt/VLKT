@@ -28,7 +28,7 @@ public sealed class PlayerMissileFlightTests
     {
         var hero = CombatTestKit.Caster();
         hero.SectId = Db.Skills[id].SectId; hero.Branch = Db.Skills[id].Branch;
-        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.BaoKich = 0; hero.BaseStats.IsMounted = true;
+        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.BaoKich = 0; hero.BaseStats.IsMounted = id.StartsWith("duong_gia");
         hero.SkillCatalog = Db.Skills; hero.SkillLevels[id] = 1;
         var foes = distancesWc3.Select(d => CombatTestKit.Dummy($"d{d}", d / 64, 0)).ToList();
         foreach (var f in foes) f.BaseStats.KnockbackResistPct = 1;
@@ -137,7 +137,7 @@ public sealed class PlayerMissileFlightTests
         // Nhắm lên trục -Z: góc WC3 90 độ.
         var hero = CombatTestKit.Caster();
         hero.SectId = Db.Skills[id].SectId; hero.Branch = Db.Skills[id].Branch;
-        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.IsMounted = true;
+        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.IsMounted = id.StartsWith("duong_gia");
         hero.SkillCatalog = Db.Skills; hero.SkillLevels[id] = 1;
         var w = new CombatWorld(Db.Skills, new FixedRandom(NoProc)) { EntitySource = () => new[] { hero } };
         w.Register(hero);

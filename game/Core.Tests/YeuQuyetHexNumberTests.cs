@@ -23,7 +23,7 @@ public class YeuQuyetHexNumberTests
     private static (CombatWorld w, CombatEntity hero) World(string skill, MatTichMods? m, double kp, params CombatEntity[] others)
     {
         var hero = CombatTestKit.Caster();
-        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.IsMounted = true; hero.BaseStats.TiLePhatDongPhuPct = kp;
+        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.IsMounted = skill.StartsWith("duong_gia"); hero.BaseStats.TiLePhatDongPhuPct = kp;
         hero.SkillCatalog = Db.Skills; hero.SkillLevels[skill] = 1;
         if (m != null) hero.MatTich = m;
         var all = others.Prepend(hero).ToList();

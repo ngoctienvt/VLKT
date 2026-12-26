@@ -14,6 +14,7 @@ public enum CastGateResult
     NotEnoughItem,
     NotEnoughCo,
     NotMounted,
+    MountBlocksSkill,
     MissingPet,
     BlockedWhileDancing,
     BlockedByBuff,
@@ -93,6 +94,13 @@ public static class AutoCastGate
                 warningMessage = $"Auto: thiếu Cổ ({cc.Kind}) cho {sk.Name}.";
                 return CastGateResult.NotEnoughCo;
             }
+        }
+
+        if (NgoaiHinhRules.BlocksSkill(sk, self.IsMounted))
+        {
+            warningKey = "mount_blocks_skill";
+            warningMessage = "Auto: đang cưỡi ngựa nên không dùng được chiêu, hãy xuống ngựa.";
+            return CastGateResult.MountBlocksSkill;
         }
 
         if (sk.Cast?.RequiresMount == true && !self.IsMounted)

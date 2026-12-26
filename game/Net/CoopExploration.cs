@@ -180,7 +180,7 @@ public partial class CoopNetworkManager
         {
             if (s.ZoneId == ActiveDungeonZoneId || s.Flight != null || ExplorationRules.RegionAt(WorldLayout.Active!, s.Entity.X, s.Entity.Z) is not { } id
                 || map.Region(id) is not { } region || !ExplorationRules.Visit(s.Progression, id)) continue;
-            SendSystemMsgToPeer(s.PeerId, $"Lần đầu đặt chân tới {region.Name}. Nơi đây có {region.Spots.Count} điểm khám phá, xem ở mục Khám phá của bản đồ (M).");
+            SendSystemMsgToPeer(s.PeerId, $"Lần đầu đặt chân tới {region.Name}. Nơi đây có {region.Spots.Count} điểm khám phá, xem ở bảng Khám Phá (nút Xem thêm).");
             PushAllPlayerStates();
             OnPlayerStateChanged?.Invoke();
         }

@@ -7,7 +7,7 @@ public static partial class WikiBuilder
         => new WikiPage("start/mo-rong", Start, "Nội dung Mở rộng") { Subtitle = "Chỉ có khi bật công tắc Mở rộng ở màn hình chọn nhân vật" }
             .Text("Phần này do nhóm làm thêm, không có trong bản đồ gốc. Tắt công tắc thì game chạy như bản gốc, nhân vật dùng chung được.")
             .Heading("Khám phá").List(
-                $"Mỗi vùng có 1 vọng cảnh, 2 rương ẩn, 1 hang nhỏ và 1 cao nhân. Xem tiến độ ở mục Khám phá của Bản Đồ{c.Key("map")}.",
+                $"Mỗi vùng có 1 vọng cảnh, 2 rương ẩn, 1 hang nhỏ và 1 cao nhân. Xem tiến độ ở bảng Khám Phá (nút Xem thêm).",
                 $"Điểm đạp là vòng sáng ở bờ nước, vách đá: đứng trong vòng, hướng chuột sang vòng bên kia rồi dùng Khinh Công{c.Key("khinh_cong_alt")} để bay qua.",
                 $"Rương ẩn cho {N(GoldRate.Of(ExplorationRules.ChestSilver))} bạc, {ExplorationRules.ChestMaterials} nguyên liệu và {RevivePillSources.PerHiddenChest} Hồi Sinh Đan, cao nhân cho {PointRate.Of(ExplorationRules.HermitDanhVong)} danh vọng, hang nhỏ cho 1 trang mật tịch để đổi mật tịch giang hồ.")
             .Heading("Ngày đêm và sự kiện").List(

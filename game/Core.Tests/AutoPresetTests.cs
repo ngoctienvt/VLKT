@@ -222,7 +222,7 @@ public class AutoPresetTests
                     {
                         Id = "p1", SectId = sect.Id, Branch = branch.Id, Level = 100, ChuyenSinh = 4,
                         CurrentHp = 10000, MaxHp = 10000, CurrentMp = 10000, MaxMp = 10000,
-                        NoKhi = 10, MaxNoKhi = 10, IsAlive = true, CanCast = true, IsMounted = true,
+                        NoKhi = 10, MaxNoKhi = 10, IsAlive = true, CanCast = true, IsMounted = sect.Id == "duong_gia",
                         SkillLevels = levels, CoMauCounts = co,
                         ActivePetKinds = new HashSet<string> { "cuong_thi" }
                     },

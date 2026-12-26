@@ -17,7 +17,7 @@ public class SkillLevelScalingContentTests
         for (int seed = 0; seed < 40; seed++)
         {
             var (world, hero, dummies) = CombatTestKit.Setup(Db.Skills[skillId], level, seed);
-            hero.BaseStats.IsMounted = true;
+            hero.BaseStats.IsMounted = skillId.StartsWith("duong_gia");
             var front = dummies.Single(d => d.Id == "front");
             Assert.True(world.TryCast(hero, Db.Skills[skillId], front, front.X, front.Z, out _, out var error), error);
             for (double t = 0; t < 6; t += 0.05)

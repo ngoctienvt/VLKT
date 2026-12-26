@@ -302,7 +302,7 @@ public partial class NpcDialogWindow : GameWindow
                 ConfirmDialog.Ask("Tẩy toàn bộ điểm Tiềm Năng đã phân bổ?", () => _main.Net.DoUiAction("reset_potentials"), "Tẩy điểm");
                 break;
             case 51: // Mật Thất Sư Môn
-                _main.Net.DoUiAction("dungeon", "mat_that_su_mon");
+                DungeonDifficultyDialog.Enter(_main, "mat_that_su_mon");
                 Manager?.Close(WindowId);
                 break;
             case 74: // Thiết Lập Yến Tiệc Bang Hội (z1O)
@@ -368,15 +368,15 @@ public partial class NpcDialogWindow : GameWindow
                 break;
             case 72: // Lý Nguyên Khánh: Khiêu Chiến Nhất Phẩm Đường (pelr gọi các đợt của Yến Tiệc Long Môn)
             case 73: // Yến Tiệc Long Môn
-                _main.Net.DoUiAction("dungeon", "yen_tiec_long_mon");
+                DungeonDifficultyDialog.Enter(_main, "yen_tiec_long_mon");
                 Manager?.Close(WindowId);
                 break;
             case 129: // Vào Yêu Tháp
-                _main.Net.DoUiAction("dungeon", "cuu_tang_yeu_thap");
+                DungeonDifficultyDialog.Enter(_main, "cuu_tang_yeu_thap");
                 Manager?.Close(WindowId);
                 break;
             case 145: // Thánh Chiến Quang Minh Đỉnh
-                _main.Net.DoUiAction("dungeon", "quang_minh_dinh");
+                DungeonDifficultyDialog.Enter(_main, "quang_minh_dinh");
                 Manager?.Close(WindowId);
                 break;
             case 148: // Lưu Điểm Hồi Sinh
@@ -478,8 +478,14 @@ public partial class NpcDialogWindow : GameWindow
         return row;
     }
 
-    private void ClickShopSlot(NpcShopSlotDef slot, int qty)
+    internal void ClickShopSlot(NpcShopSlotDef slot, int qty)
     {
+        if (slot.ActionKind is "dungeon_challenge" or "dungeon_enter" && !string.IsNullOrEmpty(slot.TargetId))
+        {
+            Manager?.Close(WindowId);
+            DungeonDifficultyDialog.Enter(_main, slot.TargetId);
+            return;
+        }
         bool isSpecialDirectSlot = slot.Id is 395 or 396 or 397 or 398
             or 90 or 91 or 92 or 93 or 94 or 95 or 105 or 106 or 638 or 639 or 737 or 738
             or 51 or 52 or 53 or 54 or 55 or 56 or 419 or 420 or 640 or 641 or 739 or 740

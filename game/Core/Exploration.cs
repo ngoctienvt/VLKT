@@ -230,7 +230,7 @@ public static class ExplorationRules
                 break;
             case DiscoverySpot.Cave:
                 p.Exploration.Pages++;
-                message = $"Nhặt được 1 trang mật tịch, đang có {p.Exploration.Pages} trang. Đổi ở mục Khám phá của bản đồ (M).";
+                message = $"Nhặt được 1 trang mật tịch, đang có {p.Exploration.Pages} trang. Đổi ở bảng Khám Phá (nút Xem thêm).";
                 break;
             default:
                 env.GiveDanhVong(HermitDanhVong);

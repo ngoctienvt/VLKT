@@ -17,7 +17,7 @@ public class ProcVictimRepeatTests
     {
         var mob = CombatTestKit.Dummy("m", 5, 0);
         var hero = CombatTestKit.Caster();
-        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.IsMounted = true;
+        hero.CurrentMp = 1e6; hero.FreeCasting = true; hero.BaseStats.IsMounted = skill.StartsWith("duong_gia");
         hero.BaseStats.TiLePhatDongPhuPct = procPct; hero.BaseStats.BaoKich = 0; hero.BaseStats.ChinhXac = 1e6;
         hero.SkillCatalog = Db.Skills; hero.SkillLevels[skill] = 1;
         if (mods != null) hero.MatTich = mods;

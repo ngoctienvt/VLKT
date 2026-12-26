@@ -54,6 +54,7 @@ public partial class UiRoot : CanvasLayer
         Root.AddChild(Toasts);
         Zones = new ZoneTransition { Name = "ZoneTransition" };
         Root.AddChild(Zones);
+        Root.AddChild(new DungeonDifficultyDialog { Name = "DungeonDifficulty" });
         Root.AddChild(new ConfirmDialog { Name = "Confirm" });
         Root.AddChild(new TooltipService { Name = "Tooltip" });
 

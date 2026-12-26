@@ -29,7 +29,7 @@ Khi một người đăng ký, những người khác trong phòng nhận hộp 
 - Mọi người trả lời xong thì vào ngay, hết 30 giây cũng vào. Chỉ người đăng ký và người đã đồng ý được đưa vào; từ chối hoặc im lặng thì ở lại.
 - Người đăng ký có thể huỷ trong lúc chờ. Người đăng ký rời phòng hoặc trọng thương thì lượt đăng ký bị huỷ.
 - Độ khó mặc định theo người có chuyển sinh thấp nhất trong số người thật sự vào và đủ điều kiện.
-- Người đăng ký có thể chọn độ khó trong cửa sổ Bản Đồ, từ chuyển sinh của mình xuống đến mức phụ bản yêu cầu (`game/Core/DungeonDifficulty.cs`). Lời mời ghi rõ độ khó đã chọn. Lựa chọn này thay cho lệnh giảm cấp ở NPC. Yêu Tháp và khu mở không chọn được. Đây là luật riêng của bản remake.
+- Người đăng ký chọn độ khó trong hộp thoại hiện ra khi vào từ NPC (hoặc ở lối vào Tần Lăng tầng 2), từ chuyển sinh của mình xuống đến mức phụ bản yêu cầu (`game/Core/DungeonDifficulty.cs`). Lời mời ghi rõ độ khó đã chọn. Lựa chọn này thay cho lệnh giảm cấp ở NPC. Yêu Tháp và khu mở không chọn được. Đây là luật riêng của bản remake.
 - Yêu Tháp không mời người chưa đủ chuyển sinh.
 - Trong phụ bản và Quỷ Môn Hồi Lang, quái và boss có nhãn chuyển sinh trên đầu và ở khung mục tiêu (`game/Core/MobRebirthTag.cs`). Màu theo mức phạt sát thương: xanh khi không bị phạt, cam khi quái hơn 1, đỏ khi hơn từ 2. Bảng ải ghi chuyển sinh của quái ở ải hiện tại.
 - Bảng DPS đo từng boss. Thái Hư Huyễn Cảnh không có boss nên đo cả đợt quái của mỗi ải thành một bảng (`game/Net/CoopBossDamageMeter.cs`).

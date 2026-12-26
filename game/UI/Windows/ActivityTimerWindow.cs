@@ -9,15 +9,13 @@ namespace VLKT.UI;
 /// <summary>
 /// Thời Gian Hoạt Động (TAB) chuẩn VLKT 2.396:
 /// bảng 4 cột (Phụ Bản · Boss Hoạt Động · Boss Hoàng Kim x2), dùng toàn bộ icon PNG gốc của game,
-/// đồng hồ đếm ngược MM:SS đổi màu theo độ khẩn cấp, có bộ lọc nhanh và click để mở Bản Đồ / Phụ Bản.
+/// đồng hồ đếm ngược MM:SS đổi màu theo độ khẩn cấp, có bộ lọc nhanh.
 /// </summary>
 public partial class ActivityTimerWindow : GameWindow
 {
     private sealed record ActivityEntry(string Name, int Column, int Slot, string Location, string IconPath)
     {
         public bool IsHoangKim => Slot >= 12;
-        /// <summary>Có trong danh sách vào phụ bản của bảng Bản Đồ.</summary>
-        public bool IsDungeon => Column == 0 && Slot != ActivityTable.TaiNguyen;
     }
 
     private static readonly ActivityEntry[] Entries =
@@ -176,13 +174,7 @@ public partial class ActivityTimerWindow : GameWindow
         string cycle = hkDef != null
             ? $"Chu kỳ: {hkDef.PeriodSeconds / 60:0.#} phút, tồn tại {hkDef.LifetimeSeconds / 60:0.#} phút"
             : $"Chu kỳ: {ActivityTable.Rows[entry.Slot].Period / 60.0:0.#} phút, mở {ActivityTable.Rows[entry.Slot].Active / 60.0:0.#} phút";
-        TooltipService.Attach(card, $"[b]{hkDef?.Name ?? entry.Name}[/b]\nKhu vực: [color=#73eb85]{location}[/color]\n{cycle}" + (entry.IsDungeon ? "\n[color=#9fb5b0]Bấm để mở danh sách phụ bản.[/color]" : ""));
-        if (entry.IsDungeon) card.MouseDefaultCursorShape = CursorShape.PointingHand;
-        card.GuiInput += e =>
-        {
-            if (entry.IsDungeon && e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }
-                && _main.Ui.Windows.Open("map") is MapWindow map) map.ShowDungeons();
-        };
+        TooltipService.Attach(card, $"[b]{hkDef?.Name ?? entry.Name}[/b]\nKhu vực: [color=#73eb85]{location}[/color]\n{cycle}");
 
         _cells.Add((entry, timer, card));
         return card;

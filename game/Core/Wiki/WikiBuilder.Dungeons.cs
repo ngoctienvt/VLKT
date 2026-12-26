@@ -14,12 +14,20 @@ public static partial class WikiBuilder
     /// <summary>Bỏ ghi chú trong ngoặc ở cuối tên ("Cửu Tầng Yêu Tháp (9 Tầng...)").</summary>
     private static string StripNote(string name) => Regex.Replace(name, @"\s*\([^()]*\)$", "");
 
-    /// <summary>NPC mở phụ bản (ngoài cửa sổ Bản Đồ, nơi vào được mọi phụ bản).</summary>
+    /// <summary>NPC mở phụ bản. Nơi không có NPC thì xem <see cref="WalkIn"/>.</summary>
     private static readonly Dictionary<string, string> DungeonNpc = new()
     {
         ["thu_vien_thach_co"] = "n02T", ["sat_thu_duong"] = "n070", ["thien_mon_tran"] = "n03V", ["tang_kiem"] = "n05L", ["thai_hu"] = "n067",
         ["luong_son_bac"] = "n02J", ["tu_quang_cac"] = "n06S", ["yen_tiec_long_mon"] = "n0AS", ["nhat_pham_duong"] = "n0B0", ["cuu_tang_yeu_thap"] = "n0AF",
         ["quang_minh_dinh"] = "n0ER",
+    };
+
+    /// <summary>Phụ bản đi bộ tới, không đăng ký ở NPC.</summary>
+    private static readonly Dictionary<string, string> WalkIn = new()
+    {
+        ["tan_lang"] = "Qua cổng Tần Lăng phía Bắc Phượng Tường (hoặc Xa Phu), rồi bước vào vòng sáng ở lối vào tầng 2",
+        ["quy_mon_hoi_lang"] = "Đi bộ qua cổng Quỷ Môn Hồi Lang hoặc Xa Phu",
+        ["mat_that_su_mon"] = "Chưởng Môn của phái",
     };
 
     private static string DungeonReq(DungeonDefinition d) => LevelText(d.ReqLevel, 0) is var lv && d.ReqChuyenSinh > 0
@@ -40,11 +48,11 @@ public static partial class WikiBuilder
         var all = c.Db.Dungeons.Values.OrderBy(d => d.ReqChuyenSinh).ThenBy(d => d.ReqLevel).ToList();
         var p = new WikiPage("dungeon", Dungeons, "Cách đi phụ bản") { Subtitle = "Luật chung và danh sách" };
         p.List(
-            $"Mở Bản Đồ{c.Key("map")}, chọn phụ bản để vào. Nhiều phụ bản cũng vào được từ NPC.",
+            "Gặp NPC của phụ bản để vào. Tần Lăng và Quỷ Môn Hồi Lang thì đi bộ hoặc đi Xa Phu tới nơi.",
             $"Chơi nhiều người: khi một người đăng ký, những người khác có {DungeonInvite.WaitSeconds:0} giây để bấm Đồng ý. Ai từ chối hoặc không trả lời thì ở lại, người đã đồng ý vào chung.",
             "Người đã chuyển sinh thì chỉ xét cấp chuyển sinh, không xét cấp nhân vật (trừ nơi ghi rõ).",
             "Độ khó mặc định theo người có chuyển sinh thấp nhất trong đội còn đủ điều kiện vào.",
-            "Người đăng ký có thể tự chọn độ khó trong Bản Đồ, từ chuyển sinh của mình trở xuống đến mức phụ bản yêu cầu. Cửu Tầng Yêu Tháp và khu mở không chọn được.",
+            "Người đăng ký được chọn độ khó lúc vào, từ chuyển sinh của mình trở xuống đến mức phụ bản yêu cầu. Cửu Tầng Yêu Tháp và khu mở không chọn được.",
             "Phụ bản có thêm ải mở theo chuyển sinh của đội. Thưởng trả ngay sau mỗi ải và tăng theo chuyển sinh.",
             "Hết giờ thì phụ bản kết thúc, thưởng của các ải đã qua vẫn giữ.",
             "Mỗi người có phần đồ rơi riêng, không giành nhau. Mỗi người thêm trong đội làm quái và boss tăng 30% sinh lực, sức đánh không đổi.");
@@ -90,7 +98,7 @@ public static partial class WikiBuilder
         p.Facts(
             ("Điều kiện", DungeonReq(d)),
             ("Thời gian", FirstUpper(DungeonTime(d))),
-            ("Vào từ", $"Cửa sổ Bản Đồ{c.Key("map")}" + (npc.Length > 0 ? $" hoặc NPC {c.UnitName(npc)}" + (where.Length > 0 ? $" ({where})" : "") : "")),
+            ("Vào từ", npc.Length > 0 ? $"NPC {c.UnitName(npc)}" + (where.Length > 0 ? $" ({where})" : "") : WalkIn.GetValueOrDefault(d.Id, "")),
             ("Ghi chú", d.Id == "mat_that_su_mon" ? "Mở ở Chưởng Môn khi đang có nhiệm vụ Sư Môn, tốn 1 Lệnh Bài Sư Môn." : ""));
         p.Heading("Thưởng khi vượt hết các ải").Facts(StageRewardRows(d)
             .Append(("Hiệp nghĩa", d.Stages.Any(s => s.HiepNghiaRolls is { Count: > 0 }) ? $"Có cơ may nhận thêm {PointRate.Of(100)} mỗi lần tung" : ""))

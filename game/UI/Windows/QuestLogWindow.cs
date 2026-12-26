@@ -192,7 +192,6 @@ public partial class QuestLogWindow : GameWindow
                 }
             }
         }
-        _detailBox.AddChild(ScreenKit.Small("Mở Bản Đồ", () => _main.Ui.Windows.Open("map"), 130));
     }
 
     private void RenderHiepKhach(PlayerSession s)

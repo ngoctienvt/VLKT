@@ -157,6 +157,7 @@ public static class AutoSurvivalRules
         if (self.CurrentMp < sk.ManaAtLevel(lv) - 1e-6) return false;
         if (sk.NoKhiCost > 0 && self.NoKhi < sk.NoKhiCost) return false;
         if (sk.ItemCost is { } ic && snap.CountBagItem(ic.ItemId) < ic.CountFor(null)) return false;
+        if (NgoaiHinhRules.BlocksSkill(sk, self.IsMounted)) return false;
         if (sk.Cast?.RequiresMount == true && !self.IsMounted) return false;
         if (!string.IsNullOrEmpty(sk.RequiresPet) && !self.ActivePetKinds.Contains(sk.RequiresPet)) return false;
         if (sk.CastBlockedWhileDancing && self.IsDancing) return false;

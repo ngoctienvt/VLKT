@@ -4,12 +4,16 @@ using Godot;
 namespace VLKT.UI;
 
 /// <summary>
-/// Menu chính (dưới-phải), liệt kê các bảng của game (riêng Hoạt Động nằm dưới khung nhân vật). Chỉ năm bảng dùng thường xuyên nằm sẵn trên màn hình;
+/// Menu chính (dưới-phải), liệt kê các bảng của game (riêng Hoạt Động nằm dưới khung nhân vật). Chỉ bốn bảng dùng thường xuyên nằm sẵn trên màn hình;
 /// phần còn lại nằm trong bảng bung của nút "Xem thêm", tự đóng khi chọn, bấm ra ngoài hoặc nhấn Esc.
 /// </summary>
 public partial class MenuBar : VBoxContainer
 {
     public Action<string>? OnMenu;
+    /// <summary>Phòng có bật nội dung "Mở rộng" không; tắt thì ẩn nút Khám Phá.</summary>
+    public Func<bool> HasExploration = () => false;
+    private const string ExplorationId = "kham_pha";
+    private HudEntryButton? _exploration;
 
     private static readonly (string id, string name, string icon, string what)[] Main =
     {
@@ -17,7 +21,6 @@ public partial class MenuBar : VBoxContainer
         ("inventory", "Hành Trang", "icons/shop/BTNvatpham_169.png", "Túi đồ, dùng vật phẩm, khảm đá."),
         ("skills", "Kỹ Năng", "icons/shop/BTNButton_kythuat.png", "Học và nâng chiêu môn phái, kéo chiêu xuống thanh kỹ năng."),
         ("quests", "Nhiệm Vụ", "icons/shop/BTNvatpham_421.png", "Nhiệm vụ đang làm, có thể nhận và đã xong."),
-        ("map", "Bản Đồ", "icons/shop/BTNvatpham_44.png", "Dịch chuyển giữa các khu vực và vào phụ bản."),
     };
     private static readonly (string id, string name, string icon, string what)[] More =
     {
@@ -29,6 +32,7 @@ public partial class MenuBar : VBoxContainer
         ("guild", "Bang Hội", "icons/shop/BTNvatpham_84.png", "Thông tin bang, thành viên và phúc lợi bang."),
         ("ride", "Thú Cưỡi", "icons/cosmetics/BTNicon_thucuoi1.png", "Lên hoặc xuống thú cưỡi. Chọn thú trong Lịch Duyệt, mục Ngoại Hình."),
         ("companion", "Đồng Hành", "icons/cosmetics/Pet_icon26.png", "Xuất chiến, thu hồi đồng hành và xem kỹ năng của nó."),
+        (ExplorationId, "Khám Phá", "icons/shop/BTNvatpham_44.png", "Tiến độ khám phá từng vùng và đổi trang mật tịch."),
         ("wiki", "Wiki", "ui/items/mattich_2_1.png", "Tra cứu vật phẩm, quái, phụ bản và cách chơi ngay trong game."),
         ("settings", "Cài Đặt", "icons/shop/STIButton_CoQuan.png", "Âm thanh, đồ hoạ, giao diện và đổi phím tắt."),
         ("pause", "Menu", "icons/shop/BTNvatpham_158.png", "Lưu game, về Biện Kinh, xem phím tắt, thoát."),
@@ -46,7 +50,7 @@ public partial class MenuBar : VBoxContainer
     public bool MoreOpen
     {
         get => _more.Visible;
-        set { _more.Visible = value; _moreToggle.Text = value ? OpenText : ClosedText; }
+        set { if (_exploration != null) _exploration.Visible = HasExploration(); _more.Visible = value; _moreToggle.Text = value ? OpenText : ClosedText; }
     }
 
     public override void _Ready()
@@ -93,6 +97,7 @@ public partial class MenuBar : VBoxContainer
     {
         var b = new HudEntryButton(item.id, item.name, item.icon, item.what);
         b.Pressed += () => Choose(item.id);
+        if (item.id == ExplorationId) _exploration = b;
         return b;
     }
 

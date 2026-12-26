@@ -9,9 +9,9 @@ public class WindowStackingTests
     [InlineData("inventory", "character", true)]
     [InlineData("npc", "inventory", true)]
     [InlineData("socket", "inventory", true)]
-    [InlineData("dungeon_result", "map", true)]
+    [InlineData("dungeon_result", "skills", true)]
     [InlineData("quests", "dungeon_result", true)]
-    [InlineData("map", "quests", false)]
+    [InlineData("skills", "quests", false)]
     [InlineData("character", "skills", false)]
     [InlineData("character", "npc", false)]
     [InlineData("pause", "inventory", false)]
@@ -27,6 +27,6 @@ public class WindowStackingTests
     [InlineData("ngoaihinh", "lichduyet")]
     [InlineData("kytrancac", "lichduyet")]
     [InlineData("keybinds", "settings")]
-    [InlineData("map", null)]
+    [InlineData("skills", null)]
     public void SubWindowsKnowTheWindowTheyReturnTo(string id, string? parent) => Assert.Equal(parent, WindowStacking.ParentOf(id));
 }

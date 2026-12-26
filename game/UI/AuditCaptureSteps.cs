@@ -16,7 +16,7 @@ public partial class UiCapture
     private static readonly string[] AuditWindows =
     {
         "inventory", "character", "skills", "mattich", "comau", "jianghu", "titles", "lichduyet", "hoatbat", "ngoaihinh", "kytrancac",
-        "linhdieu", "companion", "lifeskill", "activity", "guild", "quests", "map", "kinhmach", "progression", "pause", "dungeon_result", "socket",
+        "linhdieu", "companion", "lifeskill", "activity", "guild", "quests", "kinhmach", "progression", "pause", "dungeon_result", "socket",
         "keybinds", "settings", "autoplay", "test_sect"
     };
     private static readonly string[] AuditNpcs = { "n0EN" };
@@ -78,13 +78,13 @@ public partial class UiCapture
         void Expect(string what, params string[] open) =>
             GD.Print($"[UI_AUDIT] stacking {what}: {(w.OpenIds.OrderBy(i => i).SequenceEqual(open.OrderBy(i => i)) ? "PASS" : "FAIL đang mở " + string.Join(",", w.OpenIds))}");
         w.CloseAll();
-        w.Open("map"); w.Open("quests"); Expect("chỉ một bảng", "quests");
+        w.Open("skills"); w.Open("quests"); Expect("chỉ một bảng", "quests");
         w.Open("character"); w.Open("inventory"); Expect("nhân vật + hành trang", "character", "inventory");
         w.Open("skills"); Expect("bảng khác thay cả cặp", "skills");
         w.Open("character"); w.Open("titles"); Expect("bảng con thay bảng chính", "titles");
         w.CloseTop(); Expect("đóng bảng con về bảng chính", "character");
         w.CloseTop(); Expect("đóng hết");
-        w.Open("titles"); w.Open("map"); w.CloseTop(); Expect("không quay lại khi đã sang bảng khác");
+        w.Open("titles"); w.Open("skills"); w.CloseTop(); Expect("không quay lại khi đã sang bảng khác");
         w.Open("dungeon_result"); w.Open("inventory"); Expect("giữ kết quả phụ bản", "dungeon_result", "inventory");
         w.CloseAll(); Expect("CloseAll");
         w.Open("character"); w.Open("inventory");   // để chụp cặp bảng đứng cạnh nhau

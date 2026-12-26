@@ -143,6 +143,7 @@ public partial class MainController : Node3D
     private BuffFeedback _buffFeedback = null!;
     private string _localPeerKey = "P_1";
     private readonly Presentation.ExplorationMarkers _explorationMarkers = new() { Name = "ExplorationMarkers" };
+    private readonly Presentation.TombGate _tombGate = new() { Name = "TombGate", Visible = false };
     private readonly Presentation.FerryBoats _ferryBoats = new() { Name = "FerryBoats" };
     private readonly Presentation.FlyingSwords _flyingSwords = new() { Name = "FlyingSwords" };
     private void BeginJump(Node3D actor, float peak, Vector2 end, double seconds)
@@ -218,6 +219,10 @@ public partial class MainController : Node3D
         _explorationMarkers.Mark = () => Net.LocalMark;
         _explorationMarkers.LeapKey = () => VLKT.UI.Keybinds.Label("slot_C");
         AddChild(_explorationMarkers);
+        _tombGate.Height = World.SampleActorHeight;
+        _tombGate.Spot = TombGateSpot;
+        _tombGate.Entered = EnterTomb;
+        AddChild(_tombGate);
         World.ZoneEntered += (zone, x, z) => Graphics.ApplyRegion(zone.Id, World.SampleActorHeight(x, z));
 
         Audio = new AudioManager { Name = "AudioManager" };
@@ -817,6 +822,23 @@ public partial class MainController : Node3D
         => BeginJoin(ip, playerId, charName, sectId, branch, testMaxLevel, FrontEnd.JoinTimeoutSeconds,
             ls => { LoadWorldFor(ls); EnterWorld(ls); }, msg => Hud.PushLog($"[color=yellow]{msg}[/color]"));
 
+    private const string TombId = "tan_lang";
+
+    private (double X, double Z)? TombGateSpot()
+    {
+        if (Net.LocalSession is not { } s || s.ZoneId == TombId || !Content.Dungeons.TryGetValue(TombId, out var def)) return null;
+        return def.Stages[0] is { BossSpawnX: { } x, BossSpawnZ: { } z } ? WorldLayout.Map(x, z) : null;
+    }
+
+    private void EnterTomb()
+    {
+        var s = Net.LocalSession!;
+        var def = Content.Dungeons[TombId];
+        if (!s.IsDebugTestMode && s.Progression.ChuyenSinh < def.ReqChuyenSinh)
+            VLKT.UI.ToastService.Show($"Cần Chuyển Sinh {def.ReqChuyenSinh} để vào Tần Lăng tầng 2.", VLKT.UI.ToastKind.Warn);
+        else VLKT.UI.DungeonDifficultyDialog.Enter(this, TombId, alwaysAsk: true);
+    }
+
     public void TeleportLocalPlayerToZone(string zoneId)
     {
         Net.DoUiAction("teleport", zoneId);
@@ -1003,6 +1025,7 @@ public partial class MainController : Node3D
         _flyingSwords.Tick(delta);
         _ferryBoats.Tick(delta, Wc3Cam.GlobalPosition, Graphics.TimeOfDayHours);
         _explorationMarkers.Tick(delta, _localPos);
+        _tombGate.Tick(_localPos);
         UpdateBuffFeedback(delta);
         World.UpdateStreamingAround(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);
         Net.ViewFocusPos = new Vector2(Wc3Cam.GlobalPosition.X, Wc3Cam.GlobalPosition.Z);

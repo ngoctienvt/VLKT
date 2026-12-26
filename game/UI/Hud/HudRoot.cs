@@ -275,7 +275,7 @@ public partial class HudRoot : Control
     public override void _UnhandledInput(InputEvent @event)
     {
         if (!Visible || @event is not InputEventKey { Pressed: true, Echo: false } k) return;
-        if (_main.Hud.IsLobbyVisible || ConfirmDialog.IsOpen) return;
+        if (_main.Hud.IsLobbyVisible || ConfirmDialog.IsOpen || DungeonDifficultyDialog.IsOpen) return;
         if (k.Keycode is Key.Enter or Key.KpEnter && !Chat.InputFocused) { Chat.FocusInput(); GetViewport().SetInputAsHandled(); return; }
         if (Chat.InputFocused) return;
         if (k.Keycode == Key.Escape)

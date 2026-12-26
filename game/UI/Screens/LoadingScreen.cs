@@ -13,7 +13,7 @@ public partial class LoadingScreen : UiScreen
         $"Nhấn {Keybinds.Label("character")} để xem Nhân Vật, {Keybinds.Label("inventory")} mở Hành Trang, {Keybinds.Label("skills")} mở Kỹ Năng.",
         "Chuột phải trên mặt đất để di chuyển, chuột phải vào quái để tự đánh.",
         "Nhấn Enter để chat. Gõ /help để xem các lệnh.",
-        $"Nhấn {Keybinds.Label("map")} để mở bản đồ và dịch chuyển giữa các khu vực.",
+        "Muốn đi xa thì gặp Xa Phu ở các thành. Phụ bản đăng ký ở NPC của phụ bản đó.",
         $"Nhấn {Keybinds.Label("progression")} để mở Tiến Cấp: Chuyển Sinh, Hoá Cảnh và Kim Xà.",
         "Phím dùng chiêu in ở góc mỗi ô trên thanh kỹ năng.",
         "Giữ Shift khi nhấp vào vật phẩm để dùng hoặc trang bị nhanh.",
