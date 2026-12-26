@@ -161,9 +161,18 @@ public partial class CoopNetworkManager
         string[] models = { YenTiecRules.ChefModel, YenTiecRules.TableModel, DiscoveryModel(DiscoveryItemPrefix + DiscoverySpot.Vista)!.Value.Model,
             DiscoveryModel(DiscoveryItemPrefix + "linh_mach")!.Value.Model };
         check("đủ model Đầu Bếp, bàn tiệc, bia đá, linh mạch", models.All(m => File.Exists(Path.Combine(ProjectPaths.RawDataDir, "models", m))));
-        for (int i = 1; i <= 3; i++) hero.Progression.ToolBag[i] = 1;
         MoveSessionTo(hero, "bien_kinh", TownSpawn.x, TownSpawn.z, "");
-        ActionYenTiec(hero, "setup", 0);
+        // Đúng đường của người chơi: một món đã cất vào Túi Dụng Cụ, hai món còn trong Hành Trang, rồi thiết lập ở Đầu Bếp.
+        hero.Progression.ToolBag.Clear();
+        var env = BuildRepeatableEnv(hero);
+        int[] tools = { YenTiecRules.FirstToolItem, YenTiecRules.FirstToolItem + 1, YenTiecRules.FirstToolItem + 2 };
+        int[] before = tools.Select(t => env.CountItem(t)).ToArray();
+        foreach (int item in tools) env.GiveItem(item);
+        ActionUseOrEquipItem(hero.PeerId, hero.Inventory.Bag.First(i => i.ItemId == ResolveJassItem(tools[0])).InstanceId);
+        var setup = DoUiAction("yen_tiec", "setup");
+        GD.Print($"[FlowSmoke] yến tiệc: thiết lập -> {setup}");
+        check("đủ bộ trong hành trang thì gặp Đầu Bếp là mở được yến tiệc", _feasts.ContainsKey(hero.PeerId)
+            && hero.Progression.ToolBag.Values.All(v => v == 0) && tools.Select(t => env.CountItem(t)).SequenceEqual(before));
         var feast = _eventNpcs[FeastNpcId(hero.PeerId)];
         (hero.Entity.X, hero.Entity.Z) = (feast.X, feast.Z);
         long exp = hero.Progression.HiepNghia;

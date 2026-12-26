@@ -11,11 +11,41 @@ public class YenTiecBangHoiTests
     public void SetupNeedsThreeToolsAndOneFeast()
     {
         var bag = new Dictionary<int, int> { [1] = 1, [2] = 1 };
-        Assert.Equal("Cần Bàn Tiệc, Bộ Nấu Bếp và Bộ Đồ Ăn trong Túi Dụng Cụ để thiết lập yến tiệc bang hội!", YenTiecRules.TrySetup(bag, false));
+        var taken = new List<int>();
+        bool Take(int item) { taken.Add(item); return true; }
+        Assert.Equal("Cần Bàn Tiệc, Bộ Nấu Bếp và Bộ Đồ Ăn trong Hành Trang hoặc Túi Dụng Cụ để thiết lập yến tiệc bang hội!",
+            YenTiecRules.TrySetup(bag, false, _ => 0, Take));
+        Assert.Equal((1, 1), (bag[1], bag[2]));
         bag[3] = 2;
-        Assert.Equal("Yến tiệc vẫn đang được mở!", YenTiecRules.TrySetup(bag, true));
-        Assert.Null(YenTiecRules.TrySetup(bag, false));
+        Assert.Equal("Yến tiệc vẫn đang được mở!", YenTiecRules.TrySetup(bag, true, _ => 0, Take));
+        Assert.Null(YenTiecRules.TrySetup(bag, false, _ => 1, Take));
         Assert.Equal((0, 0, 1), (bag[1], bag[2], bag[3]));
+        Assert.Empty(taken); // đã đủ trong túi thì không đụng Hành Trang
+    }
+
+    [Fact]
+    public void SetupTakesMissingToolsFromInventory()
+    {
+        var bag = new Dictionary<int, int> { [2] = 1 };
+        var taken = new List<int>();
+        bool Take(int item) { taken.Add(item); return true; }
+        // Thiếu Bộ Đồ Ăn (184) ở cả hai nơi: không trừ món nào.
+        Assert.NotNull(YenTiecRules.TrySetup(bag, false, item => item == 182 ? 1 : 0, Take));
+        Assert.Equal(1, bag[2]);
+        Assert.Empty(taken);
+        Assert.Null(YenTiecRules.TrySetup(bag, false, _ => 1, Take));
+        Assert.Equal(new[] { 182, 184 }, taken);
+        Assert.Equal(0, bag[2]);
+    }
+
+    [Fact]
+    public void ToolBagListsAllEightSlotsAndSetupStatusTheThreeTools()
+    {
+        var bag = new Dictionary<int, int> { [2] = 1, [8] = 3 };
+        Assert.Equal("Bộ Nấu Bếp: 0/50\nBàn Tiệc: 1/50\nBộ Đồ Ăn: 0/50\nMinh Mạng Chi Tửu: 0/50\n" +
+            "Lợn Cắp Nách: 0/50\nBò Kobe: 0/50\nThịt Nguội: 0/50\nDê Bảy Nở: 3/50", YenTiecRules.ToolBagText(bag));
+        Assert.Equal("Đang có: Bộ Nấu Bếp 0, Bàn Tiệc 3, Bộ Đồ Ăn 0.",
+            YenTiecRules.SetupStatus(bag, item => item == 183 ? 2 : 0));
     }
 
     [Fact]

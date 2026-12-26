@@ -122,7 +122,7 @@ public partial class NpcDialogWindow : GameWindow
             foreach (int optId in _binding.MenuOptionIds)
             {
                 var def = _main.Content.NpcCatalog.GetMenuOption(optId);
-                if (def != null) options.Add((def.Id, def.Title, WithStatus(optId, def.Description, s.Progression)));
+                if (def != null) options.Add((def.Id, def.Title, WithStatus(optId, def.Description, s)));
             }
         }
 
@@ -155,10 +155,11 @@ public partial class NpcDialogWindow : GameWindow
     }
 
     /// <summary>Lựa chọn có điều kiện thì ghi thêm tình trạng của nhân vật, để biết vì sao chưa nhận / nâng được.</summary>
-    private static string WithStatus(int optionId, string description, ProgressionState p) => optionId switch
+    private string WithStatus(int optionId, string description, PlayerSession s) => optionId switch
     {
-        43 => $"{description}\n{NpcServiceExchange.CompanionEggStatus(p)}",
-        44 => $"{description}\n{p.CompanionTraining.AdvanceStatus()}",
+        43 => $"{description}\n{NpcServiceExchange.CompanionEggStatus(s.Progression)}",
+        44 => $"{description}\n{s.Progression.CompanionTraining.AdvanceStatus()}",
+        74 => $"{description}\n{YenTiecRules.SetupStatus(s.Progression.ToolBag, item => _main.Net.ResolveJassItem(item) is { } id ? s.Inventory.CountOf(id) : 0)}",
         _ => description,
     };
 

@@ -96,8 +96,9 @@ public static partial class WikiBuilder
     private static WikiPage YenTiecPage(WikiContext c)
     {
         var p = new WikiPage("act/yentiec", Activities, "Yến Tiệc Bang Hội") { Subtitle = "Đứng gần bàn tiệc để nhận kinh nghiệm" };
-        p.Text($"Đầu Bếp Bang Hội xuất hiện mỗi {Time(YenTiecRules.ChefPeriodSeconds)}, ở lại {Time(YenTiecRules.ChefLifetimeSeconds)}. Có Bộ Nấu Bếp và nguyên liệu thì gặp Đầu Bếp để mở tiệc.");
+        p.Text($"Đầu Bếp Bang Hội xuất hiện mỗi {Time(YenTiecRules.ChefPeriodSeconds)}, ở lại {Time(YenTiecRules.ChefLifetimeSeconds)}. Mở tiệc cần Bộ Nấu Bếp, Bàn Tiệc và Bộ Đồ Ăn: để trong Hành Trang hoặc Túi Dụng Cụ rồi gặp Đầu Bếp.");
         p.List(
+            "Bộ Nấu Bếp: có thể nhận khi trả nhiệm vụ Dã Tẩu, Sư Môn. Bàn Tiệc: rơi từ boss. Bộ Đồ Ăn: rương Hoạt Bát mốc 100 và 400.",
             $"Tiệc kéo dài {Time(YenTiecRules.Ticks * YenTiecRules.TickSeconds)}, cứ {Num(YenTiecRules.TickSeconds)} giây chia thưởng một lần cho người đứng gần.",
             $"Dâng thêm món để tăng thưởng: {string.Join(", ", YenTiecRules.DishNames.Skip(1))}.",
             $"Hết tiệc được {HoatBatRules.YenTiec} hoạt bát.");

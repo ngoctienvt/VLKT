@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace VLKT.Core;
 
@@ -44,6 +45,19 @@ public static class YenTiecRules
     public static readonly (double minX, double minY, double maxX, double maxY) La = (-22272, -28352, -21952, -28032);
     public static readonly string[] DishNames = { "", "Minh Mạng Chi Tửu", "Lợn Cắp Nách", "Bò Kobe", "Thịt Nguội", "Dê Bảy Nở" };
 
+    public const string ToolBagTitle = "Rương Dụng Cụ Tiệc Bang Hội";
+
+    /// <summary>Bảng "Rương Dụng Cụ" (rbieo, XC==4): đủ 8 ngăn theo thứ tự gốc, ghi x/50.</summary>
+    public static string ToolBagText(IReadOnlyDictionary<int, int> bag) => string.Join("\n",
+        Enumerable.Range(1, 8).Select(slot => $"{ToolNames[slot - 1]}: {bag.GetValueOrDefault(slot)}/50"));
+
+    /// <summary>Dòng kèm lựa chọn thiết lập: ba món bắt buộc đang có, cộng cả Hành Trang và Túi Dụng Cụ.</summary>
+    public static string SetupStatus(IReadOnlyDictionary<int, int> bag, Func<int, int> countItem) =>
+        "Đang có: " + string.Join(", ", Enumerable.Range(1, 3).Select(slot =>
+            $"{ToolNames[slot - 1]} {bag.GetValueOrDefault(slot) + countItem(FirstToolItem + slot - 1)}")) + ".";
+
+    private static readonly string[] ToolNames = new[] { "Bộ Nấu Bếp", "Bàn Tiệc", "Bộ Đồ Ăn" }.Concat(DishNames.Skip(1)).ToArray();
+
     public static (double x, double y) LaCenter => ((La.minX + La.maxX) / 2, (La.minY + La.maxY) / 2);
 
     /// <summary>z1B: bàn tiệc của người chơi lk (1..6) đặt quanh tâm La, bán kính 300, góc 60·lk.</summary>
@@ -54,14 +68,19 @@ public static class YenTiecRules
         return (cx + 300 * Math.Cos(a), cy + 300 * Math.Sin(a));
     }
 
-    /// <summary>z1O: thiếu đồ thì trả lỗi; đủ thì trừ túi 1..3.</summary>
-    public static string? TrySetup(Dictionary<int, int> bag, bool hasFeast)
+    /// <summary>
+    /// z1O: thiếu đồ thì trả lỗi và không trừ gì; đủ thì trừ mỗi loại 1..3 một món. Khác bản gốc (chủ game yêu cầu):
+    /// gốc chỉ tính đồ đã cất vào túi, ở đây ngăn túi trống thì lấy thẳng vật phẩm $B6..$B8 trong Hành Trang.
+    /// </summary>
+    public static string? TrySetup(Dictionary<int, int> bag, bool hasFeast, Func<int, int> countItem, Func<int, bool> takeItem)
     {
         if (hasFeast) return "Yến tiệc vẫn đang được mở!";
         for (int i = 1; i <= 3; i++)
-            if (bag.GetValueOrDefault(i) <= 0)
-                return "Cần Bàn Tiệc, Bộ Nấu Bếp và Bộ Đồ Ăn trong Túi Dụng Cụ để thiết lập yến tiệc bang hội!";
-        for (int i = 1; i <= 3; i++) bag[i]--;
+            if (bag.GetValueOrDefault(i) <= 0 && countItem(FirstToolItem + i - 1) <= 0)
+                return "Cần Bàn Tiệc, Bộ Nấu Bếp và Bộ Đồ Ăn trong Hành Trang hoặc Túi Dụng Cụ để thiết lập yến tiệc bang hội!";
+        for (int i = 1; i <= 3; i++)
+            if (bag.GetValueOrDefault(i) > 0) bag[i]--;
+            else takeItem(FirstToolItem + i - 1);
         return null;
     }
 

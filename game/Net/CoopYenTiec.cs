@@ -89,7 +89,7 @@ public partial class CoopNetworkManager
         {
             case "setup":
             {
-                if (YenTiecRules.TrySetup(p.ToolBag, _feasts.ContainsKey(s.PeerId)) is { } err) return err;
+                if (YenTiecRules.TrySetup(p.ToolBag, _feasts.ContainsKey(s.PeerId), item => env.CountItem(item), item => env.TakeItem(item)) is { } err) return err;
                 int idx = Math.Clamp(Sessions.Keys.OrderBy(k => k).ToList().IndexOf(s.PeerId) + 1, 1, 6);
                 var (x, y) = YenTiecRules.TablePosition(idx);
                 var f = new YenTiecFeast { X = x, Y = y };

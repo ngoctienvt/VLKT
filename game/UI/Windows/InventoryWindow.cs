@@ -108,6 +108,11 @@ public partial class InventoryWindow : GameWindow
         TooltipService.Attach(_linhDieuBtn, "Xem Linh Điêu và cho Linh Điêu dùng Mật Quả (Thúy Yên Linh Nữ).");
         _linhDieuBtn.Visible = false;
         tools.AddChild(_linhDieuBtn);
+        string ToolBag() => $"{YenTiecRules.ToolBagTitle}\n" +
+            (_main.Net.LocalSession is { } s ? YenTiecRules.ToolBagText(s.Progression.ToolBag) : "");
+        var toolBag = ScreenKit.Small("Túi Dụng Cụ", () => ToastService.Show(ToolBag()), 120);
+        TooltipService.Attach(toolBag, ToolBag);
+        tools.AddChild(toolBag);
         v.AddChild(tools);
     }
 
