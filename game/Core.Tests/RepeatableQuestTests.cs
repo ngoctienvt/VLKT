@@ -342,9 +342,9 @@ public class RepeatableQuestTests
         var env = Env();
         var st = env.State;
         Assert.False(SuMonRules.ClaimMilestone(env).Ok);
-        st.SuMonPoints = 9;
+        st.SuMonPoints = 4;                                             // 2 nhiệm vụ = 8 điểm mốc
         Assert.False(SuMonRules.ClaimMilestone(env).Ok);
-        st.SuMonPoints = 60;
+        st.SuMonPoints = 30;                                            // 15 nhiệm vụ = 60 điểm mốc
         for (int i = 1; i <= 6; i++) Assert.True(SuMonRules.ClaimMilestone(env).Ok);
         Assert.False(SuMonRules.ClaimMilestone(env).Ok);
         Assert.Equal(6, st.SuMonMilestone);
@@ -357,11 +357,20 @@ public class RepeatableQuestTests
     }
 
     [Fact]
+    public void SuMon_milestone_slot_text_counts_quests_at_four_points_each()
+    {
+        string tip = ContentDatabase.LoadFromDirectory(TestPaths.ContentDir).NpcCatalog.GetShopSlot(125)!.TooltipBbcode;
+        Assert.Contains("Mỗi nhiệm vụ tính 4 điểm mốc", tip);
+        Assert.Contains("Mốc 50 (13 nhiệm vụ)", tip);
+        Assert.Contains("Từ mốc 60 (15 nhiệm vụ)", tip);
+    }
+
+    [Fact]
     public void SuMon_duplicate_yeu_quyet_converts_to_fragment()
     {
         var env = Env();
         var st = env.State;
-        st.SuMonMilestone = 5; st.SuMonPoints = 60; st.YeuQuyet.Add(1);
+        st.SuMonMilestone = 5; st.SuMonPoints = 30; st.YeuQuyet.Add(1);
         var r = SuMonRules.ClaimMilestone(env);
         Assert.True(r.Ok);
         Assert.Contains("Mảnh Yếu Quyết Cao Cấp", r.Message);

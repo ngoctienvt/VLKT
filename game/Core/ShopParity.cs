@@ -38,6 +38,12 @@ internal static class ShopParity
             foreach (string inputId in idsByCode[input]) slot.UpgradeTargets[inputId] = slot.OutputItemId;
         }
 
+        // Ô nhận quà mốc Sư Môn: mỗi nhiệm vụ tính SuMonRules.MilestoneRate điểm mốc, mô tả gốc ghi theo số nhiệm vụ.
+        Edit(125, s => s.TooltipBbcode = s.TooltipBbcode
+            .Replace("Mỗi 10 tích lũy nhiệm vụ", $"Mỗi nhiệm vụ tính {SuMonRules.MilestoneRate} điểm mốc. Mỗi 10 điểm mốc")
+            .Replace("Tích lũy 50 nhiệm vụ", $"Mốc 50 ({SuMonRules.QuestsUntil(new(), 50)} nhiệm vụ)")
+            .Replace("Tích lũy 60 nhiệm vụ trở lên", $"Từ mốc 60 ({SuMonRules.QuestsUntil(new(), 60)} nhiệm vụ)"));
+
         // zbp: mỗi lần mua là một gói.
         foreach (var (id, quantity) in new[] { (10, 10), (11, 10), (12, 1000), (13, 50), (14, 100), (391, 10) })
             Edit(id, s => s.OutputQuantity = quantity);

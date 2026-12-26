@@ -44,6 +44,8 @@ public sealed record AutoTargetFilter
     public bool ElitesOnly { get; init; }
     /// <summary>Tinh Anh được ưu tiên hơn quái thường.</summary>
     public bool PreferElites { get; init; }
+    /// <summary>Quái thường là chính: không chủ động đánh Tinh Anh, chỉ tự vệ khi không còn quái thường.</summary>
+    public bool NormalFirst { get; init; }
     /// <summary>Chỉ đánh trả con đang đánh mình (lúc đi đường, nghỉ, ở sư môn).</summary>
     public bool RetaliateOnly { get; init; }
     public AutoLeaderFilter? Leader { get; init; }
@@ -62,6 +64,7 @@ public sealed record AutoTargetFilter
         if (RetaliateOnly) return AutoEngage.RetaliateOnly;
         if (OnlyUnitType.Length == 0) return AutoEngage.Attack;
         if (mob.UnitTypeId != OnlyUnitType) return AutoEngage.RetaliateOnly;
+        if (NormalFirst && (mob.IsElite || mob.IsBoss)) return AutoEngage.RetaliateOnly;
         return ElitesOnly && !mob.IsElite && !mob.IsBoss ? AutoEngage.RetaliateOnly : AutoEngage.Attack;
     }
 

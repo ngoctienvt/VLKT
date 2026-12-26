@@ -302,7 +302,7 @@ public partial class AutoPlayWindow : GameWindow
         _mode.Refresh(_main.AutoPlay);
         modeRow.AddChild(_mode);
         _settingsTab.AddChild(modeRow);
-        AddOptionRow(_settingsTab, "Chọn nhiệm vụ Sư Môn:", new[] { "Tự động", "Ưu tiên boss", "Chỉ quét quái" }, (int)cfg.SuMonChoice,
+        AddOptionRow(_settingsTab, "Chọn nhiệm vụ Sư Môn:", new[] { "Ưu tiên quái thường", "Ưu tiên boss", "Chỉ quét quái" }, (int)cfg.SuMonChoice,
             i => { cfg.SuMonChoice = (SuMonChoice)i; _main.AutoPlay.SaveConfig(); });
         AddOptionRow(_settingsTab, "Khi theo đồng đội thì:", new[] { "Đánh mục tiêu của người dẫn", "Đánh tự do quanh người dẫn", "Chỉ theo và hỗ trợ" }, (int)cfg.FollowMode,
             i => { cfg.FollowMode = (FollowFightMode)i; _main.AutoPlay.SaveConfig(); });

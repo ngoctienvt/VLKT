@@ -119,7 +119,9 @@ public sealed class SuMonAutoTask : IAutoTask
             return;
         }
         string unit = SuMonRules.TargetUnit(q);
-        var near = snap.NearbyEnemies.Where(m => m.IsAlive && m.UnitTypeId == unit && !m.ReturningHome
+        // Treo máy khó hạ Tinh Anh: nhiệm vụ quét quái chỉ nhắm quái thường, trừ khi người chơi chọn ưu tiên boss.
+        bool normalFirst = q.SuMonBoss == "" && !q.SuMonEliteHunt && config.SuMonChoice != SuMonChoice.PreferBoss;
+        var near = snap.NearbyEnemies.Where(m => m.IsAlive && m.UnitTypeId == unit && !m.ReturningHome && !(normalFirst && m.IsElite)
             && !state.IsBlacklisted(m.Id, _now) && double.Hypot(m.X - self.X, m.Z - self.Z) <= FieldRange).ToList();
         if (near.Count > 0)
         {
@@ -129,7 +131,7 @@ public sealed class SuMonAutoTask : IAutoTask
         if (near.Count == 0) { state.SetAnchor(self.X, self.Z); return; }
 
         bool elitesOnly = q.SuMonEliteHunt;
-        state.Filter = new() { OnlyUnitType = unit, ElitesOnly = elitesOnly, PreferElites = SuMonRules.NeedsElite(q) };
+        state.Filter = new() { OnlyUnitType = unit, ElitesOnly = elitesOnly, NormalFirst = normalFirst, PreferElites = !normalFirst && SuMonRules.NeedsElite(q) };
         var goal = near.Where(m => m.IsElite && SuMonRules.NeedsElite(q)).MinBy(m => double.Hypot(m.X - self.X, m.Z - self.Z));
         // Săn Tinh Anh mà nó chưa ra: đứng cạnh bầy (Tinh Anh chỉ ra gần quái thường còn sống), không dọn bầy.
         if (goal == null && elitesOnly) { state.SetAnchor(self.X, self.Z); return; }
@@ -255,7 +257,7 @@ public sealed class SuMonAutoTask : IAutoTask
 
         _lastSeenAt = -1;
         if (q.SuMonActive) return Act(SlotAction, TalkSlot, 0, "Trả nhiệm vụ");
-        if (q.SuMonPoints / 10 > q.SuMonMilestone) return Act(SlotAction, MilestoneSlot, 0, "Nhận thưởng mốc tích lũy");
+        if (SuMonRules.ReadyMilestones(q) > 0) return Act(SlotAction, MilestoneSlot, 0, "Nhận thưởng mốc tích lũy");
         if (q.SuMonOffers.Count == 0) return Act(SlotAction, TalkSlot, 0, "Xin nhiệm vụ mới");
         int pick = Picker.Pick(q.SuMonOffers, config.SuMonChoice, self.Level, self.ChuyenSinh, state.Pull.AverageHits, World.Units);
         string unit = q.SuMonOffers[pick].UnitId;

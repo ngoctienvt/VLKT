@@ -98,7 +98,7 @@ public class SuMonAutoTaskTests
         Hunt(0);
         IsUi(Tick(), "shop_slot", "123");
         Assert.Equal(AutoIntentKind.None, Tick().Kind);   // chờ host trả lời
-        (_q.SuMonMob, _q.SuMonPoints) = (0, 20);
+        (_q.SuMonMob, _q.SuMonPoints) = (0, 10);   // 5 nhiệm vụ = 2 mốc quà
         IsUi(Tick(1), "shop_slot", "125");
         _q.SuMonMilestone = 1;
         IsUi(Tick(1), "shop_slot", "125");
@@ -106,7 +106,7 @@ public class SuMonAutoTaskTests
         IsUi(Tick(1), "shop_slot", "123");
         _task.Picker.Clear();   // bỏ thời gian vừa học từ nhiệm vụ giả ở trên
         _q.SuMonOffers = new() { new(SuMonKind.Sweep, 4, "", 20, 1), new(SuMonKind.Sweep, 5, "", 20, 1), new(SuMonKind.Elite, 3, "", 3, 1) };
-        IsUi(Tick(1), "su_mon_pick", "", 2);   // 12 phần việc của Tinh Anh nhẹ hơn 34 phần của quét quái
+        IsUi(Tick(1), "su_mon_pick", "", 0);   // treo máy ưu tiên quét quái thường dù Tinh Anh ít con hơn
     }
 
     [Fact]
@@ -133,8 +133,32 @@ public class SuMonAutoTaskTests
         _mobs = new() { Mob("w", 202), Mob("e", 201.5, elite: true) };
         var hit = Tick();
         Assert.True(hit.TargetId == "e", $"{hit.Kind} {hit.Reason} neo {_state.AnchorX}");
-        // Quét quái đã quá nửa: Tinh Anh giữa chừng được ưu tiên.
+    }
+
+    [Fact]
+    public void Sweep_FightsNormalMobs_NotTheMidQuestElite()
+    {
+        _x = 200;
         Hunt(10);
+        _mobs = new() { Mob("w", 202), Mob("e", 200.5, elite: true) };
+        Assert.Equal("w", Tick().TargetId);
+        // Tinh Anh đang đánh mình mà còn quái thường: vẫn đánh quái thường.
+        _mobs = new() { Mob("w", 202), Mob("e", 200.5, elite: true, target: Me) };
+        Assert.Equal("w", Tick().TargetId);
+        // Chỉ còn Tinh Anh đang đánh mình thì tự vệ; nó không đánh mình thì không chủ động đụng.
+        _mobs = new() { Mob("e", 200.5, elite: true, target: Me) };
+        Assert.Equal("e", Tick().TargetId);
+        _mobs = new() { Mob("e", 200.5, elite: true) };
+        Assert.NotEqual(AutoIntentKind.AttackTarget, Tick().Kind);
+    }
+
+    [Fact]
+    public void Sweep_PreferBoss_StillTakesTheMidQuestElite()
+    {
+        _cfg.SuMonChoice = SuMonChoice.PreferBoss;
+        _x = 200;
+        Hunt(10);
+        _mobs = new() { Mob("w", 202), Mob("e", 201.5, elite: true) };
         Assert.Equal("e", Tick().TargetId);
     }
 
@@ -241,14 +265,16 @@ public class SuMonAutoTaskTests
         string boss = Units.Keys.First();
         var offers = new List<SuMonOffer> { new(SuMonKind.Sweep, 4, "", 40, 5), new(SuMonKind.Boss, 0, boss, 1, 5), new(SuMonKind.Elite, 3, "", 3, 5) };
         int Pick(SuMonChoice c, int level = 60, double hits = 1) => p.Pick(offers, c, level, 0, hits, Units);
-        // Boss: 2 ÷ 200 s; Tinh Anh: 1 ÷ 88 s; quét: 1 ÷ 176 s.
-        Assert.Equal(2, Pick(SuMonChoice.Auto));
+        // Boss: 2 ÷ 200 s; Tinh Anh: 1 ÷ 88 s; quét: 1 ÷ 176 s. Tự động vẫn lấy quét quái vì treo máy khó hạ boss, Tinh Anh.
+        Assert.Equal(0, Pick(SuMonChoice.Auto));
         Assert.Equal(1, Pick(SuMonChoice.PreferBoss));
         Assert.Equal(2, Pick(SuMonChoice.PreferBoss, level: 49));
         Assert.Equal(0, Pick(SuMonChoice.SweepOnly));
-        Assert.Equal(0, Pick(SuMonChoice.Auto, hits: 4));   // gom 4 con: 74 s
         p.Learn(SuMonKind.Boss, 60);
-        Assert.Equal(1, Pick(SuMonChoice.Auto));
+        Assert.Equal(0, Pick(SuMonChoice.Auto));             // boss nhanh cũng không tự nhận
+        p.TooHard.Add(offers[0].UnitId);
+        Assert.Equal(2, Pick(SuMonChoice.Auto));             // hết việc quét hợp sức mới tới Tinh Anh
+        p.TooHard.Clear();
         p.TooHard.Add(boss);
         Assert.Equal(2, Pick(SuMonChoice.PreferBoss));
         p.Learn(SuMonKind.Boss, 100);

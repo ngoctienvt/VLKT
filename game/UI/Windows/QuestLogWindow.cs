@@ -225,7 +225,7 @@ public partial class QuestLogWindow : GameWindow
         var (title, npc, desc) = key switch
         {
             "da_tau" => ("Nhiệm Vụ Dã Tẩu", "Dã Tẩu (Biện Kinh)", "Chuỗi nhiệm vụ tuần hoàn giúp nhận Kinh Nghiệm, Bạc và Tích Lũy liên tục mỗi ngày."),
-            "su_mon" => ("Nhiệm Vụ Sư Môn", "Chưởng Môn / Sứ Giả Sư Môn", "Chọn 1 trong 3 nhiệm vụ: quét quái, săn thủ lĩnh hoặc hạ Tinh Anh. Đồng đội đứng gần có cùng mục tiêu được tính chung. Mỗi nhiệm vụ được 2 tích lũy. Không giới hạn số nhiệm vụ."),
+            "su_mon" => ("Nhiệm Vụ Sư Môn", "Chưởng Môn / Sứ Giả Sư Môn", "Chọn 1 trong 3 nhiệm vụ: quét quái, săn thủ lĩnh hoặc hạ Tinh Anh. Đồng đội đứng gần có cùng mục tiêu được tính chung. Mỗi nhiệm vụ được 2 tích lũy và 4 điểm mốc quà. Không giới hạn số nhiệm vụ."),
             _ => ("Nhiệm Vụ Bang Hội", "Sứ Giả Bang Hội", "Tới gặp Sứ Giả Bang Hội tiếp nhận nhiệm vụ cống hiến để nâng cấp Bang Hội và nhận Lệnh Bài."),
         };
         _detailBox.AddChild(ScreenKit.Text(title, VlktTheme.FontBody + 2, UiColors.GoldBright, true));

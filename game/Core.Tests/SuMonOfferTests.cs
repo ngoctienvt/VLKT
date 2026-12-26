@@ -133,8 +133,8 @@ public class SuMonOfferTests
     }
 
     [Theory]
-    [InlineData(0, 10, 5)] [InlineData(9, 10, 1)] [InlineData(10, 10, 0)] [InlineData(0, 200, 100)]
-    public void Milestones_need_half_as_many_quests(int points, int target, int quests)
+    [InlineData(0, 10, 3)] [InlineData(4, 10, 1)] [InlineData(6, 10, 0)] [InlineData(0, 50, 13)] [InlineData(0, 200, 50)]
+    public void Milestones_need_a_quarter_as_many_quests(int points, int target, int quests)
         => Assert.Equal(quests, SuMonRules.QuestsUntil(new RepeatableQuestState { SuMonPoints = points }, target));
 
     [Fact]

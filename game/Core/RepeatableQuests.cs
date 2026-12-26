@@ -571,11 +571,11 @@ public static partial class SuMonRules
         return env.Done();
     }
 
-    /// <summary>z1a: nhận thưởng mốc mỗi 10 tích lũy (mỗi lần một mốc).</summary>
+    /// <summary>z1a: nhận thưởng mốc mỗi 10 điểm mốc (mỗi lần một mốc), xem <see cref="MilestonePoints"/>.</summary>
     public static RepeatableResult ClaimMilestone(RepeatableQuestEnv env)
     {
         var st = env.State;
-        int ft = st.SuMonPoints / 10;
+        int ft = MilestonePoints(st) / 10;
         if (st.SuMonMilestone >= ft)
         {
             env.Say("Chưa đạt mốc nhiệm vụ sư môn tiếp theo.");

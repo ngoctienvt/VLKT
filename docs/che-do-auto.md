@@ -18,7 +18,7 @@ Khi có vật cản, Auto tìm đường vòng và tránh lướt thẳng vào v
 Khi đang ở mức **Treo máy**, bảng trạng thái Auto hiện dưới ô nhiệm vụ. Ô chọn trên cùng có các chế độ sau (trong **F7 → Cơ bản** cũng có ô này):
 
 - **Luyện tại chỗ**: đánh quanh điểm bật Auto.
-- **Tự làm Sư Môn**: tự nhận, đi tới bãi quái, đánh, về trả và nhận thưởng mốc, lặp lại. Có thể bật bằng nút **Tự làm** ở ô nhiệm vụ. Auto không đi mua thuốc: hết thuốc thì nghỉ hồi máu. Auto dừng kèm lý do khi 3 nhiệm vụ liên tiếp quá sức, hoặc nghỉ mãi không hồi máu.
+- **Tự làm Sư Môn**: tự nhận, đi tới bãi quái, đánh, về trả và nhận thưởng mốc, lặp lại. Có thể bật bằng nút **Tự làm** ở ô nhiệm vụ. Mặc định Auto nhận việc quét quái thường và không chủ động đánh Tinh Anh giữa chừng (chỉ tự vệ khi quanh đó hết quái thường); muốn săn boss thì chọn "Ưu tiên boss". Auto không đi mua thuốc: hết thuốc thì nghỉ hồi máu. Auto dừng kèm lý do khi 3 nhiệm vụ liên tiếp quá sức, hoặc nghỉ mãi không hồi máu.
 - **Theo + tên đồng đội**: chạy theo và đánh cùng người đó, đi Xa Phu theo khi họ đi xa. Có thể bật bằng nút **Theo** ở khung đồng đội. Cách đánh khi theo chỉnh trong F7. Auto dừng nếu người đó rời phòng quá 60 giây.
 
 Sư Môn và Theo là hai chế độ riêng, mỗi lúc chỉ chạy một. Khi đang chạy một trong hai, bấm chuột phải để tạm điều khiển tay, Auto tự làm tiếp sau đó.

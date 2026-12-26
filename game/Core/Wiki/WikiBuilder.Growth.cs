@@ -147,14 +147,14 @@ public static partial class WikiBuilder
     private static WikiPage MatTichPage(WikiContext c)
     {
         var p = new WikiPage("grow/mattich", Growth, "Mật Tịch môn phái và Yếu Quyết") { Subtitle = "Sức mạnh riêng của từng nhánh" };
-        p.Text($"Mở cửa sổ Mật Tịch{c.Key("mattich")}. Mật Tịch Sơ Cấp nhận từ mốc 50 nhiệm vụ Sư Môn, lên cấp bằng Tu Chân Yếu Quyết hoặc Nhân Sâm Quả tới cấp 100, rồi nâng lên Cao Cấp.");
+        p.Text($"Mở cửa sổ Mật Tịch{c.Key("mattich")}. Mật Tịch Sơ Cấp nhận từ mốc quà 50 của Sư Môn ({SuMonRules.QuestsUntil(new(), 50)} nhiệm vụ), lên cấp bằng Tu Chân Yếu Quyết hoặc Nhân Sâm Quả tới cấp 100, rồi nâng lên Cao Cấp.");
         p.Heading("Mật Tịch").List(
             "Mỗi cấp cộng thêm tiềm năng theo nhánh, xem ở trang từng nhánh.",
             "Cấp 10 mở kỹ năng Mật Tịch. Cứ mỗi 10 cấp, kỹ năng này tăng một cấp.",
             $"Nâng lên Cao Cấp cần chuyển sinh {MatTichRules.BreakthroughRebirth}, {MatTichRules.BreakthroughSuMon:N0} điểm sư môn (không bị trừ), {MatTichRules.BreakthroughGold} vàng và 1 Thiên Tàng Quyển.",
             "Mật Tịch Cao Cấp bật thêm các dòng \"Mật Tịch Cao Cấp\" trong mô tả kỹ năng.");
         p.Heading("Yếu Quyết").List(
-            "Mỗi nhánh có 12 Yếu Quyết, mỗi cuốn đổi cách hoạt động của một kỹ năng. Nhận từ mốc 60 nhiệm vụ Sư Môn trở đi.",
+            $"Mỗi nhánh có 12 Yếu Quyết, mỗi cuốn đổi cách hoạt động của một kỹ năng. Nhận từ mốc quà 60 của Sư Môn ({SuMonRules.QuestsUntil(new(), 60)} nhiệm vụ) trở đi.",
             $"Khảm tối đa {YeuQuyetRules.SlotCountMax} cuốn cùng lúc. Mật Tịch Sơ Cấp mở một ô mỗi 20 cấp, Cao Cấp mở đủ {YeuQuyetRules.SlotCountMax} ô.",
             "Có Mật Tịch Cao Cấp thì nâng được Yếu Quyết lên Cao Cấp bằng bạc và Yếu Quyết Tàn Quyển, nhớ tháo ra trước khi nâng.",
             "Phần Cao Cấp của Yếu Quyết mạnh dần theo mỗi 20 cấp Mật Tịch Cao Cấp: dưới cấp 20 chưa có trị số, cấp 100 đạt tối đa.");

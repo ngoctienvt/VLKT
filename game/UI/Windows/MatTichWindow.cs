@@ -146,7 +146,7 @@ public partial class MatTichWindow : GameWindow
         {
             _train.Text = "Chưa nhận Mật Tịch";
             _train.Disabled = true;
-            _hint.Text = "Nhận khi lĩnh thưởng mốc 50 nhiệm vụ Sư Môn.";
+            _hint.Text = $"Nhận khi lĩnh thưởng mốc quà 50 của Sư Môn ({SuMonRules.QuestsUntil(new(), 50)} nhiệm vụ).";
         }
         else if (level < 100)
         {

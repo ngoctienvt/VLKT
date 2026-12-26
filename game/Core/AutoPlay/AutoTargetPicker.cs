@@ -63,6 +63,9 @@ public static class AutoTargetPicker
             }
             else if (filter.PreferElites && filter.IsObjective(mob) && mob.IsElite)
                 score += 20000.0;
+            // Đứng sau mọi quái thường, kể cả khi Tinh Anh đang đánh mình.
+            if (filter.NormalFirst && (mob.IsElite || mob.IsBoss))
+                score -= 20000.0;
 
             // Cộng điểm cụm quái cho phái đánh lan
             if (isAoeBranch)

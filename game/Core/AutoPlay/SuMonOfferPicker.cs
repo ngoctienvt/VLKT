@@ -5,7 +5,7 @@ namespace VLKT.Core.AutoPlay;
 
 public enum SuMonChoice
 {
-    /// <summary>Nhiệm vụ lợi nhất theo thời gian.</summary>
+    /// <summary>Quét quái thường trước; Tinh Anh chỉ khi không còn việc quét hợp sức, không tự nhận boss.</summary>
     Auto = 0,
     PreferBoss = 1,
     SweepOnly = 2
@@ -63,10 +63,11 @@ public sealed class SuMonOfferPicker
         {
             var o = offers[i];
             bool allowed = o.Kind == SuMonKind.Boss
-                ? choice != SuMonChoice.SweepOnly && CanTakeBoss(o.UnitId, level, chuyenSinh, units)
+                ? choice == SuMonChoice.PreferBoss && CanTakeBoss(o.UnitId, level, chuyenSinh, units)
                 : !TooHard.Contains(o.UnitId) && (choice != SuMonChoice.SweepOnly || o.Kind == SuMonKind.Sweep);
             double score = Score(o.Kind, averageAoeHits);
             if (choice == SuMonChoice.PreferBoss && o.Kind == SuMonKind.Boss) score += 1000;
+            if (choice == SuMonChoice.Auto && o.Kind == SuMonKind.Sweep) score += 1000;
             if (!allowed) score -= 1_000_000;   // không còn gì hợp thì vẫn nhận một cái để được chào danh sách mới
             if (score > bestScore) (best, bestScore) = (i, score);
         }
@@ -77,8 +78,8 @@ public sealed class SuMonOfferPicker
     public string Why(SuMonOffer offer, SuMonChoice choice) =>
         TooHard.Contains(offer.UnitId) ? "không còn nhiệm vụ nào hợp sức" : offer.Kind switch
         {
-            SuMonKind.Boss => choice == SuMonChoice.PreferBoss ? "ưu tiên boss" : "boss vừa sức",
-            SuMonKind.Sweep => choice == SuMonChoice.SweepOnly ? "chỉ quét quái" : "quét quái nhanh nhất",
+            SuMonKind.Boss => "ưu tiên boss",
+            SuMonKind.Sweep => choice == SuMonChoice.SweepOnly ? "chỉ quét quái" : "quét quái thường",
             _ => "ít con phải hạ nhất",
         };
 }

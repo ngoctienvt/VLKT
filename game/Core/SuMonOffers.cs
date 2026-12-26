@@ -19,13 +19,21 @@ public static partial class SuMonRules
     public const int MaxSweepCount = 40;
     /// <summary>
     /// Khác bản gốc (người dùng duyệt): mọi nguồn cho điểm cống hiến sư môn đều nhân hệ số này, còn mốc và giá đổi giữ nguyên.
-    /// Quà mốc tích lũy (500 điểm) không nhân thêm vì mốc đã tới nhanh hơn theo <see cref="QuestRate"/>.
+    /// Quà mốc tích lũy (500 điểm) không nhân thêm vì mốc đã tới nhanh hơn theo <see cref="MilestoneRate"/>.
     /// </summary>
     public const int EarnRate = PointRate.Multiplier;
     /// <summary>Lượt tích lũy mỗi nhiệm vụ. Thấp hơn <see cref="EarnRate"/> vì bậc nhiệm vụ, tức độ khó, tăng theo lượt này.</summary>
     public const int QuestRate = 2;
-    /// <summary>Số nhiệm vụ còn phải làm để tích lũy đạt <paramref name="target"/>.</summary>
-    public static int QuestsUntil(RepeatableQuestState st, int target) => (Math.Max(0, target - st.SuMonPoints) + QuestRate - 1) / QuestRate;
+    /// <summary>
+    /// Điểm mốc quà mỗi nhiệm vụ (người dùng duyệt: Mật Tịch, Yếu Quyết tới sớm x4, độ khó vẫn theo <see cref="QuestRate"/>).
+    /// Suy ra từ lượt tích lũy đã lưu nên nhiệm vụ làm trước đây cũng được tính.
+    /// </summary>
+    public const int MilestoneRate = PointRate.Multiplier;
+    public static int MilestonePoints(RepeatableQuestState st) => st.SuMonPoints * MilestoneRate / QuestRate;
+    /// <summary>Số mốc quà đang chờ nhận.</summary>
+    public static int ReadyMilestones(RepeatableQuestState st) => Math.Max(0, MilestonePoints(st) / 10 - st.SuMonMilestone);
+    /// <summary>Số nhiệm vụ còn phải làm để điểm mốc đạt <paramref name="target"/>.</summary>
+    public static int QuestsUntil(RepeatableQuestState st, int target) => (Math.Max(0, target - MilestonePoints(st)) + MilestoneRate - 1) / MilestoneRate;
     /// <summary>Số Tinh Anh cần hạ của nhiệm vụ Tinh Anh.</summary>
     public const int EliteHuntCount = 3;
     /// <summary>Trong nhiệm vụ quét quái, một Tinh Anh được tính bằng chừng này quái thường.</summary>

@@ -31,7 +31,7 @@ public partial class NpcDialogWindow
         var st = s.Progression.Repeatable;
         var env = _main.Net.BuildRepeatableEnv(s);
         SetContentSize(new Vector2(400, 420));
-        _content.AddChild(SuMonLine($"Tích lũy nhiệm vụ {st.SuMonPoints:N0} · Bậc {SuMonRules.TierFor(st.SuMonPoints)}", UiColors.GoldBright));
+        _content.AddChild(SuMonLine($"Tích lũy nhiệm vụ {st.SuMonPoints:N0} · Bậc {SuMonRules.TierFor(st.SuMonPoints)} · Điểm mốc quà {SuMonRules.MilestonePoints(st):N0}", UiColors.GoldBright));
 
         if (st.SuMonActive) BuildSuMonTask(st, env);
         else if (st.SuMonOffers.Count == 0) _content.AddChild(SuMonLine("Đang chờ Chưởng Môn giao nhiệm vụ...", UiColors.TextDim));
@@ -51,7 +51,7 @@ public partial class NpcDialogWindow
         }
 
         _content.AddChild(new Control { SizeFlagsVertical = Control.SizeFlags.ExpandFill });
-        int ready = st.SuMonPoints / 10 - st.SuMonMilestone;
+        int ready = SuMonRules.ReadyMilestones(st);
         var nav = new HBoxContainer();
         nav.AddThemeConstantOverride("separation", 8);
         nav.AddChild(ScreenKit.Small("← Quay lại", () => { _mode = ViewMode.Menu; _gridTitle = ""; ScheduleRefresh(); }, 105));

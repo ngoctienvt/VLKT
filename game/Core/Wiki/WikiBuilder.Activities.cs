@@ -63,8 +63,9 @@ public static partial class WikiBuilder
             $"Săn Tinh Anh: hạ {SuMonRules.EliteHuntCount} Tinh Anh, thưởng cao hơn.",
             "Săn boss: khó nhất, thưởng cao nhất.");
         p.Heading("Đáng chú ý").List(
-            "Tích lũy 50 nhiệm vụ: nhận Mật Tịch Sơ Cấp.",
-            "Từ 60 nhiệm vụ: nhận dần các cuốn Yếu Quyết.",
+            $"Quà mốc: mỗi nhiệm vụ tính {SuMonRules.MilestoneRate} điểm mốc, cứ 10 điểm mốc nhận một phần thưởng.",
+            $"Mốc 50 ({SuMonRules.QuestsUntil(new(), 50)} nhiệm vụ): nhận Mật Tịch Sơ Cấp.",
+            $"Từ mốc 60 ({SuMonRules.QuestsUntil(new(), 60)} nhiệm vụ): nhận dần các cuốn Yếu Quyết.",
             "Có Lệnh Bài Sư Môn thì vào Mật Thất đánh Mộc Nhân để hoàn thành nhiệm vụ đang nhận.");
         p.Entry("", "Mật Tịch và Yếu Quyết", "", "", "grow/mattich").Entry("", "Mật Thất Sư Môn", "", "", DungeonId("mat_that_su_mon"));
         return p;

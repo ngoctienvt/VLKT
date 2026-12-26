@@ -10,7 +10,7 @@ public static class MatTichRules
     public const int BreakthroughSuMon = 60000;
     public const int BreakthroughRebirth = 3;
 
-    /// <summary>z_2: chỉ mốc 50 nhiệm vụ Sư Môn gọi tới. False nếu đã có mật tịch.</summary>
+    /// <summary>z_2: chỉ mốc quà 50 của Sư Môn gọi tới. False nếu đã có mật tịch.</summary>
     public static bool Grant(ProgressionState p)
     {
         p.Repeatable.HasMatTich = true;
