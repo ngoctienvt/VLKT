@@ -664,6 +664,9 @@ public static class TanThuRules
     public static string? MarkerNpc(RepeatableQuestState st) =>
         st.TanThuStage == 7 && st.TanThuRabbits < RabbitsRequired ? null : ExpectedNpc(st);
 
+    /// <summary>Mã unit cần tới lúc này (NPC, hoặc Thỏ Xám khi còn đang săn); null khi đã xong chuỗi.</summary>
+    public static string? TargetUnit(RepeatableQuestState st) => IsDone(st) ? null : MarkerNpc(st) ?? RabbitUnit;
+
     public static string? ExpectedNpc(RepeatableQuestState st) => st.TanThuStage < Stages.Length ? Stages[st.TanThuStage].Npc : null;
 
     public static bool IsDone(RepeatableQuestState st) => st.TanThuStage >= FinalStage;
@@ -835,19 +838,25 @@ public static class RepeatableQuestTracker
 {
     public const string SuMonTitle = "Nhiệm Vụ Sư Môn";
 
-    public static List<(string Title, string Detail)> Lines(RepeatableQuestState st, Func<string, string> unitName)
+    /// <summary>Hai NPC Dã Tẩu cùng nhận nhiệm vụ (chỉ đường tới người gần hơn) và Sứ Giả Bang Hội.</summary>
+    public const string DaTauNpcs = "n022|n0D6", GuildEnvoy = "n08X";
+
+    /// <summary>Target: mã unit cần tới (nhiều mã cách nhau bằng '|'); null khi không có chỗ cụ thể.</summary>
+    public static List<(string Title, string Detail, string? Target)> Lines(RepeatableQuestState st, Func<string, string> unitName)
     {
-        var l = new List<(string, string)>();
-        if (!TanThuRules.IsDone(st)) l.Add(("Nhiệm Vụ Tân Thủ", TanThuRules.StatusLine(st)));
+        var l = new List<(string, string, string?)>();
+        if (!TanThuRules.IsDone(st)) l.Add(("Nhiệm Vụ Tân Thủ", TanThuRules.StatusLine(st), TanThuRules.TargetUnit(st)));
         if (st.DaTauSelector != 0)
-            l.Add(("Nhiệm Vụ Dã Tẩu", $"Tìm vật phẩm {DaTauRules.Hint(st.DaTauSelector)} giao cho Dã Tẩu!"));
+            l.Add(("Nhiệm Vụ Dã Tẩu", $"Tìm vật phẩm {DaTauRules.Hint(st.DaTauSelector)} giao cho Dã Tẩu!", DaTauNpcs));
         if (st.SuMonActive)
         {
             string name = unitName(SuMonRules.TargetUnit(st));
             l.Add((SuMonTitle, st.SuMonRemaining <= 0
                 ? "[Hoàn thành] Tới gặp Chưởng Môn để nhận thưởng"
                 : st.SuMonBoss != "" ? $"Tiêu diệt {name}"
-                : st.SuMonEliteHunt ? $"Hạ Tinh Anh {name}: còn {st.SuMonRemaining}" : $"Tiêu diệt {name}: còn {st.SuMonRemaining}"));
+                : st.SuMonEliteHunt ? $"Hạ Tinh Anh {name}: còn {st.SuMonRemaining}" : $"Tiêu diệt {name}: còn {st.SuMonRemaining}",
+                // Xong rồi thì về Chưởng Môn của phái mình: bên gọi biết môn phái nên tự điền.
+                st.SuMonRemaining > 0 ? SuMonRules.TargetUnit(st) : null));
         }
         l.AddRange(GuildQuestRules.Tracker(st, unitName));
         return l;

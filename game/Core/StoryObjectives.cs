@@ -42,6 +42,8 @@ public sealed class StoryStepGoal
     public List<CounterGoal> Counters { get; } = new();
     /// <summary>Vật phẩm nhiệm vụ rơi riêng ở bước này (zo5 / zNT).</summary>
     public List<DropGoal> Drops { get; } = new();
+    /// <summary>Vật phẩm phải nộp ở bước này mà một NPC trao tận tay (vật phẩm → mã NPC).</summary>
+    public Dictionary<int, string> Givers { get; } = new();
     /// <summary>Boss nhiệm vụ triệu hồi ở bước này: gặp NPC (z_y) hoặc đủ bộ đếm (zfx / zfw).</summary>
     public List<SpawnGoal> Spawns { get; } = new();
     public StoryRegionDef? Region { get; set; }
@@ -90,6 +92,7 @@ public static class StoryObjectives
     {
         var map = new Dictionary<(int, int), StoryStepGoal>();
         var needs = new Dictionary<(int, int, string), int>();
+        var givers = new Dictionary<int, string>();   // vật phẩm nhiệm vụ → NPC trao khi tới hỏi
         StoryStepGoal G(int c, int s) => map.TryGetValue((c, s), out var g) ? g : map[(c, s)] = new StoryStepGoal();
 
         void Walk(JsonElement block, List<JsonElement> path, string kind)
@@ -121,6 +124,10 @@ public static class StoryObjectives
                     var call = t == "call" ? st : st.GetProperty("e");
                     string f = call.GetProperty("f").GetString()!;
                     var a = call.GetProperty("a");
+                    // VNe(.., VN4(vật phẩm, ..)): NPC đang nói chuyện đặt vật phẩm vào tay người chơi
+                    if (f == "VNe" && kind == "talk" && info.Npc != null && a.GetArrayLength() > 2
+                        && a[2].TryGetProperty("f", out var made) && made.GetString() == "VN4")
+                        givers.TryAdd((int)a[2].GetProperty("a")[0].GetProperty("v").GetInt64(), info.Npc);
                     if (f == "z_k")
                     {
                         int chain = (int)a[2].GetProperty("v").GetInt64();
@@ -171,6 +178,9 @@ public static class StoryObjectives
                 int need = needs.GetValueOrDefault((c, s, k.Tab));
                 g.Counters[i] = k with { Need = need > 0 ? need : 1 };
             }
+        foreach (var g in map.Values)
+            foreach (var (item, _) in g.Talks.SelectMany(t => t.Items))
+                if (givers.TryGetValue(item, out var npc)) g.Givers[item] = npc;
         foreach (var r in cat.Regions) G(r.Chain, r.Step).Region = r;
         G(4, 24).Dungeon = "thien_mon_tran";
         return map;
@@ -336,10 +346,11 @@ public static class StoryObjectives
                 var drop = g.Drops.FirstOrDefault(d => d.Item == item);
                 IReadOnlyList<string> from = drop?.Targets ?? ctx.CreepsDropping(item);
                 string? bossAt = from.Select(ctx.ScheduledBossPlace).FirstOrDefault(x => x != null);
-                string src = from.Count == 0 ? ""
+                string? giver = from.Count == 0 ? g.Givers.GetValueOrDefault(item) : null;
+                string src = from.Count == 0 ? giver == null ? "" : $" (nhận từ {N(giver)})"
                     : bossAt != null ? $" (rơi từ {Names(from.Take(3))}, boss thế giới xuất hiện định kỳ tại {bossAt})"
                     : $" (rơi từ {Names(from.Take(3))})";
-                lines.Add(new($"Thu thập {ctx.ItemName(item)}: {have}/{need}{src}", have >= need, false, have >= need ? null : from.FirstOrDefault()));
+                lines.Add(new($"Thu thập {ctx.ItemName(item)}: {have}/{need}{src}", have >= need, false, have >= need ? null : from.FirstOrDefault() ?? giver));
             }
             if (t.MinLevel > level) lines.Add(new($"Cần đạt cấp {t.MinLevel} (hiện {level})", false, true, null));
             if (t.MinCs > cs) lines.Add(new($"Cần Chuyển Sinh {t.MinCs} (hiện {cs})", false, true, null));

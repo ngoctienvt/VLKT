@@ -41,7 +41,9 @@ public partial class QuestLogWindow
             var now = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false };
             now.AddThemeFontSizeOverride("normal_font_size", VlktTheme.FontBody);
             now.AddThemeFontSizeOverride("bold_font_size", VlktTheme.FontBody);
-            now.Text = $"[color=#{UiColors.Hex(UiColors.Accent)}]Việc cần làm:[/color] [b][color=#{UiColors.Hex(UiColors.Good)}]{TanThuRules.ObjectiveText(st)}[/color][/b]";
+            string at = WhereText(TanThuRules.TargetUnit(st));
+            now.Text = $"[color=#{UiColors.Hex(UiColors.Accent)}]Việc cần làm:[/color] [b][color=#{UiColors.Hex(UiColors.Good)}]{TanThuRules.ObjectiveText(st)}[/color][/b]"
+                + (at == "" ? "" : $"\n[color=#{UiColors.Hex(UiColors.Link)}]{at}[/color]");
             _detailBox.AddChild(now);
 
             // Đặt nút ngay dưới việc cần làm để không phải cuộn mới thấy.

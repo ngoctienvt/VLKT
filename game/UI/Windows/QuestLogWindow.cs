@@ -170,13 +170,7 @@ public partial class QuestLogWindow : GameWindow
             npcLbl.Text = $"Tới gặp [color=#{UiColors.Hex(UiColors.Good)}][b]{def.Npc}[/b][/color] tại [color=#{UiColors.Hex(UiColors.Link)}]{def.Location}[/color] để tiếp nhận nhiệm vụ.";
             _detailBox.AddChild(npcLbl);
         }
-        for (int i = 0; i < System.Math.Min(step, def.StepText.Count); i++)
-        {
-            bool cur = i == step - 1 && step < def.Steps;
-            var t = ScreenKit.Text((cur ? "▶ " : "✔ ") + StoryQuestRules.StripColor(def.StepText[i]), VlktTheme.FontSmall, cur ? UiColors.Text : UiColors.TextDim, false);
-            t.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-            _detailBox.AddChild(t);
-        }
+        // Việc cần làm (kèm chỗ tới) đứng trước phần diễn biến để không phải cuộn mới thấy.
         if (step < def.Steps && _main.Hud.NewHud?.Quests.Guide is { } guide && _main.Content.Story is { } cat)
         {
             // Việc cần làm ở bước hiện tại (suy từ cây lệnh JASS): gặp ai, hạ gì, bao nhiêu, điều kiện cấp / chuyển sinh.
@@ -186,13 +180,27 @@ public partial class QuestLogWindow : GameWindow
                 _detailBox.AddChild(ScreenKit.Text(step == 0 ? "Cách nhận:" : "Việc cần làm:", VlktTheme.FontSmall, UiColors.Accent, true));
                 foreach (var l in lines)
                 {
-                    var t = ScreenKit.Text($"  {(l.Done ? "✔" : "•")} {l.Text}", VlktTheme.FontSmall, l.Done ? UiColors.Good : l.Blocked ? UiColors.Warn : UiColors.Text, false);
+                    string where = l.Done || l.Blocked ? "" : WhereText(l.Target);
+                    var t = ScreenKit.Text($"  {(l.Done ? "✔" : "•")} {l.Text}{(where == "" ? "" : $" — {where}")}", VlktTheme.FontSmall, l.Done ? UiColors.Good : l.Blocked ? UiColors.Warn : UiColors.Text, false);
                     t.AutowrapMode = TextServer.AutowrapMode.WordSmart;
                     _detailBox.AddChild(t);
                 }
             }
         }
+        for (int i = 0; i < System.Math.Min(step, def.StepText.Count); i++)
+        {
+            bool cur = i == step - 1 && step < def.Steps;
+            var t = ScreenKit.Text((cur ? "▶ " : "✔ ") + StoryQuestRules.StripColor(def.StepText[i]), VlktTheme.FontSmall, cur ? UiColors.Text : UiColors.TextDim, false);
+            t.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            _detailBox.AddChild(t);
+        }
     }
+
+    /// <summary>Nơi của mục tiêu nhiệm vụ so với nhân vật đang chơi; rỗng khi không biết.</summary>
+    private string WhereText(string? unit) =>
+        unit != null && _main.Hud.NewHud?.Quests is { Guide: { } guide, PlayerPos: { } pos } && pos() is { } from
+            ? guide.Where(unit, from)
+            : "";
 
     private void RenderHiepKhach(PlayerSession s)
     {
@@ -224,13 +232,21 @@ public partial class QuestLogWindow : GameWindow
         if (key == "hkh" && _main.Net.LocalSession is { } hs) { RenderHiepKhach(hs); return; }
         var (title, npc, desc) = key switch
         {
-            "da_tau" => ("Nhiệm Vụ Dã Tẩu", "Dã Tẩu (Biện Kinh)", "Chuỗi nhiệm vụ tuần hoàn giúp nhận Kinh Nghiệm, Bạc và Tích Lũy liên tục mỗi ngày."),
+            "da_tau" => ("Nhiệm Vụ Dã Tẩu", "Dã Tẩu", "Chuỗi nhiệm vụ tuần hoàn giúp nhận Kinh Nghiệm, Bạc và Tích Lũy liên tục mỗi ngày."),
             "su_mon" => ("Nhiệm Vụ Sư Môn", "Chưởng Môn / Sứ Giả Sư Môn", "Chọn 1 trong 3 nhiệm vụ: quét quái, săn thủ lĩnh hoặc hạ Tinh Anh. Đồng đội đứng gần có cùng mục tiêu được tính chung. Mỗi nhiệm vụ được 2 tích lũy và 4 điểm mốc quà. Không giới hạn số nhiệm vụ."),
             _ => ("Nhiệm Vụ Bang Hội", "Sứ Giả Bang Hội", "Tới gặp Sứ Giả Bang Hội tiếp nhận nhiệm vụ cống hiến để nâng cấp Bang Hội và nhận Lệnh Bài."),
         };
         _detailBox.AddChild(ScreenKit.Text(title, VlktTheme.FontBody + 2, UiColors.GoldBright, true));
         var npcLbl = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false };
-        npcLbl.Text = $"Tới gặp [color=#{UiColors.Hex(UiColors.Good)}][b]{npc}[/b][/color] tiếp nhận nhiệm vụ.";
+        string? unit = key switch
+        {
+            "da_tau" => RepeatableQuestTracker.DaTauNpcs,
+            "su_mon" => _main.Net.LocalSession is { } me ? Core.SuMonTravel.MasterOf(me.Entity.SectId) : null,
+            _ => RepeatableQuestTracker.GuildEnvoy,
+        };
+        string at = WhereText(unit);
+        npcLbl.Text = $"Tới gặp [color=#{UiColors.Hex(UiColors.Good)}][b]{npc}[/b][/color]"
+            + (at == "" ? "" : $" tại [color=#{UiColors.Hex(UiColors.Link)}]{at}[/color]") + " tiếp nhận nhiệm vụ.";
         _detailBox.AddChild(npcLbl);
         var d = ScreenKit.Text(desc, VlktTheme.FontSmall, UiColors.Text, false);
         d.AutowrapMode = TextServer.AutowrapMode.WordSmart;

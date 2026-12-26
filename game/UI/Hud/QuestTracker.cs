@@ -61,12 +61,13 @@ public partial class QuestTracker : PanelContainer
         var targets = new List<Vector2>();
         var suMon = s.Progression.Repeatable;
         bool suMonHunting = suMon.SuMonActive && suMon.SuMonRemaining > 0;
-        string? suMonUnit = suMonHunting ? SuMonRules.TargetUnit(suMon) : suMon.SuMonActive ? Core.SuMonTravel.MasterOf(s.Entity.SectId) : null;
-        string suMonWay = "";
-        if (suMonUnit != null && PlayerPos?.Invoke() is { } here && Guide?.Nearest(suMonUnit, here) is { } spot)
+        var me = PlayerPos?.Invoke();
+        // Chỗ cần tới, viết sau câu nhiệm vụ: nơi nào trên bản đồ, cách nhân vật bao xa.
+        string Way(string? target)
         {
-            targets.Add(spot);
-            suMonWay = $" [color=#{UiColors.Hex(UiColors.Link)}]({StoryQuestGuide.Bearing(here, spot)})[/color]";
+            if (target == null || me is not { } from || Guide == null) return "";
+            string where = Guide.Where(target, from);
+            return where == "" ? "" : $" [color=#{UiColors.Hex(UiColors.Link)}]({where})[/color]";
         }
         _toTarget.Visible = suMonHunting;
         bool running = AutoRunning?.Invoke() == true;
@@ -74,18 +75,18 @@ public partial class QuestTracker : PanelContainer
         _auto.Text = running ? "Dừng Auto" : "Tự làm";
         _auto.Modulate = running ? UiColors.GoldBright : Colors.White;
         _toMaster.Visible = !string.IsNullOrEmpty(s.Entity.SectId) && !suMonHunting;
-        foreach (var (title, detail) in extra)
+        foreach (var (title, detail, target) in extra)
         {
-            if (shown++ >= 3) break;
-            string way = title == RepeatableQuestTracker.SuMonTitle ? suMonWay : "";
-            sb.Append(shown > 1 ? "\n" : "").Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{title}[/color][/b]\n  {detail}{way}");
+            string? unit = target ?? (title == RepeatableQuestTracker.SuMonTitle ? Core.SuMonTravel.MasterOf(s.Entity.SectId) : null);
+            if (unit != null && me is { } from && Guide?.Nearest(unit, from) is { } spot) targets.Add(spot);
+            if (shown++ >= 3) continue;
+            sb.Append(shown > 1 ? "\n" : "").Append($"[b][color=#{UiColors.Hex(UiColors.Accent)}]{title}[/color][/b]\n  {detail}{Way(unit)}");
         }
         if (Guide != null)
         {
-            var me = PlayerPos?.Invoke();
             foreach (var (_, title, lines) in Guide.Active(s))
             {
-                // Mục tiêu đầu tiên chưa xong là việc cần làm ngay: kèm hướng đi và dấu trên minimap.
+                // Mục tiêu đầu tiên chưa xong là việc cần làm ngay: dấu trên minimap.
                 var main = lines.FirstOrDefault(l => !l.Done && !l.Blocked && l.Target != null);
                 if (main != null && me is { } from && Guide.Nearest(main.Target!, from) is { } at) targets.Add(at);
                 if (shown++ >= 3) continue;
@@ -95,8 +96,7 @@ public partial class QuestTracker : PanelContainer
                 {
                     string col = l.Done ? UiColors.Hex(UiColors.Good) : l.Blocked ? UiColors.Hex(UiColors.Warn) : "e8e2cf";
                     sb.Append($"\n  [color=#{col}]{(l.Done ? "✔" : "▸")} {l.Text}[/color]");
-                    if (l == main && me is { } p && Guide.Nearest(l.Target!, p) is { } t)
-                        sb.Append($" [color=#{UiColors.Hex(UiColors.Link)}]({StoryQuestGuide.Bearing(p, t)})[/color]");
+                    if (!l.Done && !l.Blocked) sb.Append(Way(l.Target));
                 }
             }
         }

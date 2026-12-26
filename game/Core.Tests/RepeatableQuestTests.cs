@@ -507,6 +507,13 @@ public class RepeatableQuestTests
         var st = new RepeatableQuestState { TanThuStage = 11, DaTauSelector = 12, SuMonMob = 3, SuMonRemaining = 7 };
         var lines = RepeatableQuestTracker.Lines(st, id => id);
         Assert.Equal(new[] { "Nhiệm Vụ Dã Tẩu", "Nhiệm Vụ Sư Môn" }, lines.Select(l => l.Title).ToArray());
+        Assert.Equal(new[] { "n022|n0D6", SuMonRules.TargetUnit(st) }, lines.Select(l => l.Target).ToArray());
+
+        // Tân Thủ: đang săn thỏ thì chỉ tới Thỏ Xám, đủ rồi thì chỉ về Dã Tẩu. Bang Hội xong thì chỉ về Sứ Giả.
+        var next = new RepeatableQuestState { TanThuStage = 7, GuildDungeon = 1, GuildDungeonFlag = true };
+        Assert.Equal(new[] { "n00I", "n08X" }, RepeatableQuestTracker.Lines(next, id => id).Select(l => l.Target).ToArray());
+        next.TanThuRabbits = TanThuRules.RabbitsRequired;
+        Assert.Equal("n022", RepeatableQuestTracker.Lines(next, id => id)[0].Target);
     }
 
     [Fact]

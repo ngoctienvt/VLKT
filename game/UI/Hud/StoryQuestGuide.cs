@@ -81,11 +81,20 @@ public sealed class StoryQuestGuide
         CreepsDropping = i => _droppedBy.TryGetValue(i, out var l) ? l : Array.Empty<string>(),
     };
 
-    /// <summary>Vị trí gần nhân vật nhất của mục tiêu (mã unit hoặc "region:...").</summary>
+    /// <summary>Vị trí gần nhân vật nhất của mục tiêu (mã unit, nhiều mã cách nhau bằng '|', hoặc "region:...").</summary>
     public Vector2? Nearest(string target, Vector2 from)
     {
-        if (!_pos.TryGetValue(target, out var l) || l.Count == 0) return null;
-        return l.MinBy(p => p.DistanceSquaredTo(from));
+        var all = target.Split('|').SelectMany(t => _pos.GetValueOrDefault(t) ?? Enumerable.Empty<Vector2>()).ToList();
+        if (all.Count == 0) return null;
+        return all.MinBy(p => p.DistanceSquaredTo(from));
+    }
+
+    /// <summary>"phía bắc Biện Kinh · ~120m hướng Đông Bắc"; rỗng khi không biết chỗ. Vùng đã có tên trong câu nên chỉ ghi hướng.</summary>
+    public string Where(string target, Vector2 from)
+    {
+        if (Nearest(target, from) is not { } at) return "";
+        string way = Bearing(from, at);
+        return target.StartsWith("region:") ? way : $"{PlaceNames.Around(PlaceNames.All(), at.X, at.Y)} · {way}";
     }
 
     private static readonly string[] Dirs = { "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc", "Bắc", "Đông Bắc" };

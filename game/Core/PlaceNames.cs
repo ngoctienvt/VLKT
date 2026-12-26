@@ -33,6 +33,13 @@ public static class PlaceNames
         return dist > maxMeters ? "" : $"{Direction(x - px, z - pz)} {name}, cách khoảng {Math.Round(dist / 10) * 10:0} m";
     }
 
+    /// <summary>Chỗ đứng của NPC / quái: ngay nơi đó thì chỉ tên, xa hơn thì kèm hướng, ví dụ "phía bắc Biện Kinh".</summary>
+    public static string Around(IEnumerable<(string Name, double X, double Z)> places, double x, double z)
+    {
+        var (name, px, pz) = places.MinBy(p => double.Hypot(p.X - x, p.Z - z));
+        return double.Hypot(px - x, pz - z) <= XaPhuAreas.HereRadius ? name : $"{Direction(x - px, z - pz)} {name}";
+    }
+
     /// <summary>
     /// Vị trí nguyên liệu cấp 1..10 theo bảng của map gốc (reference/wiki/tinhnang__kynangsong.txt).
     /// Không suy từ nơi gần nhất: hai vùng cạnh nhau có thể cách nhau một vách núi nên tên suy ra dễ sai.

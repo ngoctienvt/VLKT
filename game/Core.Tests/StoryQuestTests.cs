@@ -50,6 +50,15 @@ public class StoryQuestTests
     private static long Bac(Inventory inv) => inv.Gold * 1000 + inv.Silver;
 
     [Fact]
+    public void Quest_item_handed_out_by_an_npc_points_to_that_npc()
+    {
+        var p = new ProgressionState();
+        p.Story.Step[1] = 3; // nộp Lang Cốt Tửu (79) cho n029, lấy ở n02A
+        var line = StoryObjectives.Describe(Cat.Value, 1, p, 50, 0, new StoryObjectiveContext())[0];
+        Assert.Equal(("Thu thập vật phẩm 79: 0/1 (nhận từ n02A)", "n02A"), (line.Text, line.Target));
+    }
+
+    [Fact]
     public void Catalog_has_all_chains_with_jass_step_counts()
     {
         var c = Cat.Value;

@@ -129,13 +129,15 @@ public static class GuildQuestRules
         return "[ Nhiệm vụ Bang Hội ] cập nhật nhiệm vụ phụ bản";
     }
 
-    public static IEnumerable<(string Title, string Detail)> Tracker(RepeatableQuestState st, Func<string, string> unitName)
+    public static IEnumerable<(string Title, string Detail, string? Target)> Tracker(RepeatableQuestState st, Func<string, string> unitName)
     {
-        if (st.GuildItemSel != 0 && !st.GuildItemDone) yield return ("Nhiệm Vụ Bang Hội", "Tìm 4 vật phẩm " + DaTauRules.Hint(st.GuildItemSel));
+        if (st.GuildItemSel != 0 && !st.GuildItemDone) yield return ("Nhiệm Vụ Bang Hội", "Tìm 4 vật phẩm " + DaTauRules.Hint(st.GuildItemSel), RepeatableQuestTracker.GuildEnvoy);
         if (st.GuildMobSel != 0 && !st.GuildMobDone)
             yield return ("Nhiệm Vụ Bang Hội", st.GuildMobLeft <= 0 ? "[Hoàn thành] Về gặp Sứ Giả Bang Hội"
-                : $"Tiêu diệt {unitName(RepeatableQuestData.SuMonMobs[st.GuildMobSel])}: còn {st.GuildMobLeft}");
+                : $"Tiêu diệt {unitName(RepeatableQuestData.SuMonMobs[st.GuildMobSel])}: còn {st.GuildMobLeft}",
+                st.GuildMobLeft <= 0 ? RepeatableQuestTracker.GuildEnvoy : RepeatableQuestData.SuMonMobs[st.GuildMobSel]);
         if (st.GuildDungeon != 0 && !st.GuildDungeonDone)
-            yield return ("Nhiệm Vụ Bang Hội", (st.GuildDungeonFlag ? "[Hoàn thành] " : "") + "Hoàn thành phụ bản " + DungeonNames[st.GuildDungeon]);
+            yield return ("Nhiệm Vụ Bang Hội", (st.GuildDungeonFlag ? "[Hoàn thành] " : "") + "Hoàn thành phụ bản " + DungeonNames[st.GuildDungeon],
+                st.GuildDungeonFlag ? RepeatableQuestTracker.GuildEnvoy : null);
     }
 }

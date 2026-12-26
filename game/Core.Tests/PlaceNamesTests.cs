@@ -12,6 +12,9 @@ public class PlaceNamesTests
         Assert.Equal("Biện Kinh", PlaceNames.Describe(places, 1, 1));
         Assert.Equal("phía bắc Biện Kinh, cách khoảng 200 m", PlaceNames.Describe(places, 0, -203));
         Assert.Equal("phía tây nam Đào Hoa Đảo, cách khoảng 140 m", PlaceNames.Describe(places, 900, 100));
+        // Chỉ chỗ NPC: không kèm khoảng cách.
+        Assert.Equal("Biện Kinh", PlaceNames.Around(places, 1, 1));
+        Assert.Equal("phía bắc Biện Kinh", PlaceNames.Around(places, 0, -203));
         Assert.Equal("", PlaceNames.Describe(places, 0, -203, 160));
     }
 
