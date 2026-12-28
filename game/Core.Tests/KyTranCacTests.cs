@@ -12,14 +12,31 @@ public class KyTranCacTests
     };
 
     [Fact]
-    public void PricesAreTenthOfTheOriginalRoundedUp()
+    public void PricesUseFiftyXuPerMedalRoundedUp()
     {
         // Tip của ability XKsV, bỏ món 5.
         int[] xu = { 20, 100, 120, 50, 100, 490, 990, 1990, 15, 120, 50, 1800, 250, 250, 250, 250, 120, 300, 520, 250, 350, 220, 150, 4990 };
         Assert.Equal(23, KyTranCacRules.Items.Count);
         Assert.Null(KyTranCacRules.Find(5));
         for (int i = 1; i <= 24; i++)
-            if (i != 5) Assert.Equal((int)Math.Ceiling(xu[i - 1] / 10.0), KyTranCacRules.Find(i)!.Medals);
+            if (i != 5) Assert.Equal((int)Math.Ceiling(xu[i - 1] / 50.0), KyTranCacRules.Find(i)!.Medals);
+    }
+
+    [Fact]
+    public void OneActivityCycleBuysStonePackAndTwoTrainingDosesWithChange()
+    {
+        var env = Env(0);
+        var p = env.Prog;
+        p.AddPoint("hoat_bat", 1500);
+        Assert.Equal(15, p.HeroMedalsPending);
+        p.ClaimHeroMedal();
+        p.ClaimHeroMedal();
+        Assert.Equal(15, p.HeroMedals);
+        Assert.True(KyTranCacRules.Buy(env, 6, Now).Ok);
+        Assert.True(KyTranCacRules.Buy(env, 9, Now).Ok);
+        Assert.True(KyTranCacRules.Buy(env, 9, Now).Ok);
+        Assert.Equal(3, p.HeroMedals);
+        Assert.Equal(1800, p.KyTran.TuLuyenSeconds);
     }
 
     [Fact]
@@ -43,16 +60,16 @@ public class KyTranCacTests
     [Fact]
     public void LimitsMedalsAndRankAreEnforced()
     {
-        var env = Env(48);
+        var env = Env(9);
         Assert.False(KyTranCacRules.Buy(env, 6, Now).Ok);
-        Assert.Equal(48, env.Prog.HeroMedals);
+        Assert.Equal(9, env.Prog.HeroMedals);
         env.Prog.HeroMedals = 2000;
         Assert.True(KyTranCacRules.Buy(env, 6, Now).Ok);
         Assert.False(KyTranCacRules.Buy(env, 6, Now).Ok);
         Assert.True(KyTranCacRules.Buy(env, 24, Now).Ok);
         Assert.True(KyTranCacRules.Buy(env, 24, Now).Ok);
         Assert.False(KyTranCacRules.Buy(env, 24, Now).Ok);
-        Assert.Equal(2000 - 49 - 998, env.Prog.HeroMedals);
+        Assert.Equal(2000 - 10 - 200, env.Prog.HeroMedals);
         env.Prog.DungeonClears = 0;
         Assert.Contains("Lịch Duyệt cấp 1", KyTranCacRules.Blocker(env.Prog, 1, Now));
     }

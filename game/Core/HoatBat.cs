@@ -18,6 +18,9 @@ public static class HoatBatRules
     public static int CaoThu(int bossChuyenSinh) => 6 + bossChuyenSinh;
     /// <summary>Vsl: mỗi 100 điểm hoạt bát → wi += 10.</summary>
     public const int ChiChungPer100 = 10;
+    public const int QuestsPerMedal = 5;
+
+    public static string MedalSources => $"Hoàn thành tổng cộng {QuestsPerMedal} nhiệm vụ Dã Tẩu hoặc Sư Môn được 1 huân chương. Hạ boss Hoàng Kim hoặc boss hồi sinh 15 phút, bạn và đồng đội trong tầm chia kinh nghiệm mỗi người được 1 huân chương.";
 
     public static string ClaimKey(int points) => $"hoatbat_{points}";
 
@@ -30,7 +33,7 @@ public static class HoatBatRules
         p.AddPoint("hoat_bat", amount);
         lines.Add($"Nhận được {amount} điểm hoạt bát");
         if (p.HiepNghiaChiChung > before)
-            lines.Add($"Hoạt bát đã đạt 100 điểm (+{p.HiepNghiaChiChung - before} Hiệp Nghĩa Chi Chứng), có thể tới Hoàn Nhan Y Y ở Phượng Tường để đổi Huân Chương Anh Hùng và Túi Đá Quý!!!");
+            lines.Add($"Hoạt bát đã đạt 100 điểm (+{p.HiepNghiaChiChung - before} Hiệp Nghĩa Chi Chứng), nhận Huân Chương Anh Hùng tại Kỳ Trân Các hoặc Hoàn Nhan Y Y ở Phượng Tường.");
         return lines;
     }
 

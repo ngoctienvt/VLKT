@@ -55,6 +55,7 @@ public sealed class RewardLedger
         ("Ngũ Sắc Chi Tinh", p => p.NguSacChiTinh),
         ("chân khí", p => p.ChanKhi),
         ("điểm Kinh Mạch", p => p.TotalKinhMachPointsEarned),
+        ("Huân Chương Anh Hùng", p => p.HeroMedals),
         ("hoạt bát", p => Math.Max(p.TotalHoatBat, p.HoatBat)),
         ("ngân quỹ bang", p => p.GuildFund),
         ("Lệnh Bài Bang Hội", p => p.GuildTokens),

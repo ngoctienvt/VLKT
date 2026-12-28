@@ -11,13 +11,14 @@ public partial class KyTranCacWindow : GameWindow
     private readonly MainController _main;
     private readonly List<(KyTranItem Item, Label State, Button Buy)> _rows = new();
     private Label _summary = null!, _active = null!;
+    private Button _claim = null!;
     private double _tick;
 
     public KyTranCacWindow(MainController main)
     {
         _main = main;
         WindowId = "kytrancac"; WindowTitle = "Kỳ Trân Các";
-        HelpText = "Huân Chương Anh Hùng nhận khi chơi: đổi điểm hoạt bát ở Hoàn Nhan Y Y (Phượng Tường) và các mốc hoạt bát từ Lịch Duyệt cấp 5.";
+        HelpText = "Mỗi 100 Hoạt Bát được 1 Huân Chương Anh Hùng. Nhận ngay tại đây hoặc ở Hoàn Nhan Y Y (Phượng Tường). Từ Lịch Duyệt cấp 5, một số mốc Hoạt Bát còn thưởng thêm huân chương. " + HoatBatRules.MedalSources;
         SetContentSize(new Vector2(600, 560));
     }
 
@@ -27,7 +28,13 @@ public partial class KyTranCacWindow : GameWindow
         root.AddThemeConstantOverride("separation", 8);
         Body.AddChild(root);
         _summary = ScreenKit.Text("", VlktTheme.FontHeader, UiColors.GoldBright, true);
-        root.AddChild(_summary);
+        var header = new HBoxContainer();
+        _summary.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        header.AddChild(_summary);
+        _claim = ScreenKit.Small("Nhận huân chương", () => _main.Net.DoUiAction("direct_upgrade", "", "", 134), 165);
+        header.AddChild(_claim);
+        root.AddChild(header);
+        root.AddChild(Wrapped(HoatBatRules.MedalSources, UiColors.TextDim));
         _active = Wrapped("", UiColors.Good);
         root.AddChild(_active);
         var scroll = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
@@ -79,8 +86,12 @@ public partial class KyTranCacWindow : GameWindow
         var p = _main.Net.LocalSession?.Progression;
         if (p == null || _summary == null) return;
         _summary.Text = $"{UiTextFormatter.Number(p.HeroMedals)} Huân Chương Anh Hùng";
-        _active.Text = ActiveText(p);
-        _active.Visible = _active.Text.Length > 0;
+        _claim.Disabled = p.HeroMedalsPending == 0;
+        _claim.Text = p.HeroMedalsPending > 0
+            ? $"Nhận {UiTextFormatter.Number(p.HeroMedalsPending)} huân chương"
+            : $"Cần thêm {100 - p.HoatBat % 100} Hoạt Bát";
+        _active.Text = $"Tiến độ nhiệm vụ {p.Repeatable.HeroMedalQuestProgress}/{HoatBatRules.QuestsPerMedal}  ·  Hoạt Bát {p.HoatBat % 100}/100" + ActiveText(p);
+
         foreach (var (item, state, buy) in _rows)
         {
             string why = KyTranCacRules.Blocker(p, item.Id, DateTimeOffset.UtcNow);
@@ -96,7 +107,7 @@ public partial class KyTranCacWindow : GameWindow
         if (p.KyTran.TuLuyenSeconds > 0) l.Add($"Tu Luyện Đơn còn {Math.Ceiling(p.KyTran.TuLuyenSeconds / 60.0):0} phút");
         if (KyTranCacRules.GatherBonus(p) is > 0 and var gather) l.Add($"thu thập {gather}% thêm 1 nguyên liệu");
         if (p.KyTran.LenhKy) l.Add("Lệnh Kỳ Bang Hội");
-        return l.Count == 0 ? "" : "Đang có hiệu lực: " + string.Join(", ", l) + ".";
+        return l.Count == 0 ? "" : "\nĐang có hiệu lực: " + string.Join(", ", l) + ".";
     }
 
     public override void _Process(double delta)

@@ -70,6 +70,37 @@ public class RepeatableQuestTests
     }
 
     [Fact]
+    public void FiveMixedTurnInsAwardOneMedalAcrossSavesAndMatches()
+    {
+        var env = Env();
+        for (int i = 0; i < 4; i++)
+        {
+            Assert.True(DaTauRules.Talk(env).Ok);
+            Assert.False(DaTauRules.Talk(env).Ok);
+            Assert.True(env.GiveItem(DaTauRules.ItemIndex(env.State.DaTauSelector)));
+            Assert.True(DaTauRules.Talk(env).Ok);
+        }
+        Assert.Equal(0, env.Prog.HeroMedals);
+        Assert.True(DaTauRules.Talk(env).Ok);
+        Assert.True(DaTauRules.Cancel(env).Ok);
+        var save = System.Text.Json.JsonSerializer.Serialize(env.Prog);
+        env = Env(prog: System.Text.Json.JsonSerializer.Deserialize<ProgressionState>(save)!);
+        env.Prog.EnterActivityMatch(Guid.NewGuid());
+        Assert.Equal(4, env.State.HeroMedalQuestProgress);
+        Assert.True(SuMonRules.Talk(env).Ok);
+        Assert.True(SuMonRules.Choose(env, 0).Ok);
+        string target = SuMonRules.TargetUnit(env.State);
+        int remaining = env.State.SuMonRemaining;
+        for (int i = 0; i < remaining; i++) SuMonRules.OnKill(env, target);
+        Assert.True(SuMonRules.Talk(env).Ok);
+        Assert.Equal(0, env.State.HeroMedalQuestProgress);
+        Assert.Equal(1, env.Prog.HeroMedals);
+        Assert.Equal(0, env.Prog.HeroMedalsPending);
+        env.Prog.ClaimHeroMedal();
+        Assert.Equal(1, env.Prog.HeroMedals);
+    }
+
+    [Fact]
     public void DaTau_accept_then_deliver_gives_exact_first_reward()
     {
         var env = Env();
@@ -325,7 +356,10 @@ public class RepeatableQuestTests
         Assert.Equal(2, env.CountItem(201));                            // hỏi trước không tiêu hao
         Assert.True(SuMonRules.EnterMatThat(env).Ok);
         Assert.Equal(1, env.CountItem(201));                            // tiêu hao đúng 1
+        st.HeroMedalQuestProgress = 4;
         Assert.True(SuMonRules.CompleteInMatThat(env).Ok);
+        Assert.Equal(1, env.Prog.HeroMedals);
+        Assert.Equal(0, st.HeroMedalQuestProgress);
         Assert.False(st.SuMonActive);
         Assert.Equal(2, st.SuMonPoints);
         // công thức gốc (độ ưu tiên toán tử): 90 + 10*tier*ov*sfv ; 45 + 5*tier*sfv

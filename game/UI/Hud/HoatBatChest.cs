@@ -68,7 +68,7 @@ public partial class HoatBatChest : PanelContainer
         SetReady(ready);
         string head = $"[b]Hoạt Bát[/b]\nVòng {p.HoatBatCycles + 1}: {HoatBatRules.Summary(p)} · Tích lũy: {UiTextFormatter.Number(Math.Max(p.TotalHoatBat, p.HoatBat))}\n" +
                       $"Hiệp Nghĩa Chi Chứng: {UiTextFormatter.Number(p.HiepNghiaChiChung)} (+10 mỗi 100 điểm)\n" +
-                      (p.HeroMedalsPending > 0 ? $"Huân Chương Anh Hùng chờ nhận ở NPC: {UiTextFormatter.Number(p.HeroMedalsPending)}\n" : "");
+                      (p.HeroMedalsPending > 0 ? $"Huân Chương Anh Hùng chờ nhận ở Kỳ Trân Các: {UiTextFormatter.Number(p.HeroMedalsPending)}\n" : "");
         _tip = next is not { } m
             ? head + "Thiếu dữ liệu thưởng Hoạt Bát."
             : head + $"Mốc kế tiếp: {UiTextFormatter.Number(m.slot.MatchReward!.Points)} hoạt bát" +

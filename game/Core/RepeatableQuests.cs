@@ -20,6 +20,7 @@ public static class RepeatableQuestConst
 public sealed class RepeatableQuestState
 {
     // ---- Lưu vĩnh viễn (tích lũy, mốc, sách Sư Môn) ----
+    public int HeroMedalQuestProgress { get; set; }
     public int DaTauPoints { get; set; }                 // wD tích lũy Dã Tẩu
     public int DaTauMilestone { get; set; }              // SD1: số mốc đã nhận
     public List<int> PendingGear { get; set; } = new();   // mốc có trang bị chưa có dữ liệu → bù khi có
@@ -179,6 +180,13 @@ public sealed class RepeatableQuestEnv
         Prog.DanhVong = (int)Math.Min(int.MaxValue, (long)Prog.DanhVong + PointRate.Of(baseAmount)); // không còn trần VsV, chỉ chặn tràn số
     }
 
+    public void RecordMedalQuest()
+    {
+        if (++State.HeroMedalQuestProgress < HoatBatRules.QuestsPerMedal) return;
+        State.HeroMedalQuestProgress = 0;
+        if (Prog.AwardHeroMedal()) Say($"Hoàn thành {HoatBatRules.QuestsPerMedal} nhiệm vụ Dã Tẩu hoặc Sư Môn, nhận 1 Huân Chương Anh Hùng.");
+    }
+
     public void GiveHoatBat(int amount)
     {
         foreach (var line in HoatBatRules.Gain(Prog, amount)) Say(line);
@@ -285,6 +293,7 @@ public static class DaTauRules
         st.DaTauNpcItemGiven = false;
         st.DaTauDone++;
         env.Say($"Hoàn thành nhiệm vụ Dã Tẩu nhận được phần thưởng! Tích lũy: {st.DaTauPoints}");
+        env.RecordMedalQuest();
         env.GiveHoatBat(HoatBatRules.DaTau);
 
         double guild = env.DaTauMultiplier();
@@ -462,6 +471,7 @@ public static partial class SuMonRules
         }
         int tier = st.SuMonTier;
         ApplySuMonReward(env, tier, ov, sfv, chamber: false);
+        env.RecordMedalQuest();
         env.GiveHoatBat(HoatBatRules.SuMon);
         MaybeGinseng(env, (15 + tier) * sfv);
         ClearTask(st);
@@ -563,6 +573,7 @@ public static partial class SuMonRules
             env.Say("Tiêu hao Sư Môn Lệnh Thư nhận được x2 phần thưởng cống hiến sư môn");
         }
         ApplySuMonReward(env, tier, ov, sfv, chamber: true);
+        env.RecordMedalQuest();
         env.GiveHoatBat(HoatBatRules.SuMonMatThat);
         ClearTask(st);
         bool dai = env.Rng.NextDouble() * 7 + 1 == 1.0;

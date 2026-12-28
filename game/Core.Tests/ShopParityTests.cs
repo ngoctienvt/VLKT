@@ -10,6 +10,25 @@ public sealed class ShopParityTests
     private static readonly Lazy<ContentDatabase> Db = new(() => ContentDatabase.LoadFromDirectory(
         System.IO.Path.GetFullPath(System.IO.Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Content"))));
 
+    [Fact]
+    public void HiepNghiaGridAndTooltipsShowTheCurrencySpentByTheShop()
+    {
+        var db = Db.Value;
+        var grid = db.NpcCatalog.GetOptionGrid(114, "n05A")!;
+        var env = Env(new CombatEntity { Id = "p" }, new ProgressionState { HiepNghia = 400, HiepNghiaChiChung = 99 });
+        Assert.Equal("Hiệp Nghĩa Chi Chứng", grid.PointLabel);
+        Assert.Equal(99, env.Prog.GetPoint(grid.PointKey));
+        foreach (int id in grid.Slots.Where(i => i > 0))
+        {
+            Assert.Equal(grid.PointKey, Slot(id).PointType);
+            Assert.Equal(grid.PointLabel, NpcShopLogic.PointDisplayName(Slot(id).PointType));
+        }
+        Assert.True(NpcShopLogic.TryPurchaseOrCraft(Slot(586), env.Hero, env.Inv, env.Prog, db, 1, out _));
+        Assert.Equal(0, env.Prog.GetPoint(grid.PointKey));
+        Assert.Equal(400, env.Prog.GetPoint("hiep_nghia"));
+        Assert.Equal(7, env.Inv.CountOf("map_item_242"));
+    }
+
     private static NpcShopSlotDef Slot(int id) => Db.Value.NpcCatalog.GetShopSlot(id)!;
 
     private static RepeatableQuestEnv Env(CombatEntity? hero = null, ProgressionState? p = null, Inventory? inv = null) => new()

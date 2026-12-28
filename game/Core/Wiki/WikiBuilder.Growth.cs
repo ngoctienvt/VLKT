@@ -247,7 +247,7 @@ public static partial class WikiBuilder
     private static WikiPage KyTranPage(WikiContext c)
     {
         var p = new WikiPage("grow/kytran", Growth, "Kỳ Trân Các") { Subtitle = "Mua bằng Huân Chương Anh Hùng" };
-        p.Text($"Mở khi Lịch Duyệt đạt cấp {KyTranCacRules.RequiredLevel}. Mỗi 100 điểm hoạt bát được 1 huân chương, nhận ở Hoàn Nhan Y Y.");
+        p.Text($"Mở khi Lịch Duyệt đạt cấp {KyTranCacRules.RequiredLevel}. Mỗi 100 điểm hoạt bát được 1 huân chương. Nhận ngay trong Kỳ Trân Các hoặc ở Hoàn Nhan Y Y. {HoatBatRules.MedalSources}");
         foreach (var i in KyTranCacRules.Items) p.Entry("", i.Name, $"{N(i.Medals)} huân chương" + (i.MaxBuys > 0 ? $" · mua tối đa {i.MaxBuys} lần" : ""), i.Effect + ".");
         return p;
     }

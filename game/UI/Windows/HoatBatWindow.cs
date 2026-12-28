@@ -94,7 +94,7 @@ public partial class HoatBatWindow : GameWindow
             ("Một vòng gồm 9 rương", $"Rương mở lần lượt từ 100 đến {N(length)} điểm. Nhận quà không trừ điểm. Có thể nhận ngay trong bảng này."),
             ("Sang vòng mới", $"Nhận rương {N(length)} thì 9 rương mở lại từ đầu, điểm dư được chuyển sang vòng sau. Không giới hạn số vòng."),
             ("Không mất điểm khi nghỉ", "Thoát game, vào lại hay sang phòng bạn bè đều giữ nguyên điểm và rương. Không cần cố cày trong một lần chơi."),
-            ("Mỗi 100 điểm còn được thêm", $"• 1 Huân Chương Anh Hùng: nhận ở Hoàn Nhan Y Y (Phượng Tường), chưa nhận thì để dành.\n• {HoatBatRules.ChiChungPer100} Hiệp Nghĩa Chi Chứng: tự cộng, dùng để đổi vật phẩm ở Đặc Sứ Võ Lâm."),
+            ("Mỗi 100 điểm còn được thêm", $"• 1 Huân Chương Anh Hùng: nhận ở Kỳ Trân Các hoặc Hoàn Nhan Y Y (Phượng Tường), chưa nhận thì để dành.\n• {HoatBatRules.ChiChungPer100} Hiệp Nghĩa Chi Chứng: tự cộng, dùng để đổi vật phẩm ở Đặc Sứ Võ Lâm."),
             ("Điểm tích lũy", $"Là tổng điểm từ trước đến nay, không trở về 0. Mỗi {N(RebirthMilestone)} điểm nhận một mốc quà ở Đặc Sứ Võ Lâm ({TitleRules.HoatBatMaxMoc} mốc), đồng thời mở danh hiệu và tăng Lịch Duyệt."),
             ("Quà từ Lịch Duyệt", $"Mỗi lần sang vòng mới được cộng sẵn {LichDuyetRules.CycleHoatBat(1)} điểm cho mỗi cấp Lịch Duyệt."),
         })

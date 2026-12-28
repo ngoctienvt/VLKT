@@ -22,6 +22,15 @@ internal static class ShopParity
     {
         var npc = db.NpcCatalog;
         JianghuTomeText.ApplyToShop(npc);
+        // Cửa hàng 114 tiêu Chi Chứng, còn hiep_nghia là cống hiến bang hội.
+        if (npc.GetOptionGrid(114) is { } grid)
+        {
+            grid.PointKey = "hiep_nghia_chi_chung";
+            grid.PointLabel = NpcShopLogic.PointDisplayName(grid.PointKey);
+            foreach (int id in grid.Slots)
+                if (npc.GetShopSlot(id) is { ActionKind: "hiep_nghia_exchange" } slot)
+                    slot.PointType = grid.PointKey;
+        }
         void Edit(int id, Action<NpcShopSlotDef> edit) { if (npc.GetShopSlot(id) is { } slot) edit(slot); }
 
         var idsByCode = db.Items.Keys.Select(id => (id, code: db.GearCodeOf(id))).Where(x => x.code != null)

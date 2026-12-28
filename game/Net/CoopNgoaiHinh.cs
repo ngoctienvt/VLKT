@@ -38,6 +38,9 @@ public partial class CoopNetworkManager
     private UiActionResult ActionKyTranCac(PlayerSession s, int id)
     {
         var res = KyTranCacRules.Buy(BuildRepeatableEnv(s), id, DateTimeOffset.UtcNow);
+#if DEBUG
+        Godot.GD.Print($"[KyTranCac] item={id} ok={res.Ok} medals={s.Progression.HeroMedals} {res.Message}");
+#endif
         if (res.Ok) OnAudioEvent?.Invoke("gold");
         return new UiActionResult(res.Ok, "ky_tran_cac", res.Message);
     }

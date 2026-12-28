@@ -7,8 +7,9 @@ namespace VLKT.Core;
 /// <summary>Một món của Kỳ Trân Các. Id giữ thứ tự gốc (ability GdfG), Xu = giá gốc.</summary>
 public sealed record KyTranItem(int Id, string Name, int Xu, string Effect, int MaxBuys = 0)
 {
-    /// <summary>10 xu = 1 Huân Chương Anh Hùng, làm tròn lên.</summary>
-    public int Medals => (Xu + 9) / 10;
+    /// <summary>Giá riêng của Kỳ Trân Các, làm tròn lên theo huân chương.</summary>
+    private const int XuPerMedal = 50;
+    public int Medals => (Xu + XuPerMedal - 1) / XuPerMedal;
 }
 
 /// <summary>Số lần mua, thời gian Tu Luyện Đơn còn lại và hiệu lực trong trận.</summary>

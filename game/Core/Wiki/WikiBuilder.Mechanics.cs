@@ -187,7 +187,7 @@ public static partial class WikiBuilder
             ("Tích lũy Tàng Kiếm", "Tàng Kiếm Sơn Trang. Mua và nâng trang bị Tàng Kiếm."),
             ("Tích lũy Tử Quang", "Tử Quang Các. Chế và nâng trang bị Tử Quang."),
             ("Công trạng, quân công", "Thiên Môn Trận và Yến Tiệc Long Môn. Lên quân hàm, mua trang bị chiến trường."),
-            ("Huân Chương Anh Hùng", "Mỗi 100 hoạt bát được 1. Mua ở Kỳ Trân Các và đổi túi đá quý."),
+            ("Huân Chương Anh Hùng", $"Mỗi 100 Hoạt Bát được 1. {HoatBatRules.MedalSources} Dùng ở Kỳ Trân Các và đổi túi đá quý."),
             ("Hiệp Nghĩa Chi Chứng", $"Mỗi 100 hoạt bát được {HoatBatRules.ChiChungPer100}. Đổi ở cửa hàng Hiệp Nghĩa của Đặc Sứ Võ Lâm."),
             ("Lệnh Bài Bang Hội", "Yến Tiệc và nhiệm vụ bang hội. Đổi sách kỹ năng đồng hành và Tu Chân Yếu Quyết."));
         return p;

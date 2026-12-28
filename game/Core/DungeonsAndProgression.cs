@@ -49,7 +49,7 @@ public sealed class ProgressionState
     public int ActivityKills { get; set; }
     /// <summary>Số vòng hoạt bát đã hoàn thành; vòng đang chơi là số này + 1.</summary>
     public int HoatBatCycles { get; set; }
-    /// <summary>Huân Chương Anh Hùng đã đủ điểm nhưng chưa tới NPC nhận: 1 mỗi 100 điểm hoạt bát, không giới hạn.</summary>
+    /// <summary>Huân Chương Anh Hùng đã đủ điểm nhưng chưa nhận: 1 mỗi 100 điểm hoạt bát, không giới hạn.</summary>
     public int HeroMedalsPending { get; set; }
     public int HeroMedals { get; set; }
     /// <summary>wi: Hiệp Nghĩa Chi Chứng — Vsl cộng 10 mỗi khi điểm hoạt bát vượt thêm một mốc 100.
@@ -66,6 +66,13 @@ public sealed class ProgressionState
         ActivityMatchId = matchId;
         Repeatable.EnterMatch(matchId);
         KyTran.EnterMatch();
+    }
+
+    public bool AwardHeroMedal()
+    {
+        if (HeroMedals >= int.MaxValue) return false;
+        HeroMedals++;
+        return true;
     }
 
     public string ClaimHeroMedal()
@@ -103,6 +110,7 @@ public sealed class ProgressionState
         "quan_cong" => QuanCong,
         "su_mon" => SuMonPoints,
         "hiep_nghia" => HiepNghia,
+        "hiep_nghia_chi_chung" => HiepNghiaChiChung,
         "ngan_quy" => (int)Math.Min(int.MaxValue, GuildFund),
         "hoat_bat" => HoatBat,
         "moc_nhan" => MocNhanPoints,
@@ -129,6 +137,7 @@ public sealed class ProgressionState
                 break;
             case "quan_cong": QuanCong = Math.Max(0, QuanCong + delta); break;
             case "su_mon": SuMonPoints = Math.Max(0, SuMonPoints + delta); break;
+            case "hiep_nghia_chi_chung": HiepNghiaChiChung = (int)Math.Clamp((long)HiepNghiaChiChung + delta, 0, int.MaxValue); break;
             case "hiep_nghia": HiepNghia = (int)Math.Clamp((long)HiepNghia + delta, 0, GuildRank.MaxContribution); break;
             case "ngan_quy": GuildFund = Math.Max(0, GuildFund + delta); break;
             case "hoat_bat":

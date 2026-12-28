@@ -275,6 +275,7 @@ public static class NpcShopLogic
         "quan_cong" => "Quân công",
         "su_mon" => "Điểm Sư Môn",
         "hiep_nghia" => "Hiệp Nghĩa",
+        "hiep_nghia_chi_chung" => "Hiệp Nghĩa Chi Chứng",
         "ngan_quy" => "Ngân quỹ",
         "hoat_bat" => "Hoạt bát",
         "moc_nhan" => "Tích lũy Mộc Nhân",
