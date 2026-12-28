@@ -6,7 +6,11 @@
 - **Chuột trái** lên nút **Auto** trên thanh kỹ năng: Chuyển lần lượt 4 mức: **Tắt → Sinh tồn → Chiến đấu → Treo máy**.
 - **Chuột phải** lên từng ô kỹ năng trên thanh hành động: Bật / tắt Auto cho riêng chiêu đó (với chiêu đánh thường tự động kiểu Cold Arrows, giữ **Shift + chuột phải**).
 
+- Bấm chuột trái lên boss để xem cẩm nang. Chuột phải, A-click và Auto chọn mục tiêu để đánh mà không mở bảng.
+
 ## Ba mức Auto
+
+Khi Auto **Tắt**, nhân vật vẫn tự uống thuốc sinh lực và nội lực có trong túi theo ngưỡng ở F7 (mặc định dưới 65% và 40%). Chiêu cứu nguy chỉ bật từ mức Sinh tồn.
 1. **Sinh tồn**: Tự uống thuốc sinh lực (mặc định < 65%) và nội lực (< 40%) theo cấp/chuyển sinh; dùng chiêu cứu nguy hoặc Khí Liệu Thuật (phím V) khi máu dưới ngưỡng nguy hiểm (< 30%) mà thuốc đang hồi.
 2. **Chiến đấu**: Bạn tự di chuyển và chọn quái; thao tác bấm tay luôn được ưu tiên (nhường 0,3 giây). Auto giữ toggle/buff liên tục kể cả ngoài trận, tuân thủ luật để dành cho chiêu hồi chiêu ≥ 60 giây, đi trọn chuỗi chiêu (Võ Tông), giữ nộ (Thánh Chiến), rải độc (Cổ Sư), bấm phím V mật tịch giang hồ hợp lý và hỗ trợ đồng đội trong co-op. Không bao giờ tự di chuyển hay đổi mục tiêu.
 3. **Treo máy**: Đặt điểm neo tại vị trí bật (mặc định bán kính 20 m). Tự chọn quái trong vùng neo, áp sát/giữ tầm, tự nhặt đồ trong vùng neo, và rút về neo rồi tự tắt nếu hết thuốc sinh lực khi máu nguy hiểm.
@@ -19,9 +23,10 @@ Khi đang ở mức **Treo máy**, bảng trạng thái Auto hiện dưới ô n
 
 - **Luyện tại chỗ**: đánh quanh điểm bật Auto.
 - **Tự làm Sư Môn**: tự nhận, đi tới bãi quái, đánh, về trả và nhận thưởng mốc, lặp lại. Có thể bật bằng nút **Tự làm** ở ô nhiệm vụ. Mặc định Auto nhận việc quét quái thường và không chủ động đánh Tinh Anh giữa chừng (chỉ tự vệ khi quanh đó hết quái thường); muốn săn boss thì chọn "Ưu tiên boss". Auto không đi mua thuốc: hết thuốc thì nghỉ hồi máu. Auto dừng kèm lý do khi 3 nhiệm vụ liên tiếp quá sức, hoặc nghỉ mãi không hồi máu.
+- **Tự làm Dã Tẩu** tự nhận hoặc làm tiếp nhiệm vụ đang có. Nếu trong túi đã có món cần giao, Auto về trả ngay. Nếu thiếu, Auto đi săn quái và nhặt món đó hoặc xin đồ từ NPC, sau đó về trả, nhận thưởng mốc và làm tiếp. Auto không tự hủy nhiệm vụ. Khi túi đầy hoặc không tìm được đường, Auto dừng và báo lý do.
 - **Theo + tên đồng đội**: chạy theo và đánh cùng người đó, đi Xa Phu theo khi họ đi xa. Có thể bật bằng nút **Theo** ở khung đồng đội. Cách đánh khi theo chỉnh trong F7. Auto dừng nếu người đó rời phòng quá 60 giây.
 
-Sư Môn và Theo là hai chế độ riêng, mỗi lúc chỉ chạy một. Khi đang chạy một trong hai, bấm chuột phải để tạm điều khiển tay, Auto tự làm tiếp sau đó.
+Mỗi lúc chỉ chạy một chế độ. Khi đang làm Sư Môn, Dã Tẩu hoặc theo đồng đội, bấm chuột phải để tạm điều khiển tay, Auto tự làm tiếp sau đó.
 
 **Gom quái** (nút trên bảng trạng thái, hoặc trong F7): kéo nhiều quái lại rồi mới tung chiêu diện rộng. Tính năng này tắt sẵn, nhân vật đủ khỏe thì hãy bật; tắt lúc đang gom thì Auto thôi gom ngay. Số con bắt đầu thấp và tăng dần theo lượng máu còn lại sau mỗi lượt. Dù đã bật từ trước, khi theo đồng đội vẫn phải bấm nút để bật thêm cho lúc theo.
 

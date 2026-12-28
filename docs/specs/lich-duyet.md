@@ -38,7 +38,12 @@ Model, icon và ảnh hạt lấy từ map gốc bằng `node tools/extract/src/
 
 ## Kỳ Trân Các
 
-Trả bằng Huân Chương Anh Hùng: 10 xu của map gốc = 1 huân chương, làm tròn lên.
+Kỳ Trân Các tính 1 Huân Chương Anh Hùng cho mỗi 50 xu của map gốc, làm tròn lên. Giá này chỉ áp dụng trong Kỳ Trân Các. Mỗi 100 Hoạt Bát cho 1 huân chương chờ nhận. Nút nhận trong cửa hàng và Hoàn Nhan Y Y ở Phượng Tường dùng chung số dư chờ nhận.
+
+Hai nguồn thưởng cộng thẳng vào số dư, không cần bấm nhận.
+
+- Cứ hoàn thành tổng cộng 5 nhiệm vụ Dã Tẩu hoặc Sư Môn (kể cả Mật Thất) được 1 huân chương. Tiến độ giữ qua các trận. Hủy nhiệm vụ không được tính.
+- Hạ một trong 12 boss Hoàng Kim hoặc 16 boss hồi sinh sau 15 phút được 1 huân chương cho người hạ và mỗi đồng đội còn sống trong tầm chia kinh nghiệm. Boss triệu hồi bằng vật phẩm không tính.
 
 ## Chỗ JASS và mô tả không khớp
 

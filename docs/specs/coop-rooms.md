@@ -33,7 +33,10 @@ Khi một người đăng ký, những người khác trong phòng nhận hộp 
 - Yêu Tháp không mời người chưa đủ chuyển sinh.
 - Trong phụ bản và Quỷ Môn Hồi Lang, quái và boss có nhãn chuyển sinh trên đầu và ở khung mục tiêu (`game/Core/MobRebirthTag.cs`). Màu theo mức phạt sát thương: xanh khi không bị phạt, cam khi quái hơn 1, đỏ khi hơn từ 2. Bảng ải ghi chuyển sinh của quái ở ải hiện tại.
 - Bảng DPS đo từng boss. Thái Hư Huyễn Cảnh không có boss nên đo cả đợt quái của mỗi ải thành một bảng (`game/Net/CoopBossDamageMeter.cs`).
-- Phòng chỉ có một lượt phụ bản cùng lúc. Khi còn đồng đội ở trong, người ở ngoài không mở được phụ bản khác, và người vào phòng sau phải chờ lượt kế tiếp.
+- Phòng chỉ có một lượt phụ bản cùng lúc. Khi còn đồng đội ở trong, người ở ngoài không mở được phụ bản khác, và người mới vào phòng phải chờ lượt kế tiếp.
+- **Kết nối lại giữa lượt.** Nếu mất kết nối khi đang ở trong phụ bản, vào lại cùng phòng bằng đúng nhân vật. Host đưa bạn đến điểm vào ải hiện tại nếu lượt vẫn đang chạy và bạn đủ chuyển sinh của ải. Đồng hồ, số quái, máu boss và trạng thái chờ chuyển ải giữ nguyên. Không tốn thêm vé, không nhận bù thưởng ải đã qua khi vắng mặt. Đồ riêng của lượt còn trên đất chưa hết hạn vẫn thuộc về bạn.
+- Suất vào lại hết khi rời phụ bản, lượt kết thúc hoặc host đóng phòng. Bản lưu cũ nằm trong phụ bản không còn lượt hợp lệ sẽ đưa nhân vật về Biện Kinh. Test Nhanh chỉ nhận ra lần vào lại trong cùng tiến trình game vì không ghi bản lưu.
+- Kiểm thử kết nối lại bằng hai tiến trình Godot Debug với `-- dungeon-reconnect-smoke server` và `-- dungeon-reconnect-smoke client`.
 - Chơi một mình thì vào ngay. Khu mở (Quỷ Môn Hồi Lang) không cần hỏi.
 
 ## Đồ rơi và độ khó khi chơi nhiều người
@@ -64,7 +67,7 @@ Kiểm tra qua mạng (bản Debug): chạy một tiến trình Godot với `-- 
 
 Màn tạo nhân vật điền sẵn tên võ hiệp có dấu. Bấm **Đổi tên gợi ý** hoặc sửa trực tiếp. Solo và co-op dùng chung danh sách nhân vật tại `saves/_personal/<mã nhân vật>/character.json`. Bản thử cũ vẫn ở `saves/` và không được tự nhập. Test Nhanh mặc định tắt và không ghi vào save cá nhân.
 
-Mỗi người gửi dữ liệu nhân vật cho host khi vào phòng. Host mô phỏng trận đấu và gửi cập nhật riêng cho máy sở hữu nhân vật. Hai máy có thể dùng trùng tên. Cần cùng phiên bản game, dữ liệu và giao thức mạng (bản 9).
+Mỗi người gửi dữ liệu nhân vật cho host khi vào phòng. Host mô phỏng trận đấu và gửi cập nhật riêng cho máy sở hữu nhân vật. Hai máy có thể dùng trùng tên. Mỗi nhân vật có mã riêng trong bản lưu để host nhận ra khi kết nối lại. Cần cùng phiên bản game, dữ liệu và giao thức mạng (`NetProtocol.Version`).
 
 - Game kiểm tra túi đồ, trang bị, cấp và hoàn thành nhiệm vụ mỗi 0,5 giây. Các thay đổi còn lại như kinh nghiệm, vị trí và tiền được kiểm tra mỗi 2 giây. Game ghi nền khi có thay đổi, giữ ba bản dự phòng và thử đọc bản gần nhất nếu JSON chính bị cắt hỏng.
 - Có thể dùng `-save` hoặc **Lưu game**. Khi thoát qua menu hoặc đóng cửa sổ, khách chờ host gửi bản cuối tối đa 3 giây. Nếu mất kết nối đột ngột, bạn chỉ giữ được tiến trình đã ghi trên máy. Thời gian thực tế phụ thuộc mạng và tốc độ ổ đĩa.
