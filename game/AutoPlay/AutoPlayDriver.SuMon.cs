@@ -10,6 +10,7 @@ namespace VLKT.AutoPlay;
 public partial class AutoPlayDriver
 {
     public SuMonAutoTask SuMon { get; } = new();
+    public DaTauAutoTask DaTau { get; private set; } = new();
     private StoryQuestGuide? _guide;
 
     public AutoTaskKind ActiveTask => AutoTaskRules.Active(Config);
@@ -31,6 +32,7 @@ public partial class AutoPlayDriver
         SetTier(AutoPlayTier.Afk, silent: true);
         ToastService.Show(task switch
         {
+            AutoTaskKind.DaTau => "Auto: tự làm Dã Tẩu.",
             AutoTaskKind.SuMon => "Auto: tự làm Sư Môn. Bấm chuột phải để tạm điều khiển tay.",
             AutoTaskKind.Follow => $"Auto: theo {_leaderName}.",
             _ => "Auto: Treo máy tại chỗ",
@@ -50,10 +52,23 @@ public partial class AutoPlayDriver
     /// <summary>Gắn đúng việc vào trạng thái Auto và cập nhật dữ liệu nó cần.</summary>
     private void PrepareTask(PlayerSession s)
     {
+        if (ActiveTask is AutoTaskKind.DaTau or AutoTaskKind.SuMon && _guide == null && _main.World.WorldSpawns is { } spawns)
+            _guide = new StoryQuestGuide(_main.Content, spawns);
         switch (ActiveTask)
         {
+            case AutoTaskKind.DaTau:
+
+                var env = _main.Net.BuildRepeatableEnv(s);
+                var goal = DaTauGoal.Resolve(env, _main.Content.NpcCatalog);
+                var pos = goal.Hunt ? null : _guide?.Nearest(goal.Unit, new Vector2((float)s.Entity.X, (float)s.Entity.Z));
+                DaTau.Goal = goal;
+                DaTau.Quest = env.State;
+                DaTau.HasSpace = env.HasFreeSlot;
+                DaTau.AtNpc = pos is { } p && double.Hypot(p.X - s.Entity.X, p.Y - s.Entity.Z) <= SuMonAutoTask.MasterRange;
+                State.Task = DaTau;
+                break;
             case AutoTaskKind.SuMon:
-                if (_guide == null && _main.World.WorldSpawns != null) _guide = new StoryQuestGuide(_main.Content, _main.World.WorldSpawns);
+
                 (double, double)? master = null;
                 if (SuMonTravel.MasterOf(s.Entity.SectId) is { } unit
                     && _guide?.Nearest(unit, new Vector2((float)s.Entity.X, (float)s.Entity.Z)) is { } at) master = (at.X, at.Y);
@@ -73,7 +88,7 @@ public partial class AutoPlayDriver
     private void SendUiAction(AutoIntent intent)
     {
         // Ở host kết quả về ngay trong lúc gọi, ở client về sau; cả hai đều đi qua OnUiActionResult.
-        _main.Net.DoUiAction(intent.UiKind, intent.UiArg, "", intent.UiNumber);
+        _main.Net.DoUiAction(intent.UiKind, intent.UiArg, intent.UiArg2, intent.UiNumber);
     }
 
     private void OnTaskActionResult(UiActionResult r)

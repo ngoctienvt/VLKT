@@ -33,7 +33,7 @@ public static class AutoSurvivalRules
         }
 
         // 2. Cứu nguy khi máu dưới ngưỡng nguy hiểm và thuốc đang hồi chiêu (hoặc hết thuốc)
-        if (self.MissingHp > 1e-6 && self.HpPct < config.EmergencyHpThresholdPct)
+        if (config.Tier != AutoPlayTier.Off && self.MissingHp > 1e-6 && self.HpPct < config.EmergencyHpThresholdPct)
         {
             bool hpPotionOnCd = snap.Potions.HpCooldownRemaining > 1e-9;
             bool noUsableHpPotion = PickPotion(snap.BagItems, self, wantHp: true, self.MissingHp, config.PotionMode) == null;

@@ -37,8 +37,38 @@ public partial class MainController
         foreach (var id in Content.Sects[sect].Branches.First(b => b.Id == s.Entity.Branch).SkillIds.Take((int)Num("skills", 12)))
             s.Entity.SkillLevels[id] = 1;
         Engine.TimeScale = Num("speed", 4);
+        if (args.Contains("controls"))
+        {
+            RunAutoOffSmoke(s);
+            return;
+        }
         if (args.Contains("sweep")) s.AutoPlay.SuMonChoice = SuMonChoice.SweepOnly;
         s.AutoPlay.AutoPullAoe = !args.Contains("nopull");
+        // auto-sumon-smoke datau selector=12 (quái), 74 (NPC), 0 (nhận mới).
+        if (args.Contains("datau"))
+        {
+            var q = s.Progression.Repeatable;
+            q.DaTauSelector = (int)Num("selector", 0);
+            q.DaTauPoints = (int)Num("points", 0);
+            int goal = q.DaTauPoints + quests;
+            double began = AutoPlay.NowSeconds;
+            AutoPlay.StartTask(AutoTaskKind.DaTau);
+            var probe = new Timer { WaitTime = 0.5, Autostart = true };
+            AddChild(probe);
+            string previous = "";
+            probe.Timeout += () =>
+            {
+                string step = $"{q.DaTauSelector} {AutoPlay.DaTau.Status} điểm={q.DaTauPoints}";
+                if (step != previous) GD.Print($"[AUTODATAU] {step} ({s.Entity.X:F0},{s.Entity.Z:F0})");
+                previous = step;
+                bool pass = q.DaTauPoints >= goal;
+                if (!pass && AutoPlay.ActiveTask == AutoTaskKind.DaTau && AutoPlay.NowSeconds - began < Num("limit", 600)) return;
+                GD.Print($"[AUTODATAU] {(pass ? "PASS" : "FAIL")} {step}");
+                probe.Stop();
+                GetTree().Quit(pass ? 0 : 1);
+            };
+            return;
+        }
         AutoPlay.StartTask(AutoTaskKind.SuMon);
         if (args.Contains("pulloff"))
             GetTree().CreateTimer(15).Timeout += () =>
@@ -92,6 +122,41 @@ public partial class MainController
             timer.Stop();
             GetTree().Quit(pass ? 0 : 1);
         };
+    }
+
+    // auto-sumon-smoke controls speed=1
+    private async void RunAutoOffSmoke(VLKT.Net.PlayerSession s)
+    {
+        try
+        {
+            var boss = Net.Mobs.Values.First(m => m.entity.Id.StartsWith("wb_n088_")).entity;
+            string key = "M_" + boss.Id;
+            s.Entity.Invulnerable = true;
+            s.Entity.X = boss.X + 6;
+            s.Entity.Z = boss.Z;
+            s.Entity.CurrentHp *= 0.2;
+            s.Entity.CurrentMp *= 0.2;
+            s.Inventory.AddItem("pot_hp_1", 2);
+            s.Inventory.AddItem("pot_mp_1", 2);
+            int hp = s.Inventory.CountOf("pot_hp_1"), mp = s.Inventory.CountOf("pot_mp_1");
+            await ToSignal(GetTree().CreateTimer(2), SceneTreeTimer.SignalName.Timeout);
+            bool drinks = s.AutoPlay.Tier == AutoPlayTier.Off && s.Inventory.CountOf("pot_hp_1") == hp - 1
+                && s.Inventory.CountOf("pot_mp_1") == mp - 1 && s.AutoAttackTargetMobId == "";
+            Wc3Cam.SnapToTarget();
+            void Click(MouseButton button)
+            {
+                var point = Wc3Cam.Camera.UnprojectPosition(_actorNodes[key].GlobalPosition);
+                _UnhandledInput(new InputEventMouseButton { ButtonIndex = button, Pressed = true, Position = point });
+                Hud.NewHud!.Refresh(s, force: true);
+            }
+            Click(MouseButton.Left);
+            bool left = SelectedEntityId == key && Hud.NewHud!.BossInfo.Visible;
+            Click(MouseButton.Right);
+            bool right = SelectedEntityId == key && !Hud.NewHud!.BossInfo.Visible && s.AutoAttackTargetMobId == boss.Id;
+            GD.Print($"[AutoOff] potions={drinks} left={left} right={right}");
+            GetTree().Quit(drinks && left && right ? 0 : 1);
+        }
+        catch (Exception e) { GD.Print($"[AutoOff] FAIL {e}"); GetTree().Quit(1); }
     }
 
     private static readonly string FollowSmokeId = "followsmoke_" + Guid.NewGuid().ToString("N")[..8];

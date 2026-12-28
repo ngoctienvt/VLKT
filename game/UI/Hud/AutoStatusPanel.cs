@@ -44,6 +44,7 @@ public partial class AutoStatusPanel : PanelContainer
         _mode.Refresh(auto);
         double now = _auto.NowSeconds;
         var lines = new List<string> { "Auto: " + _auto.ActivityText() };
+        if (_auto.ActiveTask == AutoTaskKind.DaTau) lines.Add($"Dã Tẩu · {_auto.DaTau.Quest.DaTauDone}/{DaTauRules.RoundLength} · {_auto.DaTau.Quest.DaTauPoints} điểm");
         if (_auto.ActiveTask == AutoTaskKind.SuMon)
         {
             double perHour = _auto.SuMon.QuestsPerHour(now);

@@ -53,6 +53,25 @@ public class AutoSurvivalRulesTests
     }
 
     [Fact]
+    public void OffUsesOnlyPotionsEvenDuringManualInput()
+    {
+        var config = new AutoPlayConfig();
+        var bag = new[] { HpPot("hp", "red", 1, 0, 100), MpPot("mp", "blue", 1, 0, 100) };
+        AutoIntent Tick(double hp, double mp, double hpCd = 0, double mpCd = 0) =>
+            AutoPlayBrain.Decide(MakeSnap(hp, 1000, mp, 1000, hpCd: hpCd, mpCd: mpCd, bag: bag,
+                jhEquipped: 5, jhLevel: 3, lastManual: 10), config, null, new AutoPlayState());
+
+        Assert.Equal(AutoPlayTier.Off, config.Tier);
+        Assert.Equal("hp", Tick(649, 399).ItemInstanceId);
+        Assert.Equal("mp", Tick(200, 399, hpCd: 10).ItemInstanceId);
+        Assert.Equal(AutoIntentKind.None, Tick(650, 400).Kind);
+        Assert.Equal(AutoIntentKind.None, Tick(200, 399, 10, 10).Kind);
+        Assert.Equal(AutoIntentKind.None, Tick(0, 100).Kind);
+        var emergency = MakeSnap(100, 1000, hpCd: 10, jhEquipped: 5, jhLevel: 3);
+        Assert.Equal(AutoIntentKind.None, AutoPlayBrain.Decide(emergency, config, null, new AutoPlayState()).Kind);
+    }
+
+    [Fact]
     public void DrinksHpPotion_At64Point9Pct_DoesNotDrink_At65Pct()
     {
         var cfg = new AutoPlayConfig { Tier = AutoPlayTier.Survival, HpPotionThresholdPct = 65.0 };

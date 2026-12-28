@@ -88,6 +88,7 @@ public partial class AutoPlayDriver : Node
 
         session.AutoPlay.Normalize();
         SuMon.Reset();
+        DaTau = new();
         Stats.Stop();
         Paused = false;
         LeaderId = "";
@@ -134,6 +135,7 @@ public partial class AutoPlayDriver : Node
         State.Sequence.Reset();
         State.Pull.Cancel();
         SuMon.ResetRun();
+        if (tier == AutoPlayTier.Afk) DaTau = new();
         if (tier != AutoPlayTier.Afk)
         {
             FinishStats();
@@ -228,11 +230,11 @@ public partial class AutoPlayDriver : Node
         }
         _lastZoneId = s.ZoneId;
 
-        if (s.AutoPlay.Tier == AutoPlayTier.Off) return;
-        if (Paused) return;
+        bool potionsOnly = s.AutoPlay.Tier == AutoPlayTier.Off;
+        if (Paused || (potionsOnly && (!s.Entity.IsAlive || s.Death.IsDead))) return;
 
         // Tắt auto khi mở cửa sổ NPC / giao dịch
-        if (_main.Ui.Windows.IsOpen("npc"))
+        if (!potionsOnly && _main.Ui.Windows.IsOpen("npc"))
         {
             // Đang có việc thì chỉ tạm nhường, đóng cửa sổ lại làm tiếp.
             if (ActiveTask != AutoTaskKind.Stay) { NotifyManualInput(); return; }
@@ -263,6 +265,15 @@ public partial class AutoPlayDriver : Node
 #if DEBUG
         ulong tickStart = Time.GetTicksUsec();
 #endif
+        if (potionsOnly)
+        {
+            if (BuildPotionSnapshot(s, now) is { } vitals)
+            {
+                var potion = AutoPlayBrain.Decide(vitals, s.AutoPlay, null, State);
+                if (potion.Kind == AutoIntentKind.UsePotion) ExecuteIntent(potion, s, now);
+            }
+            return;
+        }
         TrackStats(s);
         PrepareTask(s);
         var snap = BuildSnapshot(s, now);
@@ -350,7 +361,7 @@ public partial class AutoPlayDriver : Node
                 break;
 
             case AutoIntentKind.AttackTarget:
-                _main.SelectActor("M_" + intent.TargetId);
+                _main.SelectActor("M_" + intent.TargetId, inspect: false);
                 _main.Net.SendAttackMob(intent.TargetId);
                 break;
 

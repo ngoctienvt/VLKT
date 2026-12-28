@@ -34,6 +34,7 @@ public sealed record AutoIntent(
     /// <summary>Tên thao tác, tham số chữ và số của <see cref="AutoIntentKind.UiAction"/>.</summary>
     public string UiKind { get; init; } = "";
     public string UiArg { get; init; } = "";
+    public string UiArg2 { get; init; } = "";
     public int UiNumber { get; init; }
 
     public static AutoIntent UiAction(string kind, string arg, int number, string reason) =>

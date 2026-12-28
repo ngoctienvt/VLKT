@@ -45,6 +45,21 @@ public partial class CoopNetworkManager
 
     // ---- Đi nhanh ----
 
+    // Host tự xác định đích từ nhiệm vụ và túi, không nhận tọa độ từ máy khách.
+    private bool TryDaTauTravel(PlayerSession s, out string message)
+    {
+        if (s.ReturnScroll != null || !CanBeginReturn(s) || BusyWithWork(s))
+        {
+            message = "Không thể di chuyển lúc này.";
+            return false;
+        }
+        var goal = Core.AutoPlay.DaTauGoal.Resolve(BuildRepeatableEnv(s), Content.NpcCatalog);
+        var targets = goal.Hunt ? SuMonTargetPositions(goal.Unit)
+            : goal.Unit.Split('|').SelectMany(id => _suMonMasterPos.GetValueOrDefault(id) ?? new()).ToList();
+        if (targets.Count == 0) { message = "Không tìm được mục tiêu Dã Tẩu."; return false; }
+        return TryQuickTravel(s, targets, goal.Name, goal.Name, goal.Hunt ? SuMonTravel.StopShort : 2, out message);
+    }
+
     private bool TrySuMonTravel(PlayerSession s, bool toMaster, out string message)
     {
         var st = s.Progression.Repeatable;

@@ -289,7 +289,7 @@ public partial class AutoPlayWindow : GameWindow
         ClearChildren(_settingsTab);
         _pullOption = null;
 
-        _settingsTab.AddChild(Hint("Sinh tồn tự hồi phục. Chiến đấu dùng chiêu lên quái bạn chọn. Treo máy tự tìm và đánh quái quanh vị trí ban đầu."));
+        _settingsTab.AddChild(Hint("Thuốc máu và nội lực tự dùng cả khi tắt Auto. Bật Sinh tồn để dùng thêm chiêu cứu nguy."));
         _settingsTab.AddChild(ScreenKit.Text("— Sinh tồn (thuốc & cứu nguy) —", VlktTheme.FontSmall, UiColors.GoldBright, true));
         AddSpinRow(_settingsTab, "Uống thuốc sinh lực khi dưới (%):", cfg.HpPotionThresholdPct, 5, 95, 5,
             v => { cfg.HpPotionThresholdPct = v; _main.AutoPlay.SaveConfig(); });
@@ -379,10 +379,10 @@ public partial class AutoPlayWindow : GameWindow
         string setName = _main.AutoPlay.State.Sequence.BossActive ? "Đánh Boss" : "Luyện cấp";
         _status.Text = cfg.Tier switch
         {
-            AutoPlayTier.Off => $"Chọn chế độ để bắt đầu. {Keybinds.Label("auto_toggle")} bật/tắt nhanh. Thiết lập được tự lưu.",
+            AutoPlayTier.Off => $"Auto tắt. Vẫn tự uống thuốc máu và nội lực. {Keybinds.Label("auto_toggle")} bật/tắt nhanh.",
             AutoPlayTier.Survival => "Sinh tồn · Tự uống thuốc và dùng chiêu cứu nguy.",
             AutoPlayTier.Combat => $"Chiến đấu · {setName} · Bạn chọn mục tiêu và di chuyển.",
-            _ when _main.AutoPlay.State.Task is { } task => $"{(cfg.Task == AutoTaskKind.SuMon ? "Sư Môn" : "Theo đồng đội")} · {task.Status}",
+            _ when _main.AutoPlay.State.Task is { } task => $"{(cfg.Task switch { AutoTaskKind.SuMon => "Sư Môn", AutoTaskKind.DaTau => "Dã Tẩu", _ => "Theo đồng đội" })} · {task.Status}",
             _ => $"Treo máy · {setName} · Tự tìm quái trong vòng {cfg.AnchorRadiusMeters:0} m."
         };
         if (_tabs.CurrentTab == 0) return;

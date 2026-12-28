@@ -1,6 +1,6 @@
 namespace VLKT.Core.AutoPlay;
 
-/// <summary>Việc Auto đang làm ở mức Treo máy. Sư Môn và theo đồng đội là hai chế độ riêng.</summary>
+/// <summary>Việc Auto đang làm ở mức Treo máy. Mỗi lúc chỉ chạy một việc.</summary>
 public enum AutoTaskKind
 {
     /// <summary>Đánh quái quanh điểm neo cố định.</summary>
@@ -8,7 +8,8 @@ public enum AutoTaskKind
     /// <summary>Tự nhận, làm và trả nhiệm vụ Sư Môn.</summary>
     SuMon = 1,
     /// <summary>Chạy theo và đánh cùng một đồng đội.</summary>
-    Follow = 2
+    Follow = 2,
+    DaTau = 3
 }
 
 public static class AutoTaskRules
@@ -28,7 +29,7 @@ public static class AutoTaskRules
     /// </summary>
     public static bool KeepsRunningOnZoneChange(AutoPlayConfig config, bool taskTravelling) => Active(config) switch
     {
-        AutoTaskKind.SuMon => taskTravelling,
+        AutoTaskKind.SuMon or AutoTaskKind.DaTau => taskTravelling,
         AutoTaskKind.Follow => true,
         _ => false,
     };

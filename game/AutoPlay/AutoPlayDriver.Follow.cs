@@ -12,6 +12,7 @@ public sealed record AutoMode(AutoTaskKind Kind, string LeaderId, string Name)
 {
     public string Label => Kind switch
     {
+        AutoTaskKind.DaTau => "Tự làm Dã Tẩu",
         AutoTaskKind.SuMon => "Tự làm Sư Môn",
         AutoTaskKind.Follow => $"Theo {Name}",
         _ => "Luyện tại chỗ",
@@ -36,10 +37,10 @@ public partial class AutoPlayDriver
         _main.Net.DoUiAction(FollowAutoTask.SetAction, entityId);
     }
 
-    /// <summary>Các chế độ chọn được lúc này: hai việc riêng, rồi từng đồng đội trong phòng.</summary>
+    /// <summary>Các chế độ chọn được lúc này: các việc riêng, rồi từng đồng đội trong phòng.</summary>
     public IReadOnlyList<AutoMode> Modes()
     {
-        var list = new List<AutoMode> { new(AutoTaskKind.Stay, "", ""), new(AutoTaskKind.SuMon, "", "") };
+        var list = new List<AutoMode> { new(AutoTaskKind.Stay, "", ""), new(AutoTaskKind.SuMon, "", ""), new(AutoTaskKind.DaTau, "", "") };
         foreach (var (id, m) in _main.Net.LocalMates().Mates.OrderBy(p => p.Value.Name).ThenBy(p => p.Key))
             list.Add(new(AutoTaskKind.Follow, id, m.Name));
         // Người dẫn vừa rời phòng: Auto còn chờ một lúc nên vẫn phải hiện đúng tên.

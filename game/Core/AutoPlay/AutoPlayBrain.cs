@@ -26,7 +26,7 @@ public static class AutoPlayBrain
         AutoBranchPreset? preset,
         AutoPlayState state)
     {
-        if (config.Tier == AutoPlayTier.Off) return AutoIntent.None();
+        if (config.Tier == AutoPlayTier.Off) return AutoSurvivalRules.Decide(snap, config) ?? AutoIntent.None();
         var task = AutoTaskRules.Active(config) == AutoTaskKind.Stay ? null : state.Task;
         if (!snap.Self.IsAlive) return task?.WhenDead(snap) ?? AutoIntent.None();
         task?.Prepare(snap, config, state);

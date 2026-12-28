@@ -10,7 +10,33 @@ namespace VLKT.AutoPlay;
 /// <summary>Chụp trạng thái thế giới cho bộ não Auto: host đọc thẳng mô phỏng, client đọc phần host gửi.</summary>
 public partial class AutoPlayDriver
 {
-    private AutoPlaySnapshot BuildSnapshot(PlayerSession s, double now)
+    // Khi tắt Auto chỉ đọc sinh lực, nội lực và bình thuốc, không quét quái hay dựng danh sách chiêu.
+    private AutoPlaySnapshot? BuildPotionSnapshot(PlayerSession s, double now)
+    {
+        var e = s.Entity;
+        var stats = e.GetEffectiveStats();
+        var channels = PotionChannels(s, now);
+        bool hp = channels.HpCooldownRemaining <= 0 && e.CurrentHp * 100 < stats.MaxHp * s.AutoPlay.HpPotionThresholdPct;
+        bool mp = channels.MpCooldownRemaining <= 0 && e.CurrentMp * 100 < stats.MaxMp * s.AutoPlay.MpPotionThresholdPct;
+        if (!hp && !mp) return null;
+
+        var bag = new List<AutoBagItem>();
+        foreach (var item in s.Inventory.Bag)
+            if (_main.Content.Items.GetValueOrDefault(item.ItemId)?.Potion is { } rule && (rule.Hp ? hp : mp))
+                bag.Add(new(item.InstanceId, item.ItemId, item.Quantity, rule));
+        if (bag.Count == 0) return null;
+        return new AutoPlaySnapshot
+        {
+            NowSeconds = now, BagItems = bag, Potions = channels,
+            Self = new AutoSelfState
+            {
+                IsAlive = e.IsAlive, Level = e.Level, ChuyenSinh = e.ChuyenSinh,
+                CurrentHp = e.CurrentHp, MaxHp = stats.MaxHp, CurrentMp = e.CurrentMp, MaxMp = stats.MaxMp
+            }
+        };
+    }
+
+    private AutoPotionChannelState PotionChannels(PlayerSession s, double now)
     {
         var e = s.Entity;
         AutoPotionChannelState potions;
@@ -24,13 +50,20 @@ public partial class AutoPlayDriver
         }
         else
         {
-            double hpRem = Math.Max(0, _clientHpPotEnd - now);
-            double mpRem = Math.Max(0, _clientMpPotEnd - now);
+            double hpRem = Math.Max(e.Potions.HpCooldownRemaining, _clientHpPotEnd - now);
+            double mpRem = Math.Max(e.Potions.MpCooldownRemaining, _clientMpPotEnd - now);
             double hpPend = hpRem > 5.0 ? _clientHpPotAmount * Math.Clamp(hpRem - 5.0, 0, 10) : 0;
             double mpPend = mpRem > 5.0 ? _clientMpPotAmount * Math.Clamp(mpRem - 5.0, 0, 10) : 0;
             potions = new AutoPotionChannelState(hpRem, hpPend, mpRem, mpPend);
         }
 
+        return potions;
+    }
+
+    private AutoPlaySnapshot BuildSnapshot(PlayerSession s, double now)
+    {
+        var e = s.Entity;
+        var potions = PotionChannels(s, now);
         var enemies = new List<AutoEntityInfo>();
         var allies = new List<AutoEntityInfo>();
         var loots = new List<AutoLootInfo>();

@@ -6,7 +6,7 @@ using VLKT.AutoPlay;
 
 namespace VLKT.UI;
 
-/// <summary>Ô chọn việc khi treo máy: luyện tại chỗ, Sư Môn, hoặc theo từng đồng đội theo tên. Dùng chung cho bảng trạng thái và bảng thiết lập.</summary>
+/// <summary>Ô chọn việc khi treo máy: luyện tại chỗ, Sư Môn, Dã Tẩu hoặc theo từng đồng đội theo tên. Dùng chung cho bảng trạng thái và bảng thiết lập.</summary>
 public partial class AutoModePicker : OptionButton
 {
     private IReadOnlyList<AutoMode> _modes = Array.Empty<AutoMode>();
