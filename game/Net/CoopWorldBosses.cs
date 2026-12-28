@@ -6,7 +6,7 @@ using VLKT.Core;
 namespace VLKT.Net;
 
 /// <summary>
-/// Boss thế giới theo lịch của map gốc (edpy1): Hoàng Kim lặp chu kỳ, sống tối đa L giây; boss một lần ở mốc giây cố định.
+/// Boss thế giới theo lịch của map gốc (edpy1): Hoàng Kim lặp chu kỳ, sống tối đa L giây; nhóm Once hồi sinh sau khi bị hạ.
 /// Kèm luật hồi sinh quái tC09: quái thường hồi sinh có thể thành Tinh Anh theo May mắn của người hạ nó.
 /// </summary>
 public partial class CoopNetworkManager
@@ -71,7 +71,12 @@ public partial class CoopNetworkManager
             if (!m.entity.IsAlive && m.entity.DeathCorpseTimer <= 0) { Mobs.Remove(id); ForgetWorldBoss(id); }
         }
 
-        foreach (var ev in _wbSched.Advance(delta))
+        ApplyWorldBossEvents(_wbSched.Advance(delta));
+    }
+
+    private void ApplyWorldBossEvents(List<WorldBossEvent> events, bool opening = false)
+    {
+        foreach (var ev in events)
         {
             if (ev.Kind == WorldBossEventKind.Despawn)
             {
@@ -91,7 +96,7 @@ public partial class CoopNetworkManager
                 Level = Content.Sandbox?.Units.GetValueOrDefault(ev.UnitId)?.Level ?? 1
             };
             var boss = BuildMobEntity($"wb_{ev.UnitId}_{_wbSeq++}", sp, isPreplacedBoss: true);
-            boss.RespawnSeconds = double.MaxValue; // JASS: không hồi sinh, lượt sau tạo con mới
+            boss.RespawnSeconds = double.MaxValue; // Lịch tạo con mới, không dùng cơ chế hồi sinh quái thường.
             if (Content.WorldBosses.KillRewards.ContainsKey(ev.UnitId)) boss.DropTableId = ""; // zCw tự rơi đồ
             boss.KeepsWounds = true;
             Mobs[boss.Id] = (boss, BuildMobAi(ev.UnitId), "world", 0.0);
@@ -107,7 +112,7 @@ public partial class CoopNetworkManager
                 _wbMobSlot[boss.Id] = ev.Slot;
             }
             Godot.GD.Print($"[WORLDBOSS] {boss.Name} ({boss.Id}) tại {ev.X:F0},{ev.Y:F0}");
-            if (!string.IsNullOrEmpty(ev.Announce)) BroadcastChatAll(ChatFeed.EventSender, ev.Announce);
+            if (!opening && !string.IsNullOrEmpty(ev.Announce)) BroadcastChatAll(ChatFeed.EventSender, ev.Announce);
         }
     }
 
@@ -140,7 +145,15 @@ public partial class CoopNetworkManager
         if (_itemSummons.ContainsKey(mob.Id)) { RewardItemSummon(killer, mob); return; }
         if (_wbMobs.Contains(mob.Id)) OnWorldBossKillRewards(killer, mob);
         if (_summonedWorldBosses.Remove(mob.Id)) return;
-        if (_wbMobs.Contains(mob.Id)) _wbSched?.NotifyUnitKilled(WorldBossUnitOf(mob.Id));
+        if (_wbMobs.Contains(mob.Id))
+        {
+            string unit = WorldBossUnitOf(mob.Id);
+            _wbSched?.NotifyUnitKilled(unit);
+            if (Content.WorldBosses.IsHoangKimOrFieldBoss(unit))
+                foreach (var p in KillExperienceReceivers(killer, mob))
+                    if (p.Progression.AwardHeroMedal())
+                        SayReward(p.PeerId, $"Hạ {mob.Name}, nhận 1 Huân Chương Anh Hùng.");
+        }
         if (_wbMobSlot.TryGetValue(mob.Id, out int slot)) { _wbSched?.NotifyKilled(slot); return; }
         if (_wbMobs.Contains(mob.Id) || mob.RespawnSeconds >= double.MaxValue) return;
         if (mob.IsBoss || mob.IsStaticDummy) return;

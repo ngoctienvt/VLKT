@@ -47,6 +47,7 @@ public class WorldBossScheduleTests
     public void HoangKimSpawnsAtPeriodAndDespawnsAfterLifetime()
     {
         var s = new WorldBossScheduler(OneBoss(), new Random(1));
+        Assert.Equal("once", Assert.Single(s.Advance(0)).UnitId);
         Assert.Empty(s.Advance(539));
         var ev = s.Advance(1);
         var sp = Assert.Single(ev);
@@ -56,12 +57,48 @@ public class WorldBossScheduleTests
         Assert.Equal(1080, t.NextSpawnAt);
         Assert.Equal(900, t.DespawnAt);
 
-        Assert.Single(s.Advance(15), e => e.UnitId == "once"); // 555
+        Assert.Empty(s.Advance(15)); // Không tạo thêm ở mốc 555 của map gốc.
         Assert.Empty(s.Advance(344)); // 899
         var de = Assert.Single(s.Advance(1)); // 900
         Assert.Equal(WorldBossEventKind.Despawn, de.Kind);
         Assert.Null(s.Timers().Single().DespawnAt);
-        Assert.Single(s.Advance(180)); // 1080: spawn again, once boss never again
+        Assert.Single(s.Advance(180)); // 1080: chỉ Hoàng Kim xuất hiện lại
+    }
+
+    [Fact]
+    public void AllSixteenSpawnAtOpeningAndOnlyDeadBossesReturnAfterExactlyFifteenMinutes()
+    {
+        var data = new WorldBossScheduleData { Once = Db.WorldBosses.Once };
+        var s = new WorldBossScheduler(data, new Random(1));
+        var opening = s.Advance(0);
+        Assert.Equal(16, opening.Select(e => e.UnitId).Distinct().Count());
+        Assert.Equal(data.Once.Select(o => (o.UnitId, o.Spawn.X, o.Spawn.Y)),
+            opening.Select(e => (e.UnitId, e.X, e.Y)));
+        Assert.Empty(s.Advance(5000));
+        s.NotifyUnitKilled("n088");
+        Assert.Empty(s.Advance(30));
+        s.NotifyUnitKilled("n089");
+        s.NotifyUnitKilled("n088"); // Báo trùng không được đẩy lùi giờ hồi sinh.
+        Assert.Empty(s.Advance(869.5));
+        Assert.Equal(opening.Single(e => e.UnitId == "n088"), Assert.Single(s.Advance(0.5)));
+        Assert.Empty(s.Advance(29.5));
+        Assert.Equal("n089", Assert.Single(s.Advance(0.5)).UnitId);
+        s.NotifyUnitKilled("n088");
+        Assert.Empty(s.Advance(899));
+        Assert.Equal("n088", Assert.Single(s.Advance(1)).UnitId);
+        Assert.Empty(s.Advance(1800));
+    }
+
+    [Fact]
+    public void ThiHoangRespawnPreservesVanCotSchedule()
+    {
+        var data = new WorldBossScheduleData { Once = Db.WorldBosses.Once, FollowUps = Db.WorldBosses.FollowUps };
+        var s = new WorldBossScheduler(data, new Random(1));
+        s.Advance(0);
+        s.NotifyUnitKilled("n0C6");
+        Assert.Equal("n0BR", Assert.Single(s.Advance(600)).UnitId);
+        Assert.Equal("n0C6", Assert.Single(s.Advance(300)).UnitId);
+        Assert.Equal(WorldBossEventKind.Despawn, Assert.Single(s.Advance(300)).Kind);
     }
 
     [Fact]

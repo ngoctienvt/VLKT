@@ -39,7 +39,7 @@ public sealed class HoangKimBossDef
     }
 }
 
-/// <summary>Boss thế giới một lần: edpy1 Vvp(giây) → CreateUnit tại rect, không hồi sinh.</summary>
+/// <summary>Nhóm Once của map gốc. AtSeconds lưu mốc JASS để đối chiếu, không dùng làm thời điểm xuất hiện.</summary>
 public sealed class OnceWorldBossDef
 {
     public string UnitId { get; set; } = "";
@@ -73,8 +73,11 @@ public sealed class WorldBossScheduleData
     /// <summary>zCw: thưởng hạ boss thế giới theo unit.</summary>
     public Dictionary<string, WorldBossKillReward> KillRewards { get; set; } = new();
 
+    public bool IsHoangKimOrFieldBoss(string unitId) =>
+        HoangKim.Any(h => h.UnitId == unitId) || Once.Any(o => o.UnitId == unitId);
+
     public bool IsScheduled(string unitId) =>
-        HoangKim.Any(h => h.UnitId == unitId) || Once.Any(o => o.UnitId == unitId) || FollowUps.Any(f => f.UnitId == unitId)
+        IsHoangKimOrFieldBoss(unitId) || FollowUps.Any(f => f.UnitId == unitId)
         || unitId == BoPhiYenRules.UnitId;
 }
 
@@ -91,7 +94,7 @@ public readonly record struct HoangKimTimer(int Slot, string Name, double NextSp
 
 /// <summary>
 /// Lịch boss thế giới theo đồng hồ trận (Fv, giây). Hoàng Kim: timer lặp chu kỳ P (lần đầu ở P), mỗi lần tạo boss sống tối đa
-/// L giây (lKzoh mỗi 1s đếm L rồi RemoveUnit nếu chưa chết); một lần: timer một phát. Host gọi <see cref="Advance"/>.
+/// L giây (lKzoh mỗi 1s đếm L rồi RemoveUnit nếu chưa chết); nhóm Once có mặt từ đầu trận và hồi sinh sau khi bị hạ. Host gọi <see cref="Advance"/>.
 /// </summary>
 public sealed class WorldBossScheduler
 {
@@ -99,7 +102,9 @@ public sealed class WorldBossScheduler
     private readonly Random _rng;
     private readonly Dictionary<int, double> _next = new();
     private readonly Dictionary<int, double> _despawnAt = new();
-    private readonly HashSet<int> _onceFired = new();
+    public const int FieldRespawnSeconds = 15 * 60;
+    // 0 khi mở trận, vô cực khi đang sống, còn lại là giờ hồi sinh theo đồng hồ trận.
+    private readonly double[] _fieldSpawnAt;
     /// <summary>Ô giả cho boss nối tiếp: <see cref="FollowUpSlotBase"/> + chỉ số trong FollowUps.</summary>
     public const int FollowUpSlotBase = 1000;
     private readonly Dictionary<int, double> _followAt = new();
@@ -109,6 +114,7 @@ public sealed class WorldBossScheduler
     public WorldBossScheduler(WorldBossScheduleData data, Random rng)
     {
         _data = data;
+        _fieldSpawnAt = new double[data.Once.Count];
         _rng = rng;
         foreach (var h in data.HoangKim) _next[h.Slot] = h.PeriodSeconds;
     }
@@ -137,8 +143,8 @@ public sealed class WorldBossScheduler
         for (int i = 0; i < _data.Once.Count; i++)
         {
             var o = _data.Once[i];
-            if (_onceFired.Contains(i) || Time < o.AtSeconds) continue;
-            _onceFired.Add(i);
+            if (Time < _fieldSpawnAt[i]) continue;
+            _fieldSpawnAt[i] = double.PositiveInfinity;
             events.Add(new(WorldBossEventKind.Spawn, o.UnitId, o.Name, o.Spawn.X, o.Spawn.Y, 0, 0, o.Announce));
         }
         for (int i = 0; i < _data.FollowUps.Count; i++)
@@ -163,6 +169,10 @@ public sealed class WorldBossScheduler
     /// <summary>Một boss bị hạ: hẹn giờ các boss nối tiếp (cHf6 tạo timer mới mỗi lần, lần sau đè lần trước).</summary>
     public void NotifyUnitKilled(string unitId)
     {
+        for (int i = 0; i < _data.Once.Count; i++)
+            if (_data.Once[i].UnitId == unitId && double.IsPositiveInfinity(_fieldSpawnAt[i]))
+                _fieldSpawnAt[i] = Time + FieldRespawnSeconds;
+
         for (int i = 0; i < _data.FollowUps.Count; i++)
             if (_data.FollowUps[i].AfterKill == unitId) _followAt[FollowUpSlotBase + i] = Time + _data.FollowUps[i].DelaySeconds;
     }

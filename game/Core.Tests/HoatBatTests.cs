@@ -7,6 +7,26 @@ public class HoatBatTests
         Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../Content")));
 
     [Fact]
+    public void ScheduledBossMedalsExcludeFollowUpsAndNeverOverflow()
+    {
+        var schedule = Db.WorldBosses;
+        var p = new ProgressionState();
+        var ids = schedule.HoangKim.Select(x => x.UnitId).Concat(schedule.Once.Select(x => x.UnitId));
+        foreach (string id in ids)
+        {
+            Assert.True(schedule.IsHoangKimOrFieldBoss(id));
+            Assert.True(p.AwardHeroMedal());
+        }
+        Assert.Equal(28, p.HeroMedals);
+        Assert.Equal(0, p.HeroMedalsPending);
+        Assert.False(schedule.IsHoangKimOrFieldBoss("n0BR"));
+        Assert.False(schedule.IsHoangKimOrFieldBoss(BoPhiYenRules.UnitId));
+        p.HeroMedals = int.MaxValue;
+        Assert.False(p.AwardHeroMedal());
+        Assert.Equal(int.MaxValue, p.HeroMedals);
+    }
+
+    [Fact]
     public void EveryHundredPointsGivesChiChungAndMedalAcrossMatches()
     {
         var p = new ProgressionState();

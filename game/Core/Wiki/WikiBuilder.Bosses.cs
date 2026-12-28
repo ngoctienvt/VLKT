@@ -53,7 +53,7 @@ public static partial class WikiBuilder
                 $"{Cap(Announced(c, h.Announce, h.Spawns))}. Lần đầu sau {Time(h.PeriodSeconds)} từ khi mở trận, rồi cứ {Time(h.PeriodSeconds)} một lần. Không ai hạ thì biến mất sau {Time(h.LifetimeSeconds)}.");
         foreach (var o in wb.Once)
             Get(o.UnitId, GroupWorld, "Boss thế giới", o.AtSeconds).Where.Add(
-                $"{Announced(c, o.Announce, new[] { o.Spawn })}. Xuất hiện một lần duy nhất, {Time(o.AtSeconds)} sau khi mở trận.");
+                $"{Announced(c, o.Announce, new[] { o.Spawn })}. Có mặt ngay khi mở trận, hồi sinh sau {Time(WorldBossScheduler.FieldRespawnSeconds)} kể từ khi bị hạ.");
         foreach (var f in wb.FollowUps)
             Get(f.UnitId, GroupWorld, "Boss thế giới", 1e6).Where.Add(
                 $"{Announced(c, f.Announce, new[] { f.Spawn })}. Xuất hiện {Time(f.DelaySeconds)} sau khi {c.UnitName(f.AfterKill)} bị hạ, tồn tại {Time(f.LifetimeSeconds)}.");
@@ -111,13 +111,13 @@ public static partial class WikiBuilder
     {
         var wb = c.Db.WorldBosses;
         var p = new WikiPage("boss/schedule", Bosses, "Lịch xuất hiện") { Subtitle = "Giờ của mọi boss thế giới" };
-        p.Text($"Giờ tính từ lúc mở trận. Kênh chat báo khi boss xuất hiện, giờ còn lại xem ở bảng đếm giờ{c.Key("activity")}.");
+        p.Text($"Giờ tính từ lúc mở trận. Kênh chat báo các đợt xuất hiện sau khi mở trận. Xem giờ boss Hoàng Kim ở bảng đếm giờ{c.Key("activity")}.");
         p.Heading("Boss Hoàng Kim, xuất hiện lặp lại");
         foreach (var h in wb.HoangKim)
             p.Entry("", c.UnitName(h.UnitId), $"mỗi {Time(h.PeriodSeconds)}", Cap(Announced(c, h.Announce, h.Spawns)) + ".", BossId(h.UnitId));
-        p.Heading("Boss thế giới, xuất hiện một lần");
+        p.Heading("Có mặt từ đầu trận, hồi sinh sau khi bị hạ");
         foreach (var o in wb.Once.OrderBy(o => o.AtSeconds))
-            p.Entry("", c.UnitName(o.UnitId), $"sau {Time(o.AtSeconds)}", Cap(Announced(c, o.Announce, new[] { o.Spawn })) + ".", BossId(o.UnitId));
+            p.Entry("", c.UnitName(o.UnitId), $"hồi sinh sau {Time(WorldBossScheduler.FieldRespawnSeconds)}", Cap(Announced(c, o.Announce, new[] { o.Spawn })) + ".", BossId(o.UnitId));
         if (wb.CaoThu is { } ct)
             p.Heading("Theo chu kỳ khác").Facts(
                 ("Cao Thủ Môn Phái", $"mỗi {Time(ct.PeriodSeconds)}"),
