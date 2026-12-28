@@ -237,7 +237,7 @@ public partial class HudRoot : Control
         Player.SetStamina(_main.LocalStamina);
         Party.Refresh(actors, local);
         Target.Refresh(actors, _main.SelectedEntityId, s.Progression.ChuyenSinh);
-        BossInfo.Refresh(actors, _main.SelectedEntityId, _main.Content);
+        BossInfo.Refresh(actors, _main.BossGuideTarget, _main.Content);
         MapPanel.SetArea(UiTextFormatter.Zone(s.ZoneId));
         Zone.Refresh(s, _main.Net.LocalDungeonState);
         BossDps.RefreshDungeon(_main.Net.LocalDungeonState, s.ZoneId);
@@ -263,7 +263,7 @@ public partial class HudRoot : Control
     {
         if (_session == null) return;
         Target.Refresh(_main.ActorInfos, key, _session.Progression.ChuyenSinh);
-        BossInfo.Refresh(_main.ActorInfos, key, _main.Content);
+        BossInfo.Refresh(_main.ActorInfos, _main.BossGuideTarget, _main.Content);
     }
 
     public override void _Process(double delta)

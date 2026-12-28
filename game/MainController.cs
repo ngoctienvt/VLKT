@@ -123,18 +123,21 @@ public partial class MainController : Node3D
     public VLKT.AutoPlay.AutoPlayDriver AutoPlay { get; private set; } = null!;
     /// <summary>Khoá thực thể đang chọn (M_xxx, P_xxx...), rỗng nếu không chọn gì.</summary>
     public string SelectedEntityId => _selectedEntityId;
+    public string BossGuideTarget { get; private set; } = "";
     public string LocalPeerKey => _localPeerKey;
     internal Node3D? LocalActor => _actorNodes.GetValueOrDefault(_localPeerKey);
 
     public void ClearSelection()
     {
+        BossGuideTarget = "";
         _selectedEntityId = "";
         Hud.SetSelectedTarget("");
     }
 
     /// <summary>Chọn một actor theo khoá snapshot (M_xxx, P_xxx...) như khi click chuột.</summary>
-    public void SelectActor(string key)
+    public void SelectActor(string key, bool inspect = true)
     {
+        BossGuideTarget = inspect ? key : "";
         _selectedEntityId = key;
         Hud.SetSelectedTarget(key);
     }
@@ -490,6 +493,11 @@ public partial class MainController : Node3D
             RunAutoSuMonSmoke(cmdArgs);
             return;
         }
+        if (cmdArgs.Contains("dungeon-reconnect-smoke"))
+        {
+            Net.RunDungeonReconnectSmoke(cmdArgs.Contains("server"));
+            return;
+        }
         if (cmdArgs.Contains("dungeon-invite-smoke"))
         {
             Net.RunDungeonInviteSmoke(cmdArgs);
@@ -770,7 +778,16 @@ public partial class MainController : Node3D
         return session;
     }
 
-    public void LoadWorldFor(PlayerSession session) => World.LoadZone(session.ZoneId);
+    public void LoadWorldFor(PlayerSession session)
+    {
+        if (Net.LocalDungeonState is { } dungeon && session.ZoneId == dungeon.ZoneId)
+        {
+            World.LoadZoneAt(session.ZoneId, (float)session.Entity.X, (float)session.Entity.Z);
+            if (dungeon.StageNpcName.Length > 0)
+                World.SetDungeonStageNpc(true, dungeon.StageNpcX, dungeon.StageNpcZ, dungeon.StageNpcName);
+        }
+        else World.LoadZone(session.ZoneId);
+    }
 
     public void EnterWorld(PlayerSession session)
     {
@@ -1097,8 +1114,7 @@ public partial class MainController : Node3D
                 }
                 if (actorKey.StartsWith("M_"))
                 {
-                    _selectedEntityId = actorKey;
-                    Hud.SetSelectedTarget(actorKey);
+                    SelectActor(actorKey, inspect: false);
                     Net.SendAttackMob(actorKey[2..]);
                     return;
                 }
@@ -1119,8 +1135,7 @@ public partial class MainController : Node3D
                 }
 
                 string actorKey = FindNearestActorKey(hitPos.Value, 3.5f, includePlayer: true);
-                _selectedEntityId = actorKey;
-                Hud.SetSelectedTarget(actorKey);
+                SelectActor(actorKey, inspect: !_attackMoveArmed);
 
                 if (actorKey.StartsWith("L_"))
                 {

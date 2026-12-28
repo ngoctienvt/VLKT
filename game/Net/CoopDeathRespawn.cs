@@ -69,7 +69,7 @@ public partial class CoopNetworkManager
                 s.ZoneId == ActiveDungeonZoneId && ActiveDungeon.CurrentStage != null)
             {
                 var stg = ActiveDungeon.CurrentStage;
-                var (rx, rz) = ResolveStagePos(stg, stg.PlayerSpawnX ?? ActiveDungeon.Def.EntryX, stg.PlayerSpawnZ ?? ActiveDungeon.Def.EntryZ);
+                var (rx, rz) = StageEntry(stg, 0);
                 MoveSessionTo(s, ActiveDungeonZoneId, rx, rz, $"{ActiveDungeon.Def.Name} — {stg.Name}");
                 BroadcastChatAll("[Hệ thống]", $"{s.Entity.Name} trọng thương, hồi sinh tại đầu {stg.Name}.");
             }

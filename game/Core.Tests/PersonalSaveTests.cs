@@ -9,6 +9,17 @@ namespace VLKT.Core.Tests;
 public class PersonalSaveTests
 {
     [Fact]
+    public void CharacterIdSurvivesDiskAndNetworkAndOldSlotsRemainReadable()
+    {
+        var old = SaveSystem.DeserializeAndMigrate("""{"PlayerId":"hero","CharacterName":"Hero"}""");
+        Assert.Equal(Guid.Empty, old.CharacterId);
+        old.CharacterId = Guid.NewGuid();
+        var loaded = SaveSystem.DeserializeAndMigrate(SaveSystem.Serialize(old));
+        var wire = PersonalSave.Read(NetCodec.Pack(PersonalSave.Snapshot(loaded)), "hero");
+        Assert.Equal(old.CharacterId, wire.CharacterId);
+    }
+
+    [Fact]
     public void SuggestedNamesAreAccentedUniqueAndValid()
     {
         var used = new System.Collections.Generic.HashSet<string>();

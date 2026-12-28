@@ -11,6 +11,7 @@ public sealed class CharacterSaveData
     public const int CurrentSaveVersion = 2;
 
     public string PlayerId { get; set; } = "";
+    public Guid CharacterId { get; set; }
     public string CharacterName { get; set; } = "";
     public string SectId { get; set; } = "thieu_lam";
     public string Branch { get; set; } = "tuc_gia";

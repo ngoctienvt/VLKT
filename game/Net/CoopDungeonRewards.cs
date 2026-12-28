@@ -68,6 +68,7 @@ public partial class CoopNetworkManager
         var itemDef = Content.Items[id];
         var loot = new GroundLoot
         {
+            DungeonInstanceId = run.InstanceId, DungeonStage = run.CurrentStageIndex,
             OwnerPeerId = member.PeerId, ZoneId = killer.ZoneId, ItemId = id, Quantity = 1,
             DisplayName = itemDef.Name, Rarity = itemDef.Rarity,
             X = killer.Entity.X, Z = killer.Entity.Z, DespawnTimer = 180

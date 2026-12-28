@@ -21,7 +21,7 @@ public sealed class GroundLoot
     /// <summary>Người đứng chờ nói chuyện của một sự kiện dọc đường; 0 = không phải.</summary>
     public int RoadEventId { get; init; }
     /// <summary>0 = party/world loot; otherwise only this peer may see and pick it.</summary>
-    public long OwnerPeerId { get; init; }
+    public long OwnerPeerId { get; set; }
     public string LootId { get; set; } = Guid.NewGuid().ToString("N")[..8];
     public string ZoneId { get; set; } = "bien_kinh";
     public string ItemId { get; set; } = "";
@@ -74,6 +74,8 @@ public sealed class PlayerSession
     internal (double x, double z)? PendingMove;
     public long PeerId { get; set; }
     public string PlayerId { get; set; } = "";
+    public Guid CharacterId { get; init; } = Guid.NewGuid();
+    internal string DungeonOwnerKey => $"{CharacterId:N}/{PlayerId}/{IsDebugTestMode}";
     public string ZoneId { get; set; } = "bien_kinh";
     private CombatEntity _entity = new();
     private Inventory _inventory = new();
@@ -419,6 +421,12 @@ public partial class CoopNetworkManager : Node
         _rooms.Dispose();
         Sessions.Clear();
         _dungeonInvite = null;
+        ActiveDungeon = null;
+        ActiveDungeonZoneId = "";
+        _dungeonMembers.Clear();
+        _disconnectedMembers.Clear();
+        _stageMessenger = null;
+        _stageVote = null;
         GroundLoots.Clear();
         _nextChests = ResourceChests.Period;
         _activityMatchId = Guid.NewGuid();
@@ -434,6 +442,10 @@ public partial class CoopNetworkManager : Node
     private void SpawnInitialMobs()
     {
         Mobs.Clear();
+        _wbMobs.Clear();
+        _wbSlotMob.Clear();
+        _wbMobSlot.Clear();
+        _wbSched = new WorldBossScheduler(Content.WorldBosses, _rng);
         _tombBoss = null;
         _tombSchedule = new();
         _itemSummons.Clear();
@@ -479,7 +491,7 @@ public partial class CoopNetworkManager : Node
                     int bossIdx = 0;
                     foreach (var sp in ws.WorldBosses)
                     {
-                        // Boss Hoàng Kim / boss thế giới một lần do lịch edpy1 tạo (CoopWorldBosses), không đặt sẵn.
+                        // Boss theo lịch do host tạo (CoopWorldBosses), không đặt sẵn.
                         if (Content.WorldBosses.IsScheduled(sp.UnitId)) continue;
                         // Boss cốt truyện chỉ hiện khi nói chuyện đúng bước nhiệm vụ (CoopStoryQuests.SpawnStoryBoss).
                         if (Content.Story?.IsQuestSummoned(sp.UnitId) == true) continue;
@@ -490,7 +502,8 @@ public partial class CoopNetworkManager : Node
                         Mobs[ent.Id] = (ent, ai, "world", 0.0);
                     }
 
-                    GD.Print($"[VLKT] Spawned map-accurate world mobs: {creepIdx} creeps (dfvn/zqo) + {bossIdx} bosses (iroz) = {Mobs.Count} total (catalog={MobCatalog.Count})");
+                    ApplyWorldBossEvents(_wbSched.Advance(0), opening: true);
+                    GD.Print($"[VLKT] Spawned map-accurate world mobs: {creepIdx} creeps (dfvn/zqo) + {bossIdx} bosses (iroz) + {_wbMobs.Count} scheduled bosses = {Mobs.Count} total (catalog={MobCatalog.Count})");
                     return;
                 }
             }
@@ -1010,6 +1023,7 @@ public partial class CoopNetworkManager : Node
     {
         if (IsHost && Sessions.TryGetValue(id, out var s))
         {
+            RememberDungeonMember(s);
             _checkpoints.Remove(id);
             Sessions.Remove(id);
             _lastPushedSignature.Remove(id);
@@ -1042,11 +1056,11 @@ public partial class CoopNetworkManager : Node
                 return;
             }
         }
-        RpcId(1, MethodName.RpcHandshake, versionOverride ?? HandshakeVersion, Content.ContentHash, playerId, charName, sectId, branch, testMaxLevel, packet);
+        RpcId(1, MethodName.RpcHandshake, versionOverride ?? HandshakeVersion, Content.ContentHash, playerId, charName, sectId, branch, testMaxLevel, packet, ClientSessionId);
     }
 
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
-    private void RpcHandshake(string clientVersion, string clientHash, string playerId, string charName, string sectId, string branch, bool testMaxLevel, byte[] packet)
+    private void RpcHandshake(string clientVersion, string clientHash, string playerId, string charName, string sectId, string branch, bool testMaxLevel, byte[] packet, string clientSessionId)
     {
         if (!IsHost) return;
         long sender = Multiplayer.GetRemoteSenderId();
@@ -1065,7 +1079,11 @@ public partial class CoopNetworkManager : Node
                 !Content.Sects.TryGetValue(sectId, out var sect) || !sect.Branches.Any(b => b.Id == branch) ||
                 data != null && (testMaxLevel || data.SectId != sectId || data.Branch != branch || data.CharacterName != charName))
                 throw new InvalidDataException();
-            s = RegisterPlayerInternal(sender, playerId, charName, sectId, branch, testMaxLevel, data);
+            if (!Guid.TryParseExact(clientSessionId, "N", out var key) || key == Guid.Empty) throw new InvalidDataException();
+            if (data != null && data.CharacterId != Guid.Empty) key = data.CharacterId;
+            if (Sessions.Values.Any(p => p.CharacterId == key && p.PlayerId == playerId && p.IsDebugTestMode == testMaxLevel))
+                throw new InvalidDataException();
+            s = RegisterPlayerInternal(sender, playerId, charName, sectId, branch, testMaxLevel, data, key);
         }
         catch (Exception ex)
         {
@@ -1074,6 +1092,7 @@ public partial class CoopNetworkManager : Node
             return;
         }
         RpcId(sender, MethodName.RpcHandshakeResult, true, $"Chào mừng {s.Entity.Name} gia nhập giang hồ! Chế độ {Difficulty.Name}: {Difficulty.Summary}");
+        PushPlayerState(sender);
         SendEventNpcsTo(sender);
     }
 
@@ -1081,13 +1100,15 @@ public partial class CoopNetworkManager : Node
     private void RpcHandshakeResult(bool ok, string msg) { OnSystemMessage?.Invoke(msg); OnHandshakeResult?.Invoke(ok, msg); }
 
     private PlayerSession RegisterPlayerInternal(long peerId, string playerId, string charName, string sectId, string branch,
-        bool testMaxLevel = true, CharacterSaveData? loaded = null)
+        bool testMaxLevel = true, CharacterSaveData? loaded = null, Guid characterId = default)
     {
         if (peerId == 1 && !testMaxLevel) loaded = ReadLocal(playerId);
         var session = new PlayerSession
         {
             PeerId = peerId,
             PlayerId = playerId,
+            CharacterId = loaded != null && loaded.CharacterId != Guid.Empty ? loaded.CharacterId
+                : characterId != Guid.Empty ? characterId : Guid.NewGuid(),
             ZoneId = loaded?.ZoneId ?? "bien_kinh",
             Inventory = loaded?.Inventory ?? new Inventory(),
             Progression = loaded?.Progression ?? new ProgressionState(),
@@ -1168,6 +1189,7 @@ public partial class CoopNetworkManager : Node
 
         // Bản lưu cũ có thể đứng trong tường mới (khối chặn đường của map): đẩy ra ô đi được gần nhất.
         (session.Entity.X, session.Entity.Z) = ResolveWalkablePos(session.Entity.X, session.Entity.Z);
+        RestoreDungeonPosition(session);
         Sessions[peerId] = session;
         // Trước Checkpoint, nếu không bản lưu đầu phiên sẽ ghi đè mất bậc Cương Thi.
         EnsureCombatWorld();
@@ -1511,7 +1533,7 @@ public partial class CoopNetworkManager : Node
                 // Trong phụ bản và với boss ngoài bản đồ, mỗi người có một lượt tung riêng; quái khác tung một lần cho cả nhóm.
                 var rolls = isDungeonEntity && ActiveDungeon is { } run
                     ? recipients.Select(p => (Group: new List<PlayerSession> { p }, Roll: DungeonRewards.RollKill(run, Content.DropTables, dt,
-                        mob.Id.StartsWith("dg_boss_"), mob.Id.StartsWith("dg_mob_"), _rng, 1, p.PlayerId))).ToList()
+                        mob.Id.StartsWith("dg_boss_"), mob.Id.StartsWith("dg_mob_"), _rng, 1, p.DungeonOwnerKey))).ToList()
                     : mob.IsBoss
                     ? recipients.Select(p => (Group: new List<PlayerSession> { p },
                         Roll: dt.RollDetailed(p.Entity.GetEffectiveStats().MayMan, _rng, effectiveCs: effectiveCs, playerCount: 1))).ToList()
@@ -1606,7 +1628,7 @@ public partial class CoopNetworkManager : Node
                                     foreach (var p in recipients)
                                     {
                                         var roll = table.RollDetailed(p.Entity.GetEffectiveStats().MayMan, _rng,
-                                            effectiveCs: ActiveDungeon.EffectiveChuyenSinh, playerCount: 1, dungeon: ActiveDungeon, owner: p.PlayerId);
+                                            effectiveCs: ActiveDungeon.EffectiveChuyenSinh, playerCount: 1, dungeon: ActiveDungeon, owner: p.DungeonOwnerKey);
                                         foreach (var (itemId, qty) in roll.Items) DungeonRewards.Give(p.Inventory, itemId, qty);
                                     }
                                 }
@@ -1903,6 +1925,7 @@ public partial class CoopNetworkManager : Node
         s.Ferry = null;
         EndFlight(s);
         (x, z) = ResolveWalkablePos(x, z);
+        if (InDungeon(s) && zoneId != ActiveDungeonZoneId) _dungeonMembers.Remove(s.PeerId);
         s.ZoneId = zoneId;
         s.Entity.X = x;
         s.Entity.Z = z;
@@ -1927,14 +1950,10 @@ public partial class CoopNetworkManager : Node
 
     private void TeleportPartyToDungeonStage(string zoneId, DungeonStageDef stage, string bannerText)
     {
-        double baseX = stage.PlayerSpawnX ?? ActiveDungeon?.Def.EntryX ?? 444.8;
-        double baseZ = stage.PlayerSpawnZ ?? ActiveDungeon?.Def.EntryZ ?? -352.8;
         int idx = 0;
         foreach (var ps in Sessions.Values.Where(IsDungeonMember))
         {
-            double ox = idx == 0 ? 0.0 : Math.Cos(idx * 2.094) * 2.2;
-            double oz = idx == 0 ? 0.0 : Math.Sin(idx * 2.094) * 2.2;
-            var (tx, tz) = ResolveStagePos(stage, baseX + ox, baseZ + oz);
+            var (tx, tz) = StageEntry(stage, idx);
             MoveSessionTo(ps, zoneId, tx, tz, bannerText);
             idx++;
         }
@@ -1996,7 +2015,8 @@ public partial class CoopNetworkManager : Node
         ActiveDungeon = inst;
         ActiveDungeonZoneId = targetZoneId;
         _dungeonMembers.Clear();
-        _dungeonMembers.UnionWith(goers.Select(p => p.PlayerId));
+        _disconnectedMembers.Clear();
+        _dungeonMembers.UnionWith(goers.Select(p => p.PeerId));
         BeginDungeonLedgers();
         ClearBossMeters();
         _dgReduction.Remove(def.Id);
@@ -2046,6 +2066,7 @@ public partial class CoopNetworkManager : Node
         if (ActiveDungeon == null || !IsDungeonMember(s)) return "Bạn không ở trong phụ bản nào.";
         string name = ActiveDungeon.Def.Name;
         string dgZone = ActiveDungeonZoneId;
+        _disconnectedMembers.Clear();
         ClearStageAdvanceNpcAndVote();
         ResetDungeonStageRuntime();
         ClearDungeonRun();
@@ -2268,6 +2289,7 @@ public partial class CoopNetworkManager : Node
 
     private void BroadcastDungeonStageNpc(bool active, float x, float z, string npcName)
     {
+        _stageMessenger = active ? (x, z, npcName) : null;
         OnDungeonStageNpcChanged?.Invoke(active, x, z, npcName);
         if (Multiplayer.MultiplayerPeer != null && Multiplayer.GetPeers().Length > 0)
             Rpc(MethodName.RpcDungeonStageNpc, active, x, z, npcName);
@@ -2428,7 +2450,7 @@ public partial class CoopNetworkManager : Node
         var (saveX, saveZ) = s.Flight is { } flight ? WorldLayout.ForSave(flight.TakeoffX, flight.TakeoffZ) : WorldLayout.ForSave(s.Entity.X, s.Entity.Z);
         return new()
         {
-            PlayerId = s.PlayerId, CharacterName = s.Entity.Name, SectId = s.Entity.SectId,
+            PlayerId = s.PlayerId, CharacterId = s.CharacterId, CharacterName = s.Entity.Name, SectId = s.Entity.SectId,
             Branch = s.Entity.Branch, ZoneId = s.ZoneId, PosX = saveX, PosZ = saveZ,
             Level = s.Entity.Level, Exp = s.Entity.Exp, SkillPoints = s.Entity.SkillPoints,
             CurrentHp = s.Entity.CurrentHp, CurrentMp = s.Entity.CurrentMp,

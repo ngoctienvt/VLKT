@@ -67,13 +67,13 @@ public partial class CoopNetworkManager
     {
         _dungeonDamage = new();
         _dungeonLedgers.Clear();
-        foreach (var player in Sessions.Values) _dungeonLedgers[player.PlayerId] = LedgerOf(player);
+        foreach (var player in Sessions.Values) _dungeonLedgers[player.DungeonOwnerKey] = LedgerOf(player);
     }
 
     private string PackDungeonRewards(long peerId, IEnumerable<GroundLoot> unclaimed)
     {
         if (!Sessions.TryGetValue(peerId, out var player)) return "";
-        var gains = _dungeonLedgers.TryGetValue(player.PlayerId, out var before) ? GainsSince(before, player) : new();
+        var gains = _dungeonLedgers.TryGetValue(player.DungeonOwnerKey, out var before) ? GainsSince(before, player) : new();
         return RewardEntry.Pack(gains.Concat(OnGround(unclaimed)));
     }
 

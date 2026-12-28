@@ -27,6 +27,9 @@ public sealed class DungeonStateDto
     public int TotalBosses { get; set; }
     public bool BossSpawned { get; set; }
     public bool WaitingForNextStage { get; set; }
+    public string StageNpcName { get; set; } = "";
+    public float StageNpcX { get; set; }
+    public float StageNpcZ { get; set; }
     public string ZoneId { get; set; } = "";
     public double Remaining { get; set; }
     /// <summary>Giây tới lúc ải kế tự bắt đầu tại chỗ; âm = phải gặp Sứ Giả Chuyển Ải.</summary>
@@ -101,6 +104,9 @@ public partial class CoopNetworkManager
         TotalBosses = d.TotalBosses,
         BossSpawned = d.BossSpawned,
         WaitingForNextStage = d.WaitingForNextStage,
+        StageNpcName = _stageMessenger?.Name ?? "",
+        StageNpcX = _stageMessenger?.X ?? 0,
+        StageNpcZ = _stageMessenger?.Z ?? 0,
         ZoneId = ActiveDungeonZoneId,
         Remaining = d.RemainingSeconds,
         NextStageIn = d.WaitingForNextStage && d.NextStageInPlace ? d.NextStageIn : -1,
@@ -247,6 +253,9 @@ public partial class CoopNetworkManager
                 return new UiActionResult(started, started ? "recall.ok" : "recall.fail", msg);
             case "hkh": msg = ActionHiepKhach(s, a, n); break;
             case "su_mon_pick": msg = ActionSuMonPick(s, n); break;
+            case "da_tau_go":
+                bool travelling = TryDaTauTravel(s, out msg);
+                return new UiActionResult(travelling, kind + (travelling ? ".ok" : ".fail"), msg);
             case "su_mon_go":
                 bool going = TrySuMonTravel(s, a == "master", out msg);
                 return new UiActionResult(going, going ? "su_mon_go.ok" : "su_mon_go.fail", msg);
@@ -813,7 +822,7 @@ public partial class CoopNetworkManager
         };
         var session = new PlayerSession
         {
-            PeerId = me, PlayerId = save.PlayerId, ZoneId = dto.ZoneId, Entity = entity, Inventory = save.Inventory,
+            PeerId = me, PlayerId = save.PlayerId, CharacterId = save.CharacterId, ZoneId = dto.ZoneId, Entity = entity, Inventory = save.Inventory,
             Progression = save.Progression, IsDebugTestMode = dto.IsDebugTestMode,
             AutoCastSkillId = save.AutoCastSkillId ?? "",
         };

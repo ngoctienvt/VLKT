@@ -18,10 +18,10 @@ public partial class CoopNetworkManager
     private DungeonInvite? _dungeonInvite;
     private int _dungeonInviteId;
 
-    /// <summary>Người (theo mã nhân vật, để vào lại phòng vẫn nhận ra) thuộc lượt phụ bản đang mở.</summary>
-    private readonly HashSet<string> _dungeonMembers = new();
+    /// <summary>Các kết nối đang tham gia lượt phụ bản hiện tại.</summary>
+    private readonly HashSet<long> _dungeonMembers = new();
 
-    private bool IsDungeonMember(PlayerSession s) => ActiveDungeon != null && _dungeonMembers.Contains(s.PlayerId);
+    private bool IsDungeonMember(PlayerSession s) => ActiveDungeon != null && _dungeonMembers.Contains(s.PeerId);
 
     /// <summary>Có hiện bảng kết quả cho máy này không. Máy chủ phòng độc lập không có nhân vật vẫn nhận sự kiện.</summary>
     private bool SeesDungeonResult(long peer) => Sessions.TryGetValue(peer, out var s) ? IsDungeonMember(s) : peer == 1;
