@@ -23,8 +23,10 @@ Khi đang ở mức **Treo máy**, bảng trạng thái Auto hiện dưới ô n
 
 - **Luyện tại chỗ**: đánh quanh điểm bật Auto.
 - **Tự làm Sư Môn**: tự nhận, đi tới bãi quái, đánh, về trả và nhận thưởng mốc, lặp lại. Có thể bật bằng nút **Tự làm** ở ô nhiệm vụ. Mặc định Auto nhận việc quét quái thường và không chủ động đánh Tinh Anh giữa chừng (chỉ tự vệ khi quanh đó hết quái thường); muốn săn boss thì chọn "Ưu tiên boss". Auto không đi mua thuốc: hết thuốc thì nghỉ hồi máu. Auto dừng kèm lý do khi 3 nhiệm vụ liên tiếp quá sức, hoặc nghỉ mãi không hồi máu.
-- **Tự làm Dã Tẩu** tự nhận hoặc làm tiếp nhiệm vụ đang có. Nếu trong túi đã có món cần giao, Auto về trả ngay. Nếu thiếu, Auto đi săn quái và nhặt món đó hoặc xin đồ từ NPC, sau đó về trả, nhận thưởng mốc và làm tiếp. Auto không tự hủy nhiệm vụ. Khi túi đầy hoặc không tìm được đường, Auto dừng và báo lý do.
+- **Tự làm Dã Tẩu** tự nhận hoặc làm tiếp nhiệm vụ đang có. Nếu trong túi đã có món cần giao, Auto về trả ngay. Nếu thiếu, Auto đi săn quái và nhặt món đó hoặc xin đồ từ NPC, sau đó về trả, nhận thưởng mốc và làm tiếp. Auto không tự hủy nhiệm vụ. Khi túi đầy hoặc không tìm được đường, Auto dừng và báo lý do. Đang làm nhiệm vụ cần món của quái nào và túi chưa có, quái đó rơi món ấy với tỷ lệ 25% (map gốc: 2,4% + May mắn; bản Godot cố ý nới). Xa Phu và đường chạy đưa tới cách quái 2 m.
 - **Theo + tên đồng đội**: chạy theo và đánh cùng người đó, đi Xa Phu theo khi họ đi xa. Có thể bật bằng nút **Theo** ở khung đồng đội. Cách đánh khi theo chỉnh trong F7. Auto dừng nếu người đó rời phòng quá 60 giây.
+
+Khi Treo máy, nhân vật thuộc phái bị khoá chiêu lúc cưỡi ngựa (mọi phái trừ Dương Môn) tự xuống ngựa khi quái ở trong 12 m, và tự lên ngựa khi đang chạy đường của nhiệm vụ hoặc đích còn xa hơn 25 m.
 
 Mỗi lúc chỉ chạy một chế độ. Khi đang làm Sư Môn, Dã Tẩu hoặc theo đồng đội, bấm chuột phải để tạm điều khiển tay, Auto tự làm tiếp sau đó.
 
