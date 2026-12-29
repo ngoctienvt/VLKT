@@ -83,6 +83,8 @@ public sealed class AutoSelfState
     public int Stamina { get; init; } = CombatEntity.StaminaMax;
     public bool IsAlive { get; init; } = true;
     public bool IsMounted { get; init; }
+    /// <summary>Có thú để lên (đang trang bị hoặc ở Trại Ngựa và đủ điều kiện).</summary>
+    public bool CanRide { get; init; }
     public bool IsChanneling { get; init; }
     public bool IsDancing { get; init; }
     public string DanceSkillId { get; init; } = "";
@@ -237,6 +239,7 @@ public sealed class AutoPlaySnapshot
             Stamina = staminaOverride ?? entity.Stamina,
             IsAlive = entity.IsAlive,
             IsMounted = stats.IsMounted || NgoaiHinhRules.IsRiding(progression, entity, inventory.Equipped.ContainsKey(EquipSlot.Mount)),
+            CanRide = NgoaiHinhRules.MountToRide(progression, entity, inventory.Equipped.ContainsKey(EquipSlot.Mount)) != null,
             IsChanneling = isChannelingOverride ?? entity.IsChanneling,
             IsDancing = entity.IsDancing,
             DanceSkillId = entity.DanceSkillId,

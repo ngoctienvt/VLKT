@@ -174,7 +174,10 @@ public static class NgoaiHinhRules
     /// JASS zzP: lên ngựa thì khoá cả 14 chiêu của môn phái, trừ Dương Môn (có 'Xscm', đánh trên ngựa).
     /// Chiêu không thuộc môn phái như Mật Tịch Giang Hồ không nằm trong danh sách khoá.
     /// </summary>
-    public static bool BlocksSkill(SkillDefinition skill, bool mounted) => mounted && skill.SectId is not ("" or "duong_gia");
+    public static bool BlocksSkill(SkillDefinition skill, bool mounted) => mounted && FightsOnFoot(skill.SectId);
+
+    /// <summary>Phái phải xuống thú mới dùng được chiêu.</summary>
+    public static bool FightsOnFoot(string sectId) => sectId is not ("" or "duong_gia");
 
     /// <summary>Lên hoặc xuống thú.</summary>
     public static bool ToggleRide(ProgressionState p, CombatEntity hero, bool wearsMount, out string message)

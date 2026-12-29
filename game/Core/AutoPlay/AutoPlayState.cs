@@ -23,6 +23,10 @@ public sealed class AutoPlayState
     public bool HasAnchor { get; private set; }
     public double AnchorX { get; private set; }
     public double AnchorZ { get; private set; }
+    /// <summary>Vị trí nhịp trước và lần lên/xuống ngựa sớm nhất kế tiếp (<see cref="AutoMountRules"/>).</summary>
+    public double RideCheckX { get; set; } = double.NaN;
+    public double RideCheckZ { get; set; }
+    public double NextRideToggleSeconds { get; set; }
 
     // Theo dõi thời gian vào trận (cho điều kiện bộc phát >= 2s)
     public string LastCombatTargetId { get; set; } = "";

@@ -88,6 +88,11 @@ public static class AutoPlayBrain
             if (retreat != null) return retreat;
         }
 
+        // Phái đánh bộ: xuống ngựa trước khi đánh, lên ngựa khi đi đường
+        if (config.Tier == AutoPlayTier.Afk
+            && AutoMountRules.Decide(snap, state, target, task?.Travelling == true) is { } ride)
+            return ride;
+
         // Việc đang làm: đi đường, nói chuyện, nghỉ... null nghĩa là tới lúc đánh
         if (task?.Decide(snap, config, state) is { } taskIntent)
         {
