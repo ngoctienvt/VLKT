@@ -13,8 +13,8 @@ public static class SuMonTravel
     public const double CastSeconds = 3;
     /// <summary>Chỉ lên xe khi rút ngắn được ít nhất chừng này mét chạy bộ.</summary>
     public const double MinSaving = 25;
-    /// <summary>Dừng trước đàn quái chừng này mét.</summary>
-    public const double StopShort = 6;
+    /// <summary>Dừng trước đàn quái chừng này mét: đủ sát để đánh ngay cả quái không tự lao tới.</summary>
+    public const double StopShort = 2;
 
     // Thứ tự khớp chỉ số 1..10 của XaPhuTeleport.
     private static readonly (string Sect, string Master)[] Masters =
