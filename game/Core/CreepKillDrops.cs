@@ -86,12 +86,22 @@ public static class CreepKillDrops
 
     public static double M6(double killerMayMan) => 2.4 + killerMayMan;
 
-    public static List<Drop> Roll(string rawUnitId, bool elite, double killerMayMan, Random rng)
+    /// <summary>Bản Godot cố ý nới so với map gốc: đang làm Dã Tẩu cần đúng món của quái này thì tỷ lệ rơi tối thiểu 25%
+    /// (bằng tỷ lệ trộm của Diệu Thủ Quyết).</summary>
+    public const double DaTauNeededChance = 25;
+
+    /// <summary>Nhiệm vụ Dã Tẩu đang cần vật phẩm của quái này và hành trang chưa có.</summary>
+    public static bool DaTauNeeds(int selector, string rawUnitId, Func<int, int> countItem) =>
+        selector != 0 && StealData.ItemByUnit.TryGetValue(rawUnitId, out int item)
+        && DaTauRules.ItemIndex(selector) == item && countItem(item) == 0;
+
+    public static List<Drop> Roll(string rawUnitId, bool elite, double killerMayMan, Random rng, bool daTauNeeded = false)
     {
         var drops = new List<Drop>();
         if (!StealData.ItemByUnit.TryGetValue(rawUnitId, out int item)) return drops;
         double m6 = M6(killerMayMan);
-        if (elite || rng.NextDouble() * 100 <= m6) drops.Add(new Drop(item, false));
+        double itemChance = daTauNeeded ? Math.Max(m6, DaTauNeededChance) : m6;
+        if (elite || rng.NextDouble() * 100 <= itemChance) drops.Add(new Drop(item, false));
         if (!elite || !GearRangeByUnit.TryGetValue(rawUnitId, out var range)) return drops;
         if (rng.NextDouble() * 100 <= 24 + m6 * 20) drops.Add(new Drop(rng.Next(range.Min, range.Max + 1), true));
         if (rng.NextDouble() * 100 <= 5) drops.Add(new Drop(EliteBonusGear, true));

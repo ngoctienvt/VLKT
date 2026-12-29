@@ -209,7 +209,9 @@ public partial class CoopNetworkManager
     {
         bool elite = _eliteBase.ContainsKey(mob.Id);
         int k = 0;
-        foreach (var d in CreepKillDrops.Roll(rawUnitId, elite, luck, _rng))
+        bool daTauNeeded = recipients.Any(p => CreepKillDrops.DaTauNeeds(p.Progression.Repeatable.DaTauSelector, rawUnitId,
+            i => ResolveJassItem(i) is { } owned ? p.Inventory.CountOf(owned) : 0));
+        foreach (var d in CreepKillDrops.Roll(rawUnitId, elite, luck, _rng, daTauNeeded))
         {
             string? id = d.IsGear ? $"map_equip_{d.Index}" : ResolveJassItem(d.Index);
             if (id == null || !Content.Items.ContainsKey(id)) { Godot.GD.Print($"[DROP] thiếu vật phẩm JASS {d.Index}"); continue; }
